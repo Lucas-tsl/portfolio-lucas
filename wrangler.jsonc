@@ -17,6 +17,18 @@
       "service": "portfolio-lucas"
     }
   ],
+  // Base des demandes du formulaire de contact (page privée /admin)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-contact",
+      // Schéma : src/lib/requests-db.ts (table créée automatiquement au premier usage)
+      "database_id": "2aa03cd1-7479-4f52-b495-1e67ef25a16e"
+    }
+  ],
+  // Site servi uniquement par les domaines personnalisés (lucas-troteseil.fr, www) :
+  // pas de copie du site (ni de /admin) sur une adresse *.workers.dev
+  "workers_dev": false,
   "observability": {
     "enabled": true
   }

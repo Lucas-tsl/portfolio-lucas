@@ -13,7 +13,7 @@ export default function PolitiqueConfidentialitePage() {
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
         Politique de confidentialité
       </h1>
-      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 19 novembre 2026</p>
+      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 1er décembre 2026</p>
 
       <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
         <section>
@@ -50,7 +50,10 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-3">
             Les données transmises via le formulaire sont acheminées par le service{" "}
             <strong className="text-zinc-800 dark:text-zinc-200">Resend</strong> (Resend, Inc. — États-Unis),
-            utilisé comme prestataire d&apos;envoi d&apos;emails. Elles ne sont communiquées à aucun autre tiers.
+            utilisé comme prestataire d&apos;envoi d&apos;emails, et conservées dans une base de données hébergée par{" "}
+            <strong className="text-zinc-800 dark:text-zinc-200">Cloudflare</strong> (Cloudflare, Inc. — stockage principal en
+            Europe de l&apos;Ouest), accessible uniquement par Lucas Troteseil afin d&apos;assurer le suivi des demandes.
+            Elles ne sont communiquées à aucun autre tiers.
           </p>
         </section>
 
@@ -58,7 +61,7 @@ export default function PolitiqueConfidentialitePage() {
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Durée de conservation</h2>
           <p className="mt-3">
             Les données personnelles sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter
-            de la dernière interaction, puis supprimées.
+            de la dernière interaction, puis supprimées automatiquement de la base de suivi.
           </p>
         </section>
 
@@ -94,6 +97,8 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-3">
             Ce site n&apos;utilise aucun cookie de traçage, de mesure d&apos;audience ou de ciblage publicitaire.
             Seul un cookie technique peut être déposé par le navigateur pour mémoriser la préférence de thème (clair/sombre).
+            L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus un cookie de session
+            technique qui n&apos;est jamais déposé chez les visiteurs.
           </p>
           <p className="mt-3">
             La fréquentation du site est mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne collecte

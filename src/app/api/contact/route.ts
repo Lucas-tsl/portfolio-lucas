@@ -5,12 +5,10 @@ import { contactSubjects } from "@/data/portfolio-data";
 import { MIN_FILL_TIME_MS, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { isHumanCheckValid } from "@/lib/human-check";
 import { confirmationEmail, ownerEmail, ticketRef } from "@/lib/email-templates";
+import { saveRequest } from "@/lib/requests-db";
+import { contactEmail, mailFrom } from "@/lib/mail";
+import { FORMATIONS } from "@/data/formations-data";
 
-// Lus à chaque requête : sur Cloudflare Workers, process.env est alimenté par requête
-// Expéditeur : doit appartenir à un domaine vérifié dans Resend (lucas-troteseil.fr)
-const mailFrom = () => process.env.MAIL_FROM || "Lucas Troteseil <contact@lucas-troteseil.fr>";
-// Destinataire des notifications (redirection OVH contact@ → ProtonMail)
-const contactEmail = () => process.env.CONTACT_EMAIL || "lucas-troteseil@protonmail.com";
 
 // Sujet d'email : texte brut, sans retour à la ligne (pas d'échappement HTML)
 function plain(str: string): string {
@@ -109,12 +107,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
-
     const subjectData = contactSubjects.find((s) => s.value === subject);
     const subjectLabel = subjectData?.label ?? subject;
     // Numéro de demande commun aux deux emails (objet + corps), ex. LT-1119-1646
     const ref = ticketRef();
+
+    // Suivi interne (/admin) : un échec d'enregistrement ne doit jamais bloquer l'envoi des emails
+    try {
+      await saveRequest({
+        ref,
+        created_at: new Date().toISOString(),
+        name,
+        email,
+        subject,
+        formation: formation && FORMATIONS.some((f) => f.id === formation) ? formation : null,
+        message,
+      });
+    } catch (error) {
+      console.error("[contact] Échec enregistrement D1:", error);
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
     // Resend ne lève pas d'exception : il renvoie { data, error } → toujours vérifier error
     const owner = await resend.emails.send({
