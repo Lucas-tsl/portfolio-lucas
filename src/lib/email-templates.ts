@@ -165,7 +165,7 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
     <tr><td class="pad" style="padding:0 4px 12px 4px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
         <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};white-space:nowrap;">
-          <span class="ink" style="color:${C.ink};font-weight:700;">L<span style="color:${C.emerald};">T</span></span>&nbsp;&nbsp;lucas-troteseil.fr<span class="hide-sm"> / contact</span>
+          <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/apple-icon.png" width="24" height="24" alt="LT" style="display:inline-block;width:24px;height:24px;border:0;border-radius:6px;vertical-align:middle;font-family:${MONO};font-size:11px;font-weight:700;color:${C.ink};"></a>&nbsp;&nbsp;<span style="vertical-align:middle;">lucas-troteseil.fr<span class="hide-sm"> / contact</span></span>
         </td>
         <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};text-align:right;white-space:nowrap;">#${esc(ref)}</td>
       </tr></table>
