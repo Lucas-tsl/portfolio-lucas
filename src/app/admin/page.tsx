@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { getAccessUser } from "@/lib/access";
+import { isAdmin } from "@/lib/admin-auth";
 import {
   REQUEST_STATUSES,
   countByStatus,
@@ -14,9 +12,9 @@ import {
 } from "@/lib/requests-db";
 import { contactSubjects } from "@/data/portfolio-data";
 import { FORMATIONS } from "@/data/formations-data";
-import { updateRequestStatus } from "./actions";
+import { logout, requestLoginLink, updateRequestStatus } from "./actions";
 
-// Page privée : rendue à chaque requête, jamais indexée, protégée par Cloudflare Access + vérification du jeton
+// Page privée : rendue à chaque requête, jamais indexée, protégée par lien de connexion email (src/lib/admin-auth.ts)
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -113,15 +111,53 @@ function RequestCard({ request }: { request: ContactRequest }) {
   );
 }
 
+const LINK_MESSAGES: Record<string, { text: string; tone: "ok" | "info" | "error" }> = {
+  envoye: { text: "Lien envoyé. Ouvrez l'email dans votre boîte Proton (valable 15 minutes).", tone: "ok" },
+  attente: { text: "Un lien vient déjà de partir. Vérifiez votre boîte, ou réessayez dans 2 minutes.", tone: "info" },
+  erreur: { text: "L'envoi a échoué. Réessayez dans un instant ; si ça persiste, regardez les logs du Worker.", tone: "error" },
+  expire: { text: "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.", tone: "error" },
+};
+
+const TONE_STYLE = {
+  ok: "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200",
+  info: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200",
+  error: "border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200",
+};
+
+function LoginView({ status }: { status?: string }) {
+  const message = status ? LINK_MESSAGES[status] : undefined;
+  return (
+    <main id="main" className="mx-auto w-full max-w-md px-6 py-20">
+      <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Espace privé</p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Demandes</h1>
+      <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        Un lien de connexion est envoyé à l&apos;adresse du propriétaire du site. Il fonctionne une seule fois.
+      </p>
+      {message && (
+        <p role="status" className={`mt-6 rounded-lg border px-4 py-3 text-sm ${TONE_STYLE[message.tone]}`}>
+          {message.text}
+        </p>
+      )}
+      <form action={requestLoginLink} className="mt-6">
+        <button
+          type="submit"
+          className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+        >
+          M&apos;envoyer un lien de connexion
+        </button>
+      </form>
+    </main>
+  );
+}
+
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ statut?: string }>;
+  searchParams: Promise<{ statut?: string; lien?: string }>;
 }) {
-  const user = await getAccessUser(await headers());
-  if (!user) notFound(); // 404 plutôt que 403 : ne pas révéler l'existence de la page
+  const { statut, lien } = await searchParams;
+  if (!(await isAdmin())) return <LoginView status={lien} />;
 
-  const { statut } = await searchParams;
   const filter = isRequestStatus(statut) ? statut : undefined;
 
   await purgeExpiredRequests();
@@ -145,7 +181,14 @@ export default async function AdminPage({
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Espace privé</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Demandes</h1>
         </div>
-        <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{user}</p>
+        <form action={logout}>
+          <button
+            type="submit"
+            className="text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            Se déconnecter
+          </button>
+        </form>
       </header>
 
       <nav aria-label="Filtrer par statut" className="mt-8 flex flex-wrap gap-2">

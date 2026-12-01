@@ -13,7 +13,7 @@ export default function PolitiqueConfidentialitePage() {
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
         Politique de confidentialité
       </h1>
-      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 20 novembre 2026</p>
+      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 1er décembre 2026</p>
 
       <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
         <section>
@@ -97,6 +97,8 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-3">
             Ce site n&apos;utilise aucun cookie de traçage, de mesure d&apos;audience ou de ciblage publicitaire.
             Seul un cookie technique peut être déposé par le navigateur pour mémoriser la préférence de thème (clair/sombre).
+            L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus un cookie de session
+            technique qui n&apos;est jamais déposé chez les visiteurs.
           </p>
           <p className="mt-3">
             La fréquentation du site est mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne collecte

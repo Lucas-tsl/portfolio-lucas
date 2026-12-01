@@ -6,13 +6,9 @@ import { MIN_FILL_TIME_MS, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { isHumanCheckValid } from "@/lib/human-check";
 import { confirmationEmail, ownerEmail, ticketRef } from "@/lib/email-templates";
 import { saveRequest } from "@/lib/requests-db";
+import { contactEmail, mailFrom } from "@/lib/mail";
 import { FORMATIONS } from "@/data/formations-data";
 
-// Lus à chaque requête : sur Cloudflare Workers, process.env est alimenté par requête
-// Expéditeur : doit appartenir à un domaine vérifié dans Resend (lucas-troteseil.fr)
-const mailFrom = () => process.env.MAIL_FROM || "Lucas Troteseil <contact@lucas-troteseil.fr>";
-// Destinataire des notifications (redirection OVH contact@ → ProtonMail)
-const contactEmail = () => process.env.CONTACT_EMAIL || "lucas-troteseil@protonmail.com";
 
 // Sujet d'email : texte brut, sans retour à la ligne (pas d'échappement HTML)
 function plain(str: string): string {

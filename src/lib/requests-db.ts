@@ -47,12 +47,19 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_requests_status_created ON requests (status, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS idx_requests_updated ON requests (updated_at)`, // purge RGPD
+  // Liens de connexion à /admin (voir src/lib/admin-auth.ts) : seule l'empreinte SHA-256 du jeton est stockée
+  `CREATE TABLE IF NOT EXISTS admin_tokens (
+    token_hash TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    used_at    TEXT
+  )`,
 ];
 
 // Une seule initialisation par isolate Worker
 let schemaReady: Promise<void> | null = null;
 
-async function db(): Promise<D1Database> {
+export async function db(): Promise<D1Database> {
   const { env } = await getCloudflareContext({ async: true });
   const database = env.DB;
   if (!schemaReady) {

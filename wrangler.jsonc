@@ -27,7 +27,7 @@
     }
   ],
   // Site servi uniquement par les domaines personnalisés (lucas-troteseil.fr, www) :
-  // l'adresse *.workers.dev ne passerait pas par Cloudflare Access
+  // pas de copie du site (ni de /admin) sur une adresse *.workers.dev
   "workers_dev": false,
   "observability": {
     "enabled": true
