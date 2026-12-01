@@ -41,6 +41,8 @@ const jsonLd = {
         "https://github.com/Lucas-tsl",
         "https://www.linkedin.com/in/lucas-tsl/",
         "https://profiles.wordpress.org/lucastsl/",
+        // Fiche Google Business (lien permanent par identifiant « cid », pas une URL de recherche)
+        "https://maps.google.com/?cid=17019486694029821477",
       ],
       address: {
         "@type": "PostalAddress",
