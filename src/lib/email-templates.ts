@@ -118,9 +118,9 @@ function statusTrack(steps: { label: string; done: boolean }[]): string {
       const labelColor = step.done ? C.ink : C.muted;
       const line =
         i < steps.length - 1
-          ? `<td style="padding:0 6px;vertical-align:middle;"><div class="rule" style="border-top:2px ${steps[i + 1].done ? "solid" : "dashed"} ${steps[i + 1].done ? C.emerald : C.rule};font-size:0;line-height:0;">&nbsp;</div></td>`
+          ? `<td class="track-line" style="padding:0 6px;vertical-align:middle;"><div class="rule" style="border-top:2px ${steps[i + 1].done ? "solid" : "dashed"} ${steps[i + 1].done ? C.emerald : C.rule};font-size:0;line-height:0;">&nbsp;</div></td>`
           : "";
-      return `<td style="vertical-align:middle;white-space:nowrap;width:1%;">
+      return `<td class="track-step" style="vertical-align:middle;white-space:nowrap;width:1%;">
           <span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;text-align:center;font-family:${MONO};font-size:11px;font-weight:700;vertical-align:middle;${dot}">${step.done ? "&#10003;" : i + 1}</span>
           <span class="${step.done ? "ink" : "muted"}" style="font-family:${MONO};font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${labelColor};vertical-align:middle;padding-left:6px;">${step.label}</span>
         </td>${line}`;
@@ -154,6 +154,9 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
     .pad { padding-left:22px !important; padding-right:22px !important; }
     h1 { font-size:28px !important; }
     .hide-sm { display:none !important; }
+    /* Frise de statut : étapes empilées en colonne, traits horizontaux masqués */
+    .track-step { display:block !important; width:auto !important; padding:5px 0 !important; }
+    .track-line { display:none !important; }
   }
 </style>
 </head>
@@ -165,7 +168,7 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
     <tr><td class="pad" style="padding:0 4px 12px 4px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
         <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};white-space:nowrap;">
-          <span class="ink" style="color:${C.ink};font-weight:700;">L<span style="color:${C.emerald};">T</span></span>&nbsp;&nbsp;lucas-troteseil.fr<span class="hide-sm"> / contact</span>
+          <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/apple-icon.png" width="24" height="24" alt="LT" style="display:inline-block;width:24px;height:24px;border:0;border-radius:6px;vertical-align:middle;font-family:${MONO};font-size:11px;font-weight:700;color:${C.ink};"></a>&nbsp;&nbsp;<span style="vertical-align:middle;">lucas-troteseil.fr<span class="hide-sm"> / contact</span></span>
         </td>
         <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};text-align:right;white-space:nowrap;">#${esc(ref)}</td>
       </tr></table>
