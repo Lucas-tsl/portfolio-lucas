@@ -7,6 +7,7 @@ import {
   FORMATION_FAQ,
   FORMATION_FORMATS,
   FORMATION_STEPS,
+  TRAINER,
   type Formation,
 } from "@/data/formations-data";
 import { BASE_URL } from "@/lib/site";
@@ -14,7 +15,7 @@ import { BASE_URL } from "@/lib/site";
 // Page 100 % statique et sans JavaScript : <details> natifs pour le programme et la FAQ
 
 const DESCRIPTION =
-  "Formations WordPress & WooCommerce, SEO et IA appliquée pour indépendants, TPE et PME. À distance ou en présentiel à Bordeaux, programme adapté, sur devis.";
+  "Formations gratuites WordPress & WooCommerce, SEO et IA appliquée pour indépendants, associations, TPE et PME. À distance ou en présentiel à Bordeaux, avec un programme adapté.";
 
 export const metadata: Metadata = {
   title: "Formations",
@@ -51,7 +52,9 @@ const jsonLd = {
       description: f.tagline,
       url: `${BASE_URL}/formations#${f.id}`,
       inLanguage: "fr",
-      provider: { "@type": "Person", name: "Lucas Troteseil", url: BASE_URL },
+      provider: { "@type": "Person", "@id": `${BASE_URL}/#person`, name: "Lucas Troteseil", url: BASE_URL },
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "EUR", category: "Free" },
     },
   })),
 };
@@ -133,7 +136,7 @@ function FormationCard({ formation }: { formation: Formation }) {
           href={quoteHref(formation)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
-          Demander un devis
+          Demander cette formation
           <span className="sr-only"> pour la formation {formation.title}</span>
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -156,7 +159,7 @@ export default function FormationsPage() {
           Des formations concrètes pour gagner en autonomie sur le web et l&apos;IA
         </h1>
         <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
-          Pour les indépendants, TPE et PME qui veulent maîtriser leur site, leur visibilité sur Google et les
+          Des formations gratuites pour les indépendants, associations, TPE et PME qui veulent maîtriser leur site, leur visibilité sur Google et les
           outils d&apos;IA, sans jargon. Des sessions pratiques, adaptées à votre activité, à distance ou en
           présentiel à Bordeaux.
         </p>
@@ -166,6 +169,52 @@ export default function FormationsPage() {
         {FORMATIONS.map((formation) => (
           <FormationCard key={formation.id} formation={formation} />
         ))}
+      </section>
+
+      <section
+        aria-labelledby="trainer-heading"
+        className="mt-20 grid gap-8 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10 lg:grid-cols-[1.4fr_1fr]"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+            Votre formateur
+          </p>
+          <h2 id="trainer-heading" className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Quelqu&apos;un qui pratique ce qu&apos;il enseigne
+          </h2>
+          <div className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
+            {TRAINER.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            <Link
+              href="/#projects"
+              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+            >
+              Voir mes projets
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/#about"
+              className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+            >
+              Mon parcours
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <ul className="space-y-3 self-center">
+          {TRAINER.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="flex gap-3 rounded-xl bg-zinc-50 px-4 py-3 text-sm font-medium text-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-200"
+            >
+              <Check size={18} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              {highlight}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="formats-heading" className="mt-20">
@@ -232,7 +281,7 @@ export default function FormationsPage() {
       <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
         <h2 className="text-2xl font-bold tracking-tight text-white">Un projet de formation ?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-300">
-          Décrivez votre besoin en quelques lignes : je vous réponds avec une proposition de programme et un devis.
+          Décrivez votre besoin en quelques lignes : je vous réponds avec une proposition de programme adaptée.
         </p>
         <Link
           href={quoteHref()}

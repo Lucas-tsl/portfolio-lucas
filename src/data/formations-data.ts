@@ -1,5 +1,5 @@
 // Catalogue des formations — tout le contenu de la page /formations se modifie ici.
-// Tarifs sur devis : le bouton de chaque formation ouvre le formulaire de contact pré-rempli.
+// Formations gratuites (bénévolat, pas de structure commerciale) : le bouton de chaque formation ouvre le formulaire de contact pré-rempli.
 
 export type FormationModule = {
   title: string;
@@ -20,18 +20,18 @@ export type Formation = {
 export const FORMATIONS: Formation[] = [
   {
     id: "wordpress-woocommerce",
-    title: "WordPress & WooCommerce : gérer son site en autonomie",
+    title: "WordPress & WooCommerce : gérer votre site en autonomie",
     tagline:
-      "Prendre la main sur son site ou sa boutique, sans dépendre d'un prestataire pour chaque modification.",
+      "Prendre la main sur votre site ou votre boutique, sans dépendre d'un prestataire pour chaque modification.",
     audience:
       "Indépendants, commerçants, associations et équipes marketing qui ont (ou vont avoir) un site WordPress.",
-    duration: "1 à 2 jours, ou modules de 3 h",
+    duration: "1 à 2 jours, ou en modules de 3 h",
     prerequisites: "Savoir utiliser un navigateur web. Un site existant est un plus, pas une obligation.",
     objectives: [
       "Publier et mettre à jour pages et articles en toute autonomie",
       "Gérer produits, commandes et stocks avec WooCommerce",
       "Choisir les bonnes extensions sans alourdir le site",
-      "Sauvegarder, mettre à jour et sécuriser son site",
+      "Sauvegarder, mettre à jour et sécuriser votre site",
     ],
     modules: [
       {
@@ -47,7 +47,7 @@ export const FORMATIONS: Formation[] = [
         items: [
           "Produits simples et variables",
           "Commandes, paiements et livraison",
-          "Codes promo et e-mails clients",
+          "Codes promo et emails clients",
         ],
       },
       {
@@ -67,13 +67,13 @@ export const FORMATIONS: Formation[] = [
       "Comprendre comment Google classe les sites et appliquer les actions qui ont un vrai impact.",
     audience:
       "Dirigeants, indépendants et chargés de communication qui veulent plus de visibilité, sans jargon.",
-    duration: "1 jour, ou 2 modules de 3 h",
+    duration: "1 jour, ou en 2 modules de 3 h",
     prerequisites: "Avoir un site en ligne (WordPress, Wix, Shopify… peu importe l'outil).",
     objectives: [
       "Comprendre les fondamentaux du référencement naturel",
-      "Choisir ses mots-clés et rédiger des pages qui se positionnent",
+      "Choisir vos mots-clés et rédiger des pages qui remontent dans Google",
       "Utiliser Google Search Console et la fiche Google Business",
-      "Mesurer et améliorer la vitesse de son site",
+      "Mesurer et améliorer la vitesse de votre site",
     ],
     modules: [
       {
@@ -89,7 +89,7 @@ export const FORMATIONS: Formation[] = [
         items: [
           "Google Search Console pas à pas",
           "Fiche Google Business et référencement local",
-          "Suivre ses résultats dans le temps",
+          "Suivre vos résultats dans le temps",
         ],
       },
       {
@@ -106,16 +106,16 @@ export const FORMATIONS: Formation[] = [
     id: "ia-appliquee",
     title: "IA appliquée : gagner du temps au quotidien",
     tagline:
-      "Utiliser ChatGPT, Claude et les outils d'IA de façon efficace et responsable dans son travail.",
+      "Utiliser ChatGPT, Claude et les outils d'IA de façon efficace et responsable dans votre travail.",
     audience:
       "Professionnels de tous secteurs qui veulent intégrer l'IA concrètement, sans compétence technique.",
-    duration: "1 jour, ou 2 modules de 3 h",
-    prerequisites: "Aucun. Venir avec ses propres cas d'usage est recommandé.",
+    duration: "1 jour, ou en 2 modules de 3 h",
+    prerequisites: "Aucun. Venir avec vos propres cas d'usage est recommandé.",
     objectives: [
       "Rédiger des consignes (prompts) qui donnent des résultats fiables",
-      "Identifier les tâches à confier à l'IA dans son activité",
+      "Identifier les tâches à confier à l'IA dans votre activité",
       "Connaître les limites : erreurs, confidentialité, RGPD",
-      "Repartir avec une boîte à outils adaptée à son métier",
+      "Repartir avec une boîte à outils adaptée à votre métier",
     ],
     modules: [
       {
@@ -130,7 +130,7 @@ export const FORMATIONS: Formation[] = [
         title: "Pratiquer",
         items: [
           "Une méthode simple pour rédiger un bon prompt",
-          "Rédaction, synthèses, e-mails, comptes rendus",
+          "Rédaction, synthèses, emails, comptes rendus",
           "Analyse de documents et de données simples",
         ],
       },
@@ -161,11 +161,26 @@ export const FORMATION_FORMATS = [
   },
 ];
 
+// Présentation du formateur (section « Votre formateur » de /formations)
+export const TRAINER = {
+  paragraphs: [
+    "Je suis Lucas Troteseil, chef de projet Data & IA en alternance chez Groupe NOVI à Bordeaux et en Master Data & IA à Nexa Digital School.",
+    "Au quotidien, je gère les sites WordPress et PrestaShop de marques e-commerce comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden : référencement, vitesse, outils Google et automatisation avec l'IA. J'ai aussi conçu le site de Kaizen Formations, un organisme de formation certifié Qualiopi.",
+    "Je propose ces formations gratuitement : c'est ma façon de transmettre ce que je pratique tous les jours, et de progresser comme formateur.",
+  ],
+  highlights: [
+    "Plus de 2 ans sur des sites e-commerce en production",
+    "Plus de 250 fiches produits optimisées pour Google",
+    "3 extensions publiées sur WordPress.org",
+    "Master Data & IA en cours",
+  ],
+};
+
 export const FORMATION_STEPS = [
   { title: "Premier échange", description: "On fait le point sur votre besoin, votre niveau et vos objectifs." },
-  { title: "Programme adapté", description: "Je vous propose un programme et un devis ajustés à votre situation." },
+  { title: "Programme adapté", description: "Je vous propose un programme ajusté à votre situation." },
   { title: "Formation", description: "Des sessions concrètes, centrées sur la pratique et vos cas réels." },
-  { title: "Après la formation", description: "Vous repartez avec les supports et pouvez revenir vers moi pour vos questions." },
+  { title: "Après la formation", description: "Vous repartez avec les supports, une attestation de participation si vous le souhaitez, et pouvez revenir vers moi pour vos questions." },
 ];
 
 export const FORMATION_FAQ = [
@@ -180,9 +195,19 @@ export const FORMATION_FAQ = [
       "Oui. Chaque programme est une base de travail : durée, contenus et exemples sont ajustés à votre activité et à vos objectifs lors du premier échange.",
   },
   {
-    question: "Les formations sont-elles finançables (CPF, OPCO) ?",
+    question: "Combien coûte une formation ?",
     answer:
-      "Pas pour le moment : les formations sont facturées directement, sur devis. Contactez-moi pour en discuter selon votre situation.",
+      "Rien : les formations sont gratuites. Je les propose bénévolement, pour partager ce que je pratique au quotidien et gagner en expérience de formateur. Je ne suis pas un organisme de formation : il n'y a donc ni facture, ni financement CPF ou OPCO.",
+  },
+  {
+    question: "Combien de personnes par session ?",
+    answer:
+      "En individuel ou en petit groupe, jusqu'à 6 personnes, pour que chacun ait le temps de pratiquer et de poser ses questions.",
+  },
+  {
+    question: "Une situation de handicap ?",
+    answer:
+      "Dites-le-moi dès le premier échange : rythme, supports, format à distance ou lieu de la session, on adapte la formation à vos besoins.",
   },
   {
     question: "Comment se déroule une formation à distance ?",

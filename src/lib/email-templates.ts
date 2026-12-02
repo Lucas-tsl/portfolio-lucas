@@ -197,7 +197,7 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
 
 const NEXT_STEPS: Record<string, { intro: string; questions: string[] }> = {
   formation: {
-    intro: "Je vous enverrai une proposition de programme et un devis adaptés à votre situation.",
+    intro: "Je vous enverrai une proposition de programme adaptée à votre situation.",
     questions: [
       "Combien de personnes seraient formées ?",
       "Préférez-vous une formation à distance ou en présentiel ?",
