@@ -12,6 +12,8 @@ export type Formation = {
   tagline: string;
   audience: string;
   duration: string;
+  /** Durée en ISO 8601 pour les données structurées (ex. PT7H = 7 heures) */
+  workload: string;
   prerequisites: string;
   objectives: string[];
   modules: FormationModule[];
@@ -26,6 +28,7 @@ export const FORMATIONS: Formation[] = [
     audience:
       "Indépendants, commerçants, associations et équipes marketing qui ont (ou vont avoir) un site WordPress.",
     duration: "1 à 2 jours, ou en modules de 3 h",
+    workload: "PT14H",
     prerequisites: "Savoir utiliser un navigateur web. Un site existant est un plus, pas une obligation.",
     objectives: [
       "Publier et mettre à jour pages et articles en toute autonomie",
@@ -68,6 +71,7 @@ export const FORMATIONS: Formation[] = [
     audience:
       "Dirigeants, indépendants et chargés de communication qui veulent plus de visibilité, sans jargon.",
     duration: "1 jour, ou en 2 modules de 3 h",
+    workload: "PT7H",
     prerequisites: "Avoir un site en ligne (WordPress, Wix, Shopify… peu importe l'outil).",
     objectives: [
       "Comprendre les fondamentaux du référencement naturel",
@@ -110,6 +114,7 @@ export const FORMATIONS: Formation[] = [
     audience:
       "Professionnels de tous secteurs qui veulent intégrer l'IA concrètement, sans compétence technique.",
     duration: "1 jour, ou en 2 modules de 3 h",
+    workload: "PT7H",
     prerequisites: "Aucun. Venir avec vos propres cas d'usage est recommandé.",
     objectives: [
       "Rédiger des consignes (prompts) qui donnent des résultats fiables",
