@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Sur quoi travaillez-vous en ce moment ?",
     answer:
-      "En alternance chez Groupe NOVI, je soutiens des marques e-commerce comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden sur leur stratégie digitale : SEO technique (structure, balisage, maillage, +250 fiches produits), Core Web Vitals, conformité WCAG/ARIA, et tout l'écosystème Google (Search Console, PageSpeed, Merchant Center, Analytics, Tag Manager).",
+      "En alternance chez Groupe NOVI, je soutiens des marques e-commerce comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden sur leur stratégie digitale : SEO technique (structure, balisage, maillage, +400 fiches produits), Core Web Vitals, conformité WCAG/ARIA, et tout l'écosystème Google (Search Console, PageSpeed, Merchant Center, Analytics, Tag Manager).",
   },
   {
     question: "Quels types de projets vous intéressent ?",
