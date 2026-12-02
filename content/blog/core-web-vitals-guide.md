@@ -1,5 +1,5 @@
 ---
-title: "Core Web Vitals e-commerce : retour sur l'optimisation de 250 fiches produits"
+title: "Core Web Vitals e-commerce : retour sur l'optimisation de 400 fiches produits"
 summary: "Retour d'expérience concret sur l'amélioration des Core Web Vitals pour plusieurs boutiques WooCommerce et PrestaShop — ce qui impacte vraiment le score, ce qui ne sert à rien."
 category: "SEO / Performance"
 tags: ["core-web-vitals", "seo", "woocommerce", "performance", "e-commerce"]
@@ -7,7 +7,7 @@ publishedAt: "2026-05-12"
 status: "Publié"
 ---
 
-Quand on optimise les Core Web Vitals d'un site vitrine perso, le défi est limité. Quand on le fait sur plusieurs boutiques e-commerce avec 250 fiches produits chacune, des dizaines de variantes d'images, des plugins tiers et des thèmes WordPress qui datent de 2019, c'est une autre histoire.
+Quand on optimise les Core Web Vitals d'un site vitrine perso, le défi est limité. Quand on le fait sur plusieurs boutiques e-commerce avec plus de 400 fiches produits au total, des dizaines de variantes d'images, des plugins tiers et des thèmes WordPress qui datent de 2019, c'est une autre histoire.
 
 Voici ce que j'ai retenu après plusieurs mois à travailler sur les performances web de marques comme Les Senteurs Gourmandes, Jozz Beauty et Pure Eden chez Groupe NOVI.
 

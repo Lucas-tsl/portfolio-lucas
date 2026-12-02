@@ -7,7 +7,7 @@ publishedAt: "2026-06-10"
 status: "Publié"
 ---
 
-Quand on parle de SEO WooCommerce, la conversation tourne vite autour des plugins (Yoast, Rank Math) ou des performances. C'est nécessaire, mais insuffisant. Après plusieurs mois à travailler sur le référencement de boutiques e-commerce — certaines avec plus de 250 fiches produits — voici ce qui fait vraiment la différence au niveau technique.
+Quand on parle de SEO WooCommerce, la conversation tourne vite autour des plugins (Yoast, Rank Math) ou des performances. C'est nécessaire, mais insuffisant. Après plusieurs mois à travailler sur le référencement de boutiques e-commerce — certaines avec plus de 400 fiches produits — voici ce qui fait vraiment la différence au niveau technique.
 
 ## La structure des URLs : une décision qu'on regrette tard
 
@@ -18,7 +18,7 @@ Deux règles à poser dès le départ :
 - **Activer l'URL de base de la boutique** dans les réglages de permaliens : `/boutique/categorie/produit/` est plus propre pour le maillage et l'arborescence sémantique.
 - **Canoniquer les pages filtrées** : les URLs générées par les filtres de layered navigation (couleur, taille, prix) ne doivent pas être indexées. Soit on les exclut via `robots.txt`, soit on injecte un `<link rel="canonical">` qui pointe vers la catégorie parente.
 
-Sur un site avec 250+ produits, ne pas gérer ce point, c'est exposer 500 à 1 000 pages dupliquées à Google.
+Sur un site avec 400+ produits, ne pas gérer ce point, c'est exposer 800 à 1 600 pages dupliquées à Google.
 
 ## Le balisage des fiches produits : ce que Google lit vraiment
 
@@ -36,7 +36,7 @@ Les descriptions WooCommerce sont souvent rédigées dans l'éditeur visuel avec
 
 ### Les attributs image
 
-Sur 250 fiches produits, les balises `alt` sont rarement remplies. C'est une perte double : accessibilité et référencement image. Un script Python ou une requête SQL directe sur la base WooCommerce peut auditer et pré-remplir les `alt` manquants à partir du nom du produit et de la catégorie.
+Sur 400 fiches produits, les balises `alt` sont rarement remplies. C'est une perte double : accessibilité et référencement image. Un script Python ou une requête SQL directe sur la base WooCommerce peut auditer et pré-remplir les `alt` manquants à partir du nom du produit et de la catégorie.
 
 ## Le maillage interne : l'arme sous-utilisée
 

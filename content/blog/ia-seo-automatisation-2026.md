@@ -15,7 +15,7 @@ Voici ce que j'utilise concrètement, ce que j'ai testé et abandonné, et ce qu
 
 ### Générer des variantes de meta descriptions et titres
 
-C'est probablement l'usage le plus rentable. Sur un catalogue de 250 fiches produits, écrire des meta descriptions uniques et optimisées à la main prendrait des semaines. Un prompt bien construit — avec le nom du produit, la catégorie, les mots-clés cibles et quelques contraintes de longueur — permet de générer une première version pour chaque fiche en quelques minutes.
+C'est probablement l'usage le plus rentable. Sur un catalogue de 400 fiches produits, écrire des meta descriptions uniques et optimisées à la main prendrait des semaines. Un prompt bien construit — avec le nom du produit, la catégorie, les mots-clés cibles et quelques contraintes de longueur — permet de générer une première version pour chaque fiche en quelques minutes.
 
 Le point clé : l'humain reste dans la boucle pour valider et ajuster le ton. La génération en masse sans relecture produit un contenu uniforme qui finit par sonner faux.
 
