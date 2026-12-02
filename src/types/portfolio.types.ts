@@ -24,7 +24,7 @@ export interface SkillGroup {
   description: string;
   focus: string;
   items: string[];
-  /** Niveau de maîtrise 0-100, affiché dans le radar chart */
+  /** Niveau de maîtrise 0-100 (indicatif : plus affiché depuis le retrait du radar de l'accueil) */
   level: number;
 }
 
@@ -70,6 +70,19 @@ export interface Project {
   internal?: boolean;
   /** Quand un même projet existe en plusieurs versions (ex. plugin WordPress + module PrestaShop) */
   variants?: ProjectVariant[];
+  /** Carte « Projets phares » de l'accueil : version courte et lisible du projet */
+  featured?: {
+    /** Une phrase : le problème et le résultat, sans jargon */
+    pitch: string;
+    /** Chiffre clé mis en avant */
+    metric: { value: string; label: string };
+    /** 3 points maximum, en langage simple */
+    points: string[];
+    /** Technologies principales (4 maximum) */
+    stack: string[];
+    /** Image de couverture 1200×750 (WebP, avec une version AVIF au même nom) */
+    cover: ProjectImage;
+  };
 }
 
 export interface ContactSubject {

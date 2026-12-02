@@ -1,22 +1,23 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, ExternalLink, Github, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/data/portfolio-data";
-import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
+import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 
-const statusColors: Record<string, string> = {
-  Actif:          "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-  Disponible:     "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
-  Déployé:        "bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400",
-  "En production":"bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+// Projets mis en avant sur l'accueil : leur version courte est dans le champ `featured` de portfolio-data.ts
+const FEATURED_PROJECT_IDS = ["navi", "kaizen-formations"];
+
+type FeaturedProject = (typeof projects)[number] & {
+  featured: NonNullable<(typeof projects)[number]["featured"]>;
 };
 
-const FEATURED_PROJECT_IDS = ["navi", "kaizen-formations"];
 const featuredProjects = FEATURED_PROJECT_IDS
   .map((id) => projects.find((p) => p.id === id))
-  .filter((p): p is (typeof projects)[number] => Boolean(p));
+  .filter((p): p is FeaturedProject => Boolean(p?.featured));
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectsSection() {
   return (
@@ -25,147 +26,134 @@ export function ProjectsSection() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.45, ease }}
       >
         <h2 id="projects-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
           Projets phares
         </h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-500">
-          Réalisations open-source et projets internes marquants
+        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          Deux réalisations en production, de l&apos;idée à la mise en ligne
         </p>
       </motion.div>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {featuredProjects.map((project, idx) => (
-          <motion.article
-            key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
-            aria-labelledby={`project-${project.id}`}
-            className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
-          >
-            {/* Header */}
-            <div className="flex items-start justify-between gap-3">
-              <h3 id={`project-${project.id}`} className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                {project.title}
-              </h3>
-              <div className="flex shrink-0 items-center gap-2">
-                {project.internal && (
-                  <span
-                    title="Outil interne, dépôt privé"
-                    className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-                  >
-                    <Lock size={10} aria-hidden="true" />
-                    Interne
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {featuredProjects.map((project, idx) => {
+          const { featured } = project;
+          // Liens vers les sites en ligne, nommés en toutes lettres
+          const liveLinks = project.variants?.length
+            ? project.variants
+                .filter((v) => v.liveUrl)
+                .map((v) => ({ label: `Site ${v.label}`, url: v.liveUrl as string }))
+            : project.liveUrl
+              ? [{ label: "Site en ligne", url: project.liveUrl }]
+              : [];
+
+          return (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, ease, delay: idx * 0.08 }}
+              aria-labelledby={`project-${project.id}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              {/* Couverture décorative (le titre et le bouton portent le lien accessible).
+                  AVIF avec repli WebP : fichiers statiques, voir project-gallery.tsx */}
+              <Link
+                href={`/projects/${project.id}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800"
+              >
+                <picture>
+                  <source srcSet={featured.cover.src.replace(/\.webp$/, ".avif")} type="image/avif" />
+                  <img
+                    src={featured.cover.src}
+                    alt=""
+                    width={featured.cover.width}
+                    height={featured.cover.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                  />
+                </picture>
+              </Link>
+
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  {project.year} · {project.role}
+                </p>
+                <h3 id={`project-${project.id}`} className="mt-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                  {project.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{featured.pitch}</p>
+
+                {/* Chiffre clé */}
+                <p className="mt-5 flex items-baseline gap-2">
+                  <span className="shrink-0 whitespace-nowrap text-2xl font-bold tracking-tight text-emerald-700 dark:text-emerald-400">
+                    {featured.metric.value}
                   </span>
-                )}
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                    statusColors[project.status] ??
-                    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  }`}
-                >
-                  {project.status}
-                </span>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
-              </div>
-            </div>
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400">{featured.metric.label}</span>
+                </p>
 
-            {/* Role */}
-            <p className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-500">{project.role}</p>
+                <ul className="mt-4 space-y-2" aria-label="Points clés">
+                  {featured.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
 
-            {/* Description */}
-            <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
+                <div className="flex-1" />
 
-            {/* Highlights */}
-            {project.highlights && project.highlights.length > 0 && (
-              <ul className="mt-4 space-y-1.5" aria-label="Points clés">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                    <CheckCircle2
-                      size={14}
-                      className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400"
-                      aria-hidden="true"
-                    />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {/* Spacer */}
-            <div className="flex-1" />
-
-            {/* Technologies */}
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  title={tech}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
-                >
-                  {hasTechIcon(tech) && <TechIcon name={tech} size={12} />}
-                  <TechLabel name={tech} />
-                </span>
-              ))}
-            </div>
-
-            {/* Links */}
-            <div className="mt-4 flex flex-wrap gap-3">
-              {project.variants && project.variants.length > 0 ? (
-                project.variants.map((variant) => (
-                  <a
-                    key={variant.label}
-                    href={variant.liveUrl || variant.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Voir la version ${variant.label} de ${project.title}`}
-                    title={variant.label}
-                    className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
-                  >
-                    {variant.liveUrl ? <ExternalLink size={14} aria-hidden="true" /> : <Github size={14} aria-hidden="true" />}
-                    <TechIcon name={variant.label} size={14} />
-                  </a>
-                ))
-              ) : (
-                <>
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Code source de ${project.title} sur GitHub`}
-                      className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies principales">
+                  {featured.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
                     >
-                      <Github size={14} aria-hidden="true" />
-                      Code source
-                    </a>
-                  ) : null}
-                  {project.liveUrl ? (
+                      {hasTechIcon(tech) && <TechIcon name={tech} size={12} />}
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                  >
+                    Voir le projet
+                    <span className="sr-only"> {project.title}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                  {liveLinks.map((link) => (
                     <a
-                      href={project.liveUrl}
+                      key={link.url}
+                      href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Démo : ${project.title}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-emerald-800"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 underline-offset-4 transition hover:text-emerald-700 hover:underline dark:text-zinc-400 dark:hover:text-emerald-400"
                     >
                       <ExternalLink size={14} aria-hidden="true" />
-                      Démo
+                      {link.label}
+                      <span className="sr-only"> (nouvel onglet)</span>
                     </a>
-                  ) : null}
-                </>
-              )}
-            </div>
-          </motion.article>
-        ))}
+                  ))}
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
 
       <div className="mt-8 flex justify-center">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400"
         >
           Voir tous les projets
           <ArrowRight size={14} aria-hidden="true" />
