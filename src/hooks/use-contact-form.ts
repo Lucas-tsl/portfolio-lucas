@@ -45,7 +45,7 @@ export function useContactForm(): ContactFormState {
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
   // Heure d'affichage du formulaire : un envoi quasi instantané trahit un robot
   const mountedAtRef = useRef(0);
-  // Formation d'origine (lien « Demander un devis » de /formations), transmise à la notification
+  // Formation d'origine (lien « Demander cette formation » de /formations), transmise à la notification
   const formationRef = useRef("");
 
   useEffect(() => {

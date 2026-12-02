@@ -24,7 +24,7 @@ export default function MentionsLegalesPage() {
             Email : <a href="mailto:contact@lucas-troteseil.fr" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">contact@lucas-troteseil.fr</a>
           </p>
           <p className="mt-3 text-xs text-zinc-500">
-            Ce site est un portfolio personnel. Lucas Troteseil n&apos;est pas assujetti à la TVA au titre de cette activité de présentation.
+            Ce site est un portfolio personnel. Les formations qui y sont présentées sont proposées gratuitement, à titre bénévole : aucune activité commerciale n&apos;est exercée sur ce site.
           </p>
         </section>
 

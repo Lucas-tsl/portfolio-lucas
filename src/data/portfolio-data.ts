@@ -594,7 +594,7 @@ export const portfolioData = {
     {
       value: "formation",
       label: "Formation",
-      description: "Demande de devis ou d'information sur une formation (WordPress, SEO, IA)",
+      description: "Demande d'information ou d'inscription à une formation gratuite (WordPress, SEO, IA)",
       skills: [],
     },
     {
