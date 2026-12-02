@@ -46,7 +46,7 @@ const BLOG_COMMANDS: CommandItem[] = [
   },
   {
     id: "blog-core-web-vitals-guide",
-    label: "Core Web Vitals e-commerce : 250 fiches produits",
+    label: "Core Web Vitals e-commerce : 400 fiches produits",
     description: "SEO / Performance",
     href: "/blog/core-web-vitals-guide",
     icon: <Newspaper size={15} />,

@@ -17,7 +17,7 @@ Voici un bilan honnête après plus d'un an d'usage intensif, entre mes projets 
 
 Je ne suis pas fan des regex. Je les lis, je comprends ce qu'elles font, mais les écrire de mémoire est lent et source d'erreurs. Copilot les génère en contexte, et ChatGPT les explique si le résultat est opaque.
 
-Exemple concret : nettoyer 250 fiches produits exportées d'un ERP avec des formats d'unités incohérents (`"500 ml"`, `"500ml"`, `"0.5 L"`). Une regex + une fonction de normalisation écrites en 3 minutes au lieu de 20.
+Exemple concret : nettoyer 400 fiches produits exportées d'un ERP avec des formats d'unités incohérents (`"500 ml"`, `"500ml"`, `"0.5 L"`). Une regex + une fonction de normalisation écrites en 3 minutes au lieu de 20.
 
 ### Générer les boilerplates de composants React
 
