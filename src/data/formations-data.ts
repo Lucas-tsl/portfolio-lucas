@@ -170,7 +170,7 @@ export const TRAINER = {
   ],
   highlights: [
     "Plus de 2 ans sur des sites e-commerce en production",
-    "Plus de 250 fiches produits optimisées pour Google",
+    "Plus de 400 fiches produits optimisées pour Google",
     "3 extensions publiées sur WordPress.org",
     "Master Data & IA en cours",
   ],

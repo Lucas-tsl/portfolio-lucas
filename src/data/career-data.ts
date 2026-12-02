@@ -17,7 +17,7 @@ export const noviRoles = [
     description:
       "Je soutiens des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden dans le développement, l'optimisation et le positionnement stratégique de leurs plateformes digitales.",
     missions: [
-      "SEO technique : structure, balisage, maillage, sitemap, robots.txt, optimisation de +250 fiches produits",
+      "SEO technique : structure, balisage, maillage, sitemap, robots.txt, optimisation de +400 fiches produits",
       "Core Web Vitals : lazy loading, compression JS/CSS, images — conformité WCAG/ARIA",
       "Écosystème Google : Search Console, PageSpeed Insights, Merchant Center, Analytics, Tag Manager",
       "Automatisation & IA : ChatGPT & GitHub Copilot pour les workflows de développement, intégration LLMs",
