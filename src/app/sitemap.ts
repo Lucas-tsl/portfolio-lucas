@@ -4,37 +4,51 @@ import { readContentDirectory } from "@/lib/content";
 import { projects } from "@/data/portfolio-data";
 import { BASE_URL } from "@/lib/site";
 
+// Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
+// À mettre à jour quand le contenu visible d'une page change vraiment (pas pour un correctif technique) :
+// Google ignore les lastmod qui changent à chaque visite, mais exploite ceux qui sont fiables.
+const PAGE_UPDATED = {
+  home: "2026-12-02",
+  about: "2026-12-02",
+  projects: "2026-11-24", // liste des projets ET pages détail
+  formations: "2026-12-02",
+  cv: "2026-12-02",
+  accessibilite: "2026-11-19",
+  mentionsLegales: "2026-12-02",
+  confidentialite: "2026-12-01",
+} as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const blogDir = path.join(process.cwd(), "content/blog");
+  const posts = readContentDirectory(blogDir)
+    .map((post) => ({ slug: post.slug, date: String(post.frontmatter.publishedAt || "") }))
+    .filter((post) => post.date);
+
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "yearly",
+    priority: 0.7,
+  }));
+
+  // La page /blog change quand un article est publié : date du plus récent
+  const latestPost = posts.map((post) => post.date).sort().at(-1) ?? PAGE_UPDATED.home;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL,                                lastModified: now, changeFrequency: "weekly",  priority: 1.0 },
-    { url: `${BASE_URL}/about`,                     lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/projects`,                  lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/formations`,                lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/cv`,                        lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/blog`,                      lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${BASE_URL}/accessibilite`,             lastModified: now, changeFrequency: "yearly",  priority: 0.3 },
-    { url: `${BASE_URL}/mentions-legales`,          lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
-    { url: `${BASE_URL}/politique-confidentialite`, lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
+    { url: BASE_URL,                                lastModified: new Date(PAGE_UPDATED.home),            changeFrequency: "monthly", priority: 1.0 },
+    { url: `${BASE_URL}/about`,                     lastModified: new Date(PAGE_UPDATED.about),           changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/projects`,                  lastModified: new Date(PAGE_UPDATED.projects),        changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/formations`,                lastModified: new Date(PAGE_UPDATED.formations),      changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/cv`,                        lastModified: new Date(PAGE_UPDATED.cv),              changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/blog`,                      lastModified: new Date(latestPost),                   changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/accessibilite`,             lastModified: new Date(PAGE_UPDATED.accessibilite),   changeFrequency: "yearly",  priority: 0.3 },
+    { url: `${BASE_URL}/mentions-legales`,          lastModified: new Date(PAGE_UPDATED.mentionsLegales), changeFrequency: "yearly",  priority: 0.2 },
+    { url: `${BASE_URL}/politique-confidentialite`, lastModified: new Date(PAGE_UPDATED.confidentialite), changeFrequency: "yearly",  priority: 0.2 },
   ];
-
-  const blogDir = path.join(process.cwd(), "content/blog");
-  const blogRoutes: MetadataRoute.Sitemap = readContentDirectory(blogDir).map((post) => {
-    const dateStr = String(post.frontmatter.publishedAt || "");
-    const lastModified = dateStr ? new Date(dateStr) : now;
-    return {
-      url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    };
-  });
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${BASE_URL}/projects/${p.id}`,
-    lastModified: now,
+    lastModified: new Date(PAGE_UPDATED.projects),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
