@@ -79,8 +79,8 @@ export default function Home() {
           <HeroSection />
           <StatsSection />
           <AboutSection />
-          <SkillsSection />
           <ProjectsSection />
+          <SkillsSection />
           <ContentHubSection />
           <FaqSection />
           <ContactSection />

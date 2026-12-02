@@ -210,6 +210,23 @@ export const portfolioData = {
           liveUrl: "https://www.physiomins.com/",
         },
       ],
+      featured: {
+        pitch:
+          "Les boutiques empilaient une extension par besoin (cookies, accessibilité, panier, vidéos). Navi les réunit dans un seul bouton léger, sur WordPress comme sur PrestaShop.",
+        metric: { value: "4 en 1", label: "modules réunis dans un seul bouton" },
+        points: [
+          "Bandeau cookies conforme RGPD et Google Consent Mode V2",
+          "Vidéos façon Stories Instagram sur les fiches produit",
+          "En production sur Les Senteurs Gourmandes et Physiomins",
+        ],
+        stack: ["WordPress", "PrestaShop", "PHP", "JavaScript"],
+        cover: {
+          src: "/images/projects/navi/cover.webp",
+          alt: "Trois modules de Navi : préférences cookies, vidéo façon Stories sur une fiche produit et panneau d'accessibilité",
+          width: 1200,
+          height: 750,
+        },
+      },
       highlights: [
         "Bouton flottant unique à 3 états, architecture à registre de modules découplés du noyau",
         "Bannière RGPD + Google Consent Mode V2, logo auto-détecté depuis l'identité du site",
@@ -510,6 +527,23 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/Lucas-tsl/kaizen-website",
       liveUrl: "https://www.kaizen-formations.fr/",
+      featured: {
+        pitch:
+          "Un site crédible pour un organisme de formation certifié Qualiopi en santé mentale, conçu pour être trouvé sur Google dès son lancement.",
+        metric: { value: "≥ 95", label: "score Lighthouse en production" },
+        points: [
+          "Catalogue de 7 formations avec une page détaillée pour chacune",
+          "Avis Google affichés en temps réel et formulaire de contact par email",
+          "Accessible au clavier et aux lecteurs d'écran (WCAG 2.1 AA)",
+        ],
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
+        cover: {
+          src: "/images/projects/kaizen-formations/home.webp",
+          alt: "Page d'accueil du site Kaizen Formations : Anne Viau, psychologue clinicienne et formatrice en santé mentale",
+          width: 1200,
+          height: 750,
+        },
+      },
       highlights: [
         "Catalogue de 7 formations avec pages détaillées, filtres et schémas JSON-LD Course",
         "Intégration Google Places API pour les avis en temps réel et Resend pour les emails",
@@ -617,6 +651,35 @@ export const technologyItems = portfolioData.skills;
 export const skillGroups = portfolioData.skills;
 export const projects = portfolioData.projects;
 export const contactSubjects = portfolioData.contactSubjects;
+
+// Bloc « Compétences » de l'accueil : 3 groupes, chacun appuyé sur une preuve concrète plutôt qu'un pourcentage.
+// (Le détail complet par domaine reste dans skillGroups, utilisé par /about et /cv.)
+export const homeSkills = [
+  {
+    id: "quotidien",
+    label: "Au quotidien",
+    title: "WordPress, e-commerce & SEO",
+    proof: "4 boutiques en ligne gérées chez Groupe NOVI et plus de 400 fiches produits optimisées pour Google.",
+    items: ["WordPress", "WooCommerce", "PrestaShop", "SEO technique", "Google Search Console", "Google Analytics 4"],
+  },
+  {
+    id: "developpement",
+    label: "Je développe",
+    title: "Sites et extensions sur mesure",
+    proof: "3 extensions publiées sur WordPress.org, le site de Kaizen Formations et ce portfolio.",
+    items: ["Next.js", "TypeScript", "React", "PHP", "Tailwind CSS", "MySQL"],
+  },
+  {
+    id: "data-ia",
+    label: "J'approfondis",
+    title: "Data & IA appliquée",
+    proof: "Master Data & IA en cours à Nexa Digital School et automatisations avec l'IA chez Groupe NOVI.",
+    items: ["ChatGPT", "Claude", "Prompt Engineering", "Automatisation de workflows", "Python"],
+  },
+];
+
+export const homeSkillsExtra =
+  "Gestion de projet Agile, rédaction de spécifications, reporting, GitHub Projects, Notion et Figma.";
 
 export const metrics = [
   { value: `${projects.length}`, label: "Projets déployés",      sublabel: "open-source & client" },
