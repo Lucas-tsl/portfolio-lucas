@@ -62,8 +62,7 @@ export default async function ProjectDetailPage({
   const prev = idx > 0 ? projects[idx - 1] : null;
   const next = idx < projects.length - 1 ? projects[idx + 1] : null;
   const otherProjects = projects.filter((_, i) => i !== idx).slice(0, 3);
-  const hasVariants = Boolean(project.variants && project.variants.length > 0);
-
+  
   const softwareAppLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -126,21 +125,92 @@ export default async function ProjectDetailPage({
         <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
+        <ProjectActions project={project} />
       </header>
 
+      {/* Gallery */}
+      {project.images && project.images.length > 0 ? (
+        <section className="mb-12" aria-labelledby="gallery-heading">
+          <h2
+            id="gallery-heading"
+            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          >
+            Captures d&apos;écran
+          </h2>
+          <ProjectGallery images={project.images} />
+        </section>
+      ) : project.featured ? (
+        <figure className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <picture>
+            <source srcSet={project.featured.cover.src.replace(/\.webp$/, ".avif")} type="image/avif" />
+            <img
+              src={project.featured.cover.src}
+              alt={project.featured.cover.alt}
+              width={project.featured.cover.width}
+              height={project.featured.cover.height}
+              className="w-full"
+            />
+          </picture>
+        </figure>
+      ) : null}
+
+      {/* Le défi → le résultat */}
+      {(project.challenge || project.result) && (
+        <div className="mb-12 grid gap-4 md:grid-cols-2">
       {/* Challenge */}
-      {project.challenge && (
-        <section className="mb-12" aria-labelledby="challenge-heading">
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <h2
-              id="challenge-heading"
-              className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-            >
-              <Lightbulb size={13} aria-hidden="true" />
-              Le défi
-            </h2>
-            <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
-          </div>
+        {project.challenge && (
+          <section aria-labelledby="challenge-heading" className="h-full">
+            <div className="h-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <h2
+                id="challenge-heading"
+                className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+              >
+                <Lightbulb size={13} aria-hidden="true" />
+                Le défi
+              </h2>
+              <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
+            </div>
+          </section>
+        )}
+      {/* Result */}
+        {project.result && (
+          <section aria-labelledby="result-heading" className="h-full">
+            <div className="h-full rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10">
+              <h2
+                id="result-heading"
+                className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-500"
+              >
+                <TrendingUp size={13} aria-hidden="true" />
+                Le résultat
+              </h2>
+              <p className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
+            </div>
+          </section>
+        )}
+        </div>
+      )}
+
+      {/* Highlights */}
+      {project.highlights.length > 0 && (
+        <section className="mb-12" aria-labelledby="highlights-heading">
+          <h2
+            id="highlights-heading"
+            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          >
+            Points clés
+          </h2>
+          <ul className="space-y-4">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-3 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+                <CheckCircle2
+                  size={17}
+                  className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400"
+                  aria-hidden="true"
+                />
+                {h}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -170,30 +240,6 @@ export default async function ProjectDetailPage({
         </section>
       )}
 
-      {/* Highlights */}
-      {project.highlights.length > 0 && (
-        <section className="mb-12" aria-labelledby="highlights-heading">
-          <h2
-            id="highlights-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-          >
-            Points clés
-          </h2>
-          <ul className="space-y-4">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
-                <CheckCircle2
-                  size={17}
-                  className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400"
-                  aria-hidden="true"
-                />
-                {h}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {/* Stack */}
       <section className="mb-12" aria-labelledby="stack-heading">
         <h2
@@ -215,169 +261,6 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      {/* Gallery */}
-      {project.images && project.images.length > 0 && (
-        <section className="mb-12" aria-labelledby="gallery-heading">
-          <h2
-            id="gallery-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-          >
-            Captures d&apos;écran
-          </h2>
-          <ProjectGallery images={project.images} />
-        </section>
-      )}
-
-      {/* Result */}
-      {project.result && (
-        <section className="mb-12" aria-labelledby="result-heading">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10">
-            <h2
-              id="result-heading"
-              className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-500"
-            >
-              <TrendingUp size={13} aria-hidden="true" />
-              Résultat
-            </h2>
-            <p className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
-          </div>
-        </section>
-      )}
-
-      {/* Actions — mobile only (desktop has floating bar) */}
-      {hasVariants ? (
-        <div className="md:hidden flex flex-col gap-5 border-t border-zinc-100 pt-8 dark:border-zinc-800 mb-16">
-          {project.variants!.map((variant) => (
-            <div key={variant.label} className="flex flex-col gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                <TechIcon name={variant.label} size={13} />
-                {variant.label}
-              </span>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href={variant.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Code source : ${project.title}, version ${variant.label}, sur GitHub`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3.5 py-1.5 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
-                >
-                  <Github size={13} aria-hidden="true" />
-                  Code source
-                </a>
-                {variant.liveUrl && (
-                  <a
-                    href={variant.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Voir en ligne : ${project.title}, version ${variant.label}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-800 dark:hover:bg-emerald-500"
-                  >
-                    <ExternalLink size={13} aria-hidden="true" />
-                    Voir en ligne
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        (project.githubUrl || project.liveUrl) && (
-          <div className="md:hidden flex flex-wrap gap-2 border-t border-zinc-100 pt-8 dark:border-zinc-800 mb-16">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Code source : ${project.title} sur GitHub`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3.5 py-1.5 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
-              >
-                <Github size={13} aria-hidden="true" />
-                Code source
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Voir en ligne : ${project.title}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-800 dark:hover:bg-emerald-500"
-              >
-                <ExternalLink size={13} aria-hidden="true" />
-                Voir en ligne
-              </a>
-            )}
-          </div>
-        )
-      )}
-
-      {/* Floating action bar — desktop only */}
-      {hasVariants ? (
-        <div className="fixed bottom-20 right-6 z-40 hidden md:flex flex-col items-end gap-2">
-          {project.variants!.map((variant) => (
-            <div key={variant.label} className="flex flex-row items-center gap-2">
-              <span
-                title={variant.label}
-                aria-label={variant.label}
-                className="inline-flex items-center rounded-full bg-white/90 p-2.5 shadow-lg backdrop-blur dark:bg-zinc-900/90"
-              >
-                <TechIcon name={variant.label} size={20} />
-              </span>
-              {variant.liveUrl && (
-                <a
-                  href={variant.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Voir en ligne : ${project.title}, version ${variant.label}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-800 hover:-translate-y-0.5 hover:shadow-xl dark:hover:bg-emerald-500"
-                >
-                  <ExternalLink size={14} aria-hidden="true" />
-                  Voir en ligne
-                </a>
-              )}
-              <a
-                href={variant.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Code source : ${project.title}, version ${variant.label}, sur GitHub`}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white/90 px-4 py-2.5 text-sm font-medium text-zinc-800 shadow-lg backdrop-blur transition hover:bg-zinc-50 hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:bg-zinc-800"
-              >
-                <Github size={14} aria-hidden="true" />
-                Code source
-              </a>
-            </div>
-          ))}
-        </div>
-      ) : (
-        (project.githubUrl || project.liveUrl) && (
-          <div className="fixed bottom-20 right-6 z-40 hidden md:flex flex-row gap-2">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Voir en ligne : ${project.title}`}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-800 hover:-translate-y-0.5 hover:shadow-xl dark:hover:bg-emerald-500"
-              >
-                <ExternalLink size={14} aria-hidden="true" />
-                Voir en ligne
-              </a>
-            )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Code source : ${project.title} sur GitHub`}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white/90 px-4 py-2.5 text-sm font-medium text-zinc-800 shadow-lg backdrop-blur transition hover:bg-zinc-50 hover:-translate-y-0.5 hover:shadow-xl dark:border-zinc-700 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:bg-zinc-800"
-              >
-                <Github size={14} aria-hidden="true" />
-                Code source
-              </a>
-            )}
-          </div>
-        )
-      )}
 
       {/* Prev / Next */}
       {(prev || next) && (
@@ -450,5 +333,56 @@ export default async function ProjectDetailPage({
         </section>
       )}
     </main>
+  );
+}
+
+/** Liens « Voir en ligne » / « Code source », affichés sous l'en-tête (une ligne par version s'il y en a plusieurs) */
+function ProjectActions({ project }: { project: Project }) {
+  const groups = project.variants?.length
+    ? project.variants.map((v) => ({ label: v.label as string | null, liveUrl: v.liveUrl, githubUrl: v.githubUrl }))
+    : [{ label: null, liveUrl: project.liveUrl, githubUrl: project.githubUrl }];
+  const visible = groups.filter((g) => g.liveUrl || g.githubUrl);
+  if (project.internal || visible.length === 0) return null;
+
+  return (
+    <div className="mt-6 space-y-3">
+      {visible.map((g) => {
+        const suffix = g.label ? `, version ${g.label}` : "";
+        return (
+          <div key={g.label ?? "main"} className="flex flex-wrap items-center gap-2">
+            {g.label && (
+              <span className="inline-flex w-full items-center gap-1.5 text-sm font-medium text-zinc-700 sm:w-28 dark:text-zinc-300">
+                <TechIcon name={g.label} size={14} />
+                {g.label}
+              </span>
+            )}
+            {g.liveUrl && (
+              <a
+                href={g.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Voir en ligne : ${project.title}${suffix} (nouvel onglet)`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800"
+              >
+                <ExternalLink size={14} aria-hidden="true" />
+                Voir en ligne
+              </a>
+            )}
+            {g.githubUrl && (
+              <a
+                href={g.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Code source : ${project.title}${suffix}, sur GitHub (nouvel onglet)`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              >
+                <Github size={14} aria-hidden="true" />
+                Code source
+              </a>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
