@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Bot, GraduationCap, Languages, Mountain, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Mountain, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
 import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
@@ -244,7 +244,7 @@ function FormationPanel() {
 
 export function AboutContent() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16">
+    <main className="mx-auto w-full container-site px-6 py-16">
 
       {/* En-tête */}
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
@@ -254,8 +254,9 @@ export function AboutContent() {
         À propos de moi
       </h1>
 
-      {/* Intro */}
-      <div className="mt-8 space-y-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+      {/* Intro (colonne de lecture) + carte « En bref » sur grand écran */}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12 2xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
         <p>
           Je m&apos;appelle{" "}
           <strong className="text-zinc-900 dark:text-zinc-100">Lucas Troteseil</strong>, je suis{" "}
@@ -281,13 +282,55 @@ export function AboutContent() {
         </p>
       </div>
 
+      <aside aria-label="En bref" className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">En bref</p>
+        <ul className="mt-4 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+          <li className="flex items-start gap-2.5">
+            <MapPin size={16} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            {profile.location} · hybride ou à distance
+          </li>
+          <li className="flex items-start gap-2.5">
+            <GraduationCap size={16} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            Master Data &amp; IA en alternance
+          </li>
+          {profile.available && (
+            <li className="flex items-start gap-2.5">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>
+                <span className="font-medium text-zinc-900 dark:text-zinc-100">Disponible pour des projets</span>
+                {profile.availabilityNote && (
+                  <span className="mt-0.5 block text-xs leading-5 text-zinc-500 dark:text-zinc-400">{profile.availabilityNote}</span>
+                )}
+              </span>
+            </li>
+          )}
+        </ul>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+          >
+            <Mail size={14} aria-hidden="true" />
+            Me contacter
+          </Link>
+          <Link
+            href="/cv"
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          >
+            <Download size={14} aria-hidden="true" />
+            Mon CV
+          </Link>
+        </div>
+      </aside>
+      </div>
+
       {/* Activités actuelles */}
       <section className="mt-14" aria-labelledby="activities-heading">
         <h2 id="activities-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           En ce moment
         </h2>
         <p className="mt-2 text-sm text-zinc-500">Ce sur quoi je travaille actuellement</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {currentActivities.map(({ icon: Icon, title, description, href }) => (
             <div
               key={title}
@@ -314,26 +357,28 @@ export function AboutContent() {
       </section>
 
       {/* ── Section à onglets ─────────────────────────────── */}
-      <section className="mt-14" aria-labelledby="experience-heading">
+      <div className="mt-14 grid gap-14 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:gap-12">
+      <section aria-labelledby="experience-heading">
         <h2 id="experience-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Expérience professionnelle
         </h2>
         <ExperiencePanel />
       </section>
 
-      <section className="mt-14" aria-labelledby="formation-heading">
+      <section aria-labelledby="formation-heading">
         <h2 id="formation-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Formation
         </h2>
         <FormationPanel />
       </section>
+      </div>
 
       {/* Certifications */}
       <section className="mt-14" aria-labelledby="certs-heading">
         <h2 id="certs-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Certifications & veille
         </h2>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {certifications.map((cert) => (
             <div
               key={cert.label}
@@ -354,7 +399,7 @@ export function AboutContent() {
         <h2 id="skills-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Compétences clés
         </h2>
-        <div className="mt-6 space-y-4">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {homeSkills.map((group) => (
             <div
               key={group.id}
