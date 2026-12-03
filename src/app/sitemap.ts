@@ -8,7 +8,7 @@ import { BASE_URL } from "@/lib/site";
 // À mettre à jour quand le contenu visible d'une page change vraiment (pas pour un correctif technique) :
 // Google ignore les lastmod qui changent à chaque visite, mais exploite ceux qui sont fiables.
 const PAGE_UPDATED = {
-  home: "2026-12-02",
+  home: "2026-12-03",
   about: "2026-12-02",
   projects: "2026-11-24", // liste des projets ET pages détail
   formations: "2026-12-02",
