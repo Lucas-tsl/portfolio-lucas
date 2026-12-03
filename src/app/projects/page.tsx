@@ -17,8 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  // Page de grille : plus large que les pages de lecture (max-w-6xl), pour profiter des grands écrans
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-6 py-14">
+    <main id="main" className="mx-auto w-full max-w-6xl px-6 py-14 lg:max-w-7xl lg:px-8 2xl:max-w-[1600px]">
       <header className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">
           Projets

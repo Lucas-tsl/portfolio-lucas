@@ -409,7 +409,7 @@ export function ProjectsBrowser() {
                   </h2>
                   <span className="text-sm text-zinc-500 dark:text-zinc-400">{c.description}</span>
                 </div>
-                <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
                   <AnimatePresence mode="popLayout">
                     {items.map((project, idx) => (
                       <ProjectCard key={project.id} project={project} index={idx} />
