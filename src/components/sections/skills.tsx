@@ -15,7 +15,7 @@ const ACCENT: Record<string, string> = {
 
 export function SkillsSection() {
   return (
-    <section aria-labelledby="skills-heading" className="mx-auto w-full max-w-6xl px-6 py-14">
+    <section aria-labelledby="skills-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

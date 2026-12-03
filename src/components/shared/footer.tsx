@@ -11,7 +11,7 @@ const legalLinks = [
 export function Footer() {
   return (
     <footer className="border-t border-zinc-200 dark:border-zinc-800">
-      <div className="mx-auto w-full max-w-6xl px-6 py-8">
+      <div className="mx-auto w-full container-site px-6 py-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{profile.name}</p>

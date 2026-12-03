@@ -19,7 +19,7 @@ const spaces = [
 
 export function ContentHubSection() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 py-14">
+    <section className="mx-auto w-full container-site px-6 py-14">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
