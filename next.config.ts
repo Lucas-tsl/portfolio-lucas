@@ -42,6 +42,13 @@ const nextConfig: NextConfig = {
       source: "/(.*)",
       headers: securityHeaders,
     },
+    {
+      // Préproduction et adresses techniques (*.workers.dev, localhost) : jamais indexées par les moteurs,
+      // pour éviter le contenu en double avec le domaine officiel
+      source: "/(.*)",
+      missing: [{ type: "host", value: "(www\\.)?lucas-troteseil\\.fr" }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    },
   ],
   images: {
     remotePatterns: [
