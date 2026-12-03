@@ -88,7 +88,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       ]} />
 
       {/* Grand écran : infos de l'article à gauche, lecture au centre, sommaire à droite */}
-      <div className="mt-8 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)_14rem] xl:gap-12 2xl:grid-cols-[15rem_minmax(0,1fr)_16rem]">
+      <div className="mt-8 xl:grid xl:grid-cols-[11rem_minmax(0,1fr)_12rem] xl:gap-10 2xl:grid-cols-[15rem_minmax(0,1fr)_16rem] 2xl:gap-12">
         <aside aria-label="À propos de cet article" className="hidden xl:block">
           <div className="sticky top-24 space-y-6 text-sm">
             <Link

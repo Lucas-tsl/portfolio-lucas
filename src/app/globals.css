@@ -313,17 +313,24 @@ body {
 @media screen and (max-width: 400px) { #cv-sheet { zoom: 0.44; } }
 @media screen and (max-width: 360px) { #cv-sheet { zoom: 0.39; } }
 
-/* Conteneur des pages et sections « larges » (menu, pied de page, accueil, grilles) :
-   1152 px, puis 1280 px dès 1280 px d'écran, puis 1600 px dès 1536 px.
-   Les pages de lecture (À propos, articles, pages projet, pages légales) gardent leur largeur étroite. */
+/* Conteneur commun du site (menu, pied de page, accueil, projets, blog, articles, À propos, formations) :
+   1152 px max, puis 1280 px dès 1280 px d'écran, puis 1600 px dès 1536 px,
+   toujours avec une marge latérale minimale (2 rem, 3,5 rem puis 5 rem de chaque côté, + px-6).
+   Seules les pages projet et les pages légales restent en colonne étroite. */
 @utility container-site {
+  /* Largeur max par palier + marge latérale minimale qui grandit avec l'écran
+     (s'ajoute au px-6 des sections) : le contenu ne colle plus aux bords sur portable */
   width: 100%;
   margin-inline: auto;
   max-width: var(--container-6xl);
+  @media (min-width: 64rem) {
+    max-width: min(var(--container-6xl), calc(100% - 4rem));
+  }
   @media (min-width: 80rem) {
-    max-width: var(--container-7xl);
+    max-width: min(var(--container-7xl), calc(100% - 7rem));
   }
   @media (min-width: 96rem) {
-    max-width: 100rem;
+    max-width: min(100rem, calc(100% - 10rem));
   }
 }
+
