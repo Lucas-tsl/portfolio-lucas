@@ -28,6 +28,17 @@
   ],
   // Site servi uniquement par les domaines personnalisés (lucas-troteseil.fr, www) :
   // pas de copie du site (ni de /admin) sur une adresse *.workers.dev
+  // Préproduction (wrangler preview) : base D1 séparée et vide, pour ne jamais toucher aux vrais messages.
+  // Le binding WORKER_SELF_REFERENCE n'est pas repris (limite des Previews) : inutile ici, le cache passe par les assets statiques.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "portfolio-contact-preview",
+        "database_id": "04402b01-983f-4270-9c51-d45b4bb1d163"
+      }
+    ]
+  },
   "workers_dev": false,
   // Préproduction : chaque branche poussée (hors main) obtient une adresse de test *.workers.dev.
   // À garder à true : sinon un déploiement de production, avec workers_dev à false, redésactive ces adresses.
