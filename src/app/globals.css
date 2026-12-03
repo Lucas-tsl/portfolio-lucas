@@ -312,3 +312,18 @@ body {
 @media screen and (max-width: 460px) { #cv-sheet { zoom: 0.47; } }
 @media screen and (max-width: 400px) { #cv-sheet { zoom: 0.44; } }
 @media screen and (max-width: 360px) { #cv-sheet { zoom: 0.39; } }
+
+/* Conteneur des pages et sections « larges » (menu, pied de page, accueil, grilles) :
+   1152 px, puis 1280 px dès 1280 px d'écran, puis 1600 px dès 1536 px.
+   Les pages de lecture (À propos, articles, pages projet, pages légales) gardent leur largeur étroite. */
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  max-width: var(--container-6xl);
+  @media (min-width: 80rem) {
+    max-width: var(--container-7xl);
+  }
+  @media (min-width: 96rem) {
+    max-width: 100rem;
+  }
+}

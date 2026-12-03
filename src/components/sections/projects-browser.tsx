@@ -8,14 +8,15 @@ import { LazyMotion, m as motion, AnimatePresence } from "framer-motion";
 const loadLayoutFeatures = () => import("@/lib/motion-features-layout").then((mod) => mod.default);
 import { ArrowRight, CheckCircle2, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
-import type { Project, ProjectStatus } from "@/types/portfolio.types";
-import { TechIcon, hasTechIcon, getTechAbbrev, TechLabel } from "@/components/ui/tech-icon";
+import { PROJECT_CATEGORIES, PROJECT_CONTEXT_LABELS, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
+import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:          "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
   Disponible:     "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
   Déployé:        "bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400",
   "En production":"bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+  Archivé:         "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
 };
 
 const ALL = "Tout";
@@ -33,16 +34,15 @@ function SelectFilter({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-20 shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+    <label className="flex items-center gap-3">
+      <span className="w-24 shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
         {label}
       </span>
-      <div className="relative">
+      <div className="relative min-w-0 flex-1">
         <select
-          aria-label={`Filtrer par ${label}`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="appearance-none cursor-pointer rounded-xl border border-zinc-200 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-zinc-700 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:focus:border-emerald-600 dark:focus:ring-emerald-950"
+          className="w-full appearance-none cursor-pointer rounded-xl border border-zinc-200 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-zinc-700 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:focus:border-emerald-600 dark:focus:ring-emerald-950"
         >
           {options.map((opt) => (
             <option key={opt} value={opt}>{opt}</option>
@@ -53,6 +53,56 @@ function SelectFilter({
           className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
           aria-hidden="true"
         />
+      </div>
+    </label>
+  );
+}
+
+/* ── Bouton d'option (liste verticale sur desktop, pastille sur mobile) ── */
+function OptionButton({
+  active,
+  disabled,
+  onClick,
+  label,
+  description,
+  count,
+}: {
+  active: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  label: string;
+  description?: string;
+  count: number;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={active}
+      className={`flex shrink-0 items-center justify-between gap-3 rounded-full border px-3 py-1.5 text-left text-sm transition disabled:cursor-not-allowed disabled:opacity-40 lg:w-full lg:rounded-lg lg:border-transparent lg:py-2 ${
+        active
+          ? "border-emerald-500 bg-emerald-50 font-semibold text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 lg:border-transparent"
+          : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 lg:bg-transparent lg:dark:bg-transparent"
+      }`}
+    >
+      <span className="min-w-0">
+        <span className="block whitespace-nowrap lg:whitespace-normal">{label}</span>
+        {description && (
+          <span className="hidden text-xs font-normal text-zinc-500 dark:text-zinc-400 lg:block">{description}</span>
+        )}
+      </span>
+      <span className="shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">{count}</span>
+    </button>
+  );
+}
+
+function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div role="group" aria-label={title}>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{title}</p>
+      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
+        {children}
       </div>
     </div>
   );
@@ -70,38 +120,45 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       aria-labelledby={`project-${project.id}`}
       className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h2
-          id={`project-${project.id}`}
-          className="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+      <div className="flex flex-wrap items-center gap-2">
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+            project.context === "pro"
+              ? "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300"
+              : "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300"
+          }`}
         >
-          <Link
-            href={`/projects/${project.id}`}
-            className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-          >
-            {project.title}
-          </Link>
-        </h2>
-        <div className="flex shrink-0 items-center gap-2">
-          {project.internal && (
-            <span
-              title="Outil interne, dépôt privé"
-              className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-            >
-              <Lock size={10} aria-hidden="true" />
-              Interne
-            </span>
-          )}
+          {PROJECT_CONTEXT_LABELS[project.context]}
+        </span>
+        {project.internal && (
           <span
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              STATUS_COLORS[project.status] ?? "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-            }`}
+            title="Outil interne, dépôt privé"
+            className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
           >
-            {project.status}
+            <Lock size={10} aria-hidden="true" />
+            Interne
           </span>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
-        </div>
+        )}
+        <span
+          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+            STATUS_COLORS[project.status] ?? "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+          }`}
+        >
+          {project.status}
+        </span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
       </div>
+      <h3
+        id={`project-${project.id}`}
+        className="mt-3 text-base font-semibold text-zinc-900 dark:text-zinc-100"
+      >
+        <Link
+          href={`/projects/${project.id}`}
+          className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+        >
+          {project.title}
+        </Link>
+      </h3>
 
       <p className="mt-1 text-xs font-medium text-zinc-500">{project.role}</p>
       <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
@@ -144,12 +201,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={variant.liveUrl || variant.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Voir la version ${variant.label} de ${project.title}`}
-              title={variant.label}
+              aria-label={`Voir la version ${variant.label} de ${project.title} (nouvel onglet)`}
               className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
             >
               {variant.liveUrl ? <ExternalLink size={14} aria-hidden="true" /> : <Github size={14} aria-hidden="true" />}
               <TechIcon name={variant.label} size={14} />
+              {variant.liveUrl ? `Site ${variant.label}` : variant.label}
             </a>
           ))
         ) : (
@@ -171,11 +228,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Voir en ligne : ${project.title}`}
+                aria-label={`${project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"} : ${project.title}`}
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                Voir en ligne
+                {project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}
               </a>
             )}
           </>
@@ -196,15 +253,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 /* ── Main browser ────────────────────────────────────────────────── */
 export function ProjectsBrowser() {
   const [search, setSearch] = useState("");
+  const [activeContext, setActiveContext] = useState<ProjectContext | typeof ALL>(ALL);
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
   const [activeYear, setActiveYear] = useState<string>(ALL);
   const [activeStatus, setActiveStatus] = useState<string>(ALL);
   const [activeTech, setActiveTech] = useState<string>(ALL);
-
-  const categories = useMemo(() => {
-    const unique = [...new Set(projects.map((p) => p.category))].sort();
-    return [ALL, ...unique];
-  }, []);
 
   const years = useMemo(() => {
     const unique = [...new Set(projects.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
@@ -216,161 +269,168 @@ export function ProjectsBrowser() {
     return [ALL, ...unique];
   }, []);
 
-  // Technologies sorted by frequency (most used first)
+  // Technologies triées par fréquence (les plus utilisées d'abord)
   const techs = useMemo(() => {
     const freq = new Map<string, number>();
     projects.forEach((p) => p.technologies.forEach((t) => freq.set(t, (freq.get(t) ?? 0) + 1)));
-    return [...freq.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+    return [ALL, ...[...freq.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
   }, []);
+
+  // Nombre de projets par catégorie, selon le type choisi (pro / perso)
+  const inContext = activeContext === ALL ? projects : projects.filter((p) => p.context === activeContext);
+  const categoryCount = (value: string) => inContext.filter((p) => p.category === value).length;
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
     return projects.filter((p) => {
       if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q) && !p.technologies.some((t) => t.toLowerCase().includes(q))) return false;
+      if (activeContext !== ALL && p.context !== activeContext) return false;
       if (activeCategory !== ALL && p.category !== activeCategory) return false;
       if (activeYear !== ALL && p.year !== activeYear) return false;
       if (activeStatus !== ALL && p.status !== activeStatus) return false;
       if (activeTech !== ALL && !p.technologies.includes(activeTech)) return false;
       return true;
     });
-  }, [search, activeCategory, activeYear, activeStatus, activeTech]);
+  }, [search, activeContext, activeCategory, activeYear, activeStatus, activeTech]);
 
-  const hasActiveFilters = search || activeCategory !== ALL || activeYear !== ALL || activeStatus !== ALL || activeTech !== ALL;
+  // Ordre de la grille : catégorie (ordre du filtre), puis année la plus récente
+  const sorted = useMemo(() => {
+    const order = new Map(PROJECT_CATEGORIES.map((c, i) => [c.value as string, i]));
+    return [...filtered].sort(
+      (a, b) => (order.get(a.category) ?? 99) - (order.get(b.category) ?? 99) || Number(b.year) - Number(a.year)
+    );
+  }, [filtered]);
+
+  const hasActiveFilters = search || activeContext !== ALL || activeCategory !== ALL || activeYear !== ALL || activeStatus !== ALL || activeTech !== ALL;
 
   function resetAll() {
     setSearch("");
+    setActiveContext(ALL);
     setActiveCategory(ALL);
     setActiveYear(ALL);
     setActiveStatus(ALL);
     setActiveTech(ALL);
   }
 
+  const activeCategoryLabel = PROJECT_CATEGORIES.find((c) => c.value === activeCategory)?.label;
+
   return (
     <LazyMotion features={loadLayoutFeatures}>
-    <div>
-      {/* Search */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          placeholder="Rechercher un projet, une techno…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-emerald-600 dark:focus:ring-emerald-950 placeholder:text-zinc-400"
-          aria-label="Rechercher un projet"
-        />
-      </div>
+    <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+      {/* ── Colonne de filtres (en haut sur mobile) ── */}
+      <aside aria-label="Filtrer les projets" className="mb-8 lg:mb-0">
+        <div className="space-y-6 lg:sticky lg:top-24">
+          <div className="relative">
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              placeholder="Rechercher un projet, une techno…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-emerald-600 dark:focus:ring-emerald-950 placeholder:text-zinc-400"
+              aria-label="Rechercher un projet"
+            />
+          </div>
 
-      {/* Tech filter chips */}
-      <div
-        role="group"
-        aria-label="Filtrer par technologie"
-        className="mt-4 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <button
-          onClick={() => setActiveTech(ALL)}
-          aria-pressed={activeTech === ALL}
-          className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
-            activeTech === ALL
-              ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
-              : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200"
-          }`}
-        >
-          Tout
-        </button>
-        {techs.map((tech) => {
-          const active = activeTech === tech;
-          return (
+          <FilterGroup title="Type">
+            <OptionButton active={activeContext === ALL} onClick={() => setActiveContext(ALL)} label="Tous les projets" count={projects.length} />
+            {(["pro", "perso"] as const).map((value) => (
+              <OptionButton
+                key={value}
+                active={activeContext === value}
+                onClick={() => setActiveContext(activeContext === value ? ALL : value)}
+                label={`${PROJECT_CONTEXT_LABELS[value]}s`}
+                count={projects.filter((p) => p.context === value).length}
+              />
+            ))}
+          </FilterGroup>
+
+          <FilterGroup title="Catégorie">
+            <OptionButton active={activeCategory === ALL} onClick={() => setActiveCategory(ALL)} label="Toutes" count={inContext.length} />
+            {PROJECT_CATEGORIES.map((c) => {
+              const count = categoryCount(c.value);
+              return (
+                <OptionButton
+                  key={c.value}
+                  active={activeCategory === c.value}
+                  disabled={count === 0 && activeCategory !== c.value}
+                  onClick={() => setActiveCategory(activeCategory === c.value ? ALL : c.value)}
+                  label={c.label}
+                  description={c.description}
+                  count={count}
+                />
+              );
+            })}
+          </FilterGroup>
+
+          <div className="space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <SelectFilter label="Technologie" options={techs} value={activeTech} onChange={setActiveTech} />
+            <SelectFilter label="Année" options={years} value={activeYear} onChange={setActiveYear} />
+            <SelectFilter label="Statut" options={statuses} value={activeStatus} onChange={setActiveStatus} />
+          </div>
+        </div>
+      </aside>
+
+      {/* ── Résultats ── */}
+      <div>
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400" aria-live="polite">
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              {sorted.length} projet{sorted.length > 1 ? "s" : ""}
+            </span>
+            {activeCategoryLabel ? ` · ${activeCategoryLabel}` : ""}
+            {activeContext !== ALL ? ` · ${PROJECT_CONTEXT_LABELS[activeContext]}s` : ""}
+          </p>
+          {hasActiveFilters && (
             <button
-              key={tech}
-              onClick={() => setActiveTech(active ? ALL : tech)}
-              aria-pressed={active}
-              title={tech}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
-                active
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200"
-              }`}
+              onClick={resetAll}
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
             >
-              {hasTechIcon(tech) && <TechIcon name={tech} size={12} />}
-              <span aria-hidden="true">{getTechAbbrev(tech)}</span>
-              <span className="sr-only">{tech}</span>
+              <X size={13} aria-hidden="true" />
+              Réinitialiser les filtres
             </button>
-          );
-        })}
-      </div>
+          )}
+        </div>
 
-      {/* Filter row */}
-      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-        <SelectFilter
-          label="Catégorie"
-          options={categories}
-          value={activeCategory}
-          onChange={setActiveCategory}
-        />
-        <SelectFilter
-          label="Année"
-          options={years}
-          value={activeYear}
-          onChange={setActiveYear}
-        />
-        <SelectFilter
-          label="Statut"
-          options={statuses}
-          value={activeStatus}
-          onChange={setActiveStatus}
-        />
-      </div>
-
-      {/* Results header */}
-      <div className="mt-5 flex items-center justify-between">
-        <p className="text-sm text-zinc-500">
-          {filtered.length} projet{filtered.length > 1 ? "s" : ""}
-          {hasActiveFilters ? " trouvé" + (filtered.length > 1 ? "s" : "") : ""}
-        </p>
-        {hasActiveFilters && (
-          <button
-            onClick={resetAll}
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-500 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
-          >
-            <X size={13} aria-hidden="true" />
-            Réinitialiser
-          </button>
+        {sorted.length > 0 ? (
+          // Une section par catégorie, dans l'ordre du filtre
+          PROJECT_CATEGORIES.map((c) => {
+            const items = sorted.filter((p) => p.category === c.value);
+            if (items.length === 0) return null;
+            return (
+              <section key={c.value} aria-labelledby={`cat-${c.value}`} className="mt-8 first:mt-4">
+                <div className="mb-4 flex items-baseline gap-3 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+                  <h2 id={`cat-${c.value}`} className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                    {c.label}
+                  </h2>
+                  <span className="text-sm text-zinc-500 dark:text-zinc-400">{c.description}</span>
+                </div>
+                <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
+                  <AnimatePresence mode="popLayout">
+                    {items.map((project, idx) => (
+                      <ProjectCard key={project.id} project={project} index={idx} />
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              </section>
+            );
+          })
+        ) : (
+          <div className="mt-4 rounded-2xl border border-dashed border-zinc-200 p-12 text-center dark:border-zinc-800">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">Aucun projet ne correspond à votre recherche.</p>
+            <button
+              onClick={resetAll}
+              className="mt-3 text-xs font-medium text-zinc-600 underline underline-offset-2 dark:text-zinc-400"
+            >
+              Voir tous les projets
+            </button>
+          </div>
         )}
       </div>
-
-      {/* Grid */}
-      <motion.div layout className="mt-4 grid gap-5 md:grid-cols-2">
-        <AnimatePresence mode="popLayout">
-          {filtered.length > 0 ? (
-            filtered.map((project, idx) => (
-              <ProjectCard key={project.id} project={project} index={idx} />
-            ))
-          ) : (
-            <motion.div
-              key="empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="col-span-2 rounded-2xl border border-dashed border-zinc-200 p-12 text-center dark:border-zinc-800"
-            >
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                Aucun projet ne correspond à votre recherche.
-              </p>
-              <button
-                onClick={resetAll}
-                className="mt-3 text-xs font-medium text-zinc-600 underline underline-offset-2 dark:text-zinc-400"
-              >
-                Voir tous les projets
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
     </div>
     </LazyMotion>
   );

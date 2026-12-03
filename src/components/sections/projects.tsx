@@ -21,7 +21,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectsSection() {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="mx-auto w-full max-w-6xl px-6 py-14">
+    <section id="projects" aria-labelledby="projects-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ export function ProjectsSection() {
                     height={featured.cover.height}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+                    className="aspect-[16/10] w-full object-cover 2xl:aspect-[2/1] transition duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                   />
                 </picture>
               </Link>

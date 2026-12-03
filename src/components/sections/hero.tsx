@@ -8,11 +8,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
   return (
-    <section id="top" aria-label="Présentation" className="relative overflow-hidden px-6 pb-20 pt-20 md:pt-28">
+    <section id="top" aria-label="Présentation" className="relative overflow-hidden pb-20 pt-20 md:pt-28">
       <div className="hero-aura" aria-hidden="true" />
       <div className="hero-aura-right" aria-hidden="true" />
 
-      <div className="mx-auto grid w-full max-w-6xl gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+      <div className="mx-auto grid w-full container-site gap-8 px-6 md:grid-cols-[1.2fr_0.8fr] md:items-end">
         <div>
           <motion.h1
             initial={{ y: 16 }}

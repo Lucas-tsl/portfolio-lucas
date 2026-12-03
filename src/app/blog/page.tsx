@@ -27,7 +27,7 @@ export default function BlogPage() {
   }));
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 py-16">
+    <main className="mx-auto w-full container-site px-6 py-16">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
         Journal technique
       </p>

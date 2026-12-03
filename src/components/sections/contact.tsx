@@ -51,7 +51,7 @@ export function ContactSection() {
   const activeSubject = contactSubjects.find((s) => s.value === selectedSubject);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="mx-auto w-full max-w-6xl px-6 py-14">
+    <section id="contact" aria-labelledby="contact-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +66,8 @@ export function ContactSection() {
         </p>
       </motion.div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+      {/* Sur grand écran, le formulaire garde une largeur confortable à remplir */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,52rem)_360px]">
         {/* Formulaire */}
         <motion.form
           onSubmit={onSubmit}

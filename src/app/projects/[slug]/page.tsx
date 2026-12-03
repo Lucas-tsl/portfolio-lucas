@@ -13,7 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
-import type { Project, ProjectStatus } from "@/types/portfolio.types";
+import { PROJECT_CONTEXT_LABELS, type Project, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
@@ -24,6 +24,7 @@ const STATUS_COLORS: Record<ProjectStatus, string> = {
   Disponible:      "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
   Déployé:         "bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400",
   "En production": "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+  Archivé:         "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
 };
 
 export function generateStaticParams() {
@@ -63,6 +64,9 @@ export default async function ProjectDetailPage({
   const next = idx < projects.length - 1 ? projects[idx + 1] : null;
   const otherProjects = projects.filter((_, i) => i !== idx).slice(0, 3);
   
+  // Projets hors code (ex. rénovation) : libellés adaptés et pas de balisage « application »
+  const isSoftware = project.category !== "Rénovation";
+
   const softwareAppLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -81,10 +85,12 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-16" id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppLd) }}
-      />
+      {isSoftware && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppLd) }}
+        />
+      )}
       <Breadcrumb items={[
         { label: "Accueil", href: "/" },
         { label: "Projets", href: "/projects" },
@@ -94,6 +100,15 @@ export default async function ProjectDetailPage({
       {/* Header */}
       <header className="mb-12">
         <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+              project.context === "pro"
+                ? "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300"
+                : "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300"
+            }`}
+          >
+            {PROJECT_CONTEXT_LABELS[project.context]}
+          </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
             <Tag size={11} aria-hidden="true" />
             {project.category}
@@ -125,7 +140,7 @@ export default async function ProjectDetailPage({
         <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
-        <ProjectActions project={project} />
+        <ProjectActions project={project} liveLabel={isSoftware ? "Voir en ligne" : "Voir l'annonce"} />
       </header>
 
       {/* Gallery */}
@@ -135,7 +150,7 @@ export default async function ProjectDetailPage({
             id="gallery-heading"
             className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
           >
-            Captures d&apos;écran
+            {isSoftware ? <>Captures d&apos;écran</> : "Photos"}
           </h2>
           <ProjectGallery images={project.images} />
         </section>
@@ -246,7 +261,7 @@ export default async function ProjectDetailPage({
           id="stack-heading"
           className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
         >
-          Stack technique
+          {isSoftware ? "Stack technique" : "Compétences mobilisées"}
         </h2>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -261,6 +276,31 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+
+      {/* Projets liés */}
+      {project.related && project.related.length > 0 && (
+        <section className="mb-12" aria-labelledby="related-heading">
+          <h2
+            id="related-heading"
+            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          >
+            Projet lié
+          </h2>
+          <ul className="space-y-3">
+            {project.related.map((r) => (
+              <li key={r.id}>
+                <Link
+                  href={`/projects/${r.id}`}
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-sm font-medium text-zinc-800 transition hover:border-emerald-300 hover:bg-emerald-50 dark:border-emerald-900/40 dark:bg-emerald-900/10 dark:text-zinc-200"
+                >
+                  {r.label}
+                  <ArrowRight size={14} className="shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Prev / Next */}
       {(prev || next) && (
@@ -337,7 +377,7 @@ export default async function ProjectDetailPage({
 }
 
 /** Liens « Voir en ligne » / « Code source », affichés sous l'en-tête (une ligne par version s'il y en a plusieurs) */
-function ProjectActions({ project }: { project: Project }) {
+function ProjectActions({ project, liveLabel }: { project: Project; liveLabel: string }) {
   const groups = project.variants?.length
     ? project.variants.map((v) => ({ label: v.label as string | null, liveUrl: v.liveUrl, githubUrl: v.githubUrl }))
     : [{ label: null, liveUrl: project.liveUrl, githubUrl: project.githubUrl }];
@@ -361,11 +401,11 @@ function ProjectActions({ project }: { project: Project }) {
                 href={g.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Voir en ligne : ${project.title}${suffix} (nouvel onglet)`}
+                aria-label={`${liveLabel} : ${project.title}${suffix} (nouvel onglet)`}
                 className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800"
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                Voir en ligne
+                {liveLabel}
               </a>
             )}
             {g.githubUrl && (

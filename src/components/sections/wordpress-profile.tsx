@@ -5,7 +5,7 @@ export function WordpressProfile() {
   if (!profile.wordpress) return null;
   
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 pb-14">
+    <section className="mx-auto w-full container-site px-6 pb-14">
       <div className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-950/50">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex flex-col items-center gap-6 md:flex-row text-center md:text-left">

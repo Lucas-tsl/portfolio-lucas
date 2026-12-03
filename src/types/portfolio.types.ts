@@ -1,6 +1,24 @@
-export type ProjectStatus = "Actif" | "Disponible" | "Déployé" | "En production";
+export type ProjectStatus = "Actif" | "Disponible" | "Déployé" | "En production" | "Archivé";
 
-export type ProjectCategory = "WordPress" | "Next.js" | "Node.js" | "Full-stack" | "Portfolio" | "Automatisation" | "Mobile";
+/** Projet mené dans un cadre professionnel (Groupe NOVI, clients) ou personnel (perso, études) */
+export type ProjectContext = "pro" | "perso";
+
+export const PROJECT_CONTEXT_LABELS: Record<ProjectContext, string> = {
+  pro: "Professionnel",
+  perso: "Personnel",
+};
+
+/** Nature du projet (et non sa technologie : les technologies ont leur propre filtre) */
+export type ProjectCategory = "Extension" | "Site web" | "Application" | "Outil interne" | "Rénovation";
+
+/** Catégories dans l'ordre d'affichage du filtre de /projects */
+export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string; description: string }[] = [
+  { value: "Extension",     label: "Extensions WordPress & PrestaShop", description: "Plugins et modules prêts à installer" },
+  { value: "Site web",      label: "Sites web",                         description: "Conçus et développés de A à Z" },
+  { value: "Application",   label: "Applications",                      description: "Web, mobile et API" },
+  { value: "Outil interne", label: "Outils internes & automatisation",  description: "Automates et outils métier" },
+  { value: "Rénovation",    label: "Rénovation",                        description: "Projets hors code" },
+];
 
 export interface Profile {
   name: string;
@@ -55,6 +73,8 @@ export interface Project {
   title: string;
   description: string;
   role: string;
+  /** Cadre du projet : obligatoire pour que chaque projet soit classé */
+  context: ProjectContext;
   status: ProjectStatus;
   year: string;
   category: ProjectCategory;
@@ -70,6 +90,8 @@ export interface Project {
   internal?: boolean;
   /** Quand un même projet existe en plusieurs versions (ex. plugin WordPress + module PrestaShop) */
   variants?: ProjectVariant[];
+  /** Projets liés, affichés en lien sur la page détail */
+  related?: { id: string; label: string }[];
   /** Carte « Projets phares » de l'accueil : version courte et lisible du projet */
   featured?: {
     /** Une phrase : le problème et le résultat, sans jargon */

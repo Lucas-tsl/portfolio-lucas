@@ -10,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function AboutSection() {
   return (
     <>
-      <section id="about" aria-labelledby="about-heading" className="mx-auto w-full max-w-6xl px-6 py-14">
+      <section id="about" aria-labelledby="about-heading" className="mx-auto w-full container-site px-6 py-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -31,7 +31,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/70 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/70">
       <nav
         aria-label="Navigation principale"
-        className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4"
+        className="mx-auto flex w-full container-site items-center justify-between px-6 py-4"
       >
         <Link
           href="/"

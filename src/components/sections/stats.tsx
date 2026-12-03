@@ -68,7 +68,7 @@ function MetricCard({ m, i }: { m: { value: string; label: string; sublabel: str
 
 export function StatsSection() {
   return (
-    <section aria-label="Chiffres clés" className="mx-auto w-full max-w-6xl px-6 py-6">
+    <section aria-label="Chiffres clés" className="mx-auto w-full container-site px-6 py-6">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {metrics.map((m, i) => (
           <MetricCard key={m.label} m={m} i={i} />
