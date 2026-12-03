@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/", label: "Accueil" },
   { href: "/about", label: "À propos" },
   { href: "/projects", label: "Projets" },
+  { href: "/saito", label: "Saito" },
   { href: "/formations", label: "Formations" },
   { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
@@ -44,7 +45,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-5 text-sm text-zinc-700 dark:text-zinc-300 md:flex list-none m-0 p-0">
+        <ul className="hidden items-center gap-3 text-sm lg:gap-5 text-zinc-700 dark:text-zinc-300 md:flex list-none m-0 p-0">
           {navLinks.map((link) => {
             const active = isActive(link.href, pathname);
             return (

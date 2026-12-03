@@ -3,8 +3,9 @@
 import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
-import { ArrowRight, FolderOpen, GraduationCap, Home, Mail, Newspaper, Search, User, X } from "lucide-react";
+import { ArrowRight, FolderOpen, GraduationCap, Home, Mail, Newspaper, Puzzle, Search, User, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
+import { saitoPlugins } from "@/data/saito-data";
 import { useCommandPalette } from "@/context/command-palette";
 import { useState } from "react";
 
@@ -21,6 +22,7 @@ const NAV_COMMANDS: CommandItem[] = [
   { id: "home",     label: "Accueil",         href: "/",         icon: <Home size={15} />,      group: "Navigation" },
   { id: "about",    label: "À propos",         href: "/about",    icon: <User size={15} />,      group: "Navigation" },
   { id: "projects", label: "Projets",           href: "/projects", icon: <FolderOpen size={15} />, group: "Navigation" },
+  { id: "saito",    label: "Saito — extensions", href: "/saito", icon: <Puzzle size={15} />, group: "Navigation" },
   { id: "formations", label: "Formations",      href: "/formations", icon: <GraduationCap size={15} />, group: "Navigation" },
   { id: "blog",     label: "Blog",              href: "/blog",     icon: <Newspaper size={15} />, group: "Navigation" },
   { id: "contact",  label: "Contact",           href: "/#contact", icon: <Mail size={15} />,      group: "Navigation" },
@@ -33,6 +35,15 @@ const PROJECT_COMMANDS: CommandItem[] = projects.map((p) => ({
   href: `/projects/${p.id}`,
   icon: <FolderOpen size={15} />,
   group: "Projets",
+}));
+
+const SAITO_COMMANDS: CommandItem[] = saitoPlugins.map((p) => ({
+  id: `saito-${p.slug}`,
+  label: p.name,
+  description: "Documentation et démo",
+  href: `/saito/${p.slug}`,
+  icon: <Puzzle size={15} />,
+  group: "Saito",
 }));
 
 const BLOG_COMMANDS: CommandItem[] = [
@@ -63,7 +74,7 @@ const BLOG_COMMANDS: CommandItem[] = [
 ];
 
 // Projects + Blog first, then navigation
-const ALL_COMMANDS = [...PROJECT_COMMANDS, ...BLOG_COMMANDS, ...NAV_COMMANDS];
+const ALL_COMMANDS = [...PROJECT_COMMANDS, ...SAITO_COMMANDS, ...BLOG_COMMANDS, ...NAV_COMMANDS];
 const DEFAULT_COMMANDS = [...PROJECT_COMMANDS, ...BLOG_COMMANDS, ...NAV_COMMANDS];
 
 function highlight(text: string, query: string): React.ReactNode {

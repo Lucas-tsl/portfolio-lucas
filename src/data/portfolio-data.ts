@@ -200,12 +200,12 @@ export const portfolioData = {
       year: "2026",
       category: "Extension",
       technologies: ["PHP", "JavaScript", "WordPress", "WooCommerce", "PrestaShop", "Google Consent Mode V2"],
-      githubUrl: "https://github.com/Lucas-tsl/navi-wordpress",
+      githubUrl: "https://github.com/Lucas-tsl/saito-navi",
       liveUrl: "https://lessenteursgourmandes.fr/",
       variants: [
         {
           label: "WordPress",
-          githubUrl: "https://github.com/Lucas-tsl/navi-wordpress",
+          githubUrl: "https://github.com/Lucas-tsl/saito-navi",
           liveUrl: "https://lessenteursgourmandes.fr/",
         },
         {
@@ -318,7 +318,7 @@ export const portfolioData = {
       year: "2026",
       category: "Extension",
       technologies: ["PHP", "WordPress", "WooCommerce", "JSON-LD", "Schema.org"],
-      githubUrl: "https://github.com/Lucas-tsl/navi-faq",
+      githubUrl: "https://github.com/Lucas-tsl/saito-faq",
       liveUrl: "",
       highlights: [
         "Couverture articles, pages, produits et catégories de produits (product_cat), extensible via les filtres navi_faq_post_types et navi_faq_taxonomies",
