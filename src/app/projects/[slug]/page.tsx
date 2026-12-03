@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
+import { saitoPlugins } from "@/data/saito-data";
 import { PROJECT_CONTEXT_LABELS, type Project, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
@@ -66,6 +67,8 @@ export default async function ProjectDetailPage({
   
   // Projets hors code (ex. rénovation) : libellés adaptés et pas de balisage « application »
   const isSoftware = project.category !== "Rénovation";
+  // Extension de la gamme Saito : documentation, démo et téléchargement sur /saito/[slug]
+  const saitoPlugin = saitoPlugins.find((p) => p.projectId === project.id);
 
   const softwareAppLd = {
     "@context": "https://schema.org",
@@ -141,6 +144,22 @@ export default async function ProjectDetailPage({
           {project.description}
         </p>
         <ProjectActions project={project} liveLabel={isSoftware ? "Voir en ligne" : "Voir l'annonce"} />
+        {saitoPlugin && (
+          <Link
+            href={`/saito/${saitoPlugin.slug}`}
+            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 px-5 py-4 transition hover:border-indigo-300 hover:bg-indigo-50 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:hover:border-indigo-800"
+          >
+            <span>
+              <span className="block text-sm font-semibold text-indigo-900 dark:text-indigo-200">
+                {saitoPlugin.name} fait partie de la gamme Saito
+              </span>
+              <span className="mt-0.5 block text-sm text-indigo-800/80 dark:text-indigo-300/80">
+                Documentation, captures, essai en ligne et téléchargement.
+              </span>
+            </span>
+            <ArrowRight size={16} className="shrink-0 text-indigo-600 transition group-hover:translate-x-0.5 dark:text-indigo-400" aria-hidden="true" />
+          </Link>
+        )}
       </header>
 
       {/* Gallery */}

@@ -1,0 +1,346 @@
+import path from "node:path";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, ShoppingBag } from "lucide-react";
+import { Breadcrumb } from "@/components/shared/breadcrumb";
+import { MarkdownReader } from "@/components/sections/markdown-reader";
+import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
+import { getSaitoPlugin, playgroundUrl, saitoPlugins } from "@/data/saito-data";
+import { profile, projects } from "@/data/portfolio-data";
+import { readContentDocument } from "@/lib/content";
+import { BASE_URL } from "@/lib/site";
+
+const DOCS_DIR = path.join(process.cwd(), "content/docs/saito");
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return saitoPlugins.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const plugin = getSaitoPlugin(slug);
+  if (!plugin) return {};
+  const title = `${plugin.name} — ${plugin.platforms.includes("PrestaShop") ? "extension WordPress & module PrestaShop" : "extension WordPress"}`;
+  return {
+    title,
+    description: plugin.tagline,
+    alternates: { canonical: `/saito/${plugin.slug}` },
+    openGraph: { title, description: plugin.tagline, url: `${BASE_URL}/saito/${plugin.slug}`, type: "website" },
+  };
+}
+
+/** Les titres de la doc descendent d'un niveau : ils se rangent sous le h2 « Documentation » de la page */
+function demoteHeadings(md: string) {
+  return md.replace(/^(#{2,5}) /gm, "#$1 ");
+}
+
+const btnPrimary =
+  "inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500";
+const btnSecondary =
+  "inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const asideLink =
+  "inline-flex items-center gap-1.5 text-zinc-700 hover:text-indigo-700 dark:text-zinc-300 dark:hover:text-indigo-400";
+
+export default async function SaitoPluginPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const plugin = getSaitoPlugin(slug);
+  if (!plugin) notFound();
+
+  const doc = readContentDocument(DOCS_DIR, plugin.slug);
+  const demo = playgroundUrl(plugin);
+  const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
+  // Autres extensions : celles du même groupe d'abord
+  const others = [
+    ...saitoPlugins.filter((p) => p.slug !== plugin.slug && p.group === plugin.group),
+    ...saitoPlugins.filter((p) => p.slug !== plugin.slug && p.group !== plugin.group),
+  ].slice(0, 3);
+  const pageUrl = `${BASE_URL}/saito/${plugin.slug}`;
+
+  const softwareLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: plugin.name,
+    description: plugin.description,
+    url: pageUrl,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Extension WordPress",
+    operatingSystem: plugin.platforms.join(", "),
+    softwareVersion: plugin.version,
+    softwareRequirements: plugin.requirements.join(", "),
+    license: "https://www.gnu.org/licenses/gpl-2.0.html",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    downloadUrl: plugin.wordpressOrg ?? plugin.githubUrl,
+    image: `${BASE_URL}/images/saito/icon.png`,
+    ...(plugin.screenshots[0] && { screenshot: `${BASE_URL}${plugin.screenshots[0].src}` }),
+    author: { "@type": "Person", name: profile.name, url: BASE_URL },
+  };
+
+  return (
+    <main id="main" className="mx-auto w-full container-site px-6 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }} />
+      <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Saito", href: "/saito" }, { label: plugin.name }]} />
+
+      {/* En-tête */}
+      <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
+        <SaitoMark size={80} />
+        <div className="min-w-0 max-w-3xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
+          <p className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
+          <div className="mt-4">
+            <SaitoBadges plugin={plugin} />
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={plugin.wordpressOrg ?? plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+              <Download size={16} aria-hidden="true" />
+              {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+            {demo && (
+              <a href={demo} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                <FlaskConical size={16} aria-hidden="true" />
+                Essayer en ligne
+                <span className="sr-only"> dans WordPress Playground (nouvel onglet)</span>
+              </a>
+            )}
+            {plugin.wordpressOrg && (
+              <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                <Code2 size={16} aria-hidden="true" />
+                Code source
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            )}
+            {plugin.prestashop && (
+              <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                <ShoppingBag size={16} aria-hidden="true" />
+                Module PrestaShop
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            )}
+          </div>
+          {demo && (
+            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+              « Essayer en ligne » ouvre un WordPress complet dans votre navigateur (WordPress Playground), avec l&apos;extension déjà installée. Rien n&apos;est enregistré.
+            </p>
+          )}
+        </div>
+      </header>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">
+          <p className="max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">{plugin.description}</p>
+
+          {/* Fonctionnalités */}
+          <section className="mt-12" aria-labelledby="features-heading">
+            <h2 id="features-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              Fonctionnalités
+            </h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+              {plugin.features.map((f) => (
+                <li key={f.title} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <CheckCircle2 size={16} className="shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                    {f.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{f.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Captures */}
+          {plugin.screenshots.length > 0 && (
+            <section className="mt-12" aria-labelledby="screens-heading">
+              <h2 id="screens-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Captures d&apos;écran
+              </h2>
+              {/* Grille de cadres identiques (captures verticales et horizontales mélangées) ; clic = taille réelle */}
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+                {plugin.screenshots.map((s) => (
+                  <li key={s.src}>
+                    <figure className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+                      <a
+                        href={s.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block aspect-[4/3] bg-zinc-100 p-3 dark:bg-zinc-950"
+                      >
+                        <picture>
+                          <source srcSet={s.src.replace(/\.webp$/, ".avif")} type="image/avif" />
+                          <img
+                            src={s.src}
+                            alt={s.alt}
+                            width={s.width}
+                            height={s.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+                          />
+                        </picture>
+                        <span className="sr-only"> (agrandir dans un nouvel onglet)</span>
+                      </a>
+                      {s.caption && (
+                        <figcaption className="border-t border-zinc-200 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                          {s.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Shortcodes */}
+          {plugin.shortcodes && plugin.shortcodes.length > 0 && (
+            <section className="mt-12" aria-labelledby="shortcodes-heading">
+              <h2 id="shortcodes-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Shortcodes et blocs
+              </h2>
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-zinc-50 text-xs uppercase tracking-wider text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">À insérer</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Effet</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    {plugin.shortcodes.map((s) => (
+                      <tr key={s.code}>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">{s.code}</code>
+                        </td>
+                        <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{s.effect}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* Documentation (content/docs/saito/[slug].md) */}
+          {doc && (
+            <section className="mt-12 max-w-3xl" aria-labelledby="doc-heading">
+              <h2 id="doc-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                Documentation
+              </h2>
+              <div className="mt-4">
+                <MarkdownReader title="" body={demoteHeadings(doc.body)} metadata={[]} naked />
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Fiche technique */}
+        <aside aria-label="Fiche technique">
+          <div className="space-y-5 lg:sticky lg:top-24">
+            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
+              <dl className="mt-4 space-y-3 text-sm">
+                {[
+                  { k: "Version", v: plugin.version },
+                  { k: "Plateformes", v: plugin.platforms.join(", ") },
+                  { k: "Licence", v: "GPL v2 ou plus" },
+                  { k: "Prix", v: "Gratuit" },
+                ].map(({ k, v }) => (
+                  <div key={k} className="flex justify-between gap-4">
+                    <dt className="text-zinc-500 dark:text-zinc-400">{k}</dt>
+                    <dd className="text-right font-medium text-zinc-900 dark:text-zinc-100">{v}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt className="text-zinc-500 dark:text-zinc-400">Prérequis</dt>
+                  <dd className="mt-1.5">
+                    <ul className="space-y-1 text-zinc-700 dark:text-zinc-300">
+                      {plugin.requirements.map((r) => <li key={r}>{r}</li>)}
+                      {plugin.prestashop?.requirements.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <ul className="mt-5 space-y-2 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
+                {plugin.wordpressOrg && (
+                  <li>
+                    <a href={plugin.wordpressOrg} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                      <ExternalLink size={14} aria-hidden="true" /> Page WordPress.org<span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub<span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`${plugin.githubUrl}/issues/new`} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {project && (
+              <Link
+                href={`/projects/${project.id}`}
+                className="group block rounded-2xl border border-zinc-200 p-5 transition hover:border-indigo-300 dark:border-zinc-800 dark:hover:border-indigo-800"
+              >
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Étude de cas</p>
+                <p className="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
+                  {project.title}
+                </p>
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Contexte, choix techniques et résultats en production.</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 dark:text-indigo-400">
+                  Lire l&apos;étude de cas
+                  <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            )}
+
+            <div className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Besoin d&apos;une adaptation ?</p>
+              <p className="mt-1 text-zinc-600 dark:text-zinc-400">Intégration à votre thème, fonctionnalité sur mesure, installation.</p>
+              <Link href="/#contact" className="mt-3 inline-flex items-center gap-1.5 font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+                Me contacter
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {/* Autres extensions */}
+      <section className="mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800" aria-labelledby="others-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="others-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Autres extensions Saito
+          </h2>
+          <Link href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+            Toute la gamme
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {others.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={`/saito/${p.slug}`}
+                className="group flex h-full items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+              >
+                <SaitoMark size={44} />
+                <span className="min-w-0">
+                  <span className="block font-semibold text-zinc-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">{p.name}</span>
+                  <span className="mt-1 line-clamp-2 block text-sm text-zinc-600 dark:text-zinc-400">{p.tagline}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

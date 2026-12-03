@@ -81,4 +81,4 @@ Le panier sticky a posé un défi inverse. Sur WordPress, WooCommerce expose une
 
 ---
 
-Navi est développé pour le Groupe NOVI, en version [WordPress](https://github.com/Lucas-tsl/navi-wordpress) et [PrestaShop](https://github.com/Lucas-tsl/navi-prestashop), déployé sur Les Senteurs Gourmandes, Jozz Beauty, Pure Eden et Physiomins.
+Navi est développé pour le Groupe NOVI, en version [WordPress](https://github.com/Lucas-tsl/saito-navi) et [PrestaShop](https://github.com/Lucas-tsl/navi-prestashop), déployé sur Les Senteurs Gourmandes, Jozz Beauty, Pure Eden et Physiomins. Documentation, captures et essai en ligne : [Saito Navi](/saito/saito-navi).

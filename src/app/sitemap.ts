@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import path from "node:path";
 import { readContentDirectory } from "@/lib/content";
 import { projects } from "@/data/portfolio-data";
+import { saitoPlugins } from "@/data/saito-data";
 import { BASE_URL } from "@/lib/site";
 
 // Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
@@ -12,6 +13,7 @@ const PAGE_UPDATED = {
   about: "2026-12-02",
   projects: "2026-11-24", // liste des projets ET pages détail
   formations: "2026-12-02",
+  saito: "2026-12-03", // page /saito ET pages /saito/[slug] (documentation)
   cv: "2026-12-02",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
@@ -53,5 +55,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
+  const saitoRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/saito`, lastModified: new Date(PAGE_UPDATED.saito), changeFrequency: "monthly", priority: 0.9 },
+    ...saitoPlugins.map((p) => ({
+      url: `${BASE_URL}/saito/${p.slug}`,
+      lastModified: new Date(PAGE_UPDATED.saito),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticRoutes, ...saitoRoutes, ...projectRoutes, ...blogRoutes];
 }
