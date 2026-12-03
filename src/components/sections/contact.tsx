@@ -52,22 +52,23 @@ export function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="mx-auto w-full container-site px-6 py-14">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <h2 id="contact-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
-          Contact
-        </h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          Une question, un projet ou une collaboration en tête ? Sélectionnez le sujet qui correspond le mieux et je reviens vers vous rapidement.
-        </p>
-      </motion.div>
 
-      {/* Sur grand écran, le formulaire garde une largeur confortable à remplir */}
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,52rem)_360px]">
+      {/* Écran large : titre et infos à gauche, formulaire à droite (même principe que les FAQ) */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+        <motion.div
+          className="lg:col-start-1 lg:row-start-1"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h2 id="contact-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
+            Contact
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            Une question, un projet ou une collaboration en tête ? Sélectionnez le sujet qui correspond le mieux et je reviens vers vous rapidement.
+          </p>
+        </motion.div>
         {/* Formulaire */}
         <motion.form
           onSubmit={onSubmit}
@@ -75,7 +76,7 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
-          className="grid gap-5 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
+          className="grid gap-5 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           aria-label="Formulaire de contact"
           noValidate
         >
@@ -292,7 +293,7 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.14 }}
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:self-start"
         >
           {activeSubject && activeSubject.skills.length > 0 ? (
             <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">

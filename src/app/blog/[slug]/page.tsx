@@ -120,20 +120,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         </div>
       </div>
 
-      {/* Two-column layout: article + TOC */}
-      <div className="mt-10 flex gap-12">
-        <div className="min-w-0 flex-1">
-          <MarkdownReader
-            title=""
-            body={post.body}
-            metadata={[]}
-            naked
-          />
-        </div>
+      {/* Article dans la même colonne de lecture que l'en-tête ; sommaire collant dans la marge droite (xl+) */}
+      <div className="relative mx-auto mt-10 max-w-3xl">
+        <MarkdownReader
+          title=""
+          body={post.body}
+          metadata={[]}
+          naked
+        />
 
-        {/* Sticky TOC — only on xl+ */}
         {toc.length > 0 && (
-          <aside className="w-56 shrink-0">
+          <aside className="absolute left-full top-0 ml-8 hidden h-full w-48 xl:block">
             <BlogToc entries={toc} />
           </aside>
         )}

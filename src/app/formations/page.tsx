@@ -293,14 +293,26 @@ export default function FormationsPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="formations-faq-heading" className="mt-20 max-w-3xl">
-        <h2
-          id="formations-faq-heading"
-          className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
-        >
-          Questions fréquentes
-        </h2>
-        <div className="mt-4">
+      <section
+        aria-labelledby="formations-faq-heading"
+        className="mt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
+      >
+        <div>
+          <h2
+            id="formations-faq-heading"
+            className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
+          >
+            Questions fréquentes
+          </h2>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            Une autre question ?{" "}
+            <Link href={quoteHref()} className="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">
+              Écrivez-moi
+            </Link>
+            , je vous réponds rapidement.
+          </p>
+        </div>
+        <div className="mt-4 lg:mt-0">
           {FORMATION_FAQ.map((item) => (
             <details key={item.question} className="group border-b border-zinc-200 dark:border-zinc-800">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-sm font-medium text-zinc-900 transition hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
