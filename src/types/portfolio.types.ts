@@ -8,7 +8,17 @@ export const PROJECT_CONTEXT_LABELS: Record<ProjectContext, string> = {
   perso: "Personnel",
 };
 
-export type ProjectCategory = "WordPress" | "Next.js" | "Node.js" | "Full-stack" | "Portfolio" | "Automatisation" | "Mobile" | "Rénovation";
+/** Nature du projet (et non sa technologie : les technologies ont leur propre filtre) */
+export type ProjectCategory = "Extension" | "Site web" | "Application" | "Outil interne" | "Rénovation";
+
+/** Catégories dans l'ordre d'affichage du filtre de /projects */
+export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string; description: string }[] = [
+  { value: "Extension",     label: "Extensions WordPress & PrestaShop", description: "Plugins et modules prêts à installer" },
+  { value: "Site web",      label: "Sites web",                         description: "Conçus et développés de A à Z" },
+  { value: "Application",   label: "Applications",                      description: "Web, mobile et API" },
+  { value: "Outil interne", label: "Outils internes & automatisation",  description: "Automates et outils métier" },
+  { value: "Rénovation",    label: "Rénovation",                        description: "Projets hors code" },
+];
 
 export interface Profile {
   name: string;
