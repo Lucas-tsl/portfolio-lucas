@@ -10,7 +10,7 @@ import { CommandPaletteProvider } from "@/context/command-palette";
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
 import { CommandPaletteLoader } from "@/components/shared/command-palette-loader";
-import { AccessibilityToggle } from "@/components/shared/accessibility-toggle";
+import { A11yProvider } from "@/context/accessibility";
 import { BackToTop } from "@/components/shared/back-to-top";
 import "./globals.css";
 import { BASE_URL } from "@/lib/site";
@@ -93,7 +93,8 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <MotionProvider>
             <CommandPaletteProvider>
-              {/* id="a11y-main" is targeted by the high-contrast CSS filter — AccessibilityToggle is a sibling so its fixed positioning is unaffected */}
+            <A11yProvider>
+              {/* id="a11y-main" reçoit le filtre du contraste élevé : le panneau d'accessibilité est rendu hors de ce bloc par A11yProvider pour garder sa position fixe */}
               <div id="a11y-main" className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
                 <Navbar />
                 <CommandPaletteLoader />
@@ -104,8 +105,8 @@ export default function RootLayout({
                 </ErrorBoundary>
                 <Footer />
               </div>
-              <AccessibilityToggle />
               <BackToTop />
+            </A11yProvider>
             </CommandPaletteProvider>
           </MotionProvider>
         </ThemeProvider>

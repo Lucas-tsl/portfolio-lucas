@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { profile } from "@/data/portfolio-data";
 import { useCommandPalette } from "@/context/command-palette";
-import { Menu, Search, X } from "lucide-react";
+import { useA11y } from "@/context/accessibility";
+import { Accessibility, ChevronRight, Menu, Search, X } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Accueil" },
@@ -26,6 +27,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const { togglePalette } = useCommandPalette();
+  const a11y = useA11y();
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/70 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/70">
@@ -63,7 +65,25 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 md:gap-2">
+          {/* Accessibilité : sur ordinateur, à gauche de la recherche ; sur mobile, dans le menu burger */}
+          <button
+            type="button"
+            onClick={(e) => a11y.togglePanel(e.currentTarget)}
+            aria-label={a11y.isActive ? "Accessibilité (réglages actifs)" : "Accessibilité"}
+            aria-haspopup="dialog"
+            aria-expanded={a11y.open}
+            className={`relative hidden rounded-lg p-1.5 transition md:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 ${
+              a11y.open
+                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400"
+                : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            }`}
+          >
+            <Accessibility size={18} aria-hidden="true" />
+            {a11y.isActive && (
+              <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950" aria-hidden="true" />
+            )}
+          </button>
           <button
             onClick={togglePalette}
             aria-label="Ouvrir la recherche (⌘K)"
@@ -110,6 +130,28 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            {/* Accessibilité (mobile) : ouvre la feuille de réglages */}
+            <button
+              type="button"
+              onClick={(e) => a11y.togglePanel(e.currentTarget)}
+              aria-haspopup="dialog"
+              aria-expanded={a11y.open}
+              className="mt-2 flex items-center justify-between rounded-xl border border-zinc-200 px-3 py-2.5 text-left transition hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 dark:border-zinc-800 dark:hover:bg-zinc-900"
+            >
+              <span className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400" aria-hidden="true">
+                  <Accessibility size={15} />
+                </span>
+                <span className="font-medium text-zinc-900 dark:text-zinc-100">Accessibilité</span>
+                {a11y.isActive && (
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                    Réglages actifs
+                  </span>
+                )}
+              </span>
+              <ChevronRight size={16} className="text-zinc-400" aria-hidden="true" />
+            </button>
           </div>
         </div>
       )}

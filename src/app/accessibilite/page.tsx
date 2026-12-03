@@ -47,6 +47,7 @@ export default function AccessibilitePage() {
           <ul className="mt-3 space-y-1.5 list-disc pl-5">
             <li>Présence de titres de page et d&apos;une structure sémantique HTML sur toutes les pages.</li>
             <li>Navigation clavier disponible sur les menus, liens et actions principales.</li>
+            <li>Panneau de réglages (taille du texte, contraste élevé, police dyslexie, animations réduites, lecture vocale…) accessible depuis l&apos;icône Accessibilité du menu, ou dans le menu sur mobile.</li>
             <li>Libellés explicites sur les liens de navigation et boutons d&apos;action.</li>
             <li>Structuration des contenus favorisant la compréhension et l&apos;orientation.</li>
             <li>Gestion du mode sombre / clair sans dépendance aux seules couleurs.</li>
