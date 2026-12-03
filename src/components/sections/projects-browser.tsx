@@ -8,7 +8,7 @@ import { LazyMotion, m as motion, AnimatePresence } from "framer-motion";
 const loadLayoutFeatures = () => import("@/lib/motion-features-layout").then((mod) => mod.default);
 import { ArrowRight, CheckCircle2, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
-import type { Project, ProjectStatus } from "@/types/portfolio.types";
+import { PROJECT_CONTEXT_LABELS, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, getTechAbbrev, TechLabel } from "@/components/ui/tech-icon";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
@@ -16,6 +16,7 @@ const STATUS_COLORS: Record<ProjectStatus, string> = {
   Disponible:     "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
   Déployé:        "bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400",
   "En production":"bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+  Archivé:         "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
 };
 
 const ALL = "Tout";
@@ -83,6 +84,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </Link>
         </h2>
         <div className="flex shrink-0 items-center gap-2">
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+              project.context === "pro"
+                ? "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300"
+                : "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300"
+            }`}
+          >
+            {PROJECT_CONTEXT_LABELS[project.context]}
+          </span>
           {project.internal && (
             <span
               title="Outil interne, dépôt privé"
@@ -171,11 +181,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Voir en ligne : ${project.title}`}
+                aria-label={`${project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"} : ${project.title}`}
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                Voir en ligne
+                {project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}
               </a>
             )}
           </>
@@ -200,6 +210,7 @@ export function ProjectsBrowser() {
   const [activeYear, setActiveYear] = useState<string>(ALL);
   const [activeStatus, setActiveStatus] = useState<string>(ALL);
   const [activeTech, setActiveTech] = useState<string>(ALL);
+  const [activeContext, setActiveContext] = useState<ProjectContext | typeof ALL>(ALL);
 
   const categories = useMemo(() => {
     const unique = [...new Set(projects.map((p) => p.category))].sort();
@@ -227,18 +238,20 @@ export function ProjectsBrowser() {
     const q = search.toLowerCase();
     return projects.filter((p) => {
       if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q) && !p.technologies.some((t) => t.toLowerCase().includes(q))) return false;
+      if (activeContext !== ALL && p.context !== activeContext) return false;
       if (activeCategory !== ALL && p.category !== activeCategory) return false;
       if (activeYear !== ALL && p.year !== activeYear) return false;
       if (activeStatus !== ALL && p.status !== activeStatus) return false;
       if (activeTech !== ALL && !p.technologies.includes(activeTech)) return false;
       return true;
     });
-  }, [search, activeCategory, activeYear, activeStatus, activeTech]);
+  }, [search, activeContext, activeCategory, activeYear, activeStatus, activeTech]);
 
-  const hasActiveFilters = search || activeCategory !== ALL || activeYear !== ALL || activeStatus !== ALL || activeTech !== ALL;
+  const hasActiveFilters = search || activeContext !== ALL || activeCategory !== ALL || activeYear !== ALL || activeStatus !== ALL || activeTech !== ALL;
 
   function resetAll() {
     setSearch("");
+    setActiveContext(ALL);
     setActiveCategory(ALL);
     setActiveYear(ALL);
     setActiveStatus(ALL);
@@ -248,6 +261,33 @@ export function ProjectsBrowser() {
   return (
     <LazyMotion features={loadLayoutFeatures}>
     <div>
+      {/* Professionnels / Personnels */}
+      <div role="group" aria-label="Type de projet" className="mb-4 inline-flex rounded-xl border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900/50">
+        {([
+          [ALL, "Tous"],
+          ["pro", PROJECT_CONTEXT_LABELS.pro + "s"],
+          ["perso", PROJECT_CONTEXT_LABELS.perso + "s"],
+        ] as const).map(([value, label]) => {
+          const count = value === ALL ? projects.length : projects.filter((p) => p.context === value).length;
+          const active = activeContext === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setActiveContext(value)}
+              aria-pressed={active}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
+                active
+                  ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100"
+                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+              }`}
+            >
+              {label} <span className="text-zinc-400 dark:text-zinc-500">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Search */}
       <div className="relative">
         <Search
