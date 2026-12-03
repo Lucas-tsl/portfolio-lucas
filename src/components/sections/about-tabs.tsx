@@ -1,37 +1,40 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { Briefcase, GraduationCap } from "lucide-react";
-import { profile, skillGroups } from "@/data/portfolio-data";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { ArrowRight, Bot, GraduationCap, Languages, Mountain, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
+import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
-import { TechIcon, hasTechIcon, getTechAbbrev } from "@/components/ui/tech-icon";
+import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 
 /* ─── Données ─────────────────────────────────────────────── */
 
-const currentActivities = [
+const currentActivities: { icon: LucideIcon; title: string; description: string; href?: string }[] = [
   {
-    icon: "🎓",
+    icon: GraduationCap,
     title: "Master Data & IA — Nexa",
     description:
       "En alternance depuis octobre 2025 : formation en Data Science et IA appliquée à Nexa Digital School, en parallèle de mon poste chez Groupe NOVI.",
   },
   {
-    icon: "🧩",
+    icon: Puzzle,
     title: "Navi — Hub WordPress & PrestaShop",
+    href: "/projects/navi",
     description:
       "Plugin/module qui regroupe cookies, accessibilité, panier sticky et bulles vidéo Stories derrière un seul bouton flottant, décliné sur WordPress et PrestaShop.",
   },
   {
-    icon: "🤖",
+    icon: Bot,
     title: "Automatisation interne Groupe NOVI",
     description:
       "Bots et outils internes (publication d'avis clients, monitoring du tunnel de commande, extension de gestion produits) pour fiabiliser des tâches répétitives côté marques.",
   },
   {
-    icon: "🗾",
-    title: "Apprentissage du japonais",
+    icon: Presentation,
+    title: "Formations gratuites",
     description:
-      "Étude autodidacte de la langue japonaise — hiragana, katakana et premiers kanji. Défi personnel sur le long terme.",
+      "WordPress & WooCommerce, SEO et IA appliquée : des formations bénévoles pour indépendants, associations et TPE, à distance ou à Bordeaux.",
+    href: "/formations",
   },
 ];
 
@@ -100,11 +103,10 @@ function TagList({ tags }: { tags: string[] }) {
       {tags.map((t) => (
         <span
           key={t}
-          aria-label={t}
           className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
         >
           {hasTechIcon(t) && <TechIcon name={t} size={11} />}
-          <span aria-hidden="true">{getTechAbbrev(t)}</span>
+          {t}
         </span>
       ))}
     </div>
@@ -240,27 +242,9 @@ function FormationPanel() {
 
 /* ─── Page principale ─────────────────────────────────────── */
 
-type Tab = "experience" | "formation";
-
 export function AboutContent() {
-  const [activeTab, setActiveTab] = useState<Tab>("experience");
-  const [showNav, setShowNav] = useState(false);
-  const tabSectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const check = () => {
-      if (!tabSectionRef.current) return;
-      const rect = tabSectionRef.current.getBoundingClientRect();
-      // Show while section is between entering view and scrolling fully above
-      setShowNav(rect.top < window.innerHeight * 0.85 && rect.bottom > 120);
-    };
-    window.addEventListener("scroll", check, { passive: true });
-    check();
-    return () => window.removeEventListener("scroll", check);
-  }, []);
-
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16 pb-28">
+    <main className="mx-auto w-full max-w-4xl px-6 py-16">
 
       {/* En-tête */}
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
@@ -304,16 +288,24 @@ export function AboutContent() {
         </h2>
         <p className="mt-2 text-sm text-zinc-500">Ce sur quoi je travaille actuellement</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {currentActivities.map((activity) => (
+          {currentActivities.map(({ icon: Icon, title, description, href }) => (
             <div
-              key={activity.title}
-              className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+              key={title}
+              className="relative rounded-2xl border border-zinc-200 bg-white p-5 transition dark:border-zinc-800 dark:bg-zinc-900 has-[a:hover]:border-emerald-300 dark:has-[a:hover]:border-emerald-800"
             >
               <div className="flex items-start gap-3">
-                <span className="text-2xl" aria-hidden="true">{activity.icon}</span>
+                <Icon size={22} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{activity.title}</h3>
-                  <p className="mt-1.5 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{activity.description}</p>
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    {href ? (
+                      <Link href={href} className="after:absolute after:inset-0 hover:text-emerald-700 dark:hover:text-emerald-400">
+                        {title}
+                      </Link>
+                    ) : (
+                      title
+                    )}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{description}</p>
                 </div>
               </div>
             </div>
@@ -322,12 +314,18 @@ export function AboutContent() {
       </section>
 
       {/* ── Section à onglets ─────────────────────────────── */}
-      <section ref={tabSectionRef} className="mt-14" aria-labelledby="tab-section-heading">
-        <h2 id="tab-section-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          {activeTab === "experience" ? "Expérience professionnelle" : "Formation"}
+      <section className="mt-14" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Expérience professionnelle
         </h2>
+        <ExperiencePanel />
+      </section>
 
-        {activeTab === "experience" ? <ExperiencePanel /> : <FormationPanel />}
+      <section className="mt-14" aria-labelledby="formation-heading">
+        <h2 id="formation-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Formation
+        </h2>
+        <FormationPanel />
       </section>
 
       {/* Certifications */}
@@ -351,36 +349,27 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* Compétences */}
+      {/* Compétences : mêmes 3 groupes que l'accueil (données homeSkills) */}
       <section className="mt-14" aria-labelledby="skills-heading">
         <h2 id="skills-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           Compétences clés
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {skillGroups.map((group) => (
+        <div className="mt-6 space-y-4">
+          {homeSkills.map((group) => (
             <div
               key={group.id}
               className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                {group.category}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{group.name}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    aria-label={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
-                  >
-                    {hasTechIcon(item) && <TechIcon name={item} size={11} />}
-                    <span aria-hidden="true">{getTechAbbrev(item)}</span>
-                  </span>
-                ))}
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{group.label}</p>
+              <h3 className="mt-1 text-base font-semibold text-zinc-900 dark:text-zinc-100">{group.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{group.proof}</p>
+              <TagList tags={group.items} />
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="font-semibold text-zinc-800 dark:text-zinc-200">Côté pilotage&nbsp;:</span> {homeSkillsExtra}
+        </p>
       </section>
 
       {/* Perso */}
@@ -390,12 +379,12 @@ export function AboutContent() {
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
-            { icon: "🏄", title: "Surf", desc: "Dans l'océan dès que possible. La côte atlantique est juste là." },
-            { icon: "🧗", title: "Escalade", desc: "Bloc en salle et en extérieur. Un bon exutoire après une semaine chargée." },
-            { icon: "🗾", title: "Japonais", desc: "Apprentissage autodidacte en cours. Hiragana, katakana et premiers kanji." },
-          ].map(({ icon, title, desc }) => (
+            { icon: Waves, title: "Surf", desc: "Dans l'océan dès que possible. La côte atlantique est juste là." },
+            { icon: Mountain, title: "Escalade", desc: "Bloc en salle et en extérieur. Un bon exutoire après une semaine chargée." },
+            { icon: Languages, title: "Japonais", desc: "Apprentissage autodidacte en cours. Hiragana, katakana et premiers kanji." },
+          ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-2xl" aria-hidden="true">{icon}</p>
+              <Icon size={22} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <p className="mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</p>
               <p className="mt-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{desc}</p>
             </div>
@@ -403,45 +392,22 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* ── Floating bottom nav ──────────────────────────── */}
-      <div
-        aria-hidden={!showNav}
-        className={`fixed bottom-6 left-0 right-0 z-40 flex justify-center transition-all duration-300 ${
-          showNav ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-3 opacity-0 pointer-events-none"
-        }`}
-      >
-        <nav
-          aria-label="Switcher parcours"
-          className="flex items-center gap-1 rounded-2xl border border-zinc-200/80 bg-white/90 p-1.5 shadow-xl shadow-zinc-200/60 backdrop-blur-md dark:border-zinc-700/60 dark:bg-zinc-900/90 dark:shadow-zinc-950/60"
+      {/* Suite logique de la lecture */}
+      <section className="mt-14 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-10 dark:border-zinc-800" aria-label="Pour aller plus loin">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
-          <button
-            onClick={() => { setActiveTab("experience"); tabSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-            aria-pressed={activeTab === "experience"}
-            aria-label="Expérience"
-            className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors sm:px-5 ${
-              activeTab === "experience"
-                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
-            }`}
-          >
-            <Briefcase size={15} aria-hidden="true" strokeWidth={activeTab === "experience" ? 2.2 : 1.7} />
-            <span className="hidden sm:inline">Expérience</span>
-          </button>
-          <button
-            onClick={() => { setActiveTab("formation"); tabSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-            aria-pressed={activeTab === "formation"}
-            aria-label="Formation"
-            className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors sm:px-5 ${
-              activeTab === "formation"
-                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
-            }`}
-          >
-            <GraduationCap size={15} aria-hidden="true" strokeWidth={activeTab === "formation" ? 2.2 : 1.7} />
-            <span className="hidden sm:inline">Formation</span>
-          </button>
-        </nav>
-      </div>
+          Voir mes projets
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+        <Link
+          href="/#contact"
+          className="rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
+        >
+          Me contacter
+        </Link>
+      </section>
     </main>
   );
 }

@@ -685,5 +685,5 @@ export const metrics = [
   { value: `${projects.length}`, label: "Projets déployés",      sublabel: "open-source & client" },
   { value: "4",                  label: "Marques e-commerce",    sublabel: "Groupe NOVI" },
   { value: "+40 %",              label: "Trafic organique",       sublabel: "audit SEO technique" },
-  { value: "98/100",             label: "Score Lighthouse",       sublabel: "portfolio & projets" },
+  { value: "100/100",            label: "Score PageSpeed",        sublabel: "performance de ce site" },
 ];
