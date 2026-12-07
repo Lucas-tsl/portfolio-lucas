@@ -3,13 +3,13 @@
 
 export const DOTATIONS_EXTENSION = {
   name: "Fiche Produit Dotations",
-  version: "2.2.1",
+  version: "2.3.0",
   releasedAt: "2026-12-07",
   /**
    * Lien de téléchargement du zip (Google Drive, accessible à toute personne ayant le lien). Le zip contient le catalogue interne : il n'est volontairement
    * PAS servi depuis ce dépôt public. Laisser `null` affiche un bouton « Demander l'extension » (e-mail).
    */
-  downloadUrl: "https://drive.google.com/uc?export=download&id=1aa-VsGetDMWj8NX2Zz5MofXC-kNPiOv2" as string | null,
+  downloadUrl: "https://drive.google.com/uc?export=download&id=1LFZz7Ou6KGPoj7AamHCKbTezUORUFcff" as string | null,
   /** Lien Chrome Web Store (non répertorié ou privé au domaine), quand il existera : installation en un clic. */
   webStoreUrl: null as string | null,
   contactEmail: "lucas.troteseil@groupe-novi.com",
@@ -19,7 +19,7 @@ export const DOTATIONS_FEATURES = [
   {
     id: "fiche",
     title: "Fiche parfum au clic",
-    text: "Un clic sur un produit de l'outil ouvre sa fiche : photo du produit, marque, concentration, genre, famille olfactive, notes de tête, de cœur et de fond, saisons et occasions.",
+    text: "Un clic sur un produit de l'outil ouvre sa fiche : marque, concentration, genre, famille olfactive, notes de tête, de cœur et de fond, saisons et occasions, avec un raccourci vers Google Images.",
   },
   {
     id: "recherche",
@@ -75,7 +75,7 @@ export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: stri
   {
     title: "Épinglez l'icône",
     text: "Cliquez sur la pièce de puzzle à droite de la barre d'adresse, puis sur l'épingle à côté de « Fiche Produit Dotations ». L'icône en forme de cœur vert reste ainsi visible. Sur la page des extensions, la carte doit afficher la version et un interrupteur bleu (activée).",
-    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.2.1, activée, dans la liste des extensions.", width: 1400, height: 611 },
+    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.3.0, activée, dans la liste des extensions.", width: 1400, height: 611 },
   },
   {
     title: "Ouvrez l'outil de dotations",
@@ -111,16 +111,16 @@ export const DOTATIONS_USAGE: { title: string; text: string; image: GuideImage }
   {
     title: "La fenêtre de l'extension",
     text: "Un clic sur l'icône ouvre le mode d'emploi et le contact. La base est mise à jour dès réception de l'email d'Angélique ; « Actualiser » la recharge.",
-    image: { src: `${IMG}/popup.webp`, alt: "Fenêtre de l'extension : mode d'emploi, contact et mention « Base mise à jour dès réception de l'email d'Angélique ».", width: 720, height: 1040 },
+    image: { src: `${IMG}/popup.webp`, alt: "Fenêtre de l'extension : mode d'emploi, contact et mention « Base mise à jour dès réception de l'email d'Angélique ».", width: 840, height: 1010 },
   },
   {
     title: "La recherche dans l'outil",
-    text: "Sélecteur d'un collaborateur ouvert, tapez « / » puis quelques mots : nom, marque, note ou occasion. Chaque résultat affiche la photo du produit, la marque, le nom, le parfum, sa famille et le stock ; les produits en rupture sont masqués. Entrée ouvre le premier.",
-    image: { src: `${IMG}/recherche.webp`, alt: "Barre de recherche en haut à droite de l'outil avec la requête « armani » et la liste des produits avec marque, parfum, famille olfactive et stock.", width: 980, height: 1040 },
+    text: "Sélecteur d'un collaborateur ouvert, tapez « / » puis quelques mots : nom, marque, note ou occasion. Chaque résultat affiche la marque, le nom, le parfum, sa famille et le stock ; les produits en rupture sont masqués. Entrée ouvre le premier.",
+    image: { src: `${IMG}/recherche.webp`, alt: "Barre de recherche en haut à droite de l'outil avec la requête « armani » et la liste des produits avec marque, parfum, famille olfactive et stock.", width: 1140, height: 1040 },
   },
   {
     title: "La fiche parfum",
-    text: "Photo du produit, concentration, genre et disponibilité, notes de tête, de cœur et de fond, saisons, occasions et parfums proches. « Choisir ce parfum » le sélectionne.",
-    image: { src: `${IMG}/fiche.webp`, alt: "Fiche parfum Boss Bottled Night : eau de toilette, homme, en stock, notes olfactives, saisons, occasions et suggestions.", width: 960, height: 1210 },
+    text: "Concentration, genre et disponibilité, notes de tête, de cœur et de fond, saisons, occasions et parfums proches. « Choisir ce parfum » le sélectionne.",
+    image: { src: `${IMG}/fiche.webp`, alt: "Fiche parfum Boss Bottled Night : eau de toilette, homme, en stock, notes olfactives, saisons, occasions et suggestions.", width: 960, height: 1190 },
   },
 ];
