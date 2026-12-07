@@ -5,7 +5,9 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Download,
   ExternalLink,
+  FileText,
   Github,
   Lightbulb,
   Lock,
@@ -295,6 +297,43 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+
+      {/* Documentation & téléchargements */}
+      {project.resources && project.resources.length > 0 && (
+        <section className="mb-12" aria-labelledby="resources-heading">
+          <h2
+            id="resources-heading"
+            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          >
+            Documentation
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {project.resources.map((r) => {
+              const Icon = r.kind === "pdf" ? FileText : r.kind === "download" ? Download : ArrowRight;
+              const external = r.kind === "download";
+              return (
+                <li key={r.href}>
+                  <a
+                    href={r.href}
+                    {...(r.kind === "pdf" ? { download: true } : {})}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex h-full items-start gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:bg-emerald-50/50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
+                  >
+                    <Icon size={18} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">{r.label}</span>
+                      {r.description && (
+                        <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">{r.description}</span>
+                      )}
+                    </span>
+                    {external && <span className="sr-only"> (nouvel onglet)</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* Projets liés */}
       {project.related && project.related.length > 0 && (

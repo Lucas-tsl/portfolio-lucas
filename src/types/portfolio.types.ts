@@ -68,6 +68,14 @@ export interface ProjectVariant {
   liveUrl?: string;
 }
 
+export interface ProjectResource {
+  label: string;
+  href: string;
+  description?: string;
+  /** pdf : document téléchargeable ; page : page du site ; download : fichier externe (ex. Google Drive) */
+  kind: "pdf" | "page" | "download";
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -90,6 +98,8 @@ export interface Project {
   internal?: boolean;
   /** Quand un même projet existe en plusieurs versions (ex. plugin WordPress + module PrestaShop) */
   variants?: ProjectVariant[];
+  /** Documentation et téléchargements (PDF, guide, fichier), affichés sur la page détail */
+  resources?: ProjectResource[];
   /** Projets liés, affichés en lien sur la page détail */
   related?: { id: string; label: string }[];
   /** Carte « Projets phares » de l'accueil : version courte et lisible du projet */
