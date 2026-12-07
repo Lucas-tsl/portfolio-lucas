@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChevronDown, Download, Mail, MousePointerClick, Package, RefreshCw, Search, Sparkles, Store } from "lucide-react";
+import { ChevronDown, Download, FileText, Mail, MousePointerClick, Package, RefreshCw, Search, Sparkles, Store } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import {
   DOTATIONS_EXTENSION as EXT,
@@ -93,10 +93,14 @@ export default function FicheProduitDotationsPage() {
             <a href="#installation" className={secondaryBtn}>
               Guide d&apos;installation
             </a>
+            <a href="/docs/fiche-produit-dotations-guide.pdf" download className={secondaryBtn}>
+              <FileText size={16} aria-hidden="true" />
+              Guide en PDF
+            </a>
           </div>
           <p className="mt-5 text-sm text-emerald-100">
             Version {EXT.version} · mise à jour le {releasedLabel} · Chrome, Edge et navigateurs Chromium
-            {EXT.downloadUrl && " · téléchargement réservé aux comptes Groupe Novi"}
+            {EXT.downloadUrl && " · téléchargement réservé aux comptes Groupe Novi et Beautysuccess"}
           </p>
         </div>
       </header>
@@ -209,7 +213,7 @@ export default function FicheProduitDotationsPage() {
           Prêt à l&apos;installer ?
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">
-          Réservée aux équipes Groupe Novi qui utilisent l&apos;outil de dotations.
+          Réservée aux équipes Groupe Novi et Beautysuccess qui utilisent l&apos;outil de dotations.
         </p>
         <div className="mt-6 flex justify-center">
           <GetButton className={solidBtn} />

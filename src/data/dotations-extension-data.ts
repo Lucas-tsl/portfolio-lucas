@@ -82,7 +82,7 @@ export const DOTATIONS_FAQ = [
   },
   {
     q: "La fiche n'apparaît pas ou les données sont vides",
-    a: "Rechargez la page de l'outil. Vérifiez que vous êtes connecté dans Chrome au compte Google Groupe Novi qui a accès au catalogue, puis cliquez sur « Actualiser » dans la fenêtre de l'extension. Sans connexion, l'extension utilise les dernières données enregistrées.",
+    a: "Rechargez la page de l'outil. Vérifiez que vous êtes connecté dans Chrome au compte Google (Groupe Novi ou Beautysuccess) qui a accès au catalogue, puis cliquez sur « Actualiser » dans la fenêtre de l'extension. Sans connexion, l'extension utilise les dernières données enregistrées.",
   },
   {
     q: "« Impossible de charger le fichier manifeste »",

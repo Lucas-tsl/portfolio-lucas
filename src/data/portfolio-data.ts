@@ -396,6 +396,50 @@ export const portfolioData = {
       ],
     },
     {
+      id: "fiche-produit-dotations",
+      title: "Fiche Produit Dotations (extension Chrome)",
+      description:
+        "Extension Chrome pour l'outil de dotations Beautysuccess : un clic sur un produit ouvre sa fiche parfum (famille olfactive, notes de tête, de cœur et de fond, saisons, occasions), une recherche instantanée retrouve n'importe quel parfum par nom, marque abrégée, note ou occasion, et le stock relevé dans le portail s'affiche avec sa date. Données synchronisées depuis un Google Sheet. Outil interne Groupe NOVI, dépôt privé.",
+      role: "Concepteur & développeur",
+      context: "pro",
+      status: "En production",
+      year: "2026",
+      category: "Outil interne",
+      technologies: ["JavaScript", "Chrome Extension (MV3)", "Google Sheets", "Apps Script"],
+      githubUrl: "",
+      liveUrl: "",
+      internal: true,
+      highlights: [
+        "Fiche parfum compacte au clic sur un produit de l'outil, avec suggestions « Dans le même esprit » (même famille, même genre)",
+        "Recherche instantanée (touche « / ») par nom, marque complète ou abrégée (YSL, CK, JPG…), code, note, saison ou occasion",
+        "Stock relevé dans le portail et affiché avec sa date, signalé « à vérifier » au-delà de deux jours",
+        "Catalogue et fiches parfums servis par un Google Sheet, rechargés toutes les 6 heures, avec cache hors ligne",
+      ],
+      challenge:
+        "L'outil de dotations n'affiche que des désignations abrégées (« ADGH », « LVEB »…) sans aucune information olfactive : choisir un parfum pour un collaborateur demandait de chercher chaque référence ailleurs, marque par marque.",
+      result:
+        "Les équipes retrouvent un parfum et sa fiche en quelques secondes sans quitter l'outil, et le catalogue se met à jour depuis le Sheet sans republier l'extension.",
+      timeline: [
+        { date: "2026", label: "Fiche parfum", description: "Injection d'une fiche produit dans l'outil de dotations à partir d'une base de parfums (notes, saisons, occasions)." },
+        { date: "2026", label: "Recherche & Google Sheet", description: "Recherche instantanée par alias de marque et synchronisation du catalogue depuis un Google Sheet partagé." },
+        { date: "2026", label: "Stock & complétion", description: "Relevé du stock dans le portail, complétion automatique de la base et écriture des scans dans le Sheet via Apps Script." },
+      ],
+      resources: [
+        {
+          label: "Guide d'installation et d'utilisation (PDF)",
+          href: "/docs/fiche-produit-dotations-guide.pdf",
+          description: "Fonctions, installation pas à pas et résolution des soucis courants.",
+          kind: "pdf",
+        },
+        {
+          label: "Page d'installation et téléchargement",
+          href: "/fiche-produit-dotations",
+          description: "Téléchargement réservé aux équipes Groupe NOVI et Beautysuccess.",
+          kind: "page",
+        },
+      ],
+    },
+    {
       id: "novi-app",
       title: "NOVI App",
       description:
