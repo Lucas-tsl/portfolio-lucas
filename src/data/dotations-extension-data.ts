@@ -38,8 +38,8 @@ export const DOTATIONS_FEATURES = [
   },
   {
     id: "donnees",
-    title: "Données toujours à jour",
-    text: "Le catalogue et les fiches parfums viennent d'un Google Sheet partagé, rechargé automatiquement toutes les 6 heures ou via le bouton « Actualiser ».",
+    title: "Base toujours à jour",
+    text: "La base des produits et du stock est mise à jour dès réception de l'email d'Angélique. L'extension la recharge toute seule ; le lien « Actualiser » force le rechargement.",
   },
 ] as const;
 
