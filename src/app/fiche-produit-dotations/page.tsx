@@ -6,6 +6,7 @@ import {
   DOTATIONS_FAQ,
   DOTATIONS_FEATURES,
   DOTATIONS_INSTALL_STEPS,
+  DOTATIONS_USAGE,
 } from "@/data/dotations-extension-data";
 
 // Page 100 % statique et sans JavaScript (<details> natifs pour la FAQ).
@@ -155,33 +156,76 @@ export default function FicheProduitDotationsPage() {
           </p>
         )}
 
-        <ol className="mt-8 grid gap-4 lg:grid-cols-2">
+        <ol className="mt-8 space-y-4">
           {DOTATIONS_INSTALL_STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="flex gap-4 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
+              className="grid gap-5 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white"
-              >
-                {i + 1}
-              </span>
-              <div className="min-w-0">
-                <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">
-                  <span className="sr-only">Étape {i + 1} : </span>
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{step.text}</p>
-                {step.code && (
-                  <code className="mt-3 inline-block select-all rounded-lg bg-zinc-100 px-3 py-1.5 font-mono text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-100">
-                    {step.code}
-                  </code>
-                )}
+              <div className="flex gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white"
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    <span className="sr-only">Étape {i + 1} : </span>
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{step.text}</p>
+                  {step.code && (
+                    <code className="mt-3 inline-block select-all rounded-lg bg-zinc-100 px-3 py-1.5 font-mono text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-100">
+                      {step.code}
+                    </code>
+                  )}
+                </div>
               </div>
+              {step.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={step.image.src}
+                  alt={step.image.alt}
+                  width={step.image.width}
+                  height={step.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-xl border border-zinc-200 dark:border-zinc-700"
+                />
+              )}
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mt-16" aria-labelledby="usage-title">
+        <h2 id="usage-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Au quotidien, en images
+        </h2>
+        <ul className="mt-6 grid gap-5 md:grid-cols-3">
+          {DOTATIONS_USAGE.map((u) => (
+            <li
+              key={u.title}
+              className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <div className="flex h-80 items-center justify-center overflow-hidden rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={u.image.src}
+                  alt={u.image.alt}
+                  width={u.image.width}
+                  height={u.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-auto max-w-full rounded-lg object-contain shadow-sm"
+                />
+              </div>
+              <h3 className="mt-4 font-semibold text-zinc-900 dark:text-zinc-100">{u.title}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{u.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-16" aria-labelledby="faq-title">

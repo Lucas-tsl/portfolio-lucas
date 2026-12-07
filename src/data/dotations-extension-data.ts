@@ -3,13 +3,13 @@
 
 export const DOTATIONS_EXTENSION = {
   name: "Fiche Produit Dotations",
-  version: "1.9.0",
+  version: "2.0.0",
   releasedAt: "2026-12-07",
   /**
    * Lien de téléchargement du zip (Google Drive, accessible à toute personne ayant le lien). Le zip contient le catalogue interne : il n'est volontairement
    * PAS servi depuis ce dépôt public. Laisser `null` affiche un bouton « Demander l'extension » (e-mail).
    */
-  downloadUrl: "https://drive.google.com/uc?export=download&id=1V8qyRhwub8dvSoNNLf08CodUPw1pJPUq" as string | null,
+  downloadUrl: "https://drive.google.com/uc?export=download&id=11AKBbR04Jt648RzLD2Cnd_9tSJ-5fA4a" as string | null,
   /** Lien Chrome Web Store (non répertorié ou privé au domaine), quand il existera : installation en un clic. */
   webStoreUrl: null as string | null,
   contactEmail: "lucas.troteseil@groupe-novi.com",
@@ -43,7 +43,16 @@ export const DOTATIONS_FEATURES = [
   },
 ] as const;
 
-export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: string }[] = [
+export interface GuideImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const IMG = "/images/fiche-produit-dotations";
+
+export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: string; image?: GuideImage }[] = [
   {
     title: "Téléchargez et décompressez le fichier",
     text: "Cliquez sur « Télécharger », puis faites un clic droit sur le fichier .zip › « Extraire tout » (sur Mac, un double-clic suffit). Rangez le dossier obtenu dans un endroit où il ne bougera plus, par exemple Documents › Extensions. Ne le supprimez pas après l'installation : Chrome en a besoin.",
@@ -56,14 +65,17 @@ export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: stri
   {
     title: "Activez le « Mode développeur »",
     text: "Cliquez sur l'interrupteur « Mode développeur » en haut à droite de la page (en bas à gauche sur Edge). Ce mode sert seulement à installer une extension qui ne vient pas du Chrome Web Store ; il ne change rien d'autre.",
+    image: { src: `${IMG}/etape-mode-developpeur.webp`, alt: "Page chrome://extensions : l'interrupteur « Mode développeur » en haut à droite est entouré.", width: 1400, height: 445 },
   },
   {
     title: "Chargez le dossier",
-    text: "Cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier décompressé, celui qui contient le fichier manifest.json (et pas le .zip).",
+    text: "Cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier décompressé, celui qui contient le fichier manifest.json (et pas le .zip). La carte « Fiche Produit Dotations » apparaît alors dans la liste.",
+    image: { src: `${IMG}/etape-charger.webp`, alt: "Le bouton « Charger l'extension non empaquetée » apparu après l'activation du mode développeur est entouré.", width: 1400, height: 445 },
   },
   {
     title: "Épinglez l'icône",
-    text: "Cliquez sur la pièce de puzzle à droite de la barre d'adresse, puis sur l'épingle à côté de « Fiche Produit Dotations ». L'icône en forme de cœur vert reste ainsi visible.",
+    text: "Cliquez sur la pièce de puzzle à droite de la barre d'adresse, puis sur l'épingle à côté de « Fiche Produit Dotations ». L'icône en forme de cœur vert reste ainsi visible. Sur la page des extensions, la carte doit afficher la version et un interrupteur bleu (activée).",
+    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.0.0, activée, dans la liste des extensions.", width: 1400, height: 611 },
   },
   {
     title: "Ouvrez l'outil de dotations",
@@ -93,3 +105,22 @@ export const DOTATIONS_FAQ = [
     a: "Oui, sur tous les navigateurs basés sur Chromium, avec la même procédure. Firefox et Safari ne sont pas pris en charge.",
   },
 ] as const;
+
+/** Guide visuel de l'utilisation au quotidien */
+export const DOTATIONS_USAGE: { title: string; text: string; image: GuideImage }[] = [
+  {
+    title: "La fenêtre de l'extension",
+    text: "Un clic sur l'icône ouvre la recherche, le mode d'emploi, le contact et la date des données, avec le lien « Actualiser ».",
+    image: { src: `${IMG}/popup.webp`, alt: "Fenêtre de l'extension : champ de recherche, mode d'emploi, contact et date de mise à jour des données.", width: 760, height: 1138 },
+  },
+  {
+    title: "La recherche dans l'outil",
+    text: "Sélecteur d'un collaborateur ouvert, tapez « / » puis quelques mots : nom, marque, note ou occasion. Entrée ouvre le premier résultat.",
+    image: { src: `${IMG}/recherche.webp`, alt: "Barre de recherche en haut à droite de l'outil avec la requête « vanille soirée femme » et la liste des résultats.", width: 330, height: 480 },
+  },
+  {
+    title: "La fiche parfum",
+    text: "Genre, concentration, référence et stock, notes de tête, de cœur et de fond, saisons, occasions et parfums proches. « Choisir ce parfum » le sélectionne.",
+    image: { src: `${IMG}/fiche.webp`, alt: "Fiche parfum Boss Bottled Night : genre, concentration, stock, notes olfactives, saisons, occasions et suggestions.", width: 560, height: 920 },
+  },
+];
