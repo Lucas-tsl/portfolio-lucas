@@ -3,13 +3,13 @@
 
 export const DOTATIONS_EXTENSION = {
   name: "Fiche Produit Dotations",
-  version: "2.0.3",
+  version: "2.0.4",
   releasedAt: "2026-12-07",
   /**
    * Lien de téléchargement du zip (Google Drive, accessible à toute personne ayant le lien). Le zip contient le catalogue interne : il n'est volontairement
    * PAS servi depuis ce dépôt public. Laisser `null` affiche un bouton « Demander l'extension » (e-mail).
    */
-  downloadUrl: "https://drive.google.com/uc?export=download&id=1AkKGFCPiMEj1cDHXN2wjYNvFdHkf5-jz" as string | null,
+  downloadUrl: "https://drive.google.com/uc?export=download&id=1sXnlE-xVzNfcvKlsXdGpWLdYRTED-Ejr" as string | null,
   /** Lien Chrome Web Store (non répertorié ou privé au domaine), quand il existera : installation en un clic. */
   webStoreUrl: null as string | null,
   contactEmail: "lucas.troteseil@groupe-novi.com",
@@ -75,7 +75,7 @@ export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: stri
   {
     title: "Épinglez l'icône",
     text: "Cliquez sur la pièce de puzzle à droite de la barre d'adresse, puis sur l'épingle à côté de « Fiche Produit Dotations ». L'icône en forme de cœur vert reste ainsi visible. Sur la page des extensions, la carte doit afficher la version et un interrupteur bleu (activée).",
-    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.0.3, activée, dans la liste des extensions.", width: 1400, height: 611 },
+    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.0.4, activée, dans la liste des extensions.", width: 1400, height: 611 },
   },
   {
     title: "Ouvrez l'outil de dotations",
@@ -115,8 +115,8 @@ export const DOTATIONS_USAGE: { title: string; text: string; image: GuideImage }
   },
   {
     title: "La recherche dans l'outil",
-    text: "Sélecteur d'un collaborateur ouvert, tapez « / » puis quelques mots : nom, marque, note ou occasion. Les produits en rupture sont masqués ; chaque résultat affiche la marque et le nom. Entrée ouvre le premier.",
-    image: { src: `${IMG}/recherche.webp`, alt: "Barre de recherche en haut à droite de l'outil avec la requête « armani » et la liste des produits, marque et nom.", width: 660, height: 960 },
+    text: "Sélecteur d'un collaborateur ouvert, tapez « / » puis quelques mots : nom, marque, note ou occasion. Chaque résultat affiche la marque, le nom, le parfum, sa famille et le stock ; les produits en rupture sont masqués. Entrée ouvre le premier.",
+    image: { src: `${IMG}/recherche.webp`, alt: "Barre de recherche en haut à droite de l'outil avec la requête « armani » et la liste des produits avec marque, parfum, famille olfactive et stock.", width: 660, height: 960 },
   },
   {
     title: "La fiche parfum",
