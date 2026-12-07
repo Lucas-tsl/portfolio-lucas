@@ -6,10 +6,10 @@ export const DOTATIONS_EXTENSION = {
   version: "1.9.0",
   releasedAt: "2026-12-07",
   /**
-   * Lien de téléchargement du zip. Le zip contient le catalogue interne : il n'est volontairement
+   * Lien de téléchargement du zip (Google Drive, accessible à toute personne ayant le lien). Le zip contient le catalogue interne : il n'est volontairement
    * PAS servi depuis ce dépôt public. Laisser `null` affiche un bouton « Demander l'extension » (e-mail).
    */
-  downloadUrl: null as string | null,
+  downloadUrl: "https://drive.google.com/uc?export=download&id=1V8qyRhwub8dvSoNNLf08CodUPw1pJPUq" as string | null,
   /** Lien Chrome Web Store (non répertorié ou privé au domaine), quand il existera : installation en un clic. */
   webStoreUrl: null as string | null,
   contactEmail: "lucas.troteseil@groupe-novi.com",

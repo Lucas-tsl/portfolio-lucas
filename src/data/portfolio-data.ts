@@ -434,7 +434,7 @@ export const portfolioData = {
         {
           label: "Page d'installation et téléchargement",
           href: "/fiche-produit-dotations",
-          description: "Téléchargement réservé aux équipes Groupe NOVI et Beautysuccess.",
+          description: "Téléchargement de l'extension pour les équipes Groupe NOVI et Beautysuccess.",
           kind: "page",
         },
       ],

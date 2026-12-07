@@ -100,7 +100,7 @@ export default function FicheProduitDotationsPage() {
           </div>
           <p className="mt-5 text-sm text-emerald-100">
             Version {EXT.version} · mise à jour le {releasedLabel} · Chrome, Edge et navigateurs Chromium
-            {EXT.downloadUrl && " · téléchargement réservé aux comptes Groupe Novi et Beautysuccess"}
+            {EXT.downloadUrl && " · pour les équipes Groupe Novi et Beautysuccess"}
           </p>
         </div>
       </header>
