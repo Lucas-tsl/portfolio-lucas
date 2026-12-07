@@ -3,13 +3,13 @@
 
 export const DOTATIONS_EXTENSION = {
   name: "Fiche Produit Dotations",
-  version: "2.4.3",
+  version: "2.4.4",
   releasedAt: "2026-12-07",
   /**
    * Lien de téléchargement du zip (Google Drive, accessible à toute personne ayant le lien). Le zip contient le catalogue interne : il n'est volontairement
    * PAS servi depuis ce dépôt public. Laisser `null` affiche un bouton « Demander l'extension » (e-mail).
    */
-  downloadUrl: "https://drive.google.com/uc?export=download&id=1QYZbzxJFFSZZgNXUQJOGugy-Z8dCMNFm" as string | null,
+  downloadUrl: "https://drive.google.com/uc?export=download&id=1dJ3BHtzdqBuaa--ou9HNA_5r6YLMMNge" as string | null,
   /** Lien Chrome Web Store (non répertorié ou privé au domaine), quand il existera : installation en un clic. */
   webStoreUrl: null as string | null,
   contactEmail: "lucas.troteseil@groupe-novi.com",
@@ -75,7 +75,7 @@ export const DOTATIONS_INSTALL_STEPS: { title: string; text: string; code?: stri
   {
     title: "Épinglez l'icône",
     text: "Cliquez sur la pièce de puzzle à droite de la barre d'adresse, puis sur l'épingle à côté de « Fiche Produit Dotations ». L'icône en forme de cœur vert reste ainsi visible. Sur la page des extensions, la carte doit afficher la version et un interrupteur bleu (activée).",
-    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.4.3, activée, dans la liste des extensions.", width: 1400, height: 611 },
+    image: { src: `${IMG}/etape-extension-installee.webp`, alt: "La carte de l'extension Fiche Produit Dotations version 2.4.4, activée, dans la liste des extensions.", width: 1400, height: 611 },
   },
   {
     title: "Ouvrez l'outil de dotations",
