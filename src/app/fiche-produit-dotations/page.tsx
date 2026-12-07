@@ -94,7 +94,7 @@ export default function FicheProduitDotationsPage() {
             <a href="#installation" className={secondaryBtn}>
               Guide d&apos;installation
             </a>
-            <a href="/docs/fiche-produit-dotations-guide.pdf" download className={secondaryBtn}>
+            <a href={`/docs/fiche-produit-dotations-guide.pdf?v=${EXT.version}`} download className={secondaryBtn}>
               <FileText size={16} aria-hidden="true" />
               Guide en PDF
             </a>
@@ -185,7 +185,7 @@ export default function FicheProduitDotationsPage() {
               {step.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={step.image.src}
+                  src={`${step.image.src}?v=${EXT.version}`}
                   alt={step.image.alt}
                   width={step.image.width}
                   height={step.image.height}
@@ -212,7 +212,7 @@ export default function FicheProduitDotationsPage() {
               <div className="flex h-80 items-center justify-center overflow-hidden rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={u.image.src}
+                  src={`${u.image.src}?v=${EXT.version}`}
                   alt={u.image.alt}
                   width={u.image.width}
                   height={u.image.height}
