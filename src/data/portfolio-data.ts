@@ -532,6 +532,46 @@ export const portfolioData = {
       ],
     },
     {
+      id: "salonos",
+      title: "SalonOS — la TV du salon pilotée par le PC et le téléphone",
+      description:
+        "Un PC Windows branché à la TV devient une box multimédia : interface TV plein écran (YouTube, Twitch, Crunchyroll, Prime Video, Netflix, Spotify, jeux Steam), télécommande web et appli Android, lumières SmartThings et commandes « Ok Google ». Projet personnel que j'utilise tous les jours. Dépôts privés (PC et Android).",
+      role: "Conception, développement et design",
+      context: "perso",
+      status: "Actif",
+      year: "2026",
+      category: "Maison connectée",
+      technologies: ["Node.js", "JavaScript", "WebSocket", "Java", "Android", "PowerShell", "SmartThings", "Playwright"],
+      githubUrl: "",
+      liveUrl: "",
+      internal: true,
+      highlights: [
+        "Interface TV dans Chrome plein écran : rangée « Reprendre » (épisode Crunchyroll ou Netflix, vidéo YouTube, chaîne Twitch retenus tout seuls), applis, jeux Steam, écran de veille avec heure et météo",
+        "Télécommande web installable : molette de volume, pavé tactile pour piloter la souris, recherche, raccourcis vers les applis les plus ouvertes, mise en page portrait et paysage",
+        "Appli Android native « Salon » : trouve le PC sur le Wi-Fi, boutons de volume du téléphone, tuile des réglages rapides, mini-lecteur sur l'écran verrouillé, « Envoyer sur la TV » depuis le menu Partager",
+        "Maison connectée : lumières SmartThings, Ambilight sans matériel (les lampes prennent la couleur de l'image), commandes vocales « Ok Google » via des interrupteurs virtuels, routines « J'arrive » et « Tu dors ? »",
+        "Manette Xbox en mode TV, allumage et extinction de la TV par le réseau, mise en veille du PC depuis le téléphone, API locale pour Tasker ou Home Assistant",
+        "Mises à jour automatiques du PC et de l'appli Android depuis GitHub, avec retour à la version précédente, sauvegardes quotidiennes des réglages et diagnostic intégré",
+      ],
+      challenge:
+        "Remplacer une box TV par un PC déjà présent, sans matériel en plus : une interface utilisable au canapé avec une télécommande ou une manette, des sites de streaming qui ne sont pas faits pour être pilotés à distance, une appli Android construite sans Android Studio ni Gradle, et des mises à jour qui s'installent seules sans casser l'usage du soir.",
+      result:
+        "Utilisé tous les jours à la maison depuis novembre 2026 : de la version 1.3 à la 1.27 en un mois côté PC (1.23 pour l'appli Android), tests de bout en bout et de mise en page (5 écrans × 4 situations, Playwright), captures régénérées automatiquement à chaque version avec des données simulées.",
+      timeline: [
+        { date: "Novembre 2026", label: "Première version", description: "Serveur Node.js, interface TV dans Chrome et télécommande web sur le Wi-Fi." },
+        { date: "Novembre 2026", label: "Appli Android", description: "WebView et fonctions natives (volume, réglages rapides, écran verrouillé), APK construite sans Gradle." },
+        { date: "Novembre 2026", label: "Maison connectée", description: "Lumières SmartThings, Ambilight, commandes « Ok Google », routines « J'arrive » et « Tu dors ? »." },
+        { date: "Décembre 2026", label: "Version 1.27", description: "Réglages rangés par thème, mises à jour automatiques, télécommande de la TV et du PC." },
+      ],
+      images: [
+        { src: "/images/projects/salonos/tv-accueil.webp", alt: "Accueil de SalonOS sur la TV : rangée Reprendre avec un épisode en cours, puis les applis YouTube, Twitch, Crunchyroll, Prime Video, Jeux PC, Netflix et Spotify", width: 1600, height: 900, caption: "L'accueil sur la TV" },
+        { src: "/images/projects/salonos/telecommande-apercu.webp", alt: "Trois écrans de la télécommande : vidéo en cours avec la molette de volume, accueil avec Reprendre et applis, partie de jeu en cours", width: 1240, height: 900, caption: "La télécommande : vidéo, applis et jeu" },
+        { src: "/images/projects/salonos/telephone.webp", alt: "Quatre écrans de la télécommande : molette de volume autour du bouton OK, pavé tactile, fenêtre Lumières avec couleurs et Ambilight, réglages rangés par thème", width: 1800, height: 954, caption: "Molette, pavé tactile, lumières et réglages" },
+        { src: "/images/projects/salonos/paysage.webp", alt: "Télécommande en mode paysage sur tablette, onglets à gauche et molette au centre", width: 1600, height: 739, caption: "En paysage ou sur tablette" },
+        { src: "/images/projects/salonos/evolution.webp", alt: "Six versions de la télécommande côte à côte, de la 1.3.0 à la 1.27.0", width: 1800, height: 777, caption: "De la version 1.3 à la 1.27" },
+      ],
+    },
+    {
       id: "rue-lucas",
       title: "Rue Lucas — Réservations & Avis",
       description:
