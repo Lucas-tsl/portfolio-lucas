@@ -243,7 +243,8 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
-                  { k: "Version", v: plugin.version },
+                  { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
+                  ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
                   { k: "Plateformes", v: plugin.platforms.join(", ") },
                   { k: "Licence", v: "GPL v2 ou plus" },
                   { k: "Prix", v: "Gratuit" },
