@@ -17,7 +17,7 @@ export function BlogShare({ title, url }: { title: string; url: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">Partager</span>
+      <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Partager</span>
       <a
         href={xUrl}
         target="_blank"

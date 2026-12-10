@@ -29,7 +29,7 @@ export function BlogToc({ entries }: { entries: TocEntry[] }) {
 
   return (
     <nav aria-label="Table des matières" className="sticky top-24 hidden xl:block">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
         Sommaire
       </p>
       <ul className="space-y-1.5 border-l border-zinc-200 dark:border-zinc-800">
