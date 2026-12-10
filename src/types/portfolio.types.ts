@@ -81,6 +81,8 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  /** Résumé affiché sur les cartes de /projects : une ou deux phrases, 140 caractères au plus */
+  summary: string;
   role: string;
   /** Cadre du projet : obligatoire pour que chaque projet soit classé */
   context: ProjectContext;

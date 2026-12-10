@@ -107,6 +107,7 @@ export const portfolioData = {
       title: "Plugin WooCommerce Stories",
       description:
         "Expérience vidéo immersive type TikTok / Instagram Stories intégrée à WooCommerce. Permet aux e-commerçants de mettre en avant leurs produits via des vidéos plein écran sur mobile, avec lecture YouTube optimisée et navigation swipe.",
+      summary: "Vidéos plein écran façon Stories sur les fiches produit WooCommerce, avec swipe sur mobile et lecture YouTube optimisée.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "Actif",
@@ -137,6 +138,7 @@ export const portfolioData = {
       title: "Web App de Traitement d'Images",
       description:
         "Outil en ligne de conversion et compression d'images développé pour répondre à un besoin concret : optimiser les assets web sans perte de qualité visible. Conversion WebP, AVIF, redimensionnement et optimisation automatique.",
+      summary: "Conversion et compression d'images en ligne (WebP, AVIF, redimensionnement) pour alléger les sites sans perte visible.",
       role: "Développeur Back-End",
       context: "perso",
       status: "Disponible",
@@ -166,6 +168,7 @@ export const portfolioData = {
       title: "Plugin Client Review (WordPress)",
       description:
         "Solution sur-mesure de gestion d'avis clients pour WordPress. Collecte, modération et affichage des avis avec schema markup intégré pour améliorer le SEO et le taux de clics dans les SERP.",
+      summary: "Collecte, modération et affichage des avis clients sur WordPress, avec balisage schema.org pour les étoiles dans Google.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "Déployé",
@@ -195,6 +198,7 @@ export const portfolioData = {
       title: "Saito Cache — Cache de pages PrestaShop",
       description:
         "Module de cache de pages complet, gratuit et sans dépendance pour PrestaShop 1.7 et 8, développé pour la boutique Physiomins (Groupe NOVI) : les pages catalogue sont enregistrées en HTML et resservies directement aux visiteurs non connectés au panier vide. Le temps de réponse du serveur passe de 1 à 2 secondes à une centaine de millisecondes. Code public sous licence MIT.",
+      summary: "Cache de pages gratuit pour PrestaShop : des pages servies en 0,1 s au lieu de 1 à 2 s, sans module payant ni accès serveur.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -248,6 +252,7 @@ export const portfolioData = {
       title: "Navi — Hub d'engagement WordPress & PrestaShop",
       description:
         "Un seul bouton flottant qui regroupe plusieurs modules d'engagement client : consentement cookies (Google Consent Mode V2), accessibilité numérique, panier sticky et bulles vidéo type Stories Instagram sur les fiches produit. Deux implémentations, WordPress/WooCommerce et PrestaShop, même architecture et même logique de hub.",
+      summary: "Un bouton flottant qui réunit cookies (Consent Mode V2), accessibilité, panier sticky et stories vidéo, sur WordPress et PrestaShop.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -367,6 +372,7 @@ export const portfolioData = {
       title: "Navi FAQ",
       description:
         "Plugin WordPress/WooCommerce compagnon de Navi : FAQ sur les articles, pages, produits et catégories de produits, avec regroupement optionnel des questions par thème (affichage en onglets) et schéma FAQPage (JSON-LD) généré côté serveur uniquement là où le contenu est réellement visible.",
+      summary: "FAQ par thème sur les articles, pages et produits WordPress, avec un schéma FAQPage généré seulement là où elle est visible.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -398,6 +404,7 @@ export const portfolioData = {
       title: "Prix au 100 ml (WooCommerce)",
       description:
         "Plugin WordPress/WooCommerce qui calcule et affiche automatiquement le prix unitaire au 100 ml sur les fiches produit — obligation légale d'affichage du prix à l'unité de mesure en France pour les produits cosmétiques et d'hygiène. Compatible produits simples et variables, champ ACF dédié ou attributs WooCommerce existants.",
+      summary: "Prix au 100 ml affiché automatiquement sur les fiches WooCommerce, une obligation légale pour les cosmétiques en France.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -426,6 +433,7 @@ export const portfolioData = {
       title: "Review Automator",
       description:
         "Automate Python qui publie les avis clients programmés sur Physiomins, sans intervention manuelle. Lit un Google Sheet planning (statut, date), puis pilote Playwright pour remplir et soumettre le formulaire d'avis en simulant une navigation humaine. Outil interne au Groupe NOVI, dépôt privé.",
+      summary: "Automate Python et Playwright qui publie les avis clients programmés dans un Google Sheet, sans intervention manuelle.",
       role: "Développeur Python / Automatisation",
       context: "pro",
       status: "Actif",
@@ -457,6 +465,7 @@ export const portfolioData = {
       title: "Fiche Produit Dotations (extension Chrome)",
       description:
         "Extension Chrome pour l'outil de dotations Beautysuccess : un clic sur un produit ouvre sa fiche parfum (famille olfactive, notes de tête, de cœur et de fond, saisons, occasions), une recherche instantanée retrouve n'importe quel parfum par nom, marque abrégée, note ou occasion, et le stock relevé dans le portail s'affiche avec sa date. Données synchronisées depuis un Google Sheet. Outil interne Groupe NOVI, dépôt privé.",
+      summary: "Extension Chrome : fiche parfum en un clic, recherche instantanée et stock daté dans l'outil de dotations Beautysuccess.",
       role: "Concepteur & développeur",
       context: "pro",
       status: "En production",
@@ -502,6 +511,7 @@ export const portfolioData = {
       title: "NOVI App",
       description:
         "Application mobile e-commerce premium en React Native/TypeScript qui agrège nativement 4 marques du Groupe NOVI (Les Senteurs Gourmandes, Jozz Beauty, Pure Eden, Physiomins) en unifiant les API WooCommerce et PrestaShop dans une seule expérience d'achat. Dépôt privé.",
+      summary: "Application mobile React Native qui réunit les 4 marques du Groupe NOVI dans un seul parcours d'achat.",
       role: "Développeur Mobile",
       context: "pro",
       status: "Actif",
@@ -533,6 +543,7 @@ export const portfolioData = {
       title: "LSG Checkout Monitor",
       description:
         "Monitoring automatisé quotidien du tunnel de commande invité de lessenteursgourmandes.fr (point relais Colissimo et livraison à domicile), via Playwright et GitHub Actions. S'arrête volontairement avant la saisie de carte bancaire — le compte marchand n'a pas de mode test — et annule automatiquement chaque commande de test créée. Dépôt privé.",
+      summary: "Test quotidien du tunnel de commande avec Playwright et GitHub Actions, arrêté avant le paiement, commandes de test annulées.",
       role: "Développeur QA / Automatisation",
       context: "pro",
       status: "Actif",
@@ -566,6 +577,7 @@ export const portfolioData = {
       title: "PerfManager + PerfDeck — PC de stream piloté depuis le téléphone",
       description:
         "Deux outils pour un PC de jeu et de stream sous Windows : PerfManager bascule le PC en mode Stream + Jeu, Jeu seul ou Bureau en un clic, et PerfDeck transforme le téléphone en Stream Deck pour piloter OBS, les profils et les jeux Steam. Projet personnel, code public.",
+      summary: "Profils Windows Stream, Jeu ou Bureau en un clic, et le téléphone transformé en Stream Deck pour OBS et les jeux Steam.",
       role: "Conception et développement",
       context: "perso",
       status: "Actif",
@@ -599,6 +611,7 @@ export const portfolioData = {
       title: "SalonOS — la TV du salon pilotée par le PC et le téléphone",
       description:
         "Un PC Windows branché à la TV devient une box multimédia : interface TV plein écran (YouTube, Twitch, Crunchyroll, Prime Video, Netflix, Spotify, jeux Steam), télécommande web et appli Android, lumières SmartThings et commandes « Ok Google ». Projet personnel que j'utilise tous les jours. Dépôts privés (PC et Android).",
+      summary: "Un PC branché à la TV devient une box multimédia : interface TV, télécommande web et Android, lumières et commandes vocales.",
       role: "Conception, développement et design",
       context: "perso",
       status: "Actif",
@@ -640,6 +653,7 @@ export const portfolioData = {
       title: "Rue Lucas — Réservations & Avis",
       description:
         "Prototype réalisé pour mon projet de fin de Bachelor à Bordeaux (NexaDigitalClassroom), aujourd'hui archivé : système de réservation pensé pour la maison familiale de la rue Lucas, en trois dépôts — API REST Node.js/Express/MongoDB, dashboard admin Next.js 15/TypeScript et application mobile iOS native en Swift/SwiftUI. Dépôts privés, API et dashboard admin déployés en production sur Vercel.",
+      summary: "Prototype de fin de Bachelor : API Node.js, dashboard Next.js et appli iOS SwiftUI pour réserver une maison familiale.",
       role: "Développeur Full-Stack",
       context: "perso",
       status: "Archivé",
@@ -671,6 +685,7 @@ export const portfolioData = {
       title: "Maison de la rue Lucas — rénovation familiale",
       description:
         "Une maison de ville des Sables-d'Olonne rénovée en famille, pour profiter de la mer, du surf et du Vendée Globe, et autofinancée par la location saisonnière. Le clin d'œil : elle se trouve rue Lucas.",
+      summary: "Une maison de ville rénovée en famille, pour la mer et le surf, et autofinancée par la location saisonnière.",
       role: "Travaux de rénovation & photos de l'annonce",
       context: "perso",
       status: "Actif",
@@ -703,6 +718,7 @@ export const portfolioData = {
       title: "Kaizen Formations",
       description:
         "Site web professionnel développé de A à Z pour Anne Viau, psychologue clinicienne et formatrice accréditée PSSM France. Plateforme complète pour un organisme de formation certifié Qualiopi spécialisé en santé mentale et prévention des RPS.",
+      summary: "Site complet d'un organisme de formation certifié Qualiopi en santé mentale, conçu et développé de A à Z.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "En production",
@@ -762,6 +778,7 @@ export const portfolioData = {
       title: "Portfolio (ce site)",
       description:
         "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Hébergé sur Cloudflare Workers (OpenNext) avec déploiement continu, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
+      summary: "Ce site : Next.js 15 et Tailwind v4 sur Cloudflare Workers, contenu Markdown, formulaire de contact et thème sombre.",
       role: "Développeur Full-Stack",
       context: "perso",
       status: "En production",
