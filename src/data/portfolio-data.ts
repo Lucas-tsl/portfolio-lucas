@@ -532,6 +532,39 @@ export const portfolioData = {
       ],
     },
     {
+      id: "perfmanager",
+      title: "PerfManager + PerfDeck — PC de stream piloté depuis le téléphone",
+      description:
+        "Deux outils pour un PC de jeu et de stream sous Windows : PerfManager bascule le PC en mode Stream + Jeu, Jeu seul ou Bureau en un clic, et PerfDeck transforme le téléphone en Stream Deck pour piloter OBS, les profils et les jeux Steam. Projet personnel, code public.",
+      role: "Conception et développement",
+      context: "perso",
+      status: "Actif",
+      year: "2026",
+      category: "Outil interne",
+      technologies: ["PowerShell", "JavaScript", "OBS WebSocket", "Java", "Android", "C#", "Inno Setup", "GitHub Actions"],
+      githubUrl: "https://github.com/Lucas-tsl/Perfmanager",
+      liveUrl: "",
+      highlights: [
+        "Profils Stream + Jeu, Jeu seul et Bureau : services arrêtés (jamais désactivés), applis inutiles fermées, plan d'alimentation et priorités CPU, avec « Tout restaurer » en un clic",
+        "Suivi en direct du CPU, de la RAM, du GPU (charge et température) et de la VRAM, et des programmes les plus gourmands",
+        "PerfDeck : lancer ou couper le live, enregistrer, clips, scènes, sources, volumes avec vumètres et aperçu de la scène, via le WebSocket d'OBS",
+        "Macros « Démarrer le stream » et « Fin du stream », raccourcis personnalisables (pause BRB, filtres, chapitres) et profil appliqué tout seul au lancement d'un jeu Steam",
+        "Alertes avec vibration : images perdues, micro coupé pendant le live, GPU trop chaud, PC injoignable, même écran éteint dans l'appli Android",
+        "Appli Android native (tuile « Micro OBS », widget, boutons de volume), installateur Windows, accès hors de chez soi via un réseau privé (Meshnet ou Tailscale) et mises à jour automatiques depuis GitHub",
+      ],
+      challenge:
+        "Libérer le processeur pour le jeu pendant un stream sans rien casser dans Windows, et piloter OBS sans écran supplémentaire ni Stream Deck : tout devait être réversible en un clic, protégé par un code d'accès et utilisable depuis le téléphone, à la maison comme dehors.",
+      result:
+        "Conçu pour mon PC de stream : un appui sur le téléphone prépare le PC, lance OBS sur la bonne scène et démarre le live. Les mises à jour s'installent seules quand aucun profil n'est actif, jamais en plein stream, sans écraser les réglages personnels.",
+      related: [{ id: "salonos", label: "SalonOS — la même idée pour la TV du salon" }],
+      timeline: [
+        { date: "2026", label: "PerfManager", description: "Profils PowerShell avec interface Windows intégrée, restauration et suivi des ressources." },
+        { date: "2026", label: "PerfDeck", description: "Appli web sur le téléphone : OBS, profils et jeux Steam, avec appairage par QR code." },
+        { date: "2026", label: "Alertes et vumètres", description: "Vumètres audio, alertes du live et accès à distance par réseau privé." },
+        { date: "2026", label: "Applis et macros", description: "Macros de début et de fin de stream, appli Android native, installateur Windows et mises à jour automatiques." },
+      ],
+    },
+    {
       id: "salonos",
       title: "SalonOS — la TV du salon pilotée par le PC et le téléphone",
       description:
@@ -545,6 +578,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      related: [{ id: "perfmanager", label: "PerfManager + PerfDeck — le PC de stream piloté depuis le téléphone" }],
       highlights: [
         "Interface TV dans Chrome plein écran : rangée « Reprendre » (épisode Crunchyroll ou Netflix, vidéo YouTube, chaîne Twitch retenus tout seuls), applis, jeux Steam, écran de veille avec heure et météo",
         "Télécommande web installable : molette de volume, pavé tactile pour piloter la souris, recherche, raccourcis vers les applis les plus ouvertes, mise en page portrait et paysage",
