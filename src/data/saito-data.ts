@@ -33,7 +33,14 @@ export interface SaitoPlugin {
   wordpressOrg?: string;
   githubUrl: string;
   /** Module PrestaShop équivalent (même esprit, implémentation dédiée) */
-  prestashop?: { githubUrl: string; requirements: string[]; /** Version du module, quand elle diffère de celle de l'extension WordPress */ version?: string };
+  prestashop?: {
+    githubUrl: string;
+    requirements: string[];
+    /** Version du module, quand elle diffère de celle de l'extension WordPress */
+    version?: string;
+    /** Zip au nom fixe de la dernière release (lien stable d'une version à l'autre) */
+    downloadUrl?: string;
+  };
   /** Essai dans WordPress Playground : extensions installées depuis WordPress.org, page ouverte au lancement */
   playground?: { plugins: string[]; url: string };
   features: { title: string; text: string }[];
@@ -245,7 +252,8 @@ export const saitoPlugins: SaitoPlugin[] = [
     prestashop: {
       githubUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
       requirements: ["PrestaShop 1.7.6 à 8.x", "PHP 7.1 à 8.3 (PrestaShop)"],
-      version: "0.1.0",
+      version: "0.1.3",
+      downloadUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip",
     },
     features: [
       { title: "Texte, icône ou les deux", text: "Icônes officielles de la Commission européenne (« AI », « AI GENERATED », « AI MODIFIED ») ou image de votre médiathèque, à la taille et aux couleurs de votre choix." },

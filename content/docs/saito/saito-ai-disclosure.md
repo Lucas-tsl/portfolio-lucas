@@ -12,7 +12,7 @@ summary: Signaler les contenus et images générés ou modifiés par IA, en text
 
 ### PrestaShop
 
-1. Récupérez le zip `saitoaidisclosure-x.y.z.zip` du module [saito-ai-disclosure-prestashop](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop) (artefact de la CI GitHub, ou script `./scripts/build-zip.sh` du dépôt).
+1. Téléchargez [`saitoaidisclosure.zip`](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip), toujours la dernière version publiée (code source : [saito-ai-disclosure-prestashop](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop)).
 2. Installez-le depuis **Modules > Gestionnaire de modules > Installer un module**, puis ouvrez **Configurer** pour régler les mentions.
 
 Compatible PrestaShop 1.7.6 à 8.x, PHP 7.1 à 8.3. Si la boutique utilise un cache de pages, videz-le après un changement de réglages.
