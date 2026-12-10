@@ -85,6 +85,8 @@ La raison : le cookie du back-office de PrestaShop est aussi envoyé sur la bout
 
 La version 1.0.1 corrige ce point : en mode Test, l'employé qui teste est traité comme un visiteur ; en mode Actif, les employés restent exclus. Le cache est vidé à chaque changement de mode, et trois tests de plus couvrent ce cas.
 
+La version 1.0.2, publiée le même jour, rend le module compatible avec PrestaShop 8 : il refusait jusque-là de s'installer au-delà de la branche 1.7. Elle a été vérifiée sur un environnement de test en PrestaShop 8.2.7 (mise en cache, paramètres publicitaires, panier non vide, vidage à la mise à jour d'un produit). Les mesures de production ci-dessous restent celles de la boutique en PrestaShop 1.7.7.5.
+
 C'est la leçon de ce projet : **des tests simulés ne remplacent pas une recette en conditions réelles.** Ils vérifient ce qu'on a pensé à simuler, pas ce que la vraie plateforme fait dans votre dos.
 
 ## 5. Résultats et limites
@@ -111,4 +113,4 @@ Les limites, connues et assumées :
 >
 > Physio Cache fonctionne parce qu'il est conçu et vérifié pour une boutique précise, pas pour toutes.
 
-Le code, les tests et le mode d'emploi sont sur [GitHub](https://github.com/Lucas-tsl/physiocache). Pour le travail sur le front, mon [guide des Core Web Vitals](/blog/core-web-vitals-guide) détaille les techniques utilisées.
+Le code, les tests et le mode d'emploi sont sur [GitHub](https://github.com/Lucas-tsl/physiocache), et le module se [télécharge ici](https://github.com/Lucas-tsl/physiocache/releases/latest/download/physiocache.zip) pour PrestaShop 1.7 et 8. Pour le travail sur le front, mon [guide des Core Web Vitals](/blog/core-web-vitals-guide) détaille les techniques utilisées.

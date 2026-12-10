@@ -193,7 +193,7 @@ export const portfolioData = {
       id: "physiocache",
       title: "Physio Cache — Cache de pages PrestaShop",
       description:
-        "Module PrestaShop 1.7 de cache de pages complet, gratuit et sans dépendance, développé pour la boutique Physiomins (Groupe NOVI) : les pages catalogue sont enregistrées en HTML et resservies directement aux visiteurs non connectés au panier vide. Le temps de réponse du serveur passe de 1 à 2 secondes à une centaine de millisecondes. Code public sous licence MIT.",
+        "Module de cache de pages complet, gratuit et sans dépendance pour PrestaShop 1.7 et 8, développé pour la boutique Physiomins (Groupe NOVI) : les pages catalogue sont enregistrées en HTML et resservies directement aux visiteurs non connectés au panier vide. Le temps de réponse du serveur passe de 1 à 2 secondes à une centaine de millisecondes. Code public sous licence MIT.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -216,6 +216,12 @@ export const portfolioData = {
         "En production, pour un visiteur anonyme : accueil de 1,1–1,5 s à ~0,10 s, catégorie de 1,0–2,2 s à ~0,09–0,10 s, fiche produit de 1,0–1,2 s à ~0,09–0,11 s, soit 10 à 20 fois plus rapide. En amont, le travail sur le front avait déjà fait passer le Lighthouse mobile de 55 à 84 et le LCP de 8,5 s à 2,7 s.",
       resources: [
         {
+          label: "Télécharger le module (physiocache.zip)",
+          href: "https://github.com/Lucas-tsl/physiocache/releases/latest/download/physiocache.zip",
+          description: "Dernière version publiée sur GitHub, à installer depuis Modules > Gestionnaire de modules.",
+          kind: "download",
+        },
+        {
           label: "Étude de cas : diviser par 15 le temps de réponse d'une boutique PrestaShop",
           href: "/blog/physio-cache-prestashop-temps-de-reponse",
           description: "Le constat, le profilage, la conception du cache et le bug trouvé en recette.",
@@ -228,6 +234,7 @@ export const portfolioData = {
         { date: "Décembre 2026", label: "Profilage", description: "450 à 1 100 requêtes SQL par page : seul un cache de pages supprime ce coût." },
         { date: "Décembre 2026", label: "Version 1.0.0", description: "Cache, exclusions, vidage automatique, mode Test et 35 tests sur PHP 7.1 à 8.1." },
         { date: "Décembre 2026", label: "Version 1.0.1", description: "Correctif trouvé en recette réelle : le cookie du back-office excluait l'employé qui testait." },
+        { date: "Décembre 2026", label: "Version 1.0.2", description: "Compatibilité PrestaShop 8, vérifiée sur un environnement de test en PrestaShop 8.2.7 ; cookie du mode Test utilisable en http pour les préproductions." },
       ],
       images: [
         { src: "/images/projects/physiocache/schema.webp", alt: "Schéma : la requête passe par actionDispatcherBefore ; si la page est en cache elle est renvoyée (HIT), sinon PrestaShop la calcule puis actionOutputHTMLBefore l'enregistre si elle est éligible (MISS)", width: 1600, height: 900, caption: "Servir ou enregistrer la page" },
