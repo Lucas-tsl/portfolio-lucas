@@ -6,7 +6,7 @@ import { LazyMotion, m as motion, AnimatePresence } from "framer-motion";
 
 // Animations de layout (réorganisation de la grille au filtrage) : moteur complet chargé en différé
 const loadLayoutFeatures = () => import("@/lib/motion-features-layout").then((mod) => mod.default);
-import { ArrowRight, CheckCircle2, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
 import { PROJECT_CATEGORIES, PROJECT_CONTEXT_LABELS, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
@@ -109,7 +109,19 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 }
 
 /* ── Project card ────────────────────────────────────────────────── */
+// Gabarit de carte uniforme : titre sur 2 lignes, rôle sur 1, résumé sur 3, une seule ligne de technologies.
+// Le détail (description complète, points clés) est sur la page du projet.
+const MAX_TECH = 3;
+
+// Boutons de carte : même hauteur, même bordure (transparente ou non) pour un alignement exact
+const BTN_BASE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition lg:px-3";
+const BTN_OUTLINE = `${BTN_BASE} border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800`;
+const BTN_PRIMARY = `${BTN_BASE} border-emerald-700 bg-emerald-700 text-white hover:border-emerald-800 hover:bg-emerald-800 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500`;
+const BTN_GHOST = `${BTN_BASE} -mr-2.5 border-transparent lg:-mr-3 text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400`;
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const shownTech = project.technologies.slice(0, MAX_TECH);
+  const hiddenTech = project.technologies.slice(MAX_TECH);
   return (
     <motion.article
       layout
@@ -118,7 +130,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }}
       aria-labelledby={`project-${project.id}`}
-      className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+      className="flex h-full min-w-0 flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div className="flex flex-wrap items-center gap-2">
         <span
@@ -150,7 +162,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </div>
       <h3
         id={`project-${project.id}`}
-        className="mt-3 text-base font-semibold text-zinc-900 dark:text-zinc-100"
+        className="mt-3 line-clamp-2 min-h-12 text-base font-semibold leading-6 text-zinc-900 dark:text-zinc-100"
+        title={project.title}
       >
         <Link
           href={`/projects/${project.id}`}
@@ -160,40 +173,37 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </Link>
       </h3>
 
-      <p className="mt-1 text-xs font-medium text-zinc-500">{project.role}</p>
-      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
-
-      {project.highlights.length > 0 && (
-        <ul className="mt-4 space-y-1.5" aria-label="Points clés">
-          {project.highlights.map((h) => (
-            <li key={h} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-              <CheckCircle2
-                size={14}
-                className="mt-0.5 shrink-0 text-emerald-500 dark:text-emerald-400"
-                aria-hidden="true"
-              />
-              {h}
-            </li>
-          ))}
-        </ul>
-      )}
+      <p className="mt-1 truncate text-xs font-medium text-zinc-500" title={project.role}>{project.role}</p>
+      <p className="mt-3 line-clamp-3 min-h-18 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.summary}</p>
 
       <div className="flex-1" />
 
-      <div className="mt-5 flex flex-wrap gap-1.5">
-        {project.technologies.map((tech) => (
-          <span
+      {/* Une seule ligne : 3 technologies au plus, le reste en « +N » */}
+      <ul className="mt-5 flex min-w-0 items-center gap-1.5" aria-label="Technologies">
+        {shownTech.map((tech) => (
+          <li
             key={tech}
             title={tech}
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+            className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
           >
             {hasTechIcon(tech) && <TechIcon name={tech} size={12} />}
-            <TechLabel name={tech} />
-          </span>
+            <span className="truncate"><TechLabel name={tech} /></span>
+          </li>
         ))}
-      </div>
+        {hiddenTech.length > 0 && (
+          <li
+            title={hiddenTech.join(", ")}
+            className="shrink-0 rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+          >
+            +{hiddenTech.length}
+            <span className="sr-only"> : {hiddenTech.join(", ")}</span>
+          </li>
+        )}
+      </ul>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      {/* Rangée d'actions : boutons à gauche, « Détails » toujours en haut à droite ; tous à la même hauteur (h-8) */}
+      <div className="mt-4 flex items-start justify-between gap-2 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+        <div className="flex min-h-8 min-w-0 flex-wrap gap-2">
         {project.variants && project.variants.length > 0 ? (
           project.variants.map((variant) => (
             <a
@@ -202,11 +212,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Voir la version ${variant.label} de ${project.title} (nouvel onglet)`}
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              className={BTN_OUTLINE}
             >
-              {variant.liveUrl ? <ExternalLink size={14} aria-hidden="true" /> : <Github size={14} aria-hidden="true" />}
               <TechIcon name={variant.label} size={14} />
-              {variant.liveUrl ? `Site ${variant.label}` : variant.label}
+              {variant.label}
             </a>
           ))
         ) : (
@@ -217,10 +226,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Code source de ${project.title} sur GitHub`}
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                className={BTN_OUTLINE}
               >
                 <Github size={14} aria-hidden="true" />
-                Code source
+                <span className="lg:hidden">Code</span>
+                <span className="hidden lg:inline">Code source</span>
               </a>
             )}
             {project.liveUrl && (
@@ -229,20 +239,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"} : ${project.title}`}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-xs font-medium text-white transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className={BTN_PRIMARY}
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                {project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}
+                <span className="lg:hidden">{project.category === "Rénovation" ? "Annonce" : "En ligne"}</span>
+                <span className="hidden lg:inline">{project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}</span>
               </a>
             )}
           </>
         )}
+        </div>
         <Link
           href={`/projects/${project.id}`}
           aria-label={`Détails : ${project.title}`}
-          className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+          className={BTN_GHOST}
         >
-          Détails
+          <span className="hidden lg:inline">Détails</span>
           <ArrowRight size={13} aria-hidden="true" />
         </Link>
       </div>
@@ -283,7 +295,7 @@ export function ProjectsBrowser() {
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
     return projects.filter((p) => {
-      if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q) && !p.technologies.some((t) => t.toLowerCase().includes(q))) return false;
+      if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q) && !p.summary.toLowerCase().includes(q) && !p.technologies.some((t) => t.toLowerCase().includes(q))) return false;
       if (activeContext !== ALL && p.context !== activeContext) return false;
       if (activeCategory !== ALL && p.category !== activeCategory) return false;
       if (activeYear !== ALL && p.year !== activeYear) return false;
@@ -409,7 +421,7 @@ export function ProjectsBrowser() {
                   </h2>
                   <span className="text-sm text-zinc-500 dark:text-zinc-400">{c.description}</span>
                 </div>
-                <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
+                <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
                   <AnimatePresence mode="popLayout">
                     {items.map((project, idx) => (
                       <ProjectCard key={project.id} project={project} index={idx} />

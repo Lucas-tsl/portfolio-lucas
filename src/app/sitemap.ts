@@ -11,9 +11,9 @@ import { BASE_URL } from "@/lib/site";
 const PAGE_UPDATED = {
   home: "2026-12-03",
   about: "2026-12-02",
-  projects: "2026-12-07", // liste des projets ET pages détail
+  projects: "2026-12-10", // liste des projets ET pages détail
   formations: "2026-12-02",
-  saito: "2026-12-03", // page /saito ET pages /saito/[slug] (documentation)
+  saito: "2026-12-10", // page /saito ET pages /saito/[slug] (documentation)
   cv: "2026-12-02",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",

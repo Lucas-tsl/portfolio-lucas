@@ -81,6 +81,8 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  /** Résumé affiché sur les cartes de /projects : une ou deux phrases, 140 caractères au plus */
+  summary: string;
   role: string;
   /** Cadre du projet : obligatoire pour que chaque projet soit classé */
   context: ProjectContext;
@@ -101,6 +103,8 @@ export interface Project {
   variants?: ProjectVariant[];
   /** Documentation et téléchargements (PDF, guide, fichier), affichés sur la page détail */
   resources?: ProjectResource[];
+  /** Articles de blog liés (slugs de content/blog), affichés sur la fiche et, en retour, sur l'article */
+  articles?: string[];
   /** Projets liés, affichés en lien sur la page détail */
   related?: { id: string; label: string }[];
   /** Carte « Projets phares » de l'accueil : version courte et lisible du projet */

@@ -1,6 +1,8 @@
 ---
 title: "WordPress ou Next.js pour votre site e-commerce en 2026 : comment vraiment choisir"
 summary: "WordPress/WooCommerce et Next.js sont deux approches radicalement différentes pour un projet e-commerce. L'un n'est pas meilleur que l'autre — tout dépend de votre contexte. Voici une grille de décision honnête, basée sur des projets réels."
+seoTitle: "WordPress ou Next.js pour un e-commerce en 2026 ?"
+description: "WooCommerce ou Next.js pour votre boutique ? Une grille de décision tirée de projets réels, selon votre équipe, votre budget et vos besoins."
 category: "Développement Web"
 tags: ["nextjs", "wordpress", "woocommerce", "e-commerce", "headless", "cms"]
 publishedAt: "2026-06-17"
@@ -29,7 +31,7 @@ Avec les bons plugins (Yoast, Rank Math) et un thème bien construit, WordPress 
 
 ## Ce que Next.js apporte vraiment
 
-Next.js, c'est un framework React qui génère des pages statiques ou server-side au moment du build ou à la requête. Ce n'est pas un CMS — c'est un outil de développement.
+[Next.js](https://nextjs.org/), c'est un framework React qui génère des pages statiques ou server-side au moment du build ou à la requête. Ce n'est pas un CMS — c'est un outil de développement.
 
 **La performance par défaut**
 Un site Next.js bien construit avec des images optimisées, du Static Site Generation et un bon CDN atteint naturellement des scores Lighthouse élevés. Il n'y a pas de plugins tiers qui injectent 200 Ko de JavaScript, pas de requêtes PHP synchrones, pas de cache à configurer manuellement.
@@ -73,7 +75,7 @@ Je la recommande pour des projets avec une équipe technique dédiée et un vrai
 
 Chez les marques e-commerce sur lesquelles je travaille, WordPress/WooCommerce reste le bon choix dans 80% des cas. Les raisons sont pragmatiques : l'écosystème est mature, les équipes connaissent l'outil, et les gains théoriques de performance de Next.js sont souvent rattrapés par un WordPress bien optimisé (bonne configuration de cache, images WebP, CDN, lazy loading).
 
-Next.js brille sur des projets où le produit est le site lui-même — une application web avec une logique métier complexe, une expérience utilisateur très spécifique, ou une architecture qui doit évoluer vite.
+Next.js brille sur des projets où le produit est le site lui-même — une application web avec une logique métier complexe, une expérience utilisateur très spécifique, ou une architecture qui doit évoluer vite. J'ai par exemple choisi Next.js pour [Kaizen Formations](/projects/kaizen-formations) ([kaizen-formations.fr](https://www.kaizen-formations.fr/)) et pour [ce portfolio](/projects/portfolio). Côté WordPress et WooCommerce, ce sont les [extensions Saito](/saito) que je développe et maintiens.
 
 La question n'est pas "quelle technologie est meilleure" mais "quelle technologie correspond à votre équipe, votre budget et votre modèle de croissance sur les 3 prochaines années".
 

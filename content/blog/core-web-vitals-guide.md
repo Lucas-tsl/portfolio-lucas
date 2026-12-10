@@ -1,6 +1,8 @@
 ---
 title: "Core Web Vitals e-commerce : retour sur l'optimisation de 400 fiches produits"
 summary: "Retour d'expérience concret sur l'amélioration des Core Web Vitals pour plusieurs boutiques WooCommerce et PrestaShop — ce qui impacte vraiment le score, ce qui ne sert à rien."
+seoTitle: "Core Web Vitals e-commerce : 400 fiches optimisées"
+description: "Ce qui améliore vraiment les Core Web Vitals d'une boutique WooCommerce ou PrestaShop, et ce qui ne sert à rien : retour d'expérience concret."
 category: "SEO / Performance"
 tags: ["core-web-vitals", "seo", "woocommerce", "performance", "e-commerce"]
 publishedAt: "2026-05-12"
@@ -95,7 +97,7 @@ add_filter('woocommerce_single_product_image_thumbnail_html', function($html) {
 
 | Outil | Usage |
 |---|---|
-| PageSpeed Insights | Diagnostic par URL, données de terrain (CrUX) |
+| [PageSpeed Insights](https://pagespeed.web.dev/) | Diagnostic par URL, données de terrain (CrUX) |
 | Chrome DevTools — Performance | Timeline d'enregistrement en live |
 | WebPageTest | Test multi-région, filmstrip du chargement |
 | Google Search Console — Rapport CWV | Vue agrégée sur tout le site |
@@ -111,3 +113,5 @@ Tester avec Chrome DevTools en simulant un réseau 4G lent et un CPU ×4 throttl
 ---
 
 Ces optimisations ne sont pas spectaculaires à décrire, mais elles ont un impact direct : meilleur positionnement, taux de rebond plus faible, et sessions plus longues sur mobile. Sur une boutique e-commerce, chaque dixième de seconde se traduit en conversion.
+
+Pour aller plus loin côté serveur : [comment un cache de pages a divisé par 15 le temps de réponse d'une boutique PrestaShop](/blog/physio-cache-prestashop-temps-de-reponse), sans module payant ni accès à la configuration du serveur. Et pour la structure, le balisage et le maillage : [SEO technique WooCommerce](/blog/seo-technique-woocommerce).

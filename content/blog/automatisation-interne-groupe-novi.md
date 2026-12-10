@@ -1,6 +1,8 @@
 ---
 title: "Trois automatisations internes, trois contraintes non négociables"
 summary: "Un bot qui publie des avis clients, un monitoring qui surveille un tunnel de commande en production, une extension qui affiche des fiches produit — retour sur trois outils internes développés pour le Groupe NOVI, et la règle de sécurité qui a guidé chacun."
+seoTitle: "Trois automatisations internes et leurs garde-fous"
+description: "Un bot d'avis clients, un monitoring de tunnel de commande et une extension Chrome : trois outils internes et la règle de sécurité de chacun."
 category: "Automatisation"
 tags: ["automatisation", "playwright", "python", "typescript", "outillage-interne"]
 publishedAt: "2026-08-14"
@@ -67,8 +69,8 @@ Le script est idempotent : relancé sur un catalogue mis à jour, il ignore les 
 
 ## Le fil commun
 
-Ces trois outils n'ont presque rien en commun techniquement — Python et Playwright pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome et l'API Anthropic pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, l'absence de clé API distribuée — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
+Ces trois outils n'ont presque rien en commun techniquement — Python et [Playwright](https://playwright.dev/python/) pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome et l'API Anthropic pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, l'absence de clé API distribuée — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
 
 ---
 
-Ces trois projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé.
+Ces trois projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé. Chaque fiche détaille le contexte, les choix techniques et les résultats : [Review Automator](/projects/review-automator), [LSG Checkout Monitor](/projects/lsg-checkout-monitor) et [Fiche Produit Dotations](/projects/fiche-produit-dotations).

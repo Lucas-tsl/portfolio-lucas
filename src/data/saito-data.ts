@@ -9,13 +9,17 @@ import type { ProjectImage } from "@/types/portfolio.types";
 export type SaitoPlatform = "WordPress" | "PrestaShop";
 export type WooCommerceNeed = "requis" | "optionnel" | "non";
 
-export type SaitoGroup = "engagement" | "catalogue" | "contenu";
+export type SaitoGroup = "engagement" | "catalogue" | "contenu" | "performance";
 
 export const SAITO_GROUPS: { value: SaitoGroup; label: string; description: string }[] = [
   { value: "engagement", label: "Engagement & conversion",   description: "Retenir le visiteur et l'aider à commander" },
   { value: "catalogue",  label: "Fiches produit",            description: "Mieux présenter et expliquer les produits" },
   { value: "contenu",    label: "Contenu, SEO & conformité", description: "Être trouvé localement et rester transparent" },
+  { value: "performance", label: "Performance",              description: "Des pages servies plus vite" },
 ];
+
+/** Licence par défaut des extensions WordPress */
+export const GPL2 = { label: "GPL v2 ou plus", url: "https://www.gnu.org/licenses/gpl-2.0.html" };
 
 export interface SaitoPlugin {
   slug: string;
@@ -32,17 +36,33 @@ export interface SaitoPlugin {
   /** Publiée sur le répertoire officiel WordPress.org */
   wordpressOrg?: string;
   githubUrl: string;
+  /** Zip au nom fixe de la dernière release (module seul, sans WordPress.org) */
+  downloadUrl?: string;
+  /** Licence, si différente de la GPL v2 */
+  license?: { label: string; url: string };
   /** Module PrestaShop équivalent (même esprit, implémentation dédiée) */
-  prestashop?: { githubUrl: string; requirements: string[] };
+  prestashop?: {
+    githubUrl: string;
+    requirements: string[];
+    /** Version du module, quand elle diffère de celle de l'extension WordPress */
+    version?: string;
+    /** Zip au nom fixe de la dernière release (lien stable d'une version à l'autre) */
+    downloadUrl?: string;
+  };
   /** Essai dans WordPress Playground : extensions installées depuis WordPress.org, page ouverte au lancement */
   playground?: { plugins: string[]; url: string };
   features: { title: string; text: string }[];
   /** Shortcodes et blocs, affichés en tableau */
   shortcodes?: { code: string; effect: string }[];
   screenshots: ProjectImage[];
+  /** Articles de blog liés (slugs de content/blog) */
+  articles?: string[];
   /** Étude de cas liée dans /projects */
   projectId?: string;
 }
+
+/** Module PrestaShop seul (pas de version WordPress) */
+export const isPrestaShopOnly = (p: SaitoPlugin) => p.platforms.length === 1 && p.platforms[0] === "PrestaShop";
 
 const img = (slug: string, file: string, width: number, height: number, alt: string, caption?: string): ProjectImage => ({
   src: `/images/saito/${slug}/${file}.webp`,
@@ -71,6 +91,7 @@ export const saitoPlugins: SaitoPlugin[] = [
       requirements: ["PrestaShop 1.7 à 8.x"],
     },
     playground: { plugins: ["woocommerce", "saito-navi"], url: "/" },
+    articles: ["navi-hub-engagement-wordpress-prestashop"],
     features: [
       { title: "Consentement cookies", text: "Bannière RGPD et modale de préférences, compatibles Google Consent Mode V2, avec la marche à suivre pour Google Tag Manager." },
       { title: "Accessibilité", text: "Taille du texte, contraste, curseur agrandi, soulignage des liens et choix de la langue (WPML ou GTranslate)." },
@@ -179,6 +200,7 @@ export const saitoPlugins: SaitoPlugin[] = [
     wordpressOrg: "https://wordpress.org/plugins/saito-faq/",
     githubUrl: "https://github.com/Lucas-tsl/saito-faq",
     playground: { plugins: ["woocommerce", "saito-faq"], url: "/wp-admin/" },
+    articles: ["seo-technique-woocommerce"],
     features: [
       { title: "Partout, catégories comprises", text: "Articles, pages, produits et catégories de produits ; d'autres contenus s'ajoutent par filtre." },
       { title: "Thèmes en onglets", text: "Donnez le même thème à plusieurs questions : elles se regroupent sous un onglet. Un seul thème : simple accordéon." },
@@ -235,13 +257,20 @@ export const saitoPlugins: SaitoPlugin[] = [
     name: "Saito AI Disclosure",
     tagline: "Signalez les textes et images générés ou modifiés par IA, avec les icônes officielles de l'Union européenne.",
     description:
-      "Saito AI Disclosure affiche une mention « Contenu généré par IA », « Rédigé avec l'aide de l'IA » ou « Image modifiée par IA » sur les contenus et les images concernés, en texte, en icône officielle de l'UE ou les deux.",
+      "Saito AI Disclosure affiche une mention « Contenu généré par IA », « Rédigé avec l'aide de l'IA » ou « Image modifiée par IA » sur les contenus et les images concernés, en texte, en icône officielle de l'UE ou les deux. Disponible pour WordPress et PrestaShop.",
     group: "contenu",
-    platforms: ["WordPress"],
+    platforms: ["WordPress", "PrestaShop"],
     version: "0.2.0",
     woocommerce: "optionnel",
     requirements: ["WordPress 6.4 ou plus", "PHP 7.4 ou plus"],
     githubUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure",
+    prestashop: {
+      githubUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
+      requirements: ["PrestaShop 1.7.6 à 8.x", "PHP 7.1 à 8.3 (PrestaShop)"],
+      version: "0.1.3",
+      downloadUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip",
+    },
+    articles: ["mention-ia-article-50-ai-act-saito-ai-disclosure", "ia-seo-automatisation-2026"],
     features: [
       { title: "Texte, icône ou les deux", text: "Icônes officielles de la Commission européenne (« AI », « AI GENERATED », « AI MODIFIED ») ou image de votre médiathèque, à la taille et aux couleurs de votre choix." },
       { title: "Par contenu", text: "Mention choisie sur chaque article, page ou produit, affichée sous ou au-dessus du contenu, ou seulement là où vous placez le shortcode." },
@@ -249,10 +278,72 @@ export const saitoPlugins: SaitoPlugin[] = [
       { title: "Détection à l'import", text: "Une image qui porte des métadonnées IA (IPTC, Content Credentials / C2PA) reçoit automatiquement la bonne mention." },
       { title: "Lisible par les machines", text: "Type de source schema.org (digitalSourceType) publié en JSON-LD pour les moteurs de recherche et les outils d'IA." },
       { title: "Registre IA", text: "Liste de tous les contenus et images signalés, avec date et origine du signalement, filtres et export CSV." },
-      { title: "Multilingue", text: "Mentions traduisibles avec WPML (String Translation)." },
+      { title: "Multilingue", text: "Mentions traduisibles avec WPML (String Translation) sur WordPress, texte saisi par langue de la boutique sur PrestaShop." },
     ],
-    shortcodes: [{ code: "[saito_ai_disclosure]", effect: "Affiche la mention (attributs id=\"123\" et mention=\"ai_generated\")" }],
-    screenshots: [],
+    shortcodes: [
+      { code: "[saito_ai_disclosure]", effect: "WordPress : affiche la mention (attributs id=\"123\" et mention=\"ai_generated\")" },
+      { code: "{widget name='saitoaidisclosure'}", effect: "PrestaShop : affiche la mention (paramètres entity, id et mention)" },
+    ],
+    screenshots: [
+      img("saito-ai-disclosure", "article", 1100, 1367, "Article WordPress avec une étiquette « AI GENERATED — Image générée par IA » posée sur l'image et la mention « Texte rédigé avec l'aide de l'intelligence artificielle, relu par notre équipe » sous le texte", "Étiquette sur l'image et mention sous le texte"),
+      img("saito-ai-disclosure", "mention-reglages", 1600, 807, "Réglage d'une mention : nom, texte affiché aux visiteurs, mode icône et texte, icône UE « AI GENERATED », type de source pour les machines et aperçu", "Réglage d'une mention, avec aperçu"),
+      img("saito-ai-disclosure", "registre", 1600, 533, "Registre IA : compteurs par mention, filtres, export CSV et liste des contenus signalés avec la mention, le type de source, l'origine et la date", "Le registre IA et son export CSV"),
+      img("saito-ai-disclosure", "icones-ue", 1600, 640, "Les trois icônes officielles de l'UE : icône de base « AI », « AI GENERATED » et « AI MODIFIED »", "Les icônes officielles de l'UE"),
+    ],
+  },
+  {
+    slug: "saito-cache",
+    name: "Saito Cache",
+    tagline: "Cache de pages complet et gratuit pour PrestaShop : des pages servies en 0,1 s au lieu de 1 à 2 s.",
+    description:
+      "Saito Cache enregistre en HTML les pages catalogue de PrestaShop (accueil, catégories, fiches produit, pages CMS) et les resert directement aux visiteurs non connectés au panier vide : PrestaShop ne recalcule rien. En production, les pages répondent 10 à 20 fois plus vite. Anciennement Physio Cache.",
+    group: "performance",
+    platforms: ["PrestaShop"],
+    version: "2.0.1",
+    woocommerce: "non",
+    requirements: ["PrestaShop 1.7.1 à 8.x", "PHP 7.1 à 8.1"],
+    githubUrl: "https://github.com/Lucas-tsl/saito-cache-prestashop",
+    downloadUrl: "https://github.com/Lucas-tsl/saito-cache-prestashop/releases/latest/download/saitocache.zip",
+    license: { label: "MIT", url: "https://opensource.org/licenses/MIT" },
+    articles: ["physio-cache-prestashop-temps-de-reponse", "core-web-vitals-guide"],
+    projectId: "saito-cache",
+    features: [
+      { title: "Cache de pages complet", text: "Accueil, catégories, fiches produit et pages CMS servies depuis un fichier HTML aux visiteurs non connectés au panier vide." },
+      { title: "Sans risque pour les contenus personnels", text: "Jamais de cache pour un client connecté, un panier non vide, les requêtes AJAX, les filtres et la recherche, les messages, la maintenance ou le debug." },
+      { title: "Mode Test", text: "Un cookie secret limite le cache à un seul navigateur, le temps de tout vérifier avant de l'activer pour tous." },
+      { title: "En-tête de contrôle", text: "X-Saito-Cache indique HIT, MISS ou, en mode Test, BYPASS avec la raison (panier non vide, paramètre d'URL…)." },
+      { title: "Vidage automatique", text: "À chaque changement de produit, prix, catégorie, page CMS, contenu Creative Elements ou article de blog, rupture de stock comprise, avec une durée de vie maximale réglable." },
+      { title: "Reprise de Physio Cache", text: "À l'installation, le mode, la durée de vie, les pages concernées et le secret du mode Test sont repris, et Physio Cache passe en mode Désactivé." },
+    ],
+    screenshots: [
+      img("saito-cache", "schema", 1600, 900, "Schéma : la requête passe par actionDispatcherBefore ; si la page est en cache elle est renvoyée (HIT), sinon PrestaShop la calcule puis actionOutputHTMLBefore l'enregistre si elle est éligible (MISS)", "Le fonctionnement : deux hooks natifs de PrestaShop"),
+    ],
+  },
+  {
+    slug: "saito-topbar",
+    name: "Saito Top Bar",
+    tagline: "Une barre défilante en haut de la boutique : la note des avis clients alterne avec vos messages promo.",
+    description:
+      "Saito Top Bar remplace la top bar du thème PrestaShop par une seule barre défilante, où la note des avis clients (étoiles, note et phrase de réassurance) alterne avec jusqu'à quatre messages promotionnels. Accessible, sans dépendance JavaScript et sans décalage de mise en page. Anciennement pmtopbar.",
+    group: "engagement",
+    platforms: ["PrestaShop"],
+    version: "2.0.0",
+    woocommerce: "non",
+    requirements: ["PrestaShop 1.7.6 à 8.x", "PHP 7.4 à 8.3", "Thème appelant le hook displayBanner"],
+    githubUrl: "https://github.com/Lucas-tsl/saito-topbar-prestashop",
+    license: { label: "AFL 3.0", url: "https://opensource.org/licenses/AFL-3.0" },
+    features: [
+      { title: "Avis et promos dans une barre", text: "Étoiles remplies au dixième près, note « 4,8/5 », phrase de réassurance et lien vers les avis, en alternance avec jusqu'à 4 messages promo en HTML." },
+      { title: "Navigation au choix", text: "Chevrons, balayage au doigt sur mobile et défilement automatique réglable, en pause au survol et au focus clavier." },
+      { title: "Accessible", text: "Carrousel déclaré et numéroté, vrais boutons utilisables au clavier, diapositives cachées retirées de la lecture, prefers-reduced-motion respecté (WCAG 2.2.2)." },
+      { title: "Sans décalage de page", text: "Une seule ligne, non fixée en haut de l'écran ; hauteur constante d'un message à l'autre, donc aucun CLS. Environ 4 Ko de CSS et 3 Ko de JS, sans jQuery." },
+      { title: "SEO et moteurs génératifs", text: "Tout le texte est rendu côté serveur ; pas de titre dans la barre, et volontairement pas de balisage AggregateRating sur une note saisie à la main." },
+      { title: "Reprise des réglages", text: "Le message et la couleur du module infobanner, ainsi que les réglages de l'ancien pmtopbar, sont repris à l'installation." },
+    ],
+    screenshots: [
+      img("saito-topbar", "ordinateur", 1008, 352, "Barre en haut de la boutique Physiomins sur ordinateur : la note 4,8/5 avec cinq étoiles, puis un message promo", "Sur ordinateur, chez Physiomins : avis puis message promo"),
+      img("saito-topbar", "mobile", 828, 492, "Barre sur mobile : texte court des avis, puis message promo sur deux lignes", "Sur mobile : texte court des avis, puis message promo"),
+    ],
   },
 ];
 

@@ -1,6 +1,8 @@
 ---
 title: "Navi : d'un correctif ponctuel à un hub d'engagement WordPress et PrestaShop"
 summary: "Comment trois hubs site-spécifiques développés dans l'urgence sont devenus Navi, un plugin unique à architecture modulaire, puis un module PrestaShop — et ce que le portage d'un écosystème à l'autre m'a appris sur le consentement cookies."
+seoTitle: "Navi : un hub d'engagement WordPress et PrestaShop"
+description: "Comment trois correctifs site par site sont devenus Navi, un plugin modulaire puis un module PrestaShop, et ce que j'ai appris sur les cookies."
 category: "WordPress / PrestaShop"
 tags: ["wordpress", "prestashop", "plugin", "rgpd", "consent-mode", "accessibilite"]
 publishedAt: "2026-07-22"
@@ -81,4 +83,4 @@ Le panier sticky a posé un défi inverse. Sur WordPress, WooCommerce expose une
 
 ---
 
-Navi est développé pour le Groupe NOVI, en version [WordPress](https://github.com/Lucas-tsl/saito-navi) et [PrestaShop](https://github.com/Lucas-tsl/navi-prestashop), déployé sur Les Senteurs Gourmandes, Jozz Beauty, Pure Eden et Physiomins. Documentation, captures et essai en ligne : [Saito Navi](/saito/saito-navi).
+Navi est développé pour le Groupe NOVI, en version [WordPress](https://github.com/Lucas-tsl/saito-navi) et [PrestaShop](https://github.com/Lucas-tsl/navi-prestashop), déployé sur Les Senteurs Gourmandes, Jozz Beauty, Pure Eden et Physiomins. Documentation, captures et essai en ligne : [Saito Navi](/saito/saito-navi). L'étude de cas complète : [Navi, hub d'engagement](/projects/navi).

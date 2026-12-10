@@ -7,6 +7,7 @@ import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { BlogToc } from "@/components/blog/blog-toc";
 import { BlogShare } from "@/components/blog/blog-share";
 import { readContentDirectory, readContentDocument } from "@/lib/content";
+import { getPagesLinkingTo } from "@/lib/internal-links";
 import { extractToc, getReadingTime } from "@/lib/blog-utils";
 import { BASE_URL } from "@/lib/site";
 
@@ -24,10 +25,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = readContentDocument(BLOG_DIR, slug);
   if (!post) return { title: "Article introuvable" };
   const title = String(post.frontmatter.title || slug);
+  // Titre et description courts pour les résultats de recherche (seoTitle, description) ; le titre complet reste en h1 et en partage
+  const seoTitle = post.frontmatter.seoTitle ? String(post.frontmatter.seoTitle) : `${title} | Blog`;
+  const description = String(post.frontmatter.description || post.frontmatter.summary || "Article de blog");
   return {
-    title: `${title} | Blog`,
-    description: String(post.frontmatter.summary || "Article de blog"),
+    title: seoTitle,
+    description,
     alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `${BASE_URL}/blog/${slug}`,
+      ...(post.frontmatter.publishedAt ? { publishedTime: String(post.frontmatter.publishedAt) } : {}),
+    },
   };
 }
 
@@ -46,9 +57,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const toc = extractToc(post.body);
   const pageUrl = `${BASE_URL}/blog/${slug}`;
 
+  // Autres articles : ceux qui partagent le plus de sujets d'abord, puis les plus récents
   const relatedPosts = readContentDirectory(BLOG_DIR)
     .filter((p) => p.slug !== slug)
-    .slice(0, 3);
+    .map((p) => {
+      const pTags = Array.isArray(p.frontmatter.tags) ? (p.frontmatter.tags as string[]) : [];
+      return { p, score: pTags.filter((t) => tags.includes(t)).length };
+    })
+    .sort((a, b) => b.score - a.score || String(b.p.frontmatter.publishedAt || "").localeCompare(String(a.p.frontmatter.publishedAt || "")))
+    .slice(0, 3)
+    .map(({ p }) => p);
+  const linkedPages = getPagesLinkingTo(slug);
 
   const formattedDate = publishedAt
     ? new Date(publishedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
@@ -184,6 +203,31 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           <div className="hidden xl:block" aria-hidden="true" />
         )}
       </div>
+
+      {/* Projets et extensions liés à l'article (maillage interne) */}
+      {linkedPages.length > 0 && (
+        <section className="mt-16 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10" aria-labelledby="linked-pages-heading">
+          <h2 id="linked-pages-heading" className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            {linkedPages.length > 1 ? "Les projets derrière cet article" : "Le projet derrière cet article"}
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {linkedPages.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="group flex h-full items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
+                >
+                  <span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">{l.kind}</span>
+                    <span className="mt-0.5 block text-sm font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">{l.title}</span>
+                  </span>
+                  <ArrowRight size={14} className="shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Autres articles : grille sur toute la largeur */}
       {relatedPosts.length > 0 && (

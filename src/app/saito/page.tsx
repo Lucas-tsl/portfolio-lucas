@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Code2, FlaskConical, LayoutGrid, Mail } from "lucide-react";
+import { ArrowRight, Code2, FlaskConical, LayoutGrid, Mail } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
-import { SaitoBadges, SaitoMark, SAITO_GRADIENT } from "@/components/saito/saito-ui";
+import { SaitoMark, SAITO_GRADIENT } from "@/components/saito/saito-ui";
+import { SaitoCatalog } from "@/components/saito/saito-catalog";
 import { SAITO_GROUPS, saitoPlugins, playgroundUrl } from "@/data/saito-data";
 import { profile } from "@/data/portfolio-data";
 import { BASE_URL } from "@/lib/site";
 
-const TITLE = "Saito — extensions WordPress & PrestaShop pour l'e-commerce";
+const TITLE = "Saito — extensions WordPress et PrestaShop gratuites";
 const DESCRIPTION =
-  "La gamme Saito : extensions WordPress, WooCommerce et PrestaShop open source (cookies, accessibilité, FAQ, calendrier de l'Avent, mini-panier, localisateur de magasins…), avec documentation et démonstrations.";
+  "Extensions WordPress, WooCommerce et PrestaShop gratuites et open source : cookies, FAQ, mentions IA, cache de pages, mini-panier… Docs et démos.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -73,9 +74,9 @@ export default function SaitoPage() {
 
           <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
             {[
-              { value: String(saitoPlugins.length), label: "extensions" },
+              { value: String(saitoPlugins.length), label: "extensions et modules" },
               { value: String(onWordPressOrg), label: "sur WordPress.org" },
-              { value: "GPL", label: "open source" },
+              { value: String(saitoPlugins.filter((p) => p.platforms.includes("PrestaShop")).length), label: "pour PrestaShop" },
             ].map((s) => (
               <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/10 px-4 py-3 text-center ring-1 ring-white/20 lg:min-w-44 lg:text-left">
                 <dt className="text-xs text-indigo-100">{s.label}</dt>
@@ -86,75 +87,8 @@ export default function SaitoPage() {
         </div>
       </header>
 
-      {/* Extensions par usage */}
-      <div id="extensions" className="scroll-mt-24">
-        {SAITO_GROUPS.map((group) => {
-          const items = saitoPlugins.filter((p) => p.group === group.value);
-          if (items.length === 0) return null;
-          return (
-            <section key={group.value} className="mt-16" aria-labelledby={`group-${group.value}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id={`group-${group.value}`} className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-                  {group.label}
-                </h2>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">{group.description}</p>
-              </div>
-              <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {items.map((p) => {
-                  const demo = playgroundUrl(p);
-                  return (
-                    <li
-                      key={p.slug}
-                      className="relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
-                    >
-                      <div className="flex items-start gap-4">
-                        <SaitoMark size={52} />
-                        <div className="min-w-0">
-                          <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                            {/* Lien étendu à toute la carte ; « Essayer en ligne » passe au-dessus (z-10) */}
-                            <Link
-                              href={`/saito/${p.slug}`}
-                              className="rounded after:absolute after:inset-0 after:rounded-2xl hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:hover:text-indigo-400"
-                            >
-                              {p.name}
-                            </Link>
-                          </h3>
-                          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                            {p.platforms.join(" & ")} · v{p.version}
-                          </p>
-                        </div>
-                      </div>
-                      <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{p.tagline}</p>
-                      <div className="mt-4">
-                        <SaitoBadges plugin={p} showVersion={false} />
-                      </div>
-                      <div className="flex-1" />
-                      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
-                        <span className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400" aria-hidden="true">
-                          <BookOpen size={15} />
-                          Documentation
-                        </span>
-                        {demo && (
-                          <a
-                            href={demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative z-10 inline-flex items-center gap-1.5 text-zinc-600 underline-offset-4 hover:text-indigo-700 hover:underline dark:text-zinc-400 dark:hover:text-indigo-400"
-                          >
-                            <FlaskConical size={15} aria-hidden="true" />
-                            Essayer en ligne
-                            <span className="sr-only"> {p.name} dans WordPress Playground (nouvel onglet)</span>
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      {/* Extensions par usage, filtrables par plateforme */}
+      <SaitoCatalog groups={SAITO_GROUPS} plugins={saitoPlugins.map((p) => ({ ...p, demoUrl: playgroundUrl(p) }))} />
 
       {/* Ce que les extensions ont en commun */}
       <section className="mt-20" aria-labelledby="saito-common">
@@ -166,12 +100,12 @@ export default function SaitoPage() {
             {
               icon: LayoutGrid,
               title: "Un seul menu « Saito »",
-              text: "Toutes les extensions se rangent dans le même menu d'administration, avec un tableau de bord, des outils (CSS et JS additionnels) et la documentation.",
+              text: "Sur WordPress, toutes les extensions se rangent dans le même menu d'administration, avec un tableau de bord, des outils (CSS et JS additionnels) et la documentation. Sur PrestaShop, chaque module a sa page de configuration.",
             },
             {
               icon: Code2,
               title: "Code ouvert et testé",
-              text: "Licence GPL, code sur GitHub, conventions WordPress (PHPCS), tests PHPUnit et chaînes traduisibles.",
+              text: "Gratuit et open source, code sur GitHub, tests automatiques à chaque envoi (PHPUnit ou tests dédiés), conventions de chaque plateforme et chaînes traduisibles.",
             },
             {
               icon: FlaskConical,

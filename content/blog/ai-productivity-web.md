@@ -1,6 +1,8 @@
 ---
 title: "ChatGPT et GitHub Copilot dans mon workflow : ce qui marche vraiment"
 summary: "Après un an à intégrer l'IA dans mon quotidien de développeur web, voici ce qui m'a fait gagner du temps, ce qui m'a fait perdre du temps, et comment j'ai fini par trouver un équilibre."
+seoTitle: "ChatGPT et Copilot pour développeur : ce qui marche"
+description: "Un an d'IA dans mon quotidien de développeur web : ce qui fait gagner du temps, ce qui en fait perdre, et l'équilibre que j'ai trouvé."
 category: "IA / Productivité"
 tags: ["ia", "chatgpt", "github-copilot", "workflow", "productivite"]
 publishedAt: "2026-04-28"
@@ -15,7 +17,7 @@ Voici un bilan honnête après plus d'un an d'usage intensif, entre mes projets 
 
 ### Rédiger les regex et les transformations de données
 
-Je ne suis pas fan des regex. Je les lis, je comprends ce qu'elles font, mais les écrire de mémoire est lent et source d'erreurs. Copilot les génère en contexte, et ChatGPT les explique si le résultat est opaque.
+Je ne suis pas fan des regex. Je les lis, je comprends ce qu'elles font, mais les écrire de mémoire est lent et source d'erreurs. [Copilot](https://github.com/features/copilot) les génère en contexte, et ChatGPT les explique si le résultat est opaque.
 
 Exemple concret : nettoyer 400 fiches produits exportées d'un ERP avec des formats d'unités incohérents (`"500 ml"`, `"500ml"`, `"0.5 L"`). Une regex + une fonction de normalisation écrites en 3 minutes au lieu de 20.
 
@@ -77,3 +79,5 @@ Ce n'est pas de la magie — c'est juste enlever les raisons de ne pas faire les
 ---
 
 Je ne pense pas que l'IA remplace le développeur. Elle change les tâches qui demandent du temps : les tâches mécaniques sont accélérées, le temps libéré va vers la réflexion et la résolution de problèmes complexes. C'est un rééquilibrage, pas une substitution.
+
+Côté référencement, j'ai fait le même tri entre ce qui s'automatise et ce qui ne devrait pas : [IA et SEO en 2026](/blog/ia-seo-automatisation-2026).

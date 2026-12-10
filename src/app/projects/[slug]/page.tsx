@@ -21,6 +21,7 @@ import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
 import { BASE_URL } from "@/lib/site";
+import { getLinkedArticles } from "@/lib/internal-links";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:           "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -44,11 +45,13 @@ export async function generateMetadata({
   if (!project) return {};
   return {
     title: project.title,
-    description: project.description,
+    // Résumé court (140 caractères au plus) : non tronqué dans les résultats de recherche
+    description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: `${project.title} | Lucas Troteseil`,
-      description: project.description,
+      description: project.summary,
+      url: `${BASE_URL}/projects/${slug}`,
     },
   };
 }
@@ -66,6 +69,7 @@ export default async function ProjectDetailPage({
   const prev = idx > 0 ? projects[idx - 1] : null;
   const next = idx < projects.length - 1 ? projects[idx + 1] : null;
   const otherProjects = projects.filter((_, i) => i !== idx).slice(0, 3);
+  const articles = getLinkedArticles(project.articles);
   
   // Projets hors code (ex. rénovation) : libellés adaptés et pas de balisage « application »
   const isSoftware = project.category !== "Rénovation";
@@ -77,7 +81,7 @@ export default async function ProjectDetailPage({
     "@type": "SoftwareApplication",
     name: project.title,
     description: project.description,
-    url: project.liveUrl || `${BASE_URL}/projects/${slug}`,
+    url: `${BASE_URL}/projects/${slug}`,
     applicationCategory: "WebApplication",
     operatingSystem: "Web",
     author: {
@@ -89,7 +93,7 @@ export default async function ProjectDetailPage({
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16" id="main-content">
+    <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       {isSoftware && (
         <script
           type="application/ld+json"
@@ -331,6 +335,39 @@ export default async function ProjectDetailPage({
                 </li>
               );
             })}
+          </ul>
+        </section>
+      )}
+
+      {/* Articles liés (maillage interne projet ↔ blog) */}
+      {articles.length > 0 && (
+        <section className="mb-12" aria-labelledby="articles-heading">
+          <h2
+            id="articles-heading"
+            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          >
+            {articles.length > 1 ? "Articles liés" : "Article lié"}
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {articles.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={`/blog/${a.slug}`}
+                  className="group flex h-full flex-col rounded-xl border border-zinc-200 bg-white px-4 py-3 transition hover:border-emerald-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
+                >
+                  {a.category && (
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-amber-700 dark:text-amber-300">{a.category}</span>
+                  )}
+                  <span className="mt-1 text-sm font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+                    {a.title}
+                  </span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                    Lire l&apos;article
+                    <ArrowRight size={12} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       )}

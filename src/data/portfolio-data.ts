@@ -107,14 +107,16 @@ export const portfolioData = {
       title: "Plugin WooCommerce Stories",
       description:
         "Expérience vidéo immersive type TikTok / Instagram Stories intégrée à WooCommerce. Permet aux e-commerçants de mettre en avant leurs produits via des vidéos plein écran sur mobile, avec lecture YouTube optimisée et navigation swipe.",
+      summary: "Vidéos plein écran façon Stories sur les fiches produit WooCommerce, avec swipe sur mobile et lecture YouTube optimisée.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "Actif",
       year: "2024",
       category: "Extension",
       technologies: ["JavaScript", "PHP", "WooCommerce", "API YouTube", "CSS mobile-first"],
-      githubUrl: "https://github.com/Lucas-tsl/woocommerce-stories",
+      githubUrl: "https://github.com/Lucas-tsl/lst-video-story",
       liveUrl: "",
+      articles: ["product-video-story-bubble"],
       highlights: [
         "Lecture vidéo YouTube sans popup, intégrée directement en page produit",
         "Navigation swipe sur mobile, similaire aux Stories Instagram",
@@ -136,13 +138,14 @@ export const portfolioData = {
       title: "Web App de Traitement d'Images",
       description:
         "Outil en ligne de conversion et compression d'images développé pour répondre à un besoin concret : optimiser les assets web sans perte de qualité visible. Conversion WebP, AVIF, redimensionnement et optimisation automatique.",
+      summary: "Conversion et compression d'images en ligne (WebP, AVIF, redimensionnement) pour alléger les sites sans perte visible.",
       role: "Développeur Back-End",
       context: "perso",
       status: "Disponible",
       year: "2023",
       category: "Application",
       technologies: ["Node.js", "Express", "Sharp", "TypeScript"],
-      githubUrl: "https://github.com/Lucas-tsl/image-processing",
+      githubUrl: "",
       liveUrl: "",
       highlights: [
         "Conversion vers WebP et AVIF pour gains de poids -60 à -80%",
@@ -165,13 +168,14 @@ export const portfolioData = {
       title: "Plugin Client Review (WordPress)",
       description:
         "Solution sur-mesure de gestion d'avis clients pour WordPress. Collecte, modération et affichage des avis avec schema markup intégré pour améliorer le SEO et le taux de clics dans les SERP.",
+      summary: "Collecte, modération et affichage des avis clients sur WordPress, avec balisage schema.org pour les étoiles dans Google.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "Déployé",
       year: "2023",
       category: "Extension",
       technologies: ["PHP", "JavaScript", "MySQL", "WordPress", "Schema.org"],
-      githubUrl: "https://github.com/Lucas-tsl/client-review",
+      githubUrl: "",
       liveUrl: "",
       highlights: [
         "Balisage Schema.org Review pour les rich snippets Google",
@@ -190,10 +194,65 @@ export const portfolioData = {
       ],
     },
     {
+      id: "saito-cache",
+      title: "Saito Cache — Cache de pages PrestaShop",
+      description:
+        "Module de cache de pages complet, gratuit et sans dépendance pour PrestaShop 1.7 et 8, développé pour la boutique Physiomins (Groupe NOVI) : les pages catalogue sont enregistrées en HTML et resservies directement aux visiteurs non connectés au panier vide. Le temps de réponse du serveur passe de 1 à 2 secondes à une centaine de millisecondes. Code public sous licence MIT.",
+      summary: "Cache de pages gratuit pour PrestaShop : des pages servies en 0,1 s au lieu de 1 à 2 s, sans module payant ni accès serveur.",
+      role: "Développeur Plugin",
+      context: "pro",
+      status: "Actif",
+      year: "2026",
+      category: "Extension",
+      technologies: ["PHP", "PrestaShop", "Smarty", "GitHub Actions", "Core Web Vitals"],
+      githubUrl: "https://github.com/Lucas-tsl/saito-cache-prestashop",
+      liveUrl: "https://www.physiomins.com/",
+      articles: ["physio-cache-prestashop-temps-de-reponse", "core-web-vitals-guide"],
+      highlights: [
+        "Deux hooks natifs de PrestaShop 1.7 (actionDispatcherBefore pour servir, actionOutputHTMLBefore pour enregistrer), vérifiés dans les sources officielles : aucun override, aucune modification du cœur",
+        "Jamais en cache : client connecté, panier non vide, requêtes non GET ou AJAX, filtres et recherche, pages avec message, réponses autres que 200, maintenance, debug, employé connecté",
+        "Clé par chemin, paramètres autorisés, langue, devise, pays et type d'appareil ; paramètres publicitaires (utm, gclid, fbclid…) ignorés pour la clé mais jamais enregistrés ; écriture atomique",
+        "Vidage automatique à chaque changement de produit, prix, catégorie, page CMS, contenu Creative Elements ou article de blog, rupture de stock comprise, et durée de vie de 30 minutes",
+        "Mode Test par cookie secret sur un seul navigateur avant l'activation pour tous, avec l'en-tête X-Saito-Cache : HIT, MISS ou BYPASS (raison)",
+        "38 tests de comportement exécutés par GitHub Actions sur PHP 7.1 à 8.1, règles d'éligibilité inspirées du module open source LiteSpeed Cache sans en reprendre de code",
+      ],
+      challenge:
+        "La boutique (PrestaShop 1.7.7.5, PHP 7.3) répondait en 1,6 à 2,8 s, avec un Lighthouse mobile de 55/100 et un LCP de 8,5 s. Le profilage montrait 450 à 1 100 requêtes SQL par page, dues à l'affichage des produits par PrestaShop lui-même : désactiver des modules n'y changeait rien. Impossible d'installer un module payant ou de toucher à la configuration du serveur web.",
+      result:
+        "En production, pour un visiteur anonyme : accueil de 1,1–1,5 s à ~0,10 s, catégorie de 1,0–2,2 s à ~0,09–0,10 s, fiche produit de 1,0–1,2 s à ~0,09–0,11 s, soit 10 à 20 fois plus rapide. En amont, le travail sur le front avait déjà fait passer le Lighthouse mobile de 55 à 84 et le LCP de 8,5 s à 2,7 s.",
+      resources: [
+        {
+          label: "Télécharger le module (saitocache.zip)",
+          href: "https://github.com/Lucas-tsl/saito-cache-prestashop/releases/latest/download/saitocache.zip",
+          description: "Dernière version publiée sur GitHub, à installer depuis Modules > Gestionnaire de modules.",
+          kind: "download",
+        },
+        {
+          label: "Étude de cas : diviser par 15 le temps de réponse d'une boutique PrestaShop",
+          href: "/blog/physio-cache-prestashop-temps-de-reponse",
+          description: "Le constat, le profilage, la conception du cache et le bug trouvé en recette.",
+          kind: "page",
+        },
+      ],
+      related: [{ id: "navi", label: "Navi — le hub d'engagement déjà en production sur Physiomins" }],
+      timeline: [
+        { date: "Décembre 2026", label: "Audit et front", description: "Vignettes allégées, 97 photos converties, bannière LCP préchargée, scripts tiers différés : Lighthouse mobile de 55 à 84." },
+        { date: "Décembre 2026", label: "Profilage", description: "450 à 1 100 requêtes SQL par page : seul un cache de pages supprime ce coût." },
+        { date: "Décembre 2026", label: "Version 1.0.0", description: "Cache, exclusions, vidage automatique, mode Test et 35 tests sur PHP 7.1 à 8.1." },
+        { date: "Décembre 2026", label: "Version 1.0.1", description: "Correctif trouvé en recette réelle : le cookie du back-office excluait l'employé qui testait." },
+        { date: "Décembre 2026", label: "Version 1.0.2", description: "Compatibilité PrestaShop 8, vérifiée sur un environnement de test en PrestaShop 8.2.7 ; cookie du mode Test utilisable en http pour les préproductions." },
+        { date: "Décembre 2026", label: "Saito Cache 2.0.0", description: "Physio Cache devient Saito Cache et rejoint la gamme Saito : nouveau nom technique saitocache, reprise automatique des réglages de Physio Cache, testé sur PrestaShop 8.2.7 (PHP 8.1)." },
+      ],
+      images: [
+        { src: "/images/projects/physiocache/schema.webp", alt: "Schéma : la requête passe par actionDispatcherBefore ; si la page est en cache elle est renvoyée (HIT), sinon PrestaShop la calcule puis actionOutputHTMLBefore l'enregistre si elle est éligible (MISS)", width: 1600, height: 900, caption: "Servir ou enregistrer la page" },
+      ],
+    },
+    {
       id: "navi",
       title: "Navi — Hub d'engagement WordPress & PrestaShop",
       description:
         "Un seul bouton flottant qui regroupe plusieurs modules d'engagement client : consentement cookies (Google Consent Mode V2), accessibilité numérique, panier sticky et bulles vidéo type Stories Instagram sur les fiches produit. Deux implémentations, WordPress/WooCommerce et PrestaShop, même architecture et même logique de hub.",
+      summary: "Un bouton flottant qui réunit cookies (Consent Mode V2), accessibilité, panier sticky et stories vidéo, sur WordPress et PrestaShop.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -231,6 +290,7 @@ export const portfolioData = {
           height: 750,
         },
       },
+      articles: ["navi-hub-engagement-wordpress-prestashop", "core-web-vitals-guide"],
       highlights: [
         "Bouton flottant unique à 3 états, architecture à registre de modules découplés du noyau",
         "Bannière RGPD + Google Consent Mode V2, logo auto-détecté depuis l'identité du site",
@@ -312,6 +372,7 @@ export const portfolioData = {
       title: "Navi FAQ",
       description:
         "Plugin WordPress/WooCommerce compagnon de Navi : FAQ sur les articles, pages, produits et catégories de produits, avec regroupement optionnel des questions par thème (affichage en onglets) et schéma FAQPage (JSON-LD) généré côté serveur uniquement là où le contenu est réellement visible.",
+      summary: "FAQ par thème sur les articles, pages et produits WordPress, avec un schéma FAQPage généré seulement là où elle est visible.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -320,6 +381,7 @@ export const portfolioData = {
       technologies: ["PHP", "WordPress", "WooCommerce", "JSON-LD", "Schema.org"],
       githubUrl: "https://github.com/Lucas-tsl/saito-faq",
       liveUrl: "",
+      articles: ["seo-technique-woocommerce"],
       highlights: [
         "Couverture articles, pages, produits et catégories de produits (product_cat), extensible via les filtres navi_faq_post_types et navi_faq_taxonomies",
         "Admin partagée entre fiches article/page/produit et écran d'édition de catégorie, ajout/suppression de questions en JS sans rechargement",
@@ -342,6 +404,7 @@ export const portfolioData = {
       title: "Prix au 100 ml (WooCommerce)",
       description:
         "Plugin WordPress/WooCommerce qui calcule et affiche automatiquement le prix unitaire au 100 ml sur les fiches produit — obligation légale d'affichage du prix à l'unité de mesure en France pour les produits cosmétiques et d'hygiène. Compatible produits simples et variables, champ ACF dédié ou attributs WooCommerce existants.",
+      summary: "Prix au 100 ml affiché automatiquement sur les fiches WooCommerce, une obligation légale pour les cosmétiques en France.",
       role: "Développeur Plugin",
       context: "pro",
       status: "Actif",
@@ -370,6 +433,7 @@ export const portfolioData = {
       title: "Review Automator",
       description:
         "Automate Python qui publie les avis clients programmés sur Physiomins, sans intervention manuelle. Lit un Google Sheet planning (statut, date), puis pilote Playwright pour remplir et soumettre le formulaire d'avis en simulant une navigation humaine. Outil interne au Groupe NOVI, dépôt privé.",
+      summary: "Automate Python et Playwright qui publie les avis clients programmés dans un Google Sheet, sans intervention manuelle.",
       role: "Développeur Python / Automatisation",
       context: "pro",
       status: "Actif",
@@ -379,6 +443,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Lecture et filtrage dynamique d'un Google Sheet (avis planifiés, statut TODO, date du jour) via Pandas",
         "Navigation automatisée avec Playwright, un contexte incognito par avis pour éviter les conflits de session",
@@ -400,6 +465,7 @@ export const portfolioData = {
       title: "Fiche Produit Dotations (extension Chrome)",
       description:
         "Extension Chrome pour l'outil de dotations Beautysuccess : un clic sur un produit ouvre sa fiche parfum (famille olfactive, notes de tête, de cœur et de fond, saisons, occasions), une recherche instantanée retrouve n'importe quel parfum par nom, marque abrégée, note ou occasion, et le stock relevé dans le portail s'affiche avec sa date. Données synchronisées depuis un Google Sheet. Outil interne Groupe NOVI, dépôt privé.",
+      summary: "Extension Chrome : fiche parfum en un clic, recherche instantanée et stock daté dans l'outil de dotations Beautysuccess.",
       role: "Concepteur & développeur",
       context: "pro",
       status: "En production",
@@ -409,6 +475,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Fiche parfum compacte au clic sur un produit de l'outil, avec suggestions « Dans le même esprit » (même famille, même genre)",
         "Recherche instantanée (touche « / ») par nom, marque complète ou abrégée (YSL, CK, JPG…), code, note, saison ou occasion",
@@ -444,6 +511,7 @@ export const portfolioData = {
       title: "NOVI App",
       description:
         "Application mobile e-commerce premium en React Native/TypeScript qui agrège nativement 4 marques du Groupe NOVI (Les Senteurs Gourmandes, Jozz Beauty, Pure Eden, Physiomins) en unifiant les API WooCommerce et PrestaShop dans une seule expérience d'achat. Dépôt privé.",
+      summary: "Application mobile React Native qui réunit les 4 marques du Groupe NOVI dans un seul parcours d'achat.",
       role: "Développeur Mobile",
       context: "pro",
       status: "Actif",
@@ -471,39 +539,11 @@ export const portfolioData = {
       ],
     },
     {
-      id: "fiche-produit-dotations",
-      title: "Fiche Produit Dotations",
-      description:
-        "Extension Chrome interne qui affiche instantanément la fiche complète d'un produit (marque, type, contenance, description, image) depuis l'outil de gestion des dotations, sans appel API à chaque consultation. Une base products.json, générée une fois par trimestre via recherche web (API Anthropic), est distribuée à toute l'équipe. Dépôt privé.",
-      role: "Développeur / Outillage interne",
-      context: "pro",
-      status: "Actif",
-      year: "2026",
-      category: "Outil interne",
-      technologies: ["JavaScript", "Chrome Extension", "Node.js", "Claude API"],
-      githubUrl: "",
-      liveUrl: "",
-      internal: true,
-      highlights: [
-        "Base produits statique générée une fois via l'API Anthropic (recherche web), distribuée sans clé API individuelle",
-        "Fiche produit affichée instantanément au double-clic, zéro appel réseau à l'usage",
-        "Reprise automatique à la régénération : seuls les nouveaux codes produits du catalogue sont traités",
-        "Script de génération idempotent, relançable sans risque sur un catalogue mis à jour",
-      ],
-      challenge:
-        "Donner à toute l'équipe un accès instantané à la fiche produit complète depuis l'outil de gestion des dotations, sans exposer de clé API individuelle ni générer d'appel réseau à chaque consultation.",
-      result:
-        "Extension installée par l'équipe dotations : fiche produit affichée instantanément depuis une base locale régénérée chaque trimestre.",
-      timeline: [
-        { date: "2026", label: "Génération de la base", description: "Script Node.js qui interroge l'API Anthropic avec recherche web pour identifier chaque produit du catalogue CSV, avec reprise automatique sur les mises à jour." },
-        { date: "2026", label: "Extension Chrome", description: "Extension embarquant products.json, affichage de la fiche produit au double-clic sans clé API ni appel réseau côté utilisateur." },
-      ],
-    },
-    {
       id: "lsg-checkout-monitor",
       title: "LSG Checkout Monitor",
       description:
         "Monitoring automatisé quotidien du tunnel de commande invité de lessenteursgourmandes.fr (point relais Colissimo et livraison à domicile), via Playwright et GitHub Actions. S'arrête volontairement avant la saisie de carte bancaire — le compte marchand n'a pas de mode test — et annule automatiquement chaque commande de test créée. Dépôt privé.",
+      summary: "Test quotidien du tunnel de commande avec Playwright et GitHub Actions, arrêté avant le paiement, commandes de test annulées.",
       role: "Développeur QA / Automatisation",
       context: "pro",
       status: "Actif",
@@ -513,6 +553,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Deux scénarios quotidiens (point relais Colissimo, domicile) exécutés du lundi au vendredi via cron GitHub Actions",
         "Reconnaissance en lecture seule du checkout WooCommerce Blocks avant conception des sélecteurs, pour fiabiliser le monitoring",
@@ -532,10 +573,45 @@ export const portfolioData = {
       ],
     },
     {
+      id: "perfmanager",
+      title: "PerfManager + PerfDeck — PC de stream piloté depuis le téléphone",
+      description:
+        "Deux outils pour un PC de jeu et de stream sous Windows : PerfManager bascule le PC en mode Stream + Jeu, Jeu seul ou Bureau en un clic, et PerfDeck transforme le téléphone en Stream Deck pour piloter OBS, les profils et les jeux Steam. Projet personnel, code public.",
+      summary: "Profils Windows Stream, Jeu ou Bureau en un clic, et le téléphone transformé en Stream Deck pour OBS et les jeux Steam.",
+      role: "Conception et développement",
+      context: "perso",
+      status: "Actif",
+      year: "2026",
+      category: "Outil interne",
+      technologies: ["PowerShell", "JavaScript", "OBS WebSocket", "Java", "Android", "C#", "Inno Setup", "GitHub Actions"],
+      githubUrl: "https://github.com/Lucas-tsl/Perfmanager",
+      liveUrl: "",
+      highlights: [
+        "Profils Stream + Jeu, Jeu seul et Bureau : services arrêtés (jamais désactivés), applis inutiles fermées, plan d'alimentation et priorités CPU, avec « Tout restaurer » en un clic",
+        "Suivi en direct du CPU, de la RAM, du GPU (charge et température) et de la VRAM, et des programmes les plus gourmands",
+        "PerfDeck : lancer ou couper le live, enregistrer, clips, scènes, sources, volumes avec vumètres et aperçu de la scène, via le WebSocket d'OBS",
+        "Macros « Démarrer le stream » et « Fin du stream », raccourcis personnalisables (pause BRB, filtres, chapitres) et profil appliqué tout seul au lancement d'un jeu Steam",
+        "Alertes avec vibration : images perdues, micro coupé pendant le live, GPU trop chaud, PC injoignable, même écran éteint dans l'appli Android",
+        "Appli Android native (tuile « Micro OBS », widget, boutons de volume), installateur Windows, accès hors de chez soi via un réseau privé (Meshnet ou Tailscale) et mises à jour automatiques depuis GitHub",
+      ],
+      challenge:
+        "Libérer le processeur pour le jeu pendant un stream sans rien casser dans Windows, et piloter OBS sans écran supplémentaire ni Stream Deck : tout devait être réversible en un clic, protégé par un code d'accès et utilisable depuis le téléphone, à la maison comme dehors.",
+      result:
+        "Conçu pour mon PC de stream : un appui sur le téléphone prépare le PC, lance OBS sur la bonne scène et démarre le live. Les mises à jour s'installent seules quand aucun profil n'est actif, jamais en plein stream, sans écraser les réglages personnels.",
+      related: [{ id: "salonos", label: "SalonOS — la même idée pour la TV du salon" }],
+      timeline: [
+        { date: "2026", label: "PerfManager", description: "Profils PowerShell avec interface Windows intégrée, restauration et suivi des ressources." },
+        { date: "2026", label: "PerfDeck", description: "Appli web sur le téléphone : OBS, profils et jeux Steam, avec appairage par QR code." },
+        { date: "2026", label: "Alertes et vumètres", description: "Vumètres audio, alertes du live et accès à distance par réseau privé." },
+        { date: "2026", label: "Applis et macros", description: "Macros de début et de fin de stream, appli Android native, installateur Windows et mises à jour automatiques." },
+      ],
+    },
+    {
       id: "salonos",
       title: "SalonOS — la TV du salon pilotée par le PC et le téléphone",
       description:
         "Un PC Windows branché à la TV devient une box multimédia : interface TV plein écran (YouTube, Twitch, Crunchyroll, Prime Video, Netflix, Spotify, jeux Steam), télécommande web et appli Android, lumières SmartThings et commandes « Ok Google ». Projet personnel que j'utilise tous les jours. Dépôts privés (PC et Android).",
+      summary: "Un PC branché à la TV devient une box multimédia : interface TV, télécommande web et Android, lumières et commandes vocales.",
       role: "Conception, développement et design",
       context: "perso",
       status: "Actif",
@@ -545,6 +621,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      related: [{ id: "perfmanager", label: "PerfManager + PerfDeck — le PC de stream piloté depuis le téléphone" }],
       highlights: [
         "Interface TV dans Chrome plein écran : rangée « Reprendre » (épisode Crunchyroll ou Netflix, vidéo YouTube, chaîne Twitch retenus tout seuls), applis, jeux Steam, écran de veille avec heure et météo",
         "Télécommande web installable : molette de volume, pavé tactile pour piloter la souris, recherche, raccourcis vers les applis les plus ouvertes, mise en page portrait et paysage",
@@ -576,6 +653,7 @@ export const portfolioData = {
       title: "Rue Lucas — Réservations & Avis",
       description:
         "Prototype réalisé pour mon projet de fin de Bachelor à Bordeaux (NexaDigitalClassroom), aujourd'hui archivé : système de réservation pensé pour la maison familiale de la rue Lucas, en trois dépôts — API REST Node.js/Express/MongoDB, dashboard admin Next.js 15/TypeScript et application mobile iOS native en Swift/SwiftUI. Dépôts privés, API et dashboard admin déployés en production sur Vercel.",
+      summary: "Prototype de fin de Bachelor : API Node.js, dashboard Next.js et appli iOS SwiftUI pour réserver une maison familiale.",
       role: "Développeur Full-Stack",
       context: "perso",
       status: "Archivé",
@@ -607,6 +685,7 @@ export const portfolioData = {
       title: "Maison de la rue Lucas — rénovation familiale",
       description:
         "Une maison de ville des Sables-d'Olonne rénovée en famille, pour profiter de la mer, du surf et du Vendée Globe, et autofinancée par la location saisonnière. Le clin d'œil : elle se trouve rue Lucas.",
+      summary: "Une maison de ville rénovée en famille, pour la mer et le surf, et autofinancée par la location saisonnière.",
       role: "Travaux de rénovation & photos de l'annonce",
       context: "perso",
       status: "Actif",
@@ -639,6 +718,7 @@ export const portfolioData = {
       title: "Kaizen Formations",
       description:
         "Site web professionnel développé de A à Z pour Anne Viau, psychologue clinicienne et formatrice accréditée PSSM France. Plateforme complète pour un organisme de formation certifié Qualiopi spécialisé en santé mentale et prévention des RPS.",
+      summary: "Site complet d'un organisme de formation certifié Qualiopi en santé mentale, conçu et développé de A à Z.",
       role: "Développeur Full-Stack",
       context: "pro",
       status: "En production",
@@ -654,7 +734,7 @@ export const portfolioData = {
         "Vercel Analytics",
         "Schema.org / JSON-LD",
       ],
-      githubUrl: "https://github.com/Lucas-tsl/kaizen-website",
+      githubUrl: "",
       liveUrl: "https://www.kaizen-formations.fr/",
       featured: {
         pitch:
@@ -673,6 +753,7 @@ export const portfolioData = {
           height: 750,
         },
       },
+      articles: ["wordpress-vs-nextjs-ecommerce"],
       highlights: [
         "Catalogue de 7 formations avec pages détaillées, filtres et schémas JSON-LD Course",
         "Intégration Google Places API pour les avis en temps réel et Resend pour les emails",
@@ -696,7 +777,8 @@ export const portfolioData = {
       id: "portfolio",
       title: "Portfolio (ce site)",
       description:
-        "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Déploiement continu via Vercel, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
+        "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Hébergé sur Cloudflare Workers (OpenNext) avec déploiement continu, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
+      summary: "Ce site : Next.js 15 et Tailwind v4 sur Cloudflare Workers, contenu Markdown, formulaire de contact et thème sombre.",
       role: "Développeur Full-Stack",
       context: "perso",
       status: "En production",
@@ -705,8 +787,9 @@ export const portfolioData = {
       technologies: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "Resend", "Framer Motion"],
       githubUrl: "https://github.com/Lucas-tsl/portfolio-lucas",
       liveUrl: "https://lucas-troteseil.fr",
+      articles: ["wordpress-vs-nextjs-ecommerce"],
       highlights: [
-        "CI/CD automatique via GitHub + Vercel",
+        "Déploiement automatique à chaque push sur main via Cloudflare Workers Builds (OpenNext), préproduction par branche",
         "Rendu markdown pour les articles de blog, avec table des matières et temps de lecture",
         "Formulaire de contact avec confirmation email via Resend",
       ],
@@ -720,6 +803,7 @@ export const portfolioData = {
         { date: "Mar 2025", label: "Fonctionnalités avancées", description: "Palette ⌘K, radar chart compétences (Recharts), OG images dynamiques, flux RSS." },
         { date: "Avr 2025", label: "Performance & sécurité", description: "Code splitting, lazy loading (-35% JS), CSP strict, rate limiting, headers HTTP sécurisés." },
         { date: "Mai 2025", label: "Tests & production", description: "17 tests Playwright E2E, déploiement continu via Vercel, PageSpeed 98/100." },
+        { date: "Décembre 2026", label: "Domaine et Cloudflare", description: "Passage sur lucas-troteseil.fr, hébergement Cloudflare Workers (OpenNext) autorisant l'usage commercial, préproduction par branche." },
       ],
     },
   ] satisfies Project[],

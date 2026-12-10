@@ -6,10 +6,11 @@ import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, 
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
-import { getSaitoPlugin, playgroundUrl, saitoPlugins } from "@/data/saito-data";
+import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, saitoPlugins } from "@/data/saito-data";
 import { profile, projects } from "@/data/portfolio-data";
 import { readContentDocument } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
+import { getLinkedArticles } from "@/lib/internal-links";
 
 const DOCS_DIR = path.join(process.cwd(), "content/docs/saito");
 
@@ -23,7 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const plugin = getSaitoPlugin(slug);
   if (!plugin) return {};
-  const title = `${plugin.name} — ${plugin.platforms.includes("PrestaShop") ? "extension WordPress & module PrestaShop" : "extension WordPress"}`;
+  const wp = plugin.platforms.includes("WordPress");
+  const ps = plugin.platforms.includes("PrestaShop");
+  const kind = wp && ps ? "extension WordPress & module PrestaShop" : ps ? "module PrestaShop gratuit" : "extension WordPress gratuite";
+  const title = `${plugin.name} — ${kind}`;
   return {
     title,
     description: plugin.tagline,
@@ -52,6 +56,11 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const doc = readContentDocument(DOCS_DIR, plugin.slug);
   const demo = playgroundUrl(plugin);
   const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
+  const articles = getLinkedArticles(plugin.articles);
+  const psOnly = isPrestaShopOnly(plugin);
+  const license = plugin.license ?? GPL2;
+  // Bouton principal : WordPress.org, sinon zip au nom fixe, sinon page des releases
+  const mainDownload = plugin.wordpressOrg ?? plugin.downloadUrl ?? `${plugin.githubUrl}/releases/latest`;
   // Autres extensions : celles du même groupe d'abord
   const others = [
     ...saitoPlugins.filter((p) => p.slug !== plugin.slug && p.group === plugin.group),
@@ -66,14 +75,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
     description: plugin.description,
     url: pageUrl,
     applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Extension WordPress",
+    applicationSubCategory: psOnly ? "Module PrestaShop" : "Extension WordPress",
     operatingSystem: plugin.platforms.join(", "),
     softwareVersion: plugin.version,
     softwareRequirements: plugin.requirements.join(", "),
-    license: "https://www.gnu.org/licenses/gpl-2.0.html",
+    license: license.url,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    downloadUrl: plugin.wordpressOrg ?? plugin.githubUrl,
+    downloadUrl: mainDownload,
     image: `${BASE_URL}/images/saito/icon.png`,
     ...(plugin.screenshots[0] && { screenshot: `${BASE_URL}${plugin.screenshots[0].src}` }),
     author: { "@type": "Person", name: profile.name, url: BASE_URL },
@@ -94,11 +103,18 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             <SaitoBadges plugin={plugin} />
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={plugin.wordpressOrg ?? plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-              <Download size={16} aria-hidden="true" />
-              {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
-              <span className="sr-only"> (nouvel onglet)</span>
-            </a>
+            {plugin.downloadUrl && !plugin.wordpressOrg ? (
+              <a href={plugin.downloadUrl} className={btnPrimary}>
+                <Download size={16} aria-hidden="true" />
+                {psOnly ? "Télécharger le module" : "Télécharger"}
+              </a>
+            ) : (
+              <a href={mainDownload} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+                <Download size={16} aria-hidden="true" />
+                {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            )}
             {demo && (
               <a href={demo} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                 <FlaskConical size={16} aria-hidden="true" />
@@ -106,7 +122,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                 <span className="sr-only"> dans WordPress Playground (nouvel onglet)</span>
               </a>
             )}
-            {plugin.wordpressOrg && (
+            {(plugin.wordpressOrg || plugin.downloadUrl) && (
               <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                 <Code2 size={16} aria-hidden="true" />
                 Code source
@@ -114,10 +130,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               </a>
             )}
             {plugin.prestashop && (
-              <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              <a
+                href={plugin.prestashop.downloadUrl ?? plugin.prestashop.githubUrl}
+                {...(plugin.prestashop.downloadUrl ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className={btnSecondary}
+              >
                 <ShoppingBag size={16} aria-hidden="true" />
-                Module PrestaShop
-                <span className="sr-only"> (nouvel onglet)</span>
+                {plugin.prestashop.downloadUrl ? "Télécharger pour PrestaShop" : "Module PrestaShop"}
+                {!plugin.prestashop.downloadUrl && <span className="sr-only"> (nouvel onglet)</span>}
               </a>
             )}
           </div>
@@ -243,9 +263,10 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
-                  { k: "Version", v: plugin.version },
+                  { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
+                  ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
                   { k: "Plateformes", v: plugin.platforms.join(", ") },
-                  { k: "Licence", v: "GPL v2 ou plus" },
+                  { k: "Licence", v: license.label },
                   { k: "Prix", v: "Gratuit" },
                 ].map(({ k, v }) => (
                   <div key={k} className="flex justify-between gap-4">
@@ -273,9 +294,16 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                 )}
                 <li>
                   <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                    <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub<span className="sr-only"> (nouvel onglet)</span>
+                    <ExternalLink size={14} aria-hidden="true" /> {plugin.prestashop ? "Dépôt GitHub (WordPress)" : "Dépôt GitHub"}<span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
+                {plugin.prestashop && (
+                  <li>
+                    <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                      <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub (PrestaShop)<span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a href={`${plugin.githubUrl}/issues/new`} target="_blank" rel="noopener noreferrer" className={asideLink}>
                     <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>
@@ -299,6 +327,27 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                   <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
+            )}
+
+            {articles.length > 0 && (
+              <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  À lire sur le blog
+                </p>
+                <ul className="mt-3 space-y-3">
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <Link
+                        href={`/blog/${a.slug}`}
+                        className="group flex items-start gap-2 text-sm font-medium text-zinc-800 hover:text-indigo-700 dark:text-zinc-200 dark:hover:text-indigo-400"
+                      >
+                        <ArrowRight size={14} className="mt-0.5 shrink-0 text-indigo-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                        {a.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <div className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
