@@ -2,7 +2,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, ShoppingBag } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
@@ -309,6 +309,32 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                     <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+              <p className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <Star size={16} aria-hidden="true" className="text-amber-500" />
+                Ce module vous est utile ?
+              </p>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Une étoile sur GitHub aide d&apos;autres boutiques à le trouver.
+              </p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <Star size={14} aria-hidden="true" /> {plugin.prestashop ? "Étoile pour la version WordPress" : "Mettre une étoile sur GitHub"}
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+                {plugin.prestashop && (
+                  <li>
+                    <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                      <Star size={14} aria-hidden="true" /> Étoile pour le module PrestaShop
+                      <span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 
