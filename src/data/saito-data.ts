@@ -268,7 +268,12 @@ export const saitoPlugins: SaitoPlugin[] = [
       { code: "[saito_ai_disclosure]", effect: "WordPress : affiche la mention (attributs id=\"123\" et mention=\"ai_generated\")" },
       { code: "{widget name='saitoaidisclosure'}", effect: "PrestaShop : affiche la mention (paramètres entity, id et mention)" },
     ],
-    screenshots: [],
+    screenshots: [
+      img("saito-ai-disclosure", "article", 1100, 1367, "Article WordPress avec une étiquette « AI GENERATED — Image générée par IA » posée sur l'image et la mention « Texte rédigé avec l'aide de l'intelligence artificielle, relu par notre équipe » sous le texte", "Étiquette sur l'image et mention sous le texte"),
+      img("saito-ai-disclosure", "mention-reglages", 1600, 807, "Réglage d'une mention : nom, texte affiché aux visiteurs, mode icône et texte, icône UE « AI GENERATED », type de source pour les machines et aperçu", "Réglage d'une mention, avec aperçu"),
+      img("saito-ai-disclosure", "registre", 1600, 533, "Registre IA : compteurs par mention, filtres, export CSV et liste des contenus signalés avec la mention, le type de source, l'origine et la date", "Le registre IA et son export CSV"),
+      img("saito-ai-disclosure", "icones-ue", 1600, 640, "Les trois icônes officielles de l'UE : icône de base « AI », « AI GENERATED » et « AI MODIFIED »", "Les icônes officielles de l'UE"),
+    ],
   },
 ];
 

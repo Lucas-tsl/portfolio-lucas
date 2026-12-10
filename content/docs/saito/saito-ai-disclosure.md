@@ -78,7 +78,7 @@ Le module reprend les mêmes mentions, icônes, JSON-LD, détection à l'import 
 ## Questions fréquentes
 
 **Afficher l'icône de l'UE suffit-il à respecter l'AI Act ?**
-Non. Les icônes sont libres d'utilisation et facultatives : elles ne valent pas, à elles seules, conformité à l'article 50 du règlement européen sur l'IA.
+Non. Les icônes sont libres d'utilisation et facultatives : elles ne valent pas, à elles seules, conformité à l'article 50 du règlement européen sur l'IA. Pour le détail des obligations et du calendrier, lisez [Signaler les contenus générés par IA : ce que dit l'article 50 de l'AI Act](/blog/mention-ia-article-50-ai-act-saito-ai-disclosure).
 
 **Quelles évolutions sont prévues ?**
 Un panneau natif dans la barre latérale de l'éditeur de blocs, une mention par bloc et la modification groupée depuis les listes de contenus.
