@@ -89,6 +89,8 @@ export const saitoPlugins: SaitoPlugin[] = [
     prestashop: {
       githubUrl: "https://github.com/Lucas-tsl/saito-navi-prestashop",
       requirements: ["PrestaShop 1.7 à 8.x"],
+      version: "1.7.3",
+      downloadUrl: "https://github.com/Lucas-tsl/saito-navi-prestashop/releases/latest/download/navi.zip",
     },
     playground: { plugins: ["woocommerce", "saito-navi"], url: "/" },
     articles: ["navi-hub-engagement-wordpress-prestashop"],
