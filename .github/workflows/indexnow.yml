@@ -1,0 +1,60 @@
+# Après chaque déploiement de main (Cloudflare Workers Builds), signale les pages modifiées à IndexNow
+# (Bing, Yandex, Seznam, Naver). Google n'utilise pas IndexNow : il suit le sitemap.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Signaler toutes les pages du sitemap"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Le build Cloudflare démarre au même push : on laisse le temps à la nouvelle version d'être en ligne,
+      # puis on vérifie que le fichier de clé répond.
+      - name: Attendre le déploiement Cloudflare
+        if: github.event_name == 'push'
+        run: |
+          sleep 300
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://lucas-troteseil.fr/c2d70073943f62ce66295ac856ad96f0.txt)
+            [ "$code" = "200" ] && exit 0
+            echo "Fichier de clé pas encore en ligne ($code), nouvel essai dans 30 s"
+            sleep 30
+          done
+          echo "Le fichier de clé n'est pas en ligne : le déploiement a-t-il échoué ?"
+          exit 1
+
+      - name: Signaler les pages modifiées
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            git diff --name-only "$BEFORE" "$AFTER" | xargs -r node scripts/indexnow.mjs
+          fi
