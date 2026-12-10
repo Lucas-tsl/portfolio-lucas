@@ -4,8 +4,9 @@ summary: "Un bot qui publie des avis clients, un monitoring qui surveille un tun
 seoTitle: "Trois automatisations internes et leurs garde-fous"
 description: "Un bot d'avis clients, un monitoring de tunnel de commande et une extension Chrome : trois outils internes et la règle de sécurité de chacun."
 category: "Automatisation"
-tags: ["automatisation", "playwright", "python", "typescript", "outillage-interne"]
+tags: ["automatisation", "playwright", "python", "typescript", "google-sheets", "outillage-interne"]
 publishedAt: "2026-08-14"
+updatedAt: "2026-12-10"
 status: "Publié"
 ---
 
@@ -51,25 +52,26 @@ Deux scénarios (point relais, livraison à domicile) tournent chaque jour ouvr�
 
 Une vérification manuelle complète, avec une vraie carte temporaire, reste possible via `npm run recon` — mais c'est une action humaine et occasionnelle, jamais quelque chose que le cron fait pour moi.
 
-## Fiche Produit Dotations : ne jamais distribuer une clé API à toute une équipe
+## Fiche Produit Dotations : aucun secret dans l'extension que l'on partage
 
-Le besoin ici était différent : donner à l'équipe dotations un accès instantané à la fiche complète d'un produit (marque, type, contenance, description, image) depuis l'outil de gestion interne, sans naviguer vers dix onglets différents.
+*Section mise à jour le 10 décembre 2026 pour la version 2.4 de l'extension.*
 
-La solution évidente — une extension Chrome qui interroge une API à chaque clic — posait un problème immédiat : elle aurait exigé de distribuer une clé API individuelle à chaque personne de l'équipe, avec tout ce que ça implique en gestion des accès et en coût par requête.
+Le besoin : l'outil de dotations n'affiche que des désignations abrégées (« ADGH », « LVEB »…), sans aucune information sur le parfum. Pour choisir un parfum pour un collaborateur, l'équipe devait chercher chaque référence ailleurs, marque par marque. L'extension ajoute dans l'outil une recherche instantanée (touche « / »), une fiche parfum au clic (famille olfactive, notes de tête, de cœur et de fond, saisons, occasions, parfums proches) et le stock relevé dans le portail, avec sa date.
 
-La contrainte retenue : **une seule génération, une base statique distribuée à tous**.
+La première version reposait sur une base générée une fois par trimestre par un script qui interrogeait l'API Anthropic, puis embarquée dans l'extension sous forme de fichier JSON. Elle évitait déjà de distribuer une clé API à toute l'équipe, mais chaque mise à jour du catalogue imposait de republier l'extension et de la réinstaller chez tout le monde.
 
-```bash
-ANTHROPIC_API_KEY=sk-ant-... node generate-database.js catalogue.csv products.json
-```
+La version actuelle garde la même règle et la pousse plus loin : **l'extension que l'on partage ne contient aucun secret et ne sait pas écrire**.
 
-Un script Node.js, exécuté une fois par trimestre par une seule personne avec sa propre clé, interroge l'API Anthropic avec recherche web pour chaque produit du catalogue et écrit le résultat au fur et à mesure dans un fichier `products.json`. Ce fichier est ensuite distribué à toute l'équipe — l'extension l'embarque directement, sans aucun appel réseau à l'usage.
+- **Lecture seule pour l'équipe** : le catalogue, les stocks et les fiches parfums vivent dans un Google Sheet. L'extension le relit toutes les 6 heures (ou à la demande), garde les dernières données valides en cache et se rabat sur une copie embarquée si le Sheet ne répond pas. Le catalogue évolue sans republier l'extension.
+- **Deux versions, un seul code** : un script de build produit une version « client », à partager, et une version « admin ». La version client ne contient ni la page de réglages, ni le scan du portail, ni le code d'écriture.
+- **Une seule porte d'écriture** : les stocks relevés dans le portail partent vers le Sheet par un petit script Google Apps Script, qui n'accepte que les envois accompagnés d'une clé tirée au hasard dans le navigateur de l'administrateur. Cette clé n'apparaît ni dans le code, ni dans le dépôt.
+- **Aucun appel d'API à l'usage** : la correspondance entre une désignation abrégée et le vrai nom du parfum se fait dans le navigateur, à partir d'une table d'alias.
 
-Le script est idempotent : relancé sur un catalogue mis à jour, il ignore les codes déjà présents dans `products.json` et ne traite que les nouveaux produits du trimestre. Une interruption en cours de route n'oblige jamais à tout recommencer.
+Le relevé des stocks est lui aussi automatisé : quand le mail d'ouverture de la période de dotation arrive, le script Google prévient l'administrateur, et le scan complet du portail se lance à sa prochaine visite. L'équipe reçoit les stocks à jour à l'actualisation suivante.
 
 ## Le fil commun
 
-Ces trois outils n'ont presque rien en commun techniquement — Python et [Playwright](https://playwright.dev/python/) pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome et l'API Anthropic pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, l'absence de clé API distribuée — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
+Ces trois outils n'ont presque rien en commun techniquement — Python et [Playwright](https://playwright.dev/python/) pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome, un Google Sheet et Apps Script pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, aucun secret dans l'outil que l'on partage — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
 
 ---
 

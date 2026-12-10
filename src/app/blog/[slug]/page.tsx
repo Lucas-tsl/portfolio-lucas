@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: `${BASE_URL}/blog/${slug}`,
       ...(post.frontmatter.publishedAt ? { publishedTime: String(post.frontmatter.publishedAt) } : {}),
+      ...(post.frontmatter.updatedAt ? { modifiedTime: String(post.frontmatter.updatedAt) } : {}),
     },
   };
 }
@@ -51,6 +52,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const summary = String(post.frontmatter.summary || "");
   const category = String(post.frontmatter.category || "");
   const publishedAt = String(post.frontmatter.publishedAt || "");
+  // Date de mise à jour (frontmatter updatedAt) : affichée et transmise aux moteurs (dateModified, sitemap)
+  const updatedAt = String(post.frontmatter.updatedAt || "");
   const tags = Array.isArray(post.frontmatter.tags) ? post.frontmatter.tags as string[] : [];
 
   const readingTime = getReadingTime(post.body);
@@ -80,6 +83,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     description: summary || undefined,
     url: pageUrl,
     datePublished: publishedAt || undefined,
+    dateModified: updatedAt || publishedAt || undefined,
     author: {
       "@type": "Person",
       name: "Lucas Troteseil",
@@ -122,6 +126,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Publié le</dt>
                   <dd className="mt-1 text-zinc-700 dark:text-zinc-300">{formattedDate}</dd>
+                </div>
+              )}
+              {updatedAt && updatedAt !== publishedAt && (
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Mis à jour le</dt>
+                  <dd className="mt-1 text-zinc-700 dark:text-zinc-300">
+                    <time dateTime={updatedAt}>
+                      {new Date(updatedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+                    </time>
+                  </dd>
                 </div>
               )}
               <div>
