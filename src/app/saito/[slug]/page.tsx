@@ -114,10 +114,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               </a>
             )}
             {plugin.prestashop && (
-              <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              <a
+                href={plugin.prestashop.downloadUrl ?? plugin.prestashop.githubUrl}
+                {...(plugin.prestashop.downloadUrl ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className={btnSecondary}
+              >
                 <ShoppingBag size={16} aria-hidden="true" />
-                Module PrestaShop
-                <span className="sr-only"> (nouvel onglet)</span>
+                {plugin.prestashop.downloadUrl ? "Télécharger pour PrestaShop" : "Module PrestaShop"}
+                {!plugin.prestashop.downloadUrl && <span className="sr-only"> (nouvel onglet)</span>}
               </a>
             )}
           </div>
@@ -243,7 +247,8 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
-                  { k: "Version", v: plugin.version },
+                  { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
+                  ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
                   { k: "Plateformes", v: plugin.platforms.join(", ") },
                   { k: "Licence", v: "GPL v2 ou plus" },
                   { k: "Prix", v: "Gratuit" },
@@ -273,9 +278,16 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                 )}
                 <li>
                   <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                    <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub<span className="sr-only"> (nouvel onglet)</span>
+                    <ExternalLink size={14} aria-hidden="true" /> {plugin.prestashop ? "Dépôt GitHub (WordPress)" : "Dépôt GitHub"}<span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
+                {plugin.prestashop && (
+                  <li>
+                    <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                      <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub (PrestaShop)<span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a href={`${plugin.githubUrl}/issues/new`} target="_blank" rel="noopener noreferrer" className={asideLink}>
                     <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>

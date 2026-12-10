@@ -13,7 +13,7 @@ const PAGE_UPDATED = {
   about: "2026-12-02",
   projects: "2026-12-09", // liste des projets ET pages détail
   formations: "2026-12-02",
-  saito: "2026-12-03", // page /saito ET pages /saito/[slug] (documentation)
+  saito: "2026-12-09", // page /saito ET pages /saito/[slug] (documentation)
   cv: "2026-12-02",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",

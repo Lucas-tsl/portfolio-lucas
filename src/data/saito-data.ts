@@ -33,7 +33,14 @@ export interface SaitoPlugin {
   wordpressOrg?: string;
   githubUrl: string;
   /** Module PrestaShop équivalent (même esprit, implémentation dédiée) */
-  prestashop?: { githubUrl: string; requirements: string[] };
+  prestashop?: {
+    githubUrl: string;
+    requirements: string[];
+    /** Version du module, quand elle diffère de celle de l'extension WordPress */
+    version?: string;
+    /** Zip au nom fixe de la dernière release (lien stable d'une version à l'autre) */
+    downloadUrl?: string;
+  };
   /** Essai dans WordPress Playground : extensions installées depuis WordPress.org, page ouverte au lancement */
   playground?: { plugins: string[]; url: string };
   features: { title: string; text: string }[];
@@ -235,13 +242,19 @@ export const saitoPlugins: SaitoPlugin[] = [
     name: "Saito AI Disclosure",
     tagline: "Signalez les textes et images générés ou modifiés par IA, avec les icônes officielles de l'Union européenne.",
     description:
-      "Saito AI Disclosure affiche une mention « Contenu généré par IA », « Rédigé avec l'aide de l'IA » ou « Image modifiée par IA » sur les contenus et les images concernés, en texte, en icône officielle de l'UE ou les deux.",
+      "Saito AI Disclosure affiche une mention « Contenu généré par IA », « Rédigé avec l'aide de l'IA » ou « Image modifiée par IA » sur les contenus et les images concernés, en texte, en icône officielle de l'UE ou les deux. Disponible pour WordPress et PrestaShop.",
     group: "contenu",
-    platforms: ["WordPress"],
+    platforms: ["WordPress", "PrestaShop"],
     version: "0.2.0",
     woocommerce: "optionnel",
     requirements: ["WordPress 6.4 ou plus", "PHP 7.4 ou plus"],
     githubUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure",
+    prestashop: {
+      githubUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
+      requirements: ["PrestaShop 1.7.6 à 8.x", "PHP 7.1 à 8.3 (PrestaShop)"],
+      version: "0.1.3",
+      downloadUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip",
+    },
     features: [
       { title: "Texte, icône ou les deux", text: "Icônes officielles de la Commission européenne (« AI », « AI GENERATED », « AI MODIFIED ») ou image de votre médiathèque, à la taille et aux couleurs de votre choix." },
       { title: "Par contenu", text: "Mention choisie sur chaque article, page ou produit, affichée sous ou au-dessus du contenu, ou seulement là où vous placez le shortcode." },
@@ -249,10 +262,18 @@ export const saitoPlugins: SaitoPlugin[] = [
       { title: "Détection à l'import", text: "Une image qui porte des métadonnées IA (IPTC, Content Credentials / C2PA) reçoit automatiquement la bonne mention." },
       { title: "Lisible par les machines", text: "Type de source schema.org (digitalSourceType) publié en JSON-LD pour les moteurs de recherche et les outils d'IA." },
       { title: "Registre IA", text: "Liste de tous les contenus et images signalés, avec date et origine du signalement, filtres et export CSV." },
-      { title: "Multilingue", text: "Mentions traduisibles avec WPML (String Translation)." },
+      { title: "Multilingue", text: "Mentions traduisibles avec WPML (String Translation) sur WordPress, texte saisi par langue de la boutique sur PrestaShop." },
     ],
-    shortcodes: [{ code: "[saito_ai_disclosure]", effect: "Affiche la mention (attributs id=\"123\" et mention=\"ai_generated\")" }],
-    screenshots: [],
+    shortcodes: [
+      { code: "[saito_ai_disclosure]", effect: "WordPress : affiche la mention (attributs id=\"123\" et mention=\"ai_generated\")" },
+      { code: "{widget name='saitoaidisclosure'}", effect: "PrestaShop : affiche la mention (paramètres entity, id et mention)" },
+    ],
+    screenshots: [
+      img("saito-ai-disclosure", "article", 1100, 1367, "Article WordPress avec une étiquette « AI GENERATED — Image générée par IA » posée sur l'image et la mention « Texte rédigé avec l'aide de l'intelligence artificielle, relu par notre équipe » sous le texte", "Étiquette sur l'image et mention sous le texte"),
+      img("saito-ai-disclosure", "mention-reglages", 1600, 807, "Réglage d'une mention : nom, texte affiché aux visiteurs, mode icône et texte, icône UE « AI GENERATED », type de source pour les machines et aperçu", "Réglage d'une mention, avec aperçu"),
+      img("saito-ai-disclosure", "registre", 1600, 533, "Registre IA : compteurs par mention, filtres, export CSV et liste des contenus signalés avec la mention, le type de source, l'origine et la date", "Le registre IA et son export CSV"),
+      img("saito-ai-disclosure", "icones-ue", 1600, 640, "Les trois icônes officielles de l'UE : icône de base « AI », « AI GENERATED » et « AI MODIFIED »", "Les icônes officielles de l'UE"),
+    ],
   },
 ];
 
