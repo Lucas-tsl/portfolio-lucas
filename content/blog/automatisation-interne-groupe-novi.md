@@ -67,8 +67,8 @@ Le script est idempotent : relancé sur un catalogue mis à jour, il ignore les 
 
 ## Le fil commun
 
-Ces trois outils n'ont presque rien en commun techniquement — Python et Playwright pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome et l'API Anthropic pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, l'absence de clé API distribuée — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
+Ces trois outils n'ont presque rien en commun techniquement — Python et [Playwright](https://playwright.dev/python/) pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome et l'API Anthropic pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, l'absence de clé API distribuée — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
 
 ---
 
-Ces trois projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé.
+Ces trois projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé. Chaque fiche détaille le contexte, les choix techniques et les résultats : [Review Automator](/projects/review-automator), [LSG Checkout Monitor](/projects/lsg-checkout-monitor) et [Fiche Produit Dotations](/projects/fiche-produit-dotations).

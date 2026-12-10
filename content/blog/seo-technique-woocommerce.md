@@ -28,7 +28,7 @@ Les balises `<title>` et `<meta description>` sont le minimum. Mais pour les fic
 
 WooCommerce + Yoast ou Rank Math génèrent un schéma `Product` basique. Le problème : il manque souvent les champs qui déclenchent les rich results dans les SERP — notamment `aggregateRating`, `offers` avec disponibilité (`InStock`, `OutOfStock`) et `sku`.
 
-Vérifier dans Google Search Console > Améliorations > Fiches produits que les champs requis sont bien remontés. Les erreurs les plus fréquentes : `offers.price` absent ou `offers.priceCurrency` incorrect.
+Vérifier dans Google Search Console > Améliorations > Fiches produits que les champs requis sont bien remontés (la [documentation Google sur les données structurées Product](https://developers.google.com/search/docs/appearance/structured-data/product) liste les champs obligatoires et recommandés). Les erreurs les plus fréquentes : `offers.price` absent ou `offers.priceCurrency` incorrect.
 
 ### Les balises Hn dans les descriptions
 
@@ -95,4 +95,6 @@ En synthèse, un audit sérieux d'un WooCommerce doit vérifier :
 7. `robots.txt` avec les exclusions WooCommerce spécifiques
 8. Gestion du contenu dupliqué (variations, tags, pagination)
 
-C'est ce travail de fond, invisible pour les visiteurs mais déterminant pour les crawlers, qui permet à un e-commerce WooCommerce de se positionner durablement sur des requêtes commerciales — et pas seulement de bien scorer sur PageSpeed.
+C'est ce travail de fond, invisible pour les visiteurs mais déterminant pour les crawlers, qui permet à un e-commerce WooCommerce de se positionner durablement sur des requêtes commerciales — et pas seulement de [bien scorer sur PageSpeed](/blog/core-web-vitals-guide).
+
+Même logique pour la FAQ : un schéma `FAQPage` ne doit être émis que là où les questions sont réellement visibles. C'est le principe retenu pour [Saito FAQ](/saito/saito-faq), l'extension FAQ que je développe pour WordPress et WooCommerce.

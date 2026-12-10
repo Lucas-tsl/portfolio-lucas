@@ -10,6 +10,7 @@ import { getSaitoPlugin, playgroundUrl, saitoPlugins } from "@/data/saito-data";
 import { profile, projects } from "@/data/portfolio-data";
 import { readContentDocument } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
+import { getLinkedArticles } from "@/lib/internal-links";
 
 const DOCS_DIR = path.join(process.cwd(), "content/docs/saito");
 
@@ -52,6 +53,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const doc = readContentDocument(DOCS_DIR, plugin.slug);
   const demo = playgroundUrl(plugin);
   const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
+  const articles = getLinkedArticles(plugin.articles);
   // Autres extensions : celles du même groupe d'abord
   const others = [
     ...saitoPlugins.filter((p) => p.slug !== plugin.slug && p.group === plugin.group),
@@ -311,6 +313,27 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                   <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
+            )}
+
+            {articles.length > 0 && (
+              <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  À lire sur le blog
+                </p>
+                <ul className="mt-3 space-y-3">
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <Link
+                        href={`/blog/${a.slug}`}
+                        className="group flex items-start gap-2 text-sm font-medium text-zinc-800 hover:text-indigo-700 dark:text-zinc-200 dark:hover:text-indigo-400"
+                      >
+                        <ArrowRight size={14} className="mt-0.5 shrink-0 text-indigo-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                        {a.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <div className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">

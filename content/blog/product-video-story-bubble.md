@@ -119,4 +119,4 @@ Ce projet a renforcé ma conviction que les performances ne sont pas une optimis
 
 ---
 
-Le plugin est en cours de développement et disponible sur [GitHub](https://github.com/Lucas-tsl/woocommerce-stories). Les contributions et retours sont les bienvenus.
+Le plugin est en cours de développement et disponible sur [GitHub](https://github.com/Lucas-tsl/woocommerce-stories). Les contributions et retours sont les bienvenus. Fiche du projet : [Plugin WooCommerce Stories](/projects/woocommerce-stories). Pour la partie performance, voir aussi [Core Web Vitals e-commerce](/blog/core-web-vitals-guide).

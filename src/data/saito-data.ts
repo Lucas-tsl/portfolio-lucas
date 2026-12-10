@@ -47,6 +47,8 @@ export interface SaitoPlugin {
   /** Shortcodes et blocs, affichés en tableau */
   shortcodes?: { code: string; effect: string }[];
   screenshots: ProjectImage[];
+  /** Articles de blog liés (slugs de content/blog) */
+  articles?: string[];
   /** Étude de cas liée dans /projects */
   projectId?: string;
 }
@@ -78,6 +80,7 @@ export const saitoPlugins: SaitoPlugin[] = [
       requirements: ["PrestaShop 1.7 à 8.x"],
     },
     playground: { plugins: ["woocommerce", "saito-navi"], url: "/" },
+    articles: ["navi-hub-engagement-wordpress-prestashop"],
     features: [
       { title: "Consentement cookies", text: "Bannière RGPD et modale de préférences, compatibles Google Consent Mode V2, avec la marche à suivre pour Google Tag Manager." },
       { title: "Accessibilité", text: "Taille du texte, contraste, curseur agrandi, soulignage des liens et choix de la langue (WPML ou GTranslate)." },
@@ -186,6 +189,7 @@ export const saitoPlugins: SaitoPlugin[] = [
     wordpressOrg: "https://wordpress.org/plugins/saito-faq/",
     githubUrl: "https://github.com/Lucas-tsl/saito-faq",
     playground: { plugins: ["woocommerce", "saito-faq"], url: "/wp-admin/" },
+    articles: ["seo-technique-woocommerce"],
     features: [
       { title: "Partout, catégories comprises", text: "Articles, pages, produits et catégories de produits ; d'autres contenus s'ajoutent par filtre." },
       { title: "Thèmes en onglets", text: "Donnez le même thème à plusieurs questions : elles se regroupent sous un onglet. Un seul thème : simple accordéon." },
@@ -255,6 +259,7 @@ export const saitoPlugins: SaitoPlugin[] = [
       version: "0.1.3",
       downloadUrl: "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip",
     },
+    articles: ["mention-ia-article-50-ai-act-saito-ai-disclosure", "ia-seo-automatisation-2026"],
     features: [
       { title: "Texte, icône ou les deux", text: "Icônes officielles de la Commission européenne (« AI », « AI GENERATED », « AI MODIFIED ») ou image de votre médiathèque, à la taille et aux couleurs de votre choix." },
       { title: "Par contenu", text: "Mention choisie sur chaque article, page ou produit, affichée sous ou au-dessus du contenu, ou seulement là où vous placez le shortcode." },

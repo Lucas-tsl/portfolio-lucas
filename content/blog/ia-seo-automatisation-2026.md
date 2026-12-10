@@ -88,3 +88,5 @@ Sur un projet e-commerce typique, intégrer des LLMs dans le workflow SEO permet
 Ce que ça ne change pas : la qualité du diagnostic technique, la pertinence de la stratégie éditoriale, et le résultat final qui dépend toujours d'un travail soigné.
 
 L'IA en SEO, c'est un levier de productivité puissant quand on sait exactement sur quelles tâches l'appliquer. Et un risque réel quand on l'utilise comme raccourci pour tout.
+
+Côté développement, j'en parle dans [ChatGPT et GitHub Copilot dans mon workflow](/blog/ai-productivity-web). Et si vous publiez des textes ou des visuels générés par IA, l'article 50 de l'AI Act impose désormais de le signaler dans certains cas : [ce que dit le texte et comment je l'ai mis en place](/blog/mention-ia-article-50-ai-act-saito-ai-disclosure).

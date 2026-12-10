@@ -115,6 +115,7 @@ export const portfolioData = {
       technologies: ["JavaScript", "PHP", "WooCommerce", "API YouTube", "CSS mobile-first"],
       githubUrl: "https://github.com/Lucas-tsl/woocommerce-stories",
       liveUrl: "",
+      articles: ["product-video-story-bubble"],
       highlights: [
         "Lecture vidéo YouTube sans popup, intégrée directement en page produit",
         "Navigation swipe sur mobile, similaire aux Stories Instagram",
@@ -202,6 +203,7 @@ export const portfolioData = {
       technologies: ["PHP", "PrestaShop", "Smarty", "GitHub Actions", "Core Web Vitals"],
       githubUrl: "https://github.com/Lucas-tsl/physiocache",
       liveUrl: "https://www.physiomins.com/",
+      articles: ["physio-cache-prestashop-temps-de-reponse", "core-web-vitals-guide"],
       highlights: [
         "Deux hooks natifs de PrestaShop 1.7 (actionDispatcherBefore pour servir, actionOutputHTMLBefore pour enregistrer), vérifiés dans les sources officielles : aucun override, aucune modification du cœur",
         "Jamais en cache : client connecté, panier non vide, requêtes non GET ou AJAX, filtres et recherche, pages avec message, réponses autres que 200, maintenance, debug, employé connecté",
@@ -282,6 +284,7 @@ export const portfolioData = {
           height: 750,
         },
       },
+      articles: ["navi-hub-engagement-wordpress-prestashop", "core-web-vitals-guide"],
       highlights: [
         "Bouton flottant unique à 3 états, architecture à registre de modules découplés du noyau",
         "Bannière RGPD + Google Consent Mode V2, logo auto-détecté depuis l'identité du site",
@@ -371,6 +374,7 @@ export const portfolioData = {
       technologies: ["PHP", "WordPress", "WooCommerce", "JSON-LD", "Schema.org"],
       githubUrl: "https://github.com/Lucas-tsl/saito-faq",
       liveUrl: "",
+      articles: ["seo-technique-woocommerce"],
       highlights: [
         "Couverture articles, pages, produits et catégories de produits (product_cat), extensible via les filtres navi_faq_post_types et navi_faq_taxonomies",
         "Admin partagée entre fiches article/page/produit et écran d'édition de catégorie, ajout/suppression de questions en JS sans rechargement",
@@ -430,6 +434,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Lecture et filtrage dynamique d'un Google Sheet (avis planifiés, statut TODO, date du jour) via Pandas",
         "Navigation automatisée avec Playwright, un contexte incognito par avis pour éviter les conflits de session",
@@ -460,6 +465,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Fiche parfum compacte au clic sur un produit de l'outil, avec suggestions « Dans le même esprit » (même famille, même genre)",
         "Recherche instantanée (touche « / ») par nom, marque complète ou abrégée (YSL, CK, JPG…), code, note, saison ou occasion",
@@ -522,35 +528,6 @@ export const portfolioData = {
       ],
     },
     {
-      id: "fiche-produit-dotations",
-      title: "Fiche Produit Dotations",
-      description:
-        "Extension Chrome interne qui affiche instantanément la fiche complète d'un produit (marque, type, contenance, description, image) depuis l'outil de gestion des dotations, sans appel API à chaque consultation. Une base products.json, générée une fois par trimestre via recherche web (API Anthropic), est distribuée à toute l'équipe. Dépôt privé.",
-      role: "Développeur / Outillage interne",
-      context: "pro",
-      status: "Actif",
-      year: "2026",
-      category: "Outil interne",
-      technologies: ["JavaScript", "Chrome Extension", "Node.js", "Claude API"],
-      githubUrl: "",
-      liveUrl: "",
-      internal: true,
-      highlights: [
-        "Base produits statique générée une fois via l'API Anthropic (recherche web), distribuée sans clé API individuelle",
-        "Fiche produit affichée instantanément au double-clic, zéro appel réseau à l'usage",
-        "Reprise automatique à la régénération : seuls les nouveaux codes produits du catalogue sont traités",
-        "Script de génération idempotent, relançable sans risque sur un catalogue mis à jour",
-      ],
-      challenge:
-        "Donner à toute l'équipe un accès instantané à la fiche produit complète depuis l'outil de gestion des dotations, sans exposer de clé API individuelle ni générer d'appel réseau à chaque consultation.",
-      result:
-        "Extension installée par l'équipe dotations : fiche produit affichée instantanément depuis une base locale régénérée chaque trimestre.",
-      timeline: [
-        { date: "2026", label: "Génération de la base", description: "Script Node.js qui interroge l'API Anthropic avec recherche web pour identifier chaque produit du catalogue CSV, avec reprise automatique sur les mises à jour." },
-        { date: "2026", label: "Extension Chrome", description: "Extension embarquant products.json, affichage de la fiche produit au double-clic sans clé API ni appel réseau côté utilisateur." },
-      ],
-    },
-    {
       id: "lsg-checkout-monitor",
       title: "LSG Checkout Monitor",
       description:
@@ -564,6 +541,7 @@ export const portfolioData = {
       githubUrl: "",
       liveUrl: "",
       internal: true,
+      articles: ["automatisation-interne-groupe-novi"],
       highlights: [
         "Deux scénarios quotidiens (point relais Colissimo, domicile) exécutés du lundi au vendredi via cron GitHub Actions",
         "Reconnaissance en lecture seule du checkout WooCommerce Blocks avant conception des sélecteurs, pour fiabiliser le monitoring",
@@ -758,6 +736,7 @@ export const portfolioData = {
           height: 750,
         },
       },
+      articles: ["wordpress-vs-nextjs-ecommerce"],
       highlights: [
         "Catalogue de 7 formations avec pages détaillées, filtres et schémas JSON-LD Course",
         "Intégration Google Places API pour les avis en temps réel et Resend pour les emails",
@@ -781,7 +760,7 @@ export const portfolioData = {
       id: "portfolio",
       title: "Portfolio (ce site)",
       description:
-        "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Déploiement continu via Vercel, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
+        "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Hébergé sur Cloudflare Workers (OpenNext) avec déploiement continu, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
       role: "Développeur Full-Stack",
       context: "perso",
       status: "En production",
@@ -790,8 +769,9 @@ export const portfolioData = {
       technologies: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "Resend", "Framer Motion"],
       githubUrl: "https://github.com/Lucas-tsl/portfolio-lucas",
       liveUrl: "https://lucas-troteseil.fr",
+      articles: ["wordpress-vs-nextjs-ecommerce"],
       highlights: [
-        "CI/CD automatique via GitHub + Vercel",
+        "Déploiement automatique à chaque push sur main via Cloudflare Workers Builds (OpenNext), préproduction par branche",
         "Rendu markdown pour les articles de blog, avec table des matières et temps de lecture",
         "Formulaire de contact avec confirmation email via Resend",
       ],
@@ -805,6 +785,7 @@ export const portfolioData = {
         { date: "Mar 2025", label: "Fonctionnalités avancées", description: "Palette ⌘K, radar chart compétences (Recharts), OG images dynamiques, flux RSS." },
         { date: "Avr 2025", label: "Performance & sécurité", description: "Code splitting, lazy loading (-35% JS), CSP strict, rate limiting, headers HTTP sécurisés." },
         { date: "Mai 2025", label: "Tests & production", description: "17 tests Playwright E2E, déploiement continu via Vercel, PageSpeed 98/100." },
+        { date: "Décembre 2026", label: "Domaine et Cloudflare", description: "Passage sur lucas-troteseil.fr, hébergement Cloudflare Workers (OpenNext) autorisant l'usage commercial, préproduction par branche." },
       ],
     },
   ] satisfies Project[],

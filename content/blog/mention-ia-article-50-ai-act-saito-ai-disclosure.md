@@ -108,6 +108,6 @@ Le **registre IA** liste tous les contenus et images signalés, avec la mention,
 4. **Garder le registre à jour** et l'exporter de temps en temps.
 5. **Relire les textes** générés avant publication : c'est une bonne pratique éditoriale, et la condition de l'exception du paragraphe 4.
 
-Saito AI Disclosure est gratuit et open source, pour [WordPress](https://github.com/Lucas-tsl/saito-ai-disclosure) et pour [PrestaShop](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop). La [documentation complète](/saito/saito-ai-disclosure) détaille l'installation et les réglages.
+Saito AI Disclosure est gratuit et open source, pour [WordPress](https://github.com/Lucas-tsl/saito-ai-disclosure) et pour [PrestaShop](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop). La [documentation complète](/saito/saito-ai-disclosure) détaille l'installation et les réglages. Sur l'usage de l'IA dans un workflow SEO, voir aussi [IA et SEO en 2026](/blog/ia-seo-automatisation-2026).
 
 **Sources** : [article 50 du règlement (UE) 2024/1689](https://artificialintelligenceact.eu/article/50/), [code de bonnes pratiques sur le marquage et l'étiquetage des contenus générés par IA](https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content) et [icônes de l'UE](https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content) (Commission européenne).
