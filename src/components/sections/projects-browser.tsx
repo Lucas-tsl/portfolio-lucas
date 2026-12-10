@@ -113,6 +113,12 @@ function FilterGroup({ title, children }: { title: string; children: React.React
 // Le détail (description complète, points clés) est sur la page du projet.
 const MAX_TECH = 3;
 
+// Boutons de carte : même hauteur, même bordure (transparente ou non) pour un alignement exact
+const BTN_BASE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition lg:px-3";
+const BTN_OUTLINE = `${BTN_BASE} border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800`;
+const BTN_PRIMARY = `${BTN_BASE} border-emerald-700 bg-emerald-700 text-white hover:border-emerald-800 hover:bg-emerald-800 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500`;
+const BTN_GHOST = `${BTN_BASE} -mr-2.5 border-transparent lg:-mr-3 text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400`;
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const shownTech = project.technologies.slice(0, MAX_TECH);
   const hiddenTech = project.technologies.slice(MAX_TECH);
@@ -195,8 +201,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         )}
       </ul>
 
-      {/* Rangée d'actions : une ligne, hauteur fixe, même s'il n'y a aucun bouton */}
-      <div className="mt-4 flex min-h-9 flex-wrap items-center gap-2">
+      {/* Rangée d'actions : boutons à gauche, « Détails » toujours en haut à droite ; tous à la même hauteur (h-8) */}
+      <div className="mt-4 flex items-start justify-between gap-2 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+        <div className="flex min-h-8 min-w-0 flex-wrap gap-2">
         {project.variants && project.variants.length > 0 ? (
           project.variants.map((variant) => (
             <a
@@ -205,9 +212,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Voir la version ${variant.label} de ${project.title} (nouvel onglet)`}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-300 px-3 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              className={BTN_OUTLINE}
             >
-              {variant.liveUrl ? <ExternalLink size={14} aria-hidden="true" /> : <Github size={14} aria-hidden="true" />}
               <TechIcon name={variant.label} size={14} />
               {variant.label}
             </a>
@@ -220,10 +226,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Code source de ${project.title} sur GitHub`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-300 px-3 py-2 text-xs font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                className={BTN_OUTLINE}
               >
                 <Github size={14} aria-hidden="true" />
-                Code source
+                <span className="lg:hidden">Code</span>
+                <span className="hidden lg:inline">Code source</span>
               </a>
             )}
             {project.liveUrl && (
@@ -232,20 +239,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"} : ${project.title}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-2 text-xs font-medium text-white transition hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                className={BTN_PRIMARY}
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                {project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}
+                <span className="lg:hidden">{project.category === "Rénovation" ? "Annonce" : "En ligne"}</span>
+                <span className="hidden lg:inline">{project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}</span>
               </a>
             )}
           </>
         )}
+        </div>
         <Link
           href={`/projects/${project.id}`}
           aria-label={`Détails : ${project.title}`}
-          className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-500 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+          className={BTN_GHOST}
         >
-          Détails
+          <span className="hidden lg:inline">Détails</span>
           <ArrowRight size={13} aria-hidden="true" />
         </Link>
       </div>
