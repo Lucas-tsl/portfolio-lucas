@@ -15,7 +15,7 @@ Vous pouvez aussi télécharger l'archive depuis [WordPress.org](https://wordpre
 
 ### PrestaShop
 
-1. Téléchargez le dépôt [navi-prestashop](https://github.com/Lucas-tsl/navi-prestashop) et copiez le dossier `navi/` dans le dossier `modules/` de la boutique.
+1. Téléchargez le dépôt [saito-navi-prestashop](https://github.com/Lucas-tsl/saito-navi-prestashop) et copiez le dossier `navi/` dans le dossier `modules/` de la boutique.
 2. Installez le module depuis **Modules > Gestionnaire de modules**.
 3. Ouvrez **Modules > Navi > Configurer** pour régler la bannière cookies (logo, texte, liens vers la politique de confidentialité et les mentions légales).
 
