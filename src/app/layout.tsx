@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 // Geist auto-hébergée via le paquet officiel (même police que Google Fonts, sans requête externe au build)
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -16,7 +16,17 @@ import "./globals.css";
 import { BASE_URL } from "@/lib/site";
 
 const geistSans = GeistSans;
-const geistMono = GeistMono;
+// Police à chasse fixe : même fichier que geist/font/mono, mais sans préchargement.
+// Elle ne sert qu'aux blocs de code, à la palette de recherche et à l'admin : la précharger
+// sur chaque page concurrençait le CSS au premier affichage (68 Ko en priorité haute).
+const geistMono = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+});
 
 // Jeton public Cloudflare Web Analytics (vide = script désactivé)
 const CF_BEACON_TOKEN = "ee73a0d870d64fbe8b0be37cc0500495";

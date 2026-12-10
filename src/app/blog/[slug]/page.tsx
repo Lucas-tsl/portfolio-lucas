@@ -124,13 +124,13 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <dl className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
               {formattedDate && (
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Publié le</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Publié le</dt>
                   <dd className="mt-1 text-zinc-700 dark:text-zinc-300">{formattedDate}</dd>
                 </div>
               )}
               {updatedAt && updatedAt !== publishedAt && (
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Mis à jour le</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Mis à jour le</dt>
                   <dd className="mt-1 text-zinc-700 dark:text-zinc-300">
                     <time dateTime={updatedAt}>
                       {new Date(updatedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
@@ -139,7 +139,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 </div>
               )}
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Lecture</dt>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Lecture</dt>
                 <dd className="mt-1 flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
                   <Clock size={14} aria-hidden="true" />
                   {readingTime} min
@@ -147,7 +147,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               </div>
               {tags.length > 0 && (
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Sujets</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Sujets</dt>
                   <dd className="mt-2 flex flex-wrap gap-1.5">
                     {tags.map((t) => (
                       <span key={t} className="rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">

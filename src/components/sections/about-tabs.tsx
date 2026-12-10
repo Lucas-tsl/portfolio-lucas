@@ -198,7 +198,7 @@ function ExperiencePanel() {
               </div>
               <div className="flex flex-col items-end gap-1">
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">{exp.period}</span>
-                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-500">
+                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-500">
                   {exp.type} · {exp.duration}
                 </span>
               </div>

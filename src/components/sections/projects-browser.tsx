@@ -92,7 +92,7 @@ function OptionButton({
           <span className="hidden text-xs font-normal text-zinc-500 dark:text-zinc-400 lg:block">{description}</span>
         )}
       </span>
-      <span className="shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">{count}</span>
+      <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-500">{count}</span>
     </button>
   );
 }
