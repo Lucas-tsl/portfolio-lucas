@@ -30,6 +30,8 @@ export interface Profile {
   github: string;
   linkedin: string;
   wordpress: string;
+  /** Lien direct pour laisser un avis sur la fiche Google Business */
+  googleReview?: string;
   location: string;
   available: boolean;
   /** Note affichée sous le badge de disponibilité (ex. échéance d'alternance, recherche de CDI) */

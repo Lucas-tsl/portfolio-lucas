@@ -1,8 +1,8 @@
 "use client";
 
 import { m as motion, AnimatePresence } from "framer-motion";
-import { Check, ChevronDown, Loader2, Send } from "lucide-react";
-import { contactSubjects } from "@/data/portfolio-data";
+import { Check, ChevronDown, Loader2, Send, Star } from "lucide-react";
+import { contactSubjects, profile } from "@/data/portfolio-data";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { TurnstileWidget } from "@/components/shared/turnstile-widget";
@@ -337,6 +337,17 @@ export function ContactSection() {
             <p className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
               Basé à Bordeaux · Disponible pour des projets · Poste recherché à partir de septembre 2027.
             </p>
+            {profile.googleReview && (
+              <a
+                href={profile.googleReview}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 border-t border-zinc-100 pt-4 text-xs font-medium text-zinc-600 underline-offset-2 hover:text-zinc-900 hover:underline dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                <Star className="h-3.5 w-3.5" aria-hidden="true" />
+                Déjà travaillé ensemble ? Laisser un avis Google
+              </a>
+            )}
           </div>
         </motion.aside>
       </div>

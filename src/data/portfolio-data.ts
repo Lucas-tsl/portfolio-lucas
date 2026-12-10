@@ -20,6 +20,7 @@ export const portfolioData = {
     github: "https://github.com/Lucas-tsl",
     linkedin: "https://www.linkedin.com/in/lucas-tsl/",
     wordpress: "https://profiles.wordpress.org/lucastsl/",
+    googleReview: "https://g.page/r/CSWGIqH5XDHsEBI/review",
     location: "Bordeaux, France",
     available: true,
     availabilityNote: "Disponible dès maintenant pour des projets · Poste recherché à partir de septembre 2027, à la fin de mon Master.",

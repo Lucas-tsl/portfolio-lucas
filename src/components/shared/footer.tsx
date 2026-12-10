@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, Star } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
 
 const legalLinks = [
@@ -18,7 +18,18 @@ export function Footer() {
             <p className="text-xs text-zinc-500 dark:text-zinc-500">{profile.title}</p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            {profile.googleReview && (
+              <a
+                href={profile.googleReview}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                <Star className="h-4 w-4" aria-hidden="true" />
+                Laisser un avis Google
+              </a>
+            )}
             <a
               href={profile.github}
               target="_blank"
