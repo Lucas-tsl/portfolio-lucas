@@ -2,6 +2,7 @@ export interface ContentFrontmatter {
   title: string;
   summary?: string;
   publishedAt?: string;
+  updatedAt?: string;
   category?: string;
   tags?: string[];
   readTime?: string;

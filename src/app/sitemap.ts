@@ -23,7 +23,7 @@ const PAGE_UPDATED = {
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogDir = path.join(process.cwd(), "content/blog");
   const posts = readContentDirectory(blogDir)
-    .map((post) => ({ slug: post.slug, date: String(post.frontmatter.publishedAt || "") }))
+    .map((post) => ({ slug: post.slug, date: String(post.frontmatter.updatedAt || post.frontmatter.publishedAt || "") }))
     .filter((post) => post.date);
 
   const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
