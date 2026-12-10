@@ -1,6 +1,7 @@
 import path from "node:path";
 import { BlogBrowser } from "@/components/sections/blog-browser";
 import { readContentDirectory } from "@/lib/content";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata = {
   title: "Blog",
@@ -26,8 +27,24 @@ export default function BlogPage() {
     publishedAt: String(post.frontmatter.publishedAt || ""),
   }));
 
+  const blogLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Blog de Lucas Troteseil",
+    url: `${BASE_URL}/blog`,
+    inLanguage: "fr-FR",
+    author: { "@type": "Person", "@id": `${BASE_URL}/#person`, name: "Lucas Troteseil" },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `${BASE_URL}/blog/${p.slug}`,
+      ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
+    })),
+  };
+
   return (
-    <main className="mx-auto w-full container-site px-6 py-16">
+    <main id="main" className="mx-auto w-full container-site px-6 py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }} />
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
         Journal technique
       </p>

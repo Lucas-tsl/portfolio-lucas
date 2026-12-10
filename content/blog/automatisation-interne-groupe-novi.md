@@ -1,6 +1,8 @@
 ---
 title: "Trois automatisations internes, trois contraintes non négociables"
 summary: "Un bot qui publie des avis clients, un monitoring qui surveille un tunnel de commande en production, une extension qui affiche des fiches produit — retour sur trois outils internes développés pour le Groupe NOVI, et la règle de sécurité qui a guidé chacun."
+seoTitle: "Trois automatisations internes et leurs garde-fous"
+description: "Un bot d'avis clients, un monitoring de tunnel de commande et une extension Chrome : trois outils internes et la règle de sécurité de chacun."
 category: "Automatisation"
 tags: ["automatisation", "playwright", "python", "typescript", "outillage-interne"]
 publishedAt: "2026-08-14"

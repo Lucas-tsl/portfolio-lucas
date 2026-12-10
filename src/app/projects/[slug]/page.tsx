@@ -45,11 +45,13 @@ export async function generateMetadata({
   if (!project) return {};
   return {
     title: project.title,
-    description: project.description,
+    // Résumé court (140 caractères au plus) : non tronqué dans les résultats de recherche
+    description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: `${project.title} | Lucas Troteseil`,
-      description: project.description,
+      description: project.summary,
+      url: `${BASE_URL}/projects/${slug}`,
     },
   };
 }
@@ -79,7 +81,7 @@ export default async function ProjectDetailPage({
     "@type": "SoftwareApplication",
     name: project.title,
     description: project.description,
-    url: project.liveUrl || `${BASE_URL}/projects/${slug}`,
+    url: `${BASE_URL}/projects/${slug}`,
     applicationCategory: "WebApplication",
     operatingSystem: "Web",
     author: {
@@ -91,7 +93,7 @@ export default async function ProjectDetailPage({
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16" id="main-content">
+    <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       {isSoftware && (
         <script
           type="application/ld+json"

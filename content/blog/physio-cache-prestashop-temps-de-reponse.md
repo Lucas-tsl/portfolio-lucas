@@ -1,6 +1,8 @@
 ---
 title: "Diviser par 15 le temps de réponse d'une boutique PrestaShop, sans module payant ni accès serveur"
 summary: "Lighthouse à 55, serveur à 2 secondes, 1 100 requêtes SQL par page : comment j'ai d'abord allégé le front de Physiomins, puis conçu Physio Cache, un cache de pages gratuit pour PrestaShop 1.7, et ce que la recette réelle m'a appris."
+seoTitle: "PrestaShop 15 fois plus rapide avec un cache gratuit"
+description: "Lighthouse à 55 et 1 100 requêtes SQL par page : le front allégé, puis un cache de pages gratuit pour PrestaShop, sans accès au serveur."
 category: "SEO / Performance"
 tags: ["prestashop", "performance", "cache", "core-web-vitals", "php"]
 publishedAt: "2026-12-09"

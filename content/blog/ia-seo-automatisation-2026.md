@@ -1,6 +1,8 @@
 ---
 title: "IA et SEO en 2026 : ce qui s'automatise vraiment (et ce qui ne devrait pas)"
 summary: "Les LLMs changent la façon de travailler le SEO — mais pas toujours dans le sens qu'on croit. Retour d'expérience sur l'automatisation des tâches SEO avec l'IA : ce qui fonctionne, ce qui fait perdre du temps, et ce qui reste un travail humain."
+seoTitle: "IA et SEO en 2026 : ce qui s'automatise vraiment"
+description: "Ce que les LLM automatisent bien en SEO, ce qui fait perdre du temps et ce qui reste un travail humain : un retour d'expérience concret."
 category: "IA / SEO"
 tags: ["ia", "seo", "automatisation", "llm", "chatgpt", "productivite"]
 publishedAt: "2026-06-18"

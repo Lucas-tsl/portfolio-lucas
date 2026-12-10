@@ -1,6 +1,8 @@
 ---
 title: "Pourquoi j'ai développé un plugin WooCommerce Stories — et ce que ça m'a appris"
 summary: "La genèse, les contraintes techniques et les décisions prises pour intégrer une expérience vidéo immersive dans les fiches produits WooCommerce, sans dépendance JavaScript externe."
+seoTitle: "Plugin WooCommerce Stories : genèse et leçons"
+description: "Contraintes techniques et décisions derrière un plugin de vidéos façon Stories sur les fiches produit WooCommerce, sans dépendance JavaScript."
 category: "WordPress / WooCommerce"
 tags: ["wordpress", "woocommerce", "plugin", "javascript", "youtube-api"]
 publishedAt: "2026-03-15"

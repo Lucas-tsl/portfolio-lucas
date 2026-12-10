@@ -1,6 +1,8 @@
 ---
 title: "ChatGPT et GitHub Copilot dans mon workflow : ce qui marche vraiment"
 summary: "Après un an à intégrer l'IA dans mon quotidien de développeur web, voici ce qui m'a fait gagner du temps, ce qui m'a fait perdre du temps, et comment j'ai fini par trouver un équilibre."
+seoTitle: "ChatGPT et Copilot pour développeur : ce qui marche"
+description: "Un an d'IA dans mon quotidien de développeur web : ce qui fait gagner du temps, ce qui en fait perdre, et l'équilibre que j'ai trouvé."
 category: "IA / Productivité"
 tags: ["ia", "chatgpt", "github-copilot", "workflow", "productivite"]
 publishedAt: "2026-04-28"

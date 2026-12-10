@@ -1,6 +1,8 @@
 ---
 title: "SEO technique WooCommerce : structure, balisage et maillage pour un e-commerce qui se positionne"
 summary: "Au-delà des Core Web Vitals, le SEO technique d'un site WooCommerce repose sur des fondamentaux souvent négligés : structure des URLs, balisage des fiches produits, maillage interne, sitemap et gestion du contenu dupliqué. Retour d'expérience concret."
+seoTitle: "SEO technique WooCommerce : structure et maillage"
+description: "URL, balisage des fiches produits, maillage interne, sitemap et contenu dupliqué : les fondamentaux du SEO technique d'un site WooCommerce."
 category: "SEO / E-commerce"
 tags: ["seo-technique", "woocommerce", "wordpress", "e-commerce", "balisage", "maillage-interne"]
 publishedAt: "2026-06-10"

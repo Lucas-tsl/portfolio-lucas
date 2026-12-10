@@ -25,10 +25,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = readContentDocument(BLOG_DIR, slug);
   if (!post) return { title: "Article introuvable" };
   const title = String(post.frontmatter.title || slug);
+  // Titre et description courts pour les résultats de recherche (seoTitle, description) ; le titre complet reste en h1 et en partage
+  const seoTitle = post.frontmatter.seoTitle ? String(post.frontmatter.seoTitle) : `${title} | Blog`;
+  const description = String(post.frontmatter.description || post.frontmatter.summary || "Article de blog");
   return {
-    title: `${title} | Blog`,
-    description: String(post.frontmatter.summary || "Article de blog"),
+    title: seoTitle,
+    description,
     alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `${BASE_URL}/blog/${slug}`,
+      ...(post.frontmatter.publishedAt ? { publishedTime: String(post.frontmatter.publishedAt) } : {}),
+    },
   };
 }
 

@@ -8,9 +8,9 @@ import { SAITO_GROUPS, saitoPlugins, playgroundUrl } from "@/data/saito-data";
 import { profile } from "@/data/portfolio-data";
 import { BASE_URL } from "@/lib/site";
 
-const TITLE = "Saito — extensions WordPress & PrestaShop pour l'e-commerce";
+const TITLE = "Saito — extensions WordPress et PrestaShop gratuites";
 const DESCRIPTION =
-  "La gamme Saito : extensions WordPress, WooCommerce et PrestaShop open source (cookies, accessibilité, FAQ, mentions IA, cache de pages, barre d'avis, mini-panier, localisateur de magasins…), avec documentation et démonstrations.";
+  "Extensions WordPress, WooCommerce et PrestaShop gratuites et open source : cookies, FAQ, mentions IA, cache de pages, mini-panier… Docs et démos.";
 
 export const metadata: Metadata = {
   title: TITLE,

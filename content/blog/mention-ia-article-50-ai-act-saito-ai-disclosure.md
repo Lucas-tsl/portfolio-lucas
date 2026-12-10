@@ -1,6 +1,8 @@
 ---
 title: "Signaler les contenus générés par IA : ce que dit l'article 50 de l'AI Act, et comment je l'ai mis en place"
 summary: "Depuis le 2 août 2026, l'article 50 du règlement européen sur l'IA impose de signaler certains contenus générés ou modifiés par IA. Les règles, le calendrier, les icônes officielles de l'UE, et la mise en place concrète sur WordPress et PrestaShop avec Saito AI Disclosure."
+seoTitle: "Article 50 de l'AI Act : signaler les contenus IA"
+description: "Depuis le 2 août 2026, l'article 50 de l'AI Act impose de signaler certains contenus IA : règles, dates, icônes de l'UE et mise en place."
 category: "IA / Conformité"
 tags: ["ia", "ai-act", "wordpress", "prestashop", "transparence", "accessibilite"]
 publishedAt: "2026-12-10"

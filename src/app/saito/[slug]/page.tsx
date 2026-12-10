@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const plugin = getSaitoPlugin(slug);
   if (!plugin) return {};
-  const title = `${plugin.name} — ${plugin.platforms.includes("PrestaShop") ? "extension WordPress & module PrestaShop" : "extension WordPress"}`;
+  const wp = plugin.platforms.includes("WordPress");
+  const ps = plugin.platforms.includes("PrestaShop");
+  const kind = wp && ps ? "extension WordPress & module PrestaShop" : ps ? "module PrestaShop gratuit" : "extension WordPress gratuite";
+  const title = `${plugin.name} — ${kind}`;
   return {
     title,
     description: plugin.tagline,

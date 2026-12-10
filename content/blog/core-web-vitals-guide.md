@@ -1,6 +1,8 @@
 ---
 title: "Core Web Vitals e-commerce : retour sur l'optimisation de 400 fiches produits"
 summary: "Retour d'expérience concret sur l'amélioration des Core Web Vitals pour plusieurs boutiques WooCommerce et PrestaShop — ce qui impacte vraiment le score, ce qui ne sert à rien."
+seoTitle: "Core Web Vitals e-commerce : 400 fiches optimisées"
+description: "Ce qui améliore vraiment les Core Web Vitals d'une boutique WooCommerce ou PrestaShop, et ce qui ne sert à rien : retour d'expérience concret."
 category: "SEO / Performance"
 tags: ["core-web-vitals", "seo", "woocommerce", "performance", "e-commerce"]
 publishedAt: "2026-05-12"

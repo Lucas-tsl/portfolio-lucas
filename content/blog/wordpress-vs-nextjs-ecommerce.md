@@ -1,6 +1,8 @@
 ---
 title: "WordPress ou Next.js pour votre site e-commerce en 2026 : comment vraiment choisir"
 summary: "WordPress/WooCommerce et Next.js sont deux approches radicalement différentes pour un projet e-commerce. L'un n'est pas meilleur que l'autre — tout dépend de votre contexte. Voici une grille de décision honnête, basée sur des projets réels."
+seoTitle: "WordPress ou Next.js pour un e-commerce en 2026 ?"
+description: "WooCommerce ou Next.js pour votre boutique ? Une grille de décision tirée de projets réels, selon votre équipe, votre budget et vos besoins."
 category: "Développement Web"
 tags: ["nextjs", "wordpress", "woocommerce", "e-commerce", "headless", "cms"]
 publishedAt: "2026-06-17"
