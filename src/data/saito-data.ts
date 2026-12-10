@@ -9,13 +9,17 @@ import type { ProjectImage } from "@/types/portfolio.types";
 export type SaitoPlatform = "WordPress" | "PrestaShop";
 export type WooCommerceNeed = "requis" | "optionnel" | "non";
 
-export type SaitoGroup = "engagement" | "catalogue" | "contenu";
+export type SaitoGroup = "engagement" | "catalogue" | "contenu" | "performance";
 
 export const SAITO_GROUPS: { value: SaitoGroup; label: string; description: string }[] = [
   { value: "engagement", label: "Engagement & conversion",   description: "Retenir le visiteur et l'aider à commander" },
   { value: "catalogue",  label: "Fiches produit",            description: "Mieux présenter et expliquer les produits" },
   { value: "contenu",    label: "Contenu, SEO & conformité", description: "Être trouvé localement et rester transparent" },
+  { value: "performance", label: "Performance",              description: "Des pages servies plus vite" },
 ];
+
+/** Licence par défaut des extensions WordPress */
+export const GPL2 = { label: "GPL v2 ou plus", url: "https://www.gnu.org/licenses/gpl-2.0.html" };
 
 export interface SaitoPlugin {
   slug: string;
@@ -32,6 +36,10 @@ export interface SaitoPlugin {
   /** Publiée sur le répertoire officiel WordPress.org */
   wordpressOrg?: string;
   githubUrl: string;
+  /** Zip au nom fixe de la dernière release (module seul, sans WordPress.org) */
+  downloadUrl?: string;
+  /** Licence, si différente de la GPL v2 */
+  license?: { label: string; url: string };
   /** Module PrestaShop équivalent (même esprit, implémentation dédiée) */
   prestashop?: {
     githubUrl: string;
@@ -52,6 +60,9 @@ export interface SaitoPlugin {
   /** Étude de cas liée dans /projects */
   projectId?: string;
 }
+
+/** Module PrestaShop seul (pas de version WordPress) */
+export const isPrestaShopOnly = (p: SaitoPlugin) => p.platforms.length === 1 && p.platforms[0] === "PrestaShop";
 
 const img = (slug: string, file: string, width: number, height: number, alt: string, caption?: string): ProjectImage => ({
   src: `/images/saito/${slug}/${file}.webp`,
@@ -278,6 +289,60 @@ export const saitoPlugins: SaitoPlugin[] = [
       img("saito-ai-disclosure", "mention-reglages", 1600, 807, "Réglage d'une mention : nom, texte affiché aux visiteurs, mode icône et texte, icône UE « AI GENERATED », type de source pour les machines et aperçu", "Réglage d'une mention, avec aperçu"),
       img("saito-ai-disclosure", "registre", 1600, 533, "Registre IA : compteurs par mention, filtres, export CSV et liste des contenus signalés avec la mention, le type de source, l'origine et la date", "Le registre IA et son export CSV"),
       img("saito-ai-disclosure", "icones-ue", 1600, 640, "Les trois icônes officielles de l'UE : icône de base « AI », « AI GENERATED » et « AI MODIFIED »", "Les icônes officielles de l'UE"),
+    ],
+  },
+  {
+    slug: "saito-cache",
+    name: "Saito Cache",
+    tagline: "Cache de pages complet et gratuit pour PrestaShop : des pages servies en 0,1 s au lieu de 1 à 2 s.",
+    description:
+      "Saito Cache enregistre en HTML les pages catalogue de PrestaShop (accueil, catégories, fiches produit, pages CMS) et les resert directement aux visiteurs non connectés au panier vide : PrestaShop ne recalcule rien. En production, les pages répondent 10 à 20 fois plus vite. Anciennement Physio Cache.",
+    group: "performance",
+    platforms: ["PrestaShop"],
+    version: "2.0.1",
+    woocommerce: "non",
+    requirements: ["PrestaShop 1.7.1 à 8.x", "PHP 7.1 à 8.1"],
+    githubUrl: "https://github.com/Lucas-tsl/saito-cache-prestashop",
+    downloadUrl: "https://github.com/Lucas-tsl/saito-cache-prestashop/releases/latest/download/saitocache.zip",
+    license: { label: "MIT", url: "https://opensource.org/licenses/MIT" },
+    articles: ["physio-cache-prestashop-temps-de-reponse", "core-web-vitals-guide"],
+    projectId: "saito-cache",
+    features: [
+      { title: "Cache de pages complet", text: "Accueil, catégories, fiches produit et pages CMS servies depuis un fichier HTML aux visiteurs non connectés au panier vide." },
+      { title: "Sans risque pour les contenus personnels", text: "Jamais de cache pour un client connecté, un panier non vide, les requêtes AJAX, les filtres et la recherche, les messages, la maintenance ou le debug." },
+      { title: "Mode Test", text: "Un cookie secret limite le cache à un seul navigateur, le temps de tout vérifier avant de l'activer pour tous." },
+      { title: "En-tête de contrôle", text: "X-Saito-Cache indique HIT, MISS ou, en mode Test, BYPASS avec la raison (panier non vide, paramètre d'URL…)." },
+      { title: "Vidage automatique", text: "À chaque changement de produit, prix, catégorie, page CMS, contenu Creative Elements ou article de blog, rupture de stock comprise, avec une durée de vie maximale réglable." },
+      { title: "Reprise de Physio Cache", text: "À l'installation, le mode, la durée de vie, les pages concernées et le secret du mode Test sont repris, et Physio Cache passe en mode Désactivé." },
+    ],
+    screenshots: [
+      img("saito-cache", "schema", 1600, 900, "Schéma : la requête passe par actionDispatcherBefore ; si la page est en cache elle est renvoyée (HIT), sinon PrestaShop la calcule puis actionOutputHTMLBefore l'enregistre si elle est éligible (MISS)", "Le fonctionnement : deux hooks natifs de PrestaShop"),
+    ],
+  },
+  {
+    slug: "saito-topbar",
+    name: "Saito Top Bar",
+    tagline: "Une barre défilante en haut de la boutique : la note des avis clients alterne avec vos messages promo.",
+    description:
+      "Saito Top Bar remplace la top bar du thème PrestaShop par une seule barre défilante, où la note des avis clients (étoiles, note et phrase de réassurance) alterne avec jusqu'à quatre messages promotionnels. Accessible, sans dépendance JavaScript et sans décalage de mise en page. Anciennement pmtopbar.",
+    group: "engagement",
+    platforms: ["PrestaShop"],
+    version: "2.0.0",
+    woocommerce: "non",
+    requirements: ["PrestaShop 1.7.6 à 8.x", "PHP 7.4 à 8.3", "Thème appelant le hook displayBanner"],
+    githubUrl: "https://github.com/Lucas-tsl/saito-topbar-prestashop",
+    license: { label: "AFL 3.0", url: "https://opensource.org/licenses/AFL-3.0" },
+    features: [
+      { title: "Avis et promos dans une barre", text: "Étoiles remplies au dixième près, note « 4,8/5 », phrase de réassurance et lien vers les avis, en alternance avec jusqu'à 4 messages promo en HTML." },
+      { title: "Navigation au choix", text: "Chevrons, balayage au doigt sur mobile et défilement automatique réglable, en pause au survol et au focus clavier." },
+      { title: "Accessible", text: "Carrousel déclaré et numéroté, vrais boutons utilisables au clavier, diapositives cachées retirées de la lecture, prefers-reduced-motion respecté (WCAG 2.2.2)." },
+      { title: "Sans décalage de page", text: "Une seule ligne, non fixée en haut de l'écran ; hauteur constante d'un message à l'autre, donc aucun CLS. Environ 4 Ko de CSS et 3 Ko de JS, sans jQuery." },
+      { title: "SEO et moteurs génératifs", text: "Tout le texte est rendu côté serveur ; pas de titre dans la barre, et volontairement pas de balisage AggregateRating sur une note saisie à la main." },
+      { title: "Reprise des réglages", text: "Le message et la couleur du module infobanner, ainsi que les réglages de l'ancien pmtopbar, sont repris à l'installation." },
+    ],
+    screenshots: [
+      img("saito-topbar", "ordinateur", 1008, 352, "Barre en haut de la boutique Physiomins sur ordinateur : la note 4,8/5 avec cinq étoiles, puis un message promo", "Sur ordinateur, chez Physiomins : avis puis message promo"),
+      img("saito-topbar", "mobile", 828, 492, "Barre sur mobile : texte court des avis, puis message promo sur deux lignes", "Sur mobile : texte court des avis, puis message promo"),
     ],
   },
 ];

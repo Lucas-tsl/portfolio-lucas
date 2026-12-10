@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, 
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
-import { getSaitoPlugin, playgroundUrl, saitoPlugins } from "@/data/saito-data";
+import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, saitoPlugins } from "@/data/saito-data";
 import { profile, projects } from "@/data/portfolio-data";
 import { readContentDocument } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
@@ -54,6 +54,10 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const demo = playgroundUrl(plugin);
   const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
   const articles = getLinkedArticles(plugin.articles);
+  const psOnly = isPrestaShopOnly(plugin);
+  const license = plugin.license ?? GPL2;
+  // Bouton principal : WordPress.org, sinon zip au nom fixe, sinon page des releases
+  const mainDownload = plugin.wordpressOrg ?? plugin.downloadUrl ?? `${plugin.githubUrl}/releases/latest`;
   // Autres extensions : celles du même groupe d'abord
   const others = [
     ...saitoPlugins.filter((p) => p.slug !== plugin.slug && p.group === plugin.group),
@@ -68,14 +72,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
     description: plugin.description,
     url: pageUrl,
     applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Extension WordPress",
+    applicationSubCategory: psOnly ? "Module PrestaShop" : "Extension WordPress",
     operatingSystem: plugin.platforms.join(", "),
     softwareVersion: plugin.version,
     softwareRequirements: plugin.requirements.join(", "),
-    license: "https://www.gnu.org/licenses/gpl-2.0.html",
+    license: license.url,
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    downloadUrl: plugin.wordpressOrg ?? plugin.githubUrl,
+    downloadUrl: mainDownload,
     image: `${BASE_URL}/images/saito/icon.png`,
     ...(plugin.screenshots[0] && { screenshot: `${BASE_URL}${plugin.screenshots[0].src}` }),
     author: { "@type": "Person", name: profile.name, url: BASE_URL },
@@ -96,11 +100,18 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             <SaitoBadges plugin={plugin} />
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={plugin.wordpressOrg ?? plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-              <Download size={16} aria-hidden="true" />
-              {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
-              <span className="sr-only"> (nouvel onglet)</span>
-            </a>
+            {plugin.downloadUrl && !plugin.wordpressOrg ? (
+              <a href={plugin.downloadUrl} className={btnPrimary}>
+                <Download size={16} aria-hidden="true" />
+                {psOnly ? "Télécharger le module" : "Télécharger"}
+              </a>
+            ) : (
+              <a href={mainDownload} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+                <Download size={16} aria-hidden="true" />
+                {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            )}
             {demo && (
               <a href={demo} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                 <FlaskConical size={16} aria-hidden="true" />
@@ -108,7 +119,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                 <span className="sr-only"> dans WordPress Playground (nouvel onglet)</span>
               </a>
             )}
-            {plugin.wordpressOrg && (
+            {(plugin.wordpressOrg || plugin.downloadUrl) && (
               <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                 <Code2 size={16} aria-hidden="true" />
                 Code source
@@ -252,7 +263,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                   { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
                   ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
                   { k: "Plateformes", v: plugin.platforms.join(", ") },
-                  { k: "Licence", v: "GPL v2 ou plus" },
+                  { k: "Licence", v: license.label },
                   { k: "Prix", v: "Gratuit" },
                 ].map(({ k, v }) => (
                   <div key={k} className="flex justify-between gap-4">

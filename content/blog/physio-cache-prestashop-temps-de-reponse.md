@@ -7,7 +7,7 @@ publishedAt: "2026-12-09"
 status: "Publié"
 ---
 
-> **Mise à jour du 10 décembre 2026** : Physio Cache s'appelle désormais [Saito Cache](/projects/physiocache) (version 2.0.0) et rejoint la gamme Saito. Le fonctionnement décrit ici est inchangé ; l'en-tête de diagnostic devient `X-Saito-Cache`, et Saito Cache reprend automatiquement les réglages de Physio Cache.
+> **Mise à jour du 10 décembre 2026** : Physio Cache s'appelle désormais [Saito Cache](/saito/saito-cache) (version 2.0.0) et rejoint la [gamme Saito](/saito). Le fonctionnement décrit ici est inchangé ; l'en-tête de diagnostic devient `X-Saito-Cache`, et Saito Cache reprend automatiquement les réglages de Physio Cache.
 
 Physiomins tourne sous PrestaShop 1.7.7.5 et PHP 7.3, avec un thème et le constructeur de pages Creative Elements. En décembre 2026, l'audit de performance donnait des chiffres sans appel : **55/100** sur Lighthouse mobile pour l'accueil, un LCP de **8,5 secondes**, et un serveur qui mettait **1,6 à 2,8 secondes** à répondre avant même d'envoyer le premier octet.
 
@@ -41,7 +41,7 @@ Premier réflexe : chercher un module coupable. J'ai désactivé un module d'ana
 
 ## 3. Concevoir un cache de pages sûr
 
-L'idée est simple : la première fois qu'un visiteur anonyme demande une page, on enregistre le HTML produit, puis on le resservira tel quel aux visiteurs suivants. Le difficile, c'est de ne **jamais** servir une page qui ne devait pas l'être. C'est ce qu'est devenu [Physio Cache](/projects/physiocache), publié en open source sous licence MIT.
+L'idée est simple : la première fois qu'un visiteur anonyme demande une page, on enregistre le HTML produit, puis on le resservira tel quel aux visiteurs suivants. Le difficile, c'est de ne **jamais** servir une page qui ne devait pas l'être. C'est ce qu'est devenu [Physio Cache](/projects/saito-cache), aujourd'hui Saito Cache, publié en open source sous licence MIT.
 
 ### Deux hooks, aucun override
 

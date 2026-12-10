@@ -191,8 +191,8 @@ export const portfolioData = {
       ],
     },
     {
-      id: "physiocache",
-      title: "Saito Cache (ex-Physio Cache) — Cache de pages PrestaShop",
+      id: "saito-cache",
+      title: "Saito Cache — Cache de pages PrestaShop",
       description:
         "Module de cache de pages complet, gratuit et sans dépendance pour PrestaShop 1.7 et 8, développé pour la boutique Physiomins (Groupe NOVI) : les pages catalogue sont enregistrées en HTML et resservies directement aux visiteurs non connectés au panier vide. Le temps de réponse du serveur passe de 1 à 2 secondes à une centaine de millisecondes. Code public sous licence MIT.",
       role: "Développeur Plugin",
