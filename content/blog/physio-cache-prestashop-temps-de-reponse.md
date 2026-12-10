@@ -7,6 +7,8 @@ publishedAt: "2026-12-09"
 status: "Publié"
 ---
 
+> **Mise à jour du 10 décembre 2026** : Physio Cache s'appelle désormais [Saito Cache](/projects/physiocache) (version 2.0.0) et rejoint la gamme Saito. Le fonctionnement décrit ici est inchangé ; l'en-tête de diagnostic devient `X-Saito-Cache`, et Saito Cache reprend automatiquement les réglages de Physio Cache.
+
 Physiomins tourne sous PrestaShop 1.7.7.5 et PHP 7.3, avec un thème et le constructeur de pages Creative Elements. En décembre 2026, l'audit de performance donnait des chiffres sans appel : **55/100** sur Lighthouse mobile pour l'accueil, un LCP de **8,5 secondes**, et un serveur qui mettait **1,6 à 2,8 secondes** à répondre avant même d'envoyer le premier octet.
 
 Deux contraintes cadraient le travail :
@@ -113,4 +115,4 @@ Les limites, connues et assumées :
 >
 > Physio Cache fonctionne parce qu'il est conçu et vérifié pour une boutique précise, pas pour toutes.
 
-Le code, les tests et le mode d'emploi sont sur [GitHub](https://github.com/Lucas-tsl/physiocache), et le module se [télécharge ici](https://github.com/Lucas-tsl/physiocache/releases/latest/download/physiocache.zip) pour PrestaShop 1.7 et 8. Pour le travail sur le front, mon [guide des Core Web Vitals](/blog/core-web-vitals-guide) détaille les techniques utilisées.
+Le code, les tests et le mode d'emploi sont sur [GitHub](https://github.com/Lucas-tsl/saito-cache-prestashop), et le module se [télécharge ici](https://github.com/Lucas-tsl/saito-cache-prestashop/releases/latest/download/saitocache.zip) pour PrestaShop 1.7 et 8. Pour le travail sur le front, mon [guide des Core Web Vitals](/blog/core-web-vitals-guide) détaille les techniques utilisées.
