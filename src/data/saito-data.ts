@@ -87,7 +87,7 @@ export const saitoPlugins: SaitoPlugin[] = [
     wordpressOrg: "https://wordpress.org/plugins/saito-navi/",
     githubUrl: "https://github.com/Lucas-tsl/saito-navi",
     prestashop: {
-      githubUrl: "https://github.com/Lucas-tsl/navi-prestashop",
+      githubUrl: "https://github.com/Lucas-tsl/saito-navi-prestashop",
       requirements: ["PrestaShop 1.7 à 8.x"],
     },
     playground: { plugins: ["woocommerce", "saito-navi"], url: "/" },

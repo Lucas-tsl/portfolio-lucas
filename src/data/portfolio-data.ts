@@ -269,7 +269,7 @@ export const portfolioData = {
         },
         {
           label: "PrestaShop",
-          githubUrl: "https://github.com/Lucas-tsl/navi-prestashop",
+          githubUrl: "https://github.com/Lucas-tsl/saito-navi-prestashop",
           liveUrl: "https://www.physiomins.com/",
         },
       ],
