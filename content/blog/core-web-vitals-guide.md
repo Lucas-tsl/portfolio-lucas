@@ -111,3 +111,5 @@ Tester avec Chrome DevTools en simulant un réseau 4G lent et un CPU ×4 throttl
 ---
 
 Ces optimisations ne sont pas spectaculaires à décrire, mais elles ont un impact direct : meilleur positionnement, taux de rebond plus faible, et sessions plus longues sur mobile. Sur une boutique e-commerce, chaque dixième de seconde se traduit en conversion.
+
+Pour aller plus loin côté serveur : [comment un cache de pages a divisé par 15 le temps de réponse d'une boutique PrestaShop](/blog/physio-cache-prestashop-temps-de-reponse), sans module payant ni accès à la configuration du serveur.
