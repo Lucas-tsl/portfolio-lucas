@@ -123,7 +123,6 @@ export function ContactSection() {
                 name="name"
                 required
                 minLength={2}
-                aria-required="true"
                 aria-invalid={!!fieldErrors.name}
                 className={fieldClass(!!fieldErrors.name)}
                 placeholder="Votre nom"
@@ -140,7 +139,6 @@ export function ContactSection() {
                 name="email"
                 type="email"
                 required
-                aria-required="true"
                 aria-invalid={!!fieldErrors.email}
                 className={fieldClass(!!fieldErrors.email)}
                 placeholder="votre@email.com"
@@ -160,7 +158,6 @@ export function ContactSection() {
               name="message"
               required
               minLength={10}
-              aria-required="true"
               aria-invalid={!!fieldErrors.message}
               rows={5}
               className={fieldClass(!!fieldErrors.message)}

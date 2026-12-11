@@ -21,6 +21,7 @@ import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
 import { BASE_URL } from "@/lib/site";
+import { toDateTime } from "@/lib/utils";
 import { getLinkedArticles } from "@/lib/internal-links";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
@@ -267,9 +268,13 @@ export default async function ProjectDetailPage({
             {project.timeline.map((phase, i) => (
               <li key={i} className="mb-8 ml-6 last:mb-0">
                 <span className="absolute -left-[9px] flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-white bg-emerald-500 dark:border-zinc-950 dark:bg-emerald-600" aria-hidden="true" />
-                <time className="mb-1 block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                  {phase.date}
-                </time>
+                {toDateTime(phase.date) ? (
+                  <time dateTime={toDateTime(phase.date)} className="mb-1 block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    {phase.date}
+                  </time>
+                ) : (
+                  <p className="mb-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">{phase.date}</p>
+                )}
                 <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{phase.label}</p>
                 {phase.description && (
                   <p className="mt-1 text-sm leading-6 text-zinc-500 dark:text-zinc-400">{phase.description}</p>
