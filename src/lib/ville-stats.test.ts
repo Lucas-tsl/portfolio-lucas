@@ -9,7 +9,7 @@ describe("ville-stats : validation des lots", () => {
     const parsed = batchSchema.safeParse({
       events: [
         { kind: "session", brand: "" },
-        { kind: "shop", brand: "Physiomince", item: "" },
+        { kind: "shop", brand: "Physiomins", item: "" },
         { kind: "product", brand: "Les Senteurs Gourmandes", item: "Vanille Noire", ms: 4200 },
         { kind: "panel", brand: "Les Senteurs Gourmandes", item: "notes" },
       ],
@@ -19,9 +19,14 @@ describe("ville-stats : validation des lots", () => {
 
   it("refuse une marque inconnue, un volet inconnu, du HTML ou un lot vide", () => {
     expect(batchSchema.safeParse({ events: [{ kind: "shop", brand: "Autre marque" }] }).success).toBe(false);
-    expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Pure Eden", item: "prix" }] }).success).toBe(false);
-    expect(batchSchema.safeParse({ events: [{ kind: "product", brand: "Pure Eden", item: "<script>" }] }).success).toBe(false);
+    expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Pur Eden", item: "prix" }] }).success).toBe(false);
+    expect(batchSchema.safeParse({ events: [{ kind: "product", brand: "Pur Eden", item: "<script>" }] }).success).toBe(false);
     expect(batchSchema.safeParse({ events: [] }).success).toBe(false);
+  });
+
+  it("accepte les volets acheter et quiz", () => {
+    expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Les Senteurs Gourmandes", item: "quiz" }] }).success).toBe(true);
+    expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Pur Eden", item: "acheter" }] }).success).toBe(true);
   });
 
   it("refuse plus de 50 événements", () => {
@@ -46,7 +51,7 @@ describe("ville-stats : agrégation", () => {
 
   it("plafonne une inspection à 10 minutes", () => {
     const { events } = batchSchema.parse({
-      events: [{ kind: "product", brand: "Pure Eden", item: "Crème hydratante", ms: 99_999_999 }],
+      events: [{ kind: "product", brand: "Pur Eden", item: "Crème hydratante", ms: 99_999_999 }],
     });
     expect(aggregate(events)[0].ms).toBe(600_000);
   });

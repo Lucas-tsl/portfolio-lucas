@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Ville Groupe Novi — prototype 3D</title>
-<meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Mini-carte, plan pour se téléporter, ambiance sonore, statistiques de visite et réglages de souris. Style pastel, façon visite virtuelle de magasin.">
+<meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Quiz parfum avec la conseillère, cycle jour/nuit, décorations de Noël et neige, passants, mini-carte, ambiance sonore. Style pastel, façon visite virtuelle de magasin.">
 
 <style>
   :root { --ink:#1d1b19; --paper:#fbf8f3; --muted:#6f6a63; }
@@ -109,6 +109,13 @@
   .srowBtns { display:flex; gap:8px; margin-top:12px; }
   .mini { appearance:none; border:1px solid #cfc5b6; background:#fff; border-radius:8px; padding:7px 10px; font-size:12px; cursor:pointer; }
   @media (max-width: 720px) { #minimap { width:110px; height:110px; } }
+  #quizOpts { display:grid; gap:8px; margin:16px 0 4px; }
+  #quizOpts button { appearance:none; border:1px solid #e3d9ca; background:#fff; text-align:left; padding:13px 15px; border-radius:12px; cursor:pointer; font:600 15px system-ui, sans-serif; color:var(--ink); }
+  #quizOpts button:hover { border-color:#a85d3a; }
+  #quizOpts button.primary { background:#a85d3a; border-color:#a85d3a; color:#fff; }
+  #quizWhy { color:#3b3732 !important; }
+  .buyBtn { display:block; text-align:center; font-size:14px; font-weight:700; color:#fff; padding:11px 10px; border-radius:10px; background:var(--brand,#1d1b19); text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .srow select { width:100%; font-size:13px; padding:6px; border-radius:8px; border:1px solid #cfc5b6; background:#fff; }
   #joy { position:fixed; left:28px; bottom:28px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.22); border:2px solid rgba(255,255,255,.5); z-index:6; pointer-events:none; }
   #joyKnob { position:absolute; left:35px; top:35px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.85); }
   @media (max-width: 720px), (pointer:coarse) {
@@ -160,7 +167,7 @@
     </div>
     <div class="settings" data-settings></div>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v0.4 · Les Senteurs Gourmandes avec les vraies fiches ; les autres boutiques sont en démonstration.</p>
+    <p class="note">Prototype v0.6 · Les Senteurs Gourmandes, Physiomins et Pur Eden avec leurs vraies fiches ; Juice Beauty en démonstration.</p>
   </div>
 </div>
 
@@ -183,7 +190,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v0.4</div>
+<div id="badge" class="hidden">Prototype v0.6</div>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
   <div class="card" style="max-width:460px">
@@ -191,6 +198,15 @@
     <p>Choisissez où aller.</p>
     <div id="planList"></div>
     <p class="note">Touche M ou Échap pour fermer.</p>
+  </div>
+</div>
+<div id="quiz" class="overlay hidden">
+  <div class="card" style="max-width:480px">
+    <p class="note" id="quizStep"></p>
+    <h1 id="quizQ"></h1>
+    <p id="quizWhy"></p>
+    <div id="quizOpts"></div>
+    <p class="note">Les Senteurs Gourmandes · Échap pour fermer</p>
   </div>
 </div>
 <div id="resumeHint" class="hidden">Cliquez pour reprendre la visite</div>
@@ -204,7 +220,8 @@
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="insThumbs"></div>
     <label class="photoBtn" id="insUpload">Déposer la photo<input type="file" id="insFile" accept="image/*"></label>
-    <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche sur le site ↗</a>
+    <a id="insBuy" class="buyBtn" href="#" target="_blank" rel="noopener">Acheter sur le site</a>
+    <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche complète ↗</a>
   </aside>
   <div id="insBtns">
     <button class="ibtn" id="b-notes" data-k="notes"><i>🌸</i>Notes olfactives</button>
@@ -238,11 +255,12 @@ function texDone() { loadState.tex++; setLoad(`Textures des produits : ${loadSta
    DONNÉES — à remplacer par les vraies fiches (JSON / CMS)
    ========================================================= */
 const BRANDS = [
-  { id:'senteurs', name:'Les Senteurs Gourmandes', tagline:'Parfums gourmands', primary:'#a85d3a', accent:'#f6e7d6', floor:'#e6d3bd', pos:[0,-20], rot:0,
+  { id:'senteurs', name:'Les Senteurs Gourmandes', short:'Senteurs', tagline:'Parfums gourmands', primary:'#a85d3a', accent:'#f6e7d6', floor:'#e6d3bd', pos:[0,-20], rot:0,
+    style:{ wall:'#f3e2cc', shelfWood:'#c49a6c', shelfSide:'#a8784f', counter:'#efe1cf' },
     greet:"Bienvenue ! Nos trois meilleures ventes sont à l'honneur : Vanille Patchouli, Vanille Monoï et Vanille Noire.",
     // Fiches réelles (source : lessenteursgourmandes.fr, consulté le 11/12/2026)
     products:[
-      { name:'Vanille Patchouli', type:'lsg', color:'#e9c49b', label:'img/label-patchouli.jpg', real:true,
+      { name:'Vanille Patchouli', type:'lsg', color:'#e9c49b', label:'img/label-patchouli.jpg', real:true, price:'39,00 € les 100 ml',
         images:['img/patchouli-pack.webp','img/patchouli-1.webp','img/patchouli-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-patchouli/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-PATCHOULI-100ML-1000x1000.webp',
@@ -253,7 +271,7 @@ const BRANDS = [
           conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas s'exposer au soleil après application. Tenir hors de portée des enfants. Inflammable.",
           composition:"Base : alcool, parfum, eau.\nEnviron 85 % d'ingrédients d'origine naturelle (100 ml, norme ISO 16128).\nLa liste INCI diffère selon le format : se référer à l'emballage.\nNon testé sur les animaux, sans ingrédient d'origine animale.",
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
-      { name:'Vanille Monoï', type:'lsg', color:'#dce8ee', label:'img/label-monoi.jpg', real:true,
+      { name:'Vanille Monoï', type:'lsg', color:'#dce8ee', label:'img/label-monoi.jpg', real:true, price:'39,00 € les 100 ml',
         images:['img/monoi-pack.webp','img/monoi-1.webp','img/monoi-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-monoi/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/74-1000x1000.png',
@@ -264,7 +282,7 @@ const BRANDS = [
           conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas avaler, éviter le soleil après application. Inflammable : tenir éloigné des flammes et de la chaleur.",
           composition:"Alcool (d'origine blé), eau, parfum.\nAllergènes listés : linalol, limonène, coumarine, vanilline…\nEnviron 90 % d'ingrédients d'origine naturelle (norme ISO 16128).\nNon testé sur les animaux, sans ingrédient d'origine animale.",
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
-      { name:'Vanille Noire', type:'lsg', color:'#dfa83c', label:'img/label-noire.jpg', real:true,
+      { name:'Vanille Noire', type:'lsg', color:'#dfa83c', label:'img/label-noire.jpg', real:true, price:'39,00 € les 100 ml',
         images:['img/noire-pack.webp','img/noire-1.webp','img/noire-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-noire/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-NOIRE-100ML-1000x1000.webp',
@@ -276,17 +294,38 @@ const BRANDS = [
           composition:"Alcool, parfum, eau, puis les composants aromatiques (limonène, vanilline, linalol, coumarine, huile de patchouli, d'ylang-ylang…) et des colorants.\nEnviron 88 % d'ingrédients d'origine naturelle (norme ISO 16128).\nNon testé sur les animaux, sans ingrédient d'origine animale.",
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
     ]},
-  { id:'physiomince', name:'Physiomince', tagline:'Minceur & nutrition', primary:'#3f8f46', accent:'#e9f4e6', floor:'#d9e8d3', pos:[20,0], rot:-Math.PI/2,
-    greet:"Bonjour ! Besoin d'un conseil minceur ou nutrition ? Les produits sont présentés par gamme.",
+  { id:'physiomins', name:'Physiomins', short:'Physiomins', tagline:'Minceur & nutrition', primary:'#3f8f46', accent:'#e9f4e6', floor:'#d9e8d3', pos:[20,0], rot:-Math.PI/2,
+    style:{ wall:'#f4faf2', shelfWood:'#ffffff', shelfSide:'#cfe3cb', counter:'#ffffff' },
+    greet:"Bonjour ! Chez Physiomins, on associe suivi diététique et compléments. Nos trois cures phares sont sur les étagères.",
+    // Fiches réelles (source : physiomins.com, consulté le 11/12/2026)
     products:[
-      { name:'Boisson protéinée chocolat', type:'shaker', color:'#5b3a29' },
-      { name:'Repas minceur vanille', type:'shaker', color:'#e7d39f' },
-      { name:'Gélules draineur', type:'pillbox', color:'#7cb342' },
-      { name:'Barre protéinée', type:'bar', color:'#8d5b3e' },
-      { name:'Infusion minceur', type:'teabox', color:'#9ccc65' },
-      { name:'Complément brûleur', type:'pillbox', color:'#f08a3c' },
+      { name:'Cure Brûleur de graisses', type:'cure', color:'#e2553a', real:true, price:'54,50 €',
+        url:'https://www.physiomins.com/brule-graisse/328-cure-brule-graisses.html',
+        badges:['Meilleure vente','Cure d\'un mois','Fabriqué en France'],
+        info:{
+          specs:"Cure d'un mois en 3 étapes :\n• Booster, liquide (8 jours)\n• Brûle Graisse, 60 gélules (10 jours)\n• Régulation, 30 comprimés (7 jours)\nPrix : 54,50 € la cure\nFabriqué en France",
+          conseils:"Prendre les produits un par un, dans l'ordre des étapes.\nCure renouvelable une fois (2 mois au total), ou après une pause d'au moins 2 semaines.\nLa marque le rappelle : pas de miracle, à associer à une alimentation équilibrée et à une activité physique.\nConserver au sec et à l'abri de la chaleur.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
+          composition:"Booster : caféine, kola, L-carnitine, extrait de thé vert, cassis…\nBrûle Graisse : guarana, orthosiphon, noix de kola, extrait de thé vert, chrome.\nRégulation : nopal, avoine, fibres solubles, thé vert, guarana, queue de cerise, cassis.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
+      { name:'Cure Stop Grignotage', type:'cure', color:'#d24f78', real:true, price:'39,50 €',
+        url:'https://www.physiomins.com/coupe-faim/330-cure-stop-grignotage.html',
+        badges:['Meilleure vente','Nouvelle formule','Fabriqué en France'],
+        info:{
+          specs:"Cure d'un mois en 2 produits :\n• Modération, solution buvable goût fraise et fruits des bois (20 jours)\n• Régulation, 30 comprimés (7 jours, en même temps que Modération)\nPrix : 39,50 € la cure\nFabriqué en France",
+          conseils:"Commencer Modération et Régulation le même jour.\nPensée pour réduire les envies de sucre et le grignotage et réguler l'appétit, avec une alimentation équilibrée, du sport, une bonne hydratation et du sommeil.\nCure renouvelable une fois, ou après 2 semaines de pause.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
+          composition:"Modération : extraits de guarana, de fucus et de thé vert, vitamine B3, chrome, édulcorant (sucralose).\nRégulation : nopal, avoine, fibres solubles, thé vert, guarana, queue de cerise, cassis.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
+      { name:'Cure Silhouette légère', type:'cure', color:'#3a9bd2', real:true, price:'57,00 €',
+        url:'https://www.physiomins.com/draineurs-retention-d-eau/333-cure-silhouette-legere.html',
+        badges:['Meilleure vente','Cure d\'un mois','Fabriqué en France'],
+        info:{
+          specs:"Cure d'un mois en 3 étapes :\n• Drainage, liquide : 25 ml par jour (8 jours)\n• Silhouette légère, liquide : 15 ml par jour (16 jours)\n• Élimination, 30 comprimés : 4 par jour (7 jours)\nPrix : 57,00 € la cure\nFabriqué en France",
+          conseils:"Pensée pour éliminer l'eau en excès et affiner cuisses, mollets et chevilles, notamment pour les silhouettes en poire.\nPrendre les produits dans l'ordre. Cure renouvelable une fois, ou après 2 semaines de pause.\nÀ associer à une alimentation équilibrée et à une activité régulière.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
+          composition:"Drainage : pissenlit, ortie, romarin, fenouil, jus de myrte et de framboise.\nSilhouette légère : extrait de thé vert (1 800 mg pour 30 ml) et complexe de plantes.\nÉlimination : reine-des-prés, bruyère, frêne, artichaut, guarana, radis noir.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
     ]},
-  { id:'juice', name:'Juice Beauty', tagline:'Maquillage', primary:'#c2456f', accent:'#fbe6ee', floor:'#f0d9e1', pos:[0,20], rot:Math.PI,
+  { id:'juice', name:'Juice Beauty', short:'Juice', tagline:'Maquillage', primary:'#c2456f', accent:'#fbe6ee', floor:'#f0d9e1', pos:[0,20], rot:Math.PI,
+    style:{ wall:'#fdf0f4', shelfWood:'#ffffff', shelfSide:'#f2c9d6', counter:'#ffffff' },
     greet:"Bienvenue ! Rouges à lèvres, fards, teint… essayez tout ce qui vous plaît.",
     products:[
       { name:'Rouge à lèvres Framboise', type:'lipstick', color:'#b81d55' },
@@ -296,15 +335,35 @@ const BRANDS = [
       { name:'Mascara', type:'mascara', color:'#151515' },
       { name:'Sérum éclat', type:'dropper', color:'#e9a93a' },
     ]},
-  { id:'pureeden', name:'Pure Eden', tagline:'Soins bio français', primary:'#6f8f5e', accent:'#f2efe4', floor:'#e3dfcf', pos:[-20,0], rot:Math.PI/2,
-    greet:"Bonjour ! Ici, des soins bio fabriqués en France : hydratation, anti-âge, nettoyage.",
+  { id:'pureden', name:'Pur Eden', short:'Pur Eden', tagline:'Soins bio & aromathérapie', primary:'#6f8f5e', accent:'#f2efe4', floor:'#e3dfcf', pos:[-20,0], rot:Math.PI/2,
+    style:{ wall:'#f3efe4', shelfWood:'#dcc29a', shelfSide:'#c4a77c', counter:'#e8dcc6' },
+    greet:"Bonjour ! Pur Eden, ce sont des soins bio aux huiles essentielles, fabriqués en France. Je vous conseille volontiers.",
+    // Fiches réelles (source : pureden.fr, consulté le 11/12/2026). Formes des emballages approximatives en attendant les photos.
     products:[
-      { name:'Crème hydratante', type:'jar', color:'#ffffff', lid:'#6f8f5e' },
-      { name:'Crème anti-rides', type:'jar', color:'#fbf6ec', lid:'#b8955a' },
-      { name:'Sérum anti-âge', type:'dropper', color:'#a8743a' },
-      { name:'Gel nettoyant', type:'tube', color:'#e4eedc' },
-      { name:'Crème mains', type:'tube', color:'#f4ead8' },
-      { name:'Lait démaquillant', type:'pump', color:'#f7f3ea' },
+      { name:'Crème Mains Fabuleuse', type:'tube', color:'#f6efe2', real:true, price:'13,60 € (40 ml)',
+        url:'https://pureden.fr/produits/creme-mains-fabuleuse/',
+        badges:['Cosmos Organic','100 % d\'origine naturelle','Fabriqué en France'],
+        info:{
+          specs:"Crème mains bio en tube\n40 ml · 13,60 €\nCertifiée Cosmos Organic (contrôle Cosmécert), 100 % d'origine naturelle\nFabriquée en France",
+          conseils:"Pour les mains sèches et très sollicitées : elle forme un voile protecteur, pénètre vite et ne laisse pas de film gras.\nParfum d'agrumes et d'huile essentielle de lavandin.\n\nPrécaution : ne pas utiliser pendant la grossesse ou l'allaitement.",
+          composition:"Eau, glycérine, huile de tournesol, huile d'argan bio, poudre de jus d'aloe vera bio, hyaluronate de sodium, vitamine E…\nListe INCI complète sur la fiche produit.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
+      { name:'Soin Fondant Anti-rides', type:'jar', color:'#ffffff', lid:'#6f8f5e', real:true, price:'56,00 € (40 ml)',
+        url:'https://pureden.fr/produits/soin-fondant-anti-rides/',
+        badges:['Certifié bio','Vegan','Fabriqué en France'],
+        info:{
+          specs:"Soin visage anti-âge\n40 ml · 56,00 €\n100 % d'origine naturelle, certifié bio (Cosmos Organic), vegan\nTous types de peau",
+          conseils:"Matin et soir sur le visage et le cou bien nettoyés.\nRésultat annoncé par la marque : -20 % de rides en 4 semaines (étude clinique).\n\nPrécaution : ne convient pas aux femmes enceintes ou allaitantes.",
+          composition:"Huiles essentielles bio de cyprès, girofle et sauge, avec lavande, citron et thym.\nHuiles nourrissantes de noisette et de germe de blé, huile de tournesol, extrait de calendula.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
+      { name:'Crème Riche Hydratante', type:'tube', color:'#eef2e6', real:true, price:'39,50 € (40 ml)',
+        url:'https://pureden.fr/produits/creme-riche-hydratante/',
+        badges:['Cosmos Organic','99 % d\'origine naturelle','Fabriqué en France'],
+        info:{
+          specs:"Crème visage hydratante riche, en tube avec étui\n40 ml · 39,50 €\n99 % d'origine naturelle, certifiée Cosmos Organic\nPeaux normales à sèches",
+          conseils:"Matin et soir sur tout le visage, idéalement après le Sérum Hydratant 24H.\nRésultat annoncé par la marque : +68 % d'hydratation immédiate (test instrumental sur 12 volontaires).",
+          composition:"Acide hyaluronique végétal, huiles d'argan et de noisette bio, huiles essentielles bio de lavandin et de palmarosa.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
     ]},
 ];
 
@@ -358,7 +417,7 @@ const TYPE_INFO = {
               composition:"Base lavante douce ou émulsion, extraits végétaux.\nListe INCI à reprendre depuis la fiche produit.",
               recyclage:"Tube vidé et bouchon : bac de tri des emballages." },
 };
-const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage' };
+const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', acheter:'Clics « Acheter »', quiz:'Quiz parfum' };
 
 /* =========================================================
    RENDU
@@ -386,7 +445,8 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 scene.environment = envTex;   // reflets sur le verre, le métal, le bois verni
 
-scene.add(new THREE.HemisphereLight('#eaf4ff', '#8a7a62', .7));
+const hemi = new THREE.HemisphereLight('#eaf4ff', '#8a7a62', .7);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff3e0', 2.0);
 sun.position.set(18, 30, 12);
 sun.castShadow = true;
@@ -452,11 +512,40 @@ function labelMat(url) {
   return labelMats.get(url);
 }
 
+const autoLabels = new Map();
+function autoLabelMat(p, brand, cw, ch) {
+  const key = p.name + cw;
+  if (!autoLabels.has(key)) {
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const x = c.getContext('2d'), dark = p.type === 'cure';
+    x.fillStyle = dark ? p.color : '#ffffff'; x.fillRect(0, 0, cw, ch);
+    x.fillStyle = brand.primary; x.fillRect(0, 0, cw, ch * .22);
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#fff'; x.font = `700 ${Math.round(ch * .1)}px system-ui, sans-serif`;
+    x.fillText(brand.name.toUpperCase(), cw / 2, ch * .11, cw * .92);
+    x.fillStyle = dark ? '#ffffff' : '#2b2622';
+    const size = Math.round(Math.min(cw * .13, ch * .12)); x.font = `700 ${size}px system-ui, sans-serif`;
+    const lines = []; let line = '';
+    p.name.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > cw * .86 && line) { lines.push(line); line = w; } else line = t; });
+    lines.push(line);
+    lines.forEach((l, i) => x.fillText(l, cw / 2, ch * .58 + (i - (lines.length - 1) / 2) * size * 1.15));
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    autoLabels.set(key, new THREE.MeshStandardMaterial({ map:t, roughness:.5 }));
+  }
+  return autoLabels.get(key);
+}
+
 function buildProduct(p, brand, hq = false) {
   const glass = hq ? PHYS_GLASS() : GLASS();
   const g = new THREE.Group();
   const P = brand.primary, A = brand.accent;
   switch (p.type) {
+    case 'cure': { // coffret de cure Physiomins
+      const bw = .15, bh = .11, bd = .07;
+      mesh(geo('box', bw, bh, bd), mat(p.color, { roughness:.5 }), 0, bh/2, 0, g);
+      mesh(geo('plane', bw * .94, bh * .94), autoLabelMat(p, brand, 320, 235), 0, bh/2, bd/2 + .0006, g);
+      mesh(geo('box', bw + .002, .012, bd + .002), mat('#ffffff', { roughness:.4 }), 0, .006, 0, g);
+      break; }
     case 'lsg': { // flacon Les Senteurs Gourmandes, d'après les packshots
       const k = 1.3, R = .03*k, BH = .08*k;
       mesh(geo('cyl', R, R, BH, hq ? 64 : 40), glass, 0, BH/2, 0, g);                          // verre
@@ -523,7 +612,8 @@ function buildProduct(p, brand, hq = false) {
       break;
     case 'jar':
       mesh(geo('cyl', .055, .055, .06, 28), mat(p.color, { roughness:.25 }), 0, .03, 0, g);
-      mesh(geo('cyl', .0555, .0555, .03, 28, 1, true), mat(A), 0, .03, 0, g);
+      if (p.real) mesh(geo('cyl', .0558, .0558, .034, 28, 1, true, -.6, 1.2), autoLabelMat(p, brand, 256, 128), 0, .032, 0, g);
+      else mesh(geo('cyl', .0555, .0555, .03, 28, 1, true), mat(A), 0, .03, 0, g);
       mesh(geo('cyl', .058, .058, .025, 28), mat(p.lid, { roughness:.3, metalness:.3 }), 0, .072, 0, g);
       break;
     case 'tube': {
@@ -531,6 +621,7 @@ function buildProduct(p, brand, hq = false) {
       t.scale.set(1.35, 1, .55);
       mesh(geo('box', .07, .012, .018), mat(p.color, { roughness:.35 }), 0, .171, 0, g);
       mesh(geo('cyl', .02, .02, .02, 16), mat(P), 0, .01, 0, g);
+      if (p.real) mesh(geo('plane', .036, .072), autoLabelMat(p, brand, 160, 320), 0, .098, .0172, g);
       break; }
   }
   return g;
@@ -611,10 +702,12 @@ bench(-4.5, 0, Math.PI/2); bench(4.5, 0, -Math.PI/2); bench(0, 4.5, Math.PI); be
 
 /* ---------- Boutique ---------- */
 const W = 14, D = 12, H = 5, DOOR = 3;
+let curStyle = {};
+const doors = [], winMats = [], xmasObjs = [];
 
 function shelfUnit(parent, x, z, rot) {
   const u = new THREE.Group(); u.position.set(x, 0, z); u.rotation.y = rot;
-  const wood = mat('#f4f1ea', { roughness:.7 }), side = mat('#d9cfc0');
+  const wood = mat(curStyle.shelfWood || '#f4f1ea', { roughness:.7 }), side = mat(curStyle.shelfSide || '#d9cfc0');
   mesh(geo('box', 2.6, 2.2, .05), side, 0, 1.1, -.2, u);
   [-1.3, 1.3].forEach(px => mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u));
   [.12, .78, 1.42, 2.06].forEach(y => { const pl = mesh(geo('box', 2.6, .04, .45), wood, 0, y, 0, u); pl.receiveShadow = true; });
@@ -635,13 +728,109 @@ function npc(parent, x, z, brand) {
   parent.add(n); interactables.push(n);
 }
 
+function decorShop(s, brand) {
+  const add = (g, m, x, y, z, collide) => { const o = mesh(g, m, x, y, z, s); o.castShadow = true; if (collide) colliders.push(o); return o; };
+  const plant = (x, z, h = 1.3, parent = s) => {
+    const pot = mesh(geo('cyl', .28, .22, .5, 16), mat('#c9b79c', { roughness:.8 }), x, .35, z, parent); pot.castShadow = true; colliders.push(pot);
+    const leaves = mat('#4f8a45', { roughness:.9 });
+    [[0, h, 0, .45], [.2, h - .25, .1, .34], [-.17, h - .2, -.12, .32]].forEach(([dx, y, dz, r]) => { const l = mesh(geo('sph', r, 12, 10), leaves, x + dx, y, z + dz, parent); l.castShadow = true; });
+    blob(parent, x, z, 1, 1, 0, .4, .107);
+  };
+  const poster = (text, sub, x, y, z, rotY, bg, fg) => {
+    const o = mesh(geo('plane', 2.2, 1.1), new THREE.MeshStandardMaterial({ map:textTexture(text, { bg, fg, sub, w:880, h:440, font:'700 90px Georgia, serif' }) }), x, y, z, s);
+    o.rotation.y = rotY;
+  };
+  switch (brand.id) {
+    case 'senteurs': { // bar à parfums en bois, testeurs, suspensions dorées
+      const wood = mat('#8a5a3b', { roughness:.5 });
+      add(geo('cyl', .95, .95, .07, 40), wood, -4.2, 1.02, 2.6);
+      add(geo('cyl', .14, .26, 1.0, 16), wood, -4.2, .5, 2.6, true);
+      blob(s, -4.2, 2.6, 2.3, 2.3, 0, .4, .107);
+      brand.products.forEach((p, i) => {
+        const prod = { ...p, info:p.info }, g = buildProduct(prod, brand), a = i * Math.PI * 2 / 3;
+        g.scale.setScalar(2.4); g.position.set(-4.2 + Math.cos(a) * .5, 1.06, 2.6 + Math.sin(a) * .5); g.rotation.y = -a + Math.PI / 2;
+        g.userData = { kind:'product', product:prod, brand }; s.add(g); interactables.push(g);
+      });
+      [-5, -4, -3].forEach(x => {
+        mesh(geo('cyl', .008, .008, 1.3, 6), mat('#222'), x, H - .65, -2.6, s);
+        const shade = mesh(geo('cone', .22, .26, 20, 1, true), mat('#c9a45c', { metalness:.85, roughness:.25, side:THREE.DoubleSide }), x, H - 1.4, -2.6, s);
+        mesh(geo('sph', .07, 10, 8), mat('#fff3d6', { emissive:'#ffd9a0', emissiveIntensity:2 }), x, H - 1.5, -2.6, s);
+      });
+      poster('Bar à parfums', 'Testez nos best-sellers', -6.83, 2.6, 2.6, Math.PI / 2, '#8a5a3b', '#fbefe0');
+      plant(-6.2, 5.2);
+      break; }
+    case 'physiomins': { // espace conseil diététique
+      add(geo('cyl', .7, .7, .05, 32), mat('#ffffff', { roughness:.35 }), -4.3, .78, 2.6);
+      add(geo('cyl', .06, .3, .76, 12), mat('#cfd8cf'), -4.3, .38, 2.6, true);
+      [-1, 1].forEach(sd => {
+        const chair = new THREE.Group(); chair.position.set(-4.3 + sd * 1.05, 0, 2.6); chair.rotation.y = sd > 0 ? -Math.PI / 2 : Math.PI / 2; s.add(chair);
+        const seat = mesh(geo('box', .5, .06, .5), mat(brand.primary), 0, .47, 0, chair); seat.castShadow = true;
+        mesh(geo('box', .5, .5, .05), mat(brand.primary), 0, .72, -.23, chair);
+        [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]].forEach(([lx, lz]) => mesh(geo('cyl', .02, .02, .45, 6), mat('#9aa59a', { metalness:.6 }), lx, .22, lz, chair));
+        colliders.push(seat); blob(s, -4.3 + sd * 1.05, 2.6, .8, .8, 0, .35, .107);
+      });
+      blob(s, -4.3, 2.6, 1.8, 1.8, 0, .35, .107);
+      add(geo('box', .38, 1.0, .38), mat('#ffffff', { roughness:.4 }), -6.35, .5, 4.9, true);
+      add(geo('cyl', .15, .15, .45, 16), mat('#7fc3e6', { transparent:true, opacity:.6, roughness:.05 }), -6.35, 1.23, 4.9);
+      const stripe = mesh(geo('plane', D - .6, .22), mat(brand.primary), -6.84, 1.15, 0, s); stripe.rotation.y = Math.PI / 2;
+      poster('Suivi diététique', 'Un conseil personnalisé', -6.83, 2.7, 2.6, Math.PI / 2, brand.primary, '#ffffff');
+      plant(6.2, 5.2); plant(-6.2, -.8, 1.1);
+      break; }
+    case 'juice': { // coiffeuse à miroir lumineux
+      const v = new THREE.Group(); v.position.set(-6.45, 0, 2.6); v.rotation.y = Math.PI / 2; s.add(v);
+      const top = mesh(geo('box', 1.8, .06, .55), mat('#ffffff', { roughness:.3 }), 0, .78, 0, v); top.castShadow = true; colliders.push(top);
+      [[-.85, -.22], [.85, -.22], [-.85, .22], [.85, .22]].forEach(([lx, lz]) => mesh(geo('cyl', .025, .025, .76, 8), mat('#d8b4c2', { metalness:.5 }), lx, .38, lz, v));
+      mesh(geo('box', 1.32, 1.02, .03), mat('#f2d4df'), 0, 1.5, -.25, v);
+      mesh(geo('plane', 1.2, .9), mat('#ffffff', { metalness:1, roughness:.04, envMapIntensity:1.4 }), 0, 1.5, -.232, v);
+      const bulb = mat('#fff6e6', { emissive:'#ffe2b8', emissiveIntensity:2.2 });
+      for (let i = 0; i < 6; i++) { const x = -.6 + i * .24; mesh(geo('sph', .035, 10, 8), bulb, x, 1.99, -.22, v); }
+      for (let i = 0; i < 4; i++) { const y = 1.12 + i * .26; mesh(geo('sph', .035, 10, 8), bulb, -.66, y, -.22, v); mesh(geo('sph', .035, 10, 8), bulb, .66, y, -.22, v); }
+      const stool = mesh(geo('cyl', .22, .2, .45, 20), mat(brand.primary, { roughness:.6 }), 0, .225, .55, v); stool.castShadow = true; colliders.push(stool);
+      blob(s, -6.2, 2.6, 1.4, 2.2, 0, .35, .107);
+      add(geo('cyl', .38, .4, .42, 24), mat('#f2c9d6', { roughness:.8 }), -3.4, .21, 4.2, true);
+      blob(s, -3.4, 4.2, 1.1, 1.1, 0, .35, .107);
+      plant(6.2, 5.2);
+      break; }
+    case 'pureden': { // nature : vasque en pierre, plantes, suspensions
+      add(geo('cyl', .45, .38, .8, 24), mat('#b9b2a5', { roughness:.95 }), -4.3, .4, 2.6, true);
+      add(geo('cyl', .55, .42, .18, 24), mat('#cfc8bb', { roughness:.9 }), -4.3, .89, 2.6);
+      add(geo('cyl', .47, .47, .02, 24), mat('#8fc1b5', { roughness:.1, metalness:.1 }), -4.3, .97, 2.6);
+      blob(s, -4.3, 2.6, 1.6, 1.6, 0, .4, .107);
+      plant(-6.2, 5.2, 1.5); plant(-6.2, .6, 1.2); plant(6.2, 5.2, 1.4); plant(-2.4, 4.8, 1.1);
+      [[-2.6, -1], [2.8, 1.2], [-.4, 3.2]].forEach(([x, z]) => {
+        mesh(geo('cyl', .006, .006, .9, 6), mat('#6b5a45'), x, H - .45, z, s);
+        mesh(geo('cyl', .2, .15, .22, 14), mat('#d8c3a2'), x, H - 1.0, z, s);
+        const fol = mat('#5d9650', { roughness:.9 });
+        [[0, -1.0, 0, .24], [.12, -1.2, .05, .16], [-.1, -1.28, -.04, .14]].forEach(([dx, dy, dz, r]) => mesh(geo('sph', r, 10, 8), fol, x + dx, H + dy, z + dz, s));
+      });
+      poster('Soins bio', 'Aromathérapie · Fabriqué en France', -6.83, 2.7, 2.6, Math.PI / 2, brand.primary, '#ffffff');
+      break; }
+  }
+}
+
+function addDoors(s) {
+  const dm = mat('#e3f1f6', { transparent:true, opacity:.2, roughness:.04, metalness:.2, envMapIntensity:1.6, depthWrite:false });
+  const frame = mat('#9a9a9a', { metalness:.7, roughness:.3 });
+  const panel = x => { const p = mesh(geo('box', 1.5, 3.05, .04), dm, x, 1.58, D/2 - .02, s); mesh(geo('box', .04, 3.05, .05), frame, x < 0 ? .73 : -.73, 0, 0, p); return p; };
+  const door = { l:panel(-.75), r:panel(.75), open:0 };
+  s.updateMatrixWorld(true);
+  door.pos = s.localToWorld(new THREE.Vector3(0, 0, D/2));
+  // couronne de Noël au-dessus de la porte
+  const wreath = new THREE.Group(); wreath.position.set(0, 4.1, D/2 + .2); s.add(wreath);
+  mesh(new THREE.TorusGeometry(.38, .1, 10, 28), mat('#2f6b3a', { roughness:.9 }), 0, 0, 0, wreath);
+  mesh(geo('box', .22, .14, .06), mat('#c0262d', { roughness:.5 }), 0, -.38, .08, wreath);
+  xmasObjs.push(wreath);
+  doors.push(door);
+}
+
 function makeShop(brand) {
   const s = new THREE.Group();
   s.position.set(brand.pos[0], 0, brand.pos[1]);
   s.rotation.y = brand.rot;
   scene.add(s);
 
-  const wallM = mat(brand.accent, { roughness:.85 });
+  curStyle = brand.style || {};
+  const wallM = mat(curStyle.wall || brand.accent, { roughness:.85 });
   const facadeM = mat(brand.primary, { roughness:.7 });
   const addWall = (w, h, d, x, y, z, m = wallM) => {
     const o = mesh(geo('box', w, h, d), m, x, y, z, s);
@@ -670,7 +859,7 @@ function makeShop(brand) {
   [-1, 1].forEach(side => {
     const x = side * (DOOR/2 + seg/2);
     mesh(geo('box', 3.8, 2.3, .08), mat('#3a3a3a', { metalness:.5, roughness:.4 }), x, 1.9, D/2 + .16, s);
-    mesh(geo('plane', 3.5, 2.0), new THREE.MeshStandardMaterial({ map:winTex, roughness:.15, metalness:.3, emissive:'#ffffff', emissiveMap:winTex, emissiveIntensity:.25 }), x, 1.9, D/2 + .205, s);
+    mesh(geo('plane', 3.5, 2.0), (() => { const m = new THREE.MeshStandardMaterial({ map:winTex, roughness:.15, metalness:.3, emissive:'#ffffff', emissiveMap:winTex, emissiveIntensity:.25 }); winMats.push(m); return m; })(), x, 1.9, D/2 + .205, s);
   });
   const aw = mesh(geo('box', 4.2, .1, 1.5), facadeM, 0, 3.55, D/2 + .8, s); aw.rotation.x = .28; aw.castShadow = true;
   const rug = mesh(geo('plane', 2.4, 1.2), mat('#3b3631'), 0, .02, D/2 + .9, s); rug.rotation.x = -Math.PI/2;
@@ -681,7 +870,7 @@ function makeShop(brand) {
   });
   mesh(geo('plane', 3.6, 1.6), new THREE.MeshStandardMaterial({ map:textTexture(brand.name, { bg:brand.primary, fg:'#ffffff', sub:'Bienvenue', w:1024, h:460, font:'700 110px Georgia, serif' }) }), -4, 2.9, -D/2 + .16, s);
   // comptoir + conseiller
-  const counter = mesh(geo('box', 3.2, 1.05, .9), mat('#ffffff', { roughness:.5 }), -4, .525, -2.6, s); counter.castShadow = true; colliders.push(counter);
+  const counter = mesh(geo('box', 3.2, 1.05, .9), mat(curStyle.counter || '#ffffff', { roughness:.5 }), -4, .525, -2.6, s); counter.castShadow = true; colliders.push(counter);
   blob(s, -4, -2.6, 3.9, 1.6, 0, .5, .107);
   mesh(geo('box', 3.35, .06, 1.0), facadeM, -4, 1.08, -2.6, s);
   npc(s, -4, -3.8, brand);
@@ -712,9 +901,157 @@ function makeShop(brand) {
   hero.userData = { kind:'product', product:products[0], brand };
   s.add(hero); interactables.push(hero); spinning.push(hero);
 
+  decorShop(s, brand);
+  addDoors(s);
   shopZones.push({ brand, floor, group:s });
 }
 BRANDS.forEach(makeShop);
+
+/* =========================================================
+   AMBIANCE : jour/nuit, Noël, neige, passants
+   ========================================================= */
+const lampMat = mat('#fff6d8', { emissive:'#ffe7a8', emissiveIntensity:.8 });
+const plazaLights = [[-6, -9], [6, -9], [-6, 9], [6, 9]].map(([x, z]) => {
+  const l = new THREE.PointLight('#ffd9a0', 0, 15, 1.6); l.position.set(x, 3.2, z); scene.add(l); return l;
+});
+// étoiles
+const stars = (() => {
+  const n = 700, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * .45, r = 150;
+    pos.set([Math.cos(th) * Math.sin(ph) * r, Math.cos(ph) * r * .8 + 20, Math.sin(th) * Math.sin(ph) * r], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color:'#ffffff', size:1.2, sizeAttenuation:false, transparent:true, opacity:0, fog:false, depthWrite:false }));
+  pts.visible = false; scene.add(pts); return pts;
+})();
+
+// Noël : sapin, guirlandes lumineuses
+const xmasGroup = new THREE.Group(); scene.add(xmasGroup);
+const treePos = new THREE.Vector3(-14, 0, 14);
+{
+  const t = new THREE.Group(); t.position.copy(treePos); xmasGroup.add(t);
+  mesh(geo('cyl', .25, .3, .9, 10), mat('#6b4a2f'), 0, .45, 0, t);
+  const green = mat('#2e6b3c', { roughness:.85 });
+  [[1.9, 1.7, 1.4], [1.5, 1.5, 2.4], [1.1, 1.3, 3.3], [.7, 1.1, 4.1]].forEach(([r, h, y]) => { const c = mesh(geo('cone', r, h, 18), green, 0, y, 0, t); c.castShadow = true; });
+  mesh(new THREE.OctahedronGeometry(.32), mat('#ffd76a', { emissive:'#ffc93a', emissiveIntensity:2.5, metalness:.6 }), 0, 4.85, 0, t);
+  const cols = ['#d6283a', '#ffd76a', '#ffffff', '#3a7bd5'];
+  for (let i = 0; i < 28; i++) {
+    const y = .9 + Math.random() * 3.3, r = (1 - (y - .6) / 4.2) * 1.75 + .05, a = Math.random() * Math.PI * 2;
+    mesh(geo('sph', .09, 10, 8), mat(cols[i % 4], { metalness:.6, roughness:.2, emissive:cols[i % 4], emissiveIntensity:.35 }), Math.cos(a) * r, y, Math.sin(a) * r, t);
+  }
+  blob(t, 0, 0, 4.4, 4.4, 0, .35);
+}
+const treeBox = new THREE.Box3(new THREE.Vector3(treePos.x - 1.6, 0, treePos.z - 1.6), new THREE.Vector3(treePos.x + 1.6, 5, treePos.z + 1.6));
+const bulbs = (() => {
+  const pts = [];
+  shopZones.forEach(zn => { for (let x = -W/2 + .2; x <= W/2 - .2; x += .4) pts.push(zn.group.localToWorld(new THREE.Vector3(x, H + .17 + Math.sin(x * 2.1) * .05, D/2 + .29))); });
+  const im = new THREE.InstancedMesh(geo('sph', .055, 8, 6), new THREE.MeshBasicMaterial({ toneMapped:false }), pts.length);
+  const m = new THREE.Matrix4(), base = ['#ff3b3b', '#ffd23f', '#3ddc84', '#ffffff', '#4aa3ff'].map(c => new THREE.Color(c));
+  pts.forEach((pt, i) => { m.makeTranslation(pt.x, pt.y, pt.z); im.setMatrixAt(i, m); im.setColorAt(i, base[i % 5]); });
+  im.userData.base = base; xmasGroup.add(im); return im;
+})();
+let twinkleT = 0;
+function twinkle(dt) {
+  if ((twinkleT += dt) < .25) return; twinkleT = 0;
+  const c = new THREE.Color(), base = bulbs.userData.base;
+  for (let i = 0; i < bulbs.count; i++) { c.copy(base[i % 5]).multiplyScalar(Math.random() < .15 ? .25 : 1); bulbs.setColorAt(i, c); }
+  bulbs.instanceColor.needsUpdate = true;
+}
+
+// neige autour du joueur
+const snow = (() => {
+  const n = 1400, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) pos.set([(Math.random() - .5) * 60, Math.random() * 22, (Math.random() - .5) * 60], i * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size:.12, map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false }));
+  pts.frustumCulled = false; scene.add(pts); return pts;
+})();
+function updateSnow(dt, t) {
+  snow.visible = settings.snow && !currentZone;
+  if (!snow.visible) return;
+  const a = snow.geometry.attributes.position, arr = a.array, cx = camera.position.x, cz = camera.position.z;
+  for (let i = 0; i < arr.length; i += 3) {
+    arr[i + 1] -= (.8 + (i % 7) * .05) * dt;
+    arr[i] += Math.sin(t * .7 + i) * .25 * dt;
+    if (arr[i + 1] < 0) arr[i + 1] += 22;
+    if (arr[i] - cx > 30) arr[i] -= 60; else if (arr[i] - cx < -30) arr[i] += 60;
+    if (arr[i + 2] - cz > 30) arr[i + 2] -= 60; else if (arr[i + 2] - cz < -30) arr[i + 2] += 60;
+  }
+  a.needsUpdate = true;
+}
+
+// passants
+const walkers = [];
+{
+  const coats = ['#8c2f39', '#2f4b7c', '#3d6b4f', '#6a4c93', '#c97b2a', '#37474f'], skins = ['#e8c3a4', '#c99a76', '#8d5f43', '#f1d3bd'];
+  [7.6, 8.6, 12.4, 13.2, 7.6, 12.4].forEach((r, i) => {
+    const g = new THREE.Group(); scene.add(g);
+    const body = new THREE.Group(); g.add(body);
+    mesh(geo('cap', .22, .7, 6, 12), mat(coats[i]), 0, .78, 0, body);
+    mesh(geo('sph', .17, 16, 12), mat(skins[i % 4]), 0, 1.42, 0, body);
+    const hat = new THREE.Group(); hat.position.y = 1.5; body.add(hat);
+    mesh(geo('sph', .175, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(i % 2 ? '#c0262d' : '#2f6b3a'), 0, 0, 0, hat);
+    mesh(geo('sph', .06, 8, 6), mat('#ffffff'), 0, .17, 0, hat);
+    xmasObjs.push(hat);
+    blob(g, 0, 0, .7, .7, 0, .35);
+    walkers.push({ g, body, r, a:i * 1.05, w:(.95 + .15 * (i % 3)) / r * (i % 2 ? 1 : -1), phase:i });
+  });
+}
+function updateWalkers(dt) {
+  walkers.forEach(k => {
+    const x = Math.cos(k.a) * k.r, z = Math.sin(k.a) * k.r;
+    const near = started && Math.hypot(player.pos.x - x, player.pos.z - z) < 1.4;
+    if (!near) { k.a += k.w * dt; k.phase += dt * 7; }
+    k.g.position.set(Math.cos(k.a) * k.r, 0, Math.sin(k.a) * k.r);
+    k.g.rotation.y = Math.atan2(-Math.sin(k.a) * Math.sign(k.w), Math.cos(k.a) * Math.sign(k.w));
+    k.body.position.y = near ? 0 : Math.abs(Math.sin(k.phase)) * .05;
+  });
+}
+
+// portes automatiques
+function updateDoors(dt) {
+  doors.forEach(d => {
+    let target = Math.hypot(player.pos.x - d.pos.x, player.pos.z - d.pos.z) < 3.8 ? 1 : 0;
+    d.open += (target - d.open) * Math.min(1, dt * 5);
+    d.l.position.x = -.75 - 1.45 * d.open; d.r.position.x = .75 + 1.45 * d.open;
+  });
+}
+
+// jour / nuit
+const SKY = { day:new THREE.Color('#bfdcec'), dusk:new THREE.Color('#e9a27d'), night:new THREE.Color('#121a30') };
+const SUN = { day:new THREE.Color('#fff3e0'), dusk:new THREE.Color('#ff9a5a'), night:new THREE.Color('#8fa6ff') };
+const tmpC = new THREE.Color();
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let worldT = 0;
+function nightAmount() {
+  if (settings.time === 'day') return 0;
+  if (settings.time === 'dusk') return .5;
+  if (settings.time === 'night') return 1;
+  const ph = (worldT / 300) % 1;   // un cycle complet toutes les 5 minutes
+  return smooth(.45, .6, ph) - smooth(.85, 1, ph);
+}
+const lerp3 = (o, n) => n < .5 ? tmpC.copy(o.day).lerp(o.dusk, n * 2) : tmpC.copy(o.dusk).lerp(o.night, (n - .5) * 2);
+function applyTime(n) {
+  scene.background.copy(lerp3(SKY, n)); scene.fog.color.copy(scene.background);
+  sun.color.copy(lerp3(SUN, n)); sun.intensity = THREE.MathUtils.lerp(2.0, .15, n);
+  hemi.intensity = THREE.MathUtils.lerp(.7, .25, n);
+  lampMat.emissiveIntensity = .3 + 2.4 * n;
+  winMats.forEach(m => { m.emissiveIntensity = .25 + n; });
+  plazaLights.forEach(l => { l.intensity = 14 * smooth(.3, .8, n); });
+  stars.visible = n > .6; stars.material.opacity = smooth(.6, 1, n);
+}
+function updateAmbience(dt) {
+  worldT += dt;
+  applyTime(nightAmount());
+  if (settings.xmas) twinkle(dt);
+  updateSnow(dt, worldT);
+  updateWalkers(dt);
+  updateDoors(dt);
+}
 
 scene.updateMatrixWorld(true);
 const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
@@ -733,6 +1070,7 @@ const isTouch = matchMedia('(pointer:coarse)').matches;
 function blocked(x, z) {
   const R = player.R;
   for (const b of boxes) if (x > b.min.x - R && x < b.max.x + R && z > b.min.z - R && z < b.max.z + R) return true;
+  if (settings.xmas && x > treeBox.min.x - R && x < treeBox.max.x + R && z > treeBox.min.z - R && z < treeBox.max.z + R) return true;
   return Math.abs(x) > 60 || Math.abs(z) > 60;
 }
 
@@ -759,10 +1097,10 @@ function updatePlayer(dt) {
   camera.rotation.set(player.pitch, player.yaw, 0);
 }
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
-const settings = { sens:1, invertY:false, fov:70, sound:true, volume:.5 };
+const settings = { sens:1, invertY:false, fov:70, sound:true, volume:.5, time:'auto', xmas:new Date().getMonth() === 11, snow:new Date().getMonth() === 11 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
 function saveSettings() { try { localStorage.setItem('novi-settings', JSON.stringify(settings)); } catch {} }
-function applySettings() { camera.fov = settings.fov; camera.updateProjectionMatrix(); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); }
+function applySettings() { camera.fov = settings.fov; camera.updateProjectionMatrix(); xmasGroup.visible = settings.xmas; xmasObjs.forEach(o => { o.visible = settings.xmas; }); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); }
 const FMT = { sens:v => v.toFixed(1) + '×', fov:v => v + '°', volume:v => Math.round(v * 100) + ' %' };
 function renderSettings() {
   document.querySelectorAll('[data-settings]').forEach((box, i) => {
@@ -771,6 +1109,10 @@ function renderSettings() {
       <label class="srow"><span>Sensibilité souris</span><input type="range" min="0.2" max="3" step="0.1" data-s="sens" value="${settings.sens}"><output>${settings.sens.toFixed(1)}×</output></label>
       <label class="srow"><span>Champ de vision</span><input type="range" min="55" max="95" step="1" data-s="fov" value="${settings.fov}"><output>${settings.fov}°</output></label>
       <label class="scheck"><input type="checkbox" data-s="invertY" ${settings.invertY ? 'checked' : ''}> Inverser l'axe vertical</label>
+      <h4>Ambiance</h4>
+      <label class="srow"><span>Heure</span><select data-s="time">${[['auto', 'Cycle jour/nuit'], ['day', 'Jour'], ['dusk', 'Coucher de soleil'], ['night', 'Nuit']].map(([v, l]) => `<option value="${v}" ${settings.time === v ? 'selected' : ''}>${l}</option>`).join('')}</select><output></output></label>
+      <label class="scheck"><input type="checkbox" data-s="xmas" ${settings.xmas ? 'checked' : ''}> Décorations de Noël</label>
+      <label class="scheck"><input type="checkbox" data-s="snow" ${settings.snow ? 'checked' : ''}> Neige</label>
       <h4>Son</h4>
       <label class="scheck"><input type="checkbox" data-s="sound" ${settings.sound ? 'checked' : ''}> Ambiance sonore</label>
       <label class="srow"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-s="volume" value="${settings.volume}"><output>${FMT.volume(settings.volume)}</output></label>`;
@@ -779,7 +1121,7 @@ function renderSettings() {
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.s;
   if (!k) return;
-  settings[k] = e.target.type === 'checkbox' ? e.target.checked : parseFloat(e.target.value);
+  settings[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.tagName === 'SELECT' ? e.target.value : parseFloat(e.target.value);
   applySettings(); saveSettings();
   // synchronise les deux panneaux sans casser le curseur en cours de glissement
   document.querySelectorAll(`[data-s="${k}"]`).forEach(el => {
@@ -828,7 +1170,7 @@ function setTarget(t) {
   if (t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = true;
     $('crosshair').classList.add('active');
-    const label = t.userData.kind === 'npc' ? 'Parler au conseiller' : `Prendre « ${t.userData.product.name} »`;
+    const label = t.userData.kind === 'npc' ? (t.userData.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${t.userData.product.name} »`;
     $('prompt').textContent = `${label}  ·  Clic / E`;
     $('prompt').classList.toggle('hidden', isTouch);
   } else {
@@ -837,7 +1179,7 @@ function setTarget(t) {
 }
 function interact(t = target) {
   if (!t || inspecting) return;
-  if (t.userData.kind === 'npc') toast(t.userData.brand.name, t.userData.brand.greet, 4200);
+  if (t.userData.kind === 'npc') { if (t.userData.brand.id === 'senteurs') openQuiz(); else toast(t.userData.brand.name, t.userData.brand.greet, 4200); }
   else openInspect(t);
 }
 
@@ -937,7 +1279,7 @@ function drawMinimap() {
   shopZones.forEach(zn => {
     const b = zn.box; mctx.fillStyle = zn.brand.primary;
     mctx.fillRect(X(b.min.x), Z(b.min.z), (b.max.x - b.min.x) * k, (b.max.z - b.min.z) * k);
-    mctx.fillStyle = '#fff'; mctx.fillText(zn.brand.name.replace('Les ', '').split(' ')[0], X((b.min.x + b.max.x) / 2), Z((b.min.z + b.max.z) / 2));
+    mctx.fillStyle = '#fff'; mctx.fillText(zn.brand.short, X((b.min.x + b.max.x) / 2), Z((b.min.z + b.max.z) / 2));
   });
   const px = X(player.pos.x), pz = Z(player.pos.z), a = Math.atan2(-Math.cos(player.yaw), -Math.sin(player.yaw));
   mctx.translate(px, pz); mctx.rotate(a);
@@ -955,7 +1297,7 @@ function planEntries() {
   return list;
 }
 function openPlan() {
-  if (inspecting || !started) return;
+  if (inspecting || quizOpen || !started) return;
   planOpen = true;
   const list = planEntries();
   $('planList').innerHTML = list.map((e, i) => `<button data-i="${i}" style="background:${e.color}">${esc(e.label)}<small>${esc(e.sub)}</small></button>`).join('');
@@ -974,6 +1316,70 @@ function closePlan(viaKey) {
   if (viaKey) showResume(); else requestLock();
 }
 mm.addEventListener('click', openPlan);
+
+/* =========================================================
+   QUIZ « QUEL PARFUM POUR MOI ? » + FLÈCHE DE GUIDAGE
+   ========================================================= */
+const QUIZ = [
+  { q:'Quelle ambiance vous attire ?', a:[['Une plage au soleil', 'Vanille Monoï'], ['Une soirée au coin du feu', 'Vanille Noire'], ['Une balade en forêt', 'Vanille Patchouli']] },
+  { q:'Quelles notes préférez-vous ?', a:[['Fleurs blanches et ylang-ylang', 'Vanille Monoï'], ['Baies roses et épices chaudes', 'Vanille Noire'], ['Miel, anis et bois de santal', 'Vanille Patchouli']] },
+  { q:'Quand allez-vous le porter ?', a:[['En été, en journée', 'Vanille Monoï'], ['Le soir, quand il fait froid', 'Vanille Noire'], ['Au quotidien, toute l’année', 'Vanille Patchouli']] },
+];
+const WHY = {
+  'Vanille Monoï':'Solaire et florale : bergamote et petit grain, cœur d’ylang-ylang et de notes solaires, fond de musc et de vanille.',
+  'Vanille Noire':'Gourmande et épicée : bergamote et baies roses, cœur de muguet et d’ylang-ylang, fond de cèdre et de vanille.',
+  'Vanille Patchouli':'Boisée et gourmande : orange et bergamote, cœur d’anis et de miel, fond de santal et de patchouli.',
+};
+let quizOpen = false, quizStep = 0, quizScore = {};
+function openQuiz() {
+  if (inspecting || planOpen) return;
+  quizOpen = true; quizStep = 0; quizScore = {};
+  renderQuiz(); $('quiz').classList.remove('hidden'); $('resumeHint').classList.add('hidden'); setTarget(null);
+  if (locked) { suppressPause = true; document.exitPointerLock(); }
+  stats.panels.quiz = (stats.panels.quiz || 0) + 1; saveStats(); track('panel', 'Les Senteurs Gourmandes', 'quiz');
+}
+function closeQuiz(viaKey, keepFree) {
+  if (!quizOpen) return;
+  quizOpen = false; $('quiz').classList.add('hidden'); closedAt = performance.now();
+  if (keepFree || dragMode || isTouch) return;
+  if (viaKey) showResume(); else requestLock();
+}
+function quizButton(label, fn, primary) {
+  const b = document.createElement('button'); b.textContent = label; if (primary) b.className = 'primary';
+  b.addEventListener('click', fn); $('quizOpts').append(b);
+}
+function renderQuiz() {
+  $('quizOpts').innerHTML = ''; $('quizWhy').textContent = '';
+  if (quizStep < QUIZ.length) {
+    const Q = QUIZ[quizStep];
+    $('quizStep').textContent = `Question ${quizStep + 1} sur ${QUIZ.length}`; $('quizQ').textContent = Q.q;
+    Q.a.forEach(([label, name]) => quizButton(label, () => { quizScore[name] = (quizScore[name] || 0) + (quizStep === 1 ? 1.5 : 1); quizStep++; renderQuiz(); }));
+    return;
+  }
+  const best = Object.entries(quizScore).sort((a, b) => b[1] - a[1])[0][0];
+  $('quizStep').textContent = 'Notre conseil'; $('quizQ').textContent = best; $('quizWhy').textContent = WHY[best];
+  quizButton('Me guider jusqu’au flacon', () => { startGuide(best); closeQuiz(false); }, true);
+  quizButton('Le prendre en main', () => { const t = findProduct(best); closeQuiz(false, true); if (t) openInspect(t); });
+  quizButton('Recommencer', () => { quizStep = 0; quizScore = {}; renderQuiz(); });
+}
+function findProduct(name) {
+  let best = null, bd = Infinity; const v = new THREE.Vector3();
+  interactables.forEach(o => { if (o.userData.kind === 'product' && o.userData.product.name === name) { o.getWorldPosition(v); const d = v.distanceTo(player.pos); if (d < bd) { bd = d; best = o; } } });
+  return best;
+}
+const guideArrow = new THREE.Group(); guideArrow.visible = false; scene.add(guideArrow);
+mesh(geo('cone', .11, .28, 16), mat('#ffd76a', { emissive:'#ffb800', emissiveIntensity:1.5 }), 0, 0, 0, guideArrow).rotation.x = Math.PI;
+let guideTarget = null;
+function startGuide(name) {
+  guideTarget = findProduct(name); if (!guideTarget) return;
+  guideArrow.visible = true; toast('Suivez la flèche', `${name} vous attend sur l’étagère.`, 3500);
+}
+const gv = new THREE.Vector3();
+function updateGuide(dt) {
+  if (!guideTarget) return;
+  guideTarget.getWorldPosition(gv);
+  guideArrow.position.set(gv.x, gv.y + .55 + Math.sin(worldT * 3) * .06, gv.z); guideArrow.rotation.y += dt * 2;
+}
 
 /* =========================================================
    AMBIANCE SONORE (synthétisée, aucun fichier)
@@ -1065,9 +1471,15 @@ function openInspect(t) {
   $('insBadges').innerHTML = '';
   (p.badges || []).forEach(b => { const s = document.createElement('span'); s.textContent = b; if (/vente/i.test(b)) s.className = 'best'; $('insBadges').append(s); });
   $('b-notes').classList.toggle('hidden', !p.info.notes);
-  $('insDemo').textContent = p.real ? 'Source : fiche produit officielle (lessenteursgourmandes.fr).' : 'Contenu de démonstration, à remplacer par la fiche produit réelle.';
+  $('insDemo').textContent = p.real && p.url ? `Source : fiche produit officielle (${new URL(p.url).hostname.replace(/^www\./, '')}).` : 'Contenu de démonstration, à remplacer par la fiche produit réelle.';
   $('insLink').classList.toggle('hidden', !p.url);
-  if (p.url) $('insLink').href = p.url;
+  $('insBuy').classList.toggle('hidden', !p.url);
+  if (p.url) {
+    $('insLink').href = p.url;
+    $('insBuy').href = p.url + (p.url.includes('?') ? '&' : '?') + 'utm_source=portfolio&utm_medium=ville-3d&utm_campaign=boutiques';
+    $('insBuy').textContent = p.price ? `Acheter sur le site · ${p.price}` : 'Acheter sur le site';
+  }
+  if (guideTarget && guideTarget.userData.product.name === p.name) { guideTarget = null; guideArrow.visible = false; }
   showPhoto(p);
   $('inspect').style.setProperty('--brand', brand.primary);
   document.querySelectorAll('.ibtn').forEach(b => b.classList.remove('on'));
@@ -1115,6 +1527,7 @@ document.querySelectorAll('.ibtn').forEach(b => b.addEventListener('click', e =>
   $('insPanel').classList.remove('hidden');
 }));
 $('insClose').addEventListener('click', () => closeInspect(false));
+$('insBuy').addEventListener('click', () => { stats.panels.acheter = (stats.panels.acheter || 0) + 1; saveStats(); track('panel', ins.brand || '', 'acheter'); });
 
 // Photo produit : on essaie l'URL officielle ; si elle est bloquée, l'utilisateur peut déposer le fichier.
 const photos = new Map();
@@ -1170,7 +1583,7 @@ function enableDragMode() {
 document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === renderer.domElement;
   const justClosed = performance.now() - closedAt < 600;
-  if (!locked && started && !inspecting && !planOpen && !dragMode && !suppressPause && !justClosed) { $('pause').classList.remove('hidden'); if ($('statsBox').open) renderStats(); }
+  if (!locked && started && !inspecting && !planOpen && !quizOpen && !dragMode && !suppressPause && !justClosed) { $('pause').classList.remove('hidden'); if ($('statsBox').open) renderStats(); }
   if (locked) { lockWorked = true; $('pause').classList.add('hidden'); $('resumeHint').classList.add('hidden'); }
   suppressPause = false;
 });
@@ -1180,6 +1593,8 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' && !$('lightbox').classList.contains('hidden')) { $('lightbox').classList.add('hidden'); e.preventDefault(); return; }
   if (e.code === 'Escape' && inspecting) { e.preventDefault(); closeInspect(true); return; }
   if (e.code === 'Escape' && planOpen) { e.preventDefault(); closePlan(true); return; }
+  if (e.code === 'Escape' && quizOpen) { e.preventDefault(); closeQuiz(true); return; }
+  if (quizOpen) return;
   if (e.key && e.key.toLowerCase() === 'm' && started && !inspecting) { planOpen ? closePlan(true) : openPlan(); return; }
   keys.add(e.code);
   if (e.code === 'KeyE' && started) interact();
@@ -1190,7 +1605,7 @@ addEventListener('blur', () => keys.clear());
 
 let mdown = null;
 renderer.domElement.addEventListener('mousedown', e => {
-  if (!started || inspecting || planOpen || isTouch) return;
+  if (!started || inspecting || planOpen || quizOpen || isTouch) return;
   if (locked) { interact(); return; }
   if (dragMode) mdown = { x:e.clientX, y:e.clientY, moved:0 };
   else requestLock();
@@ -1284,7 +1699,7 @@ function frame() {
     ins.camera.position.set(0, 0, ins.dist); ins.camera.lookAt(0, 0, 0);
     ins.renderer.render(ins.scene, ins.camera);
   } else {
-    if (started && !planOpen) {
+    if (started && !planOpen && !quizOpen) {
       updatePlayer(dt);
       checkZone();
       updateAudio(dt);
@@ -1295,13 +1710,14 @@ function frame() {
       const t = performance.now() * .00006;
       camera.position.set(Math.sin(t) * 30, 14, Math.cos(t) * 30); camera.lookAt(0, 2, 0);
     }
+    updateAmbience(dt); updateGuide(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { player, camera, renderer, interactables, openInspect, openPlan, get stats() { return stats; },
+window.__game = { player, camera, renderer, interactables, openInspect, openPlan, openQuiz, settings, applySettings, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

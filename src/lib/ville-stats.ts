@@ -6,8 +6,8 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { z } from "zod";
 
-export const VILLE_BRANDS = ["Les Senteurs Gourmandes", "Physiomince", "Juice Beauty", "Pure Eden"] as const;
-export const VILLE_PANELS = ["specs", "notes", "conseils", "composition", "recyclage"] as const;
+export const VILLE_BRANDS = ["Les Senteurs Gourmandes", "Physiomins", "Juice Beauty", "Pur Eden"] as const;
+export const VILLE_PANELS = ["specs", "notes", "conseils", "composition", "recyclage", "acheter", "quiz"] as const;
 
 const MAX_MS = 10 * 60 * 1000; // une inspection de plus de 10 min est plafonnée
 const label = z.string().max(80).regex(/^[\p{L}\p{N} '’\-&.]*$/u);
@@ -102,4 +102,28 @@ export async function readSummary(days = 30): Promise<VilleSummary> {
     shops: (shops.results ?? []) as VilleSummary["shops"],
     panels: (panels.results ?? []) as VilleSummary["panels"],
   };
+}
+
+export type VilleDay = { day: string; sessions: number; products: number };
+
+/** Visites et produits pris en main, jour par jour (jours sans activité inclus, à 0). */
+export async function readDaily(days = 30): Promise<VilleDay[]> {
+  const database = await villeDb();
+  const start = Date.now() - (days - 1) * 86_400_000;
+  const since = new Date(start).toISOString().slice(0, 10);
+  const { results } = await database
+    .prepare(
+      `SELECT day,
+              SUM(CASE WHEN kind = 'session' THEN count ELSE 0 END) AS sessions,
+              SUM(CASE WHEN kind = 'product' THEN count ELSE 0 END) AS products
+       FROM ville_stats WHERE day >= ? GROUP BY day`,
+    )
+    .bind(since)
+    .all<{ day: string; sessions: number; products: number }>();
+  const byDay = new Map((results ?? []).map((r) => [r.day, r]));
+  return Array.from({ length: days }, (_, i) => {
+    const day = new Date(start + i * 86_400_000).toISOString().slice(0, 10);
+    const r = byDay.get(day);
+    return { day, sessions: Number(r?.sessions ?? 0), products: Number(r?.products ?? 0) };
+  });
 }

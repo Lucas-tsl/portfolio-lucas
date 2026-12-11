@@ -181,6 +181,12 @@ export default async function AdminPage({
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Espace privé</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Demandes</h1>
         </div>
+        <Link
+          href="/admin/ville"
+          className="text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          Statistiques de la ville 3D
+        </Link>
         <form action={logout}>
           <button
             type="submit"
