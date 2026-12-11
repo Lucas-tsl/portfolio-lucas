@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const BRAND_COLORS: Record<string, string> = {
   "Les Senteurs Gourmandes": "#a85d3a",
   Physiomins: "#3f8f46",
-  "Juice Beauty": "#c2456f",
+  "Jozz Beauty": "#8c2234",
   "Pur Eden": "#6f8f5e",
 };
 
@@ -27,6 +27,8 @@ const PANEL_LABELS: Record<string, string> = {
   recyclage: "Recyclage",
   acheter: "Clic « Acheter sur le site »",
   quiz: "Quiz « Quel parfum pour moi ? »",
+  ouvrir: "Produits ouverts (bouchon, boîte)",
+  tester: "Produits testés (spray, gouttes, roll-on)",
 };
 
 const dayFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });

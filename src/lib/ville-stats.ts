@@ -6,8 +6,8 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { z } from "zod";
 
-export const VILLE_BRANDS = ["Les Senteurs Gourmandes", "Physiomins", "Juice Beauty", "Pur Eden"] as const;
-export const VILLE_PANELS = ["specs", "notes", "conseils", "composition", "recyclage", "acheter", "quiz"] as const;
+export const VILLE_BRANDS = ["Les Senteurs Gourmandes", "Physiomins", "Jozz Beauty", "Pur Eden"] as const;
+export const VILLE_PANELS = ["specs", "notes", "conseils", "composition", "recyclage", "acheter", "quiz", "ouvrir", "tester"] as const;
 
 const MAX_MS = 10 * 60 * 1000; // une inspection de plus de 10 min est plafonnée
 const label = z.string().max(80).regex(/^[\p{L}\p{N} '’\-&.]*$/u);

@@ -24,7 +24,8 @@ describe("ville-stats : validation des lots", () => {
     expect(batchSchema.safeParse({ events: [] }).success).toBe(false);
   });
 
-  it("accepte les volets acheter et quiz", () => {
+  it("accepte les volets acheter, quiz, ouvrir et tester", () => {
+    expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Jozz Beauty", item: "ouvrir" }, { kind: "panel", brand: "Jozz Beauty", item: "tester" }] }).success).toBe(true);
     expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Les Senteurs Gourmandes", item: "quiz" }] }).success).toBe(true);
     expect(batchSchema.safeParse({ events: [{ kind: "panel", brand: "Pur Eden", item: "acheter" }] }).success).toBe(true);
   });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Ville Groupe Novi — prototype 3D</title>
-<meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Quiz parfum avec la conseillère, cycle jour/nuit, décorations de Noël et neige, passants, mini-carte, ambiance sonore. Style pastel, façon visite virtuelle de magasin.">
+<meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Mains en vue subjective : on ouvre les bouchons, on vaporise le parfum, on verse les huiles et on ouvre les coffrets. Quiz parfum, jour/nuit, Noël, mini-carte. Style pastel, façon visite virtuelle de magasin.">
 
 <style>
   :root { --ink:#1d1b19; --paper:#fbf8f3; --muted:#6f6a63; }
@@ -116,6 +116,16 @@
   #quizWhy { color:#3b3732 !important; }
   .buyBtn { display:block; text-align:center; font-size:14px; font-weight:700; color:#fff; padding:11px 10px; border-radius:10px; background:var(--brand,#1d1b19); text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25); }
   .srow select { width:100%; font-size:13px; padding:6px; border-radius:8px; border:1px solid #cfc5b6; background:#fff; }
+  #insActions { position:absolute; left:50%; bottom:74px; transform:translateX(-50%); display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:min(94vw,640px); }
+  .abtn { appearance:none; border:0; background:rgba(251,248,243,.95); color:var(--ink); font:600 14px system-ui, sans-serif; padding:11px 16px; border-radius:12px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:8px; align-items:center; }
+  .abtn.primary { background:var(--brand,#1d1b19); color:#fff; }
+  .abtn:disabled { opacity:.45; cursor:default; }
+  .abtn kbd { background:rgba(0,0,0,.12); border:0; color:inherit; }
+  .abtn.primary kbd { background:rgba(255,255,255,.2); }
+  #insPanel { bottom:134px !important; }
+  .chip { display:flex; align-items:center; padding:8px 12px !important; }
+  .chip img { height:16px; max-width:150px; object-fit:contain; display:block; }
+  @media (max-width: 720px), (pointer:coarse) { #insPanel { bottom:210px !important; } #insBtns { bottom:140px !important; } .abtn kbd { display:none; } }
   #joy { position:fixed; left:28px; bottom:28px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.22); border:2px solid rgba(255,255,255,.5); z-index:6; pointer-events:none; }
   #joyKnob { position:absolute; left:35px; top:35px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.85); }
   @media (max-width: 720px), (pointer:coarse) {
@@ -167,7 +177,7 @@
     </div>
     <div class="settings" data-settings></div>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v0.6 · Les Senteurs Gourmandes, Physiomins et Pur Eden avec leurs vraies fiches ; Juice Beauty en démonstration.</p>
+    <p class="note">Prototype v0.7 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -190,7 +200,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v0.6</div>
+<div id="badge" class="hidden">Prototype v0.7</div>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
   <div class="card" style="max-width:460px">
@@ -215,7 +225,7 @@
 
 <div id="inspect" class="hidden">
   <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insBadges"></div></div>
-  <div id="insHint">Glissez pour faire tourner · Molette pour zoomer</div>
+  <div id="insHint">Glissez pour faire tourner · Molette pour zoomer · O pour ouvrir · Espace pour tester</div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="insThumbs"></div>
@@ -231,6 +241,7 @@
     <button class="ibtn" id="b-recyc" data-k="recyclage"><i>♻️</i>Recyclage</button>
   </div>
   <div id="insPanel" class="hidden"><h3 id="insPTitle"></h3><p id="insPText"></p><div class="demo" id="insDemo"></div></div>
+  <div id="insActions"></div>
   <button id="insClose">Reposer le produit (Échap)</button>
 </div>
 
@@ -255,7 +266,7 @@ function texDone() { loadState.tex++; setLoad(`Textures des produits : ${loadSta
    DONNÉES — à remplacer par les vraies fiches (JSON / CMS)
    ========================================================= */
 const BRANDS = [
-  { id:'senteurs', name:'Les Senteurs Gourmandes', short:'Senteurs', tagline:'Parfums gourmands', primary:'#a85d3a', accent:'#f6e7d6', floor:'#e6d3bd', pos:[0,-20], rot:0,
+  { id:'senteurs', name:'Les Senteurs Gourmandes', short:'Senteurs', logo:'img/logo-senteurs-brand.png', logoW:'img/logo-senteurs-white.png', tagline:'Parfums gourmands', primary:'#a85d3a', accent:'#f6e7d6', floor:'#e6d3bd', pos:[0,-20], rot:0,
     style:{ wall:'#f3e2cc', shelfWood:'#c49a6c', shelfSide:'#a8784f', counter:'#efe1cf' },
     greet:"Bienvenue ! Nos trois meilleures ventes sont à l'honneur : Vanille Patchouli, Vanille Monoï et Vanille Noire.",
     // Fiches réelles (source : lessenteursgourmandes.fr, consulté le 11/12/2026)
@@ -295,75 +306,106 @@ const BRANDS = [
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
     ]},
   { id:'physiomins', name:'Physiomins', short:'Physiomins', tagline:'Minceur & nutrition', primary:'#3f8f46', accent:'#e9f4e6', floor:'#d9e8d3', pos:[20,0], rot:-Math.PI/2,
+    logo:'img/logo-physiomins-brand.png', logoW:'img/logo-physiomins-white.png',
     style:{ wall:'#f4faf2', shelfWood:'#ffffff', shelfSide:'#cfe3cb', counter:'#ffffff' },
-    greet:"Bonjour ! Chez Physiomins, on associe suivi diététique et compléments. Nos trois cures phares sont sur les étagères.",
-    // Fiches réelles (source : physiomins.com, consulté le 11/12/2026)
+    greet:"Bonjour ! Chez Physiomins, on associe suivi diététique, compléments et soins. Prenez un produit pour l'ouvrir et le découvrir.",
+    // Fiches réelles (source : physiomins.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Cure Brûleur de graisses', type:'cure', color:'#e2553a', real:true, price:'54,50 €',
-        url:'https://www.physiomins.com/brule-graisse/328-cure-brule-graisses.html',
-        badges:['Meilleure vente','Cure d\'un mois','Fabriqué en France'],
+      { name:'Huile Silhouette · Coffret Mon Duo Anti-Cellulite', type:'oilbottle', label:'img/label-huile.jpg', real:true, price:'34,00 € le coffret',
+        url:'https://www.physiomins.com/minceur/416-kit-mon-duo-anti-cellulite-3663395454789.html',
+        images:['img/huile-1.webp','img/huile-2.webp','img/huile-3.webp'],
+        badges:['Nouveau','100 % d\'origine naturelle','Fabriqué en France'],
         info:{
-          specs:"Cure d'un mois en 3 étapes :\n• Booster, liquide (8 jours)\n• Brûle Graisse, 60 gélules (10 jours)\n• Régulation, 30 comprimés (7 jours)\nPrix : 54,50 € la cure\nFabriqué en France",
-          conseils:"Prendre les produits un par un, dans l'ordre des étapes.\nCure renouvelable une fois (2 mois au total), ou après une pause d'au moins 2 semaines.\nLa marque le rappelle : pas de miracle, à associer à une alimentation équilibrée et à une activité physique.\nConserver au sec et à l'abri de la chaleur.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
-          composition:"Booster : caféine, kola, L-carnitine, extrait de thé vert, cassis…\nBrûle Graisse : guarana, orthosiphon, noix de kola, extrait de thé vert, chrome.\nRégulation : nopal, avoine, fibres solubles, thé vert, guarana, queue de cerise, cassis.",
-          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
-      { name:'Cure Stop Grignotage', type:'cure', color:'#d24f78', real:true, price:'39,50 €',
-        url:'https://www.physiomins.com/coupe-faim/330-cure-stop-grignotage.html',
-        badges:['Meilleure vente','Nouvelle formule','Fabriqué en France'],
+          specs:"Coffret : Huile Silhouette (huile de massage corps) + Roller Massant\nPrix : 34,00 € le coffret\n100 % d'ingrédients d'origine naturelle (selon la marque)\nFabriqué en France par NOVI, à Saint-Astier",
+          conseils:"Déposer quelques gouttes d'huile sur la zone à traiter, puis passer le roller en allers-retours rapides jusqu'à ce que l'huile pénètre.\n\nPrécautions : usage externe, ne pas avaler. Sur peau saine, ni sur le visage ni près des yeux. Réservé à l'adulte, tenir hors de portée des enfants. Déconseillé aux femmes enceintes ou allaitantes. Contient des huiles essentielles : se laver les mains après usage.",
+          composition:"Huiles essentielles de citron, menthe, orange, géranium, cyprès et romarin, dans des huiles de tournesol et de pépins de raisin, avec de la vitamine E.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacon ou pilulier vidé au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
+      { name:'Microbiote Équilibré', type:'pilljar', label:'img/label-micro.jpg', real:true, price:'23,00 €',
+        url:'https://www.physiomins.com/digestion-microbiote/435-soin-physiomins-microbiote-equilibre-reequilibre-la-flore-intestinale-mixte-phs0a01505-3663395790900.html',
+        images:['img/micro-1.webp','img/micro-2.webp','img/micro-3.webp'],
+        badges:['8 souches probiotiques','Sans gluten','Fabriqué en France'],
         info:{
-          specs:"Cure d'un mois en 2 produits :\n• Modération, solution buvable goût fraise et fruits des bois (20 jours)\n• Régulation, 30 comprimés (7 jours, en même temps que Modération)\nPrix : 39,50 € la cure\nFabriqué en France",
-          conseils:"Commencer Modération et Régulation le même jour.\nPensée pour réduire les envies de sucre et le grignotage et réguler l'appétit, avec une alimentation équilibrée, du sport, une bonne hydratation et du sommeil.\nCure renouvelable une fois, ou après 2 semaines de pause.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
-          composition:"Modération : extraits de guarana, de fucus et de thé vert, vitamine B3, chrome, édulcorant (sucralose).\nRégulation : nopal, avoine, fibres solubles, thé vert, guarana, queue de cerise, cassis.",
-          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
-      { name:'Cure Silhouette légère', type:'cure', color:'#3a9bd2', real:true, price:'57,00 €',
-        url:'https://www.physiomins.com/draineurs-retention-d-eau/333-cure-silhouette-legere.html',
-        badges:['Meilleure vente','Cure d\'un mois','Fabriqué en France'],
+          specs:"Complément alimentaire\n30 gélules, 1 par jour : programme de 30 jours\n8 souches probiotiques, 10 milliards d'UFC\nPrix : 23,00 €\nFabriqué en France par NOVI",
+          conseils:"1 gélule par jour avec un verre d'eau, de préférence à jeun, 20 à 30 minutes avant un repas.\nConseillé en cas d'inconfort digestif (ballonnements, maux de ventre), notamment lors d'un changement d'alimentation.\n\nPrécautions : ne remplace pas une alimentation variée et équilibrée. Ne pas dépasser la dose journalière. Tenir hors de portée des jeunes enfants. Femmes enceintes ou allaitantes : demander l'avis d'un professionnel de santé. Conserver au sec et au frais.",
+          composition:"8 souches probiotiques (Bifidobacterium lactis, Lactobacillus plantarum, L. rhamnosus GG, L. acidophilus…), oligofructose (150 mg, fibre prébiotique), vitamine B2. Gélule végétale.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacon ou pilulier vidé au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
+      { name:'Modération', type:'syrup', label:'img/label-mode.jpg', real:true, price:'22,00 € (500 ml)',
+        url:'https://www.physiomins.com/nos-produits/437-soin-physiomins-moderation-maintient-une-glycemie-normale-augmente-la-satiete-limite-les-grignotages-mixte-phs0d20910-3663395862881.html',
+        images:['img/mode-1.webp','img/mode-2.webp','img/mode-3.webp'],
+        badges:['Vegan','Sans gluten','Fabriqué en France'],
         info:{
-          specs:"Cure d'un mois en 3 étapes :\n• Drainage, liquide : 25 ml par jour (8 jours)\n• Silhouette légère, liquide : 15 ml par jour (16 jours)\n• Élimination, 30 comprimés : 4 par jour (7 jours)\nPrix : 57,00 € la cure\nFabriqué en France",
-          conseils:"Pensée pour éliminer l'eau en excès et affiner cuisses, mollets et chevilles, notamment pour les silhouettes en poire.\nPrendre les produits dans l'ordre. Cure renouvelable une fois, ou après 2 semaines de pause.\nÀ associer à une alimentation équilibrée et à une activité régulière.\n\nPrécautions : déconseillé aux enfants, adolescents, femmes enceintes ou allaitantes. Demander l'avis d'un médecin en cas de traitement, d'allergie ou de maladie.",
-          composition:"Drainage : pissenlit, ortie, romarin, fenouil, jus de myrte et de framboise.\nSilhouette légère : extrait de thé vert (1 800 mg pour 30 ml) et complexe de plantes.\nÉlimination : reine-des-prés, bruyère, frêne, artichaut, guarana, radis noir.",
-          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacons et piluliers vidés au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
+          specs:"Complément alimentaire liquide\n500 ml, goût fraise\nProgramme de 20 jours\nPrix : 22,00 €\nFabriqué en France par NOVI",
+          conseils:"Attention, la fiche donne deux dosages : 25 ml par jour (pur ou dilué dans l'eau) dans les conseils, et 15 ml deux fois par jour, 15 minutes avant les repas, dans la posologie. Se référer à l'étiquette. Ne pas prendre à jeun.\n\nPrécautions : déconseillé aux femmes enceintes ou allaitantes, aux moins de 18 ans et en cas de troubles thyroïdiens. Ne pas associer à un autre produit au thé vert le même jour. Demander l'avis d'un professionnel de santé en cas de traitement anticoagulant. Contient de la caféine (15,78 mg pour 25 ml). Conserver au sec, à l'abri de la lumière.",
+          composition:"Eau, jus de fraise concentré, extraits de guarana, de fucus et de thé vert, vitamine B3, chrome, édulcorant (sucralose), conservateurs.",
+          recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacon ou pilulier vidé au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
     ]},
-  { id:'juice', name:'Juice Beauty', short:'Juice', tagline:'Maquillage', primary:'#c2456f', accent:'#fbe6ee', floor:'#f0d9e1', pos:[0,20], rot:Math.PI,
-    style:{ wall:'#fdf0f4', shelfWood:'#ffffff', shelfSide:'#f2c9d6', counter:'#ffffff' },
-    greet:"Bienvenue ! Rouges à lèvres, fards, teint… essayez tout ce qui vous plaît.",
+  { id:'jozz', name:'Jozz Beauty', short:'Jozz', tagline:'Maquillage', primary:'#8c2234', accent:'#f8ece6', floor:'#efdcd5', pos:[0,20], rot:Math.PI,
+    logo:'img/logo-jozz-brand.png', logoW:'img/logo-jozz-white.png',
+    style:{ wall:'#fbf1ec', shelfWood:'#ffffff', shelfSide:'#e2c48f', counter:'#ffffff' },
+    greet:"Bienvenue chez Jozz Beauty ! Nos coffrets de Noël sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !",
+    // Fiches réelles (source : jozzbeauty.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Rouge à lèvres Framboise', type:'lipstick', color:'#b81d55' },
-      { name:'Rouge à lèvres Nude', type:'lipstick', color:'#c18a78' },
-      { name:'Palette fards à paupières', type:'palette', colors:['#d9b8a0','#a8735a','#6b4a3a','#e6c9c0','#8f5f6f','#3a2a2a'] },
-      { name:'Fond de teint fluide', type:'pump', color:'#d8a886' },
-      { name:'Mascara', type:'mascara', color:'#151515' },
-      { name:'Sérum éclat', type:'dropper', color:'#e9a93a' },
+      { name:'Coffret Pinceaux Time To Shine', type:'brushset', label:'img/label-brush.jpg', real:true, price:'18,95 €',
+        url:'https://jozzbeauty.com/produit/coffret-pinceaux-time-to-shine/',
+        images:['img/brush-1.webp','img/brush-2.webp'],
+        badges:['5 pinceaux','Pochette dorée incluse'],
+        info:{
+          specs:"Coffret de 5 pinceaux teint et yeux\nPochette dorée de rangement, compacte\nPrix : 18,95 €",
+          conseils:"Teint : fond de teint liquide, crème ou poudre, pour un fini uniforme.\nEstompeur : fondre les fards et adoucir les transitions (smoky eye).\nBiseauté : dessiner les sourcils ou un trait d'eye-liner.\nFards à paupières : déposer la couleur sur la paupière mobile.\nRas de cils : travailler au plus près des cils pour intensifier le regard.",
+          composition:"Poils doux et manche ergonomique selon la marque. Les matières ne sont pas précisées sur la fiche.",
+          recyclage:"Consignes non précisées sur la fiche. La pochette protège les pinceaux de la poussière." } },
+      { name:'Cracker 3 Wishes Trio Yeux', type:'cubebox', label:'img/label-trio.jpg', real:true, price:'11,95 €',
+        url:'https://jozzbeauty.com/produit/cracker-3-wishes-trio-yeux/',
+        images:['img/trio-1.webp','img/trio-2.webp','img/trio-3.webp'],
+        badges:['Coffret de Noël','À suspendre au sapin'],
+        info:{
+          specs:"Trio de fards à paupières compacts : champagne lumineux, bronze pailleté, brun mat\nBoîte cadeau rouge à ruban\nPrix : 11,95 €",
+          conseils:"Champagne : au coin interne ou au centre de la paupière.\nBronze : pour un éclat du soir.\nBrun mat : dans le creux de la paupière ou pour un smoky naturel.\nLa boîte peut se poser sur la table ou se suspendre au sapin.",
+          composition:"Base commune : fluorphlogopite synthétique, mica, diméthicone, stéarate de magnésium, silice, nitrure de bore…\nLes pigments varient selon la teinte. Liste INCI complète sur la fiche produit.",
+          recyclage:"Un logo de tri figure sur la fiche produit, mais son contenu n'est pas lisible en ligne : se référer à l'emballage." } },
+      { name:'Coffret 5 Vernis The Nail Edit', type:'nailbox', label:'img/label-nail.jpg', real:true, price:'13,95 €',
+        url:'https://jozzbeauty.com/produit/coffret-5-vernis-the-nail-edit/',
+        images:['img/nail-1.webp','img/nail-2.webp','img/nail-3.webp'],
+        badges:['Coffret de Noël','Collection The Christmas Party'],
+        info:{
+          specs:"Coffret de vernis aux teintes bordeaux, rouge profond, prune et cerise\nInspiré de la collection The Christmas Party\nPrix : 13,95 €",
+          conseils:"Séchage rapide et longue tenue selon la marque.\nLa fiche ne donne pas de mode d'emploi. Conseil général : appliquer en couches fines et laisser sécher entre chaque couche.\nLes vernis contiennent des solvants : tenir éloigné de la chaleur et des flammes.",
+          composition:"Acétate de butyle, acétate d'éthyle, copolymère d'acrylates, nitrocellulose, alcool dénaturé… et pigments selon la teinte.\nÀ noter : la fiche annonce 5 vernis, mais sa liste d'ingrédients décrit 4 vernis et un top coat.",
+          recyclage:"Un logo de tri figure sur la fiche produit, mais son contenu n'est pas lisible en ligne : se référer à l'emballage." } },
     ]},
   { id:'pureden', name:'Pur Eden', short:'Pur Eden', tagline:'Soins bio & aromathérapie', primary:'#6f8f5e', accent:'#f2efe4', floor:'#e3dfcf', pos:[-20,0], rot:Math.PI/2,
+    logo:'img/logo-pureden-brand.png', logoW:'img/logo-pureden-white.png',
     style:{ wall:'#f3efe4', shelfWood:'#dcc29a', shelfSide:'#c4a77c', counter:'#e8dcc6' },
     greet:"Bonjour ! Pur Eden, ce sont des soins bio aux huiles essentielles, fabriqués en France. Je vous conseille volontiers.",
-    // Fiches réelles (source : pureden.fr, consulté le 11/12/2026). Formes des emballages approximatives en attendant les photos.
+    // Fiches réelles (source : pureden.fr, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Crème Mains Fabuleuse', type:'tube', color:'#f6efe2', real:true, price:'13,60 € (40 ml)',
-        url:'https://pureden.fr/produits/creme-mains-fabuleuse/',
-        badges:['Cosmos Organic','100 % d\'origine naturelle','Fabriqué en France'],
-        info:{
-          specs:"Crème mains bio en tube\n40 ml · 13,60 €\nCertifiée Cosmos Organic (contrôle Cosmécert), 100 % d'origine naturelle\nFabriquée en France",
-          conseils:"Pour les mains sèches et très sollicitées : elle forme un voile protecteur, pénètre vite et ne laisse pas de film gras.\nParfum d'agrumes et d'huile essentielle de lavandin.\n\nPrécaution : ne pas utiliser pendant la grossesse ou l'allaitement.",
-          composition:"Eau, glycérine, huile de tournesol, huile d'argan bio, poudre de jus d'aloe vera bio, hyaluronate de sodium, vitamine E…\nListe INCI complète sur la fiche produit.",
-          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
-      { name:'Soin Fondant Anti-rides', type:'jar', color:'#ffffff', lid:'#6f8f5e', real:true, price:'56,00 € (40 ml)',
-        url:'https://pureden.fr/produits/soin-fondant-anti-rides/',
+      { name:'Concentré Anti-rides Nuit', type:'pdropper', label:'img/label-conc.jpg', real:true, price:'56,00 € (30 ml)',
+        url:'https://pureden.fr/produits/concentre-anti-rides-nuit/',
+        images:['img/conc-1.webp','img/conc-2.webp'],
         badges:['Certifié bio','Vegan','Fabriqué en France'],
         info:{
-          specs:"Soin visage anti-âge\n40 ml · 56,00 €\n100 % d'origine naturelle, certifié bio (Cosmos Organic), vegan\nTous types de peau",
-          conseils:"Matin et soir sur le visage et le cou bien nettoyés.\nRésultat annoncé par la marque : -20 % de rides en 4 semaines (étude clinique).\n\nPrécaution : ne convient pas aux femmes enceintes ou allaitantes.",
-          composition:"Huiles essentielles bio de cyprès, girofle et sauge, avec lavande, citron et thym.\nHuiles nourrissantes de noisette et de germe de blé, huile de tournesol, extrait de calendula.",
-          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
-      { name:'Crème Riche Hydratante', type:'tube', color:'#eef2e6', real:true, price:'39,50 € (40 ml)',
-        url:'https://pureden.fr/produits/creme-riche-hydratante/',
-        badges:['Cosmos Organic','99 % d\'origine naturelle','Fabriqué en France'],
+          specs:"Concentré de nuit en flacon pipette\n30 ml · 56,00 €\n100 % d'origine naturelle, certifié bio (Cosmos Organic), vegan\nTous types de peau",
+          conseils:"Le soir, comme un sérum, sur le visage, le cou et le décolleté bien nettoyés.\nRésultat annoncé par la marque : -24 % de rides en 4 semaines (mesure sur 21 volontaires).",
+          composition:"Huiles de tournesol, de noisette, de germe de blé et de ricin, huiles essentielles de lavande, thym, cyprès et romarin, vitamine E.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche." } },
+      { name:'Déodorant Fraîcheur Fabuleux', type:'rollon', label:'img/label-deo.jpg', real:true, price:'10,50 € (50 ml)',
+        url:'https://pureden.fr/produits/deodorant-fraicheur-fabuleux/',
+        images:['img/deo-1.webp','img/deo-2.webp','img/deo-3.webp'],
+        badges:['100 % d\'origine naturelle','Vegan','Fabriqué en France'],
         info:{
-          specs:"Crème visage hydratante riche, en tube avec étui\n40 ml · 39,50 €\n99 % d'origine naturelle, certifiée Cosmos Organic\nPeaux normales à sèches",
-          conseils:"Matin et soir sur tout le visage, idéalement après le Sérum Hydratant 24H.\nRésultat annoncé par la marque : +68 % d'hydratation immédiate (test instrumental sur 12 volontaires).",
-          composition:"Acide hyaluronique végétal, huiles d'argan et de noisette bio, huiles essentielles bio de lavandin et de palmarosa.",
-          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche : tube ou pot vidé au bac de tri des emballages." } },
+          specs:"Déodorant roll-on\n50 ml · 10,50 €\n100 % d'origine naturelle, vegan\nTous types de peau",
+          conseils:"Appliquer sur une peau propre et sèche.\nIl neutralise les odeurs grâce à un actif antibactérien, avec un parfum frais d'agrumes.",
+          composition:"Citrate de triéthyle (actif antibactérien issu de la fermentation du maïs), extrait de mauve bio, aloe vera bio, alcool, propanediol, parfum.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche." } },
+      { name:'SOS Peau Nette', type:'rolltube', label:'img/label-sos.jpg', real:true, price:'20,00 € (10 ml)',
+        url:'https://pureden.fr/produits/sos-peau-nette/',
+        images:['img/sos-1.webp','img/sos-2.webp'],
+        badges:['Cosmos Organic','100 % d\'origine naturelle','Fabriqué en France'],
+        info:{
+          specs:"Roll-on anti-imperfections\n10 ml · 20,00 €\n100 % d'origine naturelle, certifié Cosmos Organic\nTous types de peau",
+          conseils:"Application localisée, directement sur l'imperfection grâce au roll-on.\nRésultat annoncé par la marque : 87 % d'imperfections corrigées en 4 jours (auto-évaluation de 23 volontaires, 2 applications par jour).",
+          composition:"Extrait de centella asiatica, 6 huiles essentielles bio (lavande, sauge, origan, géranium, girofle, citron), extraits de feuille de cassis et de gui, alcool.",
+          recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche." } },
     ]},
 ];
 
@@ -417,7 +459,7 @@ const TYPE_INFO = {
               composition:"Base lavante douce ou émulsion, extraits végétaux.\nListe INCI à reprendre depuis la fiche produit.",
               recyclage:"Tube vidé et bouchon : bac de tri des emballages." },
 };
-const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', acheter:'Clics « Acheter »', quiz:'Quiz parfum' };
+const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', acheter:'Clics « Acheter »', quiz:'Quiz parfum', ouvrir:'Produits ouverts', tester:'Produits testés (spray, gouttes…)' };
 
 /* =========================================================
    RENDU
@@ -440,6 +482,7 @@ scene.fog = new THREE.Fog('#bfdcec', 45, 110);
 
 const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.05, 200);
 camera.rotation.order = 'YXZ';
+scene.add(camera); // la caméra porte la main en vue subjective
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
@@ -512,6 +555,11 @@ function labelMat(url) {
   return labelMats.get(url);
 }
 
+const latheCache = new Map();
+function lathe(key, pts) {
+  if (!latheCache.has(key)) latheCache.set(key, new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 40));
+  return latheCache.get(key);
+}
 const autoLabels = new Map();
 function autoLabelMat(p, brand, cw, ch) {
   const key = p.name + cw;
@@ -540,6 +588,105 @@ function buildProduct(p, brand, hq = false) {
   const g = new THREE.Group();
   const P = brand.primary, A = brand.accent;
   switch (p.type) {
+    case 'pilljar': { // pilulier (Microbiote Équilibré)
+      const R = .038, H = .085;
+      mesh(geo('cyl', R, R, H, 36), mat('#3a1d29', { roughness:.22, metalness:.1 }), 0, H/2, 0, g);
+      const LH = .064, th = LH * .81 / (R * 1.01);
+      mesh(geo('cyl', R*1.01, R*1.01, LH, 30, 1, true, -th/2, th), labelMat(p.label), 0, H/2 - .002, 0, g);
+      const cap = new THREE.Group(); cap.position.y = H; g.add(cap);
+      mesh(geo('cyl', R*.99, R*.99, .03, 36), mat('#151515', { roughness:.45 }), 0, .015, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.05, aside:.1, twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, H, 0), liquid:'#efe2c8' };
+      break; }
+    case 'syrup': { // flacon ambré 500 ml (Modération)
+      mesh(lathe('syrup', [[0,0],[.044,0],[.047,.004],[.047,.112],[.043,.13],[.03,.148],[.018,.158],[.018,.171],[0,.171]]), mat('#6a3412', { roughness:.12, transparent:true, opacity:.94 }), 0, 0, 0, g);
+      const th = .068 * .926 / .0475;
+      mesh(geo('cyl', .0475, .0475, .068, 30, 1, true, -th/2, th), labelMat(p.label), 0, .064, 0, g);
+      const cap = new THREE.Group(); cap.position.y = .166; g.add(cap);
+      mesh(geo('cyl', .0205, .0205, .024, 28), mat('#151515', { roughness:.5 }), 0, .012, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.045, aside:.1, twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, .171, 0), liquid:'#b8452a' };
+      break; }
+    case 'oilbottle': { // flacon PET d'huile (Huile Silhouette)
+      mesh(lathe('oil', [[0,0],[.032,0],[.0345,.004],[.0345,.128],[.03,.143],[.0145,.156],[.0145,.164],[0,.164]]), glass, 0, 0, 0, g);
+      mesh(geo('cyl', .031, .031, .124, 30), mat('#f2b51f', { roughness:.15 }), 0, .064, 0, g);
+      const th = .1 * .374 / .0352;
+      mesh(geo('cyl', .0352, .0352, .1, 30, 1, true, -th/2, th), labelMat(p.label), 0, .07, 0, g);
+      const cap = new THREE.Group(); cap.position.y = .164; g.add(cap);
+      mesh(geo('cyl', .0155, .0155, .022, 24), mat('#f5f5f2', { roughness:.4 }), 0, .011, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.04, aside:.09, twist:true, action:'pour', actionLabel:'Verser quelques gouttes', tilt:true, emit:new THREE.Vector3(0, .164, 0), liquid:'#f2b51f' };
+      break; }
+    case 'pdropper': { // flacon pipette (Concentré Anti-rides Nuit)
+      mesh(lathe('pdrop', [[0,0],[.026,0],[.028,.004],[.028,.058],[.025,.07],[.012,.077],[.012,.082],[0,.082]]), mat('#f3d65a', { roughness:.45, transparent:true, opacity:.93 }), 0, 0, 0, g);
+      const th = .056 * .65 / .0283;
+      mesh(geo('cyl', .0283, .0283, .056, 30, 1, true, -th/2, th), labelMat(p.label), 0, .033, 0, g);
+      const cap = new THREE.Group(); cap.position.y = .078; g.add(cap);
+      mesh(geo('cyl', .0135, .0135, .028, 28), mat('#d9d9d9', { metalness:.9, roughness:.18 }), 0, .014, 0, cap);
+      const bulb = new THREE.Group(); bulb.position.y = .03; cap.add(bulb);
+      mesh(geo('cyl', .0085, .0085, .014, 18), hq ? PHYS_GLASS() : GLASS(), 0, .007, 0, bulb);
+      mesh(geo('sph', .0085, 16, 10), hq ? PHYS_GLASS() : GLASS(), 0, .014, 0, bulb);
+      mesh(geo('cyl', .003, .002, .06, 10), GLASS(), 0, -.03, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.075, aside:.09, twist:false, action:'drop', actionLabel:'Presser la pipette', emitObj:cap, emit:new THREE.Vector3(0, -.062, 0), squeeze:bulb, liquid:'#f0c840' };
+      break; }
+    case 'rollon': { // déodorant roll-on (Déodorant Fraîcheur Fabuleux)
+      mesh(geo('cyl', .026, .026, .072, 36), mat('#f7f7f4', { roughness:.35 }), 0, .036, 0, g);
+      const th = .058 * .703 / .0262;
+      mesh(geo('cyl', .0262, .0262, .058, 30, 1, true, -th/2, th), labelMat(p.label), 0, .034, 0, g);
+      mesh(geo('cyl', .021, .026, .006, 30), mat('#f7f7f4', { roughness:.35 }), 0, .075, 0, g);
+      const ball = mesh(geo('sph', .017, 24, 16), mat('#ffffff', { roughness:.08, metalness:.1 }), 0, .082, 0, g);
+      const cap = new THREE.Group(); cap.position.y = .072; g.add(cap);
+      mesh(geo('cyl', .0266, .0266, .028, 36), mat('#fbfbf9', { roughness:.3 }), 0, .014, 0, cap);
+      mesh(geo('sph', .0266, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('#fbfbf9', { roughness:.3 }), 0, .028, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.05, aside:.09, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
+      break; }
+    case 'rolltube': { // roll-on fin (SOS Peau Nette)
+      mesh(geo('cyl', .0105, .0105, .088, 24), glass, 0, .044, 0, g);
+      mesh(geo('cyl', .0094, .0094, .082, 20), mat('#6b5420', { roughness:.2, transparent:true, opacity:.88 }), 0, .043, 0, g);
+      const th = .07 * .266 / .0107;
+      mesh(geo('cyl', .0107, .0107, .07, 24, 1, true, -th/2, th), labelMat(p.label), 0, .044, 0, g);
+      const ball = mesh(geo('sph', .0062, 16, 12), mat('#e8e8e8', { metalness:.9, roughness:.15 }), 0, .0905, 0, g);
+      const cap = new THREE.Group(); cap.position.y = .086; g.add(cap);
+      mesh(geo('cyl', .0112, .0112, .032, 24), mat('#fbfbf9', { roughness:.3 }), 0, .016, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.045, aside:.07, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
+      break; }
+    case 'cubebox': { // boîte cadeau cube à ruban (Cracker 3 Wishes)
+      const S = .075, red = mat('#d3302e', { roughness:.55 });
+      mesh(geo('box', S, S, S), red, 0, S/2, 0, g);
+      mesh(geo('plane', S * .98, S * .98), labelMat(p.label), 0, S/2, S/2 + .0006, g);
+      const lid = new THREE.Group(); lid.position.set(0, S, -S/2); g.add(lid);
+      mesh(geo('box', S + .002, .003, S + .002), red, 0, .0015, S/2, lid);
+      const rib = mesh(new THREE.TorusGeometry(.018, .0025, 8, 20, Math.PI), mat('#e23a3a', { roughness:.35 }), 0, .003, S/2, lid);
+      const content = new THREE.Group(); content.position.y = S * .45; g.add(content);
+      [['#c9a46a', '#b9786c'], ['#d9c7a4', '#e3cbb0'], ['#8a4b2c', '#7b4b3f']].forEach(([c, pan], i) => {
+        const cpt = new THREE.Group(); cpt.position.y = i * .013; content.add(cpt);
+        mesh(geo('cyl', .028, .028, .011, 30), mat(c, { roughness:.35, metalness:.2 }), 0, 0, 0, cpt);
+        mesh(geo('cyl', .021, .021, .002, 26), mat(pan, { roughness:.85 }), 0, .0058, 0, cpt);
+      });
+      g.userData.parts = { type:'hinge', obj:lid, content, rise:.07 };
+      break; }
+    case 'nailbox': { // coffret plat à fenêtre (The Nail Edit)
+      const BW = .17, BH = .088, BD = .026;
+      mesh(geo('box', BW, BH, BD), mat('#7a2034', { roughness:.5 }), 0, BH/2, 0, g);
+      mesh(geo('plane', BW * .99, BH * .99), labelMat(p.label), 0, BH/2, BD/2 + .0006, g);
+      const content = new THREE.Group(); g.add(content);
+      ['#d23a4c', '#8a1f33', '#b85c63', '#a3263a', '#efeaea'].forEach((c, i) => {
+        const b = new THREE.Group(); b.position.set(-.06 + i * .03, .012, 0); content.add(b);
+        mesh(geo('box', .02, .024, .014), mat(c, { roughness:.15, transparent:i === 4, opacity:i === 4 ? .5 : 1 }), 0, .012, 0, b);
+        mesh(geo('cyl', .0065, .0065, .02, 14), GOLD(), 0, .034, 0, b);
+      });
+      g.userData.parts = { type:'reveal', obj:content, rise:.075 };
+      break; }
+    case 'brushset': { // coffret transparent de pinceaux (Time To Shine)
+      const BW = .12, BH = .1, BD = .025;
+      mesh(geo('box', BW, BH, BD), mat('#d9c38d', { roughness:.4, metalness:.4 }), 0, BH/2, 0, g);
+      mesh(geo('plane', BW * .99, BH * .99), labelMat(p.label), 0, BH/2, BD/2 + .0006, g);
+      const content = new THREE.Group(); g.add(content);
+      [.028, .022, .02, .017, .014].forEach((w, i) => {
+        const b = new THREE.Group(); b.position.set(-.04 + i * .02, 0, 0); content.add(b);
+        mesh(geo('cyl', .0035, .0035, .07, 10), mat('#f08c84', { roughness:.35 }), 0, .035, 0, b);
+        mesh(geo('cyl', .0042, .0038, .018, 10), GOLD(), 0, .079, 0, b);
+        mesh(geo('cone', w * .3, w, 12), mat('#6a2c36', { roughness:.9 }), 0, .088 + w / 2, 0, b);
+      });
+      g.userData.parts = { type:'reveal', obj:content, rise:.06 };
+      break; }
     case 'cure': { // coffret de cure Physiomins
       const bw = .15, bh = .11, bd = .07;
       mesh(geo('box', bw, bh, bd), mat(p.color, { roughness:.5 }), 0, bh/2, 0, g);
@@ -553,7 +700,10 @@ function buildProduct(p, brand, hq = false) {
       mesh(geo('cyl', R*.9, R*.9, .06*k, 40), hq ? mat(p.color, { roughness:.12 }) : mat(p.color, { roughness:.15, transparent:true, opacity:.88 }), 0, .043*k, 0, g); // jus
       mesh(geo('cyl', .006*k, .006*k, .07*k, 10), mat('#ffffff', { transparent:true, opacity:.5 }), 0, .045*k, 0, g);               // tube
       mesh(geo('cyl', .012*k, .012*k, .006*k, 24), mat('#d8d8d8', { metalness:.8, roughness:.25 }), 0, BH + .003*k, 0, g);           // col
-      mesh(geo('cyl', .0165*k, .0165*k, .042*k, 32), mat('#4b3427', { roughness:.75 }), 0, BH + .006*k + .021*k, 0, g);              // bouchon bois
+      mesh(geo('cyl', .006*k, .006*k, .012*k, 12), mat('#e5e5e5', { metalness:.85, roughness:.2 }), 0, BH + .012*k, 0, g);            // poussoir du vaporisateur
+      const capG = new THREE.Group(); capG.position.y = BH + .006*k; g.add(capG);
+      mesh(geo('cyl', .0165*k, .0165*k, .042*k, 32), mat('#4b3427', { roughness:.75 }), 0, .021*k, 0, capG);                          // bouchon bois
+      g.userData.parts = { type:'cap', obj:capG, lift:.07, aside:.1, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, BH + .017*k, .006*k) };
       const LH = .046*k, LW = LH * 256/333, th = LW / (R*1.01);
       mesh(geo('cyl', R*1.01, R*1.01, LH, 24, 1, true, -th/2, th), labelMat(p.label), 0, .047*k, 0, g);                            // étiquette
       break; }
@@ -728,6 +878,22 @@ function npc(parent, x, z, brand) {
   parent.add(n); interactables.push(n);
 }
 
+function logoTexture({ w, h, bg, logo, fg, sub, text }) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const draw = img => {
+    x.fillStyle = bg; x.fillRect(0, 0, w, h);
+    const cy = sub ? h * .42 : h / 2, maxW = w * .84, maxH = h * (sub ? .5 : .74);
+    if (img) { const k = Math.min(maxW / img.width, maxH / img.height); x.drawImage(img, (w - img.width * k) / 2, cy - img.height * k / 2, img.width * k, img.height * k); }
+    else { x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${Math.round(maxH * .7)}px Georgia, serif`; x.fillText(text, w / 2, cy, maxW); }
+    if (sub) { x.fillStyle = fg; x.globalAlpha = .85; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `500 ${Math.round(h * .12)}px system-ui, sans-serif`; x.fillText(sub, w / 2, h * .82); x.globalAlpha = 1; }
+    t.needsUpdate = true;
+  };
+  draw(null);
+  if (logo) { loadState.texTotal++; const img = new Image(); img.onload = () => { draw(img); texDone(); }; img.onerror = texDone; img.src = logo; }
+  return t;
+}
+
 function decorShop(s, brand) {
   const add = (g, m, x, y, z, collide) => { const o = mesh(g, m, x, y, z, s); o.castShadow = true; if (collide) colliders.push(o); return o; };
   const plant = (x, z, h = 1.3, parent = s) => {
@@ -776,7 +942,7 @@ function decorShop(s, brand) {
       poster('Suivi diététique', 'Un conseil personnalisé', -6.83, 2.7, 2.6, Math.PI / 2, brand.primary, '#ffffff');
       plant(6.2, 5.2); plant(-6.2, -.8, 1.1);
       break; }
-    case 'juice': { // coiffeuse à miroir lumineux
+    case 'jozz': { // coiffeuse à miroir lumineux
       const v = new THREE.Group(); v.position.set(-6.45, 0, 2.6); v.rotation.y = Math.PI / 2; s.add(v);
       const top = mesh(geo('box', 1.8, .06, .55), mat('#ffffff', { roughness:.3 }), 0, .78, 0, v); top.castShadow = true; colliders.push(top);
       [[-.85, -.22], [.85, -.22], [-.85, .22], [.85, .22]].forEach(([lx, lz]) => mesh(geo('cyl', .025, .025, .76, 8), mat('#d8b4c2', { metalness:.5 }), lx, .38, lz, v));
@@ -853,7 +1019,7 @@ function makeShop(brand) {
   const ceil = mesh(geo('plane', W, D), mat('#ffffff', { roughness:1 }), 0, H - .01, 0, s); ceil.rotation.x = Math.PI/2;
   // fronton + enseigne
   const parapet = mesh(geo('box', W + .6, 1.7, .4), facadeM, 0, H + 1.0, D/2 + .05, s); parapet.castShadow = true;
-  mesh(geo('plane', W - 1.5, 1.35), new THREE.MeshStandardMaterial({ map:textTexture(brand.name, { bg:brand.accent, fg:brand.primary, sub:brand.tagline, w:1536, h:200, font:'700 110px Georgia, serif' }), roughness:.6 }), 0, H + 1.0, D/2 + .26, s);
+  mesh(geo('plane', W - 1.5, 1.35), new THREE.MeshStandardMaterial({ map:logoTexture({ w:1536, h:166, bg:brand.accent, logo:brand.logo, fg:brand.primary, text:brand.name }), roughness:.6 }), 0, H + 1.0, D/2 + .26, s);
   // vitrines
   const winTex = textTexture(brand.tagline, { w:512, h:256, bg:'#2c3a44', fg:'#ffffffcc', font:'600 54px system-ui, sans-serif' });
   [-1, 1].forEach(side => {
@@ -868,7 +1034,7 @@ function makeShop(brand) {
     const pl = new THREE.PointLight('#fff1dc', 22, 16, 1.6); pl.position.set(lx, H - .6, lz); s.add(pl);
     mesh(geo('cyl', .35, .35, .06, 20), mat('#ffffff', { emissive:'#fff3dc', emissiveIntensity:1.5 }), lx, H - .05, lz, s);
   });
-  mesh(geo('plane', 3.6, 1.6), new THREE.MeshStandardMaterial({ map:textTexture(brand.name, { bg:brand.primary, fg:'#ffffff', sub:'Bienvenue', w:1024, h:460, font:'700 110px Georgia, serif' }) }), -4, 2.9, -D/2 + .16, s);
+  mesh(geo('plane', 3.6, 1.6), new THREE.MeshStandardMaterial({ map:logoTexture({ w:1024, h:460, bg:brand.primary, logo:brand.logoW, fg:'#ffffff', sub:'Bienvenue', text:brand.name }) }), -4, 2.9, -D/2 + .16, s);
   // comptoir + conseiller
   const counter = mesh(geo('box', 3.2, 1.05, .9), mat(curStyle.counter || '#ffffff', { roughness:.5 }), -4, .525, -2.6, s); counter.castShadow = true; colliders.push(counter);
   blob(s, -4, -2.6, 3.9, 1.6, 0, .5, .107);
@@ -1178,9 +1344,9 @@ function setTarget(t) {
   }
 }
 function interact(t = target) {
-  if (!t || inspecting) return;
+  if (!t || inspecting || picking) return;
   if (t.userData.kind === 'npc') { if (t.userData.brand.id === 'senteurs') openQuiz(); else toast(t.userData.brand.name, t.userData.brand.greet, 4200); }
-  else openInspect(t);
+  else pickUp(t);
 }
 
 let toastTimer;
@@ -1464,6 +1630,7 @@ function openInspect(t) {
   pivot.scale.setScalar(1.05 / Math.max(size.x, size.y, size.z));
   pivot.position.y = .12;
   ins.obj = pivot; ins.scene.add(pivot);
+  setupInspectExtras(g, pivot, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
   (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
@@ -1491,6 +1658,7 @@ function openInspect(t) {
 function closeInspect(viaKey = false) {
   if (!inspecting) return;
   inspecting = false;
+  resetInspectExtras();
   if (ins.product && stats.products[ins.product.name]) {
     const ms = performance.now() - inspectStart;
     stats.products[ins.product.name].ms += ms; saveStats();
@@ -1562,6 +1730,269 @@ $('insFile').addEventListener('change', e => {
   e.target.value = '';
 });
 
+
+/* =========================================================
+   MAINS, EFFETS ET MANIPULATION DES PRODUITS
+   ========================================================= */
+// --- animations enchaînées
+const tweens = [];
+function seq(steps, done) {
+  let i = 0;
+  const next = () => {
+    if (i < steps.length) { const [d, fn, end] = steps[i++]; tweens.push({ t:0, d, fn, end:() => { if (end) end(); next(); } }); }
+    else if (done) done();
+  };
+  next();
+}
+function runTweens(dt) {
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const w = tweens[i]; if (!w) continue; w.t += dt;
+    const k = Math.min(1, w.t / w.d), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    if (w.fn) w.fn(e);
+    if (k >= 1) { tweens.splice(i, 1); w.end(); }
+  }
+}
+const lerp = THREE.MathUtils.lerp;
+
+// --- particules
+let dotTexture;
+function dotTex() {
+  if (dotTexture) return dotTexture;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  return (dotTexture = new THREE.CanvasTexture(c));
+}
+const fxList = [];
+function updateFx(dt) { for (let i = fxList.length - 1; i >= 0; i--) if (!fxList[i](dt)) fxList.splice(i, 1); }
+function points(target, n, pos, size, color, blending) {
+  const g = new THREE.BufferGeometry(), arr = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) arr.set([pos.x, pos.y, pos.z], i * 3);
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const m = new THREE.PointsMaterial({ size, map:dotTex(), color, transparent:true, opacity:1, depthWrite:false, blending:blending || THREE.NormalBlending });
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.userData.fx = true; target.add(pts);
+  return { g, m, pts, arr };
+}
+function sparkle(target, pos, color, spread = 1, size = .04) {
+  const n = 70, P = points(target, n, pos, size, color, THREE.AdditiveBlending), vel = [];
+  for (let i = 0; i < n; i++) vel.push(new THREE.Vector3().randomDirection().multiplyScalar((.4 + Math.random()) * spread));
+  const gold = points(target, 30, pos, size * 1.3, '#ffe28a', THREE.AdditiveBlending), vg = [];
+  for (let i = 0; i < 30; i++) vg.push(new THREE.Vector3().randomDirection().multiplyScalar((.2 + Math.random() * .6) * spread));
+  let t = 0;
+  fxList.push(dt => {
+    t += dt;
+    [[P, vel], [gold, vg]].forEach(([Q, V]) => { V.forEach((v, i) => { v.multiplyScalar(1 - dt * 2.5); v.y -= dt * .4 * spread; Q.arr[i * 3] += v.x * dt; Q.arr[i * 3 + 1] += v.y * dt; Q.arr[i * 3 + 2] += v.z * dt; }); Q.g.attributes.position.needsUpdate = true; Q.m.opacity = Math.max(0, 1 - t / .8); });
+    if (t > .8) { [P, gold].forEach(Q => { target.remove(Q.pts); Q.g.dispose(); Q.m.dispose(); }); return false; }
+    return true;
+  });
+}
+function mist(pos) { // brume de parfum
+  const n = 170, P = points(ins.scene, n, pos, .045, '#f3f7ff'), vel = [];
+  for (let i = 0; i < n; i++) {
+    const v = new THREE.Vector3(-.55 + (Math.random() - .5) * .5, .08 + (Math.random() - .5) * .35, .85 + (Math.random() - .5) * .3).normalize();
+    vel.push(v.multiplyScalar(.9 + Math.random() * 1.6));
+  }
+  let t = 0;
+  fxList.push(dt => {
+    t += dt;
+    vel.forEach((v, i) => { v.multiplyScalar(1 - dt * 1.8); v.y += dt * .05; P.arr[i * 3] += v.x * dt; P.arr[i * 3 + 1] += v.y * dt; P.arr[i * 3 + 2] += v.z * dt; });
+    P.g.attributes.position.needsUpdate = true; P.m.opacity = .8 * Math.max(0, 1 - t / 1.6); P.m.size = .045 + t * .09;
+    if (t > 1.6) { ins.scene.remove(P.pts); P.g.dispose(); P.m.dispose(); return false; }
+    return true;
+  });
+}
+function dropFx(pos, color, shape = 'drop') { // goutte ou gélule qui tombe
+  const geom = shape === 'pill' ? new THREE.CapsuleGeometry(.03, .06, 4, 10) : new THREE.SphereGeometry(.028, 14, 10);
+  const m = new THREE.MeshStandardMaterial({ color, roughness:shape === 'pill' ? .5 : .1, transparent:true, opacity:.95 });
+  const o = new THREE.Mesh(geom, m); o.position.copy(pos); if (shape === 'drop') o.scale.set(1, 1.35, 1); o.userData.fx = true; ins.scene.add(o);
+  let t = 0, vy = 0, spin = (Math.random() - .5) * 8;
+  fxList.push(dt => {
+    t += dt; vy -= 4 * dt; o.position.y += vy * dt; o.rotation.z += spin * dt; m.opacity = Math.max(0, .95 - Math.max(0, t - .6) * 2.5);
+    if (t > 1) { ins.scene.remove(o); geom.dispose(); m.dispose(); return false; }
+    return true;
+  });
+}
+
+// --- sons courts (synthétisés)
+function tone(f0, f1, dur, vol, type = 'sine') {
+  if (!AU.ctx) return;
+  const c = AU.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(AU.master); o.start(t); o.stop(t + dur + .02);
+}
+function noiseBurst(dur, freq, q, vol) {
+  if (!AU.ctx) return;
+  const c = AU.ctx, len = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
+  const src = c.createBufferSource(); src.buffer = b;
+  const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  const g = c.createGain(); g.gain.value = vol; src.connect(f).connect(g).connect(AU.master); src.start();
+}
+const sfx = {
+  spray: () => noiseBurst(.35, 5500, .6, .55),
+  pop: () => { tone(380, 180, .08, .09, 'triangle'); noiseBurst(.05, 2500, 1, .12); },
+  drop: () => tone(1300, 380, .13, .07),
+  roll: () => noiseBurst(.7, 700, 1.5, .18),
+  box: () => noiseBurst(.18, 1200, .8, .15),
+};
+
+// --- mains
+function makeHand(overlay, left) {
+  const h = new THREE.Group(), side = left ? 1 : -1;
+  const M = (c, r = .62) => { const m = new THREE.MeshStandardMaterial({ color:c, roughness:r }); if (overlay) { m.depthTest = false; m.depthWrite = false; } return m; };
+  const skin = M('#e8c2a2'), sleeve = M('#2c3e50', .85);
+  const add = (g, m, x, y, z, par = h) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); if (overlay) o.renderOrder = 999; par.add(o); return o; };
+  const palm = add(new THREE.SphereGeometry(.5, 24, 16), skin, 0, 0, 0); palm.scale.set(.42, .15, .48);
+  const fingers = [];
+  [[-.15, .17], [-.05, .21], [.05, .2], [.15, .16]].forEach(([x, len]) => {
+    const f = new THREE.Group(); f.position.set(x, 0, -.2); h.add(f);
+    add(new THREE.CapsuleGeometry(.042, len * .5, 4, 10), skin, 0, 0, -len * .3, f).rotation.x = Math.PI / 2;
+    const j = new THREE.Group(); j.position.set(0, 0, -len * .58); f.add(j);
+    add(new THREE.CapsuleGeometry(.038, len * .4, 4, 10), skin, 0, 0, -len * .25, j).rotation.x = Math.PI / 2;
+    fingers.push([f, j]);
+  });
+  const thumb = new THREE.Group(); thumb.position.set(.2 * side, -.02, .02); thumb.rotation.y = -.9 * side; h.add(thumb);
+  add(new THREE.CapsuleGeometry(.05, .12, 4, 10), skin, 0, 0, -.1, thumb).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(.2, .23, .38, 18), sleeve, 0, 0, .36).rotation.x = Math.PI / 2;
+  h.userData.hand = { fingers, thumb };
+  return h;
+}
+function curl(h, k) {
+  const H = h.userData.hand;
+  H.fingers.forEach(([f, j]) => { f.rotation.x = -k * .9; j.rotation.x = -k * 1.15; });
+  H.thumb.rotation.x = -k * .5;
+}
+
+// main en vue subjective
+const fpHand = makeHand(true, false);
+fpHand.scale.setScalar(.27); camera.add(fpHand); fpHand.visible = false;
+const FP_REST = new THREE.Vector3(.3, -.3, -.55);
+fpHand.position.copy(FP_REST); fpHand.rotation.set(.3, .4, 0); curl(fpHand, .5);
+let fpReach = 0, fpCurl = .5, picking = false;
+function updateFpHand(dt) {
+  fpHand.visible = started && !inspecting;
+  const hover = !!target && target.userData.kind === 'product';
+  fpCurl = lerp(fpCurl, hover ? .12 : .5, Math.min(1, dt * 8)); curl(fpHand, fpCurl * (1 - fpReach * .7));
+  const bob = Math.sin(player.bob) * .012;
+  fpHand.position.set(FP_REST.x - fpReach * .2, FP_REST.y + bob + fpReach * .16, FP_REST.z - fpReach * .4);
+}
+// prise en main d'un produit : la main se tend, étincelles, puis inspection
+function pickUp(t) {
+  if (picking) return; picking = true;
+  const p = new THREE.Vector3(); t.getWorldPosition(p); p.y += .15;
+  sparkle(scene, p, t.userData.brand.primary, .9, .05);
+  seq([[.24, k => { fpReach = k; }]], () => { picking = false; fpReach = 0; openInspect(t); });
+}
+
+// mains dans la vue d'inspection
+const leftHand = makeHand(false, true), rightHand = makeHand(false, false);
+ins.scene.add(leftHand, rightHand);
+leftHand.scale.setScalar(.62); rightHand.scale.setScalar(.62);
+leftHand.rotation.set(0, -Math.PI / 2, Math.PI); curl(leftHand, .55);
+const R_REST = new THREE.Vector3(.95, -.55, .25);
+rightHand.rotation.set(0, Math.PI / 2, 0);
+
+function setupInspectExtras(g, pivot, brand) {
+  tweens.length = 0;
+  Object.assign(ins, { parts:g.userData.parts || null, prodG:g, isOpen:false, busy:false, hold:false, rz:0 });
+  if (ins.parts) ins.parts.base = ins.parts.obj.position.clone();
+  pivot.rotation.set(ins.rx, ins.ry, 0); pivot.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(pivot);
+  leftHand.position.set(-.13, bb.min.y - .045, .12);
+  rightHand.position.copy(R_REST); curl(rightHand, .25);
+  const s1 = pivot.scale.x;
+  pivot.scale.setScalar(s1 * .55);
+  seq([[.45, k => pivot.scale.setScalar(s1 * (.55 + .45 * k + Math.sin(k * Math.PI) * .08))]]);
+  sparkle(ins.scene, new THREE.Vector3(0, .12, 0), brand.primary, 1.4, .05);
+  renderActions();
+}
+function resetInspectExtras() {
+  tweens.length = 0; fxList.length = 0;
+  ins.scene.children.filter(o => o.userData.fx).forEach(o => ins.scene.remove(o));
+  ins.parts = null; ins.hold = false; ins.rz = 0;
+}
+const ACTION_LABELS = { cap:['Ouvrir le bouchon', 'Refermer le bouchon'], hinge:['Ouvrir la boîte', 'Refermer la boîte'], reveal:['Sortir le contenu', 'Tout ranger'] };
+function renderActions() {
+  const box = $('insActions'); box.innerHTML = '';
+  const P = ins.parts; if (!P) return;
+  const b1 = document.createElement('button'); b1.className = 'abtn';
+  b1.innerHTML = `${ACTION_LABELS[P.type][ins.isOpen ? 1 : 0]} <kbd>O</kbd>`; b1.disabled = ins.busy;
+  b1.addEventListener('click', toggleOpen); box.append(b1);
+  if (P.action) {
+    const b2 = document.createElement('button'); b2.className = 'abtn primary';
+    b2.innerHTML = `${P.actionLabel} <kbd>Espace</kbd>`; b2.disabled = ins.busy || !ins.isOpen;
+    b2.title = ins.isOpen ? '' : 'Ouvrez d’abord le produit';
+    b2.addEventListener('click', doAction); box.append(b2);
+  }
+}
+function countUse(k) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
+
+function toggleOpen() {
+  const P = ins.parts; if (!P || ins.busy) return;
+  const opening = !ins.isOpen, o = P.obj, base = P.base, v = new THREE.Vector3();
+  ins.busy = true; ins.hold = true; renderActions();
+  if (opening) countUse('ouvrir');
+  const rx0 = ins.rx, ry0 = ins.ry, ryT = Math.round(ins.ry / (Math.PI * 2)) * Math.PI * 2;
+  const steps = [[.3, k => { ins.rx = lerp(rx0, .1, k); ins.ry = lerp(ry0, ryT, k); }]];
+  const grip = (dx = .15, dy = .07) => { o.getWorldPosition(v); return v.add(new THREE.Vector3(dx, dy, .06)).clone(); };
+  const handTo = (d = .35) => [d, k => { rightHand.position.lerpVectors(R_REST, grip(), k); curl(rightHand, .25 + .45 * k); }];
+  const handBack = () => [.35, k => { rightHand.position.lerpVectors(grip(), R_REST, k); curl(rightHand, .7 - .45 * k); }];
+  if (P.type === 'cap') {
+    steps.push(handTo());
+    const lift = k => { o.position.y = base.y + P.lift * k; if (P.twist) o.rotation.y = k * Math.PI * 3; rightHand.position.copy(grip()); };
+    const side = k => { o.position.x = base.x + P.aside * k; o.position.y = base.y + P.lift * (1 - .3 * k); o.rotation.z = -.35 * k; rightHand.position.copy(grip()); };
+    if (opening) steps.push([.55, lift, sfx.pop], [.4, side]);
+    else steps.push([.4, k => side(1 - k)], [.55, k => lift(1 - k), sfx.pop]);
+    steps.push(handBack());
+  } else if (P.type === 'hinge') {
+    steps.push(handTo());
+    steps.push([.6, k => { const t = opening ? k : 1 - k; o.rotation.x = -2.5 * t; if (P.content) P.content.position.y = base.y * 0 + .075 * .45 + P.rise * t; rightHand.position.copy(grip(.2, .05)); }, sfx.box]);
+    steps.push(handBack());
+  } else {
+    steps.push([.7, k => { const t = opening ? k : 1 - k; o.position.y = base.y + P.rise * t; o.children.forEach((c, i) => { c.rotation.z = (i - (o.children.length - 1) / 2) * -.16 * t; }); }, sfx.box]);
+  }
+  sfx.box();
+  seq(steps, () => { ins.isOpen = opening; ins.busy = false; ins.hold = opening; renderActions(); });
+}
+
+function doAction() {
+  const P = ins.parts; if (!P || !P.action || ins.busy || !ins.isOpen) return;
+  ins.busy = true; renderActions(); countUse('tester');
+  const emitWorld = () => (P.emitObj || ins.prodG).localToWorld(P.emit.clone());
+  const done = () => { ins.busy = false; renderActions(); };
+  if (P.action === 'spray') {
+    const over = () => emitWorld().add(new THREE.Vector3(.1, .15, .04));
+    const press = () => { mist(emitWorld()); sfx.spray(); };
+    seq([
+      [.3, k => { rightHand.position.lerpVectors(R_REST, over(), k); curl(rightHand, .25 + .25 * k); }],
+      [.12, k => { rightHand.position.copy(over()); rightHand.position.y -= .06 * k; }, press],
+      [.18, k => { rightHand.position.copy(over()); rightHand.position.y -= .06 * (1 - k); }],
+      [.12, k => { rightHand.position.copy(over()); rightHand.position.y -= .06 * k; }, press],
+      [.2, k => { rightHand.position.copy(over()); rightHand.position.y -= .06 * (1 - k); }],
+      [.35, k => { rightHand.position.lerpVectors(over(), R_REST, k); curl(rightHand, .5 - .25 * k); }],
+    ], done);
+  } else if (P.action === 'pour' || P.action === 'pill') {
+    const n = P.action === 'pill' ? 2 : 4, shape = P.action === 'pill' ? 'pill' : 'drop';
+    const steps = [[.5, k => { ins.rz = 1.75 * k; }]];
+    for (let i = 0; i < n; i++) steps.push([.22, null, () => { dropFx(emitWorld(), P.liquid, shape); sfx.drop(); }]);
+    steps.push([.5, k => { ins.rz = 1.75 * (1 - k); }]);
+    seq(steps, done);
+  } else if (P.action === 'drop') {
+    const sq = P.squeeze;
+    seq([
+      [.25, k => { sq.scale.set(1 + .25 * k, 1 - .35 * k, 1 + .25 * k); }],
+      [.15, null, () => { dropFx(emitWorld(), P.liquid); sfx.drop(); }],
+      [.3, k => { sq.scale.set(1.25 - .25 * k, .65 + .35 * k, 1.25 - .25 * k); }],
+    ], done);
+  } else if (P.action === 'roll') {
+    const b = P.ball, r0 = b.rotation.x;
+    sfx.roll();
+    seq([[1, k => { b.rotation.x = r0 + k * Math.PI * 4; }]], done);
+  } else done();
+}
+$('insActions').addEventListener('pointerdown', e => e.stopPropagation());
+
 /* =========================================================
    ENTRÉES
    ========================================================= */
@@ -1592,6 +2023,8 @@ document.addEventListener('pointerlockerror', lockFailed);
 addEventListener('keydown', e => {
   if (e.code === 'Escape' && !$('lightbox').classList.contains('hidden')) { $('lightbox').classList.add('hidden'); e.preventDefault(); return; }
   if (e.code === 'Escape' && inspecting) { e.preventDefault(); closeInspect(true); return; }
+  if (inspecting && e.code === 'KeyO') { toggleOpen(); return; }
+  if (inspecting && e.code === 'Space') { e.preventDefault(); doAction(); return; }
   if (e.code === 'Escape' && planOpen) { e.preventDefault(); closePlan(true); return; }
   if (e.code === 'Escape' && quizOpen) { e.preventDefault(); closeQuiz(true); return; }
   if (quizOpen) return;
@@ -1669,7 +2102,7 @@ renderer.domElement.addEventListener('touchend', e => {
 }, { passive:false });
 
 // démarrage
-$('chips').innerHTML = BRANDS.map(b => `<span class="chip" style="background:${b.primary}">${b.name}</span>`).join('');
+$('chips').innerHTML = BRANDS.map(b => `<span class="chip" style="background:${b.primary}"><img src="${b.logoW}" alt="${b.name}"></span>`).join('');
 if (isTouch) { $('keysDesktop').classList.add('hidden'); $('keysTouch').classList.remove('hidden'); }
 $('go').addEventListener('click', () => {
   started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); $('badge').classList.remove('hidden');
@@ -1694,8 +2127,9 @@ let mapT = 0;
 function frame() {
   const dt = Math.min(clock.getDelta(), .05);
   if (inspecting) {
-    if (!ins.dragging) { ins.ry += ins.vy * dt; ins.vy += (.35 - ins.vy) * Math.min(1, dt * 2); }
-    ins.obj.rotation.set(ins.rx, ins.ry, 0);
+    if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy += (.35 - ins.vy) * Math.min(1, dt * 2); }
+    ins.obj.rotation.set(ins.rx, ins.ry, ins.rz || 0); ins.obj.updateMatrixWorld(true);
+    runTweens(dt); updateFx(dt);
     ins.camera.position.set(0, 0, ins.dist); ins.camera.lookAt(0, 0, 0);
     ins.renderer.render(ins.scene, ins.camera);
   } else {
@@ -1710,14 +2144,14 @@ function frame() {
       const t = performance.now() * .00006;
       camera.position.set(Math.sin(t) * 30, 14, Math.cos(t) * 30); camera.lookAt(0, 2, 0);
     }
-    updateAmbience(dt); updateGuide(dt);
+    updateAmbience(dt); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { player, camera, renderer, interactables, openInspect, openPlan, openQuiz, settings, applySettings, get stats() { return stats; },
+window.__game = { player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
