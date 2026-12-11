@@ -36,12 +36,37 @@ const securityHeaders = [
   },
 ];
 
+// Ville du Groupe Novi (/ville, fichiers statiques de public/ville) : jeu 3D multijoueur.
+// Il lui faut le WebSocket du serveur de chat (Render) et le micro pour la voix de proximité.
+// Mêmes règles dans public/_headers, qui s'applique aux fichiers statiques en production.
+const villeCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "connect-src 'self' wss://ville-novi.onrender.com https://cloudflareinsights.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+const villeHeaders = [
+  ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "Permissions-Policy"),
+  { key: "Content-Security-Policy", value: villeCsp },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), interest-cohort=()" },
+];
+
 const nextConfig: NextConfig = {
+  // la ville est une page statique (public/ville/index.html, avec <base href="/ville/"> pour ses chemins relatifs)
+  rewrites: async () => [{ source: "/ville", destination: "/ville/index.html" }],
   headers: async () => [
     {
-      source: "/(.*)",
+      // tout le site sauf la ville, qui a ses propres règles ci-dessous
+      source: "/((?!ville(?:/|$)).*)",
       headers: securityHeaders,
     },
+    { source: "/ville", headers: villeHeaders },
+    { source: "/ville/:path*", headers: villeHeaders },
     {
       // Préproduction et adresses techniques (*.workers.dev, localhost) : jamais indexées par les moteurs,
       // pour éviter le contenu en double avec le domaine officiel
