@@ -11,9 +11,11 @@ export function AboutSection() {
   return (
     <>
       <section id="about" aria-labelledby="about-heading" className="mx-auto w-full container-site px-6 py-14">
+        {/* Visible dès le premier affichage (pas de fondu depuis opacity 0) : la section entre dans le
+            premier écran sur ordinateur et compte pour le LCP */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45, ease }}
         >

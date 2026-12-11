@@ -48,8 +48,8 @@ function MetricCard({ m, i }: { m: { value: string; label: string; sublabel: str
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, ease, delay: i * 0.07 }}
       className="flex flex-col items-center gap-1 rounded-2xl border border-zinc-200 bg-white px-4 py-5 text-center dark:border-zinc-800 dark:bg-zinc-900"
