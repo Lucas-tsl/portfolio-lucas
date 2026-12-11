@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ville Groupe Novi — prototype 3D</title>
+<meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Mini-carte, plan pour se téléporter, ambiance sonore, statistiques de visite et réglages de souris. Style pastel, façon visite virtuelle de magasin.">
+
+<style>
+  :root { --ink:#1d1b19; --paper:#fbf8f3; --muted:#6f6a63; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#cfe3ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); -webkit-user-select:none; user-select:none; touch-action:none; }
+  #app { position:fixed; inset:0; }
+  #app canvas { display:block; }
+  .hidden { display:none !important; }
+
+  .overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(20,18,16,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:20; padding:20px; }
+  .card { background:var(--paper); border-radius:18px; max-width:560px; width:100%; padding:28px 28px 24px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  .card h1 { margin:0 0 4px; font-size:26px; letter-spacing:-.02em; }
+  .card p { margin:6px 0; color:var(--muted); line-height:1.5; font-size:15px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+  .chip { padding:6px 12px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; }
+  .keys { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:14px 0 20px; font-size:14px; align-items:center; }
+  kbd { display:inline-block; min-width:26px; padding:3px 7px; border-radius:6px; background:#ece6dc; border-bottom:2px solid #d3cabd; font:600 12px ui-monospace, monospace; text-align:center; }
+  .btn { appearance:none; border:0; background:var(--ink); color:#fff; font-weight:600; font-size:15px; padding:13px 20px; border-radius:12px; cursor:pointer; width:100%; }
+  .btn:hover { background:#000; }
+  .note { font-size:12px !important; margin-top:12px !important; }
+
+  #crosshair { position:fixed; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px rgba(0,0,0,.35); z-index:5; pointer-events:none; transition:transform .12s; }
+  #crosshair.active { transform:scale(2.2); background:#ffd76a; }
+  #prompt { position:fixed; left:50%; top:calc(50% + 34px); transform:translateX(-50%); background:rgba(20,18,16,.78); color:#fff; padding:7px 13px; border-radius:10px; font-size:14px; z-index:5; pointer-events:none; white-space:nowrap; }
+  #toast { position:fixed; left:50%; top:22px; transform:translateX(-50%) translateY(-10px); opacity:0; background:var(--paper); padding:12px 18px; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.2); z-index:6; pointer-events:none; transition:opacity .3s, transform .3s; max-width:min(92vw,520px); text-align:center; font-size:15px; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  #toast b { display:block; font-size:17px; margin-bottom:2px; }
+  #help { position:fixed; left:14px; bottom:14px; background:rgba(20,18,16,.6); color:#fff; padding:8px 12px; border-radius:10px; font-size:12px; z-index:5; pointer-events:none; }
+  #badge { position:fixed; right:14px; top:14px; background:rgba(251,248,243,.9); padding:6px 10px; border-radius:8px; font-size:12px; font-weight:600; z-index:5; pointer-events:none; }
+
+  #inspect { position:fixed; inset:0; z-index:15; background:radial-gradient(ellipse at center, rgba(40,36,32,.55), rgba(15,13,12,.85)); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #inspect canvas { position:absolute; inset:0; cursor:grab; touch-action:none; }
+  #inspect canvas:active { cursor:grabbing; }
+  #insTitle { position:absolute; top:26px; left:0; right:0; text-align:center; color:#fff; pointer-events:none; }
+  #insTitle small { display:block; opacity:.7; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+  #insTitle span { font-size:24px; font-weight:700; }
+  .ibtn { position:absolute; appearance:none; border:0; background:rgba(251,248,243,.95); color:var(--ink); font-weight:600; font-size:14px; padding:11px 16px; border-radius:999px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:8px; align-items:center; transition:transform .15s, background .15s; }
+  .ibtn:hover { transform:scale(1.05); }
+  .ibtn.on { background:var(--brand,#333); color:#fff; }
+  .ibtn i { font-style:normal; font-size:16px; }
+  #b-specs { left:calc(50% - 300px); top:calc(50% - 110px); }
+  #b-conseils { left:calc(50% + 150px); top:calc(50% - 110px); }
+  #b-compo { left:calc(50% - 310px); top:calc(50% + 60px); }
+  #b-recyc { left:calc(50% + 150px); top:calc(50% + 60px); }
+  #insPanel { position:absolute; left:50%; bottom:86px; transform:translateX(-50%); width:min(92vw,560px); background:var(--paper); border-radius:16px; padding:16px 20px; box-shadow:0 14px 40px rgba(0,0,0,.35); }
+  #insPanel h3 { margin:0 0 6px; font-size:16px; }
+  #insPanel p { margin:0; font-size:14px; line-height:1.55; color:#3b3732; white-space:pre-line; }
+  #insPanel .demo { margin-top:10px; font-size:11px; color:#9a938a; }
+  #insClose { position:absolute; left:50%; bottom:24px; transform:translateX(-50%); appearance:none; border:1px solid rgba(255,255,255,.4); background:transparent; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; cursor:pointer; }
+  #insHint { position:absolute; top:84px; left:0; right:0; text-align:center; color:rgba(255,255,255,.6); font-size:12px; pointer-events:none; }
+
+  #b-notes { left:calc(50% - 300px); top:calc(50% - 190px); }
+  #insHint { top:118px !important; }
+  #insPhotoEmpty { padding:12px; text-align:center; }
+  #insBadges { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  #insBadges span { font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.16); color:#fff; }
+  #insBadges span.best { background:#ffd76a; color:#3a2a10; }
+  #insPhoto { position:absolute; left:24px; top:50%; transform:translateY(-50%); width:210px; display:flex; flex-direction:column; gap:8px; }
+  #insPhotoBox { aspect-ratio:1; border-radius:14px; background:rgba(255,255,255,.08); border:1px dashed rgba(255,255,255,.3); display:grid; place-items:center; overflow:hidden; }
+  #insPhotoBox img { width:100%; height:100%; object-fit:contain; background:#fff; }
+  #insPhotoEmpty { color:rgba(255,255,255,.55); font-size:13px; }
+  .photoBtn { text-align:center; font-size:13px; font-weight:600; color:#fff; padding:9px; border-radius:10px; background:rgba(255,255,255,.14); cursor:pointer; }
+  .photoBtn input { display:none; }
+  #insLink { color:#ffd76a; font-size:13px; text-align:center; }
+  #insThumbs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+  #insThumbs button { appearance:none; padding:0; border:2px solid transparent; border-radius:8px; overflow:hidden; cursor:pointer; background:#fff; aspect-ratio:1; }
+  #insThumbs button.on { border-color:#ffd76a; }
+  #insThumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+  #insPhotoBox img { cursor:zoom-in; }
+  #lightbox { position:fixed; inset:0; z-index:30; background:rgba(10,9,8,.88); display:grid; place-items:center; cursor:zoom-out; }
+  #lightbox img { max-width:min(92vw,900px); max-height:88vh; border-radius:12px; background:#fff; }
+  #resumeHint { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); background:rgba(20,18,16,.82); color:#fff; padding:14px 22px; border-radius:14px; font-size:15px; font-weight:600; z-index:8; pointer-events:none; }
+  .settings { display:grid; gap:10px; margin:4px 0 16px; padding:14px; border-radius:12px; background:#f1ebe1; }
+  .settings h4 { margin:0; font-size:13px; }
+  .srow { display:grid; grid-template-columns:120px 1fr 44px; align-items:center; gap:10px; font-size:13px; }
+  .srow input[type=range] { width:100%; accent-color:var(--ink); }
+  .srow output { font:600 12px ui-monospace, monospace; text-align:right; }
+  .scheck { display:flex; gap:8px; align-items:center; font-size:13px; }
+  @media (max-width: 900px) {
+    #insPhoto { left:12px; top:110px; transform:none; width:110px; }
+    #insPhoto .photoBtn { font-size:11px; padding:6px; }
+    #insLink { font-size:11px; }
+  }
+  .bar { height:8px; border-radius:99px; background:#ece6dc; overflow:hidden; margin:16px 0 6px; }
+  .bar i { display:block; height:100%; width:0; background:var(--ink); transition:width .25s; }
+  .overlay .card { max-height:92vh; overflow:auto; }
+  #mapWrap { position:fixed; right:14px; top:14px; z-index:5; pointer-events:none; text-align:center; }
+  #minimap { width:160px; height:160px; border-radius:50%; display:block; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  #mapWrap span { display:inline-block; margin-top:6px; background:rgba(20,18,16,.6); color:#fff; font-size:11px; padding:3px 8px; border-radius:8px; }
+  #badge { right:auto !important; left:14px; }
+  #planList { display:grid; gap:8px; margin:14px 0 4px; }
+  #planList button { appearance:none; border:0; text-align:left; padding:12px 14px; border-radius:12px; cursor:pointer; color:#fff; font:600 15px system-ui, sans-serif; display:flex; justify-content:space-between; align-items:center; }
+  #planList button small { font-weight:500; opacity:.85; }
+  #statsBox { margin:4px 0 0; padding:12px 14px; border-radius:12px; background:#f1ebe1; font-size:13px; }
+  #statsBox summary { cursor:pointer; font-weight:600; }
+  #statsBody h5 { margin:12px 0 6px; font-size:12px; }
+  .sbar { display:grid; grid-template-columns:minmax(0,1fr) 34px; gap:8px; align-items:center; margin:3px 0; }
+  .sbar div { position:relative; height:22px; border-radius:6px; background:#e3dacb; overflow:hidden; }
+  .sbar b { position:absolute; inset:0 auto 0 0; background:var(--c,#1d1b19); opacity:.85; }
+  .sbar span { position:relative; padding:0 8px; line-height:22px; font-size:12px; color:#1d1b19; white-space:nowrap; }
+  .sbar em { font-style:normal; font:600 12px ui-monospace, monospace; text-align:right; }
+  .srowBtns { display:flex; gap:8px; margin-top:12px; }
+  .mini { appearance:none; border:1px solid #cfc5b6; background:#fff; border-radius:8px; padding:7px 10px; font-size:12px; cursor:pointer; }
+  @media (max-width: 720px) { #minimap { width:110px; height:110px; } }
+  #joy { position:fixed; left:28px; bottom:28px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.22); border:2px solid rgba(255,255,255,.5); z-index:6; pointer-events:none; }
+  #joyKnob { position:absolute; left:35px; top:35px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.85); }
+  @media (max-width: 720px), (pointer:coarse) {
+    #help { display:none; }
+    .ibtn { position:static; }
+    #insBtns { position:absolute; left:0; right:0; bottom:150px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 12px; }
+    #insPanel { bottom:210px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="loader" class="overlay">
+  <div class="card" style="max-width:420px;text-align:center">
+    <h1>La ville du Groupe Novi</h1>
+    <p id="loadLabel">Chargement du moteur 3D…</p>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p class="note" id="loadPct">0 %</p>
+  </div>
+</div>
+<script>
+  // Si le moteur 3D ne répond pas, on le dit au lieu de laisser une barre figée.
+  setTimeout(() => { if (!window.__engineReady) { document.getElementById('loadLabel').textContent = "Le moteur 3D met du temps à se charger. Vérifiez votre connexion puis rechargez la page."; } }, 20000);
+</script>
+
+<div id="start" class="overlay hidden">
+  <div class="card">
+    <h1>La ville du Groupe Novi</h1>
+    <p>Promenez-vous dans une petite ville et entrez dans les boutiques des quatre marques. Approchez-vous d'un produit pour le prendre en main.</p>
+    <div class="chips" id="chips"></div>
+    <div class="keys" id="keysDesktop">
+      <span><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Se déplacer (ou W A S D / flèches)</span>
+      <span><kbd>Souris</kbd></span><span>Regarder autour</span>
+      <span><kbd>Clic</kbd> <kbd>E</kbd></span><span>Prendre un produit, parler au vendeur</span>
+      <span><kbd>Maj</kbd></span><span>Courir</span>
+      <span><kbd>Échap</kbd></span><span>Pause / reposer le produit</span>
+    </div>
+    <div class="keys hidden" id="keysTouch">
+      <span><kbd>Joystick</kbd></span><span>Se déplacer (pouce gauche)</span>
+      <span><kbd>Glisser</kbd></span><span>Regarder (pouce droit)</span>
+      <span><kbd>Toucher</kbd></span><span>Prendre un produit</span>
+    </div>
+    <div class="settings" data-settings></div>
+    <button class="btn" id="go">Entrer dans la ville</button>
+    <p class="note">Prototype v0.4 · Les Senteurs Gourmandes avec les vraies fiches ; les autres boutiques sont en démonstration.</p>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="card" style="max-width:440px;text-align:center">
+    <h1>Pause</h1>
+    <p>Réglez vos commandes, puis reprenez la visite.</p>
+    <div class="settings" data-settings style="text-align:left"></div>
+    <details id="statsBox" style="text-align:left">
+      <summary>Statistiques de visite</summary>
+      <div id="statsBody"></div>
+      <div class="srowBtns"><button class="mini" id="statsCopy">Copier les données</button><button class="mini" id="statsReset">Réinitialiser</button></div>
+      <p class="note" id="statsNote">Enregistrées dans ce navigateur. Sur le portfolio, des compteurs anonymes sont aussi regroupés pour tous les visiteurs.</p>
+    </details>
+    <button class="btn" id="resume" style="margin-top:12px">Reprendre</button>
+  </div>
+</div>
+
+<div id="crosshair"></div>
+<div id="prompt" class="hidden"></div>
+<div id="toast"></div>
+<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · Échap : pause</div>
+<div id="badge" class="hidden">Prototype v0.4</div>
+<div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
+<div id="plan" class="overlay hidden">
+  <div class="card" style="max-width:460px">
+    <h1>Plan de la ville</h1>
+    <p>Choisissez où aller.</p>
+    <div id="planList"></div>
+    <p class="note">Touche M ou Échap pour fermer.</p>
+  </div>
+</div>
+<div id="resumeHint" class="hidden">Cliquez pour reprendre la visite</div>
+<div id="lightbox" class="hidden"><img id="lightImg" alt=""></div>
+<div id="joy" class="hidden"><div id="joyKnob"></div></div>
+
+<div id="inspect" class="hidden">
+  <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insBadges"></div></div>
+  <div id="insHint">Glissez pour faire tourner · Molette pour zoomer</div>
+  <aside id="insPhoto">
+    <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
+    <div id="insThumbs"></div>
+    <label class="photoBtn" id="insUpload">Déposer la photo<input type="file" id="insFile" accept="image/*"></label>
+    <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche sur le site ↗</a>
+  </aside>
+  <div id="insBtns">
+    <button class="ibtn" id="b-notes" data-k="notes"><i>🌸</i>Notes olfactives</button>
+    <button class="ibtn" id="b-specs" data-k="specs"><i>📋</i>Spécifications</button>
+    <button class="ibtn" id="b-conseils" data-k="conseils"><i>💡</i>Conseils</button>
+    <button class="ibtn" id="b-compo" data-k="composition"><i>🧪</i>Composition</button>
+    <button class="ibtn" id="b-recyc" data-k="recyclage"><i>♻️</i>Recyclage</button>
+  </div>
+  <div id="insPanel" class="hidden"><h3 id="insPTitle"></h3><p id="insPText"></p><div class="demo" id="insDemo"></div></div>
+  <button id="insClose">Reposer le produit (Échap)</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+window.__engineReady = true;
+
+/* ---------- Écran de chargement : progression réelle ---------- */
+const loadState = { engine:1, build:0, tex:0, texTotal:0, compile:0 };
+function setLoad(label) {
+  if (label) document.getElementById('loadLabel').textContent = label;
+  const texPart = loadState.texTotal ? loadState.tex / loadState.texTotal : loadState.build;
+  const pct = Math.round(25 * loadState.engine + 30 * loadState.build + 35 * texPart + 10 * loadState.compile);
+  document.getElementById('loadBar').style.width = pct + '%';
+  document.getElementById('loadPct').textContent = pct + ' %';
+}
+setLoad('Moteur 3D chargé. Construction de la ville…');
+function texDone() { loadState.tex++; setLoad(`Textures des produits : ${loadState.tex} / ${loadState.texTotal}`); }
+
+/* =========================================================
+   DONNÉES — à remplacer par les vraies fiches (JSON / CMS)
+   ========================================================= */
+const BRANDS = [
+  { id:'senteurs', name:'Les Senteurs Gourmandes', tagline:'Parfums gourmands', primary:'#a85d3a', accent:'#f6e7d6', floor:'#e6d3bd', pos:[0,-20], rot:0,
+    greet:"Bienvenue ! Nos trois meilleures ventes sont à l'honneur : Vanille Patchouli, Vanille Monoï et Vanille Noire.",
+    // Fiches réelles (source : lessenteursgourmandes.fr, consulté le 11/12/2026)
+    products:[
+      { name:'Vanille Patchouli', type:'lsg', color:'#e9c49b', label:'img/label-patchouli.jpg', real:true,
+        images:['img/patchouli-pack.webp','img/patchouli-1.webp','img/patchouli-2.webp'],
+        url:'https://lessenteursgourmandes.fr/produit/vanille-patchouli/',
+        imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-PATCHOULI-100ML-1000x1000.webp',
+        badges:['Meilleure vente','Fabriqué en France','Ingrédients naturels'],
+        info:{
+          specs:"Eau de parfum boisée et gourmande\nFormats : 30 ml et 100 ml\nPrix : 39,00 € (100 ml)\nAvis clients : 5,00/5 (8 avis)\nFabriqué en France, macération de 21 jours",
+          notes:"Tête : orange, bergamote\nCœur : anis, miel\nFond : bois de santal, patchouli\n\nUn départ frais d'agrumes, un cœur doux et épicé, puis un fond boisé et chaud.",
+          conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas s'exposer au soleil après application. Tenir hors de portée des enfants. Inflammable.",
+          composition:"Base : alcool, parfum, eau.\nEnviron 85 % d'ingrédients d'origine naturelle (100 ml, norme ISO 16128).\nLa liste INCI diffère selon le format : se référer à l'emballage.\nNon testé sur les animaux, sans ingrédient d'origine animale.",
+          recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
+      { name:'Vanille Monoï', type:'lsg', color:'#dce8ee', label:'img/label-monoi.jpg', real:true,
+        images:['img/monoi-pack.webp','img/monoi-1.webp','img/monoi-2.webp'],
+        url:'https://lessenteursgourmandes.fr/produit/vanille-monoi/',
+        imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/74-1000x1000.png',
+        badges:['Meilleure vente','Fabriqué en France','Ingrédients naturels'],
+        info:{
+          specs:"Eau de parfum solaire et florale\nFormats : 15 ml et 100 ml\nPrix : 39,00 € (100 ml)\nAvis clients : 5,00/5 (18 avis)\nFabriqué en France",
+          notes:"Tête : bergamote, petit grain\nCœur : ylang-ylang, notes solaires (avec jasmin et rose)\nFond : musc, vanille\n\nUne fragrance d'été : agrumes frais, cœur fleuri, fond doux de musc et de vanille.",
+          conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas avaler, éviter le soleil après application. Inflammable : tenir éloigné des flammes et de la chaleur.",
+          composition:"Alcool (d'origine blé), eau, parfum.\nAllergènes listés : linalol, limonène, coumarine, vanilline…\nEnviron 90 % d'ingrédients d'origine naturelle (norme ISO 16128).\nNon testé sur les animaux, sans ingrédient d'origine animale.",
+          recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
+      { name:'Vanille Noire', type:'lsg', color:'#dfa83c', label:'img/label-noire.jpg', real:true,
+        images:['img/noire-pack.webp','img/noire-1.webp','img/noire-2.webp'],
+        url:'https://lessenteursgourmandes.fr/produit/vanille-noire/',
+        imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-NOIRE-100ML-1000x1000.webp',
+        badges:['Fabriqué en France','Ingrédients naturels'],
+        info:{
+          specs:"Eau de parfum gourmande et épicée\nFormats : 15 ml, 30 ml et 100 ml\nPrix : 39,00 € (100 ml)\nAvis clients : 4,83/5 (6 avis)\nFabriqué en France, macération de 21 jours puis refroidissement et filtration",
+          notes:"Tête : bergamote, baies roses\nCœur : muguet, ylang-ylang\nFond : bois de cèdre, vanille\n\nUne ouverture fraîche et poivrée, un cœur floral, puis un fond chaud et boisé.",
+          conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas avaler, éviter le soleil après application. Inflammable.",
+          composition:"Alcool, parfum, eau, puis les composants aromatiques (limonène, vanilline, linalol, coumarine, huile de patchouli, d'ylang-ylang…) et des colorants.\nEnviron 88 % d'ingrédients d'origine naturelle (norme ISO 16128).\nNon testé sur les animaux, sans ingrédient d'origine animale.",
+          recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
+    ]},
+  { id:'physiomince', name:'Physiomince', tagline:'Minceur & nutrition', primary:'#3f8f46', accent:'#e9f4e6', floor:'#d9e8d3', pos:[20,0], rot:-Math.PI/2,
+    greet:"Bonjour ! Besoin d'un conseil minceur ou nutrition ? Les produits sont présentés par gamme.",
+    products:[
+      { name:'Boisson protéinée chocolat', type:'shaker', color:'#5b3a29' },
+      { name:'Repas minceur vanille', type:'shaker', color:'#e7d39f' },
+      { name:'Gélules draineur', type:'pillbox', color:'#7cb342' },
+      { name:'Barre protéinée', type:'bar', color:'#8d5b3e' },
+      { name:'Infusion minceur', type:'teabox', color:'#9ccc65' },
+      { name:'Complément brûleur', type:'pillbox', color:'#f08a3c' },
+    ]},
+  { id:'juice', name:'Juice Beauty', tagline:'Maquillage', primary:'#c2456f', accent:'#fbe6ee', floor:'#f0d9e1', pos:[0,20], rot:Math.PI,
+    greet:"Bienvenue ! Rouges à lèvres, fards, teint… essayez tout ce qui vous plaît.",
+    products:[
+      { name:'Rouge à lèvres Framboise', type:'lipstick', color:'#b81d55' },
+      { name:'Rouge à lèvres Nude', type:'lipstick', color:'#c18a78' },
+      { name:'Palette fards à paupières', type:'palette', colors:['#d9b8a0','#a8735a','#6b4a3a','#e6c9c0','#8f5f6f','#3a2a2a'] },
+      { name:'Fond de teint fluide', type:'pump', color:'#d8a886' },
+      { name:'Mascara', type:'mascara', color:'#151515' },
+      { name:'Sérum éclat', type:'dropper', color:'#e9a93a' },
+    ]},
+  { id:'pureeden', name:'Pure Eden', tagline:'Soins bio français', primary:'#6f8f5e', accent:'#f2efe4', floor:'#e3dfcf', pos:[-20,0], rot:Math.PI/2,
+    greet:"Bonjour ! Ici, des soins bio fabriqués en France : hydratation, anti-âge, nettoyage.",
+    products:[
+      { name:'Crème hydratante', type:'jar', color:'#ffffff', lid:'#6f8f5e' },
+      { name:'Crème anti-rides', type:'jar', color:'#fbf6ec', lid:'#b8955a' },
+      { name:'Sérum anti-âge', type:'dropper', color:'#a8743a' },
+      { name:'Gel nettoyant', type:'tube', color:'#e4eedc' },
+      { name:'Crème mains', type:'tube', color:'#f4ead8' },
+      { name:'Lait démaquillant', type:'pump', color:'#f7f3ea' },
+    ]},
+];
+
+const TYPE_INFO = {
+  bottle:   { specs:"Eau de parfum\nFlacon en verre avec vaporisateur\nContenance : à préciser (ex. 50 ml)",
+              conseils:"Vaporiser à 15 cm de la peau, sur les points de pulsation (poignets, cou).\nNe pas frotter : cela casse les notes de tête.\nConserver à l'abri de la lumière et de la chaleur.",
+              composition:"Alcool, parfum (fragrance), eau.\nLa liste INCI complète et les allergènes sont à reprendre depuis la fiche produit.",
+              recyclage:"Flacon en verre : bac de tri du verre une fois vide.\nCapot et pompe : à séparer et à trier selon les consignes de votre commune.\nÉtui carton : bac de tri papier/carton." },
+  shaker:   { specs:"Préparation en poudre\nPot avec cuillère doseuse\nNombre de portions : à préciser",
+              conseils:"Mélanger une dose avec de l'eau ou du lait écrémé dans un shaker.\nÀ intégrer dans une alimentation variée et équilibrée et un mode de vie sain.",
+              composition:"Protéines, fibres, vitamines et minéraux.\nTableau nutritionnel et liste d'ingrédients à reprendre depuis la fiche produit.",
+              recyclage:"Pot plastique et couvercle : bac de tri des emballages.\nOpercule : selon les consignes locales." },
+  pillbox:  { specs:"Complément alimentaire\nPilulier de gélules\nCure : à préciser",
+              conseils:"Respecter la dose journalière indiquée.\nNe se substitue pas à une alimentation variée et équilibrée.\nTenir hors de portée des enfants.",
+              composition:"Extraits de plantes, enveloppe de la gélule.\nComposition détaillée à reprendre depuis la fiche produit.",
+              recyclage:"Pilulier et bouchon : bac de tri des emballages.\nNotice : bac papier." },
+  bar:      { specs:"Barre protéinée\nPortion individuelle emballée",
+              conseils:"En collation ou en remplacement d'une collation sucrée.\nÀ associer à une hydratation suffisante.",
+              composition:"Protéines de lait, fibres, enrobage.\nIngrédients et allergènes à reprendre depuis la fiche produit.",
+              recyclage:"Emballage souple : bac de tri des emballages si votre commune l'accepte, sinon ordures ménagères." },
+  teabox:   { specs:"Infusion\nBoîte de sachets",
+              conseils:"Infuser un sachet 5 minutes dans une eau frémissante.\nÀ boire de préférence après les repas.",
+              composition:"Mélange de plantes.\nComposition détaillée à reprendre depuis la fiche produit.",
+              recyclage:"Boîte carton : bac papier/carton.\nSachets usagés : compost si non plastifiés." },
+  lipstick: { specs:"Rouge à lèvres\nTube rétractable\nFini : à préciser (mat, satiné…)",
+              conseils:"Appliquer en partant du centre des lèvres vers les commissures.\nPour une meilleure tenue : tamponner avec un mouchoir et repasser une couche.",
+              composition:"Cires, huiles végétales, pigments.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Tube vide : selon le matériau (métal ou plastique), bac de tri des emballages.\nÉtui carton : bac papier/carton." },
+  palette:  { specs:"Palette de fards à paupières\n6 teintes\nBoîtier avec miroir",
+              conseils:"Teinte claire sur toute la paupière, teinte moyenne dans le creux, teinte foncée au ras des cils.\nEstomper avec un pinceau propre.",
+              composition:"Minéraux, pigments, liants.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Boîtier : séparer le miroir si possible, puis bac de tri selon le matériau.\nÉtui carton : bac papier/carton." },
+  pump:     { specs:"Flacon pompe\nContenance : à préciser",
+              conseils:"Une à deux pressions suffisent.\nAppliquer du centre du visage vers l'extérieur, au doigt ou au pinceau.",
+              composition:"Eau, huiles végétales, actifs.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Flacon : bac de tri des emballages.\nPompe : à retirer, elle contient souvent un ressort en métal (ordures ménagères ou point de collecte)." },
+  mascara:  { specs:"Mascara\nBrosse calibrée",
+              conseils:"Placer la brosse à la racine des cils et remonter en zigzag.\nRemplacer tous les 3 mois après ouverture.",
+              composition:"Cires, pigments, polymères.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Tube et brosse : point de collecte cosmétiques en magasin si disponible, sinon ordures ménagères." },
+  dropper:  { specs:"Sérum\nFlacon verre avec pipette\nContenance : à préciser",
+              conseils:"Quelques gouttes matin et/ou soir sur peau propre, avant la crème.\nMasser du bout des doigts jusqu'à pénétration.",
+              composition:"Actifs concentrés, huiles ou base aqueuse.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Flacon en verre : bac à verre.\nPipette : à séparer, ordures ménagères ou bac de tri selon le matériau." },
+  jar:      { specs:"Crème\nPot avec couvercle\nContenance : à préciser",
+              conseils:"Prélever une noisette avec une spatule propre.\nAppliquer sur visage et cou par petits mouvements circulaires, matin et soir.",
+              composition:"Eau florale, huiles végétales, actifs bio.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Pot (verre ou plastique) : bac de tri correspondant.\nCouvercle : bac de tri des emballages.\nÉtui carton : bac papier/carton." },
+  tube:     { specs:"Tube souple\nContenance : à préciser",
+              conseils:"Appliquer sur peau humide puis rincer (nettoyant), ou masser jusqu'à pénétration (soin).",
+              composition:"Base lavante douce ou émulsion, extraits végétaux.\nListe INCI à reprendre depuis la fiche produit.",
+              recyclage:"Tube vidé et bouchon : bac de tri des emballages." },
+};
+const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage' };
+
+/* =========================================================
+   RENDU
+   ========================================================= */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .95;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false; // ombres figées : calculées une seule fois
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfdcec');
+scene.fog = new THREE.Fog('#bfdcec', 45, 110);
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.05, 200);
+camera.rotation.order = 'YXZ';
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.environment = envTex;   // reflets sur le verre, le métal, le bois verni
+
+scene.add(new THREE.HemisphereLight('#eaf4ff', '#8a7a62', .7));
+const sun = new THREE.DirectionalLight('#fff3e0', 2.0);
+sun.position.set(18, 30, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-38, right:38, top:38, bottom:-38, near:1, far:90 });
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+const matCache = new Map();
+function mat(color, o = {}) {
+  const k = color + JSON.stringify(o);
+  if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color, roughness:0.6, metalness:0, envMapIntensity:(o.metalness || 0) > .3 ? 1 : .3, ...o }));
+  return matCache.get(k);
+}
+const geoCache = new Map();
+function geo(kind, ...a) {
+  const k = kind + a.join(',');
+  if (!geoCache.has(k)) {
+    const G = { box:THREE.BoxGeometry, cyl:THREE.CylinderGeometry, sph:THREE.SphereGeometry, cone:THREE.ConeGeometry, cap:THREE.CapsuleGeometry, plane:THREE.PlaneGeometry }[kind];
+    geoCache.set(k, new G(...a));
+  }
+  return geoCache.get(k);
+}
+function mesh(g, m, x=0, y=0, z=0, parent) {
+  const o = new THREE.Mesh(g, m); o.position.set(x, y, z);
+  if (parent) parent.add(o);
+  return o;
+}
+function textTexture(text, { w=1024, h=256, bg='#fff', fg='#000', font='700 120px system-ui, sans-serif', sub=null } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h);
+  x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = font;
+  let size = parseInt(font.match(/(\d+)px/)[1]);
+  while (x.measureText(text).width > w * 0.9 && size > 20) { size -= 4; x.font = font.replace(/\d+px/, size + 'px'); }
+  x.fillText(text, w/2, sub ? h*0.42 : h/2);
+  if (sub) { x.font = `500 ${Math.round(h*0.16)}px system-ui, sans-serif`; x.globalAlpha = .8; x.fillText(sub, w/2, h*0.78); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+
+/* =========================================================
+   PRODUITS — modèles procéduraux en attendant les vrais GLB
+   ========================================================= */
+const GOLD = () => mat('#c9a45c', { metalness:0.8, roughness:0.3 });
+const GLASS = () => mat('#ffffff', { transparent:true, opacity:0.28, roughness:0.04, metalness:0.1, envMapIntensity:1.6, depthWrite:false });
+let physGlassMat;
+function PHYS_GLASS() {
+  return physGlassMat || (physGlassMat = new THREE.MeshPhysicalMaterial({
+    color:'#ffffff', transmission:1, thickness:.08, ior:1.45, roughness:0, metalness:0,
+    clearcoat:.4, clearcoatRoughness:.05, envMapIntensity:.7, specularIntensity:.8, transparent:true }));
+}
+
+const texLoader = new THREE.TextureLoader();
+const labelMats = new Map();
+function labelMat(url) {
+  if (!labelMats.has(url)) {
+    loadState.texTotal++;
+    const t = texLoader.load(url, texDone, undefined, texDone); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    labelMats.set(url, new THREE.MeshStandardMaterial({ map:t, roughness:.55 }));
+  }
+  return labelMats.get(url);
+}
+
+function buildProduct(p, brand, hq = false) {
+  const glass = hq ? PHYS_GLASS() : GLASS();
+  const g = new THREE.Group();
+  const P = brand.primary, A = brand.accent;
+  switch (p.type) {
+    case 'lsg': { // flacon Les Senteurs Gourmandes, d'après les packshots
+      const k = 1.3, R = .03*k, BH = .08*k;
+      mesh(geo('cyl', R, R, BH, hq ? 64 : 40), glass, 0, BH/2, 0, g);                          // verre
+      mesh(geo('cyl', R*.97, R*.97, .012*k, 40), hq ? PHYS_GLASS() : mat('#ffffff', { transparent:true, opacity:.55, roughness:.05 }), 0, .006*k, 0, g); // fond épais
+      mesh(geo('cyl', R*.9, R*.9, .06*k, 40), hq ? mat(p.color, { roughness:.12 }) : mat(p.color, { roughness:.15, transparent:true, opacity:.88 }), 0, .043*k, 0, g); // jus
+      mesh(geo('cyl', .006*k, .006*k, .07*k, 10), mat('#ffffff', { transparent:true, opacity:.5 }), 0, .045*k, 0, g);               // tube
+      mesh(geo('cyl', .012*k, .012*k, .006*k, 24), mat('#d8d8d8', { metalness:.8, roughness:.25 }), 0, BH + .003*k, 0, g);           // col
+      mesh(geo('cyl', .0165*k, .0165*k, .042*k, 32), mat('#4b3427', { roughness:.75 }), 0, BH + .006*k + .021*k, 0, g);              // bouchon bois
+      const LH = .046*k, LW = LH * 256/333, th = LW / (R*1.01);
+      mesh(geo('cyl', R*1.01, R*1.01, LH, 24, 1, true, -th/2, th), labelMat(p.label), 0, .047*k, 0, g);                            // étiquette
+      break; }
+    case 'bottle':
+      mesh(geo('box', .11, .14, .055), glass, 0, .07, 0, g);
+      mesh(geo('box', .096, .115, .043), mat(p.color, { roughness:.25 }), 0, .062, 0, g);
+      mesh(geo('cyl', .012, .012, .02, 12), GOLD(), 0, .15, 0, g);
+      mesh(geo('cyl', .028, .028, .045, 24), mat(P, { roughness:.35, metalness:.2 }), 0, .182, 0, g);
+      mesh(geo('plane', .065, .035), mat(A), 0, .07, .0281, g);
+      break;
+    case 'shaker':
+      mesh(geo('cyl', .085, .085, .2, 28), mat('#fafafa', { roughness:.4 }), 0, .1, 0, g);
+      mesh(geo('cyl', .0865, .0865, .1, 28, 1, true), mat(p.color), 0, .1, 0, g);
+      mesh(geo('cyl', .09, .09, .03, 28), mat(P), 0, .215, 0, g);
+      break;
+    case 'pillbox':
+      mesh(geo('cyl', .035, .035, .08, 20), mat('#ffffff', { roughness:.35 }), 0, .04, 0, g);
+      mesh(geo('cyl', .0355, .0355, .045, 20, 1, true), mat(p.color), 0, .04, 0, g);
+      mesh(geo('cyl', .037, .037, .022, 20), mat(P), 0, .091, 0, g);
+      break;
+    case 'bar':
+      mesh(geo('box', .15, .028, .045), mat(p.color, { roughness:.3, metalness:.2 }), 0, .014, 0, g);
+      mesh(geo('box', .06, .029, .046), mat(P), 0, .014, 0, g);
+      break;
+    case 'teabox':
+      mesh(geo('box', .09, .13, .06), mat(A), 0, .065, 0, g);
+      mesh(geo('box', .091, .05, .061), mat(p.color), 0, .085, 0, g);
+      break;
+    case 'lipstick':
+      mesh(geo('cyl', .014, .014, .05, 20), GOLD(), 0, .025, 0, g);
+      mesh(geo('cyl', .011, .011, .03, 20), mat(P, { metalness:.4, roughness:.3 }), 0, .065, 0, g);
+      mesh(geo('cyl', .009, .009, .022, 16), mat(p.color, { roughness:.35 }), 0, .09, 0, g);
+      mesh(geo('cone', .009, .012, 16), mat(p.color, { roughness:.35 }), 0, .107, 0, g);
+      break;
+    case 'palette':
+      mesh(geo('box', .17, .018, .11), mat('#1f1f1f', { roughness:.3, metalness:.3 }), 0, .009, 0, g);
+      p.colors.forEach((c, i) => mesh(geo('cyl', .018, .018, .006, 20), mat(c, { roughness:.8 }), -.05 + (i%3)*.05, .019, -.025 + Math.floor(i/3)*.05, g));
+      mesh(geo('box', .17, .11, .006), mat(P, { roughness:.3 }), 0, .07, -.058, g);
+      break;
+    case 'pump':
+      mesh(geo('cyl', .03, .034, .11, 24), mat(p.color, { roughness:.3 }), 0, .055, 0, g);
+      mesh(geo('cyl', .036, .036, .04, 24, 1, true), mat(P), 0, .06, 0, g);
+      mesh(geo('cyl', .012, .012, .03, 12), mat('#eeeeee', { metalness:.5, roughness:.3 }), 0, .125, 0, g);
+      mesh(geo('box', .03, .012, .016), mat('#eeeeee', { metalness:.5, roughness:.3 }), .008, .145, 0, g);
+      break;
+    case 'mascara':
+      mesh(geo('cyl', .012, .012, .1, 18), mat(P, { roughness:.3, metalness:.3 }), 0, .05, 0, g);
+      mesh(geo('cyl', .013, .013, .065, 18), mat(p.color, { roughness:.2, metalness:.4 }), 0, .132, 0, g);
+      break;
+    case 'dropper':
+      mesh(geo('cyl', .028, .028, .085, 24), mat(p.color, { transparent:true, opacity:.8, roughness:.1 }), 0, .0425, 0, g);
+      mesh(geo('plane', .045, .04), mat(A), 0, .045, .0285, g);
+      mesh(geo('cyl', .016, .02, .02, 18), mat('#1b1b1b', { roughness:.4 }), 0, .095, 0, g);
+      mesh(geo('cyl', .011, .013, .035, 16), mat('#2a2a2a', { roughness:.7 }), 0, .122, 0, g);
+      mesh(geo('sph', .012, 16, 12), mat('#2a2a2a', { roughness:.7 }), 0, .14, 0, g);
+      break;
+    case 'jar':
+      mesh(geo('cyl', .055, .055, .06, 28), mat(p.color, { roughness:.25 }), 0, .03, 0, g);
+      mesh(geo('cyl', .0555, .0555, .03, 28, 1, true), mat(A), 0, .03, 0, g);
+      mesh(geo('cyl', .058, .058, .025, 28), mat(p.lid, { roughness:.3, metalness:.3 }), 0, .072, 0, g);
+      break;
+    case 'tube': {
+      const t = mesh(geo('cyl', .024, .03, .15, 20), mat(p.color, { roughness:.35 }), 0, .093, 0, g);
+      t.scale.set(1.35, 1, .55);
+      mesh(geo('box', .07, .012, .018), mat(p.color, { roughness:.35 }), 0, .171, 0, g);
+      mesh(geo('cyl', .02, .02, .02, 16), mat(P), 0, .01, 0, g);
+      break; }
+  }
+  return g;
+}
+
+/* ---------- Éclairage précalculé : ombres de contact ---------- */
+function gradTex(radial) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const gr = radial ? x.createRadialGradient(64, 64, 4, 64, 64, 64) : x.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(radial ? .45 : .35, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const blobTex = gradTex(true), wallTex = gradTex(false);
+const blobMats = new Map();
+function shadowMat(tex, op) {
+  const k = tex.uuid + op;
+  if (!blobMats.has(k)) blobMats.set(k, new THREE.MeshBasicMaterial({ map:tex, color:'#000', transparent:true, opacity:op, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2 }));
+  return blobMats.get(k);
+}
+function blob(parent, x, z, w, d, rot = 0, op = .45, y = .02) {
+  const o = mesh(geo('plane', w, d), shadowMat(blobTex, op), x, y, z, parent);
+  o.rotation.set(-Math.PI/2, rot, 0, 'YXZ'); // à plat, puis tourné autour de la verticale
+  return o;
+}
+function wallAO(parent, x, z, len, rotY, op = .28) {
+  const g = new THREE.Group(); g.position.set(x, .108, z); g.rotation.y = rotY; parent.add(g);
+  const o = mesh(geo('plane', len, .9), shadowMat(wallTex, op), 0, 0, .45, g); o.rotation.x = -Math.PI/2;
+}
+
+/* =========================================================
+   VILLE
+   ========================================================= */
+const colliders = [], occluders = [], interactables = [], spinning = [], shopZones = [];
+
+const ground = mesh(geo('plane', 160, 160), mat('#9cc27a', { roughness:1 }));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+const plaza = mesh(geo('plane', 34, 34), mat('#e2d9c8', { roughness:.95 }));
+plaza.rotation.x = -Math.PI/2; plaza.position.y = .01; plaza.receiveShadow = true; scene.add(plaza);
+
+{ // fontaine
+  const f = new THREE.Group();
+  const basin = mesh(geo('cyl', 2.4, 2.6, .6, 40), mat('#cfc6b6'), 0, .3, 0, f);
+  basin.castShadow = basin.receiveShadow = true;
+  mesh(geo('cyl', 2.15, 2.15, .05, 40), mat('#6fb6d6', { roughness:.1, metalness:.1 }), 0, .55, 0, f);
+  const col = mesh(geo('cyl', .25, .35, 1.6, 20), mat('#cfc6b6'), 0, 1.1, 0, f); col.castShadow = true;
+  mesh(geo('cyl', .9, .6, .25, 30), mat('#cfc6b6'), 0, 1.9, 0, f);
+  mesh(geo('cyl', .75, .75, .04, 30), mat('#6fb6d6', { roughness:.1 }), 0, 2.02, 0, f);
+  scene.add(f); colliders.push(basin);
+  blob(scene, 0, 0, 7, 7, 0, .3);
+}
+function tree(x, z, s) {
+  const t = new THREE.Group(); t.position.set(x, 0, z);
+  const trunk = mesh(geo('cyl', .15, .22, 1.6, 10), mat('#7a5a3c'), 0, .8, 0, t); trunk.castShadow = true;
+  const crown = mesh(geo('sph', 1.3, 14, 10), mat('#5f9a4a', { roughness:.9 }), 0, 2.4, 0, t); crown.scale.setScalar(s); crown.castShadow = true;
+  scene.add(t); colliders.push(trunk);
+  blob(scene, x, z, 3.2*s, 3.2*s, 0, .32);
+}
+[[-11,-11],[11,-11],[-11,11],[11,11],[-26,-26],[26,-26],[-26,26],[26,26],[-30,-8],[30,8],[8,-32],[-8,32],[-34,14],[34,-14]].forEach(([x,z], i) => tree(x, z, .9 + (i % 4) * .12));
+function lamp(x, z) {
+  const l = new THREE.Group(); l.position.set(x, 0, z);
+  const pole = mesh(geo('cyl', .06, .08, 3.4, 8), mat('#2d2d2d', { metalness:.6, roughness:.4 }), 0, 1.7, 0, l); pole.castShadow = true;
+  mesh(geo('sph', .22, 14, 10), mat('#fff6d8', { emissive:'#ffe7a8', emissiveIntensity:.8 }), 0, 3.5, 0, l);
+  scene.add(l); colliders.push(pole);
+  blob(scene, x, z, .7, .7, 0, .35);
+}
+[[-6,-9],[6,-9],[-6,9],[6,9],[-9,6],[9,-6],[-9,-6],[9,6]].forEach(([x,z]) => lamp(x,z));
+function bench(x, z, r) {
+  const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = r;
+  const seat = mesh(geo('box', 1.8, .08, .5), mat('#9a6b44'), 0, .45, 0, b); seat.castShadow = true;
+  mesh(geo('box', 1.8, .4, .06), mat('#9a6b44'), 0, .7, -.22, b);
+  [-.75,.75].forEach(px => mesh(geo('box', .08, .45, .45), mat('#2d2d2d'), px, .22, 0, b));
+  scene.add(b); colliders.push(seat);
+  blob(scene, x, z, 2.3, 1.0, r, .35);
+}
+bench(-4.5, 0, Math.PI/2); bench(4.5, 0, -Math.PI/2); bench(0, 4.5, Math.PI); bench(0, -4.5, 0);
+
+/* ---------- Boutique ---------- */
+const W = 14, D = 12, H = 5, DOOR = 3;
+
+function shelfUnit(parent, x, z, rot) {
+  const u = new THREE.Group(); u.position.set(x, 0, z); u.rotation.y = rot;
+  const wood = mat('#f4f1ea', { roughness:.7 }), side = mat('#d9cfc0');
+  mesh(geo('box', 2.6, 2.2, .05), side, 0, 1.1, -.2, u);
+  [-1.3, 1.3].forEach(px => mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u));
+  [.12, .78, 1.42, 2.06].forEach(y => { const pl = mesh(geo('box', 2.6, .04, .45), wood, 0, y, 0, u); pl.receiveShadow = true; });
+  parent.add(u); colliders.push(u);
+  blob(parent, x, z, 3.1, 1.0, rot, .5, .107);
+  return { group:u, slots:[.8, 1.44].flatMap(y => [-.85, 0, .85].map(sx => new THREE.Vector3(sx, y, .02))) };
+}
+
+function npc(parent, x, z, brand) {
+  const n = new THREE.Group(); n.position.set(x, 0, z);
+  const body = mesh(geo('cap', .28, .8, 6, 14), mat(brand.primary), 0, .95, 0, n); body.castShadow = true;
+  mesh(geo('box', .5, .55, .05), mat('#ffffff'), 0, 1.0, .27, n);
+  mesh(geo('sph', .22, 20, 16), mat('#e8c3a4'), 0, 1.72, 0, n);
+  mesh(geo('sph', .225, 20, 16, 0, Math.PI*2, 0, Math.PI/2), mat('#4a3426'), 0, 1.76, -.02, n);
+  [-.07, .07].forEach(ex => mesh(geo('sph', .025, 8, 8), mat('#222'), ex, 1.74, .2, n));
+  blob(parent, x, z, .9, .9, 0, .45, .107);
+  n.userData = { kind:'npc', brand };
+  parent.add(n); interactables.push(n);
+}
+
+function makeShop(brand) {
+  const s = new THREE.Group();
+  s.position.set(brand.pos[0], 0, brand.pos[1]);
+  s.rotation.y = brand.rot;
+  scene.add(s);
+
+  const wallM = mat(brand.accent, { roughness:.85 });
+  const facadeM = mat(brand.primary, { roughness:.7 });
+  const addWall = (w, h, d, x, y, z, m = wallM) => {
+    const o = mesh(geo('box', w, h, d), m, x, y, z, s);
+    o.castShadow = o.receiveShadow = true; colliders.push(o); occluders.push(o); return o;
+  };
+  // allée devant la porte
+  const path = mesh(geo('plane', 4, 6), mat('#d6ccb8', { roughness:.95 }), 0, .015, D/2 + 3, s); path.rotation.x = -Math.PI/2; path.receiveShadow = true;
+  const floor = mesh(geo('box', W, .1, D), mat(brand.floor, { roughness:.6 }), 0, .05, 0, s); floor.receiveShadow = true;
+  blob(s, 0, 0, W + 3, D + 3, 0, .22, .012);                // assise du bâtiment sur la place
+  wallAO(s, 0, -D/2 + .15, W - .3, 0); wallAO(s, -W/2 + .15, 0, D - .3, Math.PI/2);
+  wallAO(s, W/2 - .15, 0, D - .3, -Math.PI/2); wallAO(s, 0, D/2 - .15, W - .3, Math.PI, .2);
+  addWall(W, H, .3, 0, H/2, -D/2);
+  addWall(.3, H, D, -W/2, H/2, 0);
+  addWall(.3, H, D, W/2, H/2, 0);
+  const seg = (W - DOOR) / 2;
+  addWall(seg, H, .3, -(DOOR/2 + seg/2), H/2, D/2, facadeM);
+  addWall(seg, H, .3,  (DOOR/2 + seg/2), H/2, D/2, facadeM);
+  occluders.push(mesh(geo('box', DOOR, H - 3.1, .3), facadeM, 0, 3.1 + (H-3.1)/2, D/2, s));
+  const roof = mesh(geo('box', W + .6, .3, D + .6), mat('#5b5550', { roughness:.9 }), 0, H + .15, 0, s); roof.castShadow = true; occluders.push(roof);
+  const ceil = mesh(geo('plane', W, D), mat('#ffffff', { roughness:1 }), 0, H - .01, 0, s); ceil.rotation.x = Math.PI/2;
+  // fronton + enseigne
+  const parapet = mesh(geo('box', W + .6, 1.7, .4), facadeM, 0, H + 1.0, D/2 + .05, s); parapet.castShadow = true;
+  mesh(geo('plane', W - 1.5, 1.35), new THREE.MeshStandardMaterial({ map:textTexture(brand.name, { bg:brand.accent, fg:brand.primary, sub:brand.tagline, w:1536, h:200, font:'700 110px Georgia, serif' }), roughness:.6 }), 0, H + 1.0, D/2 + .26, s);
+  // vitrines
+  const winTex = textTexture(brand.tagline, { w:512, h:256, bg:'#2c3a44', fg:'#ffffffcc', font:'600 54px system-ui, sans-serif' });
+  [-1, 1].forEach(side => {
+    const x = side * (DOOR/2 + seg/2);
+    mesh(geo('box', 3.8, 2.3, .08), mat('#3a3a3a', { metalness:.5, roughness:.4 }), x, 1.9, D/2 + .16, s);
+    mesh(geo('plane', 3.5, 2.0), new THREE.MeshStandardMaterial({ map:winTex, roughness:.15, metalness:.3, emissive:'#ffffff', emissiveMap:winTex, emissiveIntensity:.25 }), x, 1.9, D/2 + .205, s);
+  });
+  const aw = mesh(geo('box', 4.2, .1, 1.5), facadeM, 0, 3.55, D/2 + .8, s); aw.rotation.x = .28; aw.castShadow = true;
+  const rug = mesh(geo('plane', 2.4, 1.2), mat('#3b3631'), 0, .02, D/2 + .9, s); rug.rotation.x = -Math.PI/2;
+  // lumières intérieures
+  [[-3, 0], [3, -1.5]].forEach(([lx, lz]) => {
+    const pl = new THREE.PointLight('#fff1dc', 22, 16, 1.6); pl.position.set(lx, H - .6, lz); s.add(pl);
+    mesh(geo('cyl', .35, .35, .06, 20), mat('#ffffff', { emissive:'#fff3dc', emissiveIntensity:1.5 }), lx, H - .05, lz, s);
+  });
+  mesh(geo('plane', 3.6, 1.6), new THREE.MeshStandardMaterial({ map:textTexture(brand.name, { bg:brand.primary, fg:'#ffffff', sub:'Bienvenue', w:1024, h:460, font:'700 110px Georgia, serif' }) }), -4, 2.9, -D/2 + .16, s);
+  // comptoir + conseiller
+  const counter = mesh(geo('box', 3.2, 1.05, .9), mat('#ffffff', { roughness:.5 }), -4, .525, -2.6, s); counter.castShadow = true; colliders.push(counter);
+  blob(s, -4, -2.6, 3.9, 1.6, 0, .5, .107);
+  mesh(geo('box', 3.35, .06, 1.0), facadeM, -4, 1.08, -2.6, s);
+  npc(s, -4, -3.8, brand);
+  // étagères
+  const units = [
+    shelfUnit(s, .6, -D/2 + .45, 0),
+    shelfUnit(s, 3.6, -D/2 + .45, 0),
+    shelfUnit(s, W/2 - .45, -1.6, -Math.PI/2),
+    shelfUnit(s, W/2 - .45, 1.6, -Math.PI/2),
+  ];
+  const products = brand.products.map(p => ({ ...p, info: p.info || TYPE_INFO[p.type] }));
+  let i = 0;
+  units.forEach(u => u.slots.forEach(slot => {
+    const p = products[i % products.length]; i++;
+    const g = buildProduct(p, brand);
+    g.scale.setScalar(1.6);
+    g.position.copy(slot);
+    g.rotation.y = ((i * 37) % 10 - 5) * .03;
+    g.userData = { kind:'product', product:p, brand };
+    u.group.add(g); interactables.push(g);
+  }));
+  // podium produit vedette
+  const pod = mesh(geo('cyl', .45, .5, .95, 28), mat('#ffffff', { roughness:.4 }), 2.2, .475, 2.6, s); pod.castShadow = true; colliders.push(pod);
+  blob(s, 2.2, 2.6, 1.5, 1.5, 0, .45, .107);
+  mesh(geo('cyl', .47, .47, .04, 28), facadeM, 2.2, .97, 2.6, s);
+  const hero = buildProduct(products[0], brand);
+  hero.scale.setScalar(3.2); hero.position.set(2.2, 1.0, 2.6);
+  hero.userData = { kind:'product', product:products[0], brand };
+  s.add(hero); interactables.push(hero); spinning.push(hero);
+
+  shopZones.push({ brand, floor, group:s });
+}
+BRANDS.forEach(makeShop);
+
+scene.updateMatrixWorld(true);
+const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
+shopZones.forEach(z => { z.box = new THREE.Box3().setFromObject(z.floor); z.box.max.y = 6; });
+renderer.shadowMap.needsUpdate = true;   // seul calcul d'ombres de la session
+loadState.build = 1; setLoad(loadState.texTotal ? null : 'Ville construite');
+
+/* =========================================================
+   JOUEUR
+   ========================================================= */
+const player = { pos:new THREE.Vector3(0, 1.65, 9), yaw:0, pitch:-.05, R:.32, bob:0 };
+const keys = new Set();
+let started = false, locked = false, dragMode = false, inspecting = false, suppressPause = false;
+const isTouch = matchMedia('(pointer:coarse)').matches;
+
+function blocked(x, z) {
+  const R = player.R;
+  for (const b of boxes) if (x > b.min.x - R && x < b.max.x + R && z > b.min.z - R && z < b.max.z + R) return true;
+  return Math.abs(x) > 60 || Math.abs(z) > 60;
+}
+
+const joy = { active:false, id:null, ox:0, oy:0, x:0, y:0 };
+function updatePlayer(dt) {
+  let f = 0, r = 0;
+  // event.code = position physique : KeyW est la touche Z en AZERTY, KeyA la touche Q
+  if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
+  if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1;
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1;
+  if (joy.active) { f += -joy.y; r += joy.x; }
+  const len = Math.hypot(f, r);
+  if (len > 1) { f /= len; r /= len; }
+  const speed = (keys.has('ShiftLeft') || keys.has('ShiftRight')) ? 6.5 : 3.6;
+  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
+  const dx = (-sy * f + cy * r) * speed * dt;
+  const dz = (-cy * f - sy * r) * speed * dt;
+  if (!blocked(player.pos.x + dx, player.pos.z)) player.pos.x += dx;
+  if (!blocked(player.pos.x, player.pos.z + dz)) player.pos.z += dz;
+  const moving = len > .01;
+  if (moving) player.bob += dt * speed * 2.2;
+  camera.position.set(player.pos.x, player.pos.y + (moving ? Math.sin(player.bob) * .035 : 0), player.pos.z);
+  camera.rotation.set(player.pitch, player.yaw, 0);
+}
+/* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
+const settings = { sens:1, invertY:false, fov:70, sound:true, volume:.5 };
+try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
+function saveSettings() { try { localStorage.setItem('novi-settings', JSON.stringify(settings)); } catch {} }
+function applySettings() { camera.fov = settings.fov; camera.updateProjectionMatrix(); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); }
+const FMT = { sens:v => v.toFixed(1) + '×', fov:v => v + '°', volume:v => Math.round(v * 100) + ' %' };
+function renderSettings() {
+  document.querySelectorAll('[data-settings]').forEach((box, i) => {
+    box.innerHTML = `
+      <h4>Réglages des commandes</h4>
+      <label class="srow"><span>Sensibilité souris</span><input type="range" min="0.2" max="3" step="0.1" data-s="sens" value="${settings.sens}"><output>${settings.sens.toFixed(1)}×</output></label>
+      <label class="srow"><span>Champ de vision</span><input type="range" min="55" max="95" step="1" data-s="fov" value="${settings.fov}"><output>${settings.fov}°</output></label>
+      <label class="scheck"><input type="checkbox" data-s="invertY" ${settings.invertY ? 'checked' : ''}> Inverser l'axe vertical</label>
+      <h4>Son</h4>
+      <label class="scheck"><input type="checkbox" data-s="sound" ${settings.sound ? 'checked' : ''}> Ambiance sonore</label>
+      <label class="srow"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-s="volume" value="${settings.volume}"><output>${FMT.volume(settings.volume)}</output></label>`;
+  });
+}
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.s;
+  if (!k) return;
+  settings[k] = e.target.type === 'checkbox' ? e.target.checked : parseFloat(e.target.value);
+  applySettings(); saveSettings();
+  // synchronise les deux panneaux sans casser le curseur en cours de glissement
+  document.querySelectorAll(`[data-s="${k}"]`).forEach(el => {
+    if (el === e.target) return;
+    if (el.type === 'checkbox') el.checked = settings[k]; else el.value = settings[k];
+  });
+  document.querySelectorAll(`[data-s="${k}"]`).forEach(el => {
+    const out = el.parentElement.querySelector('output');
+    if (out && FMT[k]) out.textContent = FMT[k](settings[k]);
+  });
+});
+const AU = { ctx:null, outdoor:1 };
+renderSettings(); applySettings();
+
+function look(dx, dy, k = .0022) {
+  k *= settings.sens;
+  player.yaw -= dx * k;
+  player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - dy * k * (settings.invertY ? -1 : 1)));
+}
+
+/* =========================================================
+   INTERACTION
+   ========================================================= */
+const ray = new THREE.Raycaster(); ray.far = 3.6;
+const ndc = new THREE.Vector2();
+const pointerNDC = new THREE.Vector2(9, 9);
+const hoverBox = new THREE.Box3();
+const hoverHelper = new THREE.Box3Helper(hoverBox, 0xffd76a); hoverHelper.visible = false; scene.add(hoverHelper);
+let target = null;
+const $ = id => document.getElementById(id);
+
+function rootOf(o) { while (o && !o.userData.kind) o = o.parent; return o; }
+function pick(x = 0, y = 0) {
+  ndc.set(x, y); ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects([...interactables, ...occluders], true);
+  for (const h of hits) {
+    const r = rootOf(h.object);
+    if (r) return r;
+    if (!h.object.material.transparent) return null;
+  }
+  return null;
+}
+function setTarget(t) {
+  if (t === target) return;
+  target = t;
+  if (t) {
+    hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = true;
+    $('crosshair').classList.add('active');
+    const label = t.userData.kind === 'npc' ? 'Parler au conseiller' : `Prendre « ${t.userData.product.name} »`;
+    $('prompt').textContent = `${label}  ·  Clic / E`;
+    $('prompt').classList.toggle('hidden', isTouch);
+  } else {
+    hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden');
+  }
+}
+function interact(t = target) {
+  if (!t || inspecting) return;
+  if (t.userData.kind === 'npc') toast(t.userData.brand.name, t.userData.brand.greet, 4200);
+  else openInspect(t);
+}
+
+let toastTimer;
+function toast(title, text, ms = 2600) {
+  $('toast').innerHTML = `<b>${title}</b>${text}`;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), ms);
+}
+let currentZone = null;
+function checkZone() {
+  const z = shopZones.find(z => z.box.containsPoint(player.pos)) || null;
+  if (z !== currentZone) {
+    currentZone = z;
+    if (z) {
+      toast(z.brand.name, `${z.brand.tagline} · Approchez-vous des étagères`);
+      stats.shops[z.brand.name] = (stats.shops[z.brand.name] || 0) + 1; saveStats(); track('shop', z.brand.name);
+      setChord(BRANDS.indexOf(z.brand));
+    }
+  }
+}
+
+/* =========================================================
+   STATISTIQUES (navigateur du visiteur)
+   ========================================================= */
+let stats;
+try { stats = JSON.parse(localStorage.getItem('novi-stats') || 'null'); } catch {}
+if (!stats || typeof stats !== 'object') stats = { sessions:0, products:{}, shops:{}, panels:{} };
+function saveStats() { try { localStorage.setItem('novi-stats', JSON.stringify(stats)); } catch {} }
+
+// Statistiques de tous les visiteurs : uniquement sur le portfolio (route /api/ville-stats).
+// Compteurs anonymes, sans identifiant ni adresse IP. Ailleurs (aperçu, fichier local), rien n'est envoyé.
+const API = /(^|\.)lucas-troteseil\.fr$|\.workers\.dev$|^localhost$/.test(location.hostname) ? '/api/ville-stats' : null;
+const queue = [];
+function track(kind, brand, item = '', ms = 0) {
+  if (!API) return;
+  queue.push({ kind, brand, item, ms:Math.round(ms) });
+  if (queue.length >= 20) flush();
+}
+function flush() {
+  if (!API || !queue.length) return;
+  const events = queue.splice(0, 50);
+  fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ events }), keepalive:true }).catch(() => {});
+}
+setInterval(flush, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+let globalStats = null;
+function loadGlobalStats() {
+  if (!API) return;
+  fetch(API).then(r => r.ok ? r.json() : null).then(d => { if (d) { globalStats = d; renderStats(); } }).catch(() => {});
+}
+let inspectStart = 0;
+const brandColor = name => (BRANDS.find(b => b.name === name) || {}).primary || '#1d1b19';
+function barsHTML(rows) {
+  const max = Math.max(1, ...rows.map(r => r.v));
+  return rows.map(r => `<div class="sbar"><div><b style="width:${(r.v / max * 100).toFixed(1)}%;--c:${r.c}"></b><span>${esc(r.label)}</span></div><em>${r.v}</em></div>`).join('');
+}
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+function renderStats() {
+  const prods = Object.entries(stats.products).sort((a, b) => b[1].n - a[1].n).slice(0, 6);
+  const shops = Object.entries(stats.shops).sort((a, b) => b[1] - a[1]);
+  const panels = Object.entries(stats.panels).sort((a, b) => b[1] - a[1]);
+  const totalMs = Object.values(stats.products).reduce((t, p) => t + (p.ms || 0), 0);
+  $('statsBody').innerHTML = !prods.length && !shops.length ? '<p class="note">Aucune donnée pour l’instant : visitez une boutique et prenez un produit.</p>' :
+    `<h5>Produits les plus pris en main</h5>${barsHTML(prods.map(([n, p]) => ({ label:n, v:p.n, c:brandColor(p.brand) })))}
+     <h5>Visites par boutique</h5>${barsHTML(shops.map(([n, v]) => ({ label:n, v, c:brandColor(n) })))}
+     <h5>Infos consultées</h5>${barsHTML(panels.map(([k, v]) => ({ label:PANEL_TITLES[k] || k, v, c:'#6f6a63' })))}
+     <p class="note">${stats.sessions} visite(s) · ${Math.round(totalMs / 1000)} s passées à inspecter des produits</p>`;
+  if (globalStats) {
+    const g = globalStats;
+    $('statsBody').innerHTML += `<h4 style="margin:16px 0 4px">Tous les visiteurs (30 derniers jours)</h4>
+      <p class="note">${g.sessions} visite(s) · ${Math.round((g.inspectMs || 0) / 60000)} min passées à inspecter des produits</p>
+      <h5>Produits les plus pris en main</h5>${barsHTML(g.products.slice(0, 6).map(r => ({ label:r.item, v:r.count, c:brandColor(r.brand) })))}
+      <h5>Visites par boutique</h5>${barsHTML(g.shops.map(r => ({ label:r.brand, v:r.count, c:brandColor(r.brand) })))}`;
+  }
+}
+$('statsBox').addEventListener('toggle', () => { renderStats(); if ($('statsBox').open) loadGlobalStats(); });
+$('statsCopy').addEventListener('click', () => {
+  const b = $('statsCopy');
+  navigator.clipboard.writeText(JSON.stringify(stats, null, 2)).then(() => { b.textContent = 'Copié !'; }, () => { b.textContent = 'Copie refusée'; });
+  setTimeout(() => { b.textContent = 'Copier les données'; }, 1800);
+});
+$('statsReset').addEventListener('click', () => { stats = { sessions:0, products:{}, shops:{}, panels:{} }; saveStats(); renderStats(); });
+
+/* =========================================================
+   SE REPÉRER : mini-carte + plan (touche M)
+   ========================================================= */
+const mm = $('minimap'), mctx = mm.getContext('2d');
+function drawMinimap() {
+  const S = 320, k = S / 72, X = x => S/2 + x * k, Z = z => S/2 + z * k;
+  mctx.save(); mctx.clearRect(0, 0, S, S);
+  mctx.beginPath(); mctx.arc(S/2, S/2, S/2, 0, Math.PI * 2); mctx.clip();
+  mctx.fillStyle = '#9cc27a'; mctx.fillRect(0, 0, S, S);
+  mctx.fillStyle = '#e2d9c8'; mctx.fillRect(X(-17), Z(-17), 34 * k, 34 * k);
+  mctx.fillStyle = '#6fb6d6'; mctx.beginPath(); mctx.arc(X(0), Z(0), 2.5 * k, 0, Math.PI * 2); mctx.fill();
+  mctx.font = '600 18px system-ui, sans-serif'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+  shopZones.forEach(zn => {
+    const b = zn.box; mctx.fillStyle = zn.brand.primary;
+    mctx.fillRect(X(b.min.x), Z(b.min.z), (b.max.x - b.min.x) * k, (b.max.z - b.min.z) * k);
+    mctx.fillStyle = '#fff'; mctx.fillText(zn.brand.name.replace('Les ', '').split(' ')[0], X((b.min.x + b.max.x) / 2), Z((b.min.z + b.max.z) / 2));
+  });
+  const px = X(player.pos.x), pz = Z(player.pos.z), a = Math.atan2(-Math.cos(player.yaw), -Math.sin(player.yaw));
+  mctx.translate(px, pz); mctx.rotate(a);
+  mctx.fillStyle = '#1d1b19'; mctx.strokeStyle = '#fff'; mctx.lineWidth = 3;
+  mctx.beginPath(); mctx.moveTo(14, 0); mctx.lineTo(-9, 9); mctx.lineTo(-4, 0); mctx.lineTo(-9, -9); mctx.closePath(); mctx.stroke(); mctx.fill();
+  mctx.restore();
+}
+let planOpen = false;
+function planEntries() {
+  const list = [{ label:'La place', sub:'Fontaine', color:'#6b6359', pos:new THREE.Vector3(0, 1.65, 9), yaw:0 }];
+  shopZones.forEach(zn => {
+    const pos = zn.group.localToWorld(new THREE.Vector3(0, 0, D/2 - 1.6)); pos.y = 1.65;
+    list.push({ label:zn.brand.name, sub:zn.brand.tagline, color:zn.brand.primary, pos, yaw:zn.brand.rot, zone:zn });
+  });
+  return list;
+}
+function openPlan() {
+  if (inspecting || !started) return;
+  planOpen = true;
+  const list = planEntries();
+  $('planList').innerHTML = list.map((e, i) => `<button data-i="${i}" style="background:${e.color}">${esc(e.label)}<small>${esc(e.sub)}</small></button>`).join('');
+  $('planList').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const e = list[+b.dataset.i];
+    player.pos.copy(e.pos); player.yaw = e.yaw; player.pitch = -.05;
+    closePlan(false);
+  }));
+  $('plan').classList.remove('hidden'); $('resumeHint').classList.add('hidden');
+  if (locked) { suppressPause = true; document.exitPointerLock(); }
+}
+function closePlan(viaKey) {
+  if (!planOpen) return;
+  planOpen = false; $('plan').classList.add('hidden'); closedAt = performance.now();
+  if (dragMode || isTouch) return;
+  if (viaKey) showResume(); else requestLock();
+}
+mm.addEventListener('click', openPlan);
+
+/* =========================================================
+   AMBIANCE SONORE (synthétisée, aucun fichier)
+   ========================================================= */
+const CHORDS = [[220, 277.18, 329.63], [196, 246.94, 293.66], [233.08, 293.66, 349.23], [174.61, 220, 261.63]];
+function initAudio() {
+  if (AU.ctx) { AU.ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const ctx = AU.ctx = new AC();
+  AU.master = ctx.createGain(); AU.master.gain.value = settings.sound ? settings.volume : 0; AU.master.connect(ctx.destination);
+  const len = ctx.sampleRate * 2;
+  const brown = ctx.createBuffer(1, len, ctx.sampleRate), white = ctx.createBuffer(1, len, ctx.sampleRate);
+  const bd = brown.getChannelData(0), wd = white.getChannelData(0); let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; wd[i] = w; last = (last + .02 * w) / 1.02; bd[i] = last * 3.5; }
+  const loop = b => { const src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.start(); return src; };
+  const filt = (type, f, q = 1) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; return n; };
+  const gain = () => { const g = ctx.createGain(); g.gain.value = 0; g.connect(AU.master); return g; };
+  AU.wind = gain();  loop(brown).connect(filt('lowpass', 500)).connect(AU.wind);
+  AU.water = gain(); loop(white).connect(filt('bandpass', 1800, .6)).connect(AU.water);
+  AU.pad = gain();   const plp = filt('lowpass', 900); plp.connect(AU.pad);
+  AU.oscs = CHORDS[0].map(f => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.connect(plp); o.start(); return o; });
+  scheduleBird();
+}
+function setChord(i) { if (AU.ctx) CHORDS[i % 4].forEach((f, j) => AU.oscs[j].frequency.setTargetAtTime(f, AU.ctx.currentTime, .4)); }
+function chirp() {
+  const ctx = AU.ctx, t = ctx.currentTime, n = 2 + Math.floor(Math.random() * 3), base = 2400 + Math.random() * 1200;
+  for (let i = 0; i < n; i++) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t0 = t + i * .14;
+    o.frequency.setValueAtTime(base, t0); o.frequency.exponentialRampToValueAtTime(base * 1.5, t0 + .08);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.025, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .11);
+    o.connect(g).connect(AU.master); o.start(t0); o.stop(t0 + .13);
+  }
+}
+function scheduleBird() { setTimeout(() => { if (AU.ctx && AU.ctx.state === 'running' && AU.outdoor > .5 && !inspecting) chirp(); scheduleBird(); }, 3500 + Math.random() * 6000); }
+let audioT = 0;
+function updateAudio(dt) {
+  if (!AU.ctx || (audioT += dt) < .2) return; audioT = 0;
+  const t = AU.ctx.currentTime, inside = !!currentZone;
+  AU.outdoor = inside ? .15 : 1;
+  const water = Math.max(0, 1 - Math.hypot(player.pos.x, player.pos.z) / 16) * (inside ? 0 : 1);
+  AU.wind.gain.setTargetAtTime(.10 * AU.outdoor, t, .5);
+  AU.water.gain.setTargetAtTime(.06 * water, t, .3);
+  AU.pad.gain.setTargetAtTime(inside ? .035 : 0, t, .8);
+}
+function pickSound() {
+  if (!AU.ctx) return;
+  const ctx = AU.ctx, t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(880, t + .09);
+  g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .18);
+  o.connect(g).connect(AU.master); o.start(t); o.stop(t + .2);
+}
+document.addEventListener('visibilitychange', () => { if (AU.ctx) (document.hidden ? AU.ctx.suspend() : AU.ctx.resume()); });
+
+/* =========================================================
+   INSPECTION PRODUIT
+   ========================================================= */
+const ins = { renderer:null, scene:new THREE.Scene(), camera:new THREE.PerspectiveCamera(35, 1, .01, 50), obj:null, rx:.25, ry:0, vy:.4, dragging:false, lx:0, ly:0, dist:4, product:null, key:'' };
+ins.scene.add(new THREE.HemisphereLight('#ffffff', '#776655', .8));
+{ const k = new THREE.DirectionalLight('#ffffff', 2.4); k.position.set(2, 3, 4); ins.scene.add(k);
+  const r = new THREE.DirectionalLight('#ffe2c6', 1.2); r.position.set(-3, 1, -2); ins.scene.add(r); }
+
+function openInspect(t) {
+  inspecting = true;
+  const { product:p, brand } = t.userData;
+  if (!ins.renderer) {
+    ins.renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+    ins.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    ins.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    ins.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    $('inspect').prepend(ins.renderer.domElement);
+    const insPm = new THREE.PMREMGenerator(ins.renderer);
+    ins.scene.environment = insPm.fromScene(new RoomEnvironment(ins.renderer), 0.04).texture;
+    bindInspectDrag(ins.renderer.domElement);
+  }
+  ins.renderer.setSize(innerWidth, innerHeight);
+  ins.camera.aspect = innerWidth / innerHeight; ins.camera.updateProjectionMatrix();
+  if (ins.obj) ins.scene.remove(ins.obj);
+  const g = buildProduct(p, brand, true);
+  const box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  g.position.sub(c);
+  const pivot = new THREE.Group(); pivot.add(g);
+  pivot.scale.setScalar(1.05 / Math.max(size.x, size.y, size.z));
+  pivot.position.y = .12;
+  ins.obj = pivot; ins.scene.add(pivot);
+  Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
+  $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
+  (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
+  pickSound();
+  $('insBadges').innerHTML = '';
+  (p.badges || []).forEach(b => { const s = document.createElement('span'); s.textContent = b; if (/vente/i.test(b)) s.className = 'best'; $('insBadges').append(s); });
+  $('b-notes').classList.toggle('hidden', !p.info.notes);
+  $('insDemo').textContent = p.real ? 'Source : fiche produit officielle (lessenteursgourmandes.fr).' : 'Contenu de démonstration, à remplacer par la fiche produit réelle.';
+  $('insLink').classList.toggle('hidden', !p.url);
+  if (p.url) $('insLink').href = p.url;
+  showPhoto(p);
+  $('inspect').style.setProperty('--brand', brand.primary);
+  document.querySelectorAll('.ibtn').forEach(b => b.classList.remove('on'));
+  $('insPanel').classList.add('hidden');
+  $('inspect').classList.remove('hidden');
+  setTarget(null);
+  if (locked) { suppressPause = true; document.exitPointerLock(); }
+}
+function closeInspect(viaKey = false) {
+  if (!inspecting) return;
+  inspecting = false;
+  if (ins.product && stats.products[ins.product.name]) {
+    const ms = performance.now() - inspectStart;
+    stats.products[ins.product.name].ms += ms; saveStats();
+    track('product', stats.products[ins.product.name].brand, ins.product.name, ms);
+  }
+  $('inspect').classList.add('hidden');
+  $('lightbox').classList.add('hidden');
+  closedAt = performance.now();
+  if (dragMode || isTouch) return;
+  // Échap n'autorise pas le navigateur à reprendre la souris : on attend un clic, sans ouvrir la pause.
+  if (viaKey) showResume(); else requestLock();
+}
+let closedAt = 0;
+function showResume() { $('resumeHint').classList.remove('hidden'); }
+function bindInspectDrag(el) {
+  el.addEventListener('pointerdown', e => { ins.dragging = true; ins.lx = e.clientX; ins.ly = e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!ins.dragging) return;
+    const dx = e.clientX - ins.lx, dy = e.clientY - ins.ly; ins.lx = e.clientX; ins.ly = e.clientY;
+    ins.ry += dx * .01; ins.rx = Math.max(-1.2, Math.min(1.2, ins.rx + dy * .01)); ins.vy = dx * .6;
+  });
+  el.addEventListener('pointerup', () => { ins.dragging = false; });
+  el.addEventListener('wheel', e => { ins.dist = Math.max(2.2, Math.min(7, ins.dist + e.deltaY * .003)); e.preventDefault(); }, { passive:false });
+}
+document.querySelectorAll('.ibtn').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  const k = b.dataset.k, p = ins.product;
+  document.querySelectorAll('.ibtn').forEach(x => x.classList.remove('on'));
+  if (ins.key === k) { ins.key = ''; $('insPanel').classList.add('hidden'); return; }
+  b.classList.add('on'); ins.key = k;
+  stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k);
+  $('insPTitle').textContent = `${PANEL_TITLES[k]} · ${p.name}`;
+  $('insPText').textContent = p.info[k];
+  $('insPanel').classList.remove('hidden');
+}));
+$('insClose').addEventListener('click', () => closeInspect(false));
+
+// Photo produit : on essaie l'URL officielle ; si elle est bloquée, l'utilisateur peut déposer le fichier.
+const photos = new Map();
+function setMainPhoto(src, alt) {
+  const img = $('insImg'), empty = $('insPhotoEmpty');
+  img.onload = () => { img.classList.remove('hidden'); empty.classList.add('hidden'); };
+  img.onerror = () => { img.classList.add('hidden'); empty.classList.remove('hidden'); empty.textContent = 'Photo du produit'; };
+  img.alt = alt;
+  if (src) img.src = src; else img.onerror();
+  document.querySelectorAll('#insThumbs button').forEach(b => b.classList.toggle('on', b.dataset.src === src));
+}
+function showPhoto(p) {
+  const list = p.images || [];
+  const thumbs = $('insThumbs'); thumbs.innerHTML = '';
+  list.forEach((src, i) => {
+    const b = document.createElement('button'); b.dataset.src = src; b.setAttribute('aria-label', `Photo ${i + 1}`);
+    const im = document.createElement('img'); im.src = src; im.alt = ''; b.append(im);
+    b.addEventListener('click', () => setMainPhoto(src, p.name));
+    thumbs.append(b);
+  });
+  $('insUpload').classList.toggle('hidden', list.length > 0);
+  setMainPhoto(photos.get(p.name) || list[0], p.name);
+}
+$('insImg').addEventListener('click', () => { $('lightImg').src = $('insImg').src; $('lightbox').classList.remove('hidden'); });
+$('lightbox').addEventListener('click', () => $('lightbox').classList.add('hidden'));
+$('insFile').addEventListener('change', e => {
+  const f = e.target.files[0], p = ins.product;
+  if (!f || !p) return;
+  const r = new FileReader();
+  r.onload = () => { photos.set(p.name, r.result); showPhoto(p); };
+  r.readAsDataURL(f);
+  e.target.value = '';
+});
+
+/* =========================================================
+   ENTRÉES
+   ========================================================= */
+let lockWorked = false;
+function lockFailed() { if (lockWorked) showResume(); else enableDragMode(); }
+function requestLock() {
+  try {
+    const r = renderer.domElement.requestPointerLock();
+    if (r && r.catch) r.catch(lockFailed);
+  } catch { lockFailed(); }
+}
+function enableDragMode() {
+  if (dragMode) return;
+  dragMode = true;
+  $('crosshair').classList.add('hidden');
+  $('help').textContent = 'ZQSD : se déplacer · Glisser la souris : regarder · Clic : interagir · Maj : courir';
+  $('pause').classList.add('hidden');
+}
+document.addEventListener('pointerlockchange', () => {
+  locked = document.pointerLockElement === renderer.domElement;
+  const justClosed = performance.now() - closedAt < 600;
+  if (!locked && started && !inspecting && !planOpen && !dragMode && !suppressPause && !justClosed) { $('pause').classList.remove('hidden'); if ($('statsBox').open) renderStats(); }
+  if (locked) { lockWorked = true; $('pause').classList.add('hidden'); $('resumeHint').classList.add('hidden'); }
+  suppressPause = false;
+});
+document.addEventListener('pointerlockerror', lockFailed);
+
+addEventListener('keydown', e => {
+  if (e.code === 'Escape' && !$('lightbox').classList.contains('hidden')) { $('lightbox').classList.add('hidden'); e.preventDefault(); return; }
+  if (e.code === 'Escape' && inspecting) { e.preventDefault(); closeInspect(true); return; }
+  if (e.code === 'Escape' && planOpen) { e.preventDefault(); closePlan(true); return; }
+  if (e.key && e.key.toLowerCase() === 'm' && started && !inspecting) { planOpen ? closePlan(true) : openPlan(); return; }
+  keys.add(e.code);
+  if (e.code === 'KeyE' && started) interact();
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+
+let mdown = null;
+renderer.domElement.addEventListener('mousedown', e => {
+  if (!started || inspecting || planOpen || isTouch) return;
+  if (locked) { interact(); return; }
+  if (dragMode) mdown = { x:e.clientX, y:e.clientY, moved:0 };
+  else requestLock();
+});
+addEventListener('mousemove', e => {
+  if (locked) { look(e.movementX, e.movementY); return; }
+  if (dragMode && mdown) {
+    const dx = e.clientX - mdown.x, dy = e.clientY - mdown.y;
+    mdown.moved += Math.abs(dx) + Math.abs(dy); mdown.x = e.clientX; mdown.y = e.clientY;
+    look(-dx, -dy, .004);
+  }
+  if (dragMode) pointerNDC.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+});
+addEventListener('mouseup', () => {
+  if (dragMode && mdown && mdown.moved < 6) interact();
+  mdown = null;
+});
+
+// tactile
+const touchLook = { id:null, x:0, y:0, moved:0, t:0 };
+const joyEl = $('joy');
+function resetJoy() { joyEl.style.left = '28px'; joyEl.style.top = 'auto'; joyEl.style.bottom = '28px'; $('joyKnob').style.transform = ''; }
+renderer.domElement.addEventListener('touchstart', e => {
+  if (!started || inspecting) return;
+  for (const t of e.changedTouches) {
+    if (t.clientX < innerWidth * .45 && !joy.active) {
+      Object.assign(joy, { active:true, id:t.identifier, ox:t.clientX, oy:t.clientY, x:0, y:0 });
+      joyEl.style.left = (t.clientX - 60) + 'px'; joyEl.style.top = (t.clientY - 60) + 'px'; joyEl.style.bottom = 'auto';
+    } else if (touchLook.id === null) {
+      Object.assign(touchLook, { id:t.identifier, x:t.clientX, y:t.clientY, moved:0, t:performance.now() });
+    }
+  }
+  e.preventDefault();
+}, { passive:false });
+renderer.domElement.addEventListener('touchmove', e => {
+  for (const t of e.changedTouches) {
+    if (t.identifier === joy.id) {
+      let dx = (t.clientX - joy.ox) / 50, dy = (t.clientY - joy.oy) / 50;
+      const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+      joy.x = dx; joy.y = dy;
+      $('joyKnob').style.transform = `translate(${dx * 35}px, ${dy * 35}px)`;
+    } else if (t.identifier === touchLook.id) {
+      const dx = t.clientX - touchLook.x, dy = t.clientY - touchLook.y;
+      touchLook.moved += Math.abs(dx) + Math.abs(dy); touchLook.x = t.clientX; touchLook.y = t.clientY;
+      look(-dx, -dy, .005);
+    }
+  }
+  e.preventDefault();
+}, { passive:false });
+renderer.domElement.addEventListener('touchend', e => {
+  for (const t of e.changedTouches) {
+    if (t.identifier === joy.id) { Object.assign(joy, { active:false, id:null, x:0, y:0 }); resetJoy(); }
+    if (t.identifier === touchLook.id) {
+      if (touchLook.moved < 10 && performance.now() - touchLook.t < 350) {
+        const hit = pick((t.clientX / innerWidth) * 2 - 1, -(t.clientY / innerHeight) * 2 + 1);
+        if (hit) interact(hit);
+      }
+      touchLook.id = null;
+    }
+  }
+}, { passive:false });
+
+// démarrage
+$('chips').innerHTML = BRANDS.map(b => `<span class="chip" style="background:${b.primary}">${b.name}</span>`).join('');
+if (isTouch) { $('keysDesktop').classList.add('hidden'); $('keysTouch').classList.remove('hidden'); }
+$('go').addEventListener('click', () => {
+  started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); $('badge').classList.remove('hidden');
+  stats.sessions++; saveStats(); track('session', ''); initAudio();
+  if (isTouch) { dragMode = true; joyEl.classList.remove('hidden'); $('crosshair').classList.add('hidden'); }
+  else requestLock();
+  toast('Bienvenue', 'Quatre boutiques vous attendent autour de la fontaine.', 3200);
+});
+$('resume').addEventListener('click', () => { $('pause').classList.add('hidden'); requestLock(); });
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  if (ins.renderer) { ins.renderer.setSize(innerWidth, innerHeight); ins.camera.aspect = innerWidth / innerHeight; ins.camera.updateProjectionMatrix(); }
+});
+
+/* =========================================================
+   BOUCLE
+   ========================================================= */
+const clock = new THREE.Clock();
+let mapT = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05);
+  if (inspecting) {
+    if (!ins.dragging) { ins.ry += ins.vy * dt; ins.vy += (.35 - ins.vy) * Math.min(1, dt * 2); }
+    ins.obj.rotation.set(ins.rx, ins.ry, 0);
+    ins.camera.position.set(0, 0, ins.dist); ins.camera.lookAt(0, 0, 0);
+    ins.renderer.render(ins.scene, ins.camera);
+  } else {
+    if (started && !planOpen) {
+      updatePlayer(dt);
+      checkZone();
+      updateAudio(dt);
+      if ((mapT += dt) > .1) { mapT = 0; drawMinimap(); }
+      if (locked) setTarget(pick(0, 0));
+      else if (dragMode && !isTouch) setTarget(pick(pointerNDC.x, pointerNDC.y));
+    } else {
+      const t = performance.now() * .00006;
+      camera.position.set(Math.sin(t) * 30, 14, Math.cos(t) * 30); camera.lookAt(0, 2, 0);
+    }
+    spinning.forEach(h => h.rotation.y += dt * .6);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+// crochet de test (sans effet en jeu)
+window.__game = { player, camera, renderer, interactables, openInspect, openPlan, get stats() { return stats; },
+  start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); } };
+function finishLoading() {
+  setLoad('Préparation des matériaux…');
+  requestAnimationFrame(() => {
+    try { renderer.compile(scene, camera); } catch {}
+    loadState.compile = 1; loadState.build = 1; if (loadState.texTotal) loadState.tex = loadState.texTotal; setLoad('Prêt');
+    setTimeout(() => { $('loader').classList.add('hidden'); $('start').classList.remove('hidden'); }, 250);
+  });
+}
+(function waitTextures(t0 = performance.now()) {
+  if (loadState.tex >= loadState.texTotal || performance.now() - t0 > 10000) finishLoading();
+  else requestAnimationFrame(() => waitTextures(t0));
+})();
+frame();
+</script>
+</body>
+</html>
