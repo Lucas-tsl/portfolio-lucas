@@ -1,6 +1,7 @@
 import path from "node:path";
 import { profile, projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
+import { TOOL_CATEGORIES, tools } from "@/data/tools-data";
 import { readContentDirectory } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
 
@@ -38,6 +39,16 @@ export async function GET() {
     "",
     ...projects.map((p) => `- [${p.title}](${BASE_URL}/projects/${p.id}): ${p.summary}`),
     "",
+    "## Boîte à outils",
+    "",
+    `Les outils que j'utilise, avec quand et comment : ${BASE_URL}/outils`,
+    "",
+    ...TOOL_CATEGORIES.flatMap((c) => [
+      `### ${c.label}`,
+      "",
+      ...tools.filter((t) => t.category === c.value).map((t) => `- [${t.name}](${t.url}): ${t.when} ${t.how}`),
+      "",
+    ]),
     "## Pages",
     "",
     `- [À propos](${BASE_URL}/about): parcours, compétences et expériences`,

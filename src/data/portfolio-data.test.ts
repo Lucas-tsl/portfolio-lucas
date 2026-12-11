@@ -14,3 +14,27 @@ describe("résumés des cartes projet", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe("boîte à outils (/outils)", async () => {
+  const { tools, TOOL_CATEGORIES } = await import("./tools-data");
+  const categories = new Set(TOOL_CATEGORIES.map((c) => c.value));
+
+  it("chaque outil a un nom unique, un site officiel en https et une catégorie connue", () => {
+    expect(new Set(tools.map((t) => t.name)).size).toBe(tools.length);
+    for (const t of tools) {
+      expect(t.url, t.name).toMatch(/^https:\/\//);
+      expect(categories.has(t.category), t.name).toBe(true);
+    }
+  });
+
+  it("chaque outil dit quand et comment il est utilisé", () => {
+    for (const t of tools) {
+      expect(t.when.length, t.name).toBeGreaterThan(15);
+      expect(t.how.length, t.name).toBeGreaterThan(15);
+    }
+  });
+
+  it("les liens vers le site sont internes", () => {
+    for (const t of tools) if (t.related) expect(t.related.href, t.name).toMatch(/^\/[a-z]/);
+  });
+});
