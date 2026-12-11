@@ -10,6 +10,7 @@ import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "
 import { projects } from "@/data/portfolio-data";
 import { PROJECT_CATEGORIES, PROJECT_CONTEXT_LABELS, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
+import { slugify } from "@/lib/utils";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:          "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -38,7 +39,7 @@ function SelectFilter({
       <span className="w-24 shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
         {label}
       </span>
-      <div className="relative min-w-0 flex-1">
+      <span className="relative block min-w-0 flex-1">
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -53,7 +54,7 @@ function SelectFilter({
           className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
           aria-hidden="true"
         />
-      </div>
+      </span>
     </label>
   );
 }
@@ -414,9 +415,9 @@ export function ProjectsBrowser() {
             const items = sorted.filter((p) => p.category === c.value);
             if (items.length === 0) return null;
             return (
-              <section key={c.value} aria-labelledby={`cat-${c.value}`} className="mt-8 first:mt-4">
+              <section key={c.value} aria-labelledby={`cat-${slugify(c.value)}`} className="mt-8 first:mt-4">
                 <div className="mb-4 flex items-baseline gap-3 border-b border-zinc-200 pb-2 dark:border-zinc-800">
-                  <h2 id={`cat-${c.value}`} className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 id={`cat-${slugify(c.value)}`} className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                     {c.label}
                   </h2>
                   <span className="text-sm text-zinc-500 dark:text-zinc-400">{c.description}</span>

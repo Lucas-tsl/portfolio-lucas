@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cn, formatDate, slugify } from "./utils";
+import { cn, formatDate, slugify, toDateTime } from "./utils";
 
 describe("cn", () => {
   it("joins truthy strings", () => {
@@ -51,5 +51,19 @@ describe("slugify", () => {
 
   it("collapses multiple hyphens", () => {
     expect(slugify("a   b")).toBe("a-b");
+  });
+});
+
+describe("toDateTime", () => {
+  it("convertit mois abrégés, mois complets et années seules", () => {
+    expect(toDateTime("Oct 2024")).toBe("2024-10");
+    expect(toDateTime("Fév 2025")).toBe("2025-02");
+    expect(toDateTime("Décembre 2026")).toBe("2026-12");
+    expect(toDateTime("Mai 2025")).toBe("2025-05");
+    expect(toDateTime("2026")).toBe("2026");
+  });
+  it("renvoie undefined pour un libellé non reconnu", () => {
+    expect(toDateTime("Phase 1")).toBeUndefined();
+    expect(toDateTime("Été 2025")).toBeUndefined();
   });
 });

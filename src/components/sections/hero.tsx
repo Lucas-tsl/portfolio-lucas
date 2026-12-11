@@ -42,8 +42,8 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.45, ease, delay: 0.3 }}
             className="mt-8 flex flex-wrap gap-3"
           >
@@ -75,10 +75,11 @@ export function HeroSection() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ x: 24 }}
+          animate={{ x: 0 }}
           transition={{ duration: 0.6, ease, delay: 0.2 }}
           className="rounded-3xl border border-emerald-100 bg-white/90 p-6 shadow-xl shadow-emerald-500/10 dark:border-emerald-950 dark:bg-zinc-900/70"
+          role="group"
           aria-label="Points d'expertise"
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Focus</p>
