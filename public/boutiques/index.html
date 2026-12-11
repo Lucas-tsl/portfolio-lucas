@@ -155,7 +155,13 @@
 </div>
 <script>
   // Si le moteur 3D ne répond pas, on le dit au lieu de laisser une barre figée.
-  setTimeout(() => { if (!window.__engineReady) { document.getElementById('loadLabel').textContent = "Le moteur 3D met du temps à se charger. Vérifiez votre connexion puis rechargez la page."; } }, 20000);
+  if (location.protocol === 'file:') {
+    // Ouvert par double-clic : les navigateurs bloquent les modules JavaScript et les images locales.
+    document.getElementById('loadLabel').innerHTML = "Cette page doit être ouverte via un serveur web, pas en double-cliquant sur le fichier.<br><br>Dans un terminal, depuis ce dossier :<br><code>python3 -m http.server 8000</code><br>puis ouvrez <code>http://localhost:8000</code>";
+    document.getElementById('loadPct').textContent = '';
+  } else {
+    setTimeout(() => { if (!window.__engineReady) { document.getElementById('loadLabel').textContent = "Le moteur 3D met du temps à se charger. Vérifiez votre connexion puis rechargez la page."; } }, 20000);
+  }
 </script>
 
 <div id="start" class="overlay hidden">
