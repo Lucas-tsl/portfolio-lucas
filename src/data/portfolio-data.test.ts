@@ -34,6 +34,18 @@ describe("boîte à outils (/outils)", async () => {
     }
   });
 
+  it("chaque outil a un logo dans public/images/tools, sauf logo « none »", async () => {
+    const { existsSync } = await import("node:fs");
+    const logos = (await import("./tools-logos.json")).default as Record<string, string>;
+    const { toolSlug } = await import("./tools-data");
+    for (const t of tools) {
+      if (t.logo === "none") continue;
+      const file = logos[toolSlug(t.name)];
+      expect(file, `${t.name} : lancer node scripts/tools-logos.mjs`).toBeTruthy();
+      expect(existsSync(`public${file}`), t.name).toBe(true);
+    }
+  });
+
   it("les liens vers le site sont internes", () => {
     for (const t of tools) if (t.related) expect(t.related.href, t.name).toMatch(/^\/[a-z]/);
   });

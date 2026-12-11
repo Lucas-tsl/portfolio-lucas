@@ -7,7 +7,7 @@ import { BASE_URL } from "@/lib/site";
 
 const TITLE = "Boîte à outils : les outils que j'utilise";
 const DESCRIPTION =
-  "Les outils de développement, d'IA, de SEO, d'accessibilité et d'e-commerce que j'utilise au quotidien : quand je les sors et comment je m'en sers.";
+  "Outils, extensions Chrome, extensions WordPress et IA que j'utilise au quotidien pour le développement, le SEO et l'e-commerce : quand et comment.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -44,9 +44,9 @@ export default function ToolsPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-400">Bibliothèque</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl">Boîte à outils</h1>
         <p className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-          Les {tools.length} outils que j&apos;utilise vraiment pour développer, mesurer et livrer des sites e-commerce :
-          pour chacun, quand je le sors et comment je m&apos;en sers. Quand un projet ou un article le montre en situation,
-          le lien est sur la carte.
+          Les {tools.length} outils, extensions et services que j&apos;utilise vraiment pour développer, mesurer et livrer
+          des sites e-commerce. Cliquez sur un logo pour voir quand je le sors et comment je m&apos;en sers, avec le projet
+          ou l&apos;article qui le montre en situation.
         </p>
         <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
           Mis à jour le <time dateTime={TOOLS_UPDATED}>{updated}</time> · Aucun lien affilié.
