@@ -6,7 +6,7 @@ export type ToolCategory = "dev" | "ia" | "navigateur" | "seo" | "qualite" | "ec
 
 export interface Tool {
   name: string;
-  /** Site officiel de l'outil */
+  /** Site officiel de l'outil (https://…), ou page de ce site pour mes propres outils (/…) */
   url: string;
   category: ToolCategory;
   /** Ce que c'est, en une phrase */
@@ -294,7 +294,7 @@ export const tools: Tool[] = [
     when: "Sur les boutiques e-commerce qui veulent apparaître dans l'onglet Shopping.",
     how: "Flux produits relié à la boutique ; je corrige les données structurées Product (prix, disponibilité, GTIN) pour que le flux et les pages disent la même chose.",
     related: { href: "/blog/seo-technique-woocommerce", label: "SEO technique WooCommerce" },
-    logo: "si:siGoogle",
+    logo: "img:https://www.gstatic.com/images/branding/product/2x/merchant_center_64dp.png",
   },
   {
     name: "Looker Studio",
@@ -315,7 +315,7 @@ export const tools: Tool[] = [
     what: "Fiche d'établissement sur Google et Google Maps.",
     when: "Pour la visibilité locale, avec une actualité environ toutes les deux semaines à un mois.",
     how: "Fiche reliée au site par les données structurées, actualités programmées, avis demandés aux personnes avec qui j'ai travaillé.",
-    logo: "si:siGoogle",
+    logo: "img:https://www.gstatic.com/images/branding/product/2x/google_my_business_64dp.png",
   },
 
   // ── Qualité & accessibilité ────────────────────────────────────────────────
@@ -794,13 +794,12 @@ export const tools: Tool[] = [
   },
   {
     name: "Fiche Produit Dotations",
-    url: "https://lucas-troteseil.fr/projects/fiche-produit-dotations",
     category: "navigateur",
     what: "Mon extension Chrome : fiche parfum et recherche rapide dans l'outil de dotations.",
     when: "Tous les jours chez Groupe Novi, par l'équipe.",
     how: "Données lues depuis un Google Sheet modifiable par l'équipe, sans redéploiement.",
-    related: { href: "/projects/fiche-produit-dotations", label: "Le projet en détail" },
     logo: "none",
+    url: "/projects/fiche-produit-dotations",
   },
   {
     name: "Query Monitor",

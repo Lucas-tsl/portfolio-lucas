@@ -19,10 +19,10 @@ describe("boîte à outils (/outils)", async () => {
   const { tools, TOOL_CATEGORIES } = await import("./tools-data");
   const categories = new Set(TOOL_CATEGORIES.map((c) => c.value));
 
-  it("chaque outil a un nom unique, un site officiel en https et une catégorie connue", () => {
+  it("chaque outil a un nom unique, un site officiel en https (ou une page du site) et une catégorie connue", () => {
     expect(new Set(tools.map((t) => t.name)).size).toBe(tools.length);
     for (const t of tools) {
-      expect(t.url, t.name).toMatch(/^https:\/\//);
+      expect(t.url, t.name).toMatch(/^(https:\/\/|\/[a-z])/);
       expect(categories.has(t.category), t.name).toBe(true);
     }
   });

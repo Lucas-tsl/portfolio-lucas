@@ -81,3 +81,5 @@ Ce n'est pas de la magie — c'est juste enlever les raisons de ne pas faire les
 Je ne pense pas que l'IA remplace le développeur. Elle change les tâches qui demandent du temps : les tâches mécaniques sont accélérées, le temps libéré va vers la réflexion et la résolution de problèmes complexes. C'est un rééquilibrage, pas une substitution.
 
 Côté référencement, j'ai fait le même tri entre ce qui s'automatise et ce qui ne devrait pas : [IA et SEO en 2026](/blog/ia-seo-automatisation-2026).
+
+Copilot, ChatGPT, Claude et les modèles que je fais tourner en local avec Ollama sont rangés dans ma [boîte à outils](/outils), avec l'usage que j'en fais.
