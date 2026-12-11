@@ -2,6 +2,12 @@ import Link from "next/link";
 import { Github, Linkedin, Star } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
 
+const siteLinks = [
+  { href: "/saito", label: "Extensions Saito" },
+  { href: "/outils", label: "Boîte à outils" },
+  { href: "/formations", label: "Formations" },
+];
+
 const legalLinks = [
   { href: "/mentions-legales", label: "Mentions légales" },
   { href: "/politique-confidentialite", label: "Confidentialité" },
@@ -15,7 +21,18 @@ export function Footer() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{profile.name}</p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-500">{profile.title}</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">{profile.title}</p>
+            <nav aria-label="Pages du site" className="flex flex-wrap gap-x-4 gap-y-1">
+              {siteLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-xs font-medium text-zinc-600 underline-offset-2 transition hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">

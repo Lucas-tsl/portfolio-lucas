@@ -31,6 +31,7 @@ for (const f of files) {
   else if ((m = f.match(/^public\/images\/saito\/([^/]+)\//))) add(`/saito/${m[1]}`);
   else if ((m = f.match(/^public\/images\/projects\/([^/]+)\//))) add(`/projects/${m[1]}`);
   else if (f === "src/data/saito-data.ts" || /^src\/(app|components)\/saito\//.test(f)) add("/saito", ...under("/saito/"));
+  else if (f === "src/data/tools-data.ts" || /^src\/components\/tools\//.test(f)) add("/outils");
   else if (f === "src/data/portfolio-data.ts") add("/", "/projects", "/about", ...under("/projects/"));
   else if (/^src\/app\/projects\//.test(f)) add("/projects", ...under("/projects/"));
   else if (/^src\/app\/blog\//.test(f)) add("/blog", ...under("/blog/"));

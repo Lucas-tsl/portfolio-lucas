@@ -14,6 +14,7 @@ const PAGE_UPDATED = {
   projects: "2026-12-10", // liste des projets ET pages détail
   formations: "2026-12-02",
   saito: "2026-12-10", // page /saito ET pages /saito/[slug] (documentation)
+  outils: "2026-12-11",
   cv: "2026-12-02",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/about`,                     lastModified: new Date(PAGE_UPDATED.about),           changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/projects`,                  lastModified: new Date(PAGE_UPDATED.projects),        changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/formations`,                lastModified: new Date(PAGE_UPDATED.formations),      changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/outils`,                    lastModified: new Date(PAGE_UPDATED.outils),          changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/cv`,                        lastModified: new Date(PAGE_UPDATED.cv),              changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog`,                      lastModified: new Date(latestPost),                   changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/accessibilite`,             lastModified: new Date(PAGE_UPDATED.accessibilite),   changeFrequency: "yearly",  priority: 0.3 },
