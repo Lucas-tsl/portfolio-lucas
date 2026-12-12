@@ -13,6 +13,7 @@ import {
 import { contactSubjects } from "@/data/portfolio-data";
 import { FORMATIONS } from "@/data/formations-data";
 import { logout, requestLoginLink, updateRequestStatus } from "./actions";
+import { AdminNav } from "./admin-nav";
 
 // Page privée : rendue à chaque requête, jamais indexée, protégée par lien de connexion email (src/lib/admin-auth.ts)
 export const dynamic = "force-dynamic";
@@ -190,6 +191,7 @@ export default async function AdminPage({
           </button>
         </form>
       </header>
+      <AdminNav current="/admin" />
 
       <nav aria-label="Filtrer par statut" className="mt-8 flex flex-wrap gap-2">
         {tabs.map((tab) => (

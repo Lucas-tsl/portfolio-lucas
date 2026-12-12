@@ -108,6 +108,107 @@ export async function recordEvents(events: VilleEvent[]): Promise<void> {
   await database.batch(statements);
 }
 
+/* ---------- Rapport détaillé pour /admin/ville ---------- */
+
+export type VilleRow = { day: string; kind: string; brand: string; item: string; count: number; ms: number };
+
+export type VilleReport = {
+  days: number;
+  totals: { sessions: number; views: number; inspectMs: number; buys: number; links: number; panels: number };
+  /** Un point par jour, du plus ancien au plus récent, jours sans visite compris */
+  daily: { day: string; sessions: number; views: number; clicks: number }[];
+  brands: { brand: string; visits: number; views: number; buys: number; links: number; inspectMs: number }[];
+  products: { brand: string; item: string; views: number; buys: number; links: number; avgMs: number }[];
+  panels: { item: string; count: number }[];
+};
+
+export const REPORT_PERIODS = [7, 30, 90] as const;
+
+/** Agrège les lignes brutes (une par jour, type, marque, élément) ; fonction pure, testée. */
+export function buildReport(rows: VilleRow[], days: number, today = new Date()): VilleReport {
+  const end = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const daily = Array.from({ length: days }, (_, i) => ({
+    day: dayOf(new Date(end - (days - 1 - i) * 86_400_000)),
+    sessions: 0,
+    views: 0,
+    clicks: 0,
+  }));
+  const byDay = new Map(daily.map((d) => [d.day, d]));
+  const totals = { sessions: 0, views: 0, inspectMs: 0, buys: 0, links: 0, panels: 0 };
+  const brands = new Map<string, VilleReport["brands"][number]>(
+    VILLE_BRANDS.map((brand) => [brand, { brand, visits: 0, views: 0, buys: 0, links: 0, inspectMs: 0 }])
+  );
+  const products = new Map<string, { brand: string; item: string; views: number; buys: number; links: number; ms: number }>();
+  const panels = new Map<string, number>();
+
+  for (const r of rows) {
+    const d = byDay.get(r.day);
+    if (!d) continue;
+    const count = Number(r.count) || 0;
+    const ms = Number(r.ms) || 0;
+    const b = brands.get(r.brand);
+    if (r.kind === "session") {
+      d.sessions += count;
+      totals.sessions += count;
+    } else if (r.kind === "shop") {
+      if (b) b.visits += count;
+    } else if (r.kind === "panel") {
+      totals.panels += count;
+      panels.set(r.item, (panels.get(r.item) ?? 0) + count);
+    } else if (r.kind === "product" || r.kind === "buy" || r.kind === "link") {
+      const key = `${r.brand}\u0000${r.item}`;
+      const p = products.get(key) ?? { brand: r.brand, item: r.item, views: 0, buys: 0, links: 0, ms: 0 };
+      products.set(key, p);
+      if (r.kind === "product") {
+        d.views += count;
+        totals.views += count;
+        totals.inspectMs += ms;
+        p.views += count;
+        p.ms += ms;
+        if (b) {
+          b.views += count;
+          b.inspectMs += ms;
+        }
+      } else {
+        d.clicks += count;
+        if (r.kind === "buy") {
+          totals.buys += count;
+          p.buys += count;
+          if (b) b.buys += count;
+        } else {
+          totals.links += count;
+          p.links += count;
+          if (b) b.links += count;
+        }
+      }
+    }
+  }
+
+  return {
+    days,
+    totals,
+    daily,
+    brands: [...brands.values()].sort((a, b) => b.views - a.views || b.visits - a.visits),
+    products: [...products.values()]
+      .map(({ ms, ...p }) => ({ ...p, avgMs: p.views ? Math.round(ms / p.views) : 0 }))
+      .sort((a, b) => b.views - a.views || b.buys + b.links - (a.buys + a.links))
+      .slice(0, 15),
+    panels: [...panels.entries()].map(([item, count]) => ({ item, count })).sort((a, b) => b.count - a.count),
+  };
+}
+
+export async function report(days: number): Promise<VilleReport> {
+  const database = await db();
+  const { results } = await database
+    .prepare(
+      `SELECT day, kind, brand, item, SUM(count) AS count, SUM(ms) AS ms FROM ville_stats
+       WHERE day >= ?1 GROUP BY day, kind, brand, item`
+    )
+    .bind(daysAgo(days - 1))
+    .all<VilleRow>();
+  return buildReport(results, days);
+}
+
 export type VilleSummary = {
   sessions: number;
   inspectMs: number;
