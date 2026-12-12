@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({
         <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
-        <ProjectActions project={project} liveLabel={isSoftware ? "Voir en ligne" : "Voir l'annonce"} />
+        <ProjectActions project={project} liveLabel={project.liveLabel ?? (isSoftware ? "Voir en ligne" : "Voir l'annonce")} />
         {saitoPlugin && (
           <Link
             href={`/saito/${saitoPlugin.slug}`}
