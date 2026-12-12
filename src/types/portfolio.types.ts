@@ -55,6 +55,23 @@ export interface ProjectPhase {
   description?: string;
 }
 
+export interface ProjectPreviewClip {
+  /** Vidéo MP4 (H.264) muette */
+  src: string;
+  /** Image d'attente sans extension : fichiers .avif et .webp à côté */
+  poster: string;
+}
+
+export interface ProjectPreview {
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  clip: ProjectPreviewClip;
+  /** Variante saisonnière, du jour `from` au jour `to` inclus (« MM-JJ »), qui peut enjamber le nouvel an */
+  seasonal?: ProjectPreviewClip & { from: string; to: string };
+}
+
 export interface ProjectImage {
   src: string;
   alt: string;
@@ -98,6 +115,8 @@ export interface Project {
   liveLabel?: string;
   /** Adresse appelée à l'ouverture de la page pour réveiller un serveur endormi (ex. offre gratuite Render) */
   wakeUrl?: string;
+  /** Courte vidéo muette en boucle, affichée en tête de la page détail */
+  preview?: ProjectPreview;
   highlights: string[];
   challenge?: string;
   result?: string;
