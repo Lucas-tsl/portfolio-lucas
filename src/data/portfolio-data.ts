@@ -119,6 +119,14 @@ export const portfolioData = {
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
       wakeUrl: "https://ville-novi.onrender.com/ping",
+      preview: {
+        alt: "Vue en hauteur de la place : la fontaine au centre, les bancs, les passants et les quatre boutiques autour.",
+        caption: "Un tour de la place, filmé dans le jeu (16 secondes, sans son).",
+        width: 960,
+        height: 540,
+        clip: { src: "/videos/projects/ville-groupe-novi/apercu-hiver.mp4", poster: "/videos/projects/ville-groupe-novi/apercu-hiver" },
+        seasonal: { from: "12-01", to: "01-06", src: "/videos/projects/ville-groupe-novi/apercu-noel.mp4", poster: "/videos/projects/ville-groupe-novi/apercu-noel" },
+      },
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
         "Les vrais produits en 3D : on les prend en main, on les fait tourner, on les ouvre, on les teste, avec une fiche claire (notes, caractéristiques, conseils, composition) et un lien vers la boutique",
