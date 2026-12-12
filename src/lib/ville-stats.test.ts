@@ -11,9 +11,11 @@ describe("parseEvents (statistiques du jeu /ville)", () => {
         { kind: "shop", brand: "Jozz Beauty", item: "", ms: 0 },
         { kind: "product", brand: "Physiomins", item: "Huile Silhouette · Coffret Mon Duo Anti-Cellulite", ms: 4200.6 },
         { kind: "panel", brand: "", item: "createur", ms: 0 },
+        { kind: "buy", brand: "Les Senteurs Gourmandes", item: "Vanille Patchouli", ms: 0 },
+        { kind: "link", brand: "Pur Eden", item: "Déo", ms: 0 },
       ],
     });
-    expect(events).toHaveLength(4);
+    expect(events).toHaveLength(6);
     expect(events[2].ms).toBe(4201);
   });
 
@@ -25,6 +27,8 @@ describe("parseEvents (statistiques du jeu /ville)", () => {
         { kind: "product", brand: "Jozz Beauty", item: "https://pub.example" },
         { kind: "admin", brand: "", item: "x" },
         { kind: "session", brand: "Jozz Beauty", item: "" },
+        { kind: "buy", brand: "", item: "Vanille Patchouli" },
+        { kind: "buy", brand: "Pur Eden", item: "" },
         "texte",
       ],
     });
