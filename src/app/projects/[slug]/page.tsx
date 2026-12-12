@@ -20,6 +20,7 @@ import { PROJECT_CONTEXT_LABELS, type Project, type ProjectStatus } from "@/type
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
+import { WakeServer } from "@/components/shared/wake-server";
 import { BASE_URL } from "@/lib/site";
 import { toDateTime } from "@/lib/utils";
 import { getLinkedArticles } from "@/lib/internal-links";
@@ -151,6 +152,7 @@ export default async function ProjectDetailPage({
           {project.description}
         </p>
         <ProjectActions project={project} liveLabel={project.liveLabel ?? (isSoftware ? "Voir en ligne" : "Voir l'annonce")} />
+        {project.wakeUrl && <WakeServer url={project.wakeUrl} />}
         {saitoPlugin && (
           <Link
             href={`/saito/${saitoPlugin.slug}`}
