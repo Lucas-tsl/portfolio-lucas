@@ -94,6 +94,8 @@ export interface Project {
   technologies: string[];
   githubUrl: string;
   liveUrl: string;
+  /** Libellé du bouton « Voir en ligne » quand il ne convient pas (ex. « Jouer ») */
+  liveLabel?: string;
   highlights: string[];
   challenge?: string;
   result?: string;

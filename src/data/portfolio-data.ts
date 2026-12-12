@@ -104,6 +104,50 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "ville-groupe-novi",
+      title: "La ville du Groupe Novi — visite 3D multijoueur",
+      description:
+        "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Tout est construit par le code, sans modèle 3D ni fichier son importé.",
+      summary: "Une ville de Noël en 3D dans le navigateur : les boutiques du Groupe Novi, leurs vrais produits et les autres visiteurs.",
+      role: "Conception, développement 3D, son et design",
+      context: "perso",
+      status: "En production",
+      year: "2026",
+      category: "Application",
+      technologies: ["Three.js", "JavaScript", "GLSL", "Web Audio", "WebRTC", "WebSocket", "Node.js", "Cloudflare"],
+      githubUrl: "https://github.com/Lucas-tsl/novi-map",
+      liveUrl: "https://lucas-troteseil.fr/ville",
+      liveLabel: "Jouer",
+      highlights: [
+        "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
+        "Les vrais produits en 3D : on les prend en main, on les fait tourner, on les ouvre, on les teste, avec une fiche claire (notes, caractéristiques, conseils, composition) et un lien vers la boutique",
+        "Multijoueur en temps réel : pseudo seulement, chat écrit de proximité modéré (insultes, liens, répétitions), voix de proximité pair à pair avec relais TURN",
+        "Vue à la 1re ou à la 3e personne, ondes au-dessus de qui parle, liste des visiteurs, possibilité de masquer quelqu'un",
+        "Interface de jeu mobile en paysage : joystick, boutons d'action, micro et chat, plein écran ; réglage de qualité automatique pour les téléphones",
+        "Menus façon jeu vidéo : écran de paramètres à onglets, « appuyer pour parler », et un personnage du créateur sur la place qui ouvre le carnet du projet",
+      ],
+      challenge:
+        "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans importer de modèles 3D ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
+      result:
+        "En ligne sur ce portfolio depuis décembre 2026 : six versions en un mois, une seule page HTML d'environ 4 000 lignes plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
+      timeline: [
+        { date: "Version 1.0", label: "La ville", description: "La place, la fontaine, les quatre boutiques et leurs vrais produits en 3D, décor de Noël, musique et bruitages synthétisés." },
+        { date: "Version 1.1", label: "Une ville vivante, à plusieurs", description: "Vendeurs qui parlent, terrasses, enfants et animaux, panneaux ; premier multijoueur avec chat et voix de proximité." },
+        { date: "Version 1.2", label: "Sécurité et graphismes", description: "Modération du chat, limites par connexion, pavés en relief, lanternes, réglage de qualité pour les téléphones." },
+        { date: "Version 1.3", label: "L'ambiance", description: "Écran d'accueil animé, lueur nocturne, visages et coiffures, nuages et fumée ; mise en ligne sur le portfolio." },
+        { date: "Version 1.4", label: "La voix", description: "Voix réparée, relais TURN, touches micro et souris libre, sons du chat." },
+        { date: "Version 1.5", label: "Mobile et 3e personne", description: "Joystick et boutons en paysage, vue à la 3e personne, ondes de voix, liste des visiteurs." },
+        { date: "Version 1.6", label: "Menus de jeu", description: "Écran de paramètres, carnet du projet et créateur sur la place, chat et micro repensés, nouvelle fiche produit." },
+      ],
+      images: [
+        { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },
+        { src: "/images/projects/ville-groupe-novi/produit.webp", alt: "Un parfum Vanille Patchouli en 3D à gauche, sa fiche à droite : prix, badges, notes olfactives en tableau et bouton Acheter sur le site", width: 800, height: 500, caption: "Un produit en main et sa fiche" },
+        { src: "/images/projects/ville-groupe-novi/carnet.webp", alt: "Le carnet du créateur : onglets Le jeu, Règles, Commandes, Développement, Technique, Crédits, et la frise des versions", width: 800, height: 500, caption: "Le carnet du projet, ouvert par le créateur" },
+        { src: "/images/projects/ville-groupe-novi/parametres.webp", alt: "Menu pause façon jeu vidéo : boutons Reprendre, Paramètres, Statistiques, À propos, et panneau de paramètres à onglets à droite", width: 800, height: 500, caption: "Le menu pause et ses paramètres" },
+        { src: "/images/projects/ville-groupe-novi/mobile.webp", alt: "Le jeu sur téléphone en paysage : joystick à gauche, boutons action, micro, chat et vue à droite", width: 800, height: 389, caption: "Sur téléphone, en paysage" },
+      ],
+    },
+    {
       id: "woocommerce-stories",
       title: "Plugin WooCommerce Stories",
       description:

@@ -239,12 +239,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"} : ${project.title}`}
+                aria-label={`${project.liveLabel ?? (project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne")} : ${project.title}`}
                 className={BTN_PRIMARY}
               >
                 <ExternalLink size={14} aria-hidden="true" />
-                <span className="lg:hidden">{project.category === "Rénovation" ? "Annonce" : "En ligne"}</span>
-                <span className="hidden lg:inline">{project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne"}</span>
+                <span className="lg:hidden">{project.liveLabel ?? (project.category === "Rénovation" ? "Annonce" : "En ligne")}</span>
+                <span className="hidden lg:inline">{project.liveLabel ?? (project.category === "Rénovation" ? "Voir l'annonce" : "Voir en ligne")}</span>
               </a>
             )}
           </>
