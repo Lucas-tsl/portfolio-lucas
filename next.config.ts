@@ -28,7 +28,8 @@ const securityHeaders = [
       // Notion images + Unsplash
       "img-src 'self' data: blob: https://s3.us-west-2.amazonaws.com https://prod-files-secure.s3.us-west-2.amazonaws.com https://secure.notion-static.com https://img.notionusercontent.com https://images.unsplash.com",
       // Cloudflare Web Analytics (envoi des mesures)
-      "connect-src 'self' https://cloudflareinsights.com",
+      // + réveil du serveur du mini-jeu /ville (Render) depuis sa page projet
+      "connect-src 'self' https://cloudflareinsights.com https://ville-novi.onrender.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -45,7 +46,7 @@ const villeCsp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
-  "connect-src 'self' wss://ville-novi.onrender.com https://cloudflareinsights.com",
+  "connect-src 'self' wss://ville-novi.onrender.com https://ville-novi.onrender.com https://cloudflareinsights.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

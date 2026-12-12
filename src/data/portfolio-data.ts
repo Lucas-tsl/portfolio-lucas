@@ -118,6 +118,7 @@ export const portfolioData = {
       githubUrl: "https://github.com/Lucas-tsl/novi-map",
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
+      wakeUrl: "https://ville-novi.onrender.com/ping",
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
         "Les vrais produits en 3D : on les prend en main, on les fait tourner, on les ouvre, on les teste, avec une fiche claire (notes, caractéristiques, conseils, composition) et un lien vers la boutique",
