@@ -11,7 +11,7 @@ export const VILLE_BRANDS = [
   "Pur Eden",
 ] as const;
 
-const KINDS = ["session", "shop", "product", "panel"] as const;
+const KINDS = ["session", "shop", "product", "panel", "buy", "link"] as const;
 type Kind = (typeof KINDS)[number];
 
 export type VilleEvent = { kind: Kind; brand: string; item: string; ms: number };
@@ -37,7 +37,7 @@ export function parseEvents(body: unknown): VilleEvent[] {
     if (typeof brand !== "string" || (brand !== "" && !(VILLE_BRANDS as readonly string[]).includes(brand))) continue;
     if (typeof item !== "string" || (item !== "" && !ITEM_RE.test(item))) continue;
     if (kind === "shop" && (!brand || item)) continue;
-    if (kind === "product" && (!brand || !item)) continue;
+    if ((kind === "product" || kind === "buy" || kind === "link") && (!brand || !item)) continue;
     if (kind === "session" && (brand || item)) continue;
     if (kind === "panel" && !item) continue;
     const time = typeof ms === "number" && Number.isFinite(ms) ? Math.min(Math.max(Math.round(ms), 0), MAX_MS) : 0;
@@ -113,12 +113,16 @@ export type VilleSummary = {
   inspectMs: number;
   products: { brand: string; item: string; count: number }[];
   shops: { brand: string; count: number }[];
+  /** Clics « Acheter » par produit */
+  buys: { brand: string; item: string; count: number }[];
+  /** Clics vers la boutique (Acheter + fiche complète) par marque */
+  clicks: { brand: string; count: number }[];
 };
 
 export async function summary(): Promise<VilleSummary> {
   const database = await db();
   const since = daysAgo(WINDOW_DAYS - 1);
-  const [totals, products, shops] = await database.batch([
+  const [totals, products, shops, buys, clicks] = await database.batch([
     database
       .prepare(
         `SELECT COALESCE(SUM(CASE WHEN kind = 'session' THEN count END), 0) AS sessions,
@@ -138,6 +142,18 @@ export async function summary(): Promise<VilleSummary> {
          WHERE day >= ?1 AND kind = 'shop' GROUP BY brand ORDER BY count DESC`
       )
       .bind(since),
+    database
+      .prepare(
+        `SELECT brand, item, SUM(count) AS count FROM ville_stats
+         WHERE day >= ?1 AND kind = 'buy' GROUP BY brand, item ORDER BY count DESC LIMIT 10`
+      )
+      .bind(since),
+    database
+      .prepare(
+        `SELECT brand, SUM(count) AS count FROM ville_stats
+         WHERE day >= ?1 AND kind IN ('buy', 'link') GROUP BY brand ORDER BY count DESC`
+      )
+      .bind(since),
   ]);
   const t = (totals.results[0] ?? {}) as { sessions?: number; inspectMs?: number };
   return {
@@ -145,5 +161,7 @@ export async function summary(): Promise<VilleSummary> {
     inspectMs: Number(t.inspectMs ?? 0),
     products: products.results as VilleSummary["products"],
     shops: shops.results as VilleSummary["shops"],
+    buys: buys.results as VilleSummary["buys"],
+    clicks: clicks.results as VilleSummary["clicks"],
   };
 }

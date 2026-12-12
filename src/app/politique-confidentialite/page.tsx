@@ -110,6 +110,27 @@ export default function PolitiqueConfidentialitePage() {
             distinguer un visiteur humain d&apos;un programme automatisé.
           </p>
         </section>
+
+        <section>
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Le mini-jeu « La ville du Groupe Novi »</h2>
+          <p className="mt-3">
+            Le jeu (page /ville) compte de façon anonyme ce qui s&apos;y passe : nombre de visites, boutiques visitées,
+            produits pris en main et temps passé, panneaux consultés, clics vers les sites des marques. Ce ne sont que des
+            totaux par jour, sans cookie, sans adresse IP enregistrée, sans pseudo ni identifiant : il est impossible d&apos;y
+            retrouver un visiteur. Ces totaux sont conservés 90 jours dans la base Cloudflare du site.
+          </p>
+          <p className="mt-3">
+            Vos réglages et vos statistiques personnelles restent dans votre navigateur (stockage local) et ne sont
+            jamais envoyés ; votre pseudo y est aussi mémorisé pour la prochaine visite. Pour jouer à plusieurs, votre pseudo, votre position et vos messages passent en direct
+            par un serveur hébergé chez Render, qui ne les enregistre pas. Si vous activez le micro, la voix est échangée
+            directement entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de
+            l&apos;autre visiteur, sauf si la connexion passe par le relais de Cloudflare.
+          </p>
+          <p className="mt-3">
+            Les liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée
+            vous concernant) pour que chaque marque sache que la visite vient du jeu.
+          </p>
+        </section>
       </div>
     </main>
   );
