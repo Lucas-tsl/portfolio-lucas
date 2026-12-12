@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@opennextjs/cloudflare", () => ({ getCloudflareContext: vi.fn() }));
-import { parseEvents } from "./ville-stats";
+import { buildReport, parseEvents } from "./ville-stats";
 
 describe("parseEvents (statistiques du jeu /ville)", () => {
   it("garde les événements valides envoyés par le jeu", () => {
@@ -41,5 +41,43 @@ describe("parseEvents (statistiques du jeu /ville)", () => {
     expect(parseEvents({ events: Array(200).fill(one) })).toHaveLength(50);
     expect(parseEvents(null)).toEqual([]);
     expect(parseEvents({ events: "x" })).toEqual([]);
+  });
+});
+
+describe("buildReport (onglet Ville de /admin)", () => {
+  const today = new Date("2026-12-12T15:00:00Z");
+  const row = (day: string, kind: string, brand: string, item: string, count: number, ms = 0) => ({ day, kind, brand, item, count, ms });
+
+  it("agrège par jour, par boutique et par produit, jours vides compris", () => {
+    const r = buildReport(
+      [
+        row("2026-12-12", "session", "", "", 3),
+        row("2026-12-10", "session", "", "", 2),
+        row("2026-12-12", "shop", "Physiomins", "", 2),
+        row("2026-12-12", "product", "Physiomins", "Gélules", 4, 20000),
+        row("2026-12-11", "product", "Pur Eden", "Huile", 1, 3000),
+        row("2026-12-12", "buy", "Physiomins", "Gélules", 1),
+        row("2026-12-12", "link", "Physiomins", "Gélules", 1),
+        row("2026-12-12", "panel", "", "tendances", 5),
+        row("2026-11-01", "session", "", "", 99), // hors période : ignoré
+      ],
+      7,
+      today
+    );
+    expect(r.daily).toHaveLength(7);
+    expect(r.daily[0].day).toBe("2026-12-06");
+    expect(r.daily[6]).toEqual({ day: "2026-12-12", sessions: 3, views: 4, clicks: 2 });
+    expect(r.totals).toEqual({ sessions: 5, views: 5, inspectMs: 23000, buys: 1, links: 1, panels: 5 });
+    expect(r.brands).toHaveLength(4);
+    expect(r.brands[0]).toEqual({ brand: "Physiomins", visits: 2, views: 4, buys: 1, links: 1, inspectMs: 20000 });
+    expect(r.products[0]).toEqual({ brand: "Physiomins", item: "Gélules", views: 4, buys: 1, links: 1, avgMs: 5000 });
+    expect(r.panels).toEqual([{ item: "tendances", count: 5 }]);
+  });
+
+  it("renvoie un rapport vide mais complet sans données", () => {
+    const r = buildReport([], 30, today);
+    expect(r.daily).toHaveLength(30);
+    expect(r.totals.sessions).toBe(0);
+    expect(r.products).toEqual([]);
   });
 });
