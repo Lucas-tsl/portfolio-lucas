@@ -140,6 +140,7 @@ export const portfolioData = {
         { date: "Version 1.5", label: "Mobile et 3e personne", description: "Joystick et boutons en paysage, vue à la 3e personne, ondes de voix, liste des visiteurs." },
         { date: "Version 1.6", label: "Menus de jeu", description: "Écran de paramètres, carnet du projet et créateur sur la place, chat et micro repensés, nouvelle fiche produit." },
         { date: "Version 1.7", label: "Tendances", description: "Panneau « Tendances » sur la place, alimenté par les statistiques anonymes des visiteurs, et tableau de bord privé." },
+        { date: "Version 1.8", label: "Les saisons", description: "Noël jusqu'au 6 janvier, puis un décor d'hiver aux couleurs des marques : fanions, guirlandes guinguette et comptines." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },
