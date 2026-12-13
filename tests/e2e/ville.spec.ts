@@ -36,7 +36,8 @@ test.describe("La ville du Groupe Novi", () => {
   test("le créateur ouvre le carnet du projet", async ({ page }) => {
     await enterCity(page);
     await page.evaluate(() => (window as unknown as { __game: Game }).__game.talkToDev());
-    await expect(page.locator("#about")).toBeVisible({ timeout: 5_000 });
+    // Le carnet s'ouvre 0,9 s après la réplique ; sur une machine chargée (4 villes 3D en parallèle) il faut plus de marge
+    await expect(page.locator("#about")).toBeVisible({ timeout: 15_000 });
     await page.locator('.cxTabs button[data-cx="dev"]').click();
     await expect(page.locator("#about")).toContainText("v1.0");
   });
