@@ -130,6 +130,38 @@ function DailyChart({ daily }: { daily: VilleReport["daily"] }) {
   );
 }
 
+/** Entonnoir du parcours d'achat simulé : une seule teinte, longueur = volume, taux par rapport à l'étape précédente */
+function Funnel({ totals }: { totals: VilleReport["totals"] }) {
+  const steps = [
+    { label: "Produits pris en main", value: totals.views },
+    { label: "Ajouts au panier", value: totals.carts },
+    { label: "Passages en caisse", value: totals.checkouts },
+    { label: "Commandes simulées", value: totals.orders },
+  ];
+  const max = Math.max(1, ...steps.map((s) => s.value));
+  return (
+    <ol className="space-y-3">
+      {steps.map((s, i) => (
+        <li key={s.label}>
+          <div className="flex items-baseline justify-between gap-4 text-sm">
+            <span className="font-medium text-zinc-900 dark:text-zinc-100">{s.label}</span>
+            <span className="tabular-nums text-zinc-700 dark:text-zinc-300">
+              <b>{nf.format(s.value)}</b>
+              {i > 0 && <span className="ml-2 text-xs text-zinc-500 dark:text-zinc-400">{rate(s.value, steps[i - 1].value)} de l&apos;étape d&apos;avant</span>}
+            </span>
+          </div>
+          <div className="mt-1 h-3 rounded-full bg-zinc-100 dark:bg-zinc-800" aria-hidden>
+            <div
+              className="h-full rounded-full bg-emerald-700 dark:bg-emerald-500"
+              style={{ width: s.value ? `${Math.max(1.5, (s.value / max) * 100)}%` : "0" }}
+            />
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Section({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
   return (
     <section className="mt-10">
@@ -228,9 +260,16 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
             <DailyChart daily={data.daily} />
           </Section>
 
+          <Section
+            title="Parcours d'achat (simulé)"
+            note="Depuis la v2.0 du jeu : panier, caisse au comptoir et commande fictive. Aucun paiement réel."
+          >
+            <Funnel totals={data.totals} />
+          </Section>
+
           <Section title="Par boutique" note="Clics = « Acheter » + « Voir la fiche » ; taux = clics ÷ produits pris en main.">
             <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
-              <table className="w-full min-w-[560px] text-left text-sm tabular-nums">
+              <table className="w-full min-w-[720px] text-left text-sm tabular-nums">
                 <thead className="bg-zinc-50 text-xs text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
                   <tr>
                     <th className={th}>Boutique</th>
@@ -239,6 +278,8 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
                     <th className={`${th} text-right`}>Acheter</th>
                     <th className={`${th} text-right`}>Fiche</th>
                     <th className={`${th} text-right`}>Taux de clic</th>
+                    <th className={`${th} text-right`}>Paniers</th>
+                    <th className={`${th} text-right`}>Commandes</th>
                     <th className={`${th} text-right`}>Inspection</th>
                   </tr>
                 </thead>
@@ -254,6 +295,8 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
                       <td className={`${td} text-right`}>{nf.format(b.buys)}</td>
                       <td className={`${td} text-right`}>{nf.format(b.links)}</td>
                       <td className={`${td} text-right`}>{rate(b.buys + b.links, b.views)}</td>
+                      <td className={`${td} text-right`}>{nf.format(b.carts)}</td>
+                      <td className={`${td} text-right`}>{nf.format(b.orders)}</td>
                       <td className={`${td} text-right`}>{duration(b.inspectMs)}</td>
                     </tr>
                   ))}
@@ -279,7 +322,7 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
                         {p.item}
                       </p>
                       <p className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
-                        {nf.format(p.views)} pris · {nf.format(p.buys)} acheter · {nf.format(p.links)} fiche · {duration(p.avgMs)} en
+                        {nf.format(p.views)} pris · {nf.format(p.carts)} panier · {nf.format(p.buys)} acheter · {nf.format(p.links)} fiche · {duration(p.avgMs)} en
                         moyenne
                       </p>
                     </div>

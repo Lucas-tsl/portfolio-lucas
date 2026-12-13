@@ -67,10 +67,10 @@ describe("buildReport (onglet Ville de /admin)", () => {
     expect(r.daily).toHaveLength(7);
     expect(r.daily[0].day).toBe("2026-12-06");
     expect(r.daily[6]).toEqual({ day: "2026-12-12", sessions: 3, views: 4, clicks: 2 });
-    expect(r.totals).toEqual({ sessions: 5, views: 5, inspectMs: 23000, buys: 1, links: 1, panels: 5 });
+    expect(r.totals).toEqual({ sessions: 5, views: 5, inspectMs: 23000, buys: 1, links: 1, panels: 5, carts: 0, checkouts: 0, orders: 0 });
     expect(r.brands).toHaveLength(4);
-    expect(r.brands[0]).toEqual({ brand: "Physiomins", visits: 2, views: 4, buys: 1, links: 1, inspectMs: 20000 });
-    expect(r.products[0]).toEqual({ brand: "Physiomins", item: "Gélules", views: 4, buys: 1, links: 1, avgMs: 5000 });
+    expect(r.brands[0]).toEqual({ brand: "Physiomins", visits: 2, views: 4, buys: 1, links: 1, inspectMs: 20000, carts: 0, orders: 0 });
+    expect(r.products[0]).toEqual({ brand: "Physiomins", item: "Gélules", views: 4, buys: 1, links: 1, carts: 0, avgMs: 5000 });
     expect(r.panels).toEqual([{ item: "tendances", count: 5 }]);
   });
 
@@ -79,5 +79,39 @@ describe("buildReport (onglet Ville de /admin)", () => {
     expect(r.daily).toHaveLength(30);
     expect(r.totals.sessions).toBe(0);
     expect(r.products).toEqual([]);
+  });
+
+  it("compte l'entonnoir du parcours d'achat simulé (panier, caisse, commande)", () => {
+    const r = buildReport(
+      [
+        row("2026-12-12", "product", "Jozz Beauty", "Coffret 5 Vernis", 6, 6000),
+        row("2026-12-12", "cart", "Jozz Beauty", "Coffret 5 Vernis", 3),
+        row("2026-12-12", "checkout", "Jozz Beauty", "", 2),
+        row("2026-12-12", "order", "Jozz Beauty", "", 1),
+      ],
+      7,
+      today
+    );
+    expect(r.totals).toMatchObject({ views: 6, carts: 3, checkouts: 2, orders: 1 });
+    expect(r.brands[0]).toMatchObject({ brand: "Jozz Beauty", carts: 3, orders: 1 });
+    expect(r.products[0]).toMatchObject({ item: "Coffret 5 Vernis", views: 6, carts: 3 });
+    expect(r.daily[6].clicks).toBe(0);
+  });
+});
+
+describe("parseEvents : parcours d'achat simulé", () => {
+  it("accepte panier, caisse et commande bien formés, rejette les autres", () => {
+    const out = parseEvents({
+      events: [
+        { kind: "cart", brand: "Jozz Beauty", item: "Coffret 5 Vernis The Nail Edit" },
+        { kind: "checkout", brand: "Jozz Beauty" },
+        { kind: "order", brand: "Jozz Beauty", ms: 999 },
+        { kind: "cart", brand: "Jozz Beauty" }, // panier sans produit
+        { kind: "order", brand: "" }, // commande sans boutique
+        { kind: "checkout", brand: "Jozz Beauty", item: "x" }, // caisse avec produit
+      ],
+    });
+    expect(out.map((e) => e.kind)).toEqual(["cart", "checkout", "order"]);
+    expect(out[2].ms).toBe(0);
   });
 });

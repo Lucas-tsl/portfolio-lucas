@@ -150,6 +150,7 @@ export const portfolioData = {
         { date: "Version 1.7", label: "Tendances", description: "Panneau « Tendances » sur la place, alimenté par les statistiques anonymes des visiteurs, et tableau de bord privé." },
         { date: "Version 1.8", label: "Les saisons", description: "Noël jusqu'au 6 janvier, puis un décor d'hiver aux couleurs des marques : fanions, guirlandes guinguette et comptines." },
         { date: "Version 1.9", label: "Finitions", description: "Vitrines aux couleurs des marques (stores rayés et lambrequins lettrés), la police du portfolio sur l'écran d'accueil, une interface unifiée et un bouton de retour au portfolio." },
+        { date: "Version 2.0", label: "Le parcours d'achat", description: "Panier dans toute la ville, passage en caisse au comptoir de chaque boutique, paiement simulé et ticket de caisse à télécharger ; l'entonnoir d'achat se suit dans l'espace privé." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },

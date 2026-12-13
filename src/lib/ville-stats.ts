@@ -11,7 +11,8 @@ export const VILLE_BRANDS = [
   "Pur Eden",
 ] as const;
 
-const KINDS = ["session", "shop", "product", "panel", "buy", "link"] as const;
+// v2.0 du jeu : parcours d'achat simulé — ajout au panier (cart), passage en caisse (checkout), commande fictive (order)
+const KINDS = ["session", "shop", "product", "panel", "buy", "link", "cart", "checkout", "order"] as const;
 type Kind = (typeof KINDS)[number];
 
 export type VilleEvent = { kind: Kind; brand: string; item: string; ms: number };
@@ -37,7 +38,8 @@ export function parseEvents(body: unknown): VilleEvent[] {
     if (typeof brand !== "string" || (brand !== "" && !(VILLE_BRANDS as readonly string[]).includes(brand))) continue;
     if (typeof item !== "string" || (item !== "" && !ITEM_RE.test(item))) continue;
     if (kind === "shop" && (!brand || item)) continue;
-    if ((kind === "product" || kind === "buy" || kind === "link") && (!brand || !item)) continue;
+    if ((kind === "product" || kind === "buy" || kind === "link" || kind === "cart") && (!brand || !item)) continue;
+    if ((kind === "checkout" || kind === "order") && (!brand || item)) continue;
     if (kind === "session" && (brand || item)) continue;
     if (kind === "panel" && !item) continue;
     const time = typeof ms === "number" && Number.isFinite(ms) ? Math.min(Math.max(Math.round(ms), 0), MAX_MS) : 0;
@@ -114,11 +116,11 @@ export type VilleRow = { day: string; kind: string; brand: string; item: string;
 
 export type VilleReport = {
   days: number;
-  totals: { sessions: number; views: number; inspectMs: number; buys: number; links: number; panels: number };
+  totals: { sessions: number; views: number; inspectMs: number; buys: number; links: number; panels: number; carts: number; checkouts: number; orders: number };
   /** Un point par jour, du plus ancien au plus récent, jours sans visite compris */
   daily: { day: string; sessions: number; views: number; clicks: number }[];
-  brands: { brand: string; visits: number; views: number; buys: number; links: number; inspectMs: number }[];
-  products: { brand: string; item: string; views: number; buys: number; links: number; avgMs: number }[];
+  brands: { brand: string; visits: number; views: number; buys: number; links: number; inspectMs: number; carts: number; orders: number }[];
+  products: { brand: string; item: string; views: number; buys: number; links: number; carts: number; avgMs: number }[];
   panels: { item: string; count: number }[];
 };
 
@@ -134,11 +136,11 @@ export function buildReport(rows: VilleRow[], days: number, today = new Date()):
     clicks: 0,
   }));
   const byDay = new Map(daily.map((d) => [d.day, d]));
-  const totals = { sessions: 0, views: 0, inspectMs: 0, buys: 0, links: 0, panels: 0 };
+  const totals = { sessions: 0, views: 0, inspectMs: 0, buys: 0, links: 0, panels: 0, carts: 0, checkouts: 0, orders: 0 };
   const brands = new Map<string, VilleReport["brands"][number]>(
-    VILLE_BRANDS.map((brand) => [brand, { brand, visits: 0, views: 0, buys: 0, links: 0, inspectMs: 0 }])
+    VILLE_BRANDS.map((brand) => [brand, { brand, visits: 0, views: 0, buys: 0, links: 0, inspectMs: 0, carts: 0, orders: 0 }])
   );
-  const products = new Map<string, { brand: string; item: string; views: number; buys: number; links: number; ms: number }>();
+  const products = new Map<string, { brand: string; item: string; views: number; buys: number; links: number; carts: number; ms: number }>();
   const panels = new Map<string, number>();
 
   for (const r of rows) {
@@ -155,11 +157,21 @@ export function buildReport(rows: VilleRow[], days: number, today = new Date()):
     } else if (r.kind === "panel") {
       totals.panels += count;
       panels.set(r.item, (panels.get(r.item) ?? 0) + count);
-    } else if (r.kind === "product" || r.kind === "buy" || r.kind === "link") {
+    } else if (r.kind === "checkout" || r.kind === "order") {
+      if (r.kind === "checkout") totals.checkouts += count;
+      else {
+        totals.orders += count;
+        if (b) b.orders += count;
+      }
+    } else if (r.kind === "product" || r.kind === "buy" || r.kind === "link" || r.kind === "cart") {
       const key = `${r.brand}\u0000${r.item}`;
-      const p = products.get(key) ?? { brand: r.brand, item: r.item, views: 0, buys: 0, links: 0, ms: 0 };
+      const p = products.get(key) ?? { brand: r.brand, item: r.item, views: 0, buys: 0, links: 0, carts: 0, ms: 0 };
       products.set(key, p);
-      if (r.kind === "product") {
+      if (r.kind === "cart") {
+        totals.carts += count;
+        p.carts += count;
+        if (b) b.carts += count;
+      } else if (r.kind === "product") {
         d.views += count;
         totals.views += count;
         totals.inspectMs += ms;
