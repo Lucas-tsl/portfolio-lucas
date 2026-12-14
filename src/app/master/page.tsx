@@ -19,7 +19,7 @@ export default function MasterPage() {
 
       <header className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-          Mastère 2 Data &amp; IA · 2026-2027
+          Mastère 2 Data &amp; IA · Nexa Digital School, Bordeaux (Darwin) · 2026-2027
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">
           Mes projets et échéances de <span className="gradient-text">l&apos;année de master</span>

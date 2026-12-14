@@ -7,12 +7,13 @@
 
 export const THESE_SUJET = {
   titre: "Navi Predict : prédire et réduire l'abandon de panier par l'IA dans un groupe e-commerce multi-marques",
-  entreprise: "Groupe NOVI (Bordeaux) : Les Senteurs Gourmandes, Jozz Beauty, Physiomins, Pure Eden",
+  entreprise: "Groupe NOVI (Bordeaux) : Les Senteurs Gourmandes, Jozz Beauty et Pur Eden sur WordPress / WooCommerce, Physiomins sur PrestaShop",
+  ecole: "Nexa Digital School, Bordeaux (Darwin)",
   mission: "Chef de projet Data / IA en alternance",
   problematique:
     "Comment un modèle d'apprentissage supervisé, intégré au parcours d'achat de quatre boutiques WooCommerce et PrestaShop, peut-il anticiper les abandons de panier et déclencher des relances utiles, tout en respectant le consentement des visiteurs (RGPD, Consent Mode V2), l'accessibilité et le cadre de l'AI Act ?",
   contexte: [
-    "Le Groupe NOVI exploite quatre boutiques en ligne sur deux CMS différents (WooCommerce et PrestaShop). Une part importante des paniers créés n'aboutit jamais à une commande, sans que l'on sache lesquels auraient pu être sauvés ni comment.",
+    "Le Groupe NOVI exploite quatre boutiques en ligne sur deux CMS différents : Les Senteurs Gourmandes, Jozz Beauty et Pur Eden sur WordPress avec WooCommerce, Physiomins sur PrestaShop. Une part importante des paniers créés n'aboutit jamais à une commande, sans que l'on sache lesquels auraient pu être sauvés ni comment.",
     "Les relances actuelles sont génériques : elles touchent tout le monde de la même façon, ou personne. Elles ne tiennent compte ni du profil de la session, ni du risque réel d'abandon.",
     "Le plugin Navi, déjà en production sur deux boutiques, possède un module panier : c'est le point d'intégration naturel pour afficher une aide ou une relance au bon moment.",
     "Ce sujet prolonge mon projet de M1, qui a validé toute la chaîne de prédiction sur des données simulées. La thèse passe aux données réelles, à l'intégration dans le parcours d'achat et à la mesure de l'effet des relances.",

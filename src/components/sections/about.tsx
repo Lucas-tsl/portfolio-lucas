@@ -24,12 +24,12 @@ export function AboutSection() {
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
             Chef de projet Data&nbsp;/&nbsp;IA en alternance chez Groupe NOVI à Bordeaux, où je travaille pour des marques comme{" "}
-            {(["Les Senteurs Gourmandes", "Jozz Beauty", "Physiomins", "Pure Eden"] as const).map((name, i, arr) => {
+            {(["Les Senteurs Gourmandes", "Jozz Beauty", "Physiomins", "Pur Eden"] as const).map((name, i, arr) => {
               const urls: Record<string, string> = {
                 "Les Senteurs Gourmandes": "https://www.lessenteursgourmandes.com",
                 "Jozz Beauty":             "https://www.jozzbeauty.fr",
                 "Physiomins":              "https://www.physiomins.fr",
-                "Pure Eden":               "https://www.pure-eden.fr",
+                "Pur Eden":               "https://pureden.fr",
               };
               return (
                 <span key={name}>

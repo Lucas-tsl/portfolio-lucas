@@ -170,7 +170,7 @@ export const FORMATION_FORMATS = [
 export const TRAINER = {
   paragraphs: [
     "Je suis Lucas Troteseil, chef de projet Data & IA en alternance chez Groupe NOVI à Bordeaux et en Master Data & IA à Nexa Digital School.",
-    "Au quotidien, je gère les sites WordPress et PrestaShop de marques e-commerce comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden : référencement, vitesse, outils Google et automatisation avec l'IA. J'ai aussi conçu le site de Kaizen Formations, un organisme de formation certifié Qualiopi.",
+    "Au quotidien, je gère les sites WordPress et PrestaShop de marques e-commerce comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pur Eden : référencement, vitesse, outils Google et automatisation avec l'IA. J'ai aussi conçu le site de Kaizen Formations, un organisme de formation certifié Qualiopi.",
     "Je propose ces formations gratuitement : c'est ma façon de transmettre ce que je pratique tous les jours, et de progresser comme formateur.",
   ],
   highlights: [

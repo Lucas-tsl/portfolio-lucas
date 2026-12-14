@@ -15,7 +15,7 @@ export const noviRoles = [
     type: "Alternance",
     current: true,
     description:
-      "Je soutiens des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden dans le développement, l'optimisation et le positionnement stratégique de leurs plateformes digitales.",
+      "Je soutiens des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pur Eden dans le développement, l'optimisation et le positionnement stratégique de leurs plateformes digitales.",
     missions: [
       "SEO technique : structure, balisage, maillage, sitemap, robots.txt, optimisation de +400 fiches produits",
       "Core Web Vitals : lazy loading, compression JS/CSS, images — conformité WCAG/ARIA",
@@ -82,7 +82,7 @@ export const education = [
   {
     period: "Oct. 2025 — Oct. 2027",
     degree: "Master Data & Intelligence Artificielle (M2 en cours)",
-    school: "Nexa Digital School",
+    school: "Nexa Digital School, Bordeaux (Darwin)",
     current: true,
     description:
       "Formation en alternance spécialisée en Data Science, Machine Learning et IA appliquée aux contextes métier. En cours.",
@@ -91,7 +91,7 @@ export const education = [
   {
     period: "Sept. 2024 — Sept. 2025",
     degree: "Bachelor — Développement Web & Applications",
-    school: "Nexa Digital School",
+    school: "Nexa Digital School, Bordeaux (Darwin)",
     current: false,
     description:
       "Bachelor informatique orienté développement web, gestion de projet et SEO. Obtenu en alternance chez Groupe NOVI.",
