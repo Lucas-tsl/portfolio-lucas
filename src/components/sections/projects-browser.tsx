@@ -8,7 +8,7 @@ import { LazyMotion, m as motion, AnimatePresence } from "framer-motion";
 const loadLayoutFeatures = () => import("@/lib/motion-features-layout").then((mod) => mod.default);
 import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
-import { PROJECT_CATEGORIES, PROJECT_CONTEXT_LABELS, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
+import { PROJECT_CATEGORIES, PROJECT_CONTEXT_FILTER_LABELS, PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
 import { slugify } from "@/lib/utils";
 
@@ -136,9 +136,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-            project.context === "pro"
-              ? "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300"
-              : "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300"
+            PROJECT_CONTEXT_STYLES[project.context]
           }`}
         >
           {PROJECT_CONTEXT_LABELS[project.context]}
@@ -289,7 +287,7 @@ export function ProjectsBrowser() {
     return [ALL, ...[...freq.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
   }, []);
 
-  // Nombre de projets par catégorie, selon le type choisi (pro / perso)
+  // Nombre de projets par catégorie, selon le type choisi (pro / perso / éducation)
   const inContext = activeContext === ALL ? projects : projects.filter((p) => p.context === activeContext);
   const categoryCount = (value: string) => inContext.filter((p) => p.category === value).length;
 
@@ -351,12 +349,12 @@ export function ProjectsBrowser() {
 
           <FilterGroup title="Type">
             <OptionButton active={activeContext === ALL} onClick={() => setActiveContext(ALL)} label="Tous les projets" count={projects.length} />
-            {(["pro", "perso"] as const).map((value) => (
+            {(["pro", "perso", "edu"] as const).map((value) => (
               <OptionButton
                 key={value}
                 active={activeContext === value}
                 onClick={() => setActiveContext(activeContext === value ? ALL : value)}
-                label={`${PROJECT_CONTEXT_LABELS[value]}s`}
+                label={PROJECT_CONTEXT_FILTER_LABELS[value]}
                 count={projects.filter((p) => p.context === value).length}
               />
             ))}
@@ -396,7 +394,7 @@ export function ProjectsBrowser() {
               {sorted.length} projet{sorted.length > 1 ? "s" : ""}
             </span>
             {activeCategoryLabel ? ` · ${activeCategoryLabel}` : ""}
-            {activeContext !== ALL ? ` · ${PROJECT_CONTEXT_LABELS[activeContext]}s` : ""}
+            {activeContext !== ALL ? ` · ${PROJECT_CONTEXT_FILTER_LABELS[activeContext]}` : ""}
           </p>
           {hasActiveFilters && (
             <button

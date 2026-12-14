@@ -15,6 +15,7 @@ export const THESE_SUJET = {
     "Le Groupe NOVI exploite quatre boutiques en ligne sur deux CMS différents (WooCommerce et PrestaShop). Une part importante des paniers créés n'aboutit jamais à une commande, sans que l'on sache lesquels auraient pu être sauvés ni comment.",
     "Les relances actuelles sont génériques : elles touchent tout le monde de la même façon, ou personne. Elles ne tiennent compte ni du profil de la session, ni du risque réel d'abandon.",
     "Le plugin Navi, déjà en production sur deux boutiques, possède un module panier : c'est le point d'intégration naturel pour afficher une aide ou une relance au bon moment.",
+    "Ce sujet prolonge mon projet de M1, qui a validé toute la chaîne de prédiction sur des données simulées. La thèse passe aux données réelles, à l'intégration dans le parcours d'achat et à la mesure de l'effet des relances.",
   ],
   sousQuestions: [
     "Quelles données de session et de commande sont disponibles, de quelle qualité, et dans quelles limites de consentement ?",

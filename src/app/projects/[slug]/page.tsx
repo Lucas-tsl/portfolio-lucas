@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
-import { PROJECT_CONTEXT_LABELS, type Project, type ProjectStatus } from "@/types/portfolio.types";
+import { PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
@@ -114,9 +114,7 @@ export default async function ProjectDetailPage({
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              project.context === "pro"
-                ? "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300"
-                : "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300"
+              PROJECT_CONTEXT_STYLES[project.context]
             }`}
           >
             {PROJECT_CONTEXT_LABELS[project.context]}
