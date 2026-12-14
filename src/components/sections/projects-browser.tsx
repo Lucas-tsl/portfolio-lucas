@@ -10,7 +10,6 @@ import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "
 import { projects } from "@/data/portfolio-data";
 import { PROJECT_CATEGORIES, PROJECT_CONTEXT_FILTER_LABELS, PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
-import { slugify } from "@/lib/utils";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:          "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -157,7 +156,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         >
           {project.status}
         </span>
-        <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.category}</span>
       </div>
       <h3
         id={`project-${project.id}`}
@@ -304,13 +303,21 @@ export function ProjectsBrowser() {
     });
   }, [search, activeContext, activeCategory, activeYear, activeStatus, activeTech]);
 
-  // Ordre de la grille : catégorie (ordre du filtre), puis année la plus récente
+  // Ordre de la grille : les projets les plus récents d'abord, partout ;
+  // à année égale, les projets en cours avant les archivés, puis l'ordre des catégories du filtre
   const sorted = useMemo(() => {
     const order = new Map(PROJECT_CATEGORIES.map((c, i) => [c.value as string, i]));
+    const live = (p: Project) => (p.status === "Archivé" ? 2 : p.status === "Disponible" ? 1 : 0);
     return [...filtered].sort(
-      (a, b) => (order.get(a.category) ?? 99) - (order.get(b.category) ?? 99) || Number(b.year) - Number(a.year)
+      (a, b) =>
+        Number(b.year) - Number(a.year) ||
+        live(a) - live(b) ||
+        (order.get(a.category) ?? 99) - (order.get(b.category) ?? 99)
     );
   }, [filtered]);
+
+  // Une section par année, de la plus récente à la plus ancienne
+  const years_ = useMemo(() => [...new Set(sorted.map((p) => p.year))], [sorted]);
 
   const hasActiveFilters = search || activeContext !== ALL || activeCategory !== ALL || activeYear !== ALL || activeStatus !== ALL || activeTech !== ALL;
 
@@ -408,17 +415,18 @@ export function ProjectsBrowser() {
         </div>
 
         {sorted.length > 0 ? (
-          // Une section par catégorie, dans l'ordre du filtre
-          PROJECT_CATEGORIES.map((c) => {
-            const items = sorted.filter((p) => p.category === c.value);
-            if (items.length === 0) return null;
+          // Une section par année, la plus récente d'abord
+          years_.map((year) => {
+            const items = sorted.filter((p) => p.year === year);
             return (
-              <section key={c.value} aria-labelledby={`cat-${slugify(c.value)}`} className="mt-8 first:mt-4">
+              <section key={year} aria-labelledby={`annee-${year}`} className="mt-8 first:mt-4">
                 <div className="mb-4 flex items-baseline gap-3 border-b border-zinc-200 pb-2 dark:border-zinc-800">
-                  <h2 id={`cat-${slugify(c.value)}`} className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                    {c.label}
+                  <h2 id={`annee-${year}`} className="text-lg font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+                    {year}
                   </h2>
-                  <span className="text-sm text-zinc-500 dark:text-zinc-400">{c.description}</span>
+                  <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                    {items.length} projet{items.length > 1 ? "s" : ""}
+                  </span>
                 </div>
                 <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
                   <AnimatePresence mode="popLayout">
