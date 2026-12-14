@@ -1,21 +1,37 @@
 export type ProjectStatus = "Actif" | "Disponible" | "Déployé" | "En production" | "Archivé";
 
-/** Projet mené dans un cadre professionnel (Groupe NOVI, clients) ou personnel (perso, études) */
-export type ProjectContext = "pro" | "perso";
+/** Projet mené dans un cadre professionnel (Groupe NOVI, clients), personnel ou éducatif (cours, mastère, thèse) */
+export type ProjectContext = "pro" | "perso" | "edu";
 
 export const PROJECT_CONTEXT_LABELS: Record<ProjectContext, string> = {
   pro: "Professionnel",
   perso: "Personnel",
+  edu: "Éducation",
+};
+
+/** Libellé du filtre « Type » de /projects (pluriel) */
+export const PROJECT_CONTEXT_FILTER_LABELS: Record<ProjectContext, string> = {
+  pro: "Professionnels",
+  perso: "Personnels",
+  edu: "Éducation",
+};
+
+/** Couleur du badge de cadre, sur les cartes et les pages projet */
+export const PROJECT_CONTEXT_STYLES: Record<ProjectContext, string> = {
+  pro: "bg-sky-100 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300",
+  perso: "bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-300",
+  edu: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
 };
 
 /** Nature du projet (et non sa technologie : les technologies ont leur propre filtre) */
-export type ProjectCategory = "Extension" | "Site web" | "Application" | "Outil interne" | "Maison connectée" | "Rénovation";
+export type ProjectCategory = "Extension" | "Site web" | "Application" | "Data & IA" | "Outil interne" | "Maison connectée" | "Rénovation";
 
 /** Catégories dans l'ordre d'affichage du filtre de /projects */
 export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string; description: string }[] = [
   { value: "Extension",     label: "Extensions WordPress & PrestaShop", description: "Plugins et modules prêts à installer" },
   { value: "Site web",      label: "Sites web",                         description: "Conçus et développés de A à Z" },
   { value: "Application",   label: "Applications",                      description: "Web, mobile et API" },
+  { value: "Data & IA",     label: "Data & IA",                         description: "Analyses, bases de données et modèles" },
   { value: "Outil interne", label: "Outils internes & automatisation",  description: "Automates et outils métier" },
   { value: "Maison connectée", label: "Maison connectée",            description: "Domotique et salon piloté depuis le téléphone" },
   { value: "Rénovation",    label: "Rénovation",                        description: "Projets hors code" },
