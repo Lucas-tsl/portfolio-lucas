@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MasterDashboard } from "@/components/master/master-dashboard";
@@ -26,6 +27,14 @@ export default function MasterPage() {
         <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           Titre RNCP 37137 « Chef de projet data et intelligence artificielle » : 5 blocs validés séparément, par 3 études de cas,
           3 jeux de rôle et une thèse professionnelle soutenue devant un jury.
+        </p>
+        <p className="mt-4">
+          <Link
+            href="/master/these"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+          >
+            Ma thèse : sujet, problématique et planning →
+          </Link>
         </p>
       </header>
 
