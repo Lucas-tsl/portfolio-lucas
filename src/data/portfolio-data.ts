@@ -15,7 +15,7 @@ export const portfolioData = {
     title: "Chef de projet Data / IA & Développeur Web",
     tagline: "En alternance chez Groupe NOVI et en Master Data & IA à Nexa, je soutiens des marques e-commerce dans leur performance web — SEO technique, Core Web Vitals, automatisation et IA appliquée.",
     about:
-      "Chef de projet Data / IA en alternance chez Groupe NOVI à Bordeaux, où je travaille pour des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pure Eden. SEO technique, Core Web Vitals, écosystème Google et intégration de LLMs dans les processus métier. En parallèle, je poursuis un Master Data & IA à Nexa Digital School. Dehors : surf sur l'Atlantique, escalade, et japonais en autodidacte.",
+      "Chef de projet Data / IA en alternance chez Groupe NOVI à Bordeaux, où je travaille pour des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pur Eden. SEO technique, Core Web Vitals, écosystème Google et intégration de LLMs dans les processus métier. En parallèle, je poursuis un Master Data & IA à Nexa Digital School. Dehors : surf sur l'Atlantique, escalade, et japonais en autodidacte.",
     email: "contact@lucas-troteseil.fr",
     github: "https://github.com/Lucas-tsl",
     linkedin: "https://www.linkedin.com/in/lucas-tsl/",
@@ -359,12 +359,12 @@ export const portfolioData = {
       challenge:
         "Régler à la fois des problèmes de conformité RGPD sur les cookies, d'accessibilité numérique et d'expérience produit sur les boutiques WooCommerce et PrestaShop du Groupe NOVI, sans multiplier les plugins tiers ni dégrader les Core Web Vitals.",
       result:
-        "Plugin déployé sur Les Senteurs Gourmandes, Jozz Beauty et Pure Eden (WordPress), et module en production sur Physiomins (PrestaShop) — même architecture à modules, fusionnant 3 déploiements site-spécifiques initiaux côté WordPress et adaptée à l'écosystème PrestaShop.",
+        "Plugin déployé sur Les Senteurs Gourmandes, Jozz Beauty et Pur Eden (WordPress), et module en production sur Physiomins (PrestaShop) — même architecture à modules, fusionnant 3 déploiements site-spécifiques initiaux côté WordPress et adaptée à l'écosystème PrestaShop.",
       timeline: [
         { date: "2024", label: "Déploiements site-spécifiques", description: "Développement initial de 3 hubs indépendants (hub-lsg, hub-pe, hub-jozz) pour répondre aux besoins cookies, accessibilité et panier de chaque boutique WooCommerce." },
         { date: "2025", label: "Fusion & généralisation (WordPress)", description: "Fusion des 3 déploiements en un plugin unique, architecture à registre de modules découplés du noyau, module Stories ajouté." },
         { date: "2025", label: "Portage PrestaShop", description: "Reprise de l'architecture du bouton flottant à 3 états pour PrestaShop : panier sticky calé sur le bouton natif du thème, stories natives par produit." },
-        { date: "2026", label: "Déploiements en production", description: "WordPress sur Les Senteurs Gourmandes, Jozz Beauty et Pure Eden ; PrestaShop sur Physiomins." },
+        { date: "2026", label: "Déploiements en production", description: "WordPress sur Les Senteurs Gourmandes, Jozz Beauty et Pur Eden ; PrestaShop sur Physiomins." },
       ],
       images: [
         {
@@ -568,7 +568,7 @@ export const portfolioData = {
       id: "novi-app",
       title: "NOVI App",
       description:
-        "Application mobile e-commerce premium en React Native/TypeScript qui agrège nativement 4 marques du Groupe NOVI (Les Senteurs Gourmandes, Jozz Beauty, Pure Eden, Physiomins) en unifiant les API WooCommerce et PrestaShop dans une seule expérience d'achat. Dépôt privé.",
+        "Application mobile e-commerce premium en React Native/TypeScript qui agrège nativement 4 marques du Groupe NOVI (Les Senteurs Gourmandes, Jozz Beauty, Pur Eden, Physiomins) en unifiant les API WooCommerce et PrestaShop dans une seule expérience d'achat. Dépôt privé.",
       summary: "Application mobile React Native qui réunit les 4 marques du Groupe NOVI dans un seul parcours d'achat.",
       role: "Développeur Mobile",
       context: "pro",
@@ -710,7 +710,7 @@ export const portfolioData = {
       id: "rue-lucas",
       title: "Rue Lucas — Réservations & Avis",
       description:
-        "Prototype réalisé pour mon projet de fin de Bachelor à Bordeaux (NexaDigitalClassroom), aujourd'hui archivé : système de réservation pensé pour la maison familiale de la rue Lucas, en trois dépôts — API REST Node.js/Express/MongoDB, dashboard admin Next.js 15/TypeScript et application mobile iOS native en Swift/SwiftUI. Dépôts privés, API et dashboard admin déployés en production sur Vercel.",
+        "Prototype réalisé pour mon projet de fin de Bachelor à Nexa Digital School, Bordeaux (Darwin), aujourd'hui archivé : système de réservation pensé pour la maison familiale de la rue Lucas, en trois dépôts — API REST Node.js/Express/MongoDB, dashboard admin Next.js 15/TypeScript et application mobile iOS native en Swift/SwiftUI. Dépôts privés, API et dashboard admin déployés en production sur Vercel.",
       summary: "Prototype de fin de Bachelor : API Node.js, dashboard Next.js et appli iOS SwiftUI pour réserver une maison familiale.",
       role: "Développeur Full-Stack",
       context: "edu",
@@ -962,7 +962,7 @@ export const portfolioData = {
       id: "hemicycle",
       title: "Hémicycle — contrôle d'accès par QR code",
       description:
-        "Projet de BTS SIO : application mobile Expo qui lit le QR code (vCard) du badge des députés, affiche leurs informations et leur photo, et enregistre chaque entrée dans l'hémicycle dans une base de données.",
+        "Projet du BTS SIO (lycée Chevrollier, Angers) : application mobile Expo qui lit le QR code (vCard) du badge des députés, affiche leurs informations et leur photo, et enregistre chaque entrée dans l'hémicycle dans une base de données.",
       summary: "Projet de BTS SIO : appli mobile Expo qui lit les QR codes vCard des badges et journalise les entrées.",
       role: "Développeur mobile",
       context: "edu",
@@ -982,7 +982,7 @@ export const portfolioData = {
       id: "java-cours",
       title: "Projets Java du Bachelor",
       description:
-        "Projets de cours en Java pendant le Bachelor : un jeu de rôle modélisé en objet avec son diagramme de classes UML, et l'évaluation finale d'initiation à Java avec stockage des données sur MongoDB Atlas.",
+        "Projets de cours en Java pendant le Bachelor Concepteur Développeur Web : un jeu de rôle modélisé en objet avec son diagramme de classes UML, et l'évaluation finale d'initiation à Java avec stockage des données sur MongoDB Atlas.",
       summary: "Projets de cours en Java : jeu de rôle modélisé en UML et évaluation finale avec MongoDB Atlas.",
       role: "Étudiant",
       context: "edu",
@@ -999,6 +999,71 @@ export const portfolioData = {
       highlights: [
         "Modélisation objet et diagramme de classes UML",
         "Persistance des données sur MongoDB Atlas",
+      ],
+    },
+    {
+      id: "gestion-vehicule",
+      title: "Gestion de véhicules et pleins d'essence",
+      description:
+        "Projet de Mastère 1 : API REST Flask et client console pour enregistrer des véhicules et leurs pleins d'essence, avec base SQLite, statistiques de consommation et import/export CSV.",
+      summary: "Projet de M1 : API REST Flask, client console et SQLite pour suivre les pleins et la consommation de véhicules.",
+      role: "Étudiant",
+      context: "edu",
+      status: "Archivé",
+      year: "2025",
+      category: "Application",
+      technologies: ["Python", "Flask", "SQLite", "CSV"],
+      githubUrl: "https://github.com/Lucas-tsl/gestion-vehicule",
+      liveUrl: "",
+      highlights: [
+        "API REST Flask : ajout, recherche et suppression de véhicules, enregistrement des pleins",
+        "Statistiques : consommation moyenne, coût total, kilomètres parcourus",
+        "Import de véhicules en CSV et export des statistiques",
+      ],
+    },
+    {
+      id: "biblioflow",
+      title: "BiblioFlow",
+      description:
+        "Projet du Bachelor Concepteur Développeur Web : application full-stack de gestion de bibliothèque en Angular, NestJS et PostgreSQL, conteneurisée avec Docker Compose et livrée par une pipeline Jenkins.",
+      summary: "Projet de Bachelor : appli full-stack Angular, NestJS et PostgreSQL, conteneurisée Docker et livrée par Jenkins.",
+      role: "Développeur Full-Stack",
+      context: "edu",
+      status: "Archivé",
+      year: "2025",
+      category: "Application",
+      technologies: ["Angular", "NestJS", "PostgreSQL", "Docker", "Jenkins"],
+      githubUrl: "https://github.com/Lucas-tsl/biblioflow-project",
+      liveUrl: "",
+      highlights: [
+        "Front-end Angular et back-end NestJS avec contrôle de santé",
+        "Environnements de développement et d'intégration continue séparés avec Docker Compose",
+        "Pipeline Jenkins complète",
+      ],
+    },
+    {
+      id: "bts-sio-ap",
+      title: "Projets du BTS SIO",
+      description:
+        "Projets du BTS SIO au lycée Chevrollier d'Angers : atelier de professionnalisation AP3 en PHP (2023), API REST Laravel de l'AP4 (2024) et site de réservation d'hôtel en PHP avec espace d'administration (2024).",
+      summary: "Projets de BTS SIO : atelier AP3 en PHP, API REST Laravel (AP4) et site de réservation d'hôtel en PHP.",
+      role: "Étudiant",
+      context: "edu",
+      status: "Archivé",
+      year: "2024",
+      category: "Site web",
+      technologies: ["PHP", "Laravel"],
+      githubUrl: "https://github.com/Lucas-tsl/AP3",
+      liveUrl: "",
+      variants: [
+        { label: "AP3", githubUrl: "https://github.com/Lucas-tsl/AP3" },
+        { label: "API AP4", githubUrl: "https://github.com/Lucas-tsl/API-AP4" },
+        { label: "Réservation d'hôtel", githubUrl: "https://github.com/Lucas-tsl/Hotel-Reservation" },
+      ],
+      highlights: [
+        "Ateliers de professionnalisation en PHP",
+        "API REST avec Laravel",
+        "Site de réservation : chambres, services, contact et administration",
       ],
     },
     {

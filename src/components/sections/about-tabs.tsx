@@ -43,7 +43,7 @@ const BRAND_URLS: Record<string, string> = {
   "Les Senteurs Gourmandes": "https://www.lessenteursgourmandes.com",
   "Jozz Beauty":             "https://www.jozzbeauty.fr",
   "Physiomins":              "https://www.physiomins.fr",
-  "Pure Eden":               "https://www.pure-eden.fr",
+  "Pur Eden":               "https://pureden.fr",
 };
 
 function BrandLink({ name }: { name: string }) {
@@ -162,7 +162,7 @@ function ExperiencePanel() {
                     <BrandLink name="Les Senteurs Gourmandes" />,{" "}
                     <BrandLink name="Jozz Beauty" />,{" "}
                     <BrandLink name="Physiomins" /> et{" "}
-                    <BrandLink name="Pure Eden" />{" "}
+                    <BrandLink name="Pur Eden" />{" "}
                     dans le développement, l&apos;optimisation et le positionnement stratégique de leurs plateformes digitales.
                   </>
                 ) : (
@@ -270,7 +270,7 @@ export function AboutContent() {
           </em>{" "}
           et{" "}
           <em className="text-zinc-700 dark:text-zinc-300">
-            <BrandLink name="Pure Eden" />
+            <BrandLink name="Pur Eden" />
           </em>{" "}
           dans le développement et le positionnement stratégique de leurs plateformes digitales — SEO technique, Core Web Vitals, écosystème Google et intégration IA.
         </p>

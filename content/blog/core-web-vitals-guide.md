@@ -11,7 +11,7 @@ status: "Publié"
 
 Quand on optimise les Core Web Vitals d'un site vitrine perso, le défi est limité. Quand on le fait sur plusieurs boutiques e-commerce avec plus de 400 fiches produits au total, des dizaines de variantes d'images, des plugins tiers et des thèmes WordPress qui datent de 2019, c'est une autre histoire.
 
-Voici ce que j'ai retenu après plusieurs mois à travailler sur les performances web de marques comme Les Senteurs Gourmandes, Jozz Beauty et Pure Eden chez Groupe NOVI.
+Voici ce que j'ai retenu après plusieurs mois à travailler sur les performances web de marques comme Les Senteurs Gourmandes, Jozz Beauty et Pur Eden chez Groupe NOVI.
 
 ## Les trois métriques qui comptent vraiment
 

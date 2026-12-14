@@ -26,7 +26,7 @@ export default function ThesePage() {
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
         <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-          {THESE_SUJET.entreprise} · {THESE_SUJET.mission}
+          {THESE_SUJET.entreprise} · {THESE_SUJET.mission} · {THESE_SUJET.ecole}
         </p>
       </header>
 
