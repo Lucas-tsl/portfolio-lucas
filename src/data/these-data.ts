@@ -191,3 +191,96 @@ export const THESE_RISQUES = [
   { risque: "Charge de travail avec l'alternance", cause: "Épreuves de janvier et de juin en parallèle", action: "Sprints courts, rédaction au fil de l'eau, une partie par phase" },
   { risque: "Informations internes rendues publiques", cause: "Cette page est en ligne", action: "N'y publier ni chiffres internes ni données clients" },
 ];
+
+/** Échéances officielles qui rythment le projet (dates de l'école) et jalons de thèse indicatifs. */
+export const THESE_ECHEANCES = [
+  { date: "2026-12-31", titre: "Cadrage de la thèse : entreprise, marché, problématique", type: "Jalon thèse", statut: "Indicative" },
+  { date: "2027-01-25", titre: "Étude de cas BC1 (7 h)", type: "Épreuve", statut: "Confirmée" },
+  { date: "2027-01-26", titre: "Étude de cas BC2 (7 h)", type: "Épreuve", statut: "Confirmée" },
+  { date: "2027-01-27", titre: "Jeux de rôle BC1 et BC4", type: "Épreuve", statut: "Confirmée" },
+  { date: "2027-03-31", titre: "Exploration des données et modélisation", type: "Jalon thèse", statut: "Indicative" },
+  { date: "2027-05-31", titre: "Application d'IA développée", type: "Jalon thèse", statut: "Indicative" },
+  { date: "2027-06-14", titre: "Étude de cas BC3 (7 h)", type: "Épreuve", statut: "Confirmée" },
+  { date: "2027-06-15", titre: "Oral blanc de soutenance", type: "Épreuve", statut: "Confirmée" },
+  { date: "2027-08-22", titre: "Dépôt de la thèse, du ZIP et du support (23h59)", type: "Rendu final", statut: "Confirmée" },
+  { date: "2027-09-03", titre: "Soutenance + jeu de rôle client BC5 (90 min)", type: "Soutenance", statut: "Confirmée" },
+];
+
+export interface Livrable {
+  nom: string;
+  format: string;
+  echeance: string;
+  contenu: string[];
+}
+
+/** Tout ce qu'il faut restituer à la fin, d'après le guide des évaluations certificatives (V2 30/09/2026). */
+export const THESE_LIVRABLES: Livrable[] = [
+  {
+    nom: "Dossier de thèse",
+    format: "PDF · NOM_PRENOM_PROJET.pdf",
+    echeance: "22/08/2027, 23h59",
+    contenu: [
+      "50 pages (± 10 %) hors annexes, Times New Roman 12, Arial 11 ou Calibri 12, marges 2,5 cm, interligne 1,5 maximum",
+      "Page de garde : projet, nom, entreprise, tuteur, promotion, logo Nexa Digital School",
+      "Sommaire paginé, glossaire conseillé",
+      "Déclaration d'usage de l'IA générative (obligatoire)",
+      "5 parties (une par bloc) et une conclusion, voir le plan ci-dessous",
+      "Plagiat 10 % maximum, sources citées en note de bas de page (moins de 5 ans)",
+    ],
+  },
+  {
+    nom: "Annexes du dossier",
+    format: "Dans le PDF, hors décompte",
+    echeance: "Avec le dossier",
+    contenu: [
+      "Partie 1 : dictionnaire de données, cartographie des flux, captures des contrôles, extraits de fiches de veille",
+      "Partie 2 : extraits de notebooks commentés",
+      "Partie 3 : schéma d'architecture, captures du déploiement, plan de tests, grille d'accessibilité, registre RGPD complet, matrice des risques",
+      "Partie 4 : charte éthique complète, tableau de bord et budget détaillés, exemple de rapport à la direction",
+    ],
+  },
+  {
+    nom: "ZIP technique",
+    format: "ZIP",
+    echeance: "22/08/2027, 23h59",
+    contenu: [
+      "URL publique de l'application",
+      "URL du dépôt Git (facultatif)",
+      "Code source complet (API, intégration Navi, back-office, notebooks)",
+      "Export SQL de la base (dump)",
+      "Fichiers de configuration",
+      "README : prérequis, installation, identifiants de test, connexion à la base SQL, accès administrateur au back-office, compatibilité multi-navigateur",
+    ],
+  },
+  {
+    nom: "Application d'IA déployée",
+    format: "Application web en ligne",
+    echeance: "Fin mai 2027, puis en ligne jusqu'à la soutenance",
+    contenu: [
+      "Modèle d'apprentissage supervisé intégré (chargement, prédiction, restitution)",
+      "Contrôles de saisie et gestion des erreurs, tests fonctionnels et de sécurité",
+      "Déploiement sécurisé : HTTPS, secrets, accès, journalisation, sauvegardes",
+      "Accessible (RGAA / WCAG) et conforme RGPD, information de l'utilisateur sur l'IA",
+    ],
+  },
+  {
+    nom: "Support de soutenance",
+    format: "PDF · NOM_PRENOM_PREZ.pdf",
+    echeance: "22/08/2027, 23h59",
+    contenu: [
+      "Diaporama synthétique pour 30 min de présentation et la démonstration",
+      "Version provisoire à présenter à l'oral blanc du 15/06/2027",
+    ],
+  },
+  {
+    nom: "Soutenance orale",
+    format: "90 min devant le jury",
+    echeance: "03/09/2027",
+    contenu: [
+      "Présentation du projet et démonstration de l'application (30 min)",
+      "Questions-réponses sur les choix et les résultats (15 min)",
+      "Entretien professionnel sur l'expérience et les compétences (15 min)",
+      "Jeu de rôle client BC5 : changement d'environnement, objections, réclamations (30 min)",
+    ],
+  },
+];
