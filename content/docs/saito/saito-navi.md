@@ -17,7 +17,7 @@ Vous pouvez aussi télécharger l'archive depuis [WordPress.org](https://wordpre
 
 1. Téléchargez [`navi.zip`](https://github.com/Lucas-tsl/saito-navi-prestashop/releases/latest/download/navi.zip) (dernière version publiée sur GitHub).
 2. Dans **Modules > Gestionnaire de modules > Installer un module**, déposez le zip. Par FTP, vous pouvez aussi copier le dossier `navi/` dans `modules/`, puis installer le module depuis le gestionnaire.
-3. Ouvrez **Modules > Navi > Configurer** pour régler la bannière cookies (logo, texte, liens vers la politique de confidentialité et les mentions légales).
+3. Ouvrez **Personnaliser > Saito > Saito Navi** (ou **Modules > Gestionnaire de modules > Navi > Configurer**, qui reste valable) pour régler la bannière cookies (logo, texte, liens vers la politique de confidentialité et les mentions légales).
 
 Compatible PrestaShop 1.7 à 8.x.
 

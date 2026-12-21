@@ -12,7 +12,7 @@ Compatible PrestaShop 1.7.1 à 8.x et PHP 7.1 à 8.1. Aucun override, aucune mod
 
 ## Tester avant d'activer
 
-1. **Configurer** > mode **Test** > Enregistrer, puis cliquez sur **Activer le mode test sur ce navigateur** : seul ce navigateur utilise le cache.
+1. Dans **Personnaliser > Saito > Saito Cache** (ou **Configurer** depuis le gestionnaire de modules) : mode **Test** > Enregistrer, puis cliquez sur **Activer le mode test sur ce navigateur** : seul ce navigateur utilise le cache.
 2. Sur la boutique, déconnecté et panier vide, ouvrez les outils de développement > Réseau. L'en-tête `X-Saito-Cache` doit passer de `MISS` à `HIT` au rechargement. Une page non concernée renvoie `BYPASS` avec la raison (panier non vide, paramètre d'URL…).
 3. Vérifiez l'ajout au panier, la connexion, les filtres, les formulaires, le bandeau cookies et le mobile, puis passez en mode **Actif**.
 

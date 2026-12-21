@@ -100,7 +100,7 @@ export default function SaitoPage() {
             {
               icon: LayoutGrid,
               title: "Un seul menu « Saito »",
-              text: "Sur WordPress, toutes les extensions se rangent dans le même menu d'administration, avec un tableau de bord, des outils (CSS et JS additionnels) et la documentation. Sur PrestaShop, chaque module a sa page de configuration.",
+              text: "Sur WordPress comme sur PrestaShop, les extensions se rangent dans le même menu d'administration, avec un tableau de bord, un onglet par extension et la documentation.",
             },
             {
               icon: Code2,
@@ -120,6 +120,55 @@ export default function SaitoPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Le menu Saito, détaillé par plateforme (saito-hub : embarqué dans chaque extension) */}
+      <section id="menu-saito" className="mt-20 scroll-mt-24" aria-labelledby="saito-menu">
+        <h2 id="saito-menu" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Le menu Saito dans votre back-office
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          Dès qu&apos;une extension Saito est installée, un menu « Saito » regroupe toutes les autres. Il est embarqué dans
+          chaque extension : rien à installer en plus, et il reste en place tant qu&apos;une extension Saito est active.
+        </p>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              platform: "WordPress",
+              path: "Saito",
+              items: [
+                ["Tableau de bord", "les extensions Saito, installées ou non, avec leur version et un accès direct aux réglages."],
+                ["Un sous-menu par extension active", "ajouté par l'extension elle-même."],
+                ["Outils", "CSS et JavaScript additionnels, sans modifier le thème."],
+                ["Documentation", "code source, documentation et fiche WordPress.org de chaque extension."],
+              ],
+            },
+            {
+              platform: "PrestaShop",
+              path: "Personnaliser > Saito",
+              items: [
+                ["Tableau de bord", "les modules Saito, installés ou non, avec leur version, un bouton Réglages ou Télécharger et un lien vers leur page ici."],
+                ["Un onglet par module installé", "Saito Navi, Saito AI Disclosure (et son Registre IA), Saito Cache, Saito Top Bar."],
+                ["Documentation", "la description de chaque module et le lien vers sa page."],
+                ["Toujours disponible", "si le module qui porte le menu est désinstallé, un autre module Saito le reprend. L'ancien chemin Modules > Configurer reste valable."],
+              ],
+            },
+          ].map(({ platform, path, items }) => (
+            <div key={platform} className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+              <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{platform}</h3>
+              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Menu <strong className="font-semibold text-zinc-800 dark:text-zinc-200">{path}</strong>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                {items.map(([label, text]) => (
+                  <li key={label}>
+                    <span className="font-medium text-zinc-900 dark:text-zinc-100">{label}</span> : {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
