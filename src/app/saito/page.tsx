@@ -169,6 +169,31 @@ export default function SaitoPage() {
             </div>
           ))}
         </div>
+        <div className="mt-6 grid items-start gap-5 md:grid-cols-[1fr_auto]">
+          {[
+            { file: "tableau-de-bord", width: 1600, height: 517, alt: "Tableau de bord Saito dans le back-office PrestaShop : les quatre modules Saito Navi, Saito AI Disclosure, Saito Cache et Saito Top Bar, actifs, avec leur version, un bouton Réglages et un lien Documentation", caption: "PrestaShop : le tableau de bord Saito" },
+            { file: "menu", width: 422, height: 438, alt: "Menu Saito ouvert dans la barre latérale du back-office PrestaShop : Tableau de bord, Saito Navi, Saito AI Disclosure, Registre IA, Saito Cache, Saito Top Bar et Documentation", caption: "Le menu Saito ouvert" },
+          ].map((f) => (
+            <figure key={f.file} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+              <a href={`/images/saito/menu-prestashop/${f.file}.webp`} target="_blank" rel="noopener noreferrer" className="block bg-zinc-100 p-3 dark:bg-zinc-950">
+                <picture>
+                  <source srcSet={`/images/saito/menu-prestashop/${f.file}.avif`} type="image/avif" />
+                  <img
+                    src={`/images/saito/menu-prestashop/${f.file}.webp`}
+                    alt={f.alt}
+                    width={f.width}
+                    height={f.height}
+                    loading="lazy"
+                    decoding="async"
+                    className={f.file === "menu" ? "mx-auto h-auto w-full max-w-[211px]" : "h-auto w-full"}
+                  />
+                </picture>
+                <span className="sr-only"> (agrandir dans un nouvel onglet)</span>
+              </a>
+              <figcaption className="border-t border-zinc-200 px-4 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">{f.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
