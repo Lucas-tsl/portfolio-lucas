@@ -5,7 +5,7 @@ summary: Installer et régler la barre défilante avis clients et messages promo
 
 ## Installation
 
-1. Téléchargez `saitotopbar-x.y.z.zip` depuis la page [Releases](https://github.com/Lucas-tsl/saito-topbar-prestashop/releases) du dépôt.
+1. Téléchargez [`saitotopbar.zip`](https://github.com/Lucas-tsl/saito-topbar-prestashop/releases/latest/download/saitotopbar.zip), toujours la dernière version publiée ([toutes les versions](https://github.com/Lucas-tsl/saito-topbar-prestashop/releases)).
 2. Dans **Modules > Gestionnaire de modules > Installer un module**, déposez le zip.
 3. Si le module Bannière d'information (infobanner) est actif, désactivez-le, sinon deux bandeaux s'affichent.
 4. **Paramètres avancés > Performances > Vider le cache**.
@@ -14,7 +14,7 @@ Compatible PrestaShop 1.7.6 à 8.x (testé sur 8.2.7) et PHP 7.4 à 8.3, avec to
 
 ## Réglages
 
-Ils se trouvent dans **Modules > Saito Top Bar > Configurer**.
+Ils se trouvent dans **Personnaliser > Saito > Saito Top Bar** (ou **Modules > Gestionnaire de modules > Saito Top Bar > Configurer**, qui reste valable).
 
 | Réglage | Par défaut | Remarque |
 |---|---|---|

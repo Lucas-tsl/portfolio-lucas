@@ -13,7 +13,7 @@ summary: Signaler les contenus et images générés ou modifiés par IA, en text
 ### PrestaShop
 
 1. Téléchargez [`saitoaidisclosure.zip`](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip), toujours la dernière version publiée (code source : [saito-ai-disclosure-prestashop](https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop)).
-2. Installez-le depuis **Modules > Gestionnaire de modules > Installer un module**, puis ouvrez **Configurer** pour régler les mentions.
+2. Installez-le depuis **Modules > Gestionnaire de modules > Installer un module**, puis ouvrez **Personnaliser > Saito > Saito AI Disclosure** (ou **Configurer** depuis le gestionnaire de modules) pour régler les mentions.
 
 Compatible PrestaShop 1.7.6 à 8.x, PHP 7.1 à 8.3. Si la boutique utilise un cache de pages, videz-le après un changement de réglages.
 
@@ -61,7 +61,7 @@ Le module reprend les mêmes mentions, icônes, JSON-LD, détection à l'import 
 - **Affichage** : sur la fiche produit à l'emplacement choisi (sous « Ajouter au panier », bloc réassurance, sous les photos ou en bas de fiche), sous le contenu des pages CMS et en tête des catégories.
 - **Étiquettes sur les images** : posées côté navigateur à partir de l'URL des images produit, partout où elles s'affichent (fiche, listes, recherche, carrousels), sans modifier le thème ni décaler la mise en page.
 - **Texte des mentions** : saisi par langue de la boutique dans la configuration du module.
-- **Registre IA** : **Catalogue > Registre IA**, avec filtres, compteurs et export CSV (séparateur `;`, ouvrable dans Excel).
+- **Registre IA** : **Personnaliser > Saito > Registre IA**, avec filtres, compteurs et export CSV (séparateur `;`, ouvrable dans Excel).
 - **Détection à l'envoi** : le fichier est lu au moment de l'envoi, car PrestaShop ré-encode ensuite l'original et efface ses métadonnées.
 - **Widget** pour le thème, l'équivalent du shortcode :
   - `{widget name='saitoaidisclosure'}` : mention du contenu de la page ;
