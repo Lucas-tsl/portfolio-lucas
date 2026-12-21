@@ -9,10 +9,23 @@ test.describe("Projects", () => {
     await expect(cards.first()).toBeVisible();
   });
 
-  test("technology filter chips are present", async ({ page }) => {
+  test("technology filter narrows the project list", async ({ page }) => {
     await page.goto("/projects");
-    const filterGroup = page.getByRole("group", { name: /filtrer par technologie/i });
-    await expect(filterGroup).toBeVisible();
+    const filters = page.getByRole("complementary", { name: /filtrer les projets/i });
+    const technology = filters.getByRole("combobox", { name: /technologie/i });
+    await expect(technology).toBeVisible();
+
+    const cards = page.locator("article");
+    await expect(cards.first()).toBeVisible();
+    const total = await cards.count();
+
+    // Option 0 is "all technologies": pick the first real one
+    await technology.selectOption({ index: 1 });
+    await expect.poll(() => cards.count()).toBeLessThan(total);
+    await expect(cards.first()).toBeVisible();
+
+    await page.getByRole("button", { name: /réinitialiser les filtres/i }).click();
+    await expect(cards).toHaveCount(total);
   });
 
   test("project detail page renders title and stack", async ({ page }) => {
