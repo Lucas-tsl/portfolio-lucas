@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// `next dev` recharge les modules avec eval() : sans cette permission, aucun JavaScript ne s'exécute.
+// Jamais ajoutée par `next build` : la règle du site en ligne ne change pas.
+const devScriptSrc = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -19,7 +23,7 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Next.js inline scripts + JSON-LD + Cloudflare Web Analytics + Turnstile (anti-spam)
-      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com",
+      `script-src 'self' 'unsafe-inline'${devScriptSrc} https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
       // Turnstile s'affiche dans une iframe Cloudflare
       "frame-src https://challenges.cloudflare.com",
       // Tailwind inline styles + Framer Motion
