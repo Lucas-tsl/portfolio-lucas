@@ -64,5 +64,10 @@
     "vite": "^8.0.16",
     "vitest": "^4.1.9",
     "wrangler": "^4.164.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.33"
+    }
   }
 }
