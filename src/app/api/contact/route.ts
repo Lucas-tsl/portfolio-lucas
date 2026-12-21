@@ -35,7 +35,7 @@ function isRateLimited(ip: string): boolean {
 
 const contactSchema = z.object({
   name: z.string().min(2, "Le nom est trop court").max(100),
-  email: z.string().email("L'adresse email n'est pas valide").max(254),
+  email: z.email("L'adresse email n'est pas valide").max(254),
   subject: z.string().min(1, "Veuillez sélectionner un sujet").max(100),
   message: z.string().min(10, "Le message doit contenir au moins 10 caractères").max(5000),
   // Anti-spam
@@ -164,7 +164,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, message: "Email envoyé avec succès !" }, { status: 200 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ success: false, error: error.errors }, { status: 400 });
+      return NextResponse.json({ success: false, error: error.issues }, { status: 400 });
     }
     console.error("[contact] Erreur inattendue:", error);
     return NextResponse.json({ success: false, error: "Erreur interne du serveur" }, { status: 500 });
