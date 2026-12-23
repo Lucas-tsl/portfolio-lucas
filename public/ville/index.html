@@ -535,7 +535,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.7 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.8 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -551,7 +551,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.7</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.8</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -617,7 +617,8 @@
           <li><b>v2.4 · Des personnages sculptés</b><span>Conseillères, clientes et passants refaits dans Blender : visages, mains, coiffures, vestes, jupes et chaussures modelés, avec un squelette qui plie coudes et genoux. Les conseillères tiennent vraiment le produit dans la main.</span></li>
           <li><b>v2.5 · Les looks</b><span>Huit looks complets dans le miroir Jozz Beauty : yeux, teint et lèvres accordés, avec la liste des produits et le prix. On peut les modifier, enregistrer les siens et tout ajouter au panier d’un clic. Le bronzer et l’enlumineur s’essaient aussi.</span></li>
           <li><b>v2.6 · Toute la gamme en rayon</b><span>Les 15 produits permanents Jozz Beauty sont modélisés d’après les photos officielles et rangés par rayon : lèvres, teint, yeux. Chaque teinte se prend en main et s’essaie dans le miroir, où le maquillage est plus fidèle.</span></li>
-          <li class="now"><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
+          <li><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
+          <li class="now"><b>v2.8 · Le grand réassort</b><span>Plus de 220 produits des quatre marques entrent en boutique : parfums, brumes, sérums, compléments, cures, palettes, trousses et sacs. Ils sont présentés sur de nouveaux meubles : îlot central, colonne à quatre faces, mur de niches, table ronde et étal de caisses. Côté miroir, le bronzer est mieux fondu et douze looks s’ajoutent.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -652,7 +653,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.7</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.8</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -665,7 +666,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.7</div>
+<div id="badge" class="hidden">Prototype v2.8</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -1208,7 +1209,7 @@ function inkMat(key, w, h, draw, metal = false) {   // impression sur fond trans
 // lignes de texte : [texte, police, taille, décalage]. vertical : le texte monte le long du produit
 function inkLines(key, w, h, color, lines, vertical) {
   return inkMat(key, w, h, x => { x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.translate(w / 2, h / 2); if (vertical) x.rotate(-Math.PI / 2);
-    lines.forEach(([t, f, s, y]) => { x.font = f.replace('$', s + 'px'); const max = (vertical ? h : w) * .97, m = x.measureText(t).width; x.save(); x.translate(0, y); if (m > max) x.scale(max / m, max / m); x.fillText(t, 0, 0); x.restore(); }); });
+    lines.forEach(([t, f, s, y]) => { x.font = f.replace('$', s + 'px'); if (!t) return; const max = (vertical ? h : w) * .97, m = x.measureText(t).width; x.save(); x.translate(0, y); if (m > max) x.scale(max / m, max / m); x.fillText(t, 0, 0); x.restore(); }); });
 }
 const wrapInk = (g, r, y0, y1, half, m) => mesh(geo('cyl', r, r, y1 - y0, 18, 1, true, -half, half * 2), m, 0, (y0 + y1) / 2, 0, g);
 const logoInk = c => tintedLogo('img/logo-jozz-white.png', c);
@@ -1245,7 +1246,7 @@ function buildJozz(g, p, hq) {
       break; }
     case 'loving-shine': { // gloss : flacon carré, bague et capuchon dorés à arêtes biseautées
       const K = 1.9e-4; mesh(sqGeo(78 * K, 262 * K, .12), mat(c, { roughness:.22 }), 0, 22 * K, 0, g); mesh(sqGeo(106 * K, 288 * K, .1), fresnelMat('#ffffff', .05, .55), 0, 0, 0, g);
-      mesh(geo('plane', 76 * K, 212 * K), inkLines('loving', 256, 720, '#fbe9b8', [['Loving Shine', '700 $ ' + SCRIPT, 104, -44], ['LIP GLOSS HYDRATANT', '500 $ ' + SANS, 44, 40], ['MOISTURISING LIP GLOSS', 'italic 400 $ ' + SANS, 30, 84]], true), 0, 150 * K, 54 * K, g);
+      mesh(geo('plane', 76 * K, 212 * K), inkLines('loving' + (p.nom || ''), 256, 720, '#fbe9b8', [[p.nom || 'Loving Shine', '700 $ ' + SCRIPT, p.nom ? 78 : 104, -44], [p.sous || 'LIP GLOSS HYDRATANT', '500 $ ' + SANS, 44, 40], [p.nom ? '' : 'MOISTURISING LIP GLOSS', 'italic 400 $ ' + SANS, 30, 84]], true), 0, 150 * K, 54 * K, g);
       mesh(sqGeo(106 * K, 56 * K, .16, .07), jSatin(), 0, 288 * K, 0, g); lid(348 * K, { lift:.075, aside:.05 }); mesh(sqGeo(107 * K, 122 * K, .16, .07), jSatin(), 0, 0, 0, cap); mesh(geo('cyl', 44 * K, 44 * K, 8 * K, S), white, 0, -2 * K, 0, cap); stem(K, 11, 226, 16, 32);
       break; }
     case 'satin-silk': { // rouge à lèvres doré à base carrée
@@ -1269,13 +1270,15 @@ function buildJozz(g, p, hq) {
       wrapInk(g, 14.8 * K, 118 * K, 262 * K, 1, ink); const lg = wrapInk(g, 14.85 * K, 52 * K, 92 * K, .68, inkLines('jz' + eye, 80, 160, eye ? '#8d6a35' : '#f0d9a0', [['jozz', '800 $ ' + SERIF, 66, 0]], true));
       if (hq) { lid(291 * K, { lift:.055, aside:.03 }); mesh(prof('plc', K, [[14.6,0],[15,2],[15,178],[13.5,183],[0,184]], S), eye ? gold : body, 0, 0, 0, cap); }
       break; }
-    case 'bronze-me-up': case 'glow-me-up': { // stick crème doré ; capuchon métallisé imprimé
-      const K = 1.75e-4, gl = p.gid === 'glow-me-up', cc = mat(gl ? '#f3d9cd' : '#c8683f', { metalness:.35, roughness:.38 });
+    case 'color-crush': case 'cheeky-charm': buildCatalogue(g, { forme:'poudrier', color:c, c2:p.gid === 'color-crush' ? '#d9bc84' : '#f4d4d0' }, hq); break;
+    case 'bronze-me-up': case 'glow-me-up': case 'blush-me-up': { // stick crème doré ; capuchon métallisé imprimé
+      if (p.gid === 'blush-me-up') p = { ...p, cap:'#ee8fa6', nom:'Blush me up !', sous:'BLUSH EN STICK' };
+      const K = 1.75e-4, gl = p.gid === 'glow-me-up', cc = mat(p.cap || (gl ? '#f3d9cd' : '#c8683f'), { metalness:.35, roughness:.38 });
       mesh(prof('stb', K, [[0,0],[76,0],[80,4],[80,102],[77,107],[70,108]], S), gold, 0, 0, 0, g); mesh(prof('stc', K, [[69,0],[69,26]], S), mat('#f1e6d2', { roughness:.3 }), 0, 107 * K, 0, g);
       mesh(prof('stt', K, [[70,0],[70,218],[67,222],[58,222],[58,200]], S), gold, 0, 131 * K, 0, g);
       mesh(prof('std', K, [[54,0],[54,28],[51,42],[42,53],[26,60],[0,62]], S), mat(c, gl ? { roughness:.28, metalness:.25 } : { roughness:.45 }), 0, 350 * K, 0, g);
       if (hq) { lid(132 * K, { lift:.065, aside:.055 }); mesh(prof('stk', K, [[76,0],[78,2],[78,284],[74,290],[0,290]], S), cc, 0, 0, 0, cap);
-        const ik = gl ? '#c39a52' : '#fff0e2'; wrapInk(cap, 78.6 * K, 128 * K, 236 * K, .8, inkLines(p.gid, 512, 440, ik, [[gl ? 'Glow me up !' : 'Bronze me up !', '700 $ ' + SCRIPT, 92, -110], ['Cream Stick', '700 $ ' + SCRIPT, 78, -10], [gl ? 'ENLUMINEUR EN STICK' : 'BRONZER EN STICK', '600 $ ' + SANS, 42, 90]])); wrapInk(cap, 78.7 * K, 46 * K, 92 * K, .58, logoInk(ik)); }
+        const ik = gl && !p.cap ? '#c39a52' : '#fff0e2'; wrapInk(cap, 78.6 * K, 128 * K, 236 * K, .8, inkLines(p.gid + (p.nom || ''), 512, 440, ik, [[p.nom || (gl ? 'Glow me up !' : 'Bronze me up !'), '700 $ ' + SCRIPT, 92, -110], ['Cream Stick', '700 $ ' + SCRIPT, 78, -10], [p.sous || (gl ? 'ENLUMINEUR EN STICK' : 'BRONZER EN STICK'), '600 $ ' + SANS, 42, 90]])); wrapInk(cap, 78.7 * K, 46 * K, 92 * K, .58, logoInk(ik)); }
       break; }
     case 'radiant-soft-skin': { // fond de teint : verre dépoli, capuchon doré
       const K = 2.5e-4; mesh(prof('rsj', K, [[0,40],[44,40],[50,48],[50,268],[46,276],[0,276]], S), mat(c, { roughness:.5 }), 0, 0, 0, g);
@@ -1319,13 +1322,153 @@ function buildJozz(g, p, hq) {
   }
 }
 
+/* ---------- v2.8 : catalogue complet des quatre marques ----------
+   /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
+   /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
+const [GAMMES, SITES] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+// planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
+const ATLAS = [];
+function atlasPart(w, h, draw) {
+  w = Math.ceil(w); h = Math.ceil(h); let A = ATLAS[ATLAS.length - 1];
+  if (A && A.x + w > 2048) { A.x = 0; A.y += A.r + 2; A.r = 0; }
+  if (!A || A.y + h > 2048) { const c = document.createElement('canvas'); c.width = c.height = 2048; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ATLAS.push(A = { c, cx:c.getContext('2d'), x:0, y:0, r:0, m:new THREE.MeshStandardMaterial({ map:t, roughness:.5, envMapIntensity:.4 }) }); }
+  const x = A.cx; x.save(); x.beginPath(); x.rect(A.x, A.y, w, h); x.clip(); x.translate(A.x, A.y); draw(x, w, h); x.restore();
+  const o = { m:A.m, u0:(A.x + .7) / 2048, u1:(A.x + w - .7) / 2048, v0:1 - (A.y + h - .7) / 2048, v1:1 - (A.y + .7) / 2048 }; A.x += w + 2; A.r = Math.max(A.r, h); return o;
+}
+function uvPart(G, o) { const U = G.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, o.u0 + (o.u1 - o.u0) * U.getX(i), o.v0 + (o.v1 - o.v0) * U.getY(i)); G.type = 'BufferGeometry'; return G; }
+const imprimes = new Map();
+function imprime(p, w, h, hq, vu = 1) {   // dessin de l'étiquette : fin quand on tient le produit, dans la planche commune en rayon
+  const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}`; if (imprimes.has(k)) return imprimes.get(k);
+  const W = hq ? 640 : w > h ? 176 : 128, H = Math.min(hq ? 900 : 230, W * h / w), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
+  const o = hq ? { m:new THREE.MeshStandardMaterial({ map:textureFrom(W, Math.round(H), d), roughness:.5, envMapIntensity:.4 }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
+}
+const face = (g, p, hq, w, h, x, y, z) => { const o = imprime(p, w, h, hq); return mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m, x, y, z, g); };
+const tour = (g, p, hq, r, y0, y1, half) => { const o = imprime(p, r * half * 2, y1 - y0, hq, Math.min(1, .98 / half)); return mesh(uvPart(new THREE.CylinderGeometry(r, r, y1 - y0, hq ? 40 : 12, 1, true, -half, half * 2), o), o.m, 0, (y0 + y1) / 2, 0, g); };
+const petales = (x, W, H, cols, n, seed = 1) => { for (let i = 0; i < n; i++) { const r = k => { const v = Math.sin((i + 1) * 12.9898 * (k + 1) + seed * 7.1) * 43758.5453; return v - Math.floor(v); }; x.save(); x.translate(r(0) * W, r(1) * H); x.rotate(r(2) * 6.3); x.fillStyle = cols[i % cols.length]; const s = (.10 + r(3) * .14) * Math.max(W, H * .6); for (let k = 0; k < 4; k++) { x.rotate(1.1); x.beginPath(); x.ellipse(s * .55, 0, s * .5, s * .17, 0, 0, 7); x.fill(); } x.restore(); } };
+function dessinEtiquette(x, W, H, p, vu = 1) {
+  const u = Math.min(W * vu, H * 1.6) / 100, c = p.color, c2 = p.c2 || c, fond = f => { x.fillStyle = f; x.fillRect(0, 0, W, H); }, clair = h => { const k = new THREE.Color(h), l = k.r * .3 + k.g * .6 + k.b * .1; return l > .42; };
+  const ecrire = (t, y, taille, coul, police = SANS, poids = 600, max = .88, n = 3) => { x.fillStyle = coul; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${poids} ${taille * u}px ${police}`; const L = n === 1 ? [t] : wrapText(x, t, W * max * vu).slice(0, n); L.forEach((l, i) => x.fillText(l, W / 2, y * H + (i - (L.length - 1) / 2) * taille * u * 1.12, W * vu * Math.max(max, .8))); return L.length; };
+  if (p.marque === 'senteurs') {
+    const tuile = (y0, h, k, dos) => { x.fillStyle = dos; x.fillRect(W * (.5 - k), H * y0, W * 2 * k, H * h); x.fillStyle = '#fff'; x.fillRect(W * (.5 - k * .72), H * (y0 + h * .1), W * 1.44 * k, H * h * .34); };
+    if (p.forme === 'coffret') { fond(c); const uni = clair(c) && !/^#(e|d)/.test(c); petales(x, W, H, uni ? [c2, '#e4cf96'] : [c2, '#f5c84a', '#ffffff', '#f0907c'], uni ? 14 : 26, +p.ref); x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(W * .2, H * .36, W * .6, H * .3); ecrire('Les Senteurs Gourmandes', .44, 5.4, '#3a2a22', SERIF, 700, .56, 1); ecrire(p.name.replace('Coffret ', ''), .57, 5, '#7a5a40', SANS, 500, .56, 1); return; }
+    if (p.forme === 'brume') { fond('#fdf6ee'); petales(x, W, H, [c, c2, '#f7d9c4'], 34, +p.ref); tuile(.32, .38, .42 * vu, c); ecrire('LES SENTEURS GOURMANDES', .42, 7, '#2a2220', SANS, 700, .62, 2); ecrire(p.name.toUpperCase(), .59, 12, clair(c) ? '#3a2420' : '#fff', SANS, 700, .76, 2); return; }
+    fond(c2); tuile(-.02, 1, .5, c2); ecrire('LES SENTEURS GOURMANDES', .25, 8.5, '#2a2220', SANS, 700, .66, 2); ecrire(p.name.toUpperCase(), .64, 14, clair(c2) ? '#2c1c18' : '#fff', SANS, 700, .9, 2); ecrire(p.sorte.toUpperCase(), .88, 6, clair(c2) ? '#2c1c18' : '#fff', SANS, 500); return;
+  }
+  if (p.marque === 'physiomins') {
+    fond(c); const enc = clair(c) ? '#2c2420' : '#fff';
+    if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // l'emballage réel n'est pas visible sur le site : carton neutre, à la couleur du goût
+      fond('#f6f2ea'); x.fillStyle = c; x.beginPath(); x.moveTo(0, H * .60); x.bezierCurveTo(W * .3, H * .5, W * .7, H * .72, W, H * .58); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+      if (p.forme === 'barre') { x.save(); x.translate(W / 2, H * .80); x.rotate(-.06); x.fillStyle = darker(c, .82); x.beginPath(); x.roundRect(-W * .3, -H * .1, W * .6, H * .2, 5 * u); x.fill(); x.fillStyle = c2; x.beginPath(); x.roundRect(W * .2, -H * .1, W * .1, H * .2, 4 * u); x.fill(); x.restore(); }
+      ecrire('PHYSIOMINS', .13, 9, '#2c2420', SERIF, 700); ecrire(p.name, .37, 11, darker(c, clair(c) ? .5 : 1), SANS, 700, .86, 2); return; }
+    x.globalAlpha = .16; petales(x, W, H, ['#ffffff'], 5, +p.ref); x.globalAlpha = 1; ecrire('PHYSIOMINS', .14, 10, enc, SERIF, 700); ecrire(p.name.toUpperCase(), .47, 14, clair(c) ? '#3f5f56' : '#fff', SANS, 700, .9, 3); x.fillStyle = enc; x.globalAlpha = .5; x.fillRect(W * .3, H * .74, W * .4, u); x.globalAlpha = 1; ecrire(p.sorte, .85, 6.5, enc, SANS, 500); return;
+  }
+  if (p.marque === 'pureden') {
+    fond(c); const enc = clair(c) ? '#4a4a4c' : '#fff';
+    if (p.forme === 'coffret') { petales(x, W, H, ['#8fc4ea', '#2f74b8', '#b8def4'], 18, 3); }
+    else if (p.forme !== 'rollon') { x.fillStyle = c2; x.beginPath(); x.moveTo(0, H * .80); x.bezierCurveTo(W * .3, H * .70, W * .6, H * .92, W, H * .74); x.lineTo(W, H); x.lineTo(0, H); x.fill(); x.globalAlpha = .4; x.beginPath(); x.moveTo(0, H * .74); x.bezierCurveTo(W * .4, H * .86, W * .7, H * .64, W, H * .70); x.lineTo(W, H); x.lineTo(0, H); x.fill(); x.globalAlpha = 1; }
+    ecrire('PÛR EDEN', .14, 14, enc, SANS, 400); ecrire(p.name, .43, 10, enc, SANS, 600, .86, 3); ecrire(p.sorte, .63, 6.5, enc, SANS, 400, .86, 1); return;
+  }
+  // Jozz Beauty
+  fond(c); const enc = clair(c) ? '#7a1c30' : '#f4dca4';
+  if (/Coffret/.test(p.sorte)) { x.strokeStyle = c2; x.lineWidth = 1.4 * u; x.strokeRect(4 * u, 4 * u, W - 8 * u, H - 8 * u); for (let i = 0; i < 26; i++) { const a = (i * 73.7) % 100 / 100, b = (i * 41.3) % 100 / 100; if (Math.abs(b - .45) < .28 && Math.abs(a - .5) < .38) continue; x.save(); x.translate(a * W, b * H); x.fillStyle = c2; for (let k = 0; k < 4; k++) { x.rotate(Math.PI / 4); x.fillRect(-.6 * u, -3.4 * u, 1.2 * u, 6.8 * u); } x.restore(); } }
+  ecrire('jozz', .3, 26, enc, SERIF, 800); ecrire('BEAUTY', .44, 5.5, enc, SANS, 600); ecrire(p.name, .68, 9.5, enc, SANS, 600, .84, 3);
+}
+const tissus = new Map();
+function tissu(motif, c) {   // matières des trousses et des sacs
+  const k = motif + c; if (tissus.has(k)) return tissus.get(k);
+  const t = textureFrom(256, 256, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); const r = Math.random;
+    if (motif === 'leopard') for (let i = 0; i < 90; i++) { const a = r() * w, b = r() * h, s = 6 + r() * 7; x.fillStyle = '#7a4420'; x.beginPath(); x.ellipse(a, b, s * .7, s * .5, r() * 3, 0, 7); x.fill(); x.strokeStyle = '#1c1210'; x.lineWidth = 4; [0, 2.1, 4.2].forEach(o => { x.beginPath(); x.ellipse(a, b, s, s * .8, 0, o + r() * .5, o + 1.4); x.stroke(); }); }
+    else if (motif === 'paillettes') for (let i = 0; i < 5200; i++) { x.fillStyle = ['#f6dcc4', '#8a5c44', '#e0b090', '#fff4e4'][i % 4]; x.globalAlpha = .35 + r() * .5; x.fillRect(r() * w, r() * h, 2, 2); }
+    else if (motif === 'velours') { for (let i = 0; i < 2200; i++) { x.fillStyle = i % 2 ? 'rgba(255,180,190,.05)' : 'rgba(0,0,0,.10)'; x.fillRect(r() * w, r() * h, 2, 5); } x.fillStyle = '#d8b060'; for (let i = 0; i < 26; i++) { x.save(); x.translate(r() * w, r() * h); for (let j = 0; j < 4; j++) { x.rotate(Math.PI / 4); x.fillRect(-.7, -4, 1.4, 8); } x.restore(); } }
+    else if (motif === 'fleurs') petales(x, w, h, ['#f0508c', '#f7b52c', '#4a90d0', '#f07848', '#ffffff'], 34, 5);
+    else if (motif === 'paille') for (let i = 0; i < 32; i++) for (let j = 0; j < 32; j++) { x.fillStyle = (i + j) % 2 ? '#c9ae78' : '#efdfb8'; x.fillRect(i * 8 + 1, j * 8 + 1, 7, 6); } }, [1, 1]);
+  const m = new THREE.MeshStandardMaterial({ map:t, roughness:motif === 'paillettes' ? .3 : .85, metalness:motif === 'paillettes' ? .45 : 0, envMapIntensity:.6 }); tissus.set(k, m); return m;
+}
+function coussin(w, h, d, e, S) {   // volume souple entre la boîte et l'ellipsoïde, posé sur y = 0
+  const k = `cou${w},${h},${d},${e},${S}`; if (latheCache.has(k)) return latheCache.get(k);
+  const G = new THREE.SphereGeometry(1, S, Math.round(S * .6)), P = G.attributes.position, U = G.attributes.uv, f = v => Math.sign(v) * Math.pow(Math.abs(v), e);
+  for (let i = 0; i < P.count; i++) { const a = f(P.getX(i)), b = f(P.getY(i)), c = f(P.getZ(i)); P.setXYZ(i, a * w / 2, (b + 1) * h / 2, c * d / 2); U.setXY(i, a * .5 + .5 + c * .3, b * .5 + .5); }
+  G.computeVertexNormals(); G.type = 'BufferGeometry'; latheCache.set(k, G); return G;
+}
+function tubeGeo(rx, h, S) {   // tube souple posé sur son capuchon : rond en bas, pincé en haut
+  const k = `tg${rx},${h},${S}`; if (latheCache.has(k)) return latheCache.get(k);
+  const G = new THREE.CylinderGeometry(1, 1, 1, S, 8, true), P = G.attributes.position;
+  for (let i = 0; i < P.count; i++) { const t = P.getY(i) + .5, a = Math.atan2(P.getX(i), P.getZ(i)); P.setXYZ(i, Math.sin(a) * rx * (.84 + .22 * t), t * h, Math.cos(a) * (rx * .84 * Math.pow(1 - t, .7) + .0012)); }
+  G.computeVertexNormals(); G.type = 'BufferGeometry'; latheCache.set(k, G); return G;
+}
+function peauTube(g, p, hq, rx, h, y) {
+  const a0 = 1.05, t0 = .05, t1 = .93, o = imprime(p, rx * 1.75, h * (t1 - t0), hq), G = new THREE.CylinderGeometry(1, 1, 1, hq ? 24 : 8, 8, true, -a0, a0 * 2), P = G.attributes.position;
+  for (let i = 0; i < P.count; i++) { const t = t0 + (P.getY(i) + .5) * (t1 - t0), a = Math.atan2(P.getX(i), P.getZ(i)); P.setXYZ(i, Math.sin(a) * rx * (.84 + .22 * t), y + t * h, Math.cos(a) * (rx * .84 * Math.pow(1 - t, .7) + .0012) + .0007); }
+  G.computeVertexNormals(); mesh(uvPart(G, o), o.m, 0, 0, 0, g);
+}
+function buildCatalogue(g, p, hq) {
+  if (!hq && (p.forme === 'palette' || p.forme === 'poudrier')) { const q = new THREE.Group(); q.rotation.x = .42; q.position.y = .018; g.add(q); mesh(geo('box', .05, .018, .012), mat('#ffffff', { roughness:.3 }), 0, .02, -.02, g); g = q; }
+  const S = hq ? 44 : 14, c = p.color, c2 = p.c2 || c, C = o => mat(c, o || { roughness:.4 }), noir = mat('#17171a', { roughness:.3, envMapIntensity:.8 }), blanc = mat('#fbfaf8', { roughness:.35 }), or = jGold();
+  const lid = (y, o = {}) => { const cap = new THREE.Group(); cap.position.y = y; g.add(cap); g.userData.parts = { type:'cap', obj:cap, lift:.045, aside:.05, twist:false, ...o }; return cap; };
+  const cyl = (r, h, m, y, q = g, r2 = r) => mesh(geo('cyl', r2, r, h, S), m, 0, y + h / 2, 0, q);
+  const flacon = (r, h, m, k = 'f') => mesh(prof(`${k}${r}${h}`, 1, [[0,0],[r*.9,0],[r,r*.08],[r,h*.93],[r*.9,h*.98],[r*.55,h],[0,h]], S), m, 0, 0, 0, g);
+  switch (p.forme) {
+    case 'brume': { const r = .0195, h = .125; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, .008, .104, 2.6);
+      cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(.0185, .044, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
+    case 'mini': { const r = .0092; flacon(r, .074, fresnelMat('#ffffff', .08, .6)); cyl(r * .82, .064, liquidMat(c, .55), .004); tour(g, p, hq, r + .0003, .018, .046, 1.1); cyl(.005, .008, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .074); const cap = lid(.074, { lift:.035, aside:.025, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .083, .005) }); cyl(.0088, .03, woodMat(), 0, cap); break; }
+    case 'flaconbrun': flacon(.021, .098, liquidMat(c, .9)); tour(g, p, hq, .0214, .02, .072, 2.2); cyl(.0125, .03, noir, .097); break;
+    case 'pilulier': { const r = .0285; flacon(r, .072, mat('#241013', { roughness:.12, envMapIntensity:.9 })); tour(g, p, hq, r + .0004, .008, .062, 3.0); const cap = lid(.071, { twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, .078, 0), liquid:'#efe2c8' }); cyl(.0285, .02, noir, 0, cap); break; }
+    case 'pot': { flacon(.041, .098, mat('#241013', { roughness:.12, envMapIntensity:.9 })); tour(g, p, hq, .0414, .01, .084, 3.0); cyl(.041, .024, noir, .097); break; }
+    case 'bocal': flacon(.034, .07, liquidMat(c, .97)); tour(g, p, hq, .0344, .014, .054, 2.4); cyl(.034, .016, mat('#efe6d6', { roughness:.4 }), .069); break;
+    case 'sirop': case 'siropG': { const k = p.forme === 'siropG' ? 1.36 : 1, r = .0255 * k, h = .086 * k; mesh(prof('sy' + k, 1, [[0,0],[r*.92,0],[r,r*.1],[r,h*.68],[r*.86,h*.82],[r*.46,h*.93],[r*.44,h],[0,h]], S), mat('#3a170c', { roughness:.1, envMapIntensity:1 }), 0, 0, 0, g); tour(g, p, hq, r + .0004, h * .08, h * .64, 2.8); const cap = lid(h, { twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, h, 0), liquid:'#b8452a' }); cyl(r * .52, .02 * k, noir, 0, cap); break; }
+    case 'etui': case 'etuiV': case 'barre': case 'boiteG': case 'coffret': case 'coffretG': {
+      const [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(c, .92), { roughness:.55 });
+      mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (hq) face(g, p, hq, w - .001, h - .001, 0, h / 2, -d / 2 - .0004).rotation.y = Math.PI; break; }
+    case 'cure': { // deux ou trois produits de la cure sur un socle, avec un petit carton
+      mesh(geo('box', .15, .008, .07), blanc, 0, .004, 0, g); const f = (r, h, x, m) => { mesh(geo('cyl', r, r, h, S), mat('#2c1210', { roughness:.12, envMapIntensity:.9 }), x, .008 + h / 2, -.008, g); mesh(geo('cyl', r + .0004, r + .0004, h * .6, S, 1, true), mat(m, { roughness:.5 }), x, .008 + h * .42, -.008, g); mesh(geo('cyl', r * .62, r * .62, .013, S), noir, x, .014 + h, -.008, g); };
+      f(.022, .078, -.046, c); f(.018, .055, 0, c2); mesh(geo('box', .046, .062, .03), mat(c, { roughness:.5 }), .047, .039, -.008, g); const e = face(g, p, hq, .13, .042, 0, .03, .031); e.rotation.x = -.18; mesh(geo('box', .13, .042, .001), blanc, 0, .03, .0302, g).rotation.x = -.18; break; }
+    case 'tube': case 'tubeS': case 'tubeH': case 'tubeF': { const [r, h, cy] = { tube:[.0265, .125, .02], tubeS:[.021, .096, .017], tubeH:[.0185, .13, .02], tubeF:[.0105, .092, .02] }[p.forme], y = cy;
+      const cap = lid(0, { lift:-.03, aside:.05 }); cyl(r * .9, cy, blanc, 0, cap); mesh(tubeGeo(r, h, S), mat(c, { roughness:.38, side:THREE.DoubleSide }), 0, y, 0, g); mesh(geo('box', r * 2.13, .011, .0034), mat(c, { roughness:.5 }), 0, y + h + .003, 0, g);
+      peauTube(g, p, hq, r, h, y); break; }
+    case 'lotion': case 'pompe': case 'pompeS': case 'spray': { const petit = p.forme === 'pompeS', r = petit ? .0165 : p.forme === 'spray' ? .0185 : .0215, h = petit ? .062 : .118; flacon(r, h, p.marque === 'pureden' && p.forme === 'lotion' ? liquidMat(c, .75) : C({ roughness:.35 })); tour(g, p, hq, r + .0004, .004, h * .9, petit ? 1.5 : 1.45);
+      if (p.forme === 'lotion') { const cap = lid(h - .001); cyl(r * .72, .026, blanc, 0, cap); }
+      else if (p.forme === 'pompe') { cyl(r * .5, .018, blanc, h); cyl(.004, .016, blanc, h + .018); mesh(geo('box', .034, .007, .012), blanc, .007, h + .036, 0, g); }
+      else { cyl(r * .62, .012, blanc, h - .001); cyl(r * .48, .012, blanc, h + .011); const cap = lid(h - .001, { action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .018, r * .5) }); cyl(r * .7, .034, fresnelMat('#ffffff', .22, .65), 0, cap); } break; }
+    case 'serum': { const r = .0185, h = .058; cyl(r * .86, h * .82, liquidMat(c, .85), .005); flacon(r, h, fresnelMat('#fff4e8', .3, .75, { roughness:.4 }), 'v'); tour(g, p, hq, r + .0004, .006, h * .88, 1.5); const cap = lid(h, { action:'drop', actionLabel:'Presser la pipette', liquid:c }); g.userData.parts.emitObj = cap; g.userData.parts.emit = new THREE.Vector3(0, -.045, 0);
+      cyl(r * .56, .017, mat('#cfd2d6', { metalness:1, roughness:.15 }), 0, cap); const b = new THREE.Group(); b.position.y = .017; cap.add(b); mesh(prof('srb', 1, [[0,0],[.0065,0],[.0062,.012],[.004,.019],[0,.021]], S), blanc, 0, 0, 0, b); g.userData.parts.squeeze = b; if (hq) mesh(geo('cyl', .003, .002, .045, 10), fresnelMat('#ffffff', .2, .8), 0, -.0225, 0, cap); break; }
+    case 'eau': { const r = .021; flacon(r, .098, fresnelMat('#ffffff', .06, .6)); cyl(r * .9, .084, liquidMat(c, .5), .008); tour(g, p, hq, r + .0004, .02, .07, 1.0); cyl(.008, .012, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .098); const cap = lid(.1, { action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .108, .008) }); mesh(geo('sph', .015, S, 10), fresnelMat('#ffffff', .15, .7), 0, .013, 0, cap); break; }
+    case 'rollon': { const r = .0078; flacon(r, .078, liquidMat('#7a3410', .92)); tour(g, p, hq, r + .0003, .006, .064, 2.8); const ball = mesh(geo('sph', .0055, 14, 10), mat('#dfe2e6', { metalness:.9, roughness:.12 }), 0, .079, 0, g), cap = lid(.076, { action:'roll', actionLabel:'Faire rouler la bille', ball, aside:.03 }); cyl(.0082, .02, noir, 0, cap); break; }
+    case 'sachet': { mesh(coussin(.13, .165, .05, .5, S + 6), mat('#efe9de', { roughness:.5 }), 0, 0, 0, g); face(g, p, hq, .1, .126, 0, .082, .0258); mesh(geo('box', .118, .012, .003), mat(c, { roughness:.5 }), 0, .166, 0, g); break; }
+    case 'pochon': { const lin = mat(c, { roughness:.95 }); mesh(coussin(.13, .125, .06, .62, S + 8), lin, 0, 0, 0, g); mesh(geo('cyl', .046, .03, .03, S, 1, true), mat(c, { roughness:.95, side:THREE.DoubleSide }), 0, .135, 0, g); mesh(new THREE.TorusGeometry(.031, .0028, 6, 18), mat(c2, { roughness:.8 }), 0, .121, 0, g).rotation.x = Math.PI / 2;
+      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => petales(x, w, h, [c2], 15, 4)); mesh(geo('plane', .088, .088), m, 0, .064, .0312, g); break; }
+    case 'brosse': mesh(coussin(.062, .125, .03, .85, S + 6), mat(c, { roughness:.6 }), 0, 0, 0, g); mesh(coussin(.05, .108, .02, .85, S), mat('#f3ead6', { roughness:1 }), 0, .008, .014, g); mesh(new THREE.TorusGeometry(.036, .006, 6, 18, Math.PI), mat('#e8d9b8', { roughness:.9 }), 0, .062, -.012, g).rotation.set(0, Math.PI, Math.PI / 2); break;
+    case 'roller': { const b = mat(c, { roughness:.55 }); mesh(geo('cap', .010, .075, 6, 12), b, 0, .05, 0, g); [-1, 1].forEach(d => { const m = mesh(geo('cap', .0065, .05, 5, 10), b, d * .02, .115, 0, g); m.rotation.z = -d * .62; }); mesh(geo('cyl', .003, .003, .078, 8), b, 0, .137, 0, g).rotation.z = Math.PI / 2; [-.024, 0, .024].forEach(x => mesh(geo('sph', .0125, S, 10), mat('#f4f4f2', { roughness:.25 }), x, .137, 0, g)); break; }
+    case 'gourde': cyl(.031, .165, mat(c, { roughness:.95 }), .006); cyl(.0305, .02, fresnelMat('#ffffff', .15, .7), .171, g, .021); { const cap = lid(.19, { twist:true }); cyl(.019, .026, mat('#c9ccd0', { metalness:.95, roughness:.2 }), 0, cap); } mesh(new THREE.TorusGeometry(.02, .0025, 6, 18), mat(c, { roughness:.9 }), .032, .19, 0, g); face(g, { ...p, name:'Gourde', sorte:'verre', color:'#1c1c1e' }, hq, .03, .05, 0, .09, .0315); break;
+    case 'shaker': cyl(.034, .15, C({ roughness:.35 }), 0, g, .044); { const cap = lid(.15, { twist:true }); cyl(.046, .024, C({ roughness:.35 }), 0, cap); mesh(geo('sph', .036, S, 10), C({ roughness:.35 }), 0, .024, 0, cap).scale.y = .55; } face(g, p, hq, .036, .052, 0, .08, .0405).rotation.x = .064; break;
+    // ---- Jozz Beauty
+    case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const [w, h, d] = { trousse:[.185, .105, .075], trousseG:[.23, .15, .085], trousseP:[.2, .095, .03], vanity:[.2, .145, .1] }[p.forme]; mesh(coussin(w, h, d, .34, S + 10), tissu(c2, c), 0, 0, 0, g);
+      mesh(new THREE.TorusGeometry(1, .012, 5, 40), or, 0, h * .8, 0, g).scale.set(w * .485, d * .45, .12); g.children[g.children.length - 1].rotation.x = Math.PI / 2; mesh(geo('box', .046, .028, .002), mat('#fbf3e2', { roughness:.5 }), w * .16, h * .46, d / 2 + .0006, g); mesh(geo('plane', .034, .0173), logoInk('#2a1a18'), w * .16, h * .46, d / 2 + .0019, g);
+      if (p.forme === 'vanity') { const a = mesh(new THREE.TorusGeometry(.042, .006, 8, 22, Math.PI), tissu(c2, c), 0, h - .002, 0, g); a.scale.y = .8; } break; }
+    case 'cabas': { mesh(geo('cyl', .19, .125, .23, S + 6, 1, true), Object.assign(tissu('paille', c), { side:THREE.DoubleSide }), 0, .115, 0, g).scale.z = .5; mesh(geo('cyl', .125, .125, .004, S + 6), tissu('paille', c), 0, .002, 0, g).scale.z = .5; [-1, 1].forEach(d => { const a = mesh(new THREE.TorusGeometry(.075, .006, 8, 26, Math.PI), mat(c2, { roughness:.6 }), 0, .215, d * .088, g); a.scale.y = 1.5; }); mesh(geo('box', .1, .062, .004), mat(c2, { roughness:.6 }), 0, .185, .092, g); break; }
+    case 'portecles': mesh(geo('box', .036, .078, .026), tissu(c2, c), 0, .039, 0, g); mesh(new THREE.TorusGeometry(.014, .0018, 6, 20), or, 0, .092, 0, g); mesh(geo('sph', .006, 10, 8), or, 0, .052, .0135, g); break;
+    case 'galet': mesh(coussin(.062, .088, .028, .8, S + 8), jSatin(), 0, 0, 0, g); mesh(geo('plane', .036, .0184), logoInk('#1a1210'), 0, .045, .0146, g); break;
+    case 'cracker': { const a = .08; mesh(geo('box', a, a, a), mat(darker(c, .95), { roughness:.5 }), 0, a / 2, 0, g); face(g, p, hq, a - .001, a - .001, 0, a / 2, a / 2 + .0004); [0, Math.PI / 2].forEach(r => { const b = mesh(geo('box', a + .001, .001, .012), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .0006, 0, g); b.rotation.y = r; }); mesh(new THREE.TorusGeometry(.024, .003, 6, 20), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .022, 0, g).scale.x = .55; break; }
+    case 'pyramide': { const m = mesh(geo('cyl', .004, .062, .1, 4), C({ roughness:.45, metalness:.2 }), 0, .05, 0, g); m.rotation.y = Math.PI / 4; const e = face(g, p, hq, .044, .034, 0, .032, .0325); e.rotation.x = -.41; [-1, 1].forEach(d => { const b = mesh(new THREE.TorusGeometry(.013, .0035, 6, 16), mat(c2, { roughness:.4 }), d * .013, .108, 0, g); b.scale.y = .6; b.rotation.z = d * .4; }); break; }
+    case 'poudrier': { const r = .036, or2 = mat(c2, { metalness:.7, roughness:.25 }); mesh(geo('cyl', r, r, .011, S + 14), or2, 0, .0055, 0, g); mesh(geo('cyl', r * .84, r * .84, .001, S + 14), panMat(c), 0, .0115, 0, g); const h = new THREE.Group(); h.position.set(0, .012, -r * .92); h.rotation.x = -.38; g.add(h); const l = mesh(geo('cyl', r, r, .006, S + 14), or2, 0, r, 0, h); l.rotation.x = Math.PI / 2; const v = mesh(geo('cyl', r * .84, r * .84, .001, S + 14), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, r, .0032, h); v.rotation.x = Math.PI / 2; break; }
+    case 'palette': { const [li, nc] = c2.split(';'), L = li.split(','), n = +nc, rg = Math.ceil(L.length / n), w = Math.max(.085, n * .027 + .012), d = rg * .027 + .014, base = mat(c, { roughness:.35, metalness:.25 }); mesh(geo('box', w, .011, d), base, 0, .0055, 0, g); mesh(geo('box', w - .006, .001, d - .006), mat('#1a1616', { roughness:.6 }), 0, .0112, 0, g);
+      L.forEach((k, i) => mesh(geo('box', .0225, .0012, .0225), panMat(k), (i % n - (n - 1) / 2) * .027, .0121, (Math.floor(i / n) - (rg - 1) / 2) * .027, g)); const h = new THREE.Group(); h.position.set(0, .01, -d / 2); h.rotation.x = -.3; g.add(h); const dh = Math.max(d, .06); mesh(geo('box', w, dh, .005), base, 0, dh / 2, 0, h); mesh(geo('plane', w - .012, dh - .012), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, dh / 2, .0028, h); break; }
+    case 'gloss': buildJozz(g, { gid:'loving-shine', color:c, nom:p.name, sous:p.sorte.toUpperCase() }, hq); break;
+    case 'stick': buildJozz(g, { gid:'glow-me-up', color:c, cap:c2, nom:'Blush me up !', sous:'BLUSH EN STICK' }, hq); break;
+    case 'mascara': { const r = .0088, m = mat(c, { roughness:.25, metalness:.2, envMapIntensity:.9 }), m2 = mat(c2, { roughness:.35, metalness:.3 }); cyl(r, .068, m, 0); for (let i = 0; i < 4; i++) mesh(geo('cyl', r + .0002, r + .0002, .0022, S, 1, true), m2, 0, .012 + i * .006, 0, g); wrapInk(g, r + .0004, .043, .0515, .9, logoInk(new THREE.Color(c).r > .5 ? '#3a2a20' : '#f0dca8'));
+      const cap = lid(.069, { lift:.06, aside:.035 }); cyl(r, .056, m, 0, cap); for (let i = 0; i < 3; i++) mesh(geo('cyl', r + .0002, r + .0002, .0022, S, 1, true), m2, 0, .038 + i * .006, 0, cap); if (hq) { mesh(geo('cyl', .0016, .0016, .05, 8), noir, 0, -.025, 0, cap); for (let i = 0; i < 9; i++) mesh(geo('cyl', .0042 - Math.abs(i - 4) * .0004, .0042 - Math.abs(i - 4) * .0004, .0012, 14), noir, 0, -.03 - i * .0028, 0, cap); } break; }
+    case 'crayon': { const r = .0042; cyl(r, .105, mat(c2, { roughness:.35 }), 0); cyl(r, .012, C(), .105, g, r * .9); mesh(geo('cone', r * .9, .014, S), C({ roughness:.6 }), 0, .124, 0, g); cyl(r + .0002, .008, or, 0); break; }
+  }
+}
+
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
   const glass = hq ? PHYS_GLASS() : GLASS();
   const g = new THREE.Group();
   const P = brand.primary, A = brand.accent;
   if (p.type === 'jozz') { buildJozz(g, p, hq); return g; }
-  switch (p.type) {
+  if (p.type === 'cat' && p.forme !== 'parfum') { buildCatalogue(g, p, hq); return g; }
+  switch (p.type === 'cat' ? 'lsg' : p.type) {
     /* v2.2 : formes relevées sur les photos officielles. Les profils [rayon, hauteur] sont en pixels de la photo ;
        K convertit en mètres d'après la contenance (volume intérieur = ml annoncés). */
     case 'pilljar': { // pilulier (Microbiote Équilibré) : grand couvercle lisse, col à bague ; contenance du pot estimée à 100 ml
@@ -1490,6 +1633,7 @@ function buildProduct(p, brand, hq = false) {
       const capG = new THREE.Group(); capG.position.y = 728 * K; g.add(capG);
       mesh(prof('lsc', K, [[0,0],[105,0],[108,3],[108,241],[105,246],[99,248],[0,248]], SEG), woodMat(), 0, 0, 0, capG);                                            // bouchon bois
       g.userData.parts = { type:'cap', obj:capG, lift:.04, aside:.045, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, 800 * K, 52 * K) };
+      if (!p.label) { tour(g, p, hq, 215.2 * K, 232 * K, 610 * K, .754); break; }
       band(g, K, 214, 232, 610, labelMat(p.label), SEG, .754);                                                                                                     // étiquette enroulée sur ±43°
       break; }
     case 'bottle':
@@ -2534,7 +2678,7 @@ function decorShop(s, brand) {
       add(geo('cyl', .15, .15, .45, 16), mat('#7fc3e6', { transparent:true, opacity:.6, roughness:.05 }), -6.35, 1.23, 4.9);
       const stripe = mesh(geo('plane', D - .6, .22), mat(brand.primary), -6.84, 1.15, 0, s); stripe.rotation.y = Math.PI / 2;
       poster('Suivi diététique', 'Un conseil personnalisé', -6.83, 2.7, 2.6, Math.PI / 2, brand.primary, '#ffffff');
-      plant(6.2, 5.2); plant(-6.2, -.8, 1.1);
+      plant(6.2, 5.2);
       break; }
     case 'jozz': { // coiffeuse à miroir lumineux
       const v = new THREE.Group(); v.position.set(-6.45, 0, 2.6); v.rotation.y = Math.PI / 2; s.add(v);
@@ -2560,7 +2704,7 @@ function decorShop(s, brand) {
       add(geo('cyl', .55, .42, .18, 24), mat('#cfc8bb', { roughness:.9 }), -4.3, .89, 2.6);
       add(geo('cyl', .47, .47, .02, 24), mat('#8fc1b5', { roughness:.1, metalness:.1 }), -4.3, .97, 2.6);
       blob(s, -4.3, 2.6, 1.6, 1.6, 0, .4, .107);
-      plant(-6.2, 5.2, 1.5); plant(-6.2, .6, 1.2); plant(6.2, 5.2, 1.4); plant(-2.4, 4.8, 1.1);
+      plant(-6.2, 5.2, 1.5); plant(6.2, 5.2, 1.4); plant(-2.4, 4.8, 1.1);
       [[-2.6, -1], [2.8, 1.2], [-.4, 3.2]].forEach(([x, z]) => {
         mesh(geo('cyl', .006, .006, .9, 6), mat('#6b5a45'), x, H - .45, z, s);
         mesh(geo('cyl', .2, .15, .22, 14), mat('#d8c3a2'), x, H - 1.0, z, s);
@@ -2967,13 +3111,13 @@ const [catalogueJozz, photosJozz] = await Promise.all([lireJson('/essayage/catal
 const GAMME = (catalogueJozz && catalogueJozz.produits) || [];
 const RAYONS_JOZZ = [null,   // 1re étagère : coffrets de Noël
   { titre:'Les lèvres', ids:['velvet-divine', 'satin-silk', 'loving-shine', 'mirror-kiss', 'silky-shine', 'silky-lip-liner', 'satin-silk', 'loving-shine', 'velvet-divine'] },   // de la planche du bas à celle du haut
-  { titre:'Le teint', ids:['flawless-fix', 'radiant-soft-skin', 'glow-plus', 'bronze-me-up', 'perfectly-set', 'glow-me-up', 'radiant-cover', 'radiant-soft-skin', 'glow-plus'] },
+  { titre:'Le teint', ids:['flawless-fix', 'blush-me-up', 'cheeky-charm', 'bronze-me-up', '', 'glow-me-up', 'radiant-cover', 'radiant-soft-skin', 'color-crush'] },
   { titre:'Les yeux', ids:['inktint', 'cubebox', 'eye-define', 'brushset', 'inktint', 'cubebox', 'eye-define', 'inktint', 'eye-define'] }];
 { const b = BRANDS.find(b => b.id === 'jozz');
   b.gamme = GAMME.filter(p => p.id !== 'trio-3-wishes').flatMap(p => (p.teintes.length ? p.teintes.map((_, t) => t) : [null]).map(t => ({
     name:nomGamme(p, t), type:'jozz', gid:p.id, t, base:nomGamme(p, null), color:t == null ? '#ead0c4' : p.teintes[t].hex, price:p.prix.toFixed(2).replace('.', ',') + ' €', url:p.url, real:true, zone:p.zone,
     images:(photosJozz && photosJozz[p.id]) || [], badges:[p.type, p.famille],
-    info:{ specs:`${t == null ? '' : `Teinte : ${nomTeinte(p.teintes[t].nom)}\n`}Prix : ${p.prix.toFixed(2).replace('.', ',')} €\n${p.desc}`, ...(p.composition ? { composition:p.composition } : {}) } }))); }
+    info:{ specs:`${t == null ? '' : `Teinte : ${nomTeinte(p.teintes[t].nom)}\n`}Prix : ${p.prix.toFixed(2).replace('.', ',')} €\n${p.desc}`, ...(p.composition && p.composition.length ? { composition:p.composition.map(c => typeof c === 'string' ? c : `${p.composition.length > 1 ? c.teintes.join(', ') + ' — ' : ''}${c.inci}`).join('\n') } : {}) } }))); }
 const rayonMat = (titre, brand) => new THREE.MeshStandardMaterial({ map:textTexture(titre, { w:1024, h:160, bg:brand.primary, fg:'#ffffff', font:'700 92px Georgia, serif' }), roughness:.6 });
 // fond de présentoir : nom du produit et nuancier, lisibles depuis l'allée
 const fondMats = new Map();
@@ -2997,6 +3141,78 @@ function gammeSlot(parent, slot, id, brand, stock) {
     mesh(geo('box', +(bloc + ecart).toFixed(4), +(sz.y + .03).toFixed(4), +(sz.z + .04).toFixed(4)), solidM, 0, sz.y / 2, 0, h); });
   fond(parent, slot, id, L, brand, stock);
   const tag = { name:L[0].base, price:L[0].price + (n > 1 ? ` (${n} teintes)` : '') }; etiquette(parent, slot, tag, brand);
+}
+// ---- fiches : le catalogue choisi, complété par ce que le script a lu sur les sites
+BRANDS.forEach(b => {
+  const G = GAMMES[b.id], S = SITES[b.id] || {}, aJour = Object.keys(S).length > 0; b.catalogue = new Map(); b.rayons = G && G.rayons; if (!G) return;
+  const fiche = (q, site = {}) => { const prix = site.prix || q.prix, nom = q.nom; return { ref:q.id, marque:b.id, type:'cat', forme:q.forme, name:nom, sorte:q.type, color:q.c, c2:q.c2, price:prix ? enEuros(prix) : '', url:site.url || q.url, real:true, images:site.photos || [], badges:[q.type, ...(site.stock === false ? ['Épuisé en ligne'] : [])],
+    info:{ specs:`Type : ${q.type}\nPrix : ${prix ? (site.apartir ? 'à partir de ' : '') + enEuros(prix) : 'voir le site'}${site.formats ? `\nFormats : ${site.formats}` : ''}${site.desc ? `\n${site.desc}` : ''}`, ...(site.conseils ? { conseils:site.conseils } : {}), ...(site.composition ? { composition:site.composition } : {}) } }; };
+  G.produits.forEach(q => { if (!aJour || S[q.id]) b.catalogue.set(q.id, fiche(q, S[q.id])); });   // un produit retiré du site quitte aussi les rayons
+  b.nouveautes = Object.entries(S).filter(([id, q]) => q.nouveau && !b.catalogue.has(id)).map(([id, q]) => { b.catalogue.set(id, fiche({ id, ...q.nouveau, nom:q.nom, prix:q.prix, url:q.url }, q)); return id; });
+});
+const trouver = (brand, r) => r[0] === '*' ? brand.products[+r.slice(1)] : r.startsWith('g:') ? (brand.gamme || []).find(p => p.gid === r.slice(2)) : brand.catalogue.get(r);
+const etiquettes = new Map();
+function etiquettePlane(p, brand, w = .12) {
+  const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(204, 74, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText(prix, W - 8, H - 3); })); }
+  const o = etiquettes.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, w * 74 / 204), o), o.m);
+}
+const panneaux = new Map();
+function panneau(brand, titre, sous, w, h) {   // panneau imprimé (fond de rayon)
+  const k = brand.id + titre + sous + w; if (!panneaux.has(k)) panneaux.set(k, atlasPart(500, 500 * h / w, (x, W, H) => { const jz = brand.id === 'jozz', gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, jz ? '#fdf3ee' : '#fffdf9'); gr.addColorStop(1, jz ? '#f3d6cd' : '#' + new THREE.Color(brand.primary).lerp(new THREE.Color('#fff'), .78).getHexString()); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; let t = 32, L; do { x.font = `700 ${t}px ${SERIF}`; L = wrapText(x, titre, W - 36); t -= 2; } while (L.length > (t < 26 ? 2 : 1) && t > 17); L.slice(0, 2).forEach((l, i) => x.fillText(l, 18, 34 + i * (t + 6), W - 36)); x.fillStyle = '#5c4a44'; x.font = `500 16px ${SANS}`; x.fillText(sous, 19, L.length > 1 ? 86 : 65, W - 38); }));
+  const o = panneaux.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m);
+}
+// remplit un emplacement avec plusieurs produits : exemplaires côte à côte, étiquette sous chacun, zone de prise par produit.
+// spot : bord avant (x, y, z), orientation ry, largeur utile w ; bord : l'étiquette se colle au chant de la planche
+function garnir(s, spot, refs, brand, stock, theme) {
+  const L = refs.split(' ').map(r => trouver(brand, r)).filter(Boolean).map(p => ({ p, sz:sizeOf(p, brand), n:1 })); if (!L.length) return;
+  const E = .026, larg = () => L.reduce((t, l) => t + l.n * (l.sz.x + .008), 0) + (L.length - 1) * E;
+  while (larg() > spot.w && L.length > 1) (garnir.oublis ||= []).push(brand.id + ' ' + L.pop().p.name);
+  for (let ok = true; ok;) { ok = false; [...L].sort((a, b) => a.n * a.sz.x - b.n * b.sz.x).some(l => { if (l.n >= (spot.max || 5)) return false; l.n++; if (larg() <= spot.w) return (ok = true); l.n--; return false; }); }
+  const h = new THREE.Group(); h.position.set(spot.x, spot.y, spot.z); h.rotation.y = spot.ry || 0; h.userData.rayon = true; s.add(h);
+  if (spot.fond) { const noms = L.map(l => l.p.name.split(' · ')[0]).join(' · '), seul = L.length === 1, t = panneau(brand, noms, seul || L.every(l => l.p.sorte && l.p.sorte === L[0].p.sorte) ? L[0].p.sorte || (L[0].p.badges || [''])[0] : theme, .79, .265); t.position.set(0, .1335, -.245); h.add(t); stock.push(t);
+    stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), 0, .136, -.2505, h)); }
+  let x = -larg() / 2; const recul = spot.bord ? .025 : .05;
+  L.forEach(({ p, sz, n }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
+    for (let k = 0; k < n; k++) { const g = buildProduct(p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
+    const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
+    const e = etiquettePlane(p, brand, Math.min(.12, w + E - .004)); e.position.set(cx, spot.bord ? -.02 : .018, spot.bord ? .012 : -.018); e.rotation.x = spot.bord ? -.3 : -.55; h.add(e); stock.push(e); });
+}
+/* ---------- Présentoirs ---------- */
+const bois = () => mat(curStyle.shelfWood || '#f4f1ea', { roughness:.6 }), flanc = () => mat(curStyle.shelfSide || '#d9cfc0', { roughness:.65 });
+function enseigne(g, titre, brand, w, y, double = true) { const m = rayonMat(titre, brand), h = w * .156; mesh(geo('plane', w, h), m, 0, y, .008, g); if (double) mesh(geo('plane', w, h), m, 0, y, -.008, g).rotation.y = Math.PI; mesh(geo('box', w + .02, h + .02, .012), mat(darker(brand.primary, .8), { roughness:.5 }), 0, y, 0, g); }
+function ilot(s, x, z, brand, [titre, ...L], stock) {   // table centrale à deux gradins, accessible des quatre côtés
+  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', 1.7, .72, 1), flanc(), 0, .44, 0, g); c.castShadow = true; colliders.push(c);
+  mesh(geo('box', 1.6, .1, .9), mat('#3a332e'), 0, .09, 0, g); mesh(geo('box', 1.78, .03, 1.08), bois(), 0, .805, 0, g); mesh(geo('box', 1.2, .24, .42), flanc(), 0, .94, 0, g); mesh(geo('box', 1.26, .024, .48), bois(), 0, 1.072, 0, g);
+  [-.4, .4].forEach(d => mesh(geo('cyl', .008, .008, .42, 8), jGold(), d, 1.28, 0, g)); enseigne(g, titre, brand, 1, 1.52); blob(s, x, z, 2.2, 1.5, 0, .45, .107);
+  [[.82, .5, 0, 1.6], [1.084, .21, 0, 1.16], [.82, -.5, Math.PI, 1.6], [1.084, -.21, Math.PI, 1.16]].forEach(([y, dz, ry, w], i) => L[i] && garnir(s, { x, y, z:z + dz, ry, w }, L[i], brand, stock, titre));
+}
+function colonne(s, x, z, brand, [titre, ...L], stock) {   // colonne à quatre faces et trois étages
+  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', .5, 1.76, .5), solidM, 0, .88, 0, g); colliders.push(c);
+  mesh(geo('cyl', .34, .38, .1, 32), jSatin(), 0, .15, 0, g); mesh(geo('box', .42, .6, .42), flanc(), 0, .48, 0, g); mesh(geo('box', .15, 1.1, .15), flanc(), 0, 1.32, 0, g);
+  [.81, 1.16, 1.51].forEach(y => { mesh(geo('box', .54, .022, .54), bois(), 0, y, 0, g); }); mesh(geo('box', .4, .26, .4), mat(brand.primary, { roughness:.5 }), 0, 1.99, 0, g); const m = tintedLogo(brand.logoW, '#ffffff');
+  for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.rotation.y = k * Math.PI / 2; g.add(f); mesh(geo('plane', .32, .163), m, 0, 1.99, .2015, f); } blob(s, x, z, 1.1, 1.1, 0, .45, .107);
+  L.forEach((r, i) => { const a = (i % 4) * Math.PI / 2, y = [.821, 1.171, 1.521][Math.floor(i / 4)]; garnir(s, { x:x + Math.sin(a) * .27, y, z:z + Math.cos(a) * .27, ry:a, w:.46, bord:true, max:3 }, r, brand, stock, titre); });
+}
+function niches(s, x, z, ry, brand, [titre, ...L], stock) {   // mur de niches éclairées : neuf cases, meuble fermé dessous
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = 2.04, d = .36, fl = flanc(), b = bois(), led = mat('#fff4de', { emissive:'#ffe6bf', emissiveIntensity:1.6 }), dos = mat(brand.accent, { roughness:.8 });
+  const c = mesh(geo('box', w, .8, d), fl, 0, .4, 0, g); c.castShadow = true; colliders.push(c); mesh(geo('box', w, 1.44, .02), dos, 0, 1.53, -d / 2 + .01, g); [-1, 0, 1].forEach(k => mesh(geo('box', w / 3 - .03, .64, .012), b, k * w / 3, .45, d / 2 + .006, g));
+  [.81, 1.28, 1.75, 2.22].forEach((y, i) => { mesh(geo('box', w + .04, .024, d + .01), b, 0, y, 0, g); if (i) mesh(geo('box', w - .1, .008, .012), led, 0, y - .017, d / 2 - .03, g); }); [-1.5, -.5, .5, 1.5].forEach(k => mesh(geo('box', .024, 1.42, d), b, k * w / 3, 1.52, 0, g));
+  enseigne(g, titre, brand, 1.3, 2.4, false); blob(s, x + Math.sin(ry) * .1, z, ry ? .9 : 2.4, ry ? 2.4 : .9, 0, .4, .107);
+  L.forEach((r, i) => { const lx = (i % 3 - 1) * w / 3, lz = d / 2 - .005, y = [.822, 1.292, 1.762][Math.floor(i / 3)]; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.6, bord:true, max:4 }, r, brand, stock, titre); });
+}
+function tableRonde(s, x, z, brand, [titre, ...L], stock) {   // guéridon à deux plateaux
+  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', .8, .8, .8), solidM, 0, .4, 0, g); colliders.push(c);
+  mesh(geo('cyl', .3, .34, .04, 36), jSatin(), 0, .12, 0, g); mesh(geo('cyl', .05, .07, .68, 20), jSatin(), 0, .46, 0, g); mesh(geo('cyl', .58, .58, .03, 48), bois(), 0, .805, 0, g).castShadow = true; mesh(geo('cyl', .2, .24, .2, 32), flanc(), 0, .92, 0, g); mesh(geo('cyl', .3, .3, .022, 40), bois(), 0, 1.03, 0, g);
+  mesh(geo('cyl', .008, .008, .42, 8), jGold(), 0, 1.24, 0, g); enseigne(g, titre, brand, .62, 1.48); blob(s, x, z, 1.6, 1.6, 0, .45, .107);
+  [[.822, .53], [1.042, .27]].forEach(([y, r], k) => { const R = (L[k] || '').split(' ').filter(Boolean), nv = k ? [] : (brand.nouveautes || []); [...nv, ...R].slice(0, k ? 4 : 7).forEach((ref, i, T) => { const a = i / T.length * Math.PI * 2 + k * .5; garnir(s, { x:x + Math.sin(a) * r, y, z:z + Math.cos(a) * r, ry:a, w:k ? .2 : .32, max:k ? 1 : 2 }, ref, brand, stock, titre); }); });
+}
+function caisses(s, x, z, ry, brand, [titre, ...L], stock) {   // trois marches de caisses en bois, comme un étal
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = mat('#c89a62', { roughness:.8 }), w2 = mat('#c08a52', { roughness:.85 }), c = mesh(geo('box', 1.5, .78, .96), solidM, 0, .39, 0, g); colliders.push(c);
+  for (let i = 0; i < 9; i++) mesh(geo('box', 1.52, .006, .004), mat('#7d5630'), 0, .06 + i * .085, .471, g);   // lattes
+  for (let i = 0; i < 3; i++) { const y = .8 + i * .24, dz = .32 - i * .32; mesh(geo('box', 1.5, y - .02, .3), w2, 0, (y - .02) / 2, dz, g); for (let k = -1; k < 2; k++) { const q = new THREE.Group(); q.position.set(k * .5, y, dz); g.add(q); mesh(geo('box', .48, .016, .3), w, 0, -.008, 0, q); mesh(geo('box', .48, .034, .01), w, 0, .01, .148, q); [-1, 1].forEach(e => mesh(geo('box', .01, .09, .3), w, e * .236, .035, 0, q)); } }
+  [-.55, .55].forEach(d => mesh(geo('box', .03, .62, .03), w2, d, 1.55, -.42, g)); const h = new THREE.Group(); h.position.set(0, 0, -.4); g.add(h); enseigne(h, titre, brand, 1.2, 1.82); blob(s, x, z, 2, 1.5, ry, .45, .107);
+  L.forEach((r, i) => { const lx = (i % 3 - 1) * .5, k = Math.floor(i / 3), lz = .455 - k * .32; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y:.83 + k * .24, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.44, max:2 }, r, brand, stock, titre); });
 }
 function makeShop(brand) {
   const s = new THREE.Group();
@@ -3043,12 +3259,18 @@ function makeShop(brand) {
   products.forEach((p, k) => sizeOf(p, brand));
   let i = 0;
   units.forEach((u, k) => {
-    const R = brand.gamme && brand.gamme.length ? RAYONS_JOZZ[k] || { titre:'Coffrets de Noël' } : null;
-    if (R) mesh(geo('plane', 1.5, .234), rayonMat(R.titre, brand), 0, 2.03, -.172, u.group);
-    stock.push(...u.extra);
-    u.slots.forEach((slot, j) => { const id = R && R.ids && R.ids[j]; if (id && brand.gamme.some(p => p.gid === id)) { gammeSlot(u.group, slot, id, brand, stock); return; }
-      const p = (id && products.find(p => p.type === id)) || products[i % products.length]; i++; stockSlot(u.group, slot, p, brand, i, stock); });
+    const [theme, liste] = (brand.rayons && brand.rayons.etageres[k]) || ['', []], R = brand.gamme && RAYONS_JOZZ[k];
+    if (theme) mesh(geo('plane', 1.5, .234), rayonMat(theme, brand), 0, 2.03, -.172, u.group);
+    stock.push(...u.extra); const q = u.group;
+    u.slots.forEach((slot, j) => { const id = R && R.ids[j], refs = liste[j];
+      if (!refs && id && brand.gamme.some(p => p.gid === id)) { gammeSlot(q, slot, id, brand, stock); return; }
+      if (refs && refs.split(' ').some(r => trouver(brand, r))) garnir(q, { x:slot.x, y:slot.y, z:slot.z + .225, w:.8, fond:true, bord:true }, refs, brand, stock, theme);
+      else stockSlot(q, slot, products[i++ % products.length], brand, i, stock); });
   });
+  if (brand.rayons) {   // nouveaux présentoirs
+    const R = brand.rayons; ilot(s, 1.1, -.7, brand, R.ilot, stock); colonne(s, 3.75, -.15, brand, R.tour, stock); niches(s, -W / 2 + .36, -.3, Math.PI / 2, brand, R.niches, stock);
+    if (R.caisses) caisses(s, -2.3, .7, 0, brand, R.caisses, stock); else tableRonde(s, -2.3, .9, brand, R.table, stock);
+  }
   // podium : plateau tournant avec le produit vedette à taille réelle et un chevalet de marque
   const pod = mesh(geo('cyl', .45, .5, .95, 28), mat('#ffffff', { roughness:.4 }), 2.2, .475, 2.6, s); pod.castShadow = true; colliders.push(pod);
   blob(s, 2.2, 2.6, 1.5, 1.5, 0, .45, .107);
@@ -4121,7 +4343,7 @@ const SHIP = { price:490, freeFrom:4900 };
 const priceCents = p => { const m = /(\d+)(?:,(\d{2}))?\s*€/.exec((p && p.price) || ''); return m ? +m[1] * 100 + +(m[2] || 0) : 0; };
 const euro = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
 const brandById = id => BRANDS.find(b => b.id === id);
-const productByName = (b, n) => b && [...(b.products || []), ...(b.gamme || [])].find(p => p.name === n);
+const productByName = (b, n) => b && [...(b.products || []), ...(b.gamme || []), ...(b.catalogue ? b.catalogue.values() : [])].find(p => p.name === n);
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('novi-cart') || '[]'); } catch {}
 cart = (Array.isArray(cart) ? cart : []).filter(l => l && productByName(brandById(l.b), l.n) && l.q > 0).map(l => ({ b:l.b, n:l.n, q:Math.min(9, l.q | 0) }));
@@ -4609,7 +4831,7 @@ function openInspect(t) {
     $('insBuy').textContent = 'Acheter directement sur le site ↗';
   }
   if (guideTarget && guideTarget.userData.product.name === p.name) { guideTarget = null; guideArrow.visible = false; }
-  showPhoto(p); $('insPhoto').classList.toggle('hidden', !!p.gid && !(p.images || []).length);
+  showPhoto(p); $('insPhoto').classList.toggle('hidden', !!(p.gid || p.ref) && !(p.images || []).length);
   const teintes = p.gid ? brand.gamme.filter(q => q.gid === p.gid) : [];
   $('insShades').classList.toggle('hidden', teintes.length < 2); $('insShades').innerHTML = '';
   if (teintes.length > 1) teintes.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.style.background = q.color; b.title = q.name.split(' · ')[1]; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', q === p);
@@ -5531,7 +5753,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { pick, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { pick, garnir, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

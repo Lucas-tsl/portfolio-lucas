@@ -91,13 +91,15 @@ test.describe("La ville du Groupe Novi", () => {
       jeu.openInspect(gamme.find((o) => o.userData.product.name === "Velvet Divine Lipstick · Flirty")!);
       return new Set(gamme.map((o) => o.userData.product.gid)).size;
     });
-    expect(rayon).toBe(15);
-    // aucun produit sous 80 cm dans les étagères des quatre boutiques
-    const plusBas = await page.evaluate(() => {
-      type Objet = { position: { y: number }; parent: { position: { y: number }; children: unknown[] } };
-      const { shelves } = (window as unknown as { __game: { shelves: Objet[] } }).__game;
-      return Math.min(...shelves.filter((o) => o.parent.position.y === 0 && o.parent.children.length > 30).map((o) => o.position.y));
+    expect(rayon).toBe(18);
+    // les quatre boutiques présentent tout leur catalogue, et aucun produit de rayon n'est sous 80 cm
+    const { manquants, plusBas } = await page.evaluate(() => {
+      type Objet = { userData: { product: { ref?: string } }; parent: { userData: { rayon?: boolean }; position: { y: number } } };
+      const { shelves, BRANDS } = (window as unknown as { __game: { shelves: Objet[]; BRANDS: { catalogue: Map<string, unknown> }[] } }).__game;
+      const vus = new Set(shelves.map((o) => o.userData.product.ref));
+      return { manquants: BRANDS.flatMap((b) => [...b.catalogue.keys()].filter((id) => !vus.has(id))), plusBas: Math.min(...shelves.filter((o) => o.parent.userData.rayon).map((o) => o.parent.position.y)) };
     });
+    expect(manquants).toEqual([]);
     expect(plusBas).toBeGreaterThan(0.8);
     await page.locator("#insShades").getByRole("button", { name: "Soulmate" }).click();
     await expect(page.locator("#insName")).toHaveText("Velvet Divine Lipstick · Soulmate");

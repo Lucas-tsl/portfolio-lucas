@@ -36,6 +36,10 @@
    ],
    "preparation": [
     "glow-plus"
+   ],
+   "blush": [
+    "color-crush",
+    "N°1 BABY PINK"
    ]
   },
   {
@@ -76,7 +80,8 @@
    "enlumineur": null,
    "preparation": [
     "perfectly-set"
-   ]
+   ],
+   "blush": null
   },
   {
    "id": "brunch",
@@ -116,6 +121,10 @@
    ],
    "preparation": [
     "glow-plus"
+   ],
+   "blush": [
+    "cheeky-charm",
+    "PEACH SUNSET"
    ]
   },
   {
@@ -151,7 +160,11 @@
     "glow-me-up",
     "N°1 CHAMPAGNE GLOW"
    ],
-   "preparation": []
+   "preparation": [],
+   "blush": [
+    "color-crush",
+    "N°6 PINK BOUQUET"
+   ]
   },
   {
    "id": "rouge",
@@ -189,7 +202,8 @@
    "preparation": [
     "perfectly-set",
     "flawless-fix"
-   ]
+   ],
+   "blush": null
   },
   {
    "id": "smoky",
@@ -229,7 +243,8 @@
    "enlumineur": null,
    "preparation": [
     "flawless-fix"
-   ]
+   ],
+   "blush": null
   },
   {
    "id": "doree",
@@ -272,7 +287,8 @@
    ],
    "preparation": [
     "flawless-fix"
-   ]
+   ],
+   "blush": null
   },
   {
    "id": "emeraude",
@@ -308,6 +324,500 @@
     "N°1 CHAMPAGNE GLOW"
    ],
    "preparation": [
+    "flawless-fix"
+   ],
+   "blush": [
+    "blush-me-up",
+    "N°1 PINKYLACE"
+   ]
+  },
+  {
+   "id": "bonnemine",
+   "nom": "Bonne mine express",
+   "style": "Naturel",
+   "quand": "Matin pressé",
+   "pourquoi": "Un seul geste rose sur les joues, un gloss nude, et le visage est réveillé en deux minutes.",
+   "geste": "Souriez, posez le blush sur le rond de la joue, puis tirez vers la tempe.",
+   "fards": {
+    "lid": null,
+    "creux": null,
+    "coin": null
+   },
+   "force": {
+    "lid": 0,
+    "creux": 0,
+    "coin": 0
+   },
+   "intensite": 0.7,
+   "trait": null,
+   "epaisseur": 1,
+   "levres": [
+    "loving-shine",
+    "N°00 SWEET MUSE"
+   ],
+   "contour": null,
+   "blush": [
+    "blush-me-up",
+    "N°1 PINKYLACE"
+   ],
+   "bronzer": null,
+   "enlumineur": null,
+   "preparation": [
+    "glow-plus"
+   ]
+  },
+  {
+   "id": "peche",
+   "nom": "Pêche givrée",
+   "style": "Doux",
+   "quand": "Marché de Noël, balade",
+   "pourquoi": "Pêche sur les joues et les lèvres, champagne sur l’œil : le teint paraît frais même sous une lumière d’hiver.",
+   "geste": "Tapotez le blush avec les doigts pour le fondre.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": null,
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.8,
+    "creux": 0,
+    "coin": 0.8
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°2 ESPRESSO MUSE"
+   ],
+   "epaisseur": 0.5,
+   "levres": [
+    "loving-shine",
+    "N°8 CARAMEL KISS"
+   ],
+   "contour": null,
+   "blush": [
+    "blush-me-up",
+    "N°2 PEACH PLEASE"
+   ],
+   "bronzer": null,
+   "enlumineur": [
+    "glow-me-up",
+    "N°1 CHAMPAGNE GLOW"
+   ],
+   "preparation": [
+    "glow-plus"
+   ]
+  },
+  {
+   "id": "corail",
+   "nom": "Corail solaire",
+   "style": "Solaire",
+   "quand": "Vacances, terrasse",
+   "pourquoi": "Le corail du blush répond au rouge orangé des lèvres ; le bronzer relie les deux.",
+   "geste": "Bronzer d’abord, blush ensuite, juste au-dessus.",
+   "fards": {
+    "lid": "Bronze pailleté",
+    "creux": null,
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0,
+    "coin": 0.7
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°3 CINNAMON"
+   ],
+   "epaisseur": 0.7,
+   "levres": [
+    "satin-silk",
+    "N°7 AUDREY"
+   ],
+   "contour": [
+    "silky-lip-liner",
+    "N°7 AUDREY"
+   ],
+   "blush": [
+    "blush-me-up",
+    "N°3 WILD CORAL"
+   ],
+   "bronzer": [
+    "bronze-me-up",
+    "N°2 BRONZE TAN"
+   ],
+   "enlumineur": [
+    "glow-me-up",
+    "N°2 GOLDEN MUSE"
+   ],
+   "preparation": []
+  },
+  {
+   "id": "monorose",
+   "nom": "Ton sur ton rose",
+   "style": "Romantique",
+   "quand": "Saint-Valentin",
+   "pourquoi": "Joues, lèvres et paupières restent dans le même rose. Rien ne dépasse, tout s’accorde.",
+   "geste": "Posez une touche de blush sur la paupière pour lier l’ensemble.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": "Bronze pailleté",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0.35,
+    "coin": 0.7
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°6 BURGUNDY"
+   ],
+   "epaisseur": 0.6,
+   "levres": [
+    "velvet-divine",
+    "DREAMY"
+   ],
+   "contour": null,
+   "blush": [
+    "color-crush",
+    "N°6 PINK BOUQUET"
+   ],
+   "bronzer": null,
+   "enlumineur": [
+    "glow-me-up",
+    "N°1 CHAMPAGNE GLOW"
+   ],
+   "preparation": []
+  },
+  {
+   "id": "baie",
+   "nom": "Fruits rouges",
+   "style": "Gourmand",
+   "quand": "Automne, soirée entre amis",
+   "pourquoi": "Soulmate donne une bouche baie juteuse ; Plum Garden reprend la même nuance, plus fondue, sur les joues.",
+   "geste": "Estompez le bord des lèvres au doigt pour un effet mordu.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": "Brun mat",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0.45,
+    "coin": 0.6
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°6 BURGUNDY"
+   ],
+   "epaisseur": 0.85,
+   "levres": [
+    "velvet-divine",
+    "SOULMATE"
+   ],
+   "contour": null,
+   "blush": [
+    "color-crush",
+    "N°5 PLUM GARDEN"
+   ],
+   "bronzer": null,
+   "enlumineur": null,
+   "preparation": [
+    "perfectly-set"
+   ]
+  },
+  {
+   "id": "parisienne",
+   "nom": "Parisienne",
+   "style": "Chic",
+   "quand": "Rendez-vous, vernissage",
+   "pourquoi": "Un rouge net, un trait noir fin, une peau presque nue. Le blush reste à peine visible.",
+   "geste": "Un trait de liner très court, sans virgule.",
+   "fards": {
+    "lid": null,
+    "creux": null,
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0,
+    "creux": 0,
+    "coin": 0.5
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°1 COUTURE BLACK"
+   ],
+   "epaisseur": 0.6,
+   "levres": [
+    "satin-silk",
+    "N°8 ALMA"
+   ],
+   "contour": [
+    "silky-lip-liner",
+    "N°8 ALMA"
+   ],
+   "blush": [
+    "color-crush",
+    "N°3 CORAL FLIRT"
+   ],
+   "bronzer": null,
+   "enlumineur": null,
+   "preparation": [
+    "perfectly-set"
+   ]
+  },
+  {
+   "id": "cuivre",
+   "nom": "Cuivre et cannelle",
+   "style": "Chaleureux",
+   "quand": "Dîner d’automne",
+   "pourquoi": "Bronze, cannelle et brique : trois tons épicés, du plus clair sur l’œil au plus dense sur la bouche.",
+   "geste": "Superposez deux couches fines de bronze plutôt qu’une épaisse.",
+   "fards": {
+    "lid": "Bronze pailleté",
+    "creux": "Brun mat",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 1,
+    "creux": 0.6,
+    "coin": 0.6
+   },
+   "intensite": 0.85,
+   "trait": [
+    "eye-define",
+    "N°3 CINNAMON"
+   ],
+   "epaisseur": 1.1,
+   "levres": [
+    "satin-silk",
+    "N°9 OLIVIA"
+   ],
+   "contour": [
+    "silky-lip-liner",
+    "N°9 OLIVIA"
+   ],
+   "blush": [
+    "blush-me-up",
+    "N°5 DAYDREAM SPICE"
+   ],
+   "bronzer": [
+    "bronze-me-up",
+    "N°1 SOFT CONTOUR"
+   ],
+   "enlumineur": null,
+   "preparation": [
+    "flawless-fix"
+   ]
+  },
+  {
+   "id": "nuit",
+   "nom": "Bleu nuit",
+   "style": "Audacieux",
+   "quand": "Concert, soirée",
+   "pourquoi": "Le crayon bleu à paillettes attire tout le regard. La bouche et les joues restent nude pour le laisser briller.",
+   "geste": "Tracez, puis estompez légèrement le bord supérieur.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": "Brun mat",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0.4,
+    "coin": 0.8
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°5 MIDNIGHT SPARKLE"
+   ],
+   "epaisseur": 1.35,
+   "levres": [
+    "loving-shine",
+    "N°00 SWEET MUSE"
+   ],
+   "contour": null,
+   "blush": [
+    "color-crush",
+    "N°1 BABY PINK"
+   ],
+   "bronzer": null,
+   "enlumineur": [
+    "glow-me-up",
+    "N°1 CHAMPAGNE GLOW"
+   ],
+   "preparation": [
+    "flawless-fix"
+   ]
+  },
+  {
+   "id": "lagon",
+   "nom": "Lagon",
+   "style": "Estival",
+   "quand": "Plage, festival",
+   "pourquoi": "Turquoise et corail s’opposent sur le cercle des couleurs : chacun fait ressortir l’autre.",
+   "geste": "Gardez la paupière claire pour un turquoise franc.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": null,
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0,
+    "coin": 0.9
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°8 AQUAMARINE"
+   ],
+   "epaisseur": 1.2,
+   "levres": [
+    "mirror-kiss",
+    "N°10 IT GIRL"
+   ],
+   "contour": null,
+   "blush": [
+    "cheeky-charm",
+    "PEACH SUNSET"
+   ],
+   "bronzer": null,
+   "enlumineur": [
+    "glow-me-up",
+    "N°2 GOLDEN MUSE"
+   ],
+   "preparation": [
+    "flawless-fix"
+   ]
+  },
+  {
+   "id": "kaki",
+   "nom": "Kaki et bois de rose",
+   "style": "Nature",
+   "quand": "Week-end à la campagne",
+   "pourquoi": "Le kaki réveille les yeux bruns et noisette ; le bois de rose évite un résultat trop froid.",
+   "geste": "Doublez le crayon au ras des cils inférieurs, si vous aimez.",
+   "fards": {
+    "lid": "Bronze pailleté",
+    "creux": null,
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.6,
+    "creux": 0,
+    "coin": 0.6
+   },
+   "intensite": 0.7,
+   "trait": [
+    "eye-define",
+    "N°4 SHIMMER KAKI"
+   ],
+   "epaisseur": 1,
+   "levres": [
+    "velvet-divine",
+    "FLIRTY"
+   ],
+   "contour": null,
+   "blush": [
+    "color-crush",
+    "N°4 HEART IN BLOOM"
+   ],
+   "bronzer": [
+    "bronze-me-up",
+    "N°1 SOFT CONTOUR"
+   ],
+   "enlumineur": null,
+   "preparation": []
+  },
+  {
+   "id": "cerise",
+   "nom": "Cerise brillante",
+   "style": "Glamour",
+   "quand": "Réveillon",
+   "pourquoi": "Une huile cerise laisse la bouche brillante et légère, sous un regard bronze plus travaillé.",
+   "geste": "Appliquez l’huile en dernier, une seule couche.",
+   "fards": {
+    "lid": "Bronze pailleté",
+    "creux": "Brun mat",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 0.9,
+    "creux": 0.6,
+    "coin": 0.9
+   },
+   "intensite": 0.8,
+   "trait": [
+    "eye-define",
+    "N°1 COUTURE BLACK"
+   ],
+   "epaisseur": 1,
+   "levres": [
+    "mirror-kiss",
+    "N°8 CHERRY ICON"
+   ],
+   "contour": null,
+   "blush": [
+    "blush-me-up",
+    "N°6 STRAWBERRY KISS"
+   ],
+   "bronzer": null,
+   "enlumineur": [
+    "glow-me-up",
+    "N°1 CHAMPAGNE GLOW"
+   ],
+   "preparation": [
+    "flawless-fix"
+   ]
+  },
+  {
+   "id": "or",
+   "nom": "Pluie d’or",
+   "style": "Festif",
+   "quand": "Nouvel an",
+   "pourquoi": "Champagne et liner doré sur toute la paupière, lèvres caramel : tout brille, dans une seule famille chaude.",
+   "geste": "Réchauffez l’enlumineur sur le dos de la main avant de le poser.",
+   "fards": {
+    "lid": "Champagne lumineux",
+    "creux": "Bronze pailleté",
+    "coin": "Champagne lumineux"
+   },
+   "force": {
+    "lid": 1,
+    "creux": 0.5,
+    "coin": 1
+   },
+   "intensite": 0.9,
+   "trait": [
+    "eye-define",
+    "N°10 GOSSIP GOLD"
+   ],
+   "epaisseur": 1.3,
+   "levres": [
+    "loving-shine",
+    "N°9 CAPUCCINO DATE"
+   ],
+   "contour": null,
+   "blush": [
+    "cheeky-charm",
+    "PEACH SUNSET"
+   ],
+   "bronzer": [
+    "bronze-me-up",
+    "N°1 SOFT CONTOUR"
+   ],
+   "enlumineur": [
+    "glow-me-up",
+    "N°2 GOLDEN MUSE"
+   ],
+   "preparation": [
+    "glow-plus",
     "flawless-fix"
    ]
   }

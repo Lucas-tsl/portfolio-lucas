@@ -373,6 +373,110 @@
    ]
   },
   {
+   "id": "blush-me-up",
+   "nom": "Blush Me Up ! Cream Stick",
+   "type": "Blush Stick",
+   "famille": "Le Teint",
+   "prix": 15.95,
+   "zone": "teint",
+   "fini": "blush",
+   "desc": "Un blush crème en stick, pour les joues ou les lèvres. La couleur se module en estompant au doigt.",
+   "long": "",
+   "url": "https://jozzbeauty.com/produit/blush-stick-blush-me-up/",
+   "photos": [],
+   "teintes": [
+    {
+     "nom": "N°1 PINKYLACE",
+     "hex": "#e2a09f"
+    },
+    {
+     "nom": "N°2 PEACH PLEASE",
+     "hex": "#e9836d"
+    },
+    {
+     "nom": "N°3 WILD CORAL",
+     "hex": "#ed7867"
+    },
+    {
+     "nom": "N°4 DEAR ROSE",
+     "hex": "#ca4f4a"
+    },
+    {
+     "nom": "N°5 DAYDREAM SPICE",
+     "hex": "#d14741"
+    },
+    {
+     "nom": "N°6 STRAWBERRY KISS",
+     "hex": "#dc484e"
+    }
+   ],
+   "composition": []
+  },
+  {
+   "id": "color-crush",
+   "nom": "Color Crush Blush",
+   "type": "Blush Poudre",
+   "famille": "Le Teint",
+   "prix": 15.5,
+   "zone": "teint",
+   "fini": "blush",
+   "desc": "Un blush poudre en six teintes, du rose au corail irisé, pour un effet bonne mine.",
+   "long": "",
+   "url": "https://jozzbeauty.com/produit/blush-effet-bonne-mine/",
+   "photos": [],
+   "teintes": [
+    {
+     "nom": "N°1 BABY PINK",
+     "hex": "#ffd3d7"
+    },
+    {
+     "nom": "N°2 FIRST KISS",
+     "hex": "#f8b2c4"
+    },
+    {
+     "nom": "N°3 CORAL FLIRT",
+     "hex": "#f1a19f"
+    },
+    {
+     "nom": "N°4 HEART IN BLOOM",
+     "hex": "#ff9fa6"
+    },
+    {
+     "nom": "N°5 PLUM GARDEN",
+     "hex": "#dc7082"
+    },
+    {
+     "nom": "N°6 PINK BOUQUET",
+     "hex": "#f39bb1"
+    }
+   ],
+   "composition": []
+  },
+  {
+   "id": "cheeky-charm",
+   "nom": "Cheeky Charm Blush",
+   "type": "Blush Enlumineur",
+   "famille": "Le Teint",
+   "prix": 15.5,
+   "zone": "teint",
+   "fini": "blush",
+   "desc": "Un blush velouté qui mêle la couleur d'un fard à joues et l'éclat d'un enlumineur.",
+   "long": "",
+   "url": "https://jozzbeauty.com/produit/cheeky-charm/",
+   "photos": [],
+   "teintes": [
+    {
+     "nom": "PEACH SUNSET",
+     "hex": "#f3a096"
+    },
+    {
+     "nom": "FLIRT ALERT",
+     "hex": "#f59aa2"
+    }
+   ],
+   "composition": []
+  },
+  {
    "id": "bronze-me-up",
    "nom": "Bronze Me Up ! Cream Stick",
    "type": "Bronzer Stick",
