@@ -1,0 +1,67 @@
+# La ville du Groupe Novi
+
+Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayage`). Ce fichier est la référence du projet : le lire avant de modifier la ville, le mettre à jour avec le code.
+
+## Où se trouve quoi
+
+| Sujet | Fichier |
+|---|---|
+| Boucle du jeu, boutiques, produits en main, panier, caisse | `public/ville/index.html` (un seul module, Three.js r160 local) |
+| Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
+| Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
+| Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
+| Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
+| Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
+| Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
+| Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
+| Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
+
+Le nouveau code va dans un module de `public/ville/js/`, pas dans `index.html`.
+
+## Les données
+
+Une information n'est écrite qu'à un endroit.
+
+| Fichier | Contenu | Qui l'écrit |
+|---|---|---|
+| `public/ville/catalogue/gamme.json` | Produits, forme 3D, couleurs, rangement | `tools/ville/gamme.py` |
+| `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
+| `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
+| `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
+| `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
+
+`sites.json` l'emporte sur les prix de `gamme.json`. Les sites sont lus par le script, à lancer depuis un poste qui y accède : `node scripts/catalogues.mjs` (`--sans-photos` pour les prix seuls).
+
+Références dans les rayons et les conseils : `657` pour un identifiant du catalogue, `g:satin-silk` pour la gamme permanente Jozz, `*0` pour un produit vedette.
+
+## Changements courants
+
+- **Déplacer un produit** : `rayons` dans `gamme.json`.
+- **Changer les produits de la caisse** : `CAISSE` dans `decors.js`.
+- **Ajouter un look** : une entrée dans `looks.json`, avec `occasions`. Les versions Light et Full face sont calculées.
+- **Ajouter un argument de vente** : `familles` ou `accords` dans `conseils.json`. Seulement des faits publiés par la marque, sans effet santé promis.
+- **Contenu d'un coffret Jozz** : `JOZZ` dans `contenus.js`.
+
+## Vérifier
+
+```
+npx vitest run src/lib
+python3 tools/ville/voir.py boutiques
+python3 tools/ville/voir.py deballer 428,16294
+python3 tools/ville/voir.py passants
+python3 tools/ville/portee.py
+npm run build
+npx playwright test tests/e2e/ville.spec.ts
+```
+
+Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
+
+## Pièges connus
+
+- Les produits en rayon sont fusionnés par boutique : seules les zones de prise invisibles sont cliquables.
+- Une géométrie modifiée à partir d'un cylindre ou d'une boîte doit recevoir `G.type = 'BufferGeometry'`, sinon la version allégée la recrée.
+- Un personnage est fusionné en trois objets : sa couleur est dans ses sommets, pas dans sa matière.
+- La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
+- Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
+- La politique de sécurité de `/ville` et `/essayage` interdit tout script externe.
+- Ne jamais publier de capture du miroir montrant une vraie personne.

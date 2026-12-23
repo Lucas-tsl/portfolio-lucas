@@ -56,6 +56,24 @@ test.describe("La ville du Groupe Novi", () => {
     expect(href).toContain("utm_content=acheter");
   });
 
+  test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {
+    await enterCity(page);
+    const ouvrir = (ref: string) => page.evaluate((r) => {
+      const g = (window as unknown as { __game: { shelves: { userData: { product: { ref?: string } } }[]; openInspectFor: (t: unknown) => void } }).__game;
+      g.openInspectFor(g.shelves.find((o) => o.userData.product.ref === r));
+    }, ref);
+    await ouvrir("16294");
+    await page.locator("#insActions button").first().click();
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await page.locator("#b-comparer").click();
+    await expect(page.locator("#insPText")).toContainText("87,40");
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("657");
+    await page.locator('#insFormats [data-ml="100"]').click();
+    await expect(page.locator("#insAdd")).toContainText("39,00");
+  });
+
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {
     const res = await request.post("/api/ville-stats", {
       headers: { Origin: "https://exemple-pirate.test", "Content-Type": "application/json" },

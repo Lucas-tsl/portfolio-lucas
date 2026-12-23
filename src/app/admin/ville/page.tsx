@@ -25,6 +25,7 @@ const BRAND_COLOR: Record<string, string> = {
 /** Noms lisibles des panneaux et onglets suivis par le jeu */
 const PANEL_LABEL: Record<string, string> = {
   info: "Panneau devant une boutique",
+  comparer: "Onglet Comparer",
   tendances: "Panneau Tendances (place)",
   specs: "Onglet Spécifications",
   notes: "Onglet Notes olfactives",

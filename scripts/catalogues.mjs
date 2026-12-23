@@ -76,10 +76,14 @@ const json = async (url, h) => { const r = await lire(url, { headers: { Accept: 
 async function woocommerce({ base }) {
   const L = [];
   for (let p = 1; p < 20; p++) { const { donnees } = await json(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${p}`); if (!Array.isArray(donnees)) throw new Error("liste de produits absente"); L.push(...donnees); if (donnees.length < 100) break; await pause(400); }
+  // prix et stock de chaque contenance (15, 30, 100 ml…) : une déclinaison par ligne, rattachée à son produit
+  const F = {};
+  try { for (let p = 1; p < 10; p++) { const { donnees } = await json(`${base}/wp-json/wc/store/v1/products?type=variation&per_page=100&page=${p}`); if (!Array.isArray(donnees)) break; for (const v of donnees) { const ml = /(\d+) ?ml/i.exec(v.variation ?? "")?.[1]; if (ml) (F[v.parent] ??= {})[ml] = [+v.prices.price, v.is_in_stock ? 1 : 0]; } if (donnees.length < 100) break; await pause(300); } }
+  catch (e) { console.log(`  Prix par contenance indisponibles : ${e.message}`); }
   return L.filter((p) => !/QA MONITORING|NE PAS COMMANDER/i.test(p.name)).map((p) => ({
     id: String(p.id), nom: nomPropre(p.name), prix: +(p.prices?.price ?? 0), apartir: (p.variations ?? []).length > 1, url: p.permalink, stock: p.is_in_stock !== false,
     categories: (p.categories ?? []).map((c) => texte(c.name)).join(", "), formats: (p.variations ?? []).map((v) => v.attributes.map((a) => texte(a.value)).join(" ")).filter(Boolean).slice(0, 16).join(", "),
-    desc: court(texte(p.short_description) || texte(p.description)), images: (p.images ?? []).map((i) => i.src),
+    ...(F[p.id] ? { contenances: F[p.id] } : {}), desc: court(texte(p.short_description) || texte(p.description)), images: (p.images ?? []).map((i) => i.src),
   }));
 }
 async function prestashop({ base, liste }) {
@@ -114,7 +118,7 @@ export async function recuperer(marques, { photos = true, sortie = path.join(hom
       }
       // sans nouvelle photo (option --sans-photos ou panne), on garde celles déjà récupérées
       const avant = resultat[m]?.[p.id]?.photos ?? [], ph = locales.length ? locales : avant;
-      if (dansJeu) S[p.id] = { nom: p.nom, prix: p.prix, ...(p.apartir ? { apartir: true } : {}), url: p.url, stock: p.stock, ...(p.formats ? { formats: p.formats } : {}), ...(p.desc ? { desc: p.desc } : {}), ...(ph.length ? { photos: ph } : {}), ...(nouveau ? { nouveau: deviner(m, p.nom, p.categories) } : {}) };
+      if (dansJeu) S[p.id] = { nom: p.nom, prix: p.prix, ...(p.apartir ? { apartir: true } : {}), url: p.url, stock: p.stock, ...(p.formats ? { formats: p.formats } : {}), ...(p.contenances ? { contenances: p.contenances } : {}), ...(p.desc ? { desc: p.desc } : {}), ...(ph.length ? { photos: ph } : {}), ...(nouveau ? { nouveau: deviner(m, p.nom, p.categories) } : {}) };
     }
     resultat[m] = S; await writeFile(fichier, JSON.stringify(resultat, null, 1) + "\n");
     const csv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`; await writeFile(path.join(dest, "produits.csv"), "\ufeff" + [["id", "nom", "prix", "catégories", "formats", "en stock", "description", "adresse", "photos"], ...produits.map((p) => [p.id, p.nom, (p.prix / 100).toFixed(2).replace(".", ","), p.categories, p.formats, p.stock ? "oui" : "non", p.desc, p.url, p.images.join(" ")])].map((l) => l.map(csv).join(";")).join("\r\n"));

@@ -1,6 +1,7 @@
 // Miroir d'essayage Jozz Beauty : la caméra (ou une photo) reste dans le navigateur.
 // 1. MediaPipe Face Mesh place 478 points sur le visage ; 2. on dessine des masques (paupière, creux, lèvres…) ;
 // 3. un shader WebGL2 teinte la peau en gardant ses ombres et sa texture.
+import { OCCASIONS, NIVEAUX, version, prixDe, produitsDe, ajouts } from './versions.js';
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const euro = n => n.toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
@@ -20,6 +21,7 @@ const FARDS = [
 const ZONES = { lid:'Paupière', creux:'Creux de la paupière', coin:'Coin interne' };
 const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, blush:null, bronzer:null, enlumineur:null, epaisseur:1, intensite:.75, intTeint:1, avant:false, onglet:'looks', fiche:null, look:null };
 const POSES = ['liner', 'levres', 'contour', 'blush', 'bronzer', 'enlumineur'];
+etat.occasion = ''; etat.niveau = 'complet';   // filtre de la liste, et version portée (light, complet, full)
 etat.sans = []; etat.prepa = [];   // produits décochés du look, et produits de préparation portés
 function poserFards(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; etat.look = null; }
 /* ---------- Looks : un modèle (looks.json) ou un look enregistré par le visiteur ---------- */
@@ -34,7 +36,7 @@ function poserLook(l, sans = []) {   // sans : identifiants des produits décoch
 }
 let mesLooks = []; try { mesLooks = JSON.parse(localStorage.getItem('jozz-looks') || '[]'); if (!Array.isArray(mesLooks)) mesLooks = []; } catch {}
 const garder = () => { try { localStorage.setItem('jozz-looks', JSON.stringify(mesLooks)); } catch {} };
-const tousLooks = () => [...MODELES, ...mesLooks], lookActif = () => tousLooks().find(l => l.id === etat.look);
+const tousLooks = () => [...MODELES, ...mesLooks], lookBase = () => tousLooks().find(l => l.id === etat.look), enVersion = (l, n = etat.niveau) => l.n ? l : version(l, n, CAT), lookActif = () => { const l = lookBase(); return l && enVersion(l); };
 function enregistrer() {
   const n = mesLooks.reduce((m, l) => Math.max(m, l.n || 0), 0) + 1, id = 'perso-' + n;
   mesLooks.push({ id, n, nom:`Mon look ${n}`, style:'Enregistré', fards:Object.fromEntries(Object.entries(etat.zones).map(([z, t]) => [z, t === null ? null : TRIO.teintes[t].nom])), force:{ ...etat.force }, intensite:etat.intensite, epaisseur:etat.epaisseur,
@@ -338,18 +340,25 @@ const pastille = (t, on, attr) => `<button class="${t.paillete ? 'pail' : ''}" s
 const ONGLETS = { looks:'Looks', yeux:'Yeux', levres:'Lèvres', teint:'Teint', gamme:'Gamme' };
 const ZONE_ONGLET = { fards:'yeux', liner:'yeux', levres:'levres', teint:'teint' };
 const couleurs = l => { const f = TRIO.teintes, P = [...new Set(Object.values(l.fards).filter(Boolean))].map(n => f[fard(n)]).filter(Boolean).map(t => t.hex); [l.trait, l.levres, l.blush, l.bronzer || l.enlumineur].forEach(c => { const s = choix(c); if (s) P.push(teinte(s).hex); }); return P; };
-const carteLook = l => `<button class="look" data-modele="${l.id}" aria-pressed="${etat.look === l.id}"><span class="bande" aria-hidden="true">${couleurs(l).map(h => `<i style="background:${h}"></i>`).join('')}</span><b>${esc(l.nom)}</b><span class="sous">${esc(l.style)}</span></button>`;
+const carteLook = l => `<button class="look" data-modele="${l.id}" aria-pressed="${etat.look === l.id}"><span class="bande" aria-hidden="true">${couleurs(l).map(h => `<i style="background:${h}"></i>`).join('')}</span><b>${esc(l.nom)}</b><span class="sous">${esc(l.style)}${l.n ? '' : ` · dès ${euro(prixDe(enVersion(l, 'light'), CAT))}`}</span></button>`;
 function vueLooks() {
   const a = lookActif(), porte = Object.values(etat.zones).some(z => z !== null) || POSES.some(k => etat[k]);
-  return `<h2>Choisissez un look</h2><p class="sous">Yeux, teint et lèvres accordés. Vous pouvez ensuite tout modifier.</p><div class="grille">${MODELES.map(carteLook).join('')}</div>
+  const M = MODELES.filter(l => !etat.occasion || l.occasions.includes(etat.occasion));
+  return `<h2>Choisissez un look</h2><p class="sous">Pour quelle occasion ?</p><div class="occasions" role="group" aria-label="Occasion">${Object.entries({ '':'Toutes', ...OCCASIONS }).map(([k, n]) => `<button data-occasion="${k}" aria-pressed="${etat.occasion === k}">${n}</button>`).join('')}</div>${choixNiveau()}<div class="grille">${M.map(carteLook).join('')}</div>
     ${mesLooks.length ? `<h3>Mes looks</h3><div class="grille">${mesLooks.map(carteLook).join('')}</div>` : ''}${a ? detailLook(a) : porte ? '<div class="fiche"><div class="btns"><button data-garder>Enregistrer ce look</button></div></div>' : ''}`;
+}
+const TEXTE_NIVEAU = { light:'L’essentiel : joues, lèvres et un trait.', complet:'Le look tel qu’il a été composé.', full:'Tout le visage, préparé, sculpté et fixé.' };
+const choixNiveau = () => `<div class="niveaux" role="group" aria-label="Version du look">${Object.entries(NIVEAUX).map(([k, n]) => `<button data-niveau="${k}" aria-pressed="${etat.niveau === k}">${n}</button>`).join('')}</div><p class="sous">${TEXTE_NIVEAU[etat.niveau]}</p>`;
+function comparerNiveaux(b) {   // ce que chaque version ajoute à la précédente, et ce que cela coûte
+  const V = Object.keys(NIVEAUX).map(k => enVersion(b, k));
+  return `<div class="versions">${Object.entries(NIVEAUX).map(([k, n], i) => { const plus = i ? ajouts(V[i - 1], V[i], CAT) : V[0] && ajouts({ preparation:[], fards:{} }, V[0], CAT); return `<button data-niveau="${k}" aria-pressed="${etat.niveau === k}"><span><b>${n}</b><b>${euro(prixDe(V[i], CAT))}</b></span><span class="sous">${i ? (plus.length ? 'En plus : ' : 'Mêmes produits, pose plus intense') : ''}${plus.map(p => esc(court(p))).join(', ')}</span></button>`; }).join('')}</div>`;
 }
 function detailLook(l) {
   const L = lignes(l), porte = p => !etat.sans.includes(p.id), P = L.filter(([p]) => porte(p)), total = P.reduce((s, [p]) => s + p.prix, 0), tout = P.length === L.length;
   return `<section class="fiche detail"><h2>${esc(l.nom)}</h2>${l.quand ? `<p class="sous">${esc(l.quand)}</p>` : ''}${l.pourquoi ? `<p>${esc(l.pourquoi)}</p>` : ''}
-    <p class="cocher"><span>Décochez un produit pour voir le look sans lui.</span><button class="lien" data-tout="${tout ? '' : 1}">${tout ? 'Tout décocher' : 'Tout cocher'}</button></p>
+    ${l.n ? '' : comparerNiveaux(lookBase())}<p class="cocher"><span>Décochez un produit pour voir le look sans lui.</span><button class="lien" data-tout="${tout ? '' : 1}">${tout ? 'Tout décocher' : 'Tout cocher'}</button></p>
     <ol>${L.map(([p, t, role]) => `<li class="${porte(p) ? '' : 'sans'}"><input type="checkbox" data-porte="${p.id}" aria-label="Porter ${esc(court(p))}" ${porte(p) ? 'checked' : ''}><i style="background:${t === null ? (p === TRIO ? p.teintes[1].hex : '#ead9d3') : p.teintes[t].hex}"></i><button data-fiche="${p.id}"><b>${esc(court(p))}${t === null ? '' : ' · ' + esc(joli(p.teintes[t].nom))}</b><span class="sous">${esc(role)}</span></button><span>${euro(p.prix)}</span></li>`).join('')}</ol>
-    <p class="total"><span>${tout ? 'Le look complet' : `${P.length} produit${P.length > 1 ? 's' : ''} sur ${L.length}`}</span><b>${euro(total)}</b></p>${l.geste ? `<p class="geste"><b>Le bon geste :</b> ${esc(l.geste)}</p>` : ''}
+    <p class="total"><span>${tout ? l.n ? 'Le look' : `Version ${NIVEAUX[etat.niveau]}` : `${P.length} produit${P.length > 1 ? 's' : ''} sur ${L.length}`}</span><b>${euro(total)}</b></p>${l.geste ? `<p class="geste"><b>Le bon geste :</b> ${esc(l.geste)}</p>` : ''}
     <div class="btns">${embarque ? `<button class="plein" data-panierlook ${P.length ? '' : 'disabled'}>${tout ? 'Ajouter le look au panier' : 'Ajouter la sélection au panier'}</button>` : ''}${!tout && P.length ? '<button data-garder>Enregistrer cette version</button>' : ''}${l.n ? `<button data-oublier="${l.id}">Supprimer ce look</button>` : ''}</div>
     ${l.n ? '' : '<p class="sous">Fond de teint et anti-cernes se choisissent selon votre carnation, dans l’onglet Gamme.</p>'}</section>`;
 }
@@ -387,7 +396,9 @@ function afficher(haut) {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let haut = false, vers = false;
   if (d.onglet) { etat.onglet = d.onglet; etat.fiche = null; haut = true; }
-  else if (d.modele) { const l = tousLooks().find(l => l.id === d.modele); if (l) { poserLook(l); versJeu('look', { nom:l.n ? 'Look personnel' : l.nom }); vers = true; } }
+  else if (d.modele) { const l = tousLooks().find(l => l.id === d.modele); if (l) { poserLook(enVersion(l)); versJeu('look', { nom:l.n ? 'Look personnel' : l.nom }); vers = true; } }
+  else if ('occasion' in d) etat.occasion = d.occasion;
+  else if (d.niveau) { etat.niveau = d.niveau; const l = lookActif(); if (l) poserLook(l); }
   else if ('tout' in d) { const l = lookActif(); poserLook(l, d.tout ? [] : lignes(l).map(([p]) => p.id)); }
   else if ('garder' in d) { enregistrer(); vers = true; }
   else if (d.oublier) { mesLooks = mesLooks.filter(l => l.id !== d.oublier); garder(); etat.look = null; }
@@ -419,7 +430,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && embarque) { couper(
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'couper') couper(); });
 addEventListener('pagehide', () => couper(false));
 const params = new URLSearchParams(location.search), ouvrir = params.get('onglet'); if (ONGLETS[ouvrir]) etat.onglet = ouvrir;
-poserLook(MODELES.find(l => l.id === 'doree') || MODELES[0]); if (ouvrir === 'yeux') { etat.prepa = [];  poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
+if (OCCASIONS[params.get('occasion')]) etat.occasion = params.get('occasion'); if (NIVEAUX[params.get('niveau')]) etat.niveau = params.get('niveau');
+poserLook(enVersion(MODELES.find(l => etat.occasion ? l.occasions.includes(etat.occasion) : l.id === 'doree') || MODELES[0])); if (ouvrir === 'yeux') { etat.prepa = [];  poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
 // produit pris en main dans la boutique : le miroir s'ouvre sur cette seule teinte
 { const p = CAT.find(p => p.id === params.get('produit')), t = +params.get('t');
   if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.prepa = []; etat.epaisseur = 1; etat[['contour', 'blush', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
