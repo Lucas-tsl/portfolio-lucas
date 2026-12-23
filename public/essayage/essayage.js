@@ -5,19 +5,45 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const euro = n => n.toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
 const embarque = window.parent !== window;
-const versJeu = m => { if (embarque) parent.postMessage({ essayage:m }, location.origin); };
+const versJeu = (m, plus) => { if (embarque) parent.postMessage({ essayage:m, ...plus }, location.origin); };
 
-const CAT = (await (await fetch('catalogue.json')).json()).produits;
+const lire = f => fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const [cat, modeles, photos] = await Promise.all(['catalogue.json', 'looks.json', 'photos/index.json'].map(lire));
+const CAT = cat.produits, MODELES = modeles.looks || [];
+CAT.forEach(p => { if (photos[p.id]) p.local = photos[p.id]; });
 const TRIO = CAT[0];
-const LOOKS = [
+const FARDS = [
   { nom:'Lumière du jour', z:{ lid:0, creux:2, coin:0 }, f:{ lid:.8, creux:.45, coin:.6 } },
   { nom:'Éclat du soir', z:{ lid:1, creux:2, coin:0 }, f:{ lid:1, creux:.7, coin:.9 } },
   { nom:'Smoky naturel', z:{ lid:2, creux:2, coin:1 }, f:{ lid:1, creux:1, coin:.6 } },
 ];
 const ZONES = { lid:'Paupière', creux:'Creux de la paupière', coin:'Coin interne' };
-const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, intensite:.75, avant:false, onglet:'fards', fiche:null };
-function poserLook(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; }
-poserLook(LOOKS[1]);
+const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, bronzer:null, enlumineur:null, epaisseur:1, intensite:.75, avant:false, onglet:'looks', fiche:null, look:null };
+const POSES = ['liner', 'levres', 'contour', 'bronzer', 'enlumineur'];
+function poserFards(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; etat.look = null; }
+/* ---------- Looks : un modèle (looks.json) ou un look enregistré par le visiteur ---------- */
+const choix = c => { if (!c) return null; const p = CAT.find(p => p.id === c[0]), t = p ? p.teintes.findIndex(t => t.nom === c[1]) : -1; return t < 0 ? null : { id:c[0], t }; };
+const nomme = s => s ? [s.id, teinte(s).nom] : null, fard = n => { const i = TRIO.teintes.findIndex(t => t.nom === n); return i < 0 ? null : i; };
+function poserLook(l) {
+  Object.keys(etat.zones).forEach(z => { etat.zones[z] = fard(l.fards[z]); }); etat.force = { ...l.force };
+  etat.liner = choix(l.trait); etat.levres = choix(l.levres); etat.contour = choix(l.contour); etat.bronzer = choix(l.bronzer); etat.enlumineur = choix(l.enlumineur);
+  etat.epaisseur = l.epaisseur || 1; etat.intensite = l.intensite || .75; etat.look = l.id;
+}
+let mesLooks = []; try { mesLooks = JSON.parse(localStorage.getItem('jozz-looks') || '[]'); if (!Array.isArray(mesLooks)) mesLooks = []; } catch {}
+const garder = () => { try { localStorage.setItem('jozz-looks', JSON.stringify(mesLooks)); } catch {} };
+const tousLooks = () => [...MODELES, ...mesLooks], lookActif = () => tousLooks().find(l => l.id === etat.look);
+function enregistrer() {
+  const n = mesLooks.reduce((m, l) => Math.max(m, l.n || 0), 0) + 1, id = 'perso-' + n;
+  mesLooks.push({ id, n, nom:`Mon look ${n}`, style:'Enregistré', fards:Object.fromEntries(Object.entries(etat.zones).map(([z, t]) => [z, t === null ? null : TRIO.teintes[t].nom])), force:{ ...etat.force }, intensite:etat.intensite, epaisseur:etat.epaisseur,
+    trait:nomme(etat.liner), levres:nomme(etat.levres), contour:nomme(etat.contour), bronzer:nomme(etat.bronzer), enlumineur:nomme(etat.enlumineur), preparation:[] });
+  garder(); etat.look = id; etat.onglet = 'looks';
+}
+// produits d'un look, dans l'ordre d'application : [produit, teinte ou null, rôle]
+function lignes(l) {
+  const L = l.preparation.filter(i => i !== 'flawless-fix').map(i => [produit(i), null, i === 'glow-plus' ? 'Avant le teint' : 'Pour fixer le teint']), aj = (c, role) => { const s = choix(c); if (s) L.push([produit(s.id), s.t, role]); };
+  aj(l.bronzer, 'Sous les pommettes'); aj(l.enlumineur, 'Haut des pommettes'); if (Object.values(l.fards).some(Boolean)) L.push([TRIO, null, 'Paupières : ' + [...new Set(Object.values(l.fards).filter(Boolean))].map(n => n.toLowerCase()).join(', ')]);
+  aj(l.trait, 'Ras des cils'); aj(l.contour, 'Contour des lèvres'); aj(l.levres, 'Lèvres'); if (l.preparation.includes('flawless-fix')) L.push([produit('flawless-fix'), null, 'En dernier']); return L;
+}
 
 /* ---------- Points du visage (numérotation MediaPipe) : du coin externe au coin interne ---------- */
 const YEUX = [
@@ -46,6 +72,7 @@ const mA = document.createElement('canvas'), ca = mA.getContext('2d');          
 const mB = document.createElement('canvas'), cb = mB.getContext('2d');                               // R liner, G lèvres, B œil ouvert (net)
 const mC = document.createElement('canvas'), cc = mC.getContext('2d');                               // R contour des lèvres
 const petit = document.createElement('canvas'), cp = petit.getContext('2d', { willReadFrequently:true });
+const mD = document.createElement('canvas'), cd = mD.getContext('2d');                               // R bronzer, G enlumineur (très flouté)
 let P = null;
 function programme(fs) {
   const p = gl.createProgram(), vs = '#version 300 es\nout vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }';
@@ -60,7 +87,7 @@ function initGL() {
   P = {
     flou:programme('uniform sampler2D t; uniform vec2 d; void main(){ vec4 s = vec4(0.); float w = 0.; for (int i = -8; i <= 8; i++) { float k = exp(-float(i * i) / 24.); s += texture(t, uv + d * float(i)) * k; w += k; } o = s / w; }'),
     fin:programme(`
-uniform sampler2D img, A, B, C; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
+uniform sampler2D img, A, B, C, D; uniform vec4 bronze, eclat; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
 uniform vec4 lid, creux, coin, liner, levres, contour;         // rgb linéaire + opacité
 uniform vec3 eLid, eCreux, eCoin; uniform vec4 pail;           // éclat des nacres ; x paupière, y creux, z coin, w liner
 uniform vec4 oeil[2]; uniform float gloss, bordure;            // centre et axe de chaque œil, en pixels
@@ -81,20 +108,23 @@ void main(){
     float w = max(length(e.zw), 1.); vec2 ax = e.zw / w, rel = p - e.xy, loc = vec2(dot(rel, ax), dot(rel, vec2(-ax.y, ax.x))) / w;
     vec2 cell = floor(loc * 95.); float g = h(cell), scint = smoothstep(.80, 1., g) * (.55 + .45 * sin(g * 90. + (ax.x + rel.y / w) * 14.));
     float relief = clamp(L(base) / max(lumiere, .01), 0., 2.);
+    vec4 d4 = texture(D, q);
+    vec3 br = sqrt(bronze.rgb / max(max(bronze.r, bronze.g), .01)); br = mix(vec3(L(br)), br, .55) / mix(1., 1.12, .55); c = mix(c, c * mix(vec3(1.), br * .94, .8), min(1., d4.r * 1.5) * bronze.a * ouvert);                       // le bronzer fonce et réchauffe
+    c += (1. - c) * eclat.rgb * min(1., d4.g * 1.6) * eclat.a * ouvert * (.10 + .34 * smoothstep(.75, 1.7, relief)) * clamp(lumiere * 2.6, .3, 1.);          // l'enlumineur renforce la lumière
     float mL = a.r * lid.a * ouvert, mC = a.g * creux.a * ouvert, mI = a.b * coin.a * ouvert;
     vec3 t = pose(c, base, lid.rgb, lumiere, .75) + eLid * pail.x * (scint * .30 + pow(relief, 3.) * .085) * lumiere * 2.4; c = mix(c, t, mL * forceG);
     t = pose(c, base, creux.rgb, lumiere, .8) + eCreux * pail.y * scint * .12 * lumiere * 2.; c = mix(c, t, mC * forceG);
     t = pose(c, base, coin.rgb, lumiere, .7) + eCoin * pail.z * (scint * .35 + .10) * lumiere * 2.4; c = mix(c, t, mI * forceG);
     vec2 d = vec2(max(1., w * .009)) / px; float tr = (b.r * 2. + texture(B, q + d * vec2(1, 0)).r + texture(B, q - d * vec2(1, 0)).r + texture(B, q + d * vec2(0, 1)).r + texture(B, q - d * vec2(0, 1)).r) / 6.;
     float mT = smoothstep(.12, .95, tr) * liner.a * mix(1., ouvert, .5); t = pose(c, base, liner.rgb, lumiere, .55) + liner.rgb * pail.w * scint * 1.2; c = mix(c, t, mT);
-    float lv = smoothstep(.1, .9, b.g); vec3 lb = base; float r = L(base) / max(lumLevres, .01);
-    t = pose(c, lb, levres.rgb, lumLevres, gloss > .5 ? 1.15 : .85) + vec3(1.) * gloss * pow(clamp(r - 1.05, 0., 1.2), 1.6) * .55; c = mix(c, t, lv * levres.a);
-    c = mix(c, pose(c, base, contour.rgb, lumLevres, .7), smoothstep(.1, .9, texture(C, q).r) * contour.a);
+    c = mix(c, pose(c, base, contour.rgb * .85, lumLevres, .7), smoothstep(.1, .9, texture(C, q).r) * contour.a);                        // le contour passe sous le rouge
+    vec2 e2 = vec2(max(1., w * .014)) / px; float lv = smoothstep(.12, .92, (b.g * 2. + texture(B, q + e2 * vec2(1, 0)).g + texture(B, q - e2 * vec2(1, 0)).g + texture(B, q + e2 * vec2(0, 1)).g + texture(B, q - e2 * vec2(0, 1)).g) / 6.); float r = L(base) / max(lumLevres, .01);
+    t = pose(c, base, levres.rgb, lumLevres, gloss > .5 ? 1.15 : .85) + vec3(1.) * gloss * pow(clamp(r - 1.05, 0., 1.2), 1.6) * .55; c = mix(c, t, lv * levres.a);
   }
   o = vec4(srgb(c), 1.);
 }`),
   };
-  ['img', 'A', 'B', 'C', 'f1', 'f2'].forEach(k => { P[k] = texture(); });
+  ['img', 'A', 'B', 'C', 'D', 'f1', 'f2', 'g1', 'g2'].forEach(k => { P[k] = texture(); });
   P.fb = gl.createFramebuffer();
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
 }
@@ -111,7 +141,7 @@ function trace(c, pts, lisse = true) {   // contour fermé et lissé
 }
 function masques(pt, W, H) {
   const k = Math.min(1, 640 / W); mA.width = Math.round(W * k); mA.height = Math.round(H * k); mB.width = mC.width = W; mB.height = mC.height = H;
-  [ca, cb, cc].forEach(c => { c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = 'lighter'; }); ca.setTransform(k, 0, 0, k, 0, 0);
+  mD.width = mA.width; mD.height = mA.height; [ca, cb, cc, cd].forEach(c => { c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = 'lighter'; }); ca.setTransform(k, 0, 0, k, 0, 0); cd.setTransform(k, 0, 0, k, 0, 0);
   const yeux = YEUX.map(Y => {
     const U = Y.haut.map(pt), C = Y.pli.map(pt), S = Y.sourcil.map(pt), D = Y.bas.map(pt), w = Math.hypot(U[0][0] - U[8][0], U[0][1] - U[8][1]);
     const ext = [(U[0][0] - U[8][0]) / w, (U[0][1] - U[8][1]) / w];                                    // vers l'extérieur de l'œil
@@ -127,7 +157,7 @@ function masques(pt, W, H) {
     cb.fillStyle = '#00f'; trace(cb, [...U, ...D.slice(1, 8).reverse()]); cb.fill();                    // l'œil reste intact
     // trait de liner : fin au coin interne, plus épais dehors, avec une petite virgule
     const pointe = mix([U[0][0] + ext[0] * w * .17, U[0][1] + ext[1] * w * .17], S[0], .20), ep = [.052, .058, .055, .05, .044, .037, .029, .02, .008];
-    const dessus = U.map((u, i) => { const v = [C[i][0] - u[0], C[i][1] - u[1]], l = Math.hypot(...v) || 1; return [u[0] + v[0] / l * w * ep[i], u[1] + v[1] / l * w * ep[i]]; });
+    const dessus = U.map((u, i) => { const v = [C[i][0] - u[0], C[i][1] - u[1]], l = Math.hypot(...v) || 1; return [u[0] + v[0] / l * w * ep[i] * etat.epaisseur, u[1] + v[1] / l * w * ep[i] * etat.epaisseur]; });
     const base = U.map((u, i) => mix(u, dessus[i], .12)), passe = a => { for (let i = 0; i < a.length - 1; i++) cb.quadraticCurveTo(...a[i], ...mix(a[i], a[i + 1], .5)); cb.lineTo(...a[a.length - 1]); };
     cb.fillStyle = '#f00'; cb.beginPath(); cb.moveTo(...U[8]); passe(base.slice(1, 8).reverse()); cb.quadraticCurveTo(...base[0], ...pointe); cb.quadraticCurveTo(...mix(dessus[0], dessus[1], .35), ...dessus[1]); passe([...dessus.slice(2, 8), U[8]]); cb.closePath(); cb.fill();
     const m = mix(U[0], U[8], .5); return { c:m, ax:[U[8][0] - U[0][0], U[8][1] - U[0][1]], w, U, C };
@@ -137,7 +167,14 @@ function masques(pt, W, H) {
   const bouche = Math.hypot(pt(13)[0] - pt(14)[0], pt(13)[1] - pt(14)[1]);
   if (bouche > wl * .02) { cb.fillStyle = '#000'; trace(cb, I); cb.fill(); }                             // dents protégées
   cc.strokeStyle = '#f00'; cc.lineWidth = wl * .035; cc.lineJoin = 'round'; trace(cc, O.map((p, i) => mix(p, I[i], .1))); cc.stroke();
-  return { yeux, O, I, wl };
+  // joues : traits larges, fondus ensuite. Bronzer du haut de l'oreille vers le coin de la bouche, enlumineur au-dessus de la pommette
+  const fw = Math.hypot(pt(234)[0] - pt(454)[0], pt(234)[1] - pt(454)[1]), trait = (c, pts, l, coul) => { c.strokeStyle = coul; c.lineWidth = l * fw; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) c.quadraticCurveTo(...pts[i], ...mix(pts[i], pts[i + 1], .5)); c.lineTo(...pts[pts.length - 1]); c.stroke(); };
+  [[234, 93, 123, 147, 50, 187, 116, 117, 118, 21, 54, 103], [454, 323, 352, 376, 280, 411, 345, 346, 347, 251, 284, 332]].forEach(j => {
+    const [o1, o2, a1, a2, b1, b2, h1, h2, h3, t1, t2, t3] = j.map(pt);
+    trait(cd, [mix(mix(o1, o2, .35), a1, .18), mix(a1, a2, .35), mix(b1, b2, .35)], .075, 'rgb(255,0,0)'); trait(cd, [mix(t1, pt(9), .06), mix(t2, pt(9), .06), mix(t3, pt(9), .06)], .045, 'rgb(120,0,0)');
+    trait(cd, [mix(h1, o1, .1), h2, mix(h3, h2, .35)], .038, 'rgb(0,255,0)'); });
+  trait(cd, [pt(168), pt(197), pt(5)], .013, 'rgb(0,190,0)');
+  return { yeux, O, I, wl, fw };
 }
 function lumiere(points, W) {   // luminosité moyenne de la peau, lue sur une vignette
   const k = petit.width / W; let s = 0, n = 0; const d = cp.getImageData(0, 0, petit.width, petit.height).data;
@@ -160,14 +197,15 @@ function dessiner(lm) {
   if (M) {
     envoyer(1, P.B, mB); envoyer(2, P.C, mC); envoyer(3, P.A, mA);
     gl.useProgram(P.flou.p); gl.uniform1i(P.flou.u.t, 3); const w = M.yeux[0].w * mA.width / W, pas = Math.max(.5, w * .0165);
-    [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1]].forEach(([dst, d, src]) => {
+    envoyer(3, P.D, mD); const pj = Math.max(.5, M.fw * mA.width / W * .0068);
+    [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1], [P.g1, [pj / mA.width, 0], P.D], [P.g2, [0, pj / mA.height], P.g1]].forEach(([dst, d, src]) => {
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, dst); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, mA.width, mA.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, P.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dst, 0); gl.viewport(0, 0, mA.width, mA.height);
       gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform2f(P.flou.u.d, ...d); gl.drawArrays(gl.TRIANGLES, 0, 3); });
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, P.f2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, P.f2); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, P.g2);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); const { p, u } = P.fin; gl.useProgram(p);
-  gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3);
+  gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3); gl.uniform1i(u.D, 4);
   gl.uniform1f(u.actif, M && !etat.avant ? 1 : 0);
   if (M) {
     gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL);
@@ -175,7 +213,8 @@ function dessiner(lm) {
     [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
     const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
     gl.uniform4f(u.pail, ...pail); gl.uniform4f(u.liner, ...lin(li ? li.hex : '#000000'), li ? .86 : 0);
-    const f = etat.levres ? FINIS[produit(etat.levres.id).fini] : [0, 0]; gl.uniform4f(u.levres, ...lin(le ? le.hex : '#000000'), le ? f[0] : 0); gl.uniform1f(u.gloss, f[1]); gl.uniform4f(u.contour, ...lin(co ? co.hex : '#000000'), co ? .75 : 0);
+    const f = etat.levres ? FINIS[produit(etat.levres.id).fini] : [0, 0]; gl.uniform4f(u.levres, ...lin(le ? le.hex : '#000000'), le ? f[0] : 0); gl.uniform1f(u.gloss, f[1]); gl.uniform4f(u.contour, ...lin(co ? co.hex : '#000000'), co ? .6 : 0);
+    const bz = etat.bronzer && teinte(etat.bronzer), en = etat.enlumineur && teinte(etat.enlumineur); gl.uniform4f(u.bronze, ...lin(bz ? bz.hex : '#ffffff'), bz ? .6 : 0); gl.uniform4f(u.eclat, ...lin(en ? en.hex : '#000000'), en ? 1 : 0);
     gl.uniform4fv(u.oeil, M.yeux.flatMap(y => [...y.c, ...y.ax]));
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -239,19 +278,36 @@ async function photo(f) {
 const rafraichir = () => { if (!tourne && dernier) dessiner(dernier); };
 
 /* ---------- Interface ---------- */
+const court = p => p.nom.replace(/ ! Cream Stick$/, ''), joli = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
 const produit = id => CAT.find(p => p.id === id), teinte = s => produit(s.id).teintes[s.t];
 const pastille = (t, on, attr) => `<button class="${t.paillete ? 'pail' : ''}" style="--c:${t.hex}" aria-pressed="${on}" aria-label="${esc(t.nom)}" title="${esc(t.nom)}" ${attr}></button>`;
-const ONGLETS = { fards:'Fards', liner:'Liners', levres:'Lèvres', gamme:'La gamme' };
+const ONGLETS = { looks:'Looks', yeux:'Yeux', levres:'Lèvres', teint:'Teint', gamme:'Gamme' };
+const ZONE_ONGLET = { fards:'yeux', liner:'yeux', levres:'levres', teint:'teint' };
+const couleurs = l => { const f = TRIO.teintes, P = [...new Set(Object.values(l.fards).filter(Boolean))].map(n => f[fard(n)]).filter(Boolean).map(t => t.hex); [l.trait, l.levres, l.bronzer || l.enlumineur].forEach(c => { const s = choix(c); if (s) P.push(teinte(s).hex); }); return P; };
+const carteLook = l => `<button class="look" data-modele="${l.id}" aria-pressed="${etat.look === l.id}"><span class="bande" aria-hidden="true">${couleurs(l).map(h => `<i style="background:${h}"></i>`).join('')}</span><b>${esc(l.nom)}</b><span class="sous">${esc(l.style)}</span></button>`;
+function vueLooks() {
+  const a = lookActif(), porte = Object.values(etat.zones).some(z => z !== null) || POSES.some(k => etat[k]);
+  return `<h2>Choisissez un look</h2><p class="sous">Yeux, teint et lèvres accordés. Vous pouvez ensuite tout modifier.</p><div class="grille">${MODELES.map(carteLook).join('')}</div>
+    ${mesLooks.length ? `<h3>Mes looks</h3><div class="grille">${mesLooks.map(carteLook).join('')}</div>` : ''}${a ? detailLook(a) : porte ? '<div class="fiche"><div class="btns"><button data-garder>Enregistrer ce look</button></div></div>' : ''}`;
+}
+function detailLook(l) {
+  const L = lignes(l), total = L.reduce((s, [p]) => s + p.prix, 0);
+  return `<section class="fiche detail"><h2>${esc(l.nom)}</h2>${l.quand ? `<p class="sous">${esc(l.quand)}</p>` : ''}${l.pourquoi ? `<p>${esc(l.pourquoi)}</p>` : ''}
+    <ol>${L.map(([p, t, role]) => `<li><i style="background:${t === null ? (p === TRIO ? p.teintes[1].hex : '#ead9d3') : p.teintes[t].hex}"></i><button data-fiche="${p.id}"><b>${esc(court(p))}${t === null ? '' : ' · ' + esc(joli(p.teintes[t].nom))}</b><span class="sous">${esc(role)}</span></button><span>${euro(p.prix)}</span></li>`).join('')}</ol>
+    <p class="total"><span>Le look complet</span><b>${euro(total)}</b></p>${l.geste ? `<p class="geste"><b>Le bon geste :</b> ${esc(l.geste)}</p>` : ''}
+    <div class="btns">${embarque ? '<button class="plein" data-panierlook>Ajouter le look au panier</button>' : ''}${l.n ? `<button data-oublier="${l.id}">Supprimer ce look</button>` : ''}</div>
+    ${l.n ? '' : '<p class="sous">Fond de teint et anti-cernes se choisissent selon votre carnation, dans l’onglet Gamme.</p>'}</section>`;
+}
 function vuesFards() {
-  const actif = LOOKS.findIndex(l => Object.keys(ZONES).every(z => l.z[z] === etat.zones[z]));
+  const actif = FARDS.findIndex(l => Object.keys(ZONES).every(z => l.z[z] === etat.zones[z]));
   return `<h2>Trio Yeux 3 Wishes</h2><p class="sous">Les trois fards du coffret, à combiner. ${euro(TRIO.prix)}</p>
-    <div class="looks">${LOOKS.map((l, i) => `<button data-look="${i}" aria-pressed="${i === actif}"><span class="mini">${['lid', 'creux', 'coin'].map(z => `<i style="background:${TRIO.teintes[l.z[z]].hex}"></i>`).join('')}</span>${l.nom}</button>`).join('')}</div>
+    <div class="looks">${FARDS.map((l, i) => `<button data-look="${i}" aria-pressed="${i === actif}"><span class="mini">${['lid', 'creux', 'coin'].map(z => `<i style="background:${TRIO.teintes[l.z[z]].hex}"></i>`).join('')}</span>${l.nom}</button>`).join('')}</div>
     ${Object.entries(ZONES).map(([z, n]) => `<h3>${n}</h3><div class="nuancier">${TRIO.teintes.map((t, i) => pastille(t, etat.zones[z] === i, `data-zone="${z}" data-t="${i}"`)).join('')}<button class="rien" data-zone="${z}" data-t="" aria-pressed="${etat.zones[z] === null}" aria-label="Aucun fard">–</button></div><p class="teinte">${etat.zones[z] === null ? 'Aucun fard' : esc(TRIO.teintes[etat.zones[z]].nom)}</p>`).join('')}
-    <label class="reglage">Intensité<input type="range" id="int" min=".2" max="1" step=".05" value="${etat.intensite}"></label>
-    <div class="fiche"><div class="btns">${embarque ? '<button class="plein" data-panier>Ajouter au panier</button>' : ''}<button data-fiche="${TRIO.id}">Voir la fiche</button></div></div>`;
+    <label class="reglage">Intensité des fards<input type="range" id="int" min=".2" max="1" step=".05" value="${etat.intensite}"></label>
+    <div class="fiche"><div class="btns">${embarque ? '<button class="plein" data-panier>Ajouter au panier</button>' : ''}<button data-fiche="${TRIO.id}">Voir la fiche</button></div></div><h2>Liners et crayons</h2>${vuesNuanciers('liner')}`;
 }
 function vuesNuanciers(zone) {
-  return CAT.filter(p => p.zone === zone).map(p => { const cle = p.fini === 'contour' ? 'contour' : zone, s = etat[cle];
+  return CAT.filter(p => p.zone === zone).map(p => { const cle = ['contour', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : zone, s = etat[cle];
     return `<div class="ligne"><div class="tete"><div><b>${esc(p.nom)}</b><span class="sous">${esc(p.type)} · ${euro(p.prix)}</span></div><button data-fiche="${p.id}">Fiche</button></div><div class="nuancier">${p.teintes.map((t, i) => pastille(t, !!s && s.id === p.id && s.t === i, `data-pose="${cle}" data-id="${p.id}" data-t="${i}"`)).join('')}</div><p class="teinte">${s && s.id === p.id ? esc(teinte(s).nom) : ''}</p></div>`; }).join('');
 }
 const vignette = p => p.local ? `<img class="vig" src="${p.local[0]}" alt="">` : `<span class="vig pal" aria-hidden="true">${(p.teintes.length ? p.teintes.slice(0, 6) : [{ hex:'#ead9d3' }]).map(t => `<i style="background:${t.hex}"></i>`).join('')}</span>`;
@@ -268,26 +324,31 @@ function vueFiche(p) {
 }
 function afficher(haut) {
   $('onglets').innerHTML = Object.entries(ONGLETS).map(([k, n]) => `<button role="tab" data-onglet="${k}" aria-selected="${k === etat.onglet}">${n}</button>`).join('');
-  const y = $('contenu').scrollTop; $('contenu').innerHTML = { fards:vuesFards, liner:() => vuesNuanciers('liner'), levres:() => vuesNuanciers('levres'), gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
-  const n = (Object.values(etat.zones).some(z => z !== null) ? 1 : 0) + ['liner', 'levres', 'contour'].filter(k => etat[k]).length;
-  $('look').innerHTML = `<span>${n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n ? '<button data-vider>Tout retirer</button>' : ''}`;
+  const y = $('contenu').scrollTop; $('contenu').innerHTML = { looks:vueLooks, yeux:vuesFards, levres:() => vuesNuanciers('levres'), teint:() => `<h2>Bronzer et enlumineur</h2><p class="sous">Le miroir les pose sous et sur les pommettes.</p>${vuesNuanciers('teint')}<p class="sous">Fond de teint et anti-cernes ne s’essaient pas ici : la caméra ne lit pas assez bien votre carnation.</p>`, gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
+  const n = (Object.values(etat.zones).some(z => z !== null) ? 1 : 0) + POSES.filter(k => etat[k]).length, la = lookActif();
+  $('look').innerHTML = `<span>${la ? esc(la.nom) : n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n && !la ? '<button data-garder>Enregistrer</button>' : ''}${n ? '<button data-vider>Tout retirer</button>' : ''}`;
   rafraichir();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let haut = false;
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let haut = false, vers = false;
   if (d.onglet) { etat.onglet = d.onglet; etat.fiche = null; haut = true; }
-  else if (d.look) poserLook(LOOKS[+d.look]);
-  else if (d.zone) etat.zones[d.zone] = d.t === '' ? null : +d.t;
-  else if (d.pose) { const s = etat[d.pose]; etat[d.pose] = s && s.id === d.id && s.t === +d.t ? null : { id:d.id, t:+d.t }; }
+  else if (d.modele) { const l = tousLooks().find(l => l.id === d.modele); if (l) { poserLook(l); versJeu('look', { nom:l.n ? 'Look personnel' : l.nom }); vers = true; } }
+  else if ('garder' in d) { enregistrer(); vers = true; }
+  else if (d.oublier) { mesLooks = mesLooks.filter(l => l.id !== d.oublier); garder(); etat.look = null; }
+  else if ('panierlook' in d) { versJeu('panierlook', { lignes:lignes(lookActif()).map(([p, t]) => ({ id:p.id, t })) }); b.textContent = 'Look ajouté au panier'; b.disabled = true; return; }
+  else if (d.look) poserFards(FARDS[+d.look]);
+  else if (d.zone) { etat.zones[d.zone] = d.t === '' ? null : +d.t; etat.look = null; }
+  else if (d.pose) { etat.look = null; const s = etat[d.pose]; etat[d.pose] = s && s.id === d.id && s.t === +d.t ? null : { id:d.id, t:+d.t }; }
   else if (d.fiche) { etat.onglet = 'gamme'; etat.fiche = d.fiche; haut = true; }
   else if ('retour' in d) { etat.fiche = null; haut = true; }
-  else if (d.essai) { etat.onglet = d.essai; haut = true; }
-  else if ('vider' in d) { etat.zones = { lid:null, creux:null, coin:null }; etat.liner = etat.levres = etat.contour = null; }
+  else if (d.essai) { etat.onglet = ZONE_ONGLET[d.essai]; haut = true; }
+  else if ('vider' in d) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; }
   else if ('panier' in d) { versJeu('panier'); b.textContent = 'Ajouté au panier'; return; }
   else return;
   afficher(haut);
+  if (vers) { const s = document.querySelector('.detail'); if (s) s.scrollIntoView({ block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'int') { etat.intensite = +e.target.value; rafraichir(); } });
+document.addEventListener('input', e => { if (e.target.id === 'int') { etat.intensite = +e.target.value; etat.look = null; rafraichir(); } });
 const avant = v => { etat.avant = v; $('bAvant').classList.toggle('plein', v); rafraichir(); };
 $('bAvant').addEventListener('pointerdown', () => avant(true)); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => $('bAvant').addEventListener(n, () => etat.avant && avant(false)));
 $('bAvant').addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) avant(true); }); $('bAvant').addEventListener('keyup', () => avant(false));
@@ -298,5 +359,7 @@ $('fermer').hidden = !embarque; $('fermer').addEventListener('click', () => { co
 addEventListener('keydown', e => { if (e.key === 'Escape' && embarque) { couper(); versJeu('fermer'); } });
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'couper') couper(); });
 addEventListener('pagehide', () => couper(false));
+const ouvrir = new URLSearchParams(location.search).get('onglet'); if (ONGLETS[ouvrir]) etat.onglet = ouvrir;
+poserLook(MODELES.find(l => l.id === 'doree') || MODELES[0]); if (ouvrir === 'yeux') { poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
 afficher(true); versJeu('pret');
-if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner };   // tests automatiques
+if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner, poserLook, MODELES };   // tests automatiques

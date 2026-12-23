@@ -49,6 +49,7 @@ async function telecharger(url) {
 
 await mkdir(legeres, { recursive: true });
 let ok = 0;
+const index = {};
 const manquantes = [];
 for (const p of catalogue.produits) {
   if (!p.photos.length) continue;
@@ -64,10 +65,10 @@ for (const p of catalogue.produits) {
     locales.push(`/essayage/photos/${nom}`);
     ok++;
   }
-  if (locales.length) p.local = locales;
+  if (locales.length) index[p.id] = locales;
   console.log(`${locales.length ? "✓" : "✗"} ${p.nom} (${locales.length} photo${locales.length > 1 ? "s" : ""})`);
 }
-await writeFile(fichier, JSON.stringify(catalogue, null, 1));
+if (ok) await writeFile(path.join(legeres, "index.json"), JSON.stringify(index, null, 1) + "\n");
 console.log(`\n${ok} photos enregistrées dans « ${sortie} ».`);
 if (raisons.size) console.log(`Raison des échecs :\n${[...raisons].map(([r, n]) => `- ${r} (${n} fois)`).join("\n")}`);
 if (manquantes.length) console.log(`À récupérer à la main, puis relancer avec --depuis <dossier> :\n- ${manquantes.join("\n- ")}`);

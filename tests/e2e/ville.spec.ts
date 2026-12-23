@@ -69,7 +69,11 @@ test.describe("La ville du Groupe Novi", () => {
     await page.evaluate(() => (window as unknown as { __game: { openMirror: () => void } }).__game.openMirror());
     const miroir = page.frameLocator("#mirror iframe");
     await expect(miroir.getByRole("heading", { name: "Essayez les teintes sur vous" })).toBeVisible();
-    await miroir.getByRole("tab", { name: "La gamme" }).click();
+    await miroir.getByRole("button", { name: /Smoky prune/ }).click();
+    await expect(miroir.getByRole("heading", { name: "Smoky prune" })).toBeVisible();
+    await miroir.getByRole("button", { name: "Ajouter le look au panier" }).click();
+    await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Satin Silk Lipwear · Monica")))).toBe(true);
+    await miroir.getByRole("tab", { name: "Gamme" }).click();
     await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
     await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
     await expect(page.locator("#mirror")).toHaveCount(0);
