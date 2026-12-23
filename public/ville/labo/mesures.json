@@ -1,0 +1,26 @@
+{
+  "a": {
+    "fichiers": 16,
+    "octets": 868886,
+    "objets": 451,
+    "triangles": 238499,
+    "programmes": 15,
+    "processeur": 6
+  },
+  "b": {
+    "fichiers": 19,
+    "octets": 2328217,
+    "objets": 12,
+    "triangles": 286096,
+    "programmes": 9,
+    "processeur": 0.7
+  },
+  "c": {
+    "fichiers": 15,
+    "octets": 2585241,
+    "objets": 9,
+    "triangles": 259729,
+    "programmes": 5,
+    "processeur": 1.9
+  }
+}

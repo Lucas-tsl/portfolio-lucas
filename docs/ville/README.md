@@ -16,6 +16,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
+| Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
 
 Le nouveau code va dans un module de `public/ville/js/`, pas dans `index.html`.
@@ -46,6 +47,27 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter un argument de vente** : `familles` ou `accords` dans `conseils.json`. Seulement des faits publiés par la marque, sans effet santé promis.
 - **Contenu d'un coffret Jozz** : `JOZZ` dans `contenus.js`.
 
+## Labo de rendu
+
+`/ville/labo` compare la même boutique, extraite du jeu : **A** le rendu actuel, **B** Three.js avec une lumière calculée dans Blender Cycles, **C** Babylon.js 9 avec la même lumière. Rien n'est relié au jeu ni référencé. Les fichiers de `public/ville/labo/donnees/`, `captures/` et `mesures.json` sont produits par des scripts : ne pas les modifier à la main.
+
+Pour les refaire après un changement de la boutique, dans cet ordre (fichiers de travail dans `/tmp/labo`, ou `$LABO`) :
+
+```
+pip install bpy numpy scipy pillow pyoidn cffi      # Blender en module Python, sans interface
+node tools/ville/labo/extraire.mjs                  # ouvre le jeu et recopie la boutique
+cd tools/ville/labo
+python preparer.py && python elaguer.py             # familles, atlas, triangles jamais vus
+python eclairer.py --rendu                          # facultatif : une image de contrôle en 30 s
+python eclairer.py                                  # la lumière, environ 25 minutes sur 4 cœurs (--reprise après une coupure)
+python assembler.py                                 # fichiers servis au navigateur
+node mesurer.mjs                                    # mesures et captures
+```
+
+- Relancer `preparer.py` impose de refaire l'éclairage si la géométrie change : la lumière suit l'ordre des sommets.
+- Les lampes sont décrites dans `eclairer.py`, aux mêmes endroits que les luminaires de `decors.js`.
+- `vendor/babylon.js` ne contient que ce que la version C utilise : ajouter un export dans `babylon-entree.js`, puis `construire-babylon.mjs`.
+
 ## Vérifier
 
 ```
@@ -55,7 +77,7 @@ python3 tools/ville/voir.py deballer 428,16294
 python3 tools/ville/voir.py passants
 python3 tools/ville/portee.py
 npm run build
-npx playwright test tests/e2e/ville.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.

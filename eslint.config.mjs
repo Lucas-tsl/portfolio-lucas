@@ -13,7 +13,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [{
-  ignores: ["next-env.d.ts", ".next/**", ".open-next/**", "storybook-static/**", "node_modules/**"],
+  ignores: ["next-env.d.ts", ".next/**", ".open-next/**", "storybook-static/**", "node_modules/**", "public/ville/labo/vendor/**"],
 }, ...compat.extends("next/core-web-vitals", "next/typescript"), {
   rules: {
     "react/no-unescaped-entities": "off",
