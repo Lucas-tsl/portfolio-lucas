@@ -35,6 +35,16 @@ test.describe("Projects", () => {
     await expect(page.getByRole("heading", { name: /stack technique/i })).toBeVisible();
   });
 
+  test("the city project page shows the hours worked", async ({ page }) => {
+    await page.goto("/projects/ville-groupe-novi");
+    const counter = page.getByRole("region", { name: /heures de travail sur le projet/i });
+    await expect(counter).toBeVisible();
+    await expect(counter.locator(".sr-only")).toHaveText(/\d+ h$/);
+    // The animated number settles on the same value as the one read by screen readers
+    const total = await counter.locator(".sr-only").innerText();
+    await expect(counter.locator('span[aria-hidden="true"]')).toHaveText(total);
+  });
+
   test("unknown project slug returns 404", async ({ page }) => {
     const response = await page.goto("/projects/projet-qui-nexiste-pas");
     expect(response?.status()).toBe(404);

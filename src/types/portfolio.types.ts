@@ -112,6 +112,16 @@ export interface ProjectResource {
   kind: "pdf" | "page" | "download";
 }
 
+/** Temps de travail affiché par le compteur de la page projet */
+export interface ProjectWorkTime {
+  /** Total d'heures, arrondi */
+  hours: number;
+  /** true : chiffre estimé d'après l'historique Git ; false : heures réellement comptées */
+  estimated: boolean;
+  /** Date du dernier relevé (AAAA-MM-JJ) */
+  asOf: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -133,6 +143,8 @@ export interface Project {
   wakeUrl?: string;
   /** Courte vidéo muette en boucle, affichée en tête de la page détail */
   preview?: ProjectPreview;
+  /** Compteur des heures de travail, affiché en tête de la page détail */
+  workTime?: ProjectWorkTime;
   highlights: string[];
   challenge?: string;
   result?: string;

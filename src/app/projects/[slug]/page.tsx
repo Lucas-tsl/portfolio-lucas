@@ -21,6 +21,7 @@ import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ProjectGallery } from "@/components/sections/project-gallery";
 import { ProjectPreview } from "@/components/sections/project-preview";
+import { ProjectWorkTimeCounter } from "@/components/sections/project-work-time";
 import { WakeServer } from "@/components/shared/wake-server";
 import { BASE_URL } from "@/lib/site";
 import { toDateTime } from "@/lib/utils";
@@ -169,6 +170,8 @@ export default async function ProjectDetailPage({
           </Link>
         )}
       </header>
+
+      {project.workTime && <ProjectWorkTimeCounter workTime={project.workTime} />}
 
       {project.preview && <ProjectPreview preview={project.preview} />}
 
