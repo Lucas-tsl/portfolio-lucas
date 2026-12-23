@@ -1,4 +1,5 @@
 """Étape 3 : calcule la lumière de la boutique avec Blender Cycles (pip install bpy).
+   Options : --rendu, --essai, --reflets, --reprise ; --volume calcule la lumière du vrai jeu (volume.py).
    Sorties : carte de lumière (sol, bois, plafond, mur), lumière par sommet (objets, verre), panorama de reflets, rendu de contrôle."""
 import json, os, sys, time
 import bpy
@@ -58,7 +59,7 @@ rail(-.4, -4.35, 4.5, -4.35, 5, (0, -1)); rail(5, -2.5, 5, 2.6, 5, (1, 0)); rail
 for x, z in ((0, 2.6), (4.6, -.4), (-1.2, -1.2)): lampe("POINT", (x, H - 1.42, z), 95, CHAUD, .09)
 lampe("AREA", (-6.7, 3.2, -.3), 16, ROSE, (2.5, .4), (1, 0, 0)); lampe("AREA", (0, 4.7, .3), 60, DOUX, (9, 6), (0, -1, 0))
 W = bpy.data.worlds.new("ciel"); sc.world = W; W.use_nodes = True; f = next(n for n in W.node_tree.nodes if n.type == "BACKGROUND"); f.inputs[0].default_value = (.72, .86, 1, 1); f.inputs[1].default_value = 1.4
-lampe("AREA", (0, 1.8, D / 2 + .3), 170, (.82, .92, 1), (3, 3), (0, -.25, -1))   # jour qui entre par la porte
+PORTE = lampe("AREA", (0, 1.8, D / 2 + .3), 170, (.82, .92, 1), (3, 3), (0, -.25, -1))   # jour qui entre par la porte
 
 def rendre(nom, pos, vers, pano=False, taille=(640, 360), passes=20):
     c = bpy.data.cameras.new("c"); o = bpy.data.objects.new("c", c); C.collection.objects.link(o); o.location = (pos[0], -pos[2], pos[1]); import mathutils
@@ -71,8 +72,17 @@ def rendre(nom, pos, vers, pano=False, taille=(640, 360), passes=20):
 t0 = time.time(); dit = lambda *a: print(f"[{time.time() - t0:.0f} s]", *a, flush=True)
 if "--rendu" in sys.argv: rendre("controle.jpg", (-1.2, 1.75, 3.2), (-2.5, 1.7, -4)); dit("rendu de contrôle"); sys.exit()
 # pris du centre de la pièce, centre de l'image vers +x : c'est la convention de Three.js et de Babylon.js
-if not REPRISE: rendre("reflets.hdr", (0, H / 2, 0), (5, H / 2, 0), True, (512, 256), 64 if RAPIDE else 128); dit("reflets")
+if not REPRISE and "--volume" not in sys.argv: rendre("reflets.hdr", (0, H / 2, 0), (5, H / 2, 0), True, (512, 256), 64 if RAPIDE else 128); dit("reflets")
 if "--reflets" in sys.argv: sys.exit()
+
+def mater():
+    """Un métal n'a pas de lumière diffuse : on le calcule comme un mat."""
+    for m in bpy.data.materials:
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); [m.node_tree.links.remove(l) for l in list(b.inputs["Metallic"].links)]; b.inputs["Metallic"].default_value = 0
+        [m.node_tree.links.remove(l) for l in list(b.inputs["Alpha"].links)]
+
+if "--volume" in sys.argv:                                              # lumière du vrai jeu : voir volume.py
+    import volume; mater(); volume.calculer(O, PORTE, W, RAPIDE, dit); sys.exit()
 
 # --- dépliage : une seule carte pour les grandes surfaces ---
 bpy.ops.object.select_all(action="DESELECT")
@@ -82,9 +92,7 @@ C.view_layer.objects.active = O["mur"]
 bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT");
 bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.0012, area_weight=0, correct_aspect=False, scale_to_bounds=False); bpy.ops.object.mode_set(mode="OBJECT"); dit("dépliage")
 
-for m in bpy.data.materials:                                           # un métal n'a pas de lumière diffuse : on le calcule comme un mat
-    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); [m.node_tree.links.remove(l) for l in list(b.inputs["Metallic"].links)]; b.inputs["Metallic"].default_value = 0
-    [m.node_tree.links.remove(l) for l in list(b.inputs["Alpha"].links)]
+mater()
 K = bpy.data.images.new("lum", TAILLE, TAILLE, float_buffer=True, alpha=True); K.generated_color = (0, 0, 0, 0)
 for o in G: t = o.data.materials[0].node_tree; i = t.nodes.new("ShaderNodeTexImage"); i.image = K; t.nodes.active = i
 B = sc.render.bake; B.use_pass_direct = B.use_pass_indirect = True; B.use_pass_color = False; B.margin = 6; cy.use_denoising = False

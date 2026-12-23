@@ -794,6 +794,7 @@ import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
 import { arriveeDemandee } from './js/arrivee.js';
+import { creerLumiere } from './js/lumiere.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -1034,6 +1035,7 @@ scene.add(camera); // la caméra porte la main en vue subjective
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 scene.environment = envTex;   // reflets sur le verre, le métal, le bois verni
+const lumiere = creerLumiere({ renderer, pmrem });   // lumière Blender des boutiques (avant toute compilation de matière)
 
 const hemi = new THREE.HemisphereLight('#d6eaff', '#b4a088', .78);
 scene.add(hemi);
@@ -1185,7 +1187,7 @@ function fresnelMat(color, a0, a1, o = {}) {
   const k = color + a0 + a1 + JSON.stringify(o);
   if (!fresCache.has(k)) {
     const m = new THREE.MeshStandardMaterial({ color, roughness:.05, metalness:0, envMapIntensity:1, transparent:true, depthWrite:false, ...o });
-    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
+    m.onBeforeCompile = (s, r) => { lumiere.brancher(s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
       `float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.6);
        diffuseColor.a = min(1., mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, fr) + max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b)) * .55);
        #include <opaque_fragment>`); };
@@ -1198,7 +1200,7 @@ function liquidMat(color, opacity, roughness = .25) {
   const k = color + opacity;
   if (!liqCache.has(k)) {
     const m = new THREE.MeshStandardMaterial({ color, roughness, envMapIntensity:.15, transparent:true, opacity, emissive:new THREE.Color(color).multiplyScalar(.1) });
-    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ab = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+    m.onBeforeCompile = (s, r) => { lumiere.brancher(s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ab = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
       outgoingLight *= mix(vec3(1.), diffuse * .55 + .12, ab); vec3 nn = normalize(normal);
       outgoingLight *= 1. + .55 * pow(max(0., 1. - abs(nn.x + .42) * 2.4), 2.) + .3 * pow(max(0., 1. - abs(nn.x - .62) * 4.), 2.);   // lumière concentrée par le verre
       diffuseColor.a = min(1., diffuseColor.a + ab * .45);
@@ -3824,7 +3826,7 @@ function applyTime(n) {
 }
 function updateAmbience(dt) {
   worldT += dt;
-  applyTime(nightAmount());
+  applyTime(nightAmount()); lumiere.avancer(dt, player.pos, 1 - nightAmount(), sun.color);
   if (XMAS) twinkle(dt);
   updateSnow(dt, worldT);
   updateWalkers(dt);
@@ -3834,6 +3836,11 @@ function updateAmbience(dt) {
 }
 
 flushBatches();
+{ // lumière Blender : la boutique Jozz pour l'instant (une boutique s'ajoute avec un dossier dans lumiere/, voir docs/ville/README.md)
+  const { group:groupe, brand } = shopZones.find(z => z.brand.id === 'jozz'), ombres = [];
+  groupe.traverse(o => { const m = o.isMesh && o.material.map; if (m === wallTex || (m === blobTex && o.geometry.parameters.width > .9)) ombres.push(o); });
+  lumiere.placer({ id:brand.id, groupe, ombres });
+}
 scene.updateMatrixWorld(true);
 const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
 shopZones.forEach(z => { z.box = new THREE.Box3().setFromObject(z.floor); z.box.max.y = z.box.min.y + 6; });
@@ -5943,7 +5950,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { lumiere, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

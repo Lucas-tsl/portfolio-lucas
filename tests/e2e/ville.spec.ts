@@ -5,6 +5,7 @@ import { test, expect, type Page } from "@playwright/test";
 // alors afficher la pastille d'état et rester jouable seul.
 
 type Game = {
+  lumiere: { etat: string };
   talkToDev: () => void;
   openInspectFor: (target: unknown) => void;
   shelves: { userData: { product: { name: string } } }[];
@@ -30,6 +31,22 @@ test.describe("La ville du Groupe Novi", () => {
     // Pas de serveur de chat en local : la pastille de connexion doit apparaître
     await expect(page.locator("#netStatus")).toBeVisible({ timeout: 10_000 });
     await expect(page.locator("#netStatusTxt")).toContainText(/salon|serveur/i);
+    expect(errors).toEqual([]);
+  });
+
+  const etatLumiere = (page: Page) => () => page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.etat);
+
+  test("la lumière Blender de la boutique Jozz se charge", async ({ page }) => {
+    await enterCity(page);
+    await expect.poll(etatLumiere(page), { timeout: 45_000 }).toBe("pret");
+  });
+
+  test("la ville tient sans la lumière Blender", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route("**/ville/lumiere/**", (r) => r.abort());
+    await enterCity(page);
+    await expect.poll(etatLumiere(page), { timeout: 45_000 }).toBe("echec");
     expect(errors).toEqual([]);
   });
 

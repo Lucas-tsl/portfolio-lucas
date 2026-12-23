@@ -1,0 +1,41 @@
+"""Range la lumière calculée par volume.py dans les fichiers que lit public/ville/js/lumiere.js : python volume_ecrire.py jozz
+   volume.bin.gz  lumière dans l'air (deux relevés, lampes et jour)      carte.webp  sol, toit et murs (lampes en haut, jour en bas)      reflets.webp  panorama"""
+import gzip, json, sys
+from pathlib import Path
+import bpy
+import numpy as np
+from PIL import Image
+from pyoidn import denoise
+from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scene import TRAVAIL
+
+SORTIE = Path(__file__).resolve().parents[3] / "public/ville/lumiere" / sys.argv[1]; SORTIE.mkdir(parents=True, exist_ok=True)
+Z = np.load(TRAVAIL / "volume.npz"); I = json.loads((TRAVAIL / "volume.json").read_text()); PORTEE, RATIO, REFLETS = 4., 2.5, 16.
+racine = lambda v, m: np.round(np.sqrt(np.clip(v / m, 0, 1)) * 255).astype("u1"); LUM = np.array([.3, .6, .1])
+nx, ny, nz = I["n"]; bon = Z["bon"].reshape(nz, ny, nx); n = int(bon.sum()) * 6; proche = distance_transform_edt(~bon, return_distances=False, return_indices=True)
+
+
+def lisser(v, s=.55):                                                  # retire le grain sans compter les points enfermés dans les meubles, qui prennent ensuite la valeur d'à côté
+    p = gaussian_filter(bon.astype("f4"), s); r = np.stack([gaussian_filter(v[..., k] * bon, s) for k in range(v.shape[-1])], -1) / np.maximum(p, 1e-4)[..., None]
+    return np.where((p > .1)[..., None], r, r[tuple(proche)])
+
+
+couches, images = {}, []
+for nom in ("lampes", "jour"):
+    E = Z[nom].astype("f4"); V = np.zeros((nz, ny, nx, 6, 3), "f4"); V[bon] = E[:n].reshape(-1, 6, 3); V = lisser(V.reshape(nz, ny, nx, 18)).reshape(nz, ny, nx, 6, 3)
+    m = V.mean(3); l = V @ LUM; d = np.stack([(l[..., 2 * k] - l[..., 2 * k + 1]) / 2 for k in range(3)], -1) / np.maximum(m @ LUM, 1e-4)[..., None]   # moyenne en couleur, puis d'où vient la lumière
+    couches[nom] = racine(m, PORTEE), np.round((np.clip(d / RATIO, -1, 1) * .5 + .5) * 255).astype("u1"); print(nom, "99 %", np.percentile(m, 99, (0, 1, 2)), "direction", np.percentile(np.abs(d), 99))
+    w, h = I["taille"]; A = np.zeros((h, w, 3), "f4"); o = n
+    for x, y, a, b in I["cartes"].values():
+        c = E[o:o + a * b].reshape(b, a, 3); q = Z["ok"][o:o + a * b].reshape(b, a) & (c.max(2) > 1e-4); i = distance_transform_edt(~q, return_distances=False, return_indices=True); c = c[tuple(i)]; o += a * b
+        A[y:y + b, x:x + a] = np.asarray(denoise(np.ascontiguousarray(c), hdr=True, filter_type="RTLightmap"))
+    images.append(racine(A, PORTEE))
+L, J = couches["lampes"], couches["jour"]
+octets = np.concatenate([L[0], L[1][..., :1], J[0], L[1][..., 1:2], L[1][..., 2:], J[1]], -1)   # trois textures RVBA à la suite
+plans = np.moveaxis(octets, -1, 0); delta = np.diff(plans, axis=-1, prepend=np.zeros((12, nz, ny, 1), "u1"))      # différences le long de x, modulo 256 : se comprime mieux
+e = json.dumps({"n": I["n"], "min": I["vol"]["min"], "max": I["vol"]["max"], "toit": [I["faite"], I["pente"]], "portee": PORTEE, "ratio": RATIO, "reflets": REFLETS}, separators=(",", ":")).encode()
+(SORTIE / "volume.bin.gz").write_bytes(gzip.compress(len(e).to_bytes(4, "little") + e + delta.tobytes(), 9, mtime=0))
+Image.fromarray(np.concatenate(images)).save(SORTIE / "carte.webp", quality=92, method=6)
+r = bpy.data.images.load(str(TRAVAIL / "reflets.hdr")); p = np.empty(len(r.pixels), "f4"); r.pixels.foreach_get(p)
+Image.fromarray(racine(p.reshape(r.size[1], r.size[0], -1)[::-1, :, :3], REFLETS)).save(SORTIE / "reflets.webp", quality=90, method=6)
+for f in SORTIE.iterdir(): print(f.name, f"{f.stat().st_size / 1e3:.0f} Ko")
