@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const SECTIONS = [
   { href: "/admin", label: "Demandes" },
+  { href: "/admin/forum", label: "Forum" },
   { href: "/admin/ville", label: "Ville 3D" },
 ] as const;
 

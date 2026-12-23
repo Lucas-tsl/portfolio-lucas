@@ -93,6 +93,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+  // Pages dynamiques (forum) : <title> et <meta> toujours dans le <head>, pour tous les visiteurs. Par défaut, Next 15
+  // les « diffuse » dans le <body> sauf pour une liste de robots connus : HTML invalide (validateur W3C) et
+  // métadonnées manquées par les robots absents de cette liste.
+  htmlLimitedBots: /.*/,
 };
 
 export default nextConfig;

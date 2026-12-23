@@ -24,7 +24,8 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // « < » échappé : un libellé saisi par un visiteur (titre de discussion du forum) ne doit pas pouvoir fermer la balise
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Fil d'Ariane" className="mb-10">
         <ol className="flex flex-wrap items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">

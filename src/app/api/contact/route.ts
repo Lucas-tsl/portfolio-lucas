@@ -7,6 +7,7 @@ import { isHumanCheckValid } from "@/lib/human-check";
 import { confirmationEmail, ownerEmail, ticketRef } from "@/lib/email-templates";
 import { saveRequest } from "@/lib/requests-db";
 import { contactEmail, mailFrom } from "@/lib/mail";
+import { clientIp, verifyTurnstile } from "@/lib/turnstile-server";
 import { FORMATIONS } from "@/data/formations-data";
 
 
@@ -47,35 +48,8 @@ const contactSchema = z.object({
   elapsedMs: z.number().optional(),
 });
 
-// Vérifie le jeton Turnstile auprès de Cloudflare (fail-closed : tout problème = refus)
-async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) {
-    console.error("[contact] TURNSTILE_SECRET_KEY absente des Variables and Secrets du Worker");
-    return false;
-  }
-  if (!token) return false;
-  const form = new URLSearchParams({ secret, response: token });
-  if (ip !== "unknown") form.set("remoteip", ip);
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: form,
-    });
-    const data = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
-    if (!data.success) console.warn("[contact] Turnstile refusé:", data["error-codes"]);
-    return data.success === true;
-  } catch (error) {
-    console.error("[contact] Turnstile injoignable:", error);
-    return false;
-  }
-}
-
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("cf-connecting-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
+  const ip = clientIp(req);
   if (isRateLimited(ip)) {
     return NextResponse.json(
       { success: false, error: "Trop de tentatives. Réessayez dans quelques minutes." },
@@ -100,7 +74,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, message: "Email envoyé avec succès !" }, { status: 200 });
     }
 
-    if (TURNSTILE_SITE_KEY && !(await verifyTurnstile(turnstileToken, ip))) {
+    if (TURNSTILE_SITE_KEY && !(await verifyTurnstile(turnstileToken, ip, "contact"))) {
       return NextResponse.json(
         { success: false, error: "La vérification anti-spam a échoué. Rechargez la page et réessayez." },
         { status: 403 }

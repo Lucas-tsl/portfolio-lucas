@@ -1,4 +1,5 @@
 import path from "node:path";
+import Link from "next/link";
 import { BlogBrowser } from "@/components/sections/blog-browser";
 import { readContentDirectory } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
@@ -54,6 +55,13 @@ export default function BlogPage() {
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
         Un espace pour publier des articles de fond: plugin WordPress, SEO, IA,
         productivité, et idées utiles pour l&apos;équipe ou les visiteurs du portfolio.
+      </p>
+      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+        Une question ?{" "}
+        <Link href="/blog/forum" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400">
+          Posez-la sur le forum
+        </Link>
+        , un pseudo suffit.
       </p>
 
       <BlogBrowser posts={posts} />

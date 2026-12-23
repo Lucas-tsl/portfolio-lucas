@@ -18,7 +18,8 @@ const PAGE_UPDATED = {
   cv: "2026-12-02",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
-  confidentialite: "2026-12-01",
+  confidentialite: "2026-12-23",
+  forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -45,7 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/outils`,                    lastModified: new Date(PAGE_UPDATED.outils),          changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/cv`,                        lastModified: new Date(PAGE_UPDATED.cv),              changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog`,                      lastModified: new Date(latestPost),                   changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/accessibilite`,             lastModified: new Date(PAGE_UPDATED.accessibilite),   changeFrequency: "yearly",  priority: 0.3 },
+    { url: `${BASE_URL}/blog/forum`,                lastModified: new Date(PAGE_UPDATED.forum),           changeFrequency: "daily",   priority: 0.6 },
+    { url: `${BASE_URL}/blog/forum/charte`,         lastModified: new Date(PAGE_UPDATED.forum),           changeFrequency: "yearly",  priority: 0.2 },
+    { url: `${BASE_URL}/accessibilite`,            lastModified: new Date(PAGE_UPDATED.accessibilite),   changeFrequency: "yearly",  priority: 0.3 },
     { url: `${BASE_URL}/mentions-legales`,          lastModified: new Date(PAGE_UPDATED.mentionsLegales), changeFrequency: "yearly",  priority: 0.2 },
     { url: `${BASE_URL}/politique-confidentialite`, lastModified: new Date(PAGE_UPDATED.confidentialite), changeFrequency: "yearly",  priority: 0.2 },
   ];
