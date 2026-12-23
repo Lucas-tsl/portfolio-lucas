@@ -10,9 +10,9 @@ type Game = {
   shelves: { userData: { product: { name: string } } }[];
 };
 
-async function enterCity(page: Page) {
+async function enterCity(page: Page, url = "/ville/index.html") {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/ville/index.html");
+  await page.goto(url);
   // Écran de chargement terminé (textures, logos) puis écran d'accueil
   await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });   // 15 à 55 s sans carte graphique
   await expect(page.locator("#start")).toBeVisible();
@@ -96,6 +96,16 @@ test.describe("La ville du Groupe Novi", () => {
     const grand = await rayon();
     await page.locator('#insFormats [data-ml="15"]').click();
     expect(await rayon()).toBeLessThan(grand * 0.6);
+  });
+
+  test("un lien direct ouvre le jeu dans la boutique demandée", async ({ page }) => {
+    await enterCity(page, "/ville?boutique=jozz");
+    const marque = () => page.evaluate(() => {
+      const { player, BRANDS } = (window as unknown as { __game: { player: { pos: { x: number; z: number } }; BRANDS: { id: string; pos: [number, number] }[] } }).__game;
+      return BRANDS.map((b) => ({ id: b.id, d: Math.hypot(b.pos[0] - player.pos.x, b.pos[1] - player.pos.z) })).sort((a, b) => a.d - b.d)[0];
+    });
+    expect((await marque()).id).toBe("jozz");
+    expect((await marque()).d).toBeLessThan(6);
   });
 
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {

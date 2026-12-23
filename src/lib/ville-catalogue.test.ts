@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
+import { pageMarque } from "../data/marques-novi";
 import { boutiquesVille } from "./ville-produits";
 import { describe, expect, it } from "vitest";
 import { deviner, nomPropre, recuperer, texte } from "../../scripts/catalogues.mjs";
@@ -50,6 +51,24 @@ describe("page des boutiques et produits", () => {
       expect(liens).toHaveLength(b.total);
       for (const u of liens) expect(new URL(u).hostname.replace(/^www\./, ""), u).toBe(new URL(b.url).hostname.replace(/^www\./, ""));
     }
+  });
+});
+
+describe("pages des boutiques", () => {
+  const B = boutiquesVille(), detail = (id: string, nom: string) => B.find((b) => b.id === id)!.types.flatMap((t) => t.produits).find((p) => p.nom === nom)?.detail;
+  it("ont une adresse, un titre et une description uniques, à la bonne longueur", () => {
+    for (const cle of ["slug", "titre", "description"] as const) expect(new Set(B.map((b) => b[cle])).size).toBe(4);
+    for (const b of B) { expect(b.slug).toMatch(/^[a-z-]+$/); expect(b.titre.length, b.titre).toBeLessThanOrEqual(60); expect(b.description.length, b.nom).toBeLessThanOrEqual(160); }
+  });
+  it("sont toutes liées depuis la version sans JavaScript du jeu", () => {
+    const jeu = readFileSync(path.join(process.cwd(), "public/ville/index.html"), "utf8");
+    for (const b of B) expect(jeu).toContain(`href="${pageMarque(b)}"`);
+  });
+  it("donnent contenances, teintes et contenu des cures d'après le catalogue", () => {
+    expect(detail("senteurs", "Vanille Chocolat")).toBe("15, 30 et 100 ml");
+    expect(detail("jozz", "Velvet Divine Lipstick")).toBe("6 teintes");
+    expect(detail("physiomins", "Cure Stop Grignotage")).toMatch(/^avec /);
+    expect(detail("pureden", "Coffret Ma routine Aroma-Hydratante")).toMatch(/^avec Crème Riche Hydratante, .+ et Masque Hydratant Relaxant$/);
   });
 });
 

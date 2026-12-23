@@ -523,6 +523,14 @@
     <p id="loadLabel">Chargement du moteur 3D…</p>
     <div class="bar"><i id="loadBar"></i></div>
     <p class="note" id="loadPct">0 %</p>
+    <!-- Lu par les moteurs et les IA qui n'exécutent pas le JavaScript -->
+    <noscript>
+      <p>La ville est un jeu 3D qui a besoin de JavaScript. On y visite quatre boutiques du Groupe Novi, dont voici les produits en texte :</p>
+      <p><a href="/projects/ville-groupe-novi/boutiques/les-senteurs-gourmandes">Les Senteurs Gourmandes, parfums</a><br>
+      <a href="/projects/ville-groupe-novi/boutiques/physiomins">Physiomins, compléments alimentaires et nutrition</a><br>
+      <a href="/projects/ville-groupe-novi/boutiques/jozz-beauty">Jozz Beauty, maquillage</a><br>
+      <a href="/projects/ville-groupe-novi/boutiques/pur-eden">Pur Eden, soins du visage et du corps</a></p>
+    </noscript>
   </div>
 </div>
 <script>
@@ -543,6 +551,7 @@
     <p class="tag">Promenez-vous sur la place, entrez dans les boutiques des quatre marques, prenez leurs vrais produits en main et croisez les autres visiteurs.</p>
     <div class="chips" id="chips"></div>
     <button class="ghost" id="aboutBtn">À propos du projet</button>
+    <a class="ghost" href="/projects/ville-groupe-novi/boutiques" style="display:inline-block;text-decoration:none">Les produits en texte</a>
   </div>
   <div class="card heroCard">
     <h2>Avant d'entrer</h2>
@@ -784,6 +793,7 @@ import { creerGourmandises } from './js/gourmandises.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
+import { arriveeDemandee } from './js/arrivee.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -5841,6 +5851,8 @@ $('go').addEventListener('click', () => {
     try { const r = fs && fs.call(de, { navigationUI:'hide' }); Promise.resolve(r).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); } catch {}
   }
   else requestLock();
+  const arrivee = arriveeDemandee(planEntries());
+  if (arrivee) { player.pos.copy(arrivee.pos); player.yaw = arrivee.yaw; player.pitch = -.05; }
   toast('Bienvenue', 'Quatre boutiques vous attendent autour de la fontaine.', 3200);
   const pseudo = $('pseudo').value.trim().slice(0, 16); try { localStorage.setItem('novi-pseudo', pseudo); } catch {}
   if (!net.ws) netConnect(pseudo);
