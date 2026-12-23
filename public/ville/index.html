@@ -3186,7 +3186,7 @@ function gammeSlot(parent, slot, id, brand, stock) {
 // ---- fiches : le catalogue choisi, complété par ce que le script a lu sur les sites
 BRANDS.forEach(b => {
   const G = GAMMES[b.id], S = SITES[b.id] || {}, aJour = Object.keys(S).length > 0; b.catalogue = new Map(); b.rayons = G && G.rayons; if (!G) return;
-  const fiche = (q, site = {}) => { const prix = site.prix || q.prix, nom = q.nom; return { ref:q.id, marque:b.id, type:'cat', forme:q.forme, name:nom, sorte:q.type, color:q.c, c2:q.c2, price:prix ? enEuros(prix) : '', url:site.url || q.url, real:true, images:site.photos || [], badges:[q.type, ...(site.stock === false ? ['Épuisé en ligne'] : [])],
+  const fiche = (q, site = {}) => { const prix = site.prix || q.prix, nom = q.nom; return { ref:q.id, marque:b.id, type:'cat', forme:q.forme, name:nom, sorte:q.type, color:q.c, c2:q.c2, price:prix ? enEuros(prix) : '', url:site.url || q.url, real:true, images:site.photos || site.photosSite || [], badges:[q.type, ...(site.stock === false ? ['Épuisé en ligne'] : [])],
     info:{ specs:`Type : ${q.type}\nPrix : ${prix ? (site.apartir ? 'à partir de ' : '') + enEuros(prix) : 'voir le site'}${site.formats ? `\nFormats : ${site.formats}` : ''}${site.desc ? `\n${site.desc}` : ''}`, ...(site.conseils ? { conseils:site.conseils } : {}), ...(site.composition ? { composition:site.composition } : {}) } }; };
   G.produits.forEach(q => { if (!aJour || S[q.id]) b.catalogue.set(q.id, fiche(q, S[q.id])); });   // un produit retiré du site quitte aussi les rayons
   b.nouveautes = Object.entries(S).filter(([id, q]) => q.nouveau && !b.catalogue.has(id)).map(([id, q]) => { b.catalogue.set(id, fiche({ id, ...q.nouveau, nom:q.nom, prix:q.prix, url:q.url }, q)); return id; });

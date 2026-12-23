@@ -84,6 +84,7 @@ async function woocommerce({ base }) {
     id: String(p.id), nom: nomPropre(p.name), prix: +(p.prices?.price ?? 0), apartir: (p.variations ?? []).length > 1, url: p.permalink, stock: p.is_in_stock !== false,
     categories: (p.categories ?? []).map((c) => texte(c.name)).join(", "), formats: (p.variations ?? []).map((v) => v.attributes.map((a) => texte(a.value)).join(" ")).filter(Boolean).slice(0, 16).join(", "),
     ...(F[p.id] ? { contenances: F[p.id] } : {}), desc: court(texte(p.short_description) || texte(p.description)), images: (p.images ?? []).map((i) => i.src),
+    vignettes: (p.images ?? []).map((i) => i.thumbnail || i.src).filter((u) => u?.startsWith(`${base}/`)),   // affichées depuis le site si la copie est refusée
   }));
 }
 async function prestashop({ base, liste }) {
@@ -105,20 +106,20 @@ export async function recuperer(marques, { photos = true, sortie = path.join(hom
     const site = sites[m]; process.stdout.write(`\n${site.nom}\n`); let produits;
     try { produits = await (site.type === "prestashop" ? prestashop : woocommerce)(site); if (!produits.length) throw new Error("aucun produit reçu"); }
     catch (e) { echec = true; console.log(`  ✗ ${e.message}. Le catalogue précédent est conservé.`); continue; }   // jamais de rayon vidé par une panne
-    const connus = new Set(gamme[m].produits.map((p) => p.id)), deja = new Set(gamme[m].deja), dest = path.join(sortie, site.nom), S = {}, raisons = new Map(); let nPhotos = 0;
+    const connus = new Set(gamme[m].produits.map((p) => p.id)), deja = new Set(gamme[m].deja), dest = path.join(sortie, site.nom), S = {}, raisons = new Map(); let nPhotos = 0, refus = 0;
     await mkdir(dest, { recursive: true });
     for (const p of produits) {
       const nouveau = !connus.has(p.id) && !deja.has(p.id), dansJeu = connus.has(p.id) || nouveau, locales = [];
-      if (photos) for (const [i, u] of p.images.slice(0, 3).entries()) {
+      if (photos && refus < 3) for (const [i, u] of p.images.slice(0, 3).entries()) {
         try {
-          const { corps } = await lire(u), ext = path.extname(new URL(u).pathname) || ".jpg", d = path.join(dest, nomDossier(p.nom)); await mkdir(d, { recursive: true }); await writeFile(path.join(d, `${i + 1}${ext}`), corps); nPhotos++;
+          const { corps } = await lire(u), ext = path.extname(new URL(u).pathname) || ".jpg", d = path.join(dest, nomDossier(p.nom)); await mkdir(d, { recursive: true }); await writeFile(path.join(d, `${i + 1}${ext}`), corps); nPhotos++; refus = 0;
           if (dansJeu) { const f = `photos/${m}/${p.id}-${i + 1}.webp`; await mkdir(path.join(jeu, "photos", m), { recursive: true }); await sharp(corps).resize(700, 700, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).webp({ quality: 80 }).toFile(path.join(jeu, f)); locales.push(`/ville/catalogue/${f}`); }
-        } catch (e) { raisons.set(e.message, (raisons.get(e.message) ?? 0) + 1); }
+        } catch (e) { raisons.set(e.message, (raisons.get(e.message) ?? 0) + 1); if (/répond 403/.test(e.message) && ++refus >= 3) break; }
         await pause(60);
       }
       // sans nouvelle photo (option --sans-photos ou panne), on garde celles déjà récupérées
       const avant = resultat[m]?.[p.id]?.photos ?? [], ph = locales.length ? locales : avant;
-      if (dansJeu) S[p.id] = { nom: p.nom, prix: p.prix, ...(p.apartir ? { apartir: true } : {}), url: p.url, stock: p.stock, ...(p.formats ? { formats: p.formats } : {}), ...(p.contenances ? { contenances: p.contenances } : {}), ...(p.desc ? { desc: p.desc } : {}), ...(ph.length ? { photos: ph } : {}), ...(nouveau ? { nouveau: deviner(m, p.nom, p.categories) } : {}) };
+      if (dansJeu) S[p.id] = { nom: p.nom, prix: p.prix, ...(p.apartir ? { apartir: true } : {}), url: p.url, stock: p.stock, ...(p.formats ? { formats: p.formats } : {}), ...(p.contenances ? { contenances: p.contenances } : {}), ...(p.desc ? { desc: p.desc } : {}), ...(ph.length ? { photos: ph } : {}), ...(p.vignettes?.length ? { photosSite: p.vignettes.slice(0, 3) } : {}), ...(nouveau ? { nouveau: deviner(m, p.nom, p.categories) } : {}) };
     }
     resultat[m] = S; await writeFile(fichier, JSON.stringify(resultat, null, 1) + "\n");
     const csv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`; await writeFile(path.join(dest, "produits.csv"), "\ufeff" + [["id", "nom", "prix", "catégories", "formats", "en stock", "description", "adresse", "photos"], ...produits.map((p) => [p.id, p.nom, (p.prix / 100).toFixed(2).replace(".", ","), p.categories, p.formats, p.stock ? "oui" : "non", p.desc, p.url, p.images.join(" ")])].map((l) => l.map(csv).join(";")).join("\r\n"));
@@ -126,7 +127,8 @@ export async function recuperer(marques, { photos = true, sortie = path.join(hom
     console.log(`  ✓ ${produits.length} produits, ${nPhotos} photos → ${dest}`);
     if (news.length) console.log(`  + ${news.length} nouveauté${news.length > 1 ? "s" : ""} posée${news.length > 1 ? "s" : ""} en boutique : ${news.map((p) => p.nom).join(", ")}`);
     if (partis.length) console.log(`  - plus en vente, retirés des rayons : ${partis.map((id) => gamme[m].produits.find((p) => p.id === id).nom).join(", ")}`);
-    if (raisons.size) { echec = true; console.log(`  Photos manquantes : ${[...raisons].map(([r, n]) => `${r} (${n} fois)`).join(" ; ")}`); }
+    if (refus >= 3) console.log("  Le pare-feu du site refuse la copie des images à un script. Le jeu les affichera directement depuis le site.");
+    else if (raisons.size) { echec = true; console.log(`  Photos manquantes : ${[...raisons].map(([r, n]) => `${r} (${n} fois)`).join(" ; ")}`); }
   }
   return { resultat, echec };
 }

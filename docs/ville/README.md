@@ -34,6 +34,8 @@ Une information n'est écrite qu'à un endroit.
 
 Références dans les rayons et les conseils : `657` pour un identifiant du catalogue, `g:satin-silk` pour la gamme permanente Jozz, `*0` pour un produit vedette.
 
+Si le pare-feu d'un site refuse la copie des images (erreur 403), le script garde leur adresse dans `photosSite` et le jeu les affiche depuis le site. Un nouveau domaine d'images doit être ajouté à `img-src`, dans `next.config.ts` et `public/_headers`.
+
 ## Changements courants
 
 - **Déplacer un produit** : `rayons` dans `gamme.json`.
@@ -63,5 +65,5 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 - Un personnage est fusionné en trois objets : sa couleur est dans ses sommets, pas dans sa matière.
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
-- La politique de sécurité de `/ville` et `/essayage` interdit tout script externe.
+- La politique de sécurité de `/ville` et `/essayage` interdit tout script externe. Pour les images, seuls les sites des marques sont autorisés, et seulement dans `/ville`.
 - Ne jamais publier de capture du miroir montrant une vraie personne.

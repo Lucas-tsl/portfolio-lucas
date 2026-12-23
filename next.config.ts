@@ -48,7 +48,7 @@ const villeCsp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://lessenteursgourmandes.fr https://jozzbeauty.com https://pureden.fr", // photos produits lues sur les sites des marques
   "media-src 'self' blob:",
   "connect-src 'self' wss://ville-novi.onrender.com https://ville-novi.onrender.com https://cloudflareinsights.com",
   "frame-ancestors 'none'",
