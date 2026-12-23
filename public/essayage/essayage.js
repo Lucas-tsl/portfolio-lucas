@@ -20,13 +20,16 @@ const FARDS = [
 const ZONES = { lid:'Paupière', creux:'Creux de la paupière', coin:'Coin interne' };
 const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, bronzer:null, enlumineur:null, epaisseur:1, intensite:.75, avant:false, onglet:'looks', fiche:null, look:null };
 const POSES = ['liner', 'levres', 'contour', 'bronzer', 'enlumineur'];
+etat.sans = []; etat.prepa = [];   // produits décochés du look, et produits de préparation portés
 function poserFards(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; etat.look = null; }
 /* ---------- Looks : un modèle (looks.json) ou un look enregistré par le visiteur ---------- */
 const choix = c => { if (!c) return null; const p = CAT.find(p => p.id === c[0]), t = p ? p.teintes.findIndex(t => t.nom === c[1]) : -1; return t < 0 ? null : { id:c[0], t }; };
 const nomme = s => s ? [s.id, teinte(s).nom] : null, fard = n => { const i = TRIO.teintes.findIndex(t => t.nom === n); return i < 0 ? null : i; };
-function poserLook(l) {
-  Object.keys(etat.zones).forEach(z => { etat.zones[z] = fard(l.fards[z]); }); etat.force = { ...l.force };
-  etat.liner = choix(l.trait); etat.levres = choix(l.levres); etat.contour = choix(l.contour); etat.bronzer = choix(l.bronzer); etat.enlumineur = choix(l.enlumineur);
+function poserLook(l, sans = []) {   // sans : identifiants des produits décochés
+  const garde = c => c && !sans.includes(c[0]) ? c : null, F = sans.includes(TRIO.id) ? {} : l.fards;
+  Object.keys(etat.zones).forEach(z => { etat.zones[z] = fard(F[z]); }); etat.force = { ...l.force };
+  etat.liner = choix(garde(l.trait)); etat.levres = choix(garde(l.levres)); etat.contour = choix(garde(l.contour)); etat.bronzer = choix(garde(l.bronzer)); etat.enlumineur = choix(garde(l.enlumineur));
+  etat.sans = sans; etat.prepa = l.preparation.filter(i => !sans.includes(i));
   etat.epaisseur = l.epaisseur || 1; etat.intensite = l.intensite || .75; etat.look = l.id;
 }
 let mesLooks = []; try { mesLooks = JSON.parse(localStorage.getItem('jozz-looks') || '[]'); if (!Array.isArray(mesLooks)) mesLooks = []; } catch {}
@@ -35,14 +38,14 @@ const tousLooks = () => [...MODELES, ...mesLooks], lookActif = () => tousLooks()
 function enregistrer() {
   const n = mesLooks.reduce((m, l) => Math.max(m, l.n || 0), 0) + 1, id = 'perso-' + n;
   mesLooks.push({ id, n, nom:`Mon look ${n}`, style:'Enregistré', fards:Object.fromEntries(Object.entries(etat.zones).map(([z, t]) => [z, t === null ? null : TRIO.teintes[t].nom])), force:{ ...etat.force }, intensite:etat.intensite, epaisseur:etat.epaisseur,
-    trait:nomme(etat.liner), levres:nomme(etat.levres), contour:nomme(etat.contour), bronzer:nomme(etat.bronzer), enlumineur:nomme(etat.enlumineur), preparation:[] });
-  garder(); etat.look = id; etat.onglet = 'looks';
+    trait:nomme(etat.liner), levres:nomme(etat.levres), contour:nomme(etat.contour), bronzer:nomme(etat.bronzer), enlumineur:nomme(etat.enlumineur), preparation:[...etat.prepa] });
+  garder(); etat.look = id; etat.sans = []; etat.onglet = 'looks';
 }
 // produits d'un look, dans l'ordre d'application : [produit, teinte ou null, rôle]
 function lignes(l) {
-  const L = l.preparation.filter(i => i !== 'flawless-fix').map(i => [produit(i), null, i === 'glow-plus' ? 'Avant le teint' : 'Pour fixer le teint']), aj = (c, role) => { const s = choix(c); if (s) L.push([produit(s.id), s.t, role]); };
+  const L = l.preparation.filter(i => i !== 'flawless-fix').map(i => [produit(i), null, i === 'glow-plus' ? 'Avant le teint : peau plus lumineuse' : 'Sur le teint : matifie les brillances']), aj = (c, role) => { const s = choix(c); if (s) L.push([produit(s.id), s.t, role]); };
   aj(l.bronzer, 'Sous les pommettes'); aj(l.enlumineur, 'Haut des pommettes'); if (Object.values(l.fards).some(Boolean)) L.push([TRIO, null, 'Paupières : ' + [...new Set(Object.values(l.fards).filter(Boolean))].map(n => n.toLowerCase()).join(', ')]);
-  aj(l.trait, 'Ras des cils'); aj(l.contour, 'Contour des lèvres'); aj(l.levres, 'Lèvres'); if (l.preparation.includes('flawless-fix')) L.push([produit('flawless-fix'), null, 'En dernier']); return L;
+  aj(l.trait, 'Ras des cils'); aj(l.contour, 'Contour des lèvres'); aj(l.levres, 'Lèvres'); if (l.preparation.includes('flawless-fix')) L.push([produit('flawless-fix'), null, 'En dernier : tenue, sans effet visible']); return L;
 }
 
 /* ---------- Points du visage (numérotation MediaPipe) : du coin externe au coin interne ---------- */
@@ -51,6 +54,7 @@ const YEUX = [
   { haut:[263,466,388,387,386,385,384,398,362], pli:[359,467,260,259,257,258,286,414,463], sourcil:[276,283,283,282,282,295,295,285,285], bas:[263,249,390,373,374,380,381,382,362] },
 ];
 const LEVRES = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+const OVALE = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
 const BOUCHE = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
 
 /* ---------- Lissage One-Euro en deux temps ----------
@@ -83,6 +87,7 @@ const mA = document.createElement('canvas'), ca = mA.getContext('2d');          
 const mB = document.createElement('canvas'), cb = mB.getContext('2d');                               // R liner, G lèvres, B œil ouvert (net)
 const mC = document.createElement('canvas'), cc = mC.getContext('2d');                               // R contour des lèvres
 const petit = document.createElement('canvas'), cp = petit.getContext('2d', { willReadFrequently:true });
+const mE = document.createElement('canvas'), ce = mE.getContext('2d');                               // R visage entier, sans les yeux ni la bouche (flouté)
 const mD = document.createElement('canvas'), cd = mD.getContext('2d');                               // R bronzer, G enlumineur (très flouté)
 let P = null;
 function programme(fs) {
@@ -98,7 +103,7 @@ function initGL() {
   P = {
     flou:programme('uniform sampler2D t; uniform vec2 d; void main(){ vec4 s = vec4(0.); float w = 0.; for (int i = -8; i <= 8; i++) { float k = exp(-float(i * i) / 24.); s += texture(t, uv + d * float(i)) * k; w += k; } o = s / w; }'),
     fin:programme(`
-uniform sampler2D img, A, B, C, D; uniform vec4 bronze, eclat; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
+uniform sampler2D img, A, B, C, D, E; uniform vec2 prepa; uniform vec4 bronze, eclat; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
 uniform vec4 lid, creux, coin, liner, levres, contour;         // rgb linéaire + opacité
 uniform vec3 eLid, eCreux, eCoin; uniform vec4 pail;           // éclat des nacres ; x paupière, y creux, z coin, w liner
 uniform vec4 oeil[2]; uniform float gloss, wl; uniform vec3 peau;            // centre et axe de chaque œil, en pixels
@@ -125,6 +130,13 @@ void main(){
     // ressemblance avec la peau du visage : cheveux, lunettes, main ou fond ne sont pas maquillés
     vec3 cb = base / max(L(base), .004), cp = peau / max(L(peau), .004);
     float chair = (1. - smoothstep(.55, 1.25, distance(cb, cp))) * smoothstep(.10, .30, L(base) / max(L(peau), .01));
+    // préparation du teint : la poudre écrase les brillances et floute un peu le grain, la base illumine
+    float visage = texture(E, q).r * chair * ouvert * (1. - b.g), rp = L(base) / max(L(peau), .01);
+    if (prepa.x + prepa.y > 0. && visage > .01) {
+      vec2 g1 = vec2(max(1., wl * .02)) / px; vec3 fl = lin(doux(img, q, g1).rgb); float grain = 1. - smoothstep(.10, .35, abs(L(fl) - L(base)) / max(L(peau), .01));
+      vec3 m = mix(base, fl, .6 * grain); float rm = L(m) / max(L(peau), .01), cible = rm > 1.02 ? 1.02 + (rm - 1.02) * .34 : rm; m *= cible / max(rm, .01);
+      m = mix(m, peau * cible, .55 * smoothstep(1.1, 1.9, rp)); c = mix(c, m, visage * prepa.x);
+      c += (1. - c) * vec3(1., .92, .86) * visage * prepa.y * (.035 + .13 * smoothstep(.85, 1.5, rp)) * clamp(L(peau) * 2.6, .3, 1.); }
     vec4 d4 = texture(D, q); float joue = ouvert * chair;
     vec3 br = sqrt(bronze.rgb / max(max(bronze.r, bronze.g), .01)); br = mix(vec3(L(br)), br, .62) / mix(1., 1.12, .62);
     c = mix(c, c * mix(vec3(1.), br * .92, .8), smoothstep(0., .95, d4.r) * bronze.a * joue);                                                                    // le bronzer fonce et réchauffe
@@ -148,7 +160,7 @@ void main(){
   o = vec4(srgb(c), 1.);
 }`),
   };
-  ['img', 'A', 'B', 'C', 'D', 'f1', 'f2', 'g1', 'g2'].forEach(k => { P[k] = texture(); });
+  ['img', 'A', 'B', 'C', 'D', 'f1', 'f2', 'g1', 'g2', 'E', 'h1', 'h2'].forEach(k => { P[k] = texture(); });
   P.fb = gl.createFramebuffer();
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
 }
@@ -164,7 +176,7 @@ function trace(c, pts) {   // contour fermé qui passe exactement par les points
 }
 function masques(pt, W, H) {
   const k = Math.min(1, 640 / W); mA.width = Math.round(W * k); mA.height = Math.round(H * k); mB.width = mC.width = W; mB.height = mC.height = H;
-  mD.width = mA.width; mD.height = mA.height; [ca, cb, cc, cd].forEach(c => { c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = 'lighter'; }); ca.setTransform(k, 0, 0, k, 0, 0); cd.setTransform(k, 0, 0, k, 0, 0);
+  mD.width = mA.width; mD.height = mA.height; mE.width = mA.width; mE.height = mA.height; [ca, cb, cc, cd, ce].forEach(c => { c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = 'lighter'; }); ca.setTransform(k, 0, 0, k, 0, 0); cd.setTransform(k, 0, 0, k, 0, 0); ce.setTransform(k, 0, 0, k, 0, 0);
   const yeux = YEUX.map(Y => {
     const U = Y.haut.map(pt), C = Y.pli.map(pt), S = Y.sourcil.map(pt), D = Y.bas.map(pt), w = Math.hypot(U[0][0] - U[8][0], U[0][1] - U[8][1]);
     const ext = [(U[0][0] - U[8][0]) / w, (U[0][1] - U[8][1]) / w];                                    // vers l'extérieur de l'œil
@@ -188,7 +200,7 @@ function masques(pt, W, H) {
   const O = LEVRES.map(pt), I = BOUCHE.map(pt), wl = Math.hypot(O[0][0] - O[10][0], O[0][1] - O[10][1]);
   cb.fillStyle = '#0f0'; trace(cb, O); cb.fill(); cb.globalCompositeOperation = 'source-over';
   const bouche = Math.hypot(pt(13)[0] - pt(14)[0], pt(13)[1] - pt(14)[1]);
-  if (bouche > wl * .02) { cb.fillStyle = '#000'; trace(cb, I); cb.fill(); }                             // dents protégées
+  if (bouche > wl * .02) { cb.fillStyle = '#00f'; trace(cb, I); cb.fill(); }                             // dents protégées
   // crayon : la lèvre, débordée d'un trait fin ; le shader n'en garde que le bord
   cc.fillStyle = cc.strokeStyle = '#f00'; cc.lineWidth = wl * .022; cc.lineJoin = 'round'; trace(cc, O); cc.fill(); cc.stroke();
   if (bouche > wl * .02) { cc.globalCompositeOperation = 'source-over'; cc.fillStyle = '#000'; trace(cc, I); cc.fill(); }
@@ -200,6 +212,7 @@ function masques(pt, W, H) {
     trait(cd, [mix(mix(o1, o2, .35), a1, .18), mix(a1, a2, .35), mix(b1, b2, .35)], .105, 'rgb(235,0,0)'); trait(cd, [mix(t1, pt(9), .06), mix(t2, pt(9), .06), mix(t3, pt(9), .06)], .07, 'rgb(105,0,0)');
     trait(cd, [mix(h1, o1, .1), h2, mix(h3, h2, .35)], .058, 'rgb(0,255,0)'); });
   trait(cd, [pt(168), pt(197), pt(5)], .02, 'rgb(0,190,0)');
+  { const ctr = mix(pt(1), pt(168), .4); ce.fillStyle = '#f00'; trace(ce, OVALE.map(i => mix(pt(i), ctr, .07))); ce.fill(); }
   return { yeux, O, I, wl, fw };
 }
 function mesure(points, W) {   // couleur moyenne (linéaire) lue sur une vignette, sans les points les plus sombres et les plus clairs
@@ -224,18 +237,18 @@ function dessiner(lm) {
   if (M) {
     envoyer(1, P.B, mB); envoyer(2, P.C, mC); envoyer(3, P.A, mA);
     gl.useProgram(P.flou.p); gl.uniform1i(P.flou.u.t, 3); const w = M.yeux[0].w * mA.width / W, pas = Math.max(.5, w * .0165);
-    envoyer(3, P.D, mD); const pj = Math.max(.5, M.fw * mA.width / W * .0098);
-    [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1], [P.g1, [pj / mA.width, 0], P.D], [P.g2, [0, pj / mA.height], P.g1]].forEach(([dst, d, src]) => {
+    envoyer(3, P.E, mE); envoyer(3, P.D, mD); const pj = Math.max(.5, M.fw * mA.width / W * .0098);
+    [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1], [P.g1, [pj / mA.width, 0], P.D], [P.g2, [0, pj / mA.height], P.g1], [P.h1, [pj / mA.width, 0], P.E], [P.h2, [0, pj / mA.height], P.h1]].forEach(([dst, d, src]) => {
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, dst); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, mA.width, mA.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, P.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dst, 0); gl.viewport(0, 0, mA.width, mA.height);
       gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform2f(P.flou.u.d, ...d); gl.drawArrays(gl.TRIANGLES, 0, 3); });
-    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, P.f2); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, P.g2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, P.f2); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, P.g2); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, P.h2);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); const { p, u } = P.fin; gl.useProgram(p);
-  gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3); gl.uniform1i(u.D, 4);
+  gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3); gl.uniform1i(u.D, 4); gl.uniform1i(u.E, 5);
   gl.uniform1f(u.actif, M && !etat.avant ? 1 : 0);
   if (M) {
-    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform3f(u.peau, ...peau);
+    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform2f(u.prepa, etat.prepa.includes('perfectly-set') ? .85 : 0, etat.prepa.includes('glow-plus') ? 1 : 0); gl.uniform3f(u.peau, ...peau);
     const pail = [0, 0, 0, 0];
     [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
     const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
@@ -318,11 +331,12 @@ function vueLooks() {
     ${mesLooks.length ? `<h3>Mes looks</h3><div class="grille">${mesLooks.map(carteLook).join('')}</div>` : ''}${a ? detailLook(a) : porte ? '<div class="fiche"><div class="btns"><button data-garder>Enregistrer ce look</button></div></div>' : ''}`;
 }
 function detailLook(l) {
-  const L = lignes(l), total = L.reduce((s, [p]) => s + p.prix, 0);
+  const L = lignes(l), porte = p => !etat.sans.includes(p.id), P = L.filter(([p]) => porte(p)), total = P.reduce((s, [p]) => s + p.prix, 0), tout = P.length === L.length;
   return `<section class="fiche detail"><h2>${esc(l.nom)}</h2>${l.quand ? `<p class="sous">${esc(l.quand)}</p>` : ''}${l.pourquoi ? `<p>${esc(l.pourquoi)}</p>` : ''}
-    <ol>${L.map(([p, t, role]) => `<li><i style="background:${t === null ? (p === TRIO ? p.teintes[1].hex : '#ead9d3') : p.teintes[t].hex}"></i><button data-fiche="${p.id}"><b>${esc(court(p))}${t === null ? '' : ' · ' + esc(joli(p.teintes[t].nom))}</b><span class="sous">${esc(role)}</span></button><span>${euro(p.prix)}</span></li>`).join('')}</ol>
-    <p class="total"><span>Le look complet</span><b>${euro(total)}</b></p>${l.geste ? `<p class="geste"><b>Le bon geste :</b> ${esc(l.geste)}</p>` : ''}
-    <div class="btns">${embarque ? '<button class="plein" data-panierlook>Ajouter le look au panier</button>' : ''}${l.n ? `<button data-oublier="${l.id}">Supprimer ce look</button>` : ''}</div>
+    <p class="cocher"><span>Décochez un produit pour voir le look sans lui.</span><button class="lien" data-tout="${tout ? '' : 1}">${tout ? 'Tout décocher' : 'Tout cocher'}</button></p>
+    <ol>${L.map(([p, t, role]) => `<li class="${porte(p) ? '' : 'sans'}"><input type="checkbox" data-porte="${p.id}" aria-label="Porter ${esc(court(p))}" ${porte(p) ? 'checked' : ''}><i style="background:${t === null ? (p === TRIO ? p.teintes[1].hex : '#ead9d3') : p.teintes[t].hex}"></i><button data-fiche="${p.id}"><b>${esc(court(p))}${t === null ? '' : ' · ' + esc(joli(p.teintes[t].nom))}</b><span class="sous">${esc(role)}</span></button><span>${euro(p.prix)}</span></li>`).join('')}</ol>
+    <p class="total"><span>${tout ? 'Le look complet' : `${P.length} produit${P.length > 1 ? 's' : ''} sur ${L.length}`}</span><b>${euro(total)}</b></p>${l.geste ? `<p class="geste"><b>Le bon geste :</b> ${esc(l.geste)}</p>` : ''}
+    <div class="btns">${embarque ? `<button class="plein" data-panierlook ${P.length ? '' : 'disabled'}>${tout ? 'Ajouter le look au panier' : 'Ajouter la sélection au panier'}</button>` : ''}${!tout && P.length ? '<button data-garder>Enregistrer cette version</button>' : ''}${l.n ? `<button data-oublier="${l.id}">Supprimer ce look</button>` : ''}</div>
     ${l.n ? '' : '<p class="sous">Fond de teint et anti-cernes se choisissent selon votre carnation, dans l’onglet Gamme.</p>'}</section>`;
 }
 function vuesFards() {
@@ -360,9 +374,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let haut = false, vers = false;
   if (d.onglet) { etat.onglet = d.onglet; etat.fiche = null; haut = true; }
   else if (d.modele) { const l = tousLooks().find(l => l.id === d.modele); if (l) { poserLook(l); versJeu('look', { nom:l.n ? 'Look personnel' : l.nom }); vers = true; } }
+  else if ('tout' in d) { const l = lookActif(); poserLook(l, d.tout ? [] : lignes(l).map(([p]) => p.id)); }
   else if ('garder' in d) { enregistrer(); vers = true; }
   else if (d.oublier) { mesLooks = mesLooks.filter(l => l.id !== d.oublier); garder(); etat.look = null; }
-  else if ('panierlook' in d) { versJeu('panierlook', { lignes:lignes(lookActif()).map(([p, t]) => ({ id:p.id, t })) }); b.textContent = 'Look ajouté au panier'; b.disabled = true; return; }
+  else if ('panierlook' in d) { versJeu('panierlook', { lignes:lignes(lookActif()).filter(([p]) => !etat.sans.includes(p.id)).map(([p, t]) => ({ id:p.id, t })) }); b.textContent = 'Ajouté au panier'; b.disabled = true; return; }
   else if (d.ajout) { versJeu('panierlook', { lignes:[{ id:d.ajout, t:+d.t }] }); b.textContent = 'Ajouté'; b.disabled = true; return; }
   else if (d.look) poserFards(FARDS[+d.look]);
   else if (d.zone) { etat.zones[d.zone] = d.t === '' ? null : +d.t; etat.look = null; }
@@ -370,12 +385,14 @@ document.addEventListener('click', e => {
   else if (d.fiche) { etat.onglet = 'gamme'; etat.fiche = d.fiche; haut = true; }
   else if ('retour' in d) { etat.fiche = null; haut = true; }
   else if (d.essai) { etat.onglet = ZONE_ONGLET[d.essai]; haut = true; }
-  else if ('vider' in d) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; }
+  else if ('vider' in d) { etat.prepa = []; etat.sans = []; etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; }
   else if ('panier' in d) { versJeu('panier'); b.textContent = 'Ajouté au panier'; return; }
   else return;
   afficher(haut);
   if (vers) { const s = document.querySelector('.detail'); if (s) s.scrollIntoView({ block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 });
+document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.porte, l = id && lookActif(); if (!l) return;
+  poserLook(l, e.target.checked ? etat.sans.filter(i => i !== id) : [...etat.sans, id]); afficher(); const c = document.querySelector(`[data-porte="${id}"]`); if (c) c.focus({ preventScroll:true }); });
 document.addEventListener('input', e => { if (e.target.id === 'int') { etat.intensite = +e.target.value; etat.look = null; rafraichir(); } });
 const avant = v => { etat.avant = v; $('bAvant').classList.toggle('plein', v); rafraichir(); };
 $('bAvant').addEventListener('pointerdown', () => avant(true)); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => $('bAvant').addEventListener(n, () => etat.avant && avant(false)));
@@ -388,9 +405,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && embarque) { couper(
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'couper') couper(); });
 addEventListener('pagehide', () => couper(false));
 const params = new URLSearchParams(location.search), ouvrir = params.get('onglet'); if (ONGLETS[ouvrir]) etat.onglet = ouvrir;
-poserLook(MODELES.find(l => l.id === 'doree') || MODELES[0]); if (ouvrir === 'yeux') { poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
+poserLook(MODELES.find(l => l.id === 'doree') || MODELES[0]); if (ouvrir === 'yeux') { etat.prepa = [];  poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
 // produit pris en main dans la boutique : le miroir s'ouvre sur cette seule teinte
 { const p = CAT.find(p => p.id === params.get('produit')), t = +params.get('t');
-  if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.epaisseur = 1; etat[['contour', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
+  if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.prepa = []; etat.epaisseur = 1; etat[['contour', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
 afficher(true); versJeu('pret'); if (params.has('produit')) { const b = document.querySelector('[data-pose][aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
 if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner, poserLook, MODELES };   // tests automatiques

@@ -70,6 +70,9 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .detail { margin-top:26px; padding-top:20px; border-top:1px solid var(--ligne); scroll-margin-top:12px; } .detail > p { margin-top:8px; }
 .detail ol { list-style:none; padding:0; margin-top:14px; } .detail li { border-bottom:1px solid var(--ligne); }
 .detail li button { flex:1; min-width:0; border:0; background:none; color:inherit; text-align:left; padding:9px 0; border-radius:0; font-weight:400; } .detail li b { display:block; font-weight:600; } .detail li > span { font-variant-numeric:tabular-nums; }
+.detail li input { width:22px; height:22px; margin:0; flex:none; accent-color:var(--jozz); cursor:pointer; }
+.detail li.sans > :not(input) { opacity:.45; } .detail li.sans b { text-decoration:line-through; }
+.cocher { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:14px; } .cocher .lien, .teinte .lien { flex:none; border:0; background:none; border-radius:4px; padding:6px 0 6px 10px; }
 .total { display:flex; justify-content:space-between; font-size:17px; font-weight:600; } .geste { font-size:14px; }
 @media (max-width:820px) { #app { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) minmax(0,46dvh); } #accueil { padding:18px; margin:10px; } #accueil h1 { font-size:21px; margin:10px 0 4px; } #accueil img { width:96px; height:auto; } #accueil .btns { margin:12px 0; } #outils { bottom:8px; } #outils button { padding:0 13px; font-size:14px; } #look { padding:4px 14px; } #contenu { padding:12px 14px 20px; } }
 @media (max-width:900px) and (orientation:landscape) { #app { grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:100dvh; } }

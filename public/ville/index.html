@@ -535,7 +535,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.6 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.7 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -551,7 +551,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.6</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.7</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -616,7 +616,8 @@
           <li><b>v2.3 · Le miroir</b><span>Chez Jozz Beauty, un miroir pour essayer les fards du coffret 3 Wishes, les liners et les rouges à lèvres avec sa caméra ou une photo. Tout se calcule dans le navigateur, aucune image n’est envoyée. Avec les fiches de la gamme permanente.</span></li>
           <li><b>v2.4 · Des personnages sculptés</b><span>Conseillères, clientes et passants refaits dans Blender : visages, mains, coiffures, vestes, jupes et chaussures modelés, avec un squelette qui plie coudes et genoux. Les conseillères tiennent vraiment le produit dans la main.</span></li>
           <li><b>v2.5 · Les looks</b><span>Huit looks complets dans le miroir Jozz Beauty : yeux, teint et lèvres accordés, avec la liste des produits et le prix. On peut les modifier, enregistrer les siens et tout ajouter au panier d’un clic. Le bronzer et l’enlumineur s’essaient aussi.</span></li>
-          <li class="now"><b>v2.6 · Toute la gamme en rayon</b><span>Les 15 produits permanents Jozz Beauty sont modélisés d’après les photos officielles et rangés par rayon : lèvres, teint, yeux. Chaque teinte se prend en main et s’essaie dans le miroir, où le maquillage est plus fidèle.</span></li>
+          <li><b>v2.6 · Toute la gamme en rayon</b><span>Les 15 produits permanents Jozz Beauty sont modélisés d’après les photos officielles et rangés par rayon : lèvres, teint, yeux. Chaque teinte se prend en main et s’essaie dans le miroir, où le maquillage est plus fidèle.</span></li>
+          <li class="now"><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -651,7 +652,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.6</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.7</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -664,7 +665,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.6</div>
+<div id="badge" class="hidden">Prototype v2.7</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -2108,15 +2109,19 @@ for (let k = 0; k < 4; k++) { // bacs en pierre avec buis taillé et fleurs, aux
 const W = 14, D = 12, H = 5, DOOR = 3;
 let curStyle = {};
 
+const RAYONS = [[.84, .2], [1.2, .1], [1.56, 0]];   // [dessus de la planche, avancée], du bas vers le haut
 function shelfUnit(parent, x, z, rot) {
   const u = new THREE.Group(); u.position.set(x, 0, z); u.rotation.y = rot;
   const wood = mat(curStyle.shelfWood || '#f4f1ea', { roughness:.7 }), side = mat(curStyle.shelfSide || '#d9cfc0');
   mesh(geo('box', 2.6, 2.2, .05), side, 0, 1.1, -.2, u);
-  [-1.3, 1.3].forEach(px => mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u));
-  [.12, .64, 1.02, 1.4, 1.78].forEach(y => { const pl = mesh(geo('box', 2.6, .04, .45), wood, 0, y, 0, u); pl.receiveShadow = true; });   // planches tous les 38 cm, comme en parfumerie
+  [-1.3, 1.3].forEach(px => { mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u); mesh(geo('box', .05, .88, .2), side, px, .44, .32, u); });
+  // v2.7 : trois planches entre la taille et les yeux (84, 120 et 156 cm), en gradins ; en bas, un meuble à tiroirs au lieu de rayons hors de portée
+  RAYONS.forEach(([y, av]) => { const pl = mesh(geo('box', 2.6, .04, +(.45 + av).toFixed(3)), wood, 0, y - .02, av / 2, u); pl.receiveShadow = true; });
+  const extra = [], socle = mesh(geo('box', 2.6, .74, .63), side, 0, .39, .09, u); socle.receiveShadow = true; mesh(geo('box', 2.6, .06, .55), mat('#3a332e', { roughness:.9 }), 0, .03, .06, u);
+  [-.865, 0, .865].forEach(dx => [.24, .57].forEach(y => { extra.push(mesh(geo('box', .84, .3, .014), wood, dx, y, .409, u), mesh(geo('box', .2, .014, .022), GOLD(), dx, y + .09, .425, u)); }));
   parent.add(u); colliders.push(u);
   blob(parent, x, z, 3.1, 1.0, rot, .5, .107);
-  return { group:u, slots:[.66, 1.04, 1.42].flatMap(y => [-.85, 0, .85].map(sx => new THREE.Vector3(sx, y, 0))) };
+  return { group:u, extra, slots:RAYONS.flatMap(([y, av]) => [-.85, 0, .85].map(sx => new THREE.Vector3(sx, y, av))) };
 }
 
 function npc(parent, x, z, brand) {
@@ -2934,8 +2939,15 @@ function priceTag(p, brand) {
 }
 // un emplacement de 85 cm : plusieurs exemplaires côte à côte et en profondeur, alignés au bord de la planche.
 // Seul l'exemplaire du centre, au premier rang, reste un objet ; les autres sont fusionnés dans le décor.
+function etiquette(parent, slot, p, brand) {   // étiquette prix, assez grande pour être lue debout, inclinée vers le client
+  const t = mesh(geo('plane', .16, .056), priceTag(p, brand), slot.x + .3, slot.y - .018, slot.z + .235, parent); t.rotation.x = -.3;
+}
+function fond(parent, slot, id, L, brand, stock) {
+  mesh(geo('plane', .79, .265), fondMat(id, L, brand), slot.x, slot.y + .1335, slot.z - .02, parent);
+  stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), slot.x, slot.y + .136, slot.z - .0255, parent));
+}
 function stockSlot(parent, slot, p, brand, seed, stock) {
-  const sz = sizeOf(p, brand), step = sz.x + .014, n = Math.max(1, Math.min(4, Math.floor(.62 / step))), z0 = .2 - sz.z / 2, mid = Math.floor((n - 1) / 2);
+  const sz = sizeOf(p, brand), step = sz.x + .014, n = Math.max(1, Math.min(4, Math.floor(.62 / step))), z0 = slot.z + .2 - sz.z / 2, mid = Math.floor((n - 1) / 2);
   for (let r = 0; r < 1; r++) for (let c = 0; c < n; c++) {
     const g = buildProduct(p, brand);
     g.position.set(slot.x + (c - (n - 1) / 2) * step, slot.y, z0);
@@ -2943,7 +2955,8 @@ function stockSlot(parent, slot, p, brand, seed, stock) {
     if (r === 0 && c === mid) { g.userData = { kind:'product', product:p, brand }; interactables.push(g); hitBox(g, sz, n * step - .012, slot.x - g.position.x); }
     else stock.push(g);
   }
-  mesh(geo('plane', .11, .0385), priceTag(p, brand), slot.x, slot.y - .02, .2262, parent);
+  if (sz.y < .2) fond(parent, slot, p.name, [{ base:p.name.split(' · ')[0], badges:[(p.badges || [])[0] || ''] }], brand, stock);
+  etiquette(parent, slot, p, brand);
 }
 /* ---------- v2.6 : la gamme permanente Jozz Beauty en rayon ----------
    Une entrée par teinte, à partir des fiches du miroir (/essayage/catalogue.json). */
@@ -2966,24 +2979,24 @@ const rayonMat = (titre, brand) => new THREE.MeshStandardMaterial({ map:textText
 const fondMats = new Map();
 function fondMat(id, L, brand) {
   if (!fondMats.has(id)) fondMats.set(id, new THREE.MeshStandardMaterial({ roughness:.55, map:textureFrom(1024, 344, (x, w, h) => {
-    const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#fdf3ee'); gr.addColorStop(1, '#f3d6cd'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
-    x.fillStyle = brand.primary; x.textBaseline = 'middle'; x.font = '700 62px Georgia, "Times New Roman", serif'; x.fillText(L[0].base, 36, 58, w - 72);
-    x.font = '500 30px Geist, system-ui, sans-serif'; x.fillStyle = '#6d4a48'; x.fillText(L[0].badges[0], 38, 110);
-    if (L.length > 1) L.forEach((p, i) => { const R = 25, cx = w - 40 - R - (L.length - 1 - i) * 62; x.fillStyle = p.color; x.beginPath(); x.arc(cx, 116, R, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.stroke(); });
+    const gr = x.createLinearGradient(0, 0, w, h); const jz = brand.id === 'jozz', c1 = new THREE.Color(brand.primary).lerp(new THREE.Color('#ffffff'), .78); gr.addColorStop(0, jz ? '#fdf3ee' : '#fffdf9'); gr.addColorStop(1, jz ? '#f3d6cd' : '#' + c1.getHexString()); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; x.font = '700 64px Georgia, "Times New Roman", serif'; x.fillText(L[0].base, 36, 78, w - 72);
+    x.font = '500 30px Geist, system-ui, sans-serif'; x.fillStyle = '#5c4a44'; x.fillText(L[0].badges[0], 38, 132, w - 420);
+    if (L.length > 1) L.forEach((p, i) => { const R = 25, cx = w - 40 - R - (L.length - 1 - i) * 62; x.fillStyle = p.color; x.beginPath(); x.arc(cx, 136, R, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.stroke(); });
   }) }));
   return fondMats.get(id);
 }
 // un emplacement = un produit, toutes ses teintes côte à côte sur un présentoir. Les objets sont fusionnés ; seules les zones de prise restent cliquables.
 function gammeSlot(parent, slot, id, brand, stock) {
   const L = brand.gamme.filter(p => p.gid === id); if (!L.length) return;
-  const sz = sizeOf(L[0], brand), pas = sz.x + .009, ecart = .016, n = L.length, f = Math.max(1, Math.min(12, Math.floor((.76 + ecart) / (n * pas + ecart * n)))), bloc = f * pas, tot = n * bloc + (n - 1) * ecart, z = .19 - sz.z / 2;
+  const sz = sizeOf(L[0], brand), pas = sz.x + .009, ecart = .016, n = L.length, f = Math.max(1, Math.min(12, Math.floor((.76 + ecart) / (n * pas + ecart * n)))), bloc = f * pas, tot = n * bloc + (n - 1) * ecart, z = slot.z + .19 - sz.z / 2;
   const tray = mesh(geo('box', +(tot + .02).toFixed(4), .01, +(sz.z + .024).toFixed(4)), mat('#ffffff', { roughness:.25 }), slot.x, slot.y + .005, z, parent); stock.push(tray);
   L.forEach((p, i) => { const x0 = slot.x - tot / 2 + i * (bloc + ecart) + bloc / 2;
     for (let k = 0; k < f; k++) { const g = buildProduct(p, brand); g.position.set(x0 + (k - (f - 1) / 2) * pas, slot.y + .01, z); parent.add(g); stock.push(g); }
     const h = new THREE.Group(); h.position.set(x0, slot.y + .01, z); parent.add(h); h.userData = { kind:'product', product:p, brand }; interactables.push(h);
     mesh(geo('box', +(bloc + ecart).toFixed(4), +(sz.y + .03).toFixed(4), +(sz.z + .04).toFixed(4)), solidM, 0, sz.y / 2, 0, h); });
-  mesh(geo('plane', .79, .265), fondMat(id, L, brand), slot.x, slot.y + .1335, -.02, parent); mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), slot.x, slot.y + .136, -.0255, parent);
-  const tag = { name:L[0].base, price:L[0].price + (n > 1 ? ` (${n} teintes)` : '') }; mesh(geo('plane', .11, .0385), priceTag(tag, brand), slot.x, slot.y - .02, .2262, parent);
+  fond(parent, slot, id, L, brand, stock);
+  const tag = { name:L[0].base, price:L[0].price + (n > 1 ? ` (${n} teintes)` : '') }; etiquette(parent, slot, tag, brand);
 }
 function makeShop(brand) {
   const s = new THREE.Group();
@@ -3032,6 +3045,7 @@ function makeShop(brand) {
   units.forEach((u, k) => {
     const R = brand.gamme && brand.gamme.length ? RAYONS_JOZZ[k] || { titre:'Coffrets de Noël' } : null;
     if (R) mesh(geo('plane', 1.5, .234), rayonMat(R.titre, brand), 0, 2.03, -.172, u.group);
+    stock.push(...u.extra);
     u.slots.forEach((slot, j) => { const id = R && R.ids && R.ids[j]; if (id && brand.gamme.some(p => p.gid === id)) { gammeSlot(u.group, slot, id, brand, stock); return; }
       const p = (id && products.find(p => p.type === id)) || products[i % products.length]; i++; stockSlot(u.group, slot, p, brand, i, stock); });
   });
@@ -5517,7 +5531,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { pick, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

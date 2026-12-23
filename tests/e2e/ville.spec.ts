@@ -71,8 +71,11 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(miroir.getByRole("heading", { name: "Essayez les teintes sur vous" })).toBeVisible();
     await miroir.getByRole("button", { name: /Smoky prune/ }).click();
     await expect(miroir.getByRole("heading", { name: "Smoky prune" })).toBeVisible();
-    await miroir.getByRole("button", { name: "Ajouter le look au panier" }).click();
+    await miroir.getByRole("checkbox", { name: "Porter Flawless Fix" }).uncheck();
+    await expect(miroir.locator(".total")).toContainText("5 produits sur 6");
+    await miroir.getByRole("button", { name: "Ajouter la sélection au panier" }).click();
     await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Satin Silk Lipwear · Monica")))).toBe(true);
+    expect(await page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Flawless Fix")))).toBe(false);
     await miroir.getByRole("tab", { name: "Gamme" }).click();
     await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
     await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
@@ -89,6 +92,13 @@ test.describe("La ville du Groupe Novi", () => {
       return new Set(gamme.map((o) => o.userData.product.gid)).size;
     });
     expect(rayon).toBe(15);
+    // aucun produit sous 80 cm dans les étagères des quatre boutiques
+    const plusBas = await page.evaluate(() => {
+      type Objet = { position: { y: number }; parent: { position: { y: number }; children: unknown[] } };
+      const { shelves } = (window as unknown as { __game: { shelves: Objet[] } }).__game;
+      return Math.min(...shelves.filter((o) => o.parent.position.y === 0 && o.parent.children.length > 30).map((o) => o.position.y));
+    });
+    expect(plusBas).toBeGreaterThan(0.8);
     await page.locator("#insShades").getByRole("button", { name: "Soulmate" }).click();
     await expect(page.locator("#insName")).toHaveText("Velvet Divine Lipstick · Soulmate");
     await page.locator("#insActions").getByRole("button", { name: "Essayer sur moi" }).click();
