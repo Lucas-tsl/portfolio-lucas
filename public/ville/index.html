@@ -7,7 +7,20 @@
      En local (npm start) et sur Render, la page parle au serveur qui la sert. -->
 <meta name="novi-ws" content="wss://ville-novi.onrender.com/ws">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Ville Groupe Novi — prototype 3D</title>
+<title>La ville du Groupe Novi : quatre boutiques à visiter en 3D</title>
+<meta name="description" content="Visitez en 3D les boutiques des Senteurs Gourmandes, de Physiomins, de Jozz Beauty et de Pur Eden : prenez leurs produits en main, dans le navigateur.">
+<link rel="canonical" href="https://lucas-troteseil.fr/ville">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://lucas-troteseil.fr/ville">
+<meta property="og:title" content="La ville du Groupe Novi : quatre boutiques à visiter en 3D">
+<meta property="og:description" content="Parfums, nutrition, maquillage et soins : prenez les produits en main dans une petite ville en 3D, sans rien installer.">
+<meta property="og:image" content="https://lucas-troteseil.fr/images/projects/ville-groupe-novi/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La place de la ville en 3D, avec sa fontaine et ses boutiques">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","@id":"https://lucas-troteseil.fr/ville#jeu","name":"La ville du Groupe Novi","url":"https://lucas-troteseil.fr/ville","description":"Jeu 3D dans le navigateur : on visite quatre boutiques, on prend leurs produits en main et on croise les autres visiteurs.","image":"https://lucas-troteseil.fr/images/projects/ville-groupe-novi/partage.jpg","inLanguage":"fr-FR","applicationCategory":"GameApplication","operatingSystem":"Navigateur web","gamePlatform":"Navigateur web","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","@id":"https://lucas-troteseil.fr/#person","name":"Lucas Troteseil","url":"https://lucas-troteseil.fr"},"about":[{"@type":"Brand","name":"Les Senteurs Gourmandes","url":"https://lessenteursgourmandes.fr"},{"@type":"Brand","name":"Physiomins","url":"https://www.physiomins.com"},{"@type":"Brand","name":"Jozz Beauty","url":"https://jozzbeauty.com"},{"@type":"Brand","name":"Pur Eden","url":"https://pureden.fr"}]}</script>
 <meta name="claude:search" content="Prototype de jeu 3D jouable dans le navigateur : une petite ville avec une fontaine et quatre boutiques de marques de cosmétiques, parfums et nutrition. On se déplace à la première personne au clavier (ZQSD ou WASD) et à la souris, on entre dans les magasins et on prend des produits sur les étagères. Chaque produit s'inspecte en 3D, en verre réaliste, avec ses notes, conseils, composition et recyclage. Mains en vue subjective : on ouvre les bouchons, on vaporise le parfum, on verse les huiles et on ouvre les coffrets. Quiz parfum, jour/nuit, Noël, mini-carte. Style pastel, façon visite virtuelle de magasin.">
 
 <link rel="preload" href="vendor/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,6 +45,7 @@
   .btn:hover { background:#000; }
   .note { font-size:12px !important; margin-top:12px !important; }
 
+  #loupe { position:fixed; left:50%; bottom:74px; transform:translateX(-50%); font:600 12px system-ui, sans-serif; color:#fff; background:rgba(20,18,16,.5); padding:3px 8px; border-radius:999px; z-index:5; pointer-events:none; }
   #crosshair { position:fixed; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px rgba(0,0,0,.35); z-index:5; pointer-events:none; transition:transform .12s; }
   #crosshair.active { transform:scale(2.2); background:#ffd76a; }
   #prompt { position:fixed; left:50%; top:calc(50% + 34px); transform:translateX(-50%); background:rgba(20,18,16,.78); color:#fff; padding:7px 13px; border-radius:10px; font-size:14px; z-index:5; pointer-events:none; white-space:nowrap; }
@@ -333,7 +347,8 @@
   #tMap { position:absolute; right:calc(env(safe-area-inset-right) + 14px); top:calc(env(safe-area-inset-top) + 124px); width:44px; height:44px; }
   #tPause { position:absolute; left:calc(env(safe-area-inset-left) + 14px); top:calc(env(safe-area-inset-top) + 12px); width:44px; height:44px; }
   #tMic.on { background:#d63a3a; box-shadow:0 0 0 3px rgba(255,255,255,.6), 0 0 20px rgba(214,58,58,.7); }
-  #tRun.on { background:rgba(242,140,40,.85); }
+  #tRun.on, #tZoom.on { background:rgba(242,140,40,.85); }
+  #tZoom { right:calc(env(safe-area-inset-right) + 150px); bottom:calc(env(safe-area-inset-bottom) + 132px); }
   #tMic.talk { animation:talkPulse .5s infinite alternate; }
   @keyframes talkPulse { to { box-shadow:0 0 0 6px rgba(76,217,100,.55), 0 0 22px #4cd964; } }
   #rotate { position:fixed; inset:0; z-index:40; display:none; place-items:center; text-align:center; background:#0d1220; color:#fff; padding:30px; font:600 17px system-ui, sans-serif; }
@@ -396,6 +411,14 @@
   }
   .srow select { width:100%; font-size:13px; padding:6px; border-radius:8px; border:1px solid #cfc5b6; background:#fff; }
   #insActions { position:absolute; left:50%; bottom:74px; transform:translateX(-50%); display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:min(94vw,640px); }
+  #insZoom { position:absolute; left:calc((100% - min(410px, 36vw) - 28px) / 2); bottom:88px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:999px; background:rgba(20,18,16,.55); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px); color:#fff; font:600 13px system-ui, sans-serif; white-space:nowrap; }
+  #insZoom button { appearance:none; border:0; min-width:34px; height:34px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; font:600 18px/1 system-ui, sans-serif; cursor:pointer; } #insZoom button:hover { background:rgba(255,255,255,.26); }
+  #insZoom #zoomL { font-size:13px; padding:0 14px; } #insZoom kbd { background:rgba(255,255,255,.18); border:0; color:inherit; margin-left:4px; }
+  #insPhoto, #insHint { transition:opacity .25s; } #inspect.pres #insPhoto, #inspect.pres #insHint { opacity:0; pointer-events:none; }
+  #insZoom input { width:min(180px, 20vw); accent-color:#fff; } #insZoom output { min-width:36px; font-variant-numeric:tabular-nums; }
+  @media (max-width:900px) { #insZoom kbd { display:none; } #insZoom { left:50%; bottom:calc(48vh + 78px); } #insZoom input { width:26vw; } }
+  @media (orientation:landscape) and (max-height:520px) { #insZoom { left:calc((100% - min(52vw, 420px) - 10px) / 2); bottom:66px; } #insZoom input { width:12vw; } }
+  body.touch #insZoom kbd { display:none; }
   .abtn { appearance:none; border:0; background:rgba(251,248,243,.95); color:var(--ink); font:600 14px system-ui, sans-serif; padding:11px 16px; border-radius:12px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:8px; align-items:center; }
   .abtn.primary { background:var(--brand,#1d1b19); color:#fff; }
   .abtn:disabled { opacity:.45; cursor:default; }
@@ -544,7 +567,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.10 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.12 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -560,7 +583,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.10</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.12</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -629,7 +652,9 @@
           <li><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
           <li><b>v2.8 · Le grand réassort</b><span>Plus de 220 produits des quatre marques entrent en boutique : parfums, brumes, sérums, compléments, cures, palettes, trousses et sacs. Ils sont présentés sur de nouveaux meubles : îlot central, colonne à quatre faces, mur de niches, table ronde et étal de caisses. Côté miroir, le bronzer est mieux fondu et douze looks s’ajoutent.</span></li>
           <li><b>v2.9 · Des gestes plus humains</b><span>Une vraie main attrape les produits. Les passants marchent, s’arrêtent, discutent et sourient. Les paquets se déballent, le parfum part dans le sens du flacon. Boutiques aménagées : arrière-caisse, spots, colonnes et un coin par marque. La fiche compare les produits et les contenances, et le miroir propose 36 looks par occasion, en version Light, Complet ou Full face.</span></li>
-          <li class="now"><b>v2.10 · À la bonne taille</b><span>Les parfums existent en 15, 30 et 100 ml, modélisés d’après les vrais flacons, avec leur pulvérisateur et un tuyau relié à la pompe. Le miroir propose un filtre de confort, à activer ou non : peau lissée, traits reposés, éclat et cinq lumières.</span></li>
+          <li><b>v2.10 · À la bonne taille</b><span>Les parfums existent en 15, 30 et 100 ml, modélisés d’après les vrais flacons, avec leur pulvérisateur et un tuyau relié à la pompe. Le miroir propose un filtre de confort, à activer ou non : peau lissée, traits reposés, éclat et cinq lumières.</span></li>
+          <li><b>v2.11 · Plus vrai que le paquet</b><span>Trousses, vanity et cabas refaits d’après les photos : fermeture éclair, coutures, plis et tissus. Les snacks, repas et boissons sortent de leur paquet et sont servis à côté : bol de chips, planche, verre, tasse.</span></li>
+          <li class="now"><b>v2.12 · Regarder de près</b><span>Clic droit, molette ou touche F : on se penche vers le rayon. En fiche, un zoom va jusqu’au détail visé et la touche L met l’étiquette de face. Les rayons montent de 10 à 14 cm. Les coffrets ont leur vraie boîte, leur calage et leurs vrais produits, les cures aussi. Crèmes, teintes, gélules, sirops et poudres se montrent à côté du produit.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -652,7 +677,7 @@
         <p>Merci aux visiteurs qui testent la ville et signalent les bugs !</p>
       </section>
     </div>
-    <footer class="cxFoot"><a class="btn" href="https://lucas-troteseil.fr/projects/ville-groupe-novi" target="_blank" rel="noopener">Le projet sur mon portfolio ↗</a><span>Échap pour fermer</span></footer>
+    <footer class="cxFoot"><a class="btn" href="https://lucas-troteseil.fr/projects/ville-groupe-novi" target="_blank" rel="noopener">Le projet sur mon portfolio ↗</a><a class="btn" href="https://lucas-troteseil.fr/projects/ville-groupe-novi/boutiques" target="_blank" rel="noopener">Tous les produits en liste ↗</a><span>Échap pour fermer</span></footer>
   </div>
 </div>
 <div id="pause" class="overlay hidden gameMenu">
@@ -664,7 +689,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.10</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.12</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -674,10 +699,11 @@
 </div>
 
 <div id="crosshair"></div>
+<div id="loupe" class="hidden" aria-hidden="true"></div>
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
-<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.10</div>
+<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Clic droit, molette ou F : regarder de près · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
+<div id="badge" class="hidden">Prototype v2.12</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -704,6 +730,7 @@
   <button id="tPause" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
   <button id="tMap" aria-label="Plan"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></button>
   <button id="tRun" class="tSmall" aria-label="Courir"><svg viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="1.8"/><path d="M6 20l3.5-5 3 2 1-6-4 1.5L8 15 M13 11l2.5 3 3.5.5 M11 8.5l3-1.5 2 4"/></svg></button>
+  <button id="tZoom" class="tSmall" aria-label="Regarder de près"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
   <button id="tView" class="tSmall" aria-label="Changer de vue"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <button id="tChat" class="tSmall" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
   <button id="tMic" class="tSmall" aria-label="Micro"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
@@ -712,7 +739,7 @@
 <div id="rotate"><div><div class="ph"></div>Tournez votre téléphone<br><small style="font-weight:400;opacity:.8">La ville se visite en mode paysage.</small></div></div>
 
 <div id="inspect" class="hidden">
-  <div id="insHint">Glisser : tourner · Molette : zoomer · <kbd>O</kbd> ouvrir · <kbd>Espace</kbd> tester</div>
+  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir · <kbd>Espace</kbd> tester</div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="insThumbs"></div>
@@ -735,6 +762,9 @@
     <a id="insBuy" class="buyBtn ghostBuy" href="#" target="_blank" rel="noopener">Acheter directement sur le site ↗</a>
     <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche complète ↗</a></div>
   </section>
+  <div id="insZoom" role="group" aria-label="Zoom">
+    <button id="zoomM" type="button" aria-label="Reculer">−</button><input id="zoomR" type="range" min="0" max="100" value="0" step="1" aria-label="Approcher le produit"><button id="zoomP" type="button" aria-label="Approcher">+</button><output id="zoomV">1,0×</output>
+    <button id="zoomL" type="button">Lire l’étiquette <kbd>L</kbd></button></div>
   <div id="insActions"></div>
   <button id="insClose" aria-label="Reposer le produit">✕&nbsp; Reposer <kbd>Échap</kbd></button>
 </div>
@@ -745,6 +775,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerMain } from './js/main-joueur.js';
 import { creerContenus } from './js/contenus.js';
+import { creerCoffrets } from './js/coffrets.js';
+import { creerSoins } from './js/soins.js';
+import { creerPresentation, grainCarton, studio } from './js/presentation.js';
+import { creerLoupe } from './js/loupe.js';
+import { creerMaroquinerie } from './js/maroquinerie.js';
+import { creerGourmandises } from './js/gourmandises.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
@@ -1344,7 +1380,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [GAMMES, SITES, CONSEILS] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+const [GAMMES, SITES, CONSEILS, COFFRETS] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -1356,16 +1392,17 @@ function atlasPart(w, h, draw) {
   const o = { m:A.m, u0:(A.x + .7) / 2048, u1:(A.x + w - .7) / 2048, v0:1 - (A.y + h - .7) / 2048, v1:1 - (A.y + .7) / 2048 }; A.x += w + 2; A.r = Math.max(A.r, h); return o;
 }
 function uvPart(G, o) { const U = G.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, o.u0 + (o.u1 - o.u0) * U.getX(i), o.v0 + (o.v1 - o.v0) * U.getY(i)); G.type = 'BufferGeometry'; return G; }
-const imprimes = new Map();
+const imprimes = new Map(); let GRAIN = null;
 function imprime(p, w, h, hq, vu = 1) {   // dessin de l'étiquette : fin quand on tient le produit, dans la planche commune en rayon
-  const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}`; if (imprimes.has(k)) return imprimes.get(k);
-  const W = hq ? 640 : w > h ? 176 : 128, H = Math.min(hq ? 900 : 230, W * h / w), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
-  const o = hq ? { m:new THREE.MeshStandardMaterial({ map:textureFrom(W, Math.round(H), d), roughness:.5, envMapIntensity:.4 }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
+  const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}${p.trou ? '|t' : ''}`; if (imprimes.has(k)) return imprimes.get(k);
+  const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
+  const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
 }
 const face = (g, p, hq, w, h, x, y, z) => { const o = imprime(p, w, h, hq); return mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m, x, y, z, g); };
 const tour = (g, p, hq, r, y0, y1, half) => { const o = imprime(p, r * half * 2, y1 - y0, hq, Math.min(1, .98 / half)); return mesh(uvPart(new THREE.CylinderGeometry(r, r, y1 - y0, hq ? 40 : 12, 1, true, -half, half * 2), o), o.m, 0, (y0 + y1) / 2, 0, g); };
 const petales = (x, W, H, cols, n, seed = 1) => { for (let i = 0; i < n; i++) { const r = k => { const v = Math.sin((i + 1) * 12.9898 * (k + 1) + seed * 7.1) * 43758.5453; return v - Math.floor(v); }; x.save(); x.translate(r(0) * W, r(1) * H); x.rotate(r(2) * 6.3); x.fillStyle = cols[i % cols.length]; const s = (.10 + r(3) * .14) * Math.max(W, H * .6); for (let k = 0; k < 4; k++) { x.rotate(1.1); x.beginPath(); x.ellipse(s * .55, 0, s * .5, s * .17, 0, 0, 7); x.fill(); } x.restore(); } };
 function dessinEtiquette(x, W, H, p, vu = 1) {
+  if (cofs().dessiner(x, W, H, p, p.trou)) return; if (p.forme === 'cure') { cofs().dessinCure(x, W, H, p); return; }
   const u = Math.min(W * vu, H * 1.6) / 100, c = p.color, c2 = p.c2 || c, fond = f => { x.fillStyle = f; x.fillRect(0, 0, W, H); }, clair = h => { const k = new THREE.Color(h), l = k.r * .3 + k.g * .6 + k.b * .1; return l > .42; };
   const ecrire = (t, y, taille, coul, police = SANS, poids = 600, max = .88, n = 3) => { x.fillStyle = coul; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${poids} ${taille * u}px ${police}`; const L = n === 1 ? [t] : wrapText(x, t, W * max * vu).slice(0, n); L.forEach((l, i) => x.fillText(l, W / 2, y * H + (i - (L.length - 1) / 2) * taille * u * 1.12, W * vu * Math.max(max, .8))); return L.length; };
   if (p.marque === 'senteurs') {
@@ -1425,17 +1462,38 @@ function peauTube(g, p, hq, rx, h, y) {
 function aCote(g, p, w, h) {   // sachet ou pochon : le contenu se pose à côté
   const L = contenus().contenu(p, BRANDS.find(b => b.id === p.marque), 'fin'); if (!L.length) return; const sac = new THREE.Group(); [...g.children].forEach(o => sac.add(o)); const int = new THREE.Group(); g.add(sac, int); int.visible = false; let x = 0;
   const pos = L.map(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x, q = { o, dep:new THREE.Vector3(0, h * .3, 0), fin:new THREE.Vector3(x + l / 2 - (b.min.x + b.max.x) / 2, -b.min.y, .01), k0:.3 }; x += l + .012; int.add(o); o.position.copy(q.dep); o.scale.setScalar(.3); return q; }), tot = x - .012;
-  g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) };
+  g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.65 / Math.max(w + tot + .03, h)) }; devant(g.userData.parts, p);
 }
-let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ mesh, geo, mat, prof, coussin, buildProduct, trouver, GOLD, darker, inkLines, fresnelMat, textureFrom });
-function emballer(g, p, w, h, d, cote) {   // produit en main : boîte ouvrable, avec son contenu
+let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), coffrets:cofs(), mesh, geo, mat, prof, coussin, inkLines, fresnelMat, textureFrom, darker });
+let SOINS = null; const soins = () => SOINS ||= creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS });
+let COFS = null; function cofs() {   // coffrets et cures (js/coffrets.js), habillage et contenu relevés sur les sites
+  if (!COFS) COFS = creerCoffrets({ donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SERIF, SANS });
+  return COFS;
+}
+function coffret(g, p, hq) {
+  const C = cofs(), s = C.infos(p), brand = BRANDS.find(b => b.id === p.marque), feuille = (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0);
+  if (!['boite', 'cube', 'cracker'].includes(s.forme)) { const v = C.volume(g, p, brand, hq, feuille); if (hq) aCote(g, p, v.w, v.h); return; }
+  const { w, h, d } = C.plan(p, brand), cote = C.coteMat(s, hq), r = s.ruban && C.ruban(s.ruban, s.coulRuban, w, d);
+  if (hq) { emballer(g, p, w, h, d, cote, { vitre:!!(s.fenetre || s.rond), ruban:r }); return; }
+  mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (r) { r.position.y = h; g.add(r); }
+}
+function devant(P, p) {   // aliments : le plat passe devant, agrandi, et le paquet reste juste derrière
+  if (!['barre', 'sachet', 'boiteG'].includes(p.forme)) return; const K = 1.45, plat = P.pos[0], b = new THREE.Box3().setFromObject(plat.o), k0 = plat.o.scale.x, l = (b.max.x - b.min.x) / k0 * K, x0 = P.w * .62 - .03;
+  plat.k1 = K; plat.fin.set(x0 - P.w / 2 + l / 2 - (b.min.x + b.max.x) / 2 / k0 * K, 0, P.d / 2 + .045); if (P.pos[1]) { P.pos[1].k1 = 1.15; P.pos[1].fin.set(-P.w * .30, 0, P.d / 2 + .085); }
+  P.tot = Math.max(.02, x0 + l - P.w - .03); P.zoom = Math.min(1.25, Math.max(P.w, P.h) * 1.5 / Math.max(P.w + P.tot + .01, P.h * 1.05));
+}
+function calageDevant(P) {   // le calage garni passe devant sa boîte, restée ouverte juste derrière
+  const q = P.pos[0], b = new THREE.Box3().setFromObject(q.o), l = b.max.x - b.min.x, x0 = -P.w * .20; q.o.position.copy(q.dep); q.fin.set(x0 + l / 2 - P.w / 2 - .03, 0, P.d / 2 + .055); q.incl = -.14; P.tot = x0 + l - P.w / 2 - .03; P.zoom = Math.min(1.25, Math.max(P.w, P.h) * 1.42 / Math.max(P.w / 2 + x0 + l, P.h * 1.12));
+}
+function emballer(g, p, w, h, d, cote, { vitre, ruban } = {}) {   // produit en main : boîte ouvrable, avec son contenu
   const brand = BRANDS.find(b => b.id === p.marque), L = contenus().contenu(p, brand, 'fin'); if (!L.length) return false;
-  const q = new THREE.Group(), f1 = face(q, p, true, w - .001, h - .001, 0, h / 2, d / 2 + .0004), f2 = face(q, p, true, w - .001, h - .001, 0, h / 2, -d / 2 - .0004); f2.rotation.y = Math.PI;
-  const B = contenus().boite(w, h, d, cote, f1, f2), int = new THREE.Group(); g.add(B.g, int); int.visible = false;
+  const q = new THREE.Group(), f1 = face(q, vitre ? { ...p, trou:true } : p, true, w - .001, h - .001, 0, h / 2, d / 2 + .0004), f2 = face(q, p, true, w - .001, h - .001, 0, h / 2, -d / 2 - .0004); f2.rotation.y = Math.PI;
+  if (vitre && !f1.material.alphaTest) Object.assign(f1.material, { alphaTest:.5, side:THREE.DoubleSide });
+  const B = contenus().boite(w, h, d, cote, f1, f2, vitre), int = new THREE.Group(); g.add(B.g, int); int.visible = !!vitre; if (ruban) { ruban.position.set(0, .001, d / 2); B.couvercle.add(ruban); }
   const T = L.map(o => new THREE.Box3().setFromObject(o)), larg = T.map(b => b.max.x - b.min.x), E = .014, tot = larg.reduce((a, b) => a + b + E, -E); let x = 0;
-  const pos = L.map((o, i) => { const c = -(T[i].min.x + T[i].max.x) / 2, y = -T[i].min.y; const fin = new THREE.Vector3(x + larg[i] / 2 + c, y, 0); x += larg[i] + E; int.add(o); return { o, dep:new THREE.Vector3(c + (i - (L.length - 1) / 2) * Math.min(.02, w / L.length * .6), y, 0), fin, k0:Math.min(1, w * .85 / larg[i], h * .92 / (T[i].max.y - T[i].min.y)) }; });
+  const pos = L.map((o, i) => { const c = -(T[i].min.x + T[i].max.x) / 2, y = -T[i].min.y; const fin = new THREE.Vector3(x + larg[i] / 2 + c, y, 0); x += larg[i] + E; int.add(o); return { o, dep:new THREE.Vector3(c + (i - (L.length - 1) / 2) * Math.min(.02, w / L.length * .6), y + (o.userData.y0 || 0), 0), fin, k0:o.userData.plein ? 1 : Math.min(1, w * .85 / larg[i], h * .92 / (T[i].max.y - T[i].min.y)) }; });
   pos.forEach(q => { q.o.position.copy(q.dep); q.o.scale.setScalar(q.k0); });
-  g.userData.parts = { type:'boite', obj:int, boite:B, pos, w, h, d, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) }; return true;
+  g.userData.parts = { type:'boite', vitre, obj:int, boite:B, pos, w, h, d, tot, zoom:Math.min(1, Math.max(w, h) * 1.65 / Math.max(w + tot + .03, h)) }; if (L[0].userData.plein) calageDevant(g.userData.parts); else devant(g.userData.parts, p); return true;
 }
 function buildCatalogue(g, p, hq) {
   if (!hq && (p.forme === 'palette' || p.forme === 'poudrier')) { const q = new THREE.Group(); q.rotation.x = .42; q.position.y = .018; g.add(q); mesh(geo('box', .05, .018, .012), mat('#ffffff', { roughness:.3 }), 0, .02, -.02, g); g = q; }
@@ -1443,6 +1501,7 @@ function buildCatalogue(g, p, hq) {
   const lid = (y, o = {}) => { const cap = new THREE.Group(); cap.position.y = y; g.add(cap); g.userData.parts = { type:'cap', obj:cap, lift:.045, aside:.05, twist:false, ...o }; return cap; };
   const cyl = (r, h, m, y, q = g, r2 = r) => mesh(geo('cyl', r2, r, h, S), m, 0, y + h / 2, 0, q);
   const flacon = (r, h, m, k = 'f') => mesh(prof(`${k}${r}${h}`, 1, [[0,0],[r*.9,0],[r,r*.08],[r,h*.93],[r*.9,h*.98],[r*.55,h],[0,h]], S), m, 0, 0, 0, g);
+  if (cofs().infos(p)?.forme) { coffret(g, p, hq); return; }
   switch (p.forme) {
     case 'brume': { const r = .0195, h = .125; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, .008, .104, 2.6);
       cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(.0185, .044, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
@@ -1456,12 +1515,10 @@ function buildCatalogue(g, p, hq) {
       const [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(c, .92), { roughness:.55 });
       if (hq && emballer(g, p, w, h, d, cote)) break;
       mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (hq) face(g, p, hq, w - .001, h - .001, 0, h / 2, -d / 2 - .0004).rotation.y = Math.PI; break; }
-    case 'cure': { // deux ou trois produits de la cure sur un socle, avec un petit carton
-      mesh(geo('box', .15, .008, .07), blanc, 0, .004, 0, g); const f = (r, h, x, m) => { mesh(geo('cyl', r, r, h, S), mat('#2c1210', { roughness:.12, envMapIntensity:.9 }), x, .008 + h / 2, -.008, g); mesh(geo('cyl', r + .0004, r + .0004, h * .6, S, 1, true), mat(m, { roughness:.5 }), x, .008 + h * .42, -.008, g); mesh(geo('cyl', r * .62, r * .62, .013, S), noir, x, .014 + h, -.008, g); };
-      f(.022, .078, -.046, c); f(.018, .055, 0, c2); mesh(geo('box', .046, .062, .03), mat(c, { roughness:.5 }), .047, .039, -.008, g); const e = face(g, p, hq, .13, .042, 0, .03, .031); e.rotation.x = -.18; mesh(geo('box', .13, .042, .001), blanc, 0, .03, .0302, g).rotation.x = -.18; break; }
+    case 'cure': cofs().cure(g, p, BRANDS.find(b => b.id === p.marque), hq, (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0)); break;   // les vrais produits de la cure, sur un socle à son nom
     case 'tube': case 'tubeS': case 'tubeH': case 'tubeF': { const [r, h, cy] = { tube:[.0265, .125, .02], tubeS:[.021, .096, .017], tubeH:[.0185, .13, .02], tubeF:[.0105, .092, .02] }[p.forme], y = cy;
       const cap = lid(0, { lift:-.03, aside:.05 }); cyl(r * .9, cy, blanc, 0, cap); mesh(tubeGeo(r, h, S), mat(c, { roughness:.38, side:THREE.DoubleSide }), 0, y, 0, g); mesh(geo('box', r * 2.13, .011, .0034), mat(c, { roughness:.5 }), 0, y + h + .003, 0, g);
-      peauTube(g, p, hq, r, h, y); break; }
+      if (hq) mesh(geo('cyl', r * .30, r * .20, .011, 24), blanc, 0, y - .0055, 0, g); peauTube(g, p, hq, r, h, y); break; }
     case 'lotion': case 'pompe': case 'pompeS': case 'spray': { const petit = p.forme === 'pompeS', r = petit ? .0165 : p.forme === 'spray' ? .0185 : .0215, h = petit ? .062 : .118; flacon(r, h, p.marque === 'pureden' && p.forme === 'lotion' ? liquidMat(c, .75) : C({ roughness:.35 })); tour(g, p, hq, r + .0004, .004, h * .9, petit ? 1.5 : 1.45);
       if (p.forme === 'lotion') { const cap = lid(h - .001); cyl(r * .72, .026, blanc, 0, cap); }
       else if (p.forme === 'pompe') { cyl(r * .5, .018, blanc, h); cyl(.004, .016, blanc, h + .018); mesh(geo('box', .034, .007, .012), blanc, .007, h + .036, 0, g); }
@@ -1470,19 +1527,17 @@ function buildCatalogue(g, p, hq) {
       cyl(r * .56, .017, mat('#cfd2d6', { metalness:1, roughness:.15 }), 0, cap); const b = new THREE.Group(); b.position.y = .017; cap.add(b); mesh(prof('srb', 1, [[0,0],[.0065,0],[.0062,.012],[.004,.019],[0,.021]], S), blanc, 0, 0, 0, b); g.userData.parts.squeeze = b; if (hq) mesh(geo('cyl', .003, .002, .045, 10), fresnelMat('#ffffff', .2, .8), 0, -.0225, 0, cap); break; }
     case 'eau': { const r = .021; flacon(r, .098, fresnelMat('#ffffff', .06, .6)); cyl(r * .9, .084, liquidMat(c, .5), .008); tour(g, p, hq, r + .0004, .02, .07, 1.0); cyl(.008, .012, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .098); const cap = lid(.1, { action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .108, .008) }); mesh(geo('sph', .015, S, 10), fresnelMat('#ffffff', .15, .7), 0, .013, 0, cap); break; }
     case 'rollon': { const r = .0078; flacon(r, .078, liquidMat('#7a3410', .92)); tour(g, p, hq, r + .0003, .006, .064, 2.8); const ball = mesh(geo('sph', .0055, 14, 10), mat('#dfe2e6', { metalness:.9, roughness:.12 }), 0, .079, 0, g), cap = lid(.076, { action:'roll', actionLabel:'Faire rouler la bille', ball, aside:.03 }); cyl(.0082, .02, noir, 0, cap); break; }
-    case 'sachet': { mesh(coussin(.13, .165, .05, .5, S + 6), mat('#efe9de', { roughness:.5 }), 0, 0, 0, g); face(g, p, hq, .1, .126, 0, .082, .0258); mesh(geo('box', .118, .012, .003), mat(c, { roughness:.5 }), 0, .166, 0, g); if (hq) aCote(g, p, .13, .172); break; }
-    case 'pochon': { const lin = mat(c, { roughness:.95 }); mesh(coussin(.13, .125, .06, .62, S + 8), lin, 0, 0, 0, g); mesh(geo('cyl', .046, .03, .03, S, 1, true), mat(c, { roughness:.95, side:THREE.DoubleSide }), 0, .135, 0, g); mesh(new THREE.TorusGeometry(.031, .0028, 6, 18), mat(c2, { roughness:.8 }), 0, .121, 0, g).rotation.x = Math.PI / 2;
-      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => petales(x, w, h, [c2], 15, 4)); mesh(geo('plane', .088, .088), m, 0, .064, .0312, g); if (hq) aCote(g, p, .13, .15); break; }
-    case 'brosse': mesh(coussin(.062, .125, .03, .85, S + 6), mat(c, { roughness:.6 }), 0, 0, 0, g); mesh(coussin(.05, .108, .02, .85, S), mat('#f3ead6', { roughness:1 }), 0, .008, .014, g); mesh(new THREE.TorusGeometry(.036, .006, 6, 18, Math.PI), mat('#e8d9b8', { roughness:.9 }), 0, .062, -.012, g).rotation.set(0, Math.PI, Math.PI / 2); break;
-    case 'roller': { const b = mat(c, { roughness:.55 }); mesh(geo('cap', .010, .075, 6, 12), b, 0, .05, 0, g); [-1, 1].forEach(d => { const m = mesh(geo('cap', .0065, .05, 5, 10), b, d * .02, .115, 0, g); m.rotation.z = -d * .62; }); mesh(geo('cyl', .003, .003, .078, 8), b, 0, .137, 0, g).rotation.z = Math.PI / 2; [-.024, 0, .024].forEach(x => mesh(geo('sph', .0125, S, 10), mat('#f4f4f2', { roughness:.25 }), x, .137, 0, g)); break; }
+    case 'sachet': { const F = maroq().sachet(g, p, hq), o = imprime({ ...p, name:p.name.replace(/ allégée? en sucres| au lait/, '') }, .104, .108, hq); mesh(uvPart(F.etiquette, o), o.m, 0, 0, 0, g); if (hq) aCote(g, p, .13, .172); break; }
+    case 'pochon': { maroq().pochon(g, p, hq);
+      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => { x.translate(w * .14, h * .14); x.scale(.72, .72); petales(x, w, h, [c2], 15, 4); }); mesh(geo('plane', .080, .080), m, 0, .056, .0345, g); if (hq) aCote(g, p, .13, .15); break; }
+    case 'brosse': soins().brosse(g, p, hq); break;
+    case 'roller': soins().roller(g, p, hq); break;
     case 'gourde': cyl(.031, .165, mat(c, { roughness:.95 }), .006); cyl(.0305, .02, fresnelMat('#ffffff', .15, .7), .171, g, .021); { const cap = lid(.19, { twist:true }); cyl(.019, .026, mat('#c9ccd0', { metalness:.95, roughness:.2 }), 0, cap); } mesh(new THREE.TorusGeometry(.02, .0025, 6, 18), mat(c, { roughness:.9 }), .032, .19, 0, g); face(g, { ...p, name:'Gourde', sorte:'verre', color:'#1c1c1e' }, hq, .03, .05, 0, .09, .0315); break;
     case 'shaker': cyl(.034, .15, C({ roughness:.35 }), 0, g, .044); { const cap = lid(.15, { twist:true }); cyl(.046, .024, C({ roughness:.35 }), 0, cap); mesh(geo('sph', .036, S, 10), C({ roughness:.35 }), 0, .024, 0, cap).scale.y = .55; } face(g, p, hq, .036, .052, 0, .08, .0405).rotation.x = .064; break;
     // ---- Jozz Beauty
-    case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const [w, h, d] = { trousse:[.185, .105, .075], trousseG:[.23, .15, .085], trousseP:[.2, .095, .03], vanity:[.2, .145, .1] }[p.forme]; mesh(coussin(w, h, d, .34, S + 10), tissu(c2, c), 0, 0, 0, g);
-      mesh(new THREE.TorusGeometry(1, .012, 5, 40), or, 0, h * .8, 0, g).scale.set(w * .485, d * .45, .12); g.children[g.children.length - 1].rotation.x = Math.PI / 2; mesh(geo('box', .046, .028, .002), mat('#fbf3e2', { roughness:.5 }), w * .16, h * .46, d / 2 + .0006, g); mesh(geo('plane', .034, .0173), logoInk('#2a1a18'), w * .16, h * .46, d / 2 + .0019, g);
-      if (p.forme === 'vanity') { const a = mesh(new THREE.TorusGeometry(.042, .006, 8, 22, Math.PI), tissu(c2, c), 0, h - .002, 0, g); a.scale.y = .8; } break; }
-    case 'cabas': { mesh(geo('cyl', .19, .125, .23, S + 6, 1, true), Object.assign(tissu('paille', c), { side:THREE.DoubleSide }), 0, .115, 0, g).scale.z = .5; mesh(geo('cyl', .125, .125, .004, S + 6), tissu('paille', c), 0, .002, 0, g).scale.z = .5; [-1, 1].forEach(d => { const a = mesh(new THREE.TorusGeometry(.075, .006, 8, 26, Math.PI), mat(c2, { roughness:.6 }), 0, .215, d * .088, g); a.scale.y = 1.5; }); mesh(geo('box', .1, .062, .004), mat(c2, { roughness:.6 }), 0, .185, .092, g); break; }
-    case 'portecles': mesh(geo('box', .036, .078, .026), tissu(c2, c), 0, .039, 0, g); mesh(new THREE.TorusGeometry(.014, .0018, 6, 20), or, 0, .092, 0, g); mesh(geo('sph', .006, 10, 8), or, 0, .052, .0135, g); break;
+    case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const F = maroq().sac(g, p, hq); if (hq && contenus().contenu(p, BRANDS.find(b => b.id === p.marque)).length) aCote(g, p, F.w, F.h); break; }
+    case 'cabas': maroq().cabas(g, p, hq); break;
+    case 'portecles': maroq().porteCles(g, p, hq); break;
     case 'galet': mesh(coussin(.062, .088, .028, .8, S + 8), jSatin(), 0, 0, 0, g); mesh(geo('plane', .036, .0184), logoInk('#1a1210'), 0, .045, .0146, g); break;
     case 'cracker': { const a = .08; if (hq && emballer(g, p, a, a, a, mat(darker(c, .95), { roughness:.5 }))) break; mesh(geo('box', a, a, a), mat(darker(c, .95), { roughness:.5 }), 0, a / 2, 0, g); face(g, p, hq, a - .001, a - .001, 0, a / 2, a / 2 + .0004); [0, Math.PI / 2].forEach(r => { const b = mesh(geo('box', a + .001, .001, .012), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .0006, 0, g); b.rotation.y = r; }); mesh(new THREE.TorusGeometry(.024, .003, 6, 20), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .022, 0, g).scale.x = .55; break; }
     case 'pyramide': { const m = mesh(geo('cyl', .004, .062, .1, 4), C({ roughness:.45, metalness:.2 }), 0, .05, 0, g); m.rotation.y = Math.PI / 4; const e = face(g, p, hq, .044, .034, 0, .032, .0325); e.rotation.x = -.41; [-1, 1].forEach(d => { const b = mesh(new THREE.TorusGeometry(.013, .0035, 6, 16), mat(c2, { roughness:.4 }), d * .013, .108, 0, g); b.scale.y = .6; b.rotation.z = d * .4; }); break; }
@@ -1497,6 +1552,7 @@ function buildCatalogue(g, p, hq) {
   }
 }
 
+let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
 let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
@@ -2281,16 +2337,16 @@ for (let k = 0; k < 4; k++) { // bacs en pierre avec buis taillé et fleurs, aux
 const W = 14, D = 12, H = 5, DOOR = 3;
 let curStyle = {};
 
-const RAYONS = [[.84, .2], [1.2, .1], [1.56, 0]];   // [dessus de la planche, avancée], du bas vers le haut
+const RAYONS = [[.98, .2], [1.32, .1], [1.66, 0]];   // [dessus de la planche, avancée], du bas vers le haut
 function shelfUnit(parent, x, z, rot) {
   const u = new THREE.Group(); u.position.set(x, 0, z); u.rotation.y = rot;
   const wood = mat(curStyle.shelfWood || '#f4f1ea', { roughness:.7 }), side = mat(curStyle.shelfSide || '#d9cfc0');
   mesh(geo('box', 2.6, 2.2, .05), side, 0, 1.1, -.2, u);
-  [-1.3, 1.3].forEach(px => { mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u); mesh(geo('box', .05, .88, .2), side, px, .44, .32, u); });
-  // v2.7 : trois planches entre la taille et les yeux (84, 120 et 156 cm), en gradins ; en bas, un meuble à tiroirs au lieu de rayons hors de portée
+  [-1.3, 1.3].forEach(px => { mesh(geo('box', .05, 2.2, .45), side, px, 1.1, 0, u); mesh(geo('box', .05, 1.02, .2), side, px, .51, .32, u); });
+  // v2.7 : trois planches entre la taille et les yeux (98, 132 et 166 cm depuis la v2.12), en gradins ; en bas, un meuble à tiroirs au lieu de rayons hors de portée
   RAYONS.forEach(([y, av]) => { const pl = mesh(geo('box', 2.6, .04, +(.45 + av).toFixed(3)), wood, 0, y - .02, av / 2, u); pl.receiveShadow = true; });
-  const extra = [], socle = mesh(geo('box', 2.6, .74, .63), side, 0, .39, .09, u); socle.receiveShadow = true; mesh(geo('box', 2.6, .06, .55), mat('#3a332e', { roughness:.9 }), 0, .03, .06, u);
-  [-.865, 0, .865].forEach(dx => [.24, .57].forEach(y => { extra.push(mesh(geo('box', .84, .3, .014), wood, dx, y, .409, u), mesh(geo('box', .2, .014, .022), GOLD(), dx, y + .09, .425, u)); }));
+  const extra = [], socle = mesh(geo('box', 2.6, .88, .63), side, 0, .46, .09, u); socle.receiveShadow = true; mesh(geo('box', 2.6, .06, .55), mat('#3a332e', { roughness:.9 }), 0, .03, .06, u);
+  [-.865, 0, .865].forEach(dx => [.275, .665].forEach(y => { extra.push(mesh(geo('box', .84, .36, .014), wood, dx, y, .409, u), mesh(geo('box', .2, .014, .022), GOLD(), dx, y + .11, .425, u)); }));
   parent.add(u); colliders.push(u);
   blob(parent, x, z, 3.1, 1.0, rot, .5, .107);
   return { group:u, extra, slots:RAYONS.flatMap(([y, av]) => [-.85, 0, .85].map(sx => new THREE.Vector3(sx, y, av))) };
@@ -3111,8 +3167,9 @@ function priceTag(p, brand) {
 }
 // un emplacement de 85 cm : plusieurs exemplaires côte à côte et en profondeur, alignés au bord de la planche.
 // Seul l'exemplaire du centre, au premier rang, reste un objet ; les autres sont fusionnés dans le décor.
+const inclinaison = y => Math.max(.18, Math.min(.85, (1.65 - y) * 1.05));   // chaque étiquette regarde les yeux d'un visiteur debout, son bord haut au ras de la planche
 function etiquette(parent, slot, p, brand) {   // étiquette prix, assez grande pour être lue debout, inclinée vers le client
-  const t = mesh(geo('plane', .16, .056), priceTag(p, brand), slot.x + .3, slot.y - .018, slot.z + .235, parent); t.rotation.x = -.3;
+const a = inclinaison(slot.y), t = mesh(geo('plane', .18, .063), priceTag(p, brand), slot.x + .3, slot.y - .002 - .0315 * Math.cos(a), slot.z + .229 + .0315 * Math.sin(a), parent); t.rotation.x = -a;
 }
 function fond(parent, slot, id, L, brand, stock) {
   mesh(geo('plane', .79, .265), fondMat(id, L, brand), slot.x, slot.y + .1335, slot.z - .02, parent);
@@ -3181,8 +3238,8 @@ BRANDS.forEach(b => {
 const trouver = (brand, r) => r[0] === '*' ? brand.products[+r.slice(1)] : r.startsWith('g:') ? (brand.gamme || []).find(p => p.gid === r.slice(2)) : brand.catalogue.get(r);
 const CONSEIL = creerConseil({ conseils:CONSEILS, sites:SITES, prix:p => priceCents(p), trouver });
 const etiquettes = new Map();
-function etiquettePlane(p, brand, w = .12) {
-  const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(204, 74, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText((CONSEIL.formats(brand, p).length > 1 ? 'dès ' : '') + prix, W - 8, H - 3); })); }
+function etiquettePlane(p, brand, w = .15) {
+  const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(306, 111, (x, W0, H0) => { const W = 204, H = 74; x.scale(W0 / W, H0 / H); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText((CONSEIL.formats(brand, p).length > 1 ? 'dès ' : '') + prix, W - 8, H - 3); })); }
   const o = etiquettes.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, w * 74 / 204), o), o.m);
 }
 const panneaux = new Map();
@@ -3195,7 +3252,7 @@ function panneau(brand, titre, sous, w, h) {   // panneau imprimé (fond de rayo
 const demos = new Map();
 function demoDe(p, brand) {
   if (p.type !== 'cat' || !['barre', 'etui', 'etuiV', 'boiteG', 'sachet', 'coffret', 'coffretG', 'cracker', 'pochon'].includes(p.forme)) return null;
-  if (!demos.has(p.ref)) { const max = p.forme.startsWith('coffret') || p.forme === 'cracker' ? 2 : p.forme === 'pochon' ? 4 : 1, L = contenus().contenu(p, brand).slice(0, max), x = []; let w = 0; L.forEach(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x; x.push(w + l / 2 - (b.min.x + b.max.x) / 2); w += l + .006; }); w -= .006; demos.set(p.ref, L.length ? { w, x:x.map(v => v - w / 2), g:() => contenus().contenu(p, brand).slice(0, max) } : null); }
+  if (!demos.has(p.ref)) { const max = p.forme.startsWith('coffret') || p.forme === 'cracker' ? 2 : p.forme === 'pochon' ? 4 : 1, L = contenus().contenu(p, brand).slice(0, max), x = []; let w = 0; L.forEach(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x; x.push(w + l / 2 - (b.min.x + b.max.x) / 2); w += l + .006; }); w -= .006; demos.set(p.ref, L.length ? { w, d:Math.min(.13, Math.max(.066, ...L.map(o => { const b = new THREE.Box3().setFromObject(o); return b.max.z - b.min.z; }))), dz:L.map(o => { const b = new THREE.Box3().setFromObject(o); return -(b.max.z + b.min.z) / 2; }), x:x.map(v => v - w / 2), g:() => contenus().contenu(p, brand).slice(0, max) } : null); }
   return demos.get(p.ref);
 }
 // remplit un emplacement avec plusieurs produits : exemplaires côte à côte, étiquette sous chacun, zone de prise par produit.
@@ -3211,47 +3268,48 @@ function garnir(s, spot, refs, brand, stock, theme) {
     stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), 0, .136, -.2505, h)); }
   let x = -larg() / 2; const recul = spot.bord ? .025 : .05;
   L.forEach(({ p, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
-    if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - .03); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, .066), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
+    if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - demo.d / 2 + .004); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, +(demo.d + .004).toFixed(3)), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.z += demo.dz[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
     const tailles = p.forme === 'parfum' || p.type === 'lsg' ? CONSEIL.formats(brand, p).map(f => f.ml).reverse() : [];
     for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[k % tailles.length] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
     const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
-    const e = etiquettePlane(p, brand, Math.min(.12, w + E - .004)); e.position.set(cx, spot.bord ? -.02 : .018, spot.bord ? .012 : -.018); e.rotation.x = spot.bord ? -.3 : -.55; h.add(e); stock.push(e); });
+    const lw = Math.min(.15, w + E - .004), a = inclinaison(spot.y), lh = lw * 74 / 204, e = etiquettePlane(p, brand, lw); if (spot.bord) { e.position.set(cx, -.002 - lh / 2 * Math.cos(a), .009 + lh / 2 * Math.sin(a)); e.rotation.x = -a; } else { e.position.set(cx, .016, -.018); e.rotation.x = -.95; }
+    h.add(e); stock.push(e); });
 }
 /* ---------- Présentoirs ---------- */
 const bois = () => mat(curStyle.shelfWood || '#f4f1ea', { roughness:.6 }), flanc = () => mat(curStyle.shelfSide || '#d9cfc0', { roughness:.65 });
 function enseigne(g, titre, brand, w, y, double = true) { const m = rayonMat(titre, brand), h = w * .156; mesh(geo('plane', w, h), m, 0, y, .008, g); if (double) mesh(geo('plane', w, h), m, 0, y, -.008, g).rotation.y = Math.PI; mesh(geo('box', w + .02, h + .02, .012), mat(darker(brand.primary, .8), { roughness:.5 }), 0, y, 0, g); }
 function ilot(s, x, z, brand, [titre, ...L], stock) {   // table centrale à deux gradins, accessible des quatre côtés
-  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', 1.7, .72, 1), flanc(), 0, .44, 0, g); c.castShadow = true; colliders.push(c);
-  mesh(geo('box', 1.6, .1, .9), mat('#3a332e'), 0, .09, 0, g); mesh(geo('box', 1.78, .03, 1.08), bois(), 0, .805, 0, g); mesh(geo('box', 1.2, .24, .42), flanc(), 0, .94, 0, g); mesh(geo('box', 1.26, .024, .48), bois(), 0, 1.072, 0, g);
-  [-.4, .4].forEach(d => mesh(geo('cyl', .008, .008, .42, 8), jGold(), d, 1.28, 0, g)); enseigne(g, titre, brand, 1, 1.52); blob(s, x, z, 2.2, 1.5, 0, .45, .107);
-  [[.82, .5, 0, 1.6], [1.084, .21, 0, 1.16], [.82, -.5, Math.PI, 1.6], [1.084, -.21, Math.PI, 1.16]].forEach(([y, dz, ry, w], i) => L[i] && garnir(s, { x, y, z:z + dz, ry, w }, L[i], brand, stock, titre));
+  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', 1.7, .86, 1), flanc(), 0, .51, 0, g); c.castShadow = true; colliders.push(c);
+  mesh(geo('box', 1.6, .1, .9), mat('#3a332e'), 0, .09, 0, g); mesh(geo('box', 1.78, .03, 1.08), bois(), 0, .945, 0, g); mesh(geo('box', 1.2, .24, .42), flanc(), 0, 1.08, 0, g); mesh(geo('box', 1.26, .024, .48), bois(), 0, 1.212, 0, g);
+  [-.4, .4].forEach(d => mesh(geo('cyl', .008, .008, .42, 8), jGold(), d, 1.42, 0, g)); enseigne(g, titre, brand, 1, 1.66); blob(s, x, z, 2.2, 1.5, 0, .45, .107);
+  [[.96, .5, 0, 1.6], [1.224, .21, 0, 1.16], [.96, -.5, Math.PI, 1.6], [1.224, -.21, Math.PI, 1.16]].forEach(([y, dz, ry, w], i) => L[i] && garnir(s, { x, y, z:z + dz, ry, w }, L[i], brand, stock, titre));
 }
 function colonne(s, x, z, brand, [titre, ...L], stock) {   // colonne à quatre faces et trois étages
   const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', .5, 1.76, .5), solidM, 0, .88, 0, g); colliders.push(c);
-  mesh(geo('cyl', .34, .38, .1, 32), jSatin(), 0, .15, 0, g); mesh(geo('box', .42, .6, .42), flanc(), 0, .48, 0, g); mesh(geo('box', .15, 1.1, .15), flanc(), 0, 1.32, 0, g);
-  [.81, 1.16, 1.51].forEach(y => { mesh(geo('box', .54, .022, .54), bois(), 0, y, 0, g); }); mesh(geo('box', .4, .26, .4), mat(brand.primary, { roughness:.5 }), 0, 1.99, 0, g); const m = tintedLogo(brand.logoW, '#ffffff');
-  for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.rotation.y = k * Math.PI / 2; g.add(f); mesh(geo('plane', .32, .163), m, 0, 1.99, .2015, f); } blob(s, x, z, 1.1, 1.1, 0, .45, .107);
-  L.forEach((r, i) => { const a = (i % 4) * Math.PI / 2, y = [.821, 1.171, 1.521][Math.floor(i / 4)]; garnir(s, { x:x + Math.sin(a) * .27, y, z:z + Math.cos(a) * .27, ry:a, w:.46, bord:true, max:3 }, r, brand, stock, titre); });
+  mesh(geo('cyl', .34, .38, .1, 32), jSatin(), 0, .15, 0, g); mesh(geo('box', .42, .74, .42), flanc(), 0, .55, 0, g); mesh(geo('box', .15, 1.1, .15), flanc(), 0, 1.32, 0, g);
+  [.94, 1.28, 1.62].forEach(y => { mesh(geo('box', .54, .022, .54), bois(), 0, y, 0, g); }); mesh(geo('box', .4, .26, .4), mat(brand.primary, { roughness:.5 }), 0, 2.06, 0, g); const m = tintedLogo(brand.logoW, '#ffffff');
+  for (let k = 0; k < 4; k++) { const f = new THREE.Group(); f.rotation.y = k * Math.PI / 2; g.add(f); mesh(geo('plane', .32, .163), m, 0, 2.06, .2015, f); } blob(s, x, z, 1.1, 1.1, 0, .45, .107);
+  L.forEach((r, i) => { const a = (i % 4) * Math.PI / 2, y = [.951, 1.291, 1.631][Math.floor(i / 4)]; garnir(s, { x:x + Math.sin(a) * .27, y, z:z + Math.cos(a) * .27, ry:a, w:.46, bord:true, max:3 }, r, brand, stock, titre); });
 }
 function niches(s, x, z, ry, brand, [titre, ...L], stock) {   // mur de niches éclairées : neuf cases, meuble fermé dessous
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = 2.04, d = .36, fl = flanc(), b = bois(), led = mat('#fff4de', { emissive:'#ffe6bf', emissiveIntensity:1.6 }), dos = mat(brand.accent, { roughness:.8 });
-  const c = mesh(geo('box', w, .8, d), fl, 0, .4, 0, g); c.castShadow = true; colliders.push(c); mesh(geo('box', w, 1.44, .02), dos, 0, 1.53, -d / 2 + .01, g); [-1, 0, 1].forEach(k => mesh(geo('box', w / 3 - .03, .64, .012), b, k * w / 3, .45, d / 2 + .006, g));
-  [.81, 1.28, 1.75, 2.22].forEach((y, i) => { mesh(geo('box', w + .04, .024, d + .01), b, 0, y, 0, g); if (i) mesh(geo('box', w - .1, .008, .012), led, 0, y - .017, d / 2 - .03, g); }); [-1.5, -.5, .5, 1.5].forEach(k => mesh(geo('box', .024, 1.42, d), b, k * w / 3, 1.52, 0, g));
-  enseigne(g, titre, brand, 1.3, 2.4, false); blob(s, x + Math.sin(ry) * .1, z, ry ? .9 : 2.4, ry ? 2.4 : .9, 0, .4, .107);
-  L.forEach((r, i) => { const lx = (i % 3 - 1) * w / 3, lz = d / 2 - .005, y = [.822, 1.292, 1.762][Math.floor(i / 3)]; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.6, bord:true, max:4 }, r, brand, stock, titre); });
+  const c = mesh(geo('box', w, .92, d), fl, 0, .46, 0, g); c.castShadow = true; colliders.push(c); mesh(geo('box', w, 1.40, .02), dos, 0, 1.63, -d / 2 + .01, g); [-1, 0, 1].forEach(k => mesh(geo('box', w / 3 - .03, .76, .012), b, k * w / 3, .50, d / 2 + .006, g));
+  [.93, 1.38, 1.83, 2.28].forEach((y, i) => { mesh(geo('box', w + .04, .024, d + .01), b, 0, y, 0, g); if (i) mesh(geo('box', w - .1, .008, .012), led, 0, y - .017, d / 2 - .03, g); }); [-1.5, -.5, .5, 1.5].forEach(k => mesh(geo('box', .024, 1.36, d), b, k * w / 3, 1.605, 0, g));
+  enseigne(g, titre, brand, 1.3, 2.46, false); blob(s, x + Math.sin(ry) * .1, z, ry ? .9 : 2.4, ry ? 2.4 : .9, 0, .4, .107);
+  L.forEach((r, i) => { const lx = (i % 3 - 1) * w / 3, lz = d / 2 - .005, y = [.942, 1.392, 1.842][Math.floor(i / 3)]; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.6, bord:true, max:4 }, r, brand, stock, titre); });
 }
 function tableRonde(s, x, z, brand, [titre, ...L], stock) {   // guéridon à deux plateaux
   const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const c = mesh(geo('box', .8, .8, .8), solidM, 0, .4, 0, g); colliders.push(c);
-  mesh(geo('cyl', .3, .34, .04, 36), jSatin(), 0, .12, 0, g); mesh(geo('cyl', .05, .07, .68, 20), jSatin(), 0, .46, 0, g); mesh(geo('cyl', .58, .58, .03, 48), bois(), 0, .805, 0, g).castShadow = true; mesh(geo('cyl', .2, .24, .2, 32), flanc(), 0, .92, 0, g); mesh(geo('cyl', .3, .3, .022, 40), bois(), 0, 1.03, 0, g);
-  mesh(geo('cyl', .008, .008, .42, 8), jGold(), 0, 1.24, 0, g); enseigne(g, titre, brand, .62, 1.48); blob(s, x, z, 1.6, 1.6, 0, .45, .107);
-  [[.822, .53], [1.042, .27]].forEach(([y, r], k) => { const R = (L[k] || '').split(' ').filter(Boolean), nv = k ? [] : (brand.nouveautes || []); [...nv, ...R].slice(0, k ? 4 : 7).forEach((ref, i, T) => { const a = i / T.length * Math.PI * 2 + k * .5; garnir(s, { x:x + Math.sin(a) * r, y, z:z + Math.cos(a) * r, ry:a, w:k ? .2 : .32, max:k ? 1 : 2 }, ref, brand, stock, titre); }); });
+  mesh(geo('cyl', .3, .34, .04, 36), jSatin(), 0, .12, 0, g); mesh(geo('cyl', .05, .07, .82, 20), jSatin(), 0, .53, 0, g); mesh(geo('cyl', .58, .58, .03, 48), bois(), 0, .945, 0, g).castShadow = true; mesh(geo('cyl', .2, .24, .2, 32), flanc(), 0, 1.06, 0, g); mesh(geo('cyl', .3, .3, .022, 40), bois(), 0, 1.17, 0, g);
+  mesh(geo('cyl', .008, .008, .42, 8), jGold(), 0, 1.38, 0, g); enseigne(g, titre, brand, .62, 1.62); blob(s, x, z, 1.6, 1.6, 0, .45, .107);
+  [[.962, .53], [1.182, .27]].forEach(([y, r], k) => { const R = (L[k] || '').split(' ').filter(Boolean), nv = k ? [] : (brand.nouveautes || []); [...nv, ...R].slice(0, k ? 4 : 7).forEach((ref, i, T) => { const a = i / T.length * Math.PI * 2 + k * .5; garnir(s, { x:x + Math.sin(a) * r, y, z:z + Math.cos(a) * r, ry:a, w:k ? .2 : .32, max:k ? 1 : 2 }, ref, brand, stock, titre); }); });
 }
 function caisses(s, x, z, ry, brand, [titre, ...L], stock) {   // trois marches de caisses en bois, comme un étal
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = mat('#c89a62', { roughness:.8 }), w2 = mat('#c08a52', { roughness:.85 }), c = mesh(geo('box', 1.5, .78, .96), solidM, 0, .39, 0, g); colliders.push(c);
-  for (let i = 0; i < 9; i++) mesh(geo('box', 1.52, .006, .004), mat('#7d5630'), 0, .06 + i * .085, .471, g);   // lattes
-  for (let i = 0; i < 3; i++) { const y = .8 + i * .24, dz = .32 - i * .32; mesh(geo('box', 1.5, y - .02, .3), w2, 0, (y - .02) / 2, dz, g); for (let k = -1; k < 2; k++) { const q = new THREE.Group(); q.position.set(k * .5, y, dz); g.add(q); mesh(geo('box', .48, .016, .3), w, 0, -.008, 0, q); mesh(geo('box', .48, .034, .01), w, 0, .01, .148, q); [-1, 1].forEach(e => mesh(geo('box', .01, .09, .3), w, e * .236, .035, 0, q)); } }
-  [-.55, .55].forEach(d => mesh(geo('box', .03, .62, .03), w2, d, 1.55, -.42, g)); const h = new THREE.Group(); h.position.set(0, 0, -.4); g.add(h); enseigne(h, titre, brand, 1.2, 1.82); blob(s, x, z, 2, 1.5, ry, .45, .107);
-  L.forEach((r, i) => { const lx = (i % 3 - 1) * .5, k = Math.floor(i / 3), lz = .455 - k * .32; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y:.83 + k * .24, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.44, max:2 }, r, brand, stock, titre); });
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = mat('#c89a62', { roughness:.8 }), w2 = mat('#c08a52', { roughness:.85 }), c = mesh(geo('box', 1.5, .92, .96), solidM, 0, .46, 0, g); colliders.push(c);
+  for (let i = 0; i < 11; i++) mesh(geo('box', 1.52, .006, .004), mat('#7d5630'), 0, .05 + i * .085, .471, g);   // lattes
+  for (let i = 0; i < 3; i++) { const y = .94 + i * .24, dz = .32 - i * .32; mesh(geo('box', 1.5, y - .02, .3), w2, 0, (y - .02) / 2, dz, g); for (let k = -1; k < 2; k++) { const q = new THREE.Group(); q.position.set(k * .5, y, dz); g.add(q); mesh(geo('box', .48, .016, .3), w, 0, -.008, 0, q); mesh(geo('box', .48, .034, .01), w, 0, .01, .148, q); [-1, 1].forEach(e => mesh(geo('box', .01, .09, .3), w, e * .236, .035, 0, q)); } }
+  [-.55, .55].forEach(d => mesh(geo('box', .03, .62, .03), w2, d, 1.69, -.42, g)); const h = new THREE.Group(); h.position.set(0, 0, -.4); g.add(h); enseigne(h, titre, brand, 1.2, 1.96); blob(s, x, z, 2, 1.5, ry, .45, .107);
+  L.forEach((r, i) => { const lx = (i % 3 - 1) * .5, k = Math.floor(i / 3), lz = .455 - k * .32; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y:.97 + k * .24, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.44, max:2 }, r, brand, stock, titre); });
 }
 const amenager = creerDecors({ mesh, geo, mat, bAdd, garnir, gammeSlot, buildProduct, sizeOf, textureFrom, solid, blob, darker, enseigne, prof, dims:{ W, D, H } });
 function makeShop(brand) {
@@ -3300,7 +3358,7 @@ function makeShop(brand) {
   let i = 0;
   units.forEach((u, k) => {
     const [theme, liste] = (brand.rayons && brand.rayons.etageres[k]) || ['', []], R = brand.gamme && RAYONS_JOZZ[k];
-    if (theme) mesh(geo('plane', 1.5, .234), rayonMat(theme, brand), 0, 2.03, -.172, u.group);
+    if (theme) mesh(geo('plane', 1.5, .234), rayonMat(theme, brand), 0, 2.06, -.172, u.group);
     stock.push(...u.extra); const q = u.group;
     u.slots.forEach((slot, j) => { const id = R && R.ids[j], refs = liste[j];
       if (!refs && id && brand.gamme.some(p => p.gid === id)) { gammeSlot(q, slot, id, brand, stock); return; }
@@ -3885,7 +3943,7 @@ function placeCamera(sp, dt) {
   }
   if (!tp) {
     camera.position.set(player.pos.x, player.pos.y + (sp > 0 ? Math.sin(player.bob) * .035 : 0), player.pos.z);
-    camera.rotation.set(player.pitch, player.yaw, 0); return;
+    camera.rotation.set(player.pitch, player.yaw, 0); LOUPE.appliquer(dt, sp > 0, true); return;
   }
   const cp = Math.cos(player.pitch), bx = Math.sin(player.yaw) * cp, bz = Math.cos(player.yaw) * cp, by = -Math.sin(player.pitch);
   const hx = player.pos.x, hy = player.pos.y + .2, hz = player.pos.z;
@@ -3897,7 +3955,7 @@ function placeCamera(sp, dt) {
   cy = Math.max(cy, terrainH(hx + bx * d, hz + bz * d) + .35);
   if (currentZone) cy = Math.min(cy, player.pos.y + 1.1);   // sous le plafond des boutiques
   camera.position.set(hx + bx * d, cy, hz + bz * d);
-  camera.rotation.set(player.pitch, player.yaw, 0);
+  camera.rotation.set(player.pitch, player.yaw, 0); LOUPE.appliquer(dt, sp > 0, false);
 }
 function camBlocked(x, y, z) {   // seuls les obstacles assez hauts coupent la vue (pas les bancs ni les bacs à fleurs)
   const r = .15, hit = b => x > b.min.x - r && x < b.max.x + r && z > b.min.z - r && z < b.max.z + r && b.max.y > y - .25 && b.min.y < y + .25;
@@ -3912,6 +3970,7 @@ function setView(v) {
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
 const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', snow:'auto', quality:'auto', view:'fp', ptt:false, chatSounds:true, voiceVol:1 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
+const LOUPE = creerLoupe({ camera, settings, player, afficher:(k, x) => { const e = $('loupe'); e.classList.toggle('hidden', k < .06); e.textContent = '×' + x.toFixed(1).replace('.', ','); $('tZoom').classList.toggle('on', k > .1); } });
 // Anciennes versions : Noël et neige étaient des cases à cocher enregistrées, qui restaient sur Noël toute l'année
 delete settings.xmas;
 if (!['auto', 'on', 'off'].includes(settings.snow)) settings.snow = 'auto';
@@ -4140,7 +4199,7 @@ function updateSkyLife(dt) {
 renderSettings(); applySettings();
 
 function look(dx, dy, k = .0022) {
-  k *= settings.sens;
+  k *= settings.sens * LOUPE.facteur();   // plus on regarde de près, plus le geste est fin
   player.yaw -= dx * k;
   player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - dy * k * (settings.invertY ? -1 : 1)));
 }
@@ -4160,6 +4219,7 @@ function rootOf(o) { while (o && !o.userData.kind) o = o.parent; return o; }
 function pick(x = 0, y = 0) {
   ndc.set(x, y); ray.setFromCamera(ndc, camera);
   const hits = ray.intersectObjects([...interactables, ...occluders], true);
+  LOUPE.vise(hits.length ? hits[0].point : null);
   for (const h of hits) {
     const r = rootOf(h.object);
     if (r) return r;
@@ -4833,17 +4893,25 @@ document.addEventListener('visibilitychange', () => { if (AU.ctx) (document.hidd
    INSPECTION PRODUIT
    ========================================================= */
 const ins = { renderer:null, scene:new THREE.Scene(), camera:new THREE.PerspectiveCamera(35, 1, .01, 50), obj:null, rx:.25, ry:0, vy:.4, dragging:false, lx:0, ly:0, dist:4, product:null, key:'' };
-ins.scene.add(new THREE.HemisphereLight('#ffffff', '#776655', .8));
-{ const k = new THREE.DirectionalLight('#ffffff', 2.4); k.position.set(2, 3, 4); ins.scene.add(k);
-  const r = new THREE.DirectionalLight('#ffe2c6', 1.2); r.position.set(-3, 1, -2); ins.scene.add(r); }
+ins.scene.add(new THREE.HemisphereLight('#ffffff', '#776655', .35));
+{ const k = new THREE.DirectionalLight('#fff6ec', 2.0); k.position.set(2, 3, 4); ins.scene.add(k);
+  const r = new THREE.DirectionalLight('#ffe2c6', .8); r.position.set(-3, 1, -2); ins.scene.add(r); }
 
+const PRESENTOIR = creerPresentation(ins, { mat, changer:k => { const e = $('zoomR'); if (e) { e.value = Math.round(k * 100); $('inspect').classList.toggle('pres', k > .25); $('zoomV').textContent = (1 + k * 3.2).toFixed(1).replace('.', ',') + '×'; } } });
 // contenance choisie : celle demandée, sinon celle du prix affiché en rayon
 function formatDe(p, brand, ml) { const F = CONSEIL.formats(brand, p), c = priceCents(p); return F.find(f => f.ml === ml) || F.find(f => f.cents === c && f.stock) || F.find(f => f.stock) || F[0]; }
+// le bouchon retiré se pose sur le plateau, à droite du produit ; ceux qui portent une pipette ou un applicateur restent en l'air
+function rangerBouchon(g, box) {
+  const P = g.userData.parts; if (!P || P.type !== 'cap' || P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
+  const corps = new THREE.Box3(), lire = q => { if (q === P.obj) return; if (q.isMesh) corps.expandByObject(q); else q.children.forEach(lire); }; lire(g); P.pose = new THREE.Vector3(corps.max.x - o.x + (b.max.x - b.min.x) / 2 + .010, box.min.y - bas, .012);
+}
 function monterObjet(p, brand) {   // construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
   if (ins.obj) ins.scene.remove(ins.obj);
   const g = buildProduct(p, brand, true), box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); g.position.sub(c);
-  const flacon = !!p.ml || p.forme === 'mini', k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); pivot.add(g); pivot.scale.setScalar(k);
-  pivot.position.y = .12 - (flacon ? (1.05 - size.y * k) / 2 : 0); ins.obj = pivot; ins.scene.add(pivot); setupInspectExtras(g, pivot, brand);
+  const flacon = !!p.ml || p.forme === 'mini', k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); rangerBouchon(g, box); pivot.add(g); pivot.scale.setScalar(k);
+  pivot.position.y = .12 - (flacon ? (1.05 - size.y * k) / 2 : 0); ins.y0 = pivot.position.y; ins.obj = pivot; ins.scene.add(pivot); PRESENTOIR.poser(g);
+  const e = soins().echantillon(p, brand); if (e) PRESENTOIR.ajouterDemo(e, box.min.x - e.userData.w / 2 - .006, box.min.y, Math.max(0, box.max.z * .4), g);
+  setupInspectExtras(g, pivot, brand);
 }
 function openInspect(t) {
   inspecting = true;
@@ -4854,8 +4922,7 @@ function openInspect(t) {
     ins.renderer.outputColorSpace = THREE.SRGBColorSpace;
     ins.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     $('inspect').prepend(ins.renderer.domElement);
-    const insPm = new THREE.PMREMGenerator(ins.renderer);
-    ins.scene.environment = insPm.fromScene(new RoomEnvironment(ins.renderer), 0.04).texture;
+    ins.scene.environment = studio(ins.renderer); ins.renderer.shadowMap.enabled = true; ins.renderer.shadowMap.type = THREE.PCFSoftShadowMap; ins.renderer.toneMappingExposure = .75;
     bindInspectDrag(ins.renderer.domElement);
   }
   ins.renderer.setSize(innerWidth, innerHeight);
@@ -4863,6 +4930,7 @@ function openInspect(t) {
   const f0 = formatDe(p, brand); monterObjet(f0 ? { ...p, ml:f0.ml } : p, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
   renderActions();   // le bouton « Essayer sur moi » dépend du produit
+  if (['barre', 'sachet', 'boiteG', 'trousseP'].includes(p.forme) || p.ref === '13440') { const o = ins.obj; setTimeout(() => { if (inspecting && ins.obj === o && !ins.isOpen && !ins.busy) toggleOpen(true); }, 500); }   // l'aliment sort tout seul, le paquet reste à côté
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
   (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
   pickSound();
@@ -4928,16 +4996,28 @@ function closeInspect(viaKey = false) {
 const brandByName = n => BRANDS.find(b => b.name === n);
 let closedAt = 0;
 function showResume() { $('resumeHint').classList.remove('hidden'); }
-function bindInspectDrag(el) {
-  el.addEventListener('pointerdown', e => { ins.dragging = true; ins.lx = e.clientX; ins.ly = e.clientY; el.setPointerCapture(e.pointerId); });
+function bindInspectDrag(el) {   // un doigt ou la souris : tourner ; molette, pincement ou double-clic : s'approcher du point visé
+  const doigts = new Map(); let ecart = 0, k0 = 0, touche = 0;
+  el.addEventListener('pointerdown', e => { doigts.set(e.pointerId, [e.clientX, e.clientY]); ins.dragging = true; ins.lx = e.clientX; ins.ly = e.clientY; el.setPointerCapture(e.pointerId);
+    if (doigts.size === 2) { const [a, b] = [...doigts.values()]; ecart = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = PRESENTOIR.but; PRESENTOIR.viser((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+    else if (e.pointerType === 'touch') { const t = performance.now(); if (t - touche < 300) approcher(e.clientX, e.clientY); touche = t; } });
   el.addEventListener('pointermove', e => {
-    if (!ins.dragging) return;
-    const dx = e.clientX - ins.lx, dy = e.clientY - ins.ly; ins.lx = e.clientX; ins.ly = e.clientY;
+    if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (doigts.size === 2) { const [a, b] = [...doigts.values()]; PRESENTOIR.zoom(k0 + Math.log(Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(20, ecart)) * .8); return; }
+    const f = 1 - .62 * (ins.zoom || 0), dx = (e.clientX - ins.lx) * f, dy = (e.clientY - ins.ly) * f; ins.lx = e.clientX; ins.ly = e.clientY;
     ins.ry += dx * .01; ins.rx = Math.max(-1.2, Math.min(1.2, ins.rx + dy * .01)); ins.vy = dx * .6;
   });
-  el.addEventListener('pointerup', () => { ins.dragging = false; });
-  el.addEventListener('wheel', e => { ins.dist = Math.max(2.2, Math.min(7, ins.dist + e.deltaY * .003)); e.preventDefault(); }, { passive:false });
+  const fin = e => { doigts.delete(e.pointerId); if (!doigts.size) ins.dragging = false; else { const [q] = doigts.values(); ins.lx = q[0]; ins.ly = q[1]; } };
+  el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
+  el.addEventListener('wheel', e => { e.preventDefault(); const k = PRESENTOIR.but; if (e.deltaY < 0 && k < .25) PRESENTOIR.viser(e.clientX, e.clientY); PRESENTOIR.zoom(k - Math.sign(e.deltaY) * Math.min(.12, Math.abs(e.deltaY) * .0012)); }, { passive:false });
+  el.addEventListener('dblclick', e => approcher(e.clientX, e.clientY));
 }
+function approcher(x, y) { if (PRESENTOIR.but > .5) PRESENTOIR.zoom(0); else if (PRESENTOIR.viser(x, y)) PRESENTOIR.zoom(.72); }
+function lireEtiquette() {   // de face, à la bonne distance pour lire
+  if (!ins.obj || ins.busy) return; if (PRESENTOIR.but > .5) { PRESENTOIR.zoom(0); return; }
+  const c = PRESENTOIR.emprise(), p = ins.parts, b = p && p.type === 'boite' && ins.isOpen ? null : c; PRESENTOIR.etiquette(b ? new THREE.Vector3((b.min.x + b.max.x) / 2, b.min.y + (b.max.y - b.min.y) * .42, b.max.z) : new THREE.Vector3(0, (c.min.y + c.max.y) / 2, c.max.z)); const l = (c.max.x - c.min.x) * ins.obj.scale.x; PRESENTOIR.zoom(l > 1 ? .45 : .6);
+}
+$('zoomR').addEventListener('input', e => PRESENTOIR.zoom(e.target.value / 100)); $('zoomP').addEventListener('click', () => PRESENTOIR.zoom(PRESENTOIR.but + .2)); $('zoomM').addEventListener('click', () => PRESENTOIR.zoom(PRESENTOIR.but - .2)); $('zoomL').addEventListener('click', lireEtiquette);
 document.querySelectorAll('.ibtn').forEach(b => b.addEventListener('click', e => {
   e.stopPropagation();
   const k = b.dataset.k, p = ins.product;
@@ -5144,7 +5224,7 @@ let picking = false; const vMain = new THREE.Vector3();
 function updateFpHand(dt) {
   if (!fpHand) return;
   const marche = !player.seat && [...keys].some(k => /^(Key[WASD]|Arrow)/.test(k)) || joy.active;
-  fpHand.visible(started && !inspecting && !mirror && settings.view !== 'tp');
+  fpHand.visible(started && !inspecting && !mirror && settings.view !== 'tp' && (picking || LOUPE.k < .14));
   fpHand.maj(dt, { bouge:marche ? 1 : 0, court:keys.has('ShiftLeft') || keys.has('ShiftRight') || touchRun, phase:player.bob, survol:!!target && target.userData.kind === 'product', yaw:player.yaw, pitch:player.pitch });
 }
 function viderMain() { if (fpHand) while (fpHand.tenue.children.length) fpHand.tenue.remove(fpHand.tenue.children[0]); }
@@ -5157,7 +5237,7 @@ function pickUp(t) {
   if (picking) return; const { product:p, brand } = t.userData;
   const fin = () => { picking = false; viderMain(); openInspect(t); };
   if (!fpHand || settings.view === 'tp') { fin(); return; }
-  picking = true; t.getWorldPosition(vMain); vMain.y += Math.min(.06, sizeOf(p, brand).y * .5);
+  LOUPE.lacher(); picking = true; t.getWorldPosition(vMain); vMain.y += Math.min(.06, sizeOf(p, brand).y * .5);
   const but = fpHand.versCamera(vMain), pre = but.clone(); pre.x += .085; pre.y -= .03; pre.z += .12; but.x += .045; but.y -= .012; but.z += .075;
   const pris = () => { const l = dansLaMain(p, brand); fpHand.pose(l < .03 ? 'pince' : 'prise', 15); footTap(); };
   fpHand.geste([
@@ -5206,7 +5286,7 @@ function setupInspectExtras(g, pivot, brand) {
 function resetInspectExtras() {
   tweens.length = 0; fxList.length = 0;
   ins.scene.children.filter(o => o.userData.fx).forEach(o => ins.scene.remove(o));
-  ins.parts = null; ins.hold = false; ins.rz = 0;
+  ins.parts = null; ins.hold = false; ins.rz = 0; ins.oy = 0; ins.ouvre = false; PRESENTOIR.zoom(0, true);
 }
 const ACTION_LABELS = { cap:['Ouvrir le bouchon', 'Refermer le bouchon'], hinge:['Ouvrir la boîte', 'Refermer la boîte'], reveal:['Sortir le contenu', 'Tout ranger'], boite:['Déballer', 'Remballer'] };
 function renderActions() {
@@ -5259,11 +5339,11 @@ addEventListener('message', e => {
 addEventListener('keydown', e => { if (mirror) { e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); closeMirror(); } } }, true);
 function countUse(k) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
 
-function toggleOpen() {
+function toggleOpen(auto) {
   const P = ins.parts; if (!P || ins.busy) return;
   const opening = !ins.isOpen, o = P.obj, base = P.base, v = new THREE.Vector3();
-  ins.busy = true; ins.hold = true; renderActions();
-  if (opening) countUse('ouvrir');
+  ins.busy = true; ins.hold = true; ins.ouvre = opening; renderActions();
+  if (opening && auto !== true) countUse('ouvrir');
   const rx0 = ins.rx, ry0 = ins.ry, ryT = Math.round(ins.ry / (Math.PI * 2)) * Math.PI * 2;
   const steps = [[.3, k => { ins.rx = lerp(rx0, .1, k); ins.ry = lerp(ry0, ryT, k); }]];
   const grip = (dx = .15, dy = .07) => { o.getWorldPosition(v); return v.add(new THREE.Vector3(dx, dy, .06)).clone(); };
@@ -5271,15 +5351,15 @@ function toggleOpen() {
   const handBack = () => [.35, k => { rightHand.position.lerpVectors(grip(), R_REST, k); curl(rightHand, .7 - .45 * k); }];
   if (P.type === 'cap') {
     steps.push(handTo());
-    const lift = k => { o.position.y = base.y + P.lift * k; if (P.twist) o.rotation.y = k * Math.PI * 3; rightHand.position.copy(grip()); };
-    const side = k => { o.position.x = base.x + P.aside * k; o.position.y = base.y + P.lift * (1 - .3 * k); o.rotation.z = -.35 * k; rightHand.position.copy(grip()); };
+    const lift = k => { o.position.y = base.y + P.lift * k; if (P.lift < 0) ins.oy = -P.lift * k * ins.obj.scale.x; if (P.twist) o.rotation.y = k * Math.PI * 3; rightHand.position.copy(grip()); };
+    const bas = P.lift < 0, side = k => { if (P.pose) { o.position.x = lerp(base.x, P.pose.x, k); o.position.z = lerp(base.z, P.pose.z, k); o.position.y = (bas ? base.y + P.lift : lerp(base.y + P.lift, P.pose.y, k * k)) + Math.sin(k * Math.PI) * (bas ? 0 : .012); rightHand.position.copy(grip()); return; } o.position.x = base.x + P.aside * k; o.position.y = base.y + P.lift * (1 - .3 * k); o.rotation.z = -.35 * k; rightHand.position.copy(grip()); };
     if (opening) steps.push([.55, lift, sfx.pop], [.4, side]);
     else steps.push([.4, k => side(1 - k)], [.55, k => lift(1 - k), sfx.pop]);
     steps.push(handBack());
   } else if (P.type === 'boite') {   // couvercle, puis chaque objet sort et se range à côté de la boîte
-    const piv = ins.obj, s1 = P.s1 ||= piv.scale.x, dx = (P.tot + .03) / 2, sort = t => { const n = P.pos.length; P.pos.forEach((q, i) => { const u = Math.min(1, Math.max(0, t * (1 + (n - 1) * .22) - i * .22)), a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1), e = b * b * (3 - 2 * b); q.o.position.lerpVectors(q.dep, q.fin, e); q.o.position.y += P.h * 1.04 * Math.sin(a * Math.PI / 2) * (1 - e); q.o.scale.setScalar(q.k0 + (1 - q.k0) * e); q.o.position.x += (P.w / 2 + .03) * e; });
+    const piv = ins.obj, s1 = P.s1 ||= piv.scale.x, dx = (P.tot + .03) / 2, sort = t => { const n = P.pos.length; P.pos.forEach((q, i) => { const u = Math.min(1, Math.max(0, t * (1 + (n - 1) * .22) - i * .22)), a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1), e = b * b * (3 - 2 * b); q.o.position.lerpVectors(q.dep, q.fin, e); q.o.position.y += P.h * 1.04 * Math.sin(a * Math.PI / 2) * (1 - e); q.o.scale.setScalar(q.k0 + ((q.k1 || 1) - q.k0) * e); q.o.position.x += (P.w / 2 + .03) * e; if (q.incl) q.o.rotation.x = q.incl * e; });
       P.boite.g.position.x = -dx * t; o.position.x = -dx * t; piv.scale.setScalar(s1 * (1 + (P.zoom - 1) * t)); };
-    if (opening) steps.push([.45, k => P.boite.ouvrir(k), () => { o.visible = true; sfx.box(); }], [.75 + P.pos.length * .13, sort]); else steps.push([.6 + P.pos.length * .1, k => sort(1 - k), () => { o.visible = false; }], [.4, k => P.boite.ouvrir(1 - k), sfx.box]);
+    if (opening) steps.push([.45, k => P.boite.ouvrir(k), () => { o.visible = true; sfx.box(); }], [.75 + P.pos.length * .13, sort]); else steps.push([.6 + P.pos.length * .1, k => sort(1 - k), () => { o.visible = !!P.vitre; }], [.4, k => P.boite.ouvrir(1 - k), sfx.box]);
   } else if (P.type === 'hinge') {
     steps.push(handTo());
     steps.push([.6, k => { const t = opening ? k : 1 - k; o.rotation.x = -2.5 * t; if (P.content) P.content.position.y = .075 * .45 + P.rise * t; if (P.fan) P.fan(t); rightHand.position.copy(grip(.2, .05)); }, sfx.box]);
@@ -5309,10 +5389,10 @@ function doAction() {
     ], done);
   } else if (P.action === 'pour' || P.action === 'pill') {
     const n = P.action === 'pill' ? 2 : 4, shape = P.action === 'pill' ? 'pill' : 'drop';
-    const steps = [[.5, k => { ins.rz = 1.75 * k; }]];
+    const c = P.obj, dans = c.parent, haut = k => { ins.rz = 1.75 * k; ins.oy = .34 * k; }; PRESENTOIR.maj(0); PRESENTOIR.socle.attach(c); const steps = [[.5, haut]];
     for (let i = 0; i < n; i++) steps.push([.22, null, () => { dropFx(emitWorld(), P.liquid, shape); sfx.drop(); }]);
-    steps.push([.5, k => { ins.rz = 1.75 * (1 - k); }]);
-    seq(steps, done);
+    steps.push([.5, k => haut(1 - k)]);
+    seq(steps, () => { PRESENTOIR.maj(0); dans.attach(c); done(); });
   } else if (P.action === 'drop') {
     const sq = P.squeeze;
     seq([
@@ -5343,7 +5423,7 @@ function enableDragMode() {
   if (dragMode) return;
   dragMode = true;
   $('crosshair').classList.add('hidden');
-  $('help').textContent = 'ZQSD : se déplacer · Glisser la souris : regarder · Clic : interagir · Maj : courir';
+  $('help').textContent = 'ZQSD : se déplacer · Glisser la souris : regarder · Clic : interagir · Clic droit, molette ou F : regarder de près · Maj : courir';
   $('pause').classList.add('hidden');
 }
 document.addEventListener('pointerlockchange', () => {
@@ -5360,6 +5440,8 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' && !$('lightbox').classList.contains('hidden')) { $('lightbox').classList.add('hidden'); e.preventDefault(); return; }
   if (e.code === 'Escape' && inspecting) { e.preventDefault(); closeInspect(true); return; }
   if (inspecting && e.code === 'KeyO') { toggleOpen(); return; }
+  if (inspecting && e.code === 'KeyL') { lireEtiquette(); return; }
+  if (inspecting && /^(Equal|NumpadAdd|Minus|NumpadSubtract|Digit6)$/.test(e.code) && e.target.id !== 'zoomR') { PRESENTOIR.zoom(PRESENTOIR.but + (/Equal|Add/.test(e.code) ? .15 : -.15)); return; }
   if (inspecting && e.code === 'Space') { e.preventDefault(); doAction(); return; }
   if (e.code === 'Escape' && planOpen) { e.preventDefault(); closePlan(true); return; }
   if (e.code === 'Escape' && quizOpen) { e.preventDefault(); closeQuiz(true); return; }
@@ -5372,16 +5454,18 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyC' && started && !inspecting && !planOpen) { setView(settings.view === 'tp' ? 'fp' : 'tp'); return; }
   if (e.key && e.key.toLowerCase() === 'm' && started && !inspecting) { planOpen ? closePlan(true) : openPlan(); return; }
   if (e.code === 'KeyB' && started && !inspecting && !planOpen) { e.preventDefault(); openCart(); return; }
+  if (e.code === 'KeyF' && started && !inspecting && !planOpen) { if (!e.repeat) LOUPE.bascule(); return; }
   keys.add(e.code);
   if (e.code === 'KeyE' && started) interact();
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', () => keys.clear());
+addEventListener('blur', () => { keys.clear(); LOUPE.tenir(false); });
 
 let mdown = null;
 renderer.domElement.addEventListener('mousedown', e => {
   if (!started || inspecting || planOpen || quizOpen || isTouch) return;
+  if (e.button === 2) { LOUPE.tenir(true); return; } if (e.button) return;
   if (locked) { interact(); return; }
   if (dragMode) mdown = { x:e.clientX, y:e.clientY, moved:0 };
   else requestLock();
@@ -5395,7 +5479,10 @@ addEventListener('mousemove', e => {
   }
   if (dragMode) pointerNDC.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
 });
-addEventListener('mouseup', () => {
+renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+renderer.domElement.addEventListener('wheel', e => { if (!started || inspecting || planOpen || quizOpen) return; e.preventDefault(); LOUPE.molette(e.deltaY); }, { passive:false });
+addEventListener('mouseup', e => {
+  if (e.button === 2) { LOUPE.tenir(false); return; }
   if (dragMode && mdown && mdown.moved < 6) interact();
   mdown = null;
 });
@@ -5766,6 +5853,7 @@ tBtn('tAct', () => { if (target) interact(target); });
 tBtn('tMic', () => { if (net.id) toggleMic(); else toast('Micro indisponible', 'Le chat vocal demande la connexion au serveur.', 2200); });
 tBtn('tChat', () => { if (!net.id) return toast('Chat indisponible', 'Le chat demande la connexion au serveur.', 2200); $('chat').classList.add('typing', 'recent'); $('chatIn').focus(); });
 tBtn('tView', () => setView(settings.view === 'tp' ? 'fp' : 'tp'));
+tBtn('tZoom', () => LOUPE.bascule());
 tBtn('tRun', () => { touchRun = !touchRun; $('tRun').classList.toggle('on', touchRun); });
 tBtn('tMap', () => { planOpen ? closePlan(true) : openPlan(); });
 tBtn('tPause', () => openMenu());
@@ -5809,10 +5897,10 @@ function frame() {
   if (mirror) { clock.getDelta(); requestAnimationFrame(frame); return; }   // la ville se met en pause : toute la puissance va au miroir
   const dt = Math.min(clock.getDelta(), .05);
   if (inspecting) {
-    if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy += (.35 - ins.vy) * Math.min(1, dt * 2); }
+    if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy += ((PRESENTOIR.but > .15 ? 0 : .35) - ins.vy) * Math.min(1, dt * (PRESENTOIR.but > .15 ? 6 : 2)); }
     ins.obj.rotation.set(ins.rx, ins.ry, ins.rz || 0); ins.obj.updateMatrixWorld(true);
     runTweens(dt); updateFx(dt);
-    ins.camera.position.set(0, 0, ins.dist); ins.camera.lookAt(0, 0, 0);
+    PRESENTOIR.maj(dt);
     ins.renderer.render(ins.scene, ins.camera);
   } else {
     if (started && !planOpen && !quizOpen) {
@@ -5843,7 +5931,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

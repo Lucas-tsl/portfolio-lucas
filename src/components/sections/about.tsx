@@ -1,5 +1,6 @@
 "use client";
 
+import { urlMarque } from "@/data/marques-novi";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 
@@ -25,16 +26,10 @@ export function AboutSection() {
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
             Chef de projet Data&nbsp;/&nbsp;IA en alternance chez Groupe NOVI à Bordeaux, où je travaille pour des marques comme{" "}
             {(["Les Senteurs Gourmandes", "Jozz Beauty", "Physiomins", "Pur Eden"] as const).map((name, i, arr) => {
-              const urls: Record<string, string> = {
-                "Les Senteurs Gourmandes": "https://www.lessenteursgourmandes.com",
-                "Jozz Beauty":             "https://www.jozzbeauty.fr",
-                "Physiomins":              "https://www.physiomins.fr",
-                "Pur Eden":               "https://pureden.fr",
-              };
               return (
                 <span key={name}>
                   <a
-                    href={urls[name]}
+                    href={urlMarque(name)}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="underline decoration-dotted decoration-zinc-300 underline-offset-2 transition-colors hover:decoration-zinc-500 dark:decoration-zinc-600 dark:hover:decoration-zinc-400"

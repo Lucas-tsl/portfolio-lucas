@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
+import { boutiquesVille } from "./ville-produits";
 import { describe, expect, it } from "vitest";
 import { deviner, nomPropre, recuperer, texte } from "../../scripts/catalogues.mjs";
 
@@ -21,6 +22,34 @@ describe("catalogue des boutiques", () => {
     const { etageres, ...presentoirs } = m.rayons;
     const refs = [...etageres.flatMap(([, l]) => l), ...Object.values(presentoirs).flatMap((l) => (l as string[]).slice(1))].flatMap((s) => s.split(" ")).filter((r) => /^\d/.test(r));
     expect([...new Set(refs)].sort()).toEqual([...ids].sort());
+  });
+});
+
+describe("coffrets et cures", () => {
+  type Coffret = { forme?: string; fond?: string; items?: unknown[][]; cure?: string[] };
+  const coffrets: Record<string, Coffret> = JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue/coffrets.json"), "utf8"));
+  const code = readFileSync(path.join(process.cwd(), "public/ville/js/coffrets.js"), "utf8"), tous = new Map(Object.values(gamme).flatMap((m) => m.produits.map((p) => [p.id, p] as const)));
+  it("chaque coffret du catalogue a son contenu, et chaque contenu existe", () => {
+    for (const p of tous.values()) if (/^(coffret|cracker|pyramide|cure)/.test(p.forme)) expect(coffrets[p.id], p.nom).toBeDefined();
+    for (const [id, c] of Object.entries(coffrets)) {
+      expect(tous.has(id), id).toBe(true);
+      expect((c.items ?? c.cure ?? []).length, id).toBeGreaterThan(0);
+      for (const r of c.cure ?? []) expect(r.startsWith("@") || tous.has(r), `${id} : ${r}`).toBe(true);
+      for (const [type, a] of c.items ?? []) { expect(code, `${id} : ${type}`).toMatch(new RegExp(`\\n    ${type}\\(`)); if (type === "ref" || type === "parfum") expect(tous.has(a as string), `${id} : ${a}`).toBe(true); }
+    }
+  });
+});
+
+describe("page des boutiques et produits", () => {
+  it("présente les quatre marques, sans doublon, avec des liens vers leur site officiel", () => {
+    const B = boutiquesVille();
+    expect(B.map((b) => b.id).sort()).toEqual(Object.keys(gamme).sort());
+    for (const b of B) {
+      const liens = b.types.flatMap((t) => t.produits.map((p) => p.url));
+      expect(new Set(liens).size).toBe(liens.length);
+      expect(liens).toHaveLength(b.total);
+      for (const u of liens) expect(new URL(u).hostname.replace(/^www\./, ""), u).toBe(new URL(b.url).hostname.replace(/^www\./, ""));
+    }
   });
 });
 

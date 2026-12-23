@@ -14,14 +14,14 @@ async function enterCity(page: Page) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/ville/index.html");
   // Écran de chargement terminé (textures, logos) puis écran d'accueil
-  await expect(page.locator("#loader")).toBeHidden({ timeout: 60_000 });
+  await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });   // 15 à 55 s sans carte graphique
   await expect(page.locator("#start")).toBeVisible();
   await page.locator("#pseudo").fill("TestAuto");
   await page.locator("#go").click();
 }
 
 test.describe("La ville du Groupe Novi", () => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
 
   test("se charge sans erreur JavaScript et affiche l'état du salon", async ({ page }) => {
     const errors: string[] = [];
@@ -65,6 +65,13 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("16294");
     await page.locator("#insActions button").first().click();
     await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    // le zoom approche la caméra, et « Lire l'étiquette » remet le produit de face
+    const zoom = () => page.evaluate(() => (window as unknown as { __game: { ins: { zoom: number } } }).__game.ins.zoom);
+    await page.locator("#zoomP").click();
+    await expect.poll(zoom, { timeout: 15_000 }).toBeGreaterThan(0.1);
+    await page.keyboard.press("l");
+    await expect.poll(zoom, { timeout: 15_000 }).toBeGreaterThan(0.3);
+    await page.keyboard.press("l");
     await page.locator("#b-comparer").click();
     await expect(page.locator("#insPText")).toContainText("87,40");
     await page.locator("#insClose").click();
@@ -72,6 +79,15 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("657");
     await page.locator('#insFormats [data-ml="100"]').click();
     await expect(page.locator("#insAdd")).toContainText("39,00");
+    // un snack est présenté tout de suite à côté de son sachet
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("202");
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("657");
+    await page.locator('#insFormats [data-ml="100"]').click();
     // la contenance choisie change le flacon tenu en main
     const rayon = () => page.evaluate(() => {
       const g = (window as unknown as { __game: { ins: { obj: { children: { children: { geometry?: { computeBoundingBox: () => void; boundingBox: { max: { x: number } } } }[] }[] } } } }).__game;

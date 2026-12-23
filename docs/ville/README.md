@@ -10,6 +10,12 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
+| Coffrets et cures : habillage des boîtes, calage, objets de maquillage | `public/ville/js/coffrets.js` |
+| Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
+| Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
+| Regarder de près dans la boutique (clic droit, molette, F) | `public/ville/js/loupe.js` |
+| Trousses, sacs, pinceaux, sachets, pochons | `public/ville/js/maroquinerie.js` |
+| Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
 | Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
@@ -29,6 +35,7 @@ Une information n'est écrite qu'à un endroit.
 |---|---|---|
 | `public/ville/catalogue/gamme.json` | Produits, forme 3D, couleurs, rangement | `tools/ville/gamme.py` |
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
+| `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
@@ -45,7 +52,9 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Changer les produits de la caisse** : `CAISSE` dans `decors.js`.
 - **Ajouter un look** : une entrée dans `looks.json`, avec `occasions`. Les versions Light et Full face sont calculées.
 - **Ajouter un argument de vente** : `familles` ou `accords` dans `conseils.json`. Seulement des faits publiés par la marque, sans effet santé promis.
-- **Contenu d'un coffret Jozz** : `JOZZ` dans `contenus.js`.
+- **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
+- **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
+- **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
 
 ## Labo de rendu
 
@@ -74,6 +83,7 @@ node mesurer.mjs                                    # mesures et captures
 npx vitest run src/lib
 python3 tools/ville/voir.py boutiques
 python3 tools/ville/voir.py deballer 428,16294
+python3 tools/ville/voir.py loupe jozz fond
 python3 tools/ville/voir.py passants
 python3 tools/ville/portee.py
 npm run build
@@ -84,8 +94,11 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 
 ## Pièges connus
 
+- `mesh()` n'accepte qu'une matière, pas un tableau.
+- Les étagères sont entre 98 et 166 cm : plus bas, les étiquettes ne se lisent plus debout.
 - Les produits en rayon sont fusionnés par boutique : seules les zones de prise invisibles sont cliquables.
 - Une géométrie modifiée à partir d'un cylindre ou d'une boîte doit recevoir `G.type = 'BufferGeometry'`, sinon la version allégée la recrée.
+- Les objets mis en scène ont deux finesses : détaillée en main (`hq`), légère en rayon. Comparer `voir.py boutiques` avant et après : il affiche les triangles et les appels de dessin.
 - Un personnage est fusionné en trois objets : sa couleur est dans ses sommets, pas dans sa matière.
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
