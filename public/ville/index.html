@@ -473,7 +473,8 @@
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three.module.min.js",
-  "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js"
+  "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js",
+  "three/addons/loaders/GLTFLoader.js": "./vendor/GLTFLoader.js"
 } }
 </script>
 </head>
@@ -531,7 +532,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.3 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.4 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -547,7 +548,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.3</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.4</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -609,7 +610,8 @@
           <li><b>v2.0 · Le parcours d’achat</b><span>Panier dans toute la ville, passage en caisse au comptoir de chaque boutique, mode de remise, paiement simulé et ticket de caisse à télécharger. Démonstration : rien n’est débité.</span></li>
           <li><b>v2.1 · Plus vrai que nature</b><span>Produits à leurs vraies dimensions (flacons calés sur leur contenance, verre épais, jus visible, bagues et bouchons), rayons garnis avec étiquettes prix, testeurs et mouillettes au bar à parfums. Personnages mieux proportionnés qui clignent des yeux et parlent, et dans chaque boutique une conseillère qui sert une cliente : elle va chercher le produit, le fait sentir ou tester, puis le lui tend.</span></li>
           <li><b>v2.2 · Fidèles aux photos</b><span>Les douze produits refaits d’après les photos officielles : flacons de parfum ronds, étiquettes enroulées autour du verre, jus transparents, capots et pipettes aux bonnes formes. Les coffrets Jozz Beauty s’ouvrent sur leur vrai contenu.</span></li>
-          <li class="now"><b>v2.3 · Le miroir</b><span>Chez Jozz Beauty, un miroir pour essayer les fards du coffret 3 Wishes, les liners et les rouges à lèvres avec sa caméra ou une photo. Tout se calcule dans le navigateur, aucune image n’est envoyée. Avec les fiches de la gamme permanente.</span></li>
+          <li><b>v2.3 · Le miroir</b><span>Chez Jozz Beauty, un miroir pour essayer les fards du coffret 3 Wishes, les liners et les rouges à lèvres avec sa caméra ou une photo. Tout se calcule dans le navigateur, aucune image n’est envoyée. Avec les fiches de la gamme permanente.</span></li>
+          <li class="now"><b>v2.4 · Des personnages sculptés</b><span>Conseillères, clientes et passants refaits dans Blender : visages, mains, coiffures, vestes, jupes et chaussures modelés, avec un squelette qui plie coudes et genoux. Les conseillères tiennent vraiment le produit dans la main.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -644,7 +646,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.3</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.4</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -657,7 +659,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.3</div>
+<div id="badge" class="hidden">Prototype v2.4</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -719,6 +721,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 window.__engineReady = true;
 
 /* ---------- Écran de chargement : progression réelle ---------- */
@@ -979,7 +982,7 @@ const geoCache = new Map();
 function geo(kind, ...a) {
   const k = kind + a.join(',');
   if (!geoCache.has(k)) {
-    const G = { box:THREE.BoxGeometry, cyl:THREE.CylinderGeometry, sph:THREE.SphereGeometry, cone:THREE.ConeGeometry, cap:THREE.CapsuleGeometry, plane:THREE.PlaneGeometry }[kind];
+    const G = { box:THREE.BoxGeometry, cyl:THREE.CylinderGeometry, sph:THREE.SphereGeometry, cone:THREE.ConeGeometry, cap:THREE.CapsuleGeometry, plane:THREE.PlaneGeometry, tor:THREE.TorusGeometry }[kind];
     geoCache.set(k, new G(...a));
   }
   return geoCache.get(k);
@@ -1456,25 +1459,32 @@ function bAdd(m, g, x = 0, y = 0, z = 0, { rx = 0, ry = 0, rz = 0, s = 1, sx = s
 function flushBatches() {
   batchMap.forEach(b => {
     let n = 0; b.parts.forEach(p => { n += p.attributes.position.count; });
-    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = b.m.vertexColors ? new Float32Array(n * 3).fill(1) : null;
     let o = 0;
     b.parts.forEach(p => {
       pos.set(p.attributes.position.array, o * 3); nor.set(p.attributes.normal.array, o * 3);
       if (p.attributes.uv) uv.set(p.attributes.uv.array, o * 2);
+      if (col && p.attributes.color) col.set(p.attributes.color.array, o * 3);
       o += p.attributes.position.count; p.dispose();
     });
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     g.computeBoundingSphere();
     const mm = new THREE.Mesh(g, b.m); mm.renderOrder = b.m.userData.ro || 0; mm.castShadow = b.shadow; mm.receiveShadow = true; b.group.add(mm);
   });
   batchMap.clear();
 }
 // Fige un objet construit (personnage assis, etc.) dans le décor fusionné ; ce qui est marqué Noël suit l'option Noël
+function fige(o) {   // géométrie d'un personnage dans sa pose actuelle
+  o.skeleton.update(); const G = o.geometry.clone(), p = G.attributes.position = G.attributes.position.clone(), v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); o.applyBoneTransform(i, v); p.setXYZ(i, v.x, v.y, v.z); }
+  G.computeVertexNormals(); return G;
+}
 function bake(obj, into = scene) {
   obj.updateMatrixWorld(true);
   obj.traverse(o => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.material === solidM) return;
+    if (o.isSkinnedMesh) { bAdd(o.material, fige(o), 0, 0, 0, { base:o.matrixWorld, group:into }); return; }
     let x = o, xm = false; while (x) { if (x.userData.xmas) xm = true; x = x.parent; }
     bAdd(o.material, o.geometry, 0, 0, 0, { base:o.matrixWorld, group:xm ? xmasGroup : into });
   });
@@ -1569,31 +1579,41 @@ const faceMats = new Map();
 function faceMat(mouth = 'smile', lashes = false, closed = false) {
   const key = mouth + lashes + closed;
   if (faceMats.has(key)) return faceMats.get(key);
-  const t = textureFrom(256, 192, (x, w, h) => {
-    x.clearRect(0, 0, w, h);
-    x.fillStyle = 'rgba(255,120,130,.32)'; [-70, 70].forEach(dx => { x.beginPath(); x.ellipse(128 + dx, 124, 17, 12, 0, 0, 7); x.fill(); });
-    [-46, 46].forEach(dx => {
-      const cx = 128 + dx, cy = 90;
-      if (closed) {   // paupières baissées : un trait courbe à la place de l'œil
-        x.strokeStyle = 'rgba(40,26,18,.9)'; x.lineCap = 'round'; x.lineWidth = 4.5; x.beginPath(); x.arc(cx, cy - 4, 13, Math.PI * .15, Math.PI * .85); x.stroke();
-        x.lineWidth = 5; x.beginPath(); x.arc(cx, cy + 22, 34, -Math.PI * .68, -Math.PI * .32); x.stroke(); return;
+  const W = 512, H = 614, X = m => (m + .075) / .15 * W, Y = m => (1.68 - m) / .18 * H, U = W / .15;   // mètres -> pixels, même dépliage que le modèle
+  const t = textureFrom(W, H, x => {
+    x.clearRect(0, 0, W, H); x.lineCap = 'round'; x.lineJoin = 'round';
+    const tache = (cx, cy, rx, ry, c0) => { x.save(); x.translate(X(cx), Y(cy)); x.scale(rx * U, ry * U); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, c0); g.addColorStop(1, c0.replace(/[\d.]+\)$/, '0)')); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); };
+    const chemin = pts => { x.beginPath(); pts.forEach((p, i) => { const q = p.map((v, k) => k % 2 ? Y(v) : X(v)); i ? q.length === 6 ? x.bezierCurveTo(...q) : x.quadraticCurveTo(...q) : x.moveTo(...q); }); };
+    [-1, 1].forEach(s => { tache(s * .042, 1.585, .021, .016, `rgba(214,84,84,${lashes ? .26 : .15})`); tache(s * .0315, 1.622, .023, .015, lashes ? 'rgba(96,52,48,.34)' : 'rgba(96,56,44,.18)'); tache(s * .0075, 1.579, .0045, .0035, 'rgba(70,28,22,.5)'); });
+    [-1, 1].forEach(s => {
+      const c = s * .0315, y0 = 1.6200, in_ = c - s * .0160, ex = c + s * .0168;                      // coins interne et externe
+      const haut = [[in_, y0 - .0012], [c - s * .008, y0 + .0108, c + s * .007, y0 + .0114, ex, y0 + .0014]], bas = [c + s * .008, y0 - .0080, c - s * .007, y0 - .0078, in_, y0 - .0012];
+      if (closed) { chemin([[in_, y0 - .001], [c - s * .006, y0 - .0062, c + s * .008, y0 - .0062, ex, y0 - .0002]]); x.strokeStyle = 'rgba(38,20,16,.9)'; x.lineWidth = lashes ? 7 : 4.5; x.stroke(); }
+      else {
+        chemin([...haut, bas]); x.closePath(); x.save(); x.clip(); x.fillStyle = '#f3eeea'; x.fillRect(0, 0, W, H);
+        const ix = X(c), iy = Y(y0 + .0012), R = .0073 * U, g = x.createRadialGradient(ix, iy, R * .2, ix, iy, R); g.addColorStop(0, '#6d4526'); g.addColorStop(.7, '#4e2f1a'); g.addColorStop(1, '#22130b');
+        x.fillStyle = g; x.beginPath(); x.arc(ix, iy, R, 0, 7); x.fill(); x.fillStyle = '#0c0705'; x.beginPath(); x.arc(ix, iy, R * .45, 0, 7); x.fill();
+        const o = x.createLinearGradient(0, Y(y0 + .009), 0, Y(y0 - .001)); o.addColorStop(0, 'rgba(40,18,14,.6)'); o.addColorStop(1, 'rgba(40,18,14,0)'); x.fillStyle = o; x.fillRect(0, 0, W, H);   // ombre de la paupière
+        x.fillStyle = 'rgba(255,255,255,.95)'; x.beginPath(); x.arc(ix - R * .32, iy - R * .36, R * .22, 0, 7); x.fill(); x.restore();
+        chemin(haut); x.strokeStyle = 'rgba(28,14,10,.95)'; x.lineWidth = lashes ? 7 : 4; x.stroke();
+        x.beginPath(); x.moveTo(X(ex), Y(y0 + .0012)); x.bezierCurveTo(...bas.map((v, k) => k % 2 ? Y(v) : X(v))); x.strokeStyle = 'rgba(90,44,34,.45)'; x.lineWidth = 2; x.stroke();
       }
-      x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(cx, cy, 14, 16, 0, 0, 7); x.fill();
-      x.fillStyle = '#3a2618'; x.beginPath(); x.arc(cx, cy + 2, 10, 0, 7); x.fill();
-      x.fillStyle = '#120c08'; x.beginPath(); x.arc(cx, cy + 2, 5.5, 0, 7); x.fill();
-      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx - 3.5, cy - 3, 3.6, 0, 7); x.fill(); x.beginPath(); x.arc(cx + 4, cy + 5, 1.6, 0, 7); x.fill();
-      x.strokeStyle = 'rgba(40,26,18,.85)'; x.lineCap = 'round'; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy + 22, 34, -Math.PI * .68, -Math.PI * .32); x.stroke();   // sourcil
-      if (lashes) { x.lineWidth = 3; const o = Math.sign(dx); [0, 1].forEach(k => { x.beginPath(); x.moveTo(cx + o * (9 + k * 4), cy - 12 + k * 4); x.lineTo(cx + o * (15 + k * 5), cy - 17 + k * 5); x.stroke(); }); }
+      if (lashes) { x.lineWidth = 4; x.strokeStyle = 'rgba(28,14,10,.95)'; const d = closed ? -1 : 1; [[0, .0034, .0030], [.0028, .0030, .0040]].forEach(([k, dx, dy]) => { const px = ex - s * k, py = y0 + (closed ? -.001 : .0012 + k * .9); x.beginPath(); x.moveTo(X(px), Y(py)); x.lineTo(X(px + s * dx), Y(py + d * dy)); x.stroke(); }); }
+      chemin([[c - s * .0135, y0 + .0045], [c - s * .006, y0 + .0152, c + s * .008, y0 + .0158, c + s * .0168, y0 + .0066]]); x.strokeStyle = 'rgba(80,40,30,.38)'; x.lineWidth = 3; x.stroke();                     // pli de la paupière
+      const yb = y0 + .0228, e = lashes ? .0019 : .0030;                                                 // sourcil plein, effilé dehors
+      chemin([[c - s * .0165, yb - .001], [c - s * .004, yb + .0052, c + s * .006, yb + .0058, c + s * .0195, yb - .0008], [c + s * .006, yb + .0058 - e * 1.7, c - s * .004, yb + .0045 - e * 1.7, c - s * .0165, yb - .001 - e]]); x.closePath(); x.fillStyle = 'rgba(48,28,18,.82)'; x.fill();
     });
-    x.strokeStyle = '#7a2e2a'; x.fillStyle = '#7a2e2a'; x.lineWidth = 5; x.lineCap = 'round';
-    if (mouth === 'smile') { x.beginPath(); x.arc(128, 128, 20, Math.PI * .18, Math.PI * .82); x.stroke(); }
-    else if (mouth === 'open') { x.beginPath(); x.moveTo(108, 138); x.quadraticCurveTo(128, 168, 148, 138); x.closePath(); x.fill(); x.fillStyle = '#ff8f8f'; x.beginPath(); x.ellipse(128, 152, 8, 5, 0, 0, 7); x.fill(); }
-    else { x.beginPath(); x.ellipse(128, 146, 7, 9, 0, 0, 7); x.fill(); }
+    const y = 1.5548, w = mouth === 'o' ? .0125 : .0232, mt = mouth === 'smile' ? .0032 : mouth === 'open' ? .0036 : 0, ouv = mouth === 'open' ? .0105 : mouth === 'o' ? .0085 : 0, L = lashes ? 'rgba(178,44,58,.88)' : 'rgba(176,84,76,.62)';
+    chemin([[-w, y + mt], [-w * .55, y + .0055, -.0065, y + .0098, -.0035, y + .0094], [0, y + .0072, .0035, y + .0094], [.0065, y + .0098, w * .55, y + .0055, w, y + mt], [w * .6, y - .0078 - ouv, .008, y - .0112 - ouv, 0, y - .0112 - ouv], [-.008, y - .0112 - ouv, -w * .6, y - .0078 - ouv, -w, y + mt]]); x.closePath(); x.fillStyle = L; x.fill();
+    if (ouv) { x.save(); chemin([[-w * .86, y + mt * .8], [-w * .4, y + .0028, w * .4, y + .0028, w * .86, y + mt * .8], [w * .5, y - .004 - ouv, -w * .5, y - .004 - ouv, -w * .86, y + mt * .8]]); x.closePath(); x.clip(); x.fillStyle = '#4a1216'; x.fillRect(0, 0, W, H); if (mouth === 'open') { x.fillStyle = '#f4efe9'; x.fillRect(X(-w), Y(y + .005), 2 * w * U, .0072 * U); } tache(0, y - .003 - ouv, .011, .005, 'rgba(214,96,98,.9)'); x.restore(); }
+    else { chemin([[-w * .97, y + mt * .9], [-w * .4, y - .0012, w * .4, y - .0012, w * .97, y + mt * .9]]); x.strokeStyle = 'rgba(92,26,28,.85)'; x.lineWidth = 3.2; x.stroke(); }
+    tache(0, y - .0062 - ouv, .009, .0022, 'rgba(255,214,206,.42)'); tache(0, 1.5385 - ouv, .013, .0035, 'rgba(90,40,30,.20)');
   });
-  const m = new THREE.MeshStandardMaterial({ map:t, transparent:true, depthWrite:false, roughness:.7, polygonOffset:true, polygonOffsetFactor:-1 });
+  t.flipY = false;   // convention glTF
+  const m = new THREE.MeshStandardMaterial({ map:t, transparent:true, depthWrite:false, roughness:.5, envMapIntensity:.3, polygonOffset:true, polygonOffsetFactor:-1 });
   faceMats.set(key, m); return m;
 }
-function person(o = {}) {
+function personSimple(o = {}) {   // secours si les modèles ne se chargent pas
   const { coat = '#2f4b7c', skin = '#e8c3a4', hair = '#4a3426', pants = '#2c2c34', apron = null, santa = false, skirt = false, scarf = null, hairStyle = 0, mouth = 'smile', lashes = false } = o;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const M = c => mat(c, { roughness:.8 });
@@ -1637,6 +1657,49 @@ function person(o = {}) {
   const P = { root, body, legs, arms, head, face, mouth, lashes, blink:1 + Math.random() * 4, talk:0 };
   PEOPLE.push(P); return P;
 }
+/* ---------- v2.4 : personnages sculptés ----------
+   modeles/personnages.glb : 17 pièces (tête, visage, mains, vestes, bas, chaussures, 4 coiffures…) sculptées par
+   scripts/personnages/, finies dans Blender, avec 10 os. Chaque passant assemble ses pièces et ses couleurs. */
+let CORPS = null;
+try {
+  const g = await new GLTFLoader().loadAsync('modeles/personnages.glb'); CORPS = {};
+  g.scene.traverse(o => { if (!o.isMesh) return; const G = o.geometry, c = G.attributes.color;
+    if (c) { const a = new Float32Array(c.count * 3); const peau = o.name === 'tete' || o.name === 'mains';
+      for (let i = 0; i < c.count; i++) { const v = c.getX(i); a[i * 3] = peau ? v ** .55 : v; a[i * 3 + 1] = peau ? v * .97 : v; a[i * 3 + 2] = peau ? v ** 1.15 * .95 : v; }   // ombres de la peau légèrement rosées
+      G.setAttribute('color', new THREE.BufferAttribute(a, 3)); }
+    CORPS[o.name] = G; });
+} catch (e) { console.warn('Personnages détaillés indisponibles', e); CORPS = null; }
+const OS = { hanche:[.088, .91], genou:.485, epaule:[.158, 1.398], coude:.275, poignet:.525, cou:1.49, A:.45 };
+const spherePerso = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 1.3);
+function person(o = {}) {
+  if (!CORPS) return personSimple(o);
+  const { coat = '#2f4b7c', skin = '#e8c3a4', hair = '#4a3426', pants = '#2c2c34', apron = null, santa = false, skirt = false, scarf = null, mouth = 'smile', lashes = false } = o;
+  const F = o.femme ?? (skirt || lashes), style = o.hairStyle ?? (F ? 1 : 0), root = new THREE.Group();
+  const bone = (x, y, z, dans) => { const b = new THREE.Bone(); b.position.set(x, y, z); dans.add(b); return b; };
+  const body = bone(0, 0, 0, root), head = bone(0, OS.cou, -.012, body);
+  const arms = [-1, 1].map(sd => { const a = bone(sd * OS.epaule[0], OS.epaule[1], -.008, body), f = bone(0, -OS.coude, 0, a), m = new THREE.Group(); m.position.y = OS.coude - OS.poignet - .06; f.add(m); a.userData = { fore:f, main:m }; a.rotation.z = sd * OS.A; return a; });
+  const legs = [-1, 1].map(sd => { const l = bone(sd * OS.hanche[0], OS.hanche[1], 0, body); l.userData.knee = bone(0, OS.genou - OS.hanche[1], .006, l); return l; });
+  root.updateMatrixWorld(true);   // posture de sculpture : bras écartés
+  const sq = new THREE.Skeleton([body, head, arms[0], arms[0].userData.fore, arms[1], arms[1].userData.fore, legs[0], legs[0].userData.knee, legs[1], legs[1].userData.knee]), I = new THREE.Matrix4();
+  const M = (c, roughness = .85) => mat(c, { roughness, vertexColors:true }), piece = (n, m) => { const k = new THREE.SkinnedMesh(CORPS[n], m); k.bind(sq, I); k.boundingSphere = spherePerso; k.raycast = () => {}; root.add(k); return k; };
+  const peau = M(skin, .58), S = F ? 'F' : 'H';
+  piece('tete', peau); piece('mains', peau); const face = piece('visage', faceMat(mouth, lashes));
+  piece('haut' + S, M(coat)); piece('chaussures' + S, M(F ? '#2a2024' : '#33261e', .45)); piece('cheveux' + style, M(hair, .62));
+  if (skirt) { piece('jupe', M(o.jupe || pants)); piece('collant', M('#38303a', .7)); } else piece('pantalon', M(pants));
+  if (apron) piece('tablier' + S, M(apron)); if (scarf) piece('echarpe', M(scarf, .95));
+  if (o.badge) { const b = new THREE.Group(); b.position.set(-.088, 1.29, F ? .128 : .130); b.rotation.set(-.12, -.42, 0); body.add(b); mesh(geo('box', .062, .024, .003), mat('#ffffff', { roughness:.4 }), 0, 0, 0, b); mesh(geo('box', .062, .005, .0035), mat(o.badge), 0, .0105, 0, b); }
+  if (santa) {
+    const hat = new THREE.Group(); hat.position.set(0, .205, .004); hat.rotation.x = -.12; hat.scale.setScalar(.63); hat.userData.xmas = true; head.add(hat); xmasObjs.push(hat);
+    mesh(geo('cone', .15, .32, 20), mat('#c0262d', { roughness:.7 }), .02, .14, -.02, hat).rotation.z = -.25;
+    mesh(geo('tor', .14, .036, 10, 28), mat('#ffffff', { roughness:.95 }), 0, 0, 0, hat).rotation.x = Math.PI / 2;
+    mesh(geo('sph', .05, 12, 8), mat('#ffffff', { roughness:.95 }), .1, .27, -.02, hat);
+  }
+  mesh(geo('box', .62, 1.74, .46), solidM, 0, .87, 0, root);   // zone cliquable
+  const P = { root, body, legs, arms, head, face, mouth, lashes, blink:1 + Math.random() * 4, talk:0, hipY:OS.hanche[1] - .02 };
+  arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * .08; }); head.scale.setScalar(1.07); coudes(P); PEOPLE.push(P); return P;
+}
+// le coude se plie quand le bras se lève ; userData.pli impose un angle (tenir un produit)
+function coudes(p) { p.arms.forEach(a => { const f = a.userData.fore; if (f) f.rotation.x = -(a.userData.pli ?? .16 + .55 * Math.max(0, -a.rotation.x)); }); }
 // visages vivants : clignement toutes les 2 à 6 s, bouche qui bouge quand le personnage parle
 const PEOPLE = [];
 function updateFaces(dt) {
@@ -1644,7 +1707,7 @@ function updateFaces(dt) {
   for (let i = PEOPLE.length - 1; i >= 0; i--) {
     const p = PEOPLE[i];
     if (!p.root.parent) { if (p.seen) PEOPLE.splice(i, 1); continue; }   // figé dans le décor ou visiteur parti : on l'oublie
-    p.seen = true;
+    p.seen = true; coudes(p);
     p.blink -= dt; if (p.blink < -.14) p.blink = 2 + Math.random() * 4;
     if (p.talk > 0) p.talk -= dt;
     const mouth = p.talk > 0 ? (Math.sin(t * 15 + p.blink) + Math.sin(t * 23.7) > .25 ? 'open' : 'smile') : p.mouth;
@@ -1666,7 +1729,7 @@ function walkPose(p, ph, amp = 1) {
 function sitPose(p, seat = .46) {
   p.legs.forEach(l => { l.rotation.x = -Math.PI / 2; l.userData.knee.rotation.x = Math.PI / 2; });
   p.arms.forEach(a => { a.rotation.x = -.55; });
-  p.body.position.y = seat - .82;
+  p.body.position.y = seat - (p.hipY || .82) + (p.hipY ? .06 : 0); if (p.hipY) { p.arms.forEach(a => { a.userData.pli = .75; }); coudes(p); }
 }
 
 /* =========================================================
@@ -2247,7 +2310,7 @@ function interiorDetails(s, brand) {
   for (let k = 0; k < 3; k++) swag(base, new THREE.Vector3(-5.6 + k * 1.07, 1.02, -2.13), new THREE.Vector3(-5.6 + (k + 1) * 1.07, 1.02, -2.13), .12, k === 0);
   for (let k = 0; k < 6; k++) swag(base, new THREE.Vector3(-6.6 + k * 2.2, 4.75, -D / 2 + .25), new THREE.Vector3(-6.6 + (k + 1) * 2.2, 4.75, -D / 2 + .25), .3, true);
   // clients : un devant les étagères de droite, un selon l'espace de la marque
-  const pose = (p, x, z, ry, sit) => { p.root.position.set(x, sit ? 0 : .1, z); p.root.rotation.y = ry; if (sit) { sitPose(p, sit); } s.add(p.root); bake(p.root); };
+  const pose = (p, x, z, ry, sit) => { p.root.position.set(x, sit ? 0 : .1, z); p.root.rotation.y = ry; coudes(p); if (sit) { sitPose(p, sit); } s.add(p.root); bake(p.root); };
   const b = randomPerson(i * 3 + 2);
   if (brand.id === 'physiomins') { pose(b, -3.15, 2.6, -Math.PI / 2, .57); }
   else if (brand.id === 'jozz') { pose(b, -3.4, 4.2, -Math.PI * .75, .5); }   // assise sur le pouf : la place devant le miroir reste libre
@@ -2505,11 +2568,11 @@ const SCRIPTS = {
 };
 // produit que la conseillère va chercher, par marque (index dans brand.products)
 const SCRIPT_PRODUCT = { senteurs:0, physiomins:2, jozz:0, pureden:0 };
-const convos = [];
+const convos = [], mainDe = (P, i) => P.arms[i].userData.main || P.arms[i];
 function advisor(brand) {
   const i = BRANDS.indexOf(brand);
   return person({ coat:darker(brand.primary, .85), apron:brand.id === 'physiomins' ? '#ffffff' : null, skin:SKINS[(i * 3 + 2) % SKINS.length], hair:HAIRS[(i * 2 + 1) % HAIRS.length],
-    skirt:true, pants:'#2a2a30', hairStyle:2, lashes:true, badge:brand.primary });
+    skirt:true, pants:'#26262c', hairStyle:2, lashes:true, badge:brand.primary });
 }
 function makeConvo(s, brand) {
   const i = BRANDS.indexOf(brand);
@@ -2523,9 +2586,9 @@ function makeConvo(s, brand) {
   blob(s, apos.x, apos.z, .9, .9, 0, .4, .107); blob(s, cpos.x, cpos.z, .9, .9, 0, .4, .107);
   // produit tenu en main (vrai modèle, taille réelle), caché tant qu'il n'est pas sorti du rayon
   const p = brand.products[SCRIPT_PRODUCT[brand.id]], prop = buildProduct(p, brand);
-  prop.visible = false; A.arms[1].add(prop);
+  prop.visible = false; mainDe(A, 1).add(prop);
   // mouillette (Senteurs) : bande de papier qu'on tend à la cliente
-  const strip = mesh(geo('box', .012, .14, .0008), mat('#fbfaf6', { roughness:.9 }), 0, -.62, .06, A.arms[0]); strip.visible = false;
+  const strip = mesh(geo('box', .012, .14, .0008), mat('#fbfaf6', { roughness:.9 }), 0, -.10, .02, mainDe(A, 0)); strip.visible = false;
   convos.push({ s, brand, A, C, prop, strip, lines:SCRIPTS[brand.id], i:-1, t:0, wait:2 + i * 3, holder:null, homeA:A.root.rotation.y, homeC:C.root.rotation.y, shelfYaw:face(apos, shelf) });
 }
 function convoNear(c) {
@@ -2540,12 +2603,12 @@ function startLine(c) {
   if (inside || near < 9) bubble(P.root, text, d * 1000 + 300, 2.12);
   if (near < 3.2 && settings.sound && !(window.speechSynthesis && speechSynthesis.speaking)) speak(text, who === 'a' ? 1.08 : 1.2);
   if (act === 'show') c.prop.visible = true;
-  if (act === 'give') { c.C.arms[1].add(c.prop); c.holder = c.C; c.prop.visible = true; c.strip.visible = false; }
+  if (act === 'give') { mainDe(c.C, 1).add(c.prop); c.holder = c.C; c.prop.visible = true; c.strip.visible = false; }
   if (act === 'spray') { c.strip.visible = true; const w = c.prop.getWorldPosition(new THREE.Vector3()); w.y += .1; sparkle(scene, w, '#ffffff', .25, .02); }
   if (act === 'drop') { const w = c.prop.getWorldPosition(new THREE.Vector3()); w.y += .08; sparkle(scene, w, '#f0c840', .15, .015); }
 }
 function resetConvo(c) {
-  c.A.arms[1].add(c.prop); c.prop.visible = false; c.strip.visible = false; c.holder = null; c.i = -1; c.act = null; c.speaker = null; c.wait = 7 + Math.random() * 5;
+  mainDe(c.A, 1).add(c.prop); c.prop.visible = false; c.strip.visible = false; c.holder = null; c.i = -1; c.act = null; c.speaker = null; c.wait = 7 + Math.random() * 5;
 }
 const lerpA = (a, b, k) => a + (((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * k;
 function updateConvos(dt) {
@@ -2578,10 +2641,14 @@ function updateConvos(dt) {
     // bras qui tient le produit : levé devant soi, produit gardé droit
     [c.A, c.C].forEach(P => {
       const holds = c.prop.visible && (c.holder ? c.holder === P : P === c.A);
-      const up = holds ? (c.act === 'smell' && P === c.C ? -1.45 : -1.05) : (c.act === 'fetch' && P === c.A ? -1.3 : -.06);
+      const smell = c.act === 'smell' && P === c.C, fetch = c.act === 'fetch' && P === c.A, a1 = P.arms[1], d1 = a1.userData.fore;
+      const up = d1 ? (holds ? (smell ? -.75 : -.42) : fetch ? -1.15 : -.04) : holds ? (smell ? -1.45 : -1.05) : fetch ? -1.3 : -.06;
+      if (d1) a1.userData.pli = (a1.userData.pli ?? .16) + ((holds ? (smell ? 1.75 : 1.15) : .2) - (a1.userData.pli ?? .16)) * k;
       P.arms[1].rotation.x += (up - P.arms[1].rotation.x) * k; P.arms[1].rotation.z += ((holds ? .25 : .08) - P.arms[1].rotation.z) * k;
     });
-    const H = c.prop.parent; c.prop.position.set(0, -.6, .05); c.prop.rotation.set(-H.rotation.x, 0, -H.rotation.z);
+    const T = c.holder || c.A, H = T.arms[1], av = H.userData.fore;
+    if (av) { c.prop.quaternion.copy(H.quaternion).multiply(av.quaternion).invert(); c.prop.position.set(0, -.05, .045).applyQuaternion(c.prop.quaternion); c.prop.position.x -= .03; }
+    else { c.prop.position.set(0, -.6, .05); c.prop.rotation.set(-H.rotation.x, 0, -H.rotation.z); }
     c.A.body.position.y = Math.sin(t * 1.6) * .006; c.C.body.position.y = Math.sin(t * 1.4 + 1) * .006;   // respiration
   }
 }
@@ -3094,7 +3161,7 @@ function updateAnimals(dt) {
     if (a.cd <= 0 && Math.hypot(player.pos.x - wp.x, player.pos.z - wp.z) < 2.2) { petSound(a.kind); a.cd = 7 + Math.random() * 6; } });
 }
 /* ---------- Enfants : en famille avec un parent, ronde, chat perché, marelle ---------- */
-function kid(i, extra = {}) { const p = randomPerson(i, { scarf:['#c0262d', '#f2c14e', '#3a7bd5', '#2f6b3a'][i % 4], ...extra }); p.root.scale.setScalar(.58 + (i % 3) * .04); return p; }
+function kid(i, extra = {}) { const p = randomPerson(i, { scarf:['#c0262d', '#f2c14e', '#3a7bd5', '#2f6b3a'][i % 4], ...extra }); p.root.scale.setScalar((p.hipY ? .64 : .58) + (i % 3) * .04); if (p.hipY) p.head.scale.setScalar(1.28); return p; }
 [1, 5].forEach((wi, j) => {   // un enfant tient la main d'un parent
   const lead = walkers[wi], p = kid(60 + j, { santa:j === 1 }); scene.add(p.root); blob(p.root, 0, 0, .7, .7, 0, .35);
   p.arms[0].rotation.z = -.9;
@@ -5248,7 +5315,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
