@@ -24,9 +24,34 @@ export function TurnstileWidget({ siteKey, resetSignal }: { siteKey: string; res
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
+  // Le script Turnstile (~1,4 Mo de défi Cloudflare) ne se charge qu'à l'approche du formulaire :
+  // le charger dès l'ouverture de l'accueil retardait l'affichage de toute la page sur mobile.
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
-    if (window.turnstile) setReady(true);
+    if (window.turnstile) {
+      setNear(true);
+      setReady(true);
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const load = () => setNear(true);
+    // Le formulaire arrive à moins de 600 px de l'écran : le jeton a le temps d'être prêt avant l'envoi
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) load();
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(el);
+    // Accès direct au formulaire (lien #contact, clavier) : dès qu'un champ reçoit le focus
+    const form = el.closest("form");
+    form?.addEventListener("focusin", load, { once: true });
+    return () => {
+      observer.disconnect();
+      form?.removeEventListener("focusin", load);
+    };
   }, []);
 
   useEffect(() => {
@@ -51,11 +76,13 @@ export function TurnstileWidget({ siteKey, resetSignal }: { siteKey: string; res
 
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        strategy="afterInteractive"
-        onReady={() => setReady(true)}
-      />
+      {near && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+          onReady={() => setReady(true)}
+        />
+      )}
       <div ref={containerRef} className="min-h-[65px]" />
     </>
   );

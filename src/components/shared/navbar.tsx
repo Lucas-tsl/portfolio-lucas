@@ -44,9 +44,10 @@ export function Navbar() {
           {profile.name}
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav : sans « Accueil », le nom juste à gauche y mène déjà (deux liens voisins vers la même
+            adresse = « lien redondant » pour les lecteurs d'écran, signalé par WAVE). Le menu mobile le garde. */}
         <ul className="hidden items-center gap-3 text-sm lg:gap-5 text-zinc-700 dark:text-zinc-300 md:flex list-none m-0 p-0">
-          {navLinks.map((link) => {
+          {navLinks.filter((link) => link.href !== "/").map((link) => {
             const active = isActive(link.href, pathname);
             return (
               <li key={link.href}>
