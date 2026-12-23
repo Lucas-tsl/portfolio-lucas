@@ -72,6 +72,15 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("657");
     await page.locator('#insFormats [data-ml="100"]').click();
     await expect(page.locator("#insAdd")).toContainText("39,00");
+    // un snack est présenté tout de suite à côté de son sachet
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("202");
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("657");
+    await page.locator('#insFormats [data-ml="100"]').click();
     // la contenance choisie change le flacon tenu en main
     const rayon = () => page.evaluate(() => {
       const g = (window as unknown as { __game: { ins: { obj: { children: { children: { geometry?: { computeBoundingBox: () => void; boundingBox: { max: { x: number } } } }[] }[] } } } }).__game;

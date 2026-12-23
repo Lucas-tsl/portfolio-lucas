@@ -544,7 +544,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.10 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.11 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -560,7 +560,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.10</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.11</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -629,7 +629,8 @@
           <li><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
           <li><b>v2.8 · Le grand réassort</b><span>Plus de 220 produits des quatre marques entrent en boutique : parfums, brumes, sérums, compléments, cures, palettes, trousses et sacs. Ils sont présentés sur de nouveaux meubles : îlot central, colonne à quatre faces, mur de niches, table ronde et étal de caisses. Côté miroir, le bronzer est mieux fondu et douze looks s’ajoutent.</span></li>
           <li><b>v2.9 · Des gestes plus humains</b><span>Une vraie main attrape les produits. Les passants marchent, s’arrêtent, discutent et sourient. Les paquets se déballent, le parfum part dans le sens du flacon. Boutiques aménagées : arrière-caisse, spots, colonnes et un coin par marque. La fiche compare les produits et les contenances, et le miroir propose 36 looks par occasion, en version Light, Complet ou Full face.</span></li>
-          <li class="now"><b>v2.10 · À la bonne taille</b><span>Les parfums existent en 15, 30 et 100 ml, modélisés d’après les vrais flacons, avec leur pulvérisateur et un tuyau relié à la pompe. Le miroir propose un filtre de confort, à activer ou non : peau lissée, traits reposés, éclat et cinq lumières.</span></li>
+          <li><b>v2.10 · À la bonne taille</b><span>Les parfums existent en 15, 30 et 100 ml, modélisés d’après les vrais flacons, avec leur pulvérisateur et un tuyau relié à la pompe. Le miroir propose un filtre de confort, à activer ou non : peau lissée, traits reposés, éclat et cinq lumières.</span></li>
+          <li class="now"><b>v2.11 · Plus vrai que le paquet</b><span>Trousses, vanity et cabas refaits d’après les photos : fermeture éclair, coutures, plis et tissus. Les snacks, repas et boissons sortent de leur paquet et sont servis à côté : bol de chips, planche, verre, tasse.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -664,7 +665,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.10</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.11</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -677,7 +678,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.10</div>
+<div id="badge" class="hidden">Prototype v2.11</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -745,6 +746,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerMain } from './js/main-joueur.js';
 import { creerContenus } from './js/contenus.js';
+import { creerMaroquinerie } from './js/maroquinerie.js';
+import { creerGourmandises } from './js/gourmandises.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
@@ -1425,9 +1428,14 @@ function peauTube(g, p, hq, rx, h, y) {
 function aCote(g, p, w, h) {   // sachet ou pochon : le contenu se pose à côté
   const L = contenus().contenu(p, BRANDS.find(b => b.id === p.marque), 'fin'); if (!L.length) return; const sac = new THREE.Group(); [...g.children].forEach(o => sac.add(o)); const int = new THREE.Group(); g.add(sac, int); int.visible = false; let x = 0;
   const pos = L.map(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x, q = { o, dep:new THREE.Vector3(0, h * .3, 0), fin:new THREE.Vector3(x + l / 2 - (b.min.x + b.max.x) / 2, -b.min.y, .01), k0:.3 }; x += l + .012; int.add(o); o.position.copy(q.dep); o.scale.setScalar(.3); return q; }), tot = x - .012;
-  g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) };
+  g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) }; devant(g.userData.parts, p);
 }
-let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ mesh, geo, mat, prof, coussin, buildProduct, trouver, GOLD, darker, inkLines, fresnelMat, textureFrom });
+let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), mesh, geo, mat, prof, coussin, buildProduct, trouver, GOLD, darker, inkLines, fresnelMat, textureFrom });
+function devant(P, p) {   // aliments : le plat passe devant, agrandi, et le paquet reste juste derrière
+  if (!['barre', 'sachet', 'boiteG'].includes(p.forme)) return; const K = 1.45, plat = P.pos[0], b = new THREE.Box3().setFromObject(plat.o), k0 = plat.o.scale.x, l = (b.max.x - b.min.x) / k0 * K, x0 = P.w * .62 - .03;
+  plat.k1 = K; plat.fin.set(x0 - P.w / 2 + l / 2 - (b.min.x + b.max.x) / 2 / k0 * K, 0, P.d / 2 + .045); if (P.pos[1]) { P.pos[1].k1 = 1.15; P.pos[1].fin.set(-P.w * .30, 0, P.d / 2 + .085); }
+  P.tot = Math.max(.02, x0 + l - P.w - .03); P.zoom = Math.min(1.25, Math.max(P.w, P.h) * 1.5 / Math.max(P.w + P.tot + .01, P.h * 1.05));
+}
 function emballer(g, p, w, h, d, cote) {   // produit en main : boîte ouvrable, avec son contenu
   const brand = BRANDS.find(b => b.id === p.marque), L = contenus().contenu(p, brand, 'fin'); if (!L.length) return false;
   const q = new THREE.Group(), f1 = face(q, p, true, w - .001, h - .001, 0, h / 2, d / 2 + .0004), f2 = face(q, p, true, w - .001, h - .001, 0, h / 2, -d / 2 - .0004); f2.rotation.y = Math.PI;
@@ -1435,7 +1443,7 @@ function emballer(g, p, w, h, d, cote) {   // produit en main : boîte ouvrable,
   const T = L.map(o => new THREE.Box3().setFromObject(o)), larg = T.map(b => b.max.x - b.min.x), E = .014, tot = larg.reduce((a, b) => a + b + E, -E); let x = 0;
   const pos = L.map((o, i) => { const c = -(T[i].min.x + T[i].max.x) / 2, y = -T[i].min.y; const fin = new THREE.Vector3(x + larg[i] / 2 + c, y, 0); x += larg[i] + E; int.add(o); return { o, dep:new THREE.Vector3(c + (i - (L.length - 1) / 2) * Math.min(.02, w / L.length * .6), y, 0), fin, k0:Math.min(1, w * .85 / larg[i], h * .92 / (T[i].max.y - T[i].min.y)) }; });
   pos.forEach(q => { q.o.position.copy(q.dep); q.o.scale.setScalar(q.k0); });
-  g.userData.parts = { type:'boite', obj:int, boite:B, pos, w, h, d, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) }; return true;
+  g.userData.parts = { type:'boite', obj:int, boite:B, pos, w, h, d, tot, zoom:Math.min(1, Math.max(w, h) * 1.15 / Math.max(w + tot + .03, h)) }; devant(g.userData.parts, p); return true;
 }
 function buildCatalogue(g, p, hq) {
   if (!hq && (p.forme === 'palette' || p.forme === 'poudrier')) { const q = new THREE.Group(); q.rotation.x = .42; q.position.y = .018; g.add(q); mesh(geo('box', .05, .018, .012), mat('#ffffff', { roughness:.3 }), 0, .02, -.02, g); g = q; }
@@ -1470,19 +1478,17 @@ function buildCatalogue(g, p, hq) {
       cyl(r * .56, .017, mat('#cfd2d6', { metalness:1, roughness:.15 }), 0, cap); const b = new THREE.Group(); b.position.y = .017; cap.add(b); mesh(prof('srb', 1, [[0,0],[.0065,0],[.0062,.012],[.004,.019],[0,.021]], S), blanc, 0, 0, 0, b); g.userData.parts.squeeze = b; if (hq) mesh(geo('cyl', .003, .002, .045, 10), fresnelMat('#ffffff', .2, .8), 0, -.0225, 0, cap); break; }
     case 'eau': { const r = .021; flacon(r, .098, fresnelMat('#ffffff', .06, .6)); cyl(r * .9, .084, liquidMat(c, .5), .008); tour(g, p, hq, r + .0004, .02, .07, 1.0); cyl(.008, .012, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .098); const cap = lid(.1, { action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .108, .008) }); mesh(geo('sph', .015, S, 10), fresnelMat('#ffffff', .15, .7), 0, .013, 0, cap); break; }
     case 'rollon': { const r = .0078; flacon(r, .078, liquidMat('#7a3410', .92)); tour(g, p, hq, r + .0003, .006, .064, 2.8); const ball = mesh(geo('sph', .0055, 14, 10), mat('#dfe2e6', { metalness:.9, roughness:.12 }), 0, .079, 0, g), cap = lid(.076, { action:'roll', actionLabel:'Faire rouler la bille', ball, aside:.03 }); cyl(.0082, .02, noir, 0, cap); break; }
-    case 'sachet': { mesh(coussin(.13, .165, .05, .5, S + 6), mat('#efe9de', { roughness:.5 }), 0, 0, 0, g); face(g, p, hq, .1, .126, 0, .082, .0258); mesh(geo('box', .118, .012, .003), mat(c, { roughness:.5 }), 0, .166, 0, g); if (hq) aCote(g, p, .13, .172); break; }
-    case 'pochon': { const lin = mat(c, { roughness:.95 }); mesh(coussin(.13, .125, .06, .62, S + 8), lin, 0, 0, 0, g); mesh(geo('cyl', .046, .03, .03, S, 1, true), mat(c, { roughness:.95, side:THREE.DoubleSide }), 0, .135, 0, g); mesh(new THREE.TorusGeometry(.031, .0028, 6, 18), mat(c2, { roughness:.8 }), 0, .121, 0, g).rotation.x = Math.PI / 2;
-      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => petales(x, w, h, [c2], 15, 4)); mesh(geo('plane', .088, .088), m, 0, .064, .0312, g); if (hq) aCote(g, p, .13, .15); break; }
+    case 'sachet': { const F = maroq().sachet(g, p, hq), o = imprime({ ...p, name:p.name.replace(/ allégée? en sucres| au lait/, '') }, .104, .108, hq); mesh(uvPart(F.etiquette, o), o.m, 0, 0, 0, g); if (hq) aCote(g, p, .13, .172); break; }
+    case 'pochon': { maroq().pochon(g, p, hq);
+      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => { x.translate(w * .14, h * .14); x.scale(.72, .72); petales(x, w, h, [c2], 15, 4); }); mesh(geo('plane', .080, .080), m, 0, .056, .0345, g); if (hq) aCote(g, p, .13, .15); break; }
     case 'brosse': mesh(coussin(.062, .125, .03, .85, S + 6), mat(c, { roughness:.6 }), 0, 0, 0, g); mesh(coussin(.05, .108, .02, .85, S), mat('#f3ead6', { roughness:1 }), 0, .008, .014, g); mesh(new THREE.TorusGeometry(.036, .006, 6, 18, Math.PI), mat('#e8d9b8', { roughness:.9 }), 0, .062, -.012, g).rotation.set(0, Math.PI, Math.PI / 2); break;
     case 'roller': { const b = mat(c, { roughness:.55 }); mesh(geo('cap', .010, .075, 6, 12), b, 0, .05, 0, g); [-1, 1].forEach(d => { const m = mesh(geo('cap', .0065, .05, 5, 10), b, d * .02, .115, 0, g); m.rotation.z = -d * .62; }); mesh(geo('cyl', .003, .003, .078, 8), b, 0, .137, 0, g).rotation.z = Math.PI / 2; [-.024, 0, .024].forEach(x => mesh(geo('sph', .0125, S, 10), mat('#f4f4f2', { roughness:.25 }), x, .137, 0, g)); break; }
     case 'gourde': cyl(.031, .165, mat(c, { roughness:.95 }), .006); cyl(.0305, .02, fresnelMat('#ffffff', .15, .7), .171, g, .021); { const cap = lid(.19, { twist:true }); cyl(.019, .026, mat('#c9ccd0', { metalness:.95, roughness:.2 }), 0, cap); } mesh(new THREE.TorusGeometry(.02, .0025, 6, 18), mat(c, { roughness:.9 }), .032, .19, 0, g); face(g, { ...p, name:'Gourde', sorte:'verre', color:'#1c1c1e' }, hq, .03, .05, 0, .09, .0315); break;
     case 'shaker': cyl(.034, .15, C({ roughness:.35 }), 0, g, .044); { const cap = lid(.15, { twist:true }); cyl(.046, .024, C({ roughness:.35 }), 0, cap); mesh(geo('sph', .036, S, 10), C({ roughness:.35 }), 0, .024, 0, cap).scale.y = .55; } face(g, p, hq, .036, .052, 0, .08, .0405).rotation.x = .064; break;
     // ---- Jozz Beauty
-    case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const [w, h, d] = { trousse:[.185, .105, .075], trousseG:[.23, .15, .085], trousseP:[.2, .095, .03], vanity:[.2, .145, .1] }[p.forme]; mesh(coussin(w, h, d, .34, S + 10), tissu(c2, c), 0, 0, 0, g);
-      mesh(new THREE.TorusGeometry(1, .012, 5, 40), or, 0, h * .8, 0, g).scale.set(w * .485, d * .45, .12); g.children[g.children.length - 1].rotation.x = Math.PI / 2; mesh(geo('box', .046, .028, .002), mat('#fbf3e2', { roughness:.5 }), w * .16, h * .46, d / 2 + .0006, g); mesh(geo('plane', .034, .0173), logoInk('#2a1a18'), w * .16, h * .46, d / 2 + .0019, g);
-      if (p.forme === 'vanity') { const a = mesh(new THREE.TorusGeometry(.042, .006, 8, 22, Math.PI), tissu(c2, c), 0, h - .002, 0, g); a.scale.y = .8; } break; }
-    case 'cabas': { mesh(geo('cyl', .19, .125, .23, S + 6, 1, true), Object.assign(tissu('paille', c), { side:THREE.DoubleSide }), 0, .115, 0, g).scale.z = .5; mesh(geo('cyl', .125, .125, .004, S + 6), tissu('paille', c), 0, .002, 0, g).scale.z = .5; [-1, 1].forEach(d => { const a = mesh(new THREE.TorusGeometry(.075, .006, 8, 26, Math.PI), mat(c2, { roughness:.6 }), 0, .215, d * .088, g); a.scale.y = 1.5; }); mesh(geo('box', .1, .062, .004), mat(c2, { roughness:.6 }), 0, .185, .092, g); break; }
-    case 'portecles': mesh(geo('box', .036, .078, .026), tissu(c2, c), 0, .039, 0, g); mesh(new THREE.TorusGeometry(.014, .0018, 6, 20), or, 0, .092, 0, g); mesh(geo('sph', .006, 10, 8), or, 0, .052, .0135, g); break;
+    case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const F = maroq().sac(g, p, hq); if (hq && contenus().contenu(p, BRANDS.find(b => b.id === p.marque)).length) aCote(g, p, F.w, F.h); break; }
+    case 'cabas': maroq().cabas(g, p, hq); break;
+    case 'portecles': maroq().porteCles(g, p, hq); break;
     case 'galet': mesh(coussin(.062, .088, .028, .8, S + 8), jSatin(), 0, 0, 0, g); mesh(geo('plane', .036, .0184), logoInk('#1a1210'), 0, .045, .0146, g); break;
     case 'cracker': { const a = .08; if (hq && emballer(g, p, a, a, a, mat(darker(c, .95), { roughness:.5 }))) break; mesh(geo('box', a, a, a), mat(darker(c, .95), { roughness:.5 }), 0, a / 2, 0, g); face(g, p, hq, a - .001, a - .001, 0, a / 2, a / 2 + .0004); [0, Math.PI / 2].forEach(r => { const b = mesh(geo('box', a + .001, .001, .012), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .0006, 0, g); b.rotation.y = r; }); mesh(new THREE.TorusGeometry(.024, .003, 6, 20), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .022, 0, g).scale.x = .55; break; }
     case 'pyramide': { const m = mesh(geo('cyl', .004, .062, .1, 4), C({ roughness:.45, metalness:.2 }), 0, .05, 0, g); m.rotation.y = Math.PI / 4; const e = face(g, p, hq, .044, .034, 0, .032, .0325); e.rotation.x = -.41; [-1, 1].forEach(d => { const b = mesh(new THREE.TorusGeometry(.013, .0035, 6, 16), mat(c2, { roughness:.4 }), d * .013, .108, 0, g); b.scale.y = .6; b.rotation.z = d * .4; }); break; }
@@ -1497,6 +1503,7 @@ function buildCatalogue(g, p, hq) {
   }
 }
 
+let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
 let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
@@ -3195,7 +3202,7 @@ function panneau(brand, titre, sous, w, h) {   // panneau imprimé (fond de rayo
 const demos = new Map();
 function demoDe(p, brand) {
   if (p.type !== 'cat' || !['barre', 'etui', 'etuiV', 'boiteG', 'sachet', 'coffret', 'coffretG', 'cracker', 'pochon'].includes(p.forme)) return null;
-  if (!demos.has(p.ref)) { const max = p.forme.startsWith('coffret') || p.forme === 'cracker' ? 2 : p.forme === 'pochon' ? 4 : 1, L = contenus().contenu(p, brand).slice(0, max), x = []; let w = 0; L.forEach(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x; x.push(w + l / 2 - (b.min.x + b.max.x) / 2); w += l + .006; }); w -= .006; demos.set(p.ref, L.length ? { w, x:x.map(v => v - w / 2), g:() => contenus().contenu(p, brand).slice(0, max) } : null); }
+  if (!demos.has(p.ref)) { const max = p.forme.startsWith('coffret') || p.forme === 'cracker' ? 2 : p.forme === 'pochon' ? 4 : 1, L = contenus().contenu(p, brand).slice(0, max), x = []; let w = 0; L.forEach(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x; x.push(w + l / 2 - (b.min.x + b.max.x) / 2); w += l + .006; }); w -= .006; demos.set(p.ref, L.length ? { w, d:Math.min(.13, Math.max(.066, ...L.map(o => { const b = new THREE.Box3().setFromObject(o); return b.max.z - b.min.z; }))), dz:L.map(o => { const b = new THREE.Box3().setFromObject(o); return -(b.max.z + b.min.z) / 2; }), x:x.map(v => v - w / 2), g:() => contenus().contenu(p, brand).slice(0, max) } : null); }
   return demos.get(p.ref);
 }
 // remplit un emplacement avec plusieurs produits : exemplaires côte à côte, étiquette sous chacun, zone de prise par produit.
@@ -3211,7 +3218,7 @@ function garnir(s, spot, refs, brand, stock, theme) {
     stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), 0, .136, -.2505, h)); }
   let x = -larg() / 2; const recul = spot.bord ? .025 : .05;
   L.forEach(({ p, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
-    if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - .03); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, .066), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
+    if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - demo.d / 2 + .004); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, +(demo.d + .004).toFixed(3)), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.z += demo.dz[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
     const tailles = p.forme === 'parfum' || p.type === 'lsg' ? CONSEIL.formats(brand, p).map(f => f.ml).reverse() : [];
     for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[k % tailles.length] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
     const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
@@ -4863,6 +4870,7 @@ function openInspect(t) {
   const f0 = formatDe(p, brand); monterObjet(f0 ? { ...p, ml:f0.ml } : p, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
   renderActions();   // le bouton « Essayer sur moi » dépend du produit
+  if (['barre', 'sachet', 'boiteG', 'trousseP'].includes(p.forme) || p.ref === '13440') { const o = ins.obj; setTimeout(() => { if (inspecting && ins.obj === o && !ins.isOpen && !ins.busy) toggleOpen(true); }, 500); }   // l'aliment sort tout seul, le paquet reste à côté
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
   (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
   pickSound();
@@ -5259,11 +5267,11 @@ addEventListener('message', e => {
 addEventListener('keydown', e => { if (mirror) { e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); closeMirror(); } } }, true);
 function countUse(k) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
 
-function toggleOpen() {
+function toggleOpen(auto) {
   const P = ins.parts; if (!P || ins.busy) return;
   const opening = !ins.isOpen, o = P.obj, base = P.base, v = new THREE.Vector3();
   ins.busy = true; ins.hold = true; renderActions();
-  if (opening) countUse('ouvrir');
+  if (opening && auto !== true) countUse('ouvrir');
   const rx0 = ins.rx, ry0 = ins.ry, ryT = Math.round(ins.ry / (Math.PI * 2)) * Math.PI * 2;
   const steps = [[.3, k => { ins.rx = lerp(rx0, .1, k); ins.ry = lerp(ry0, ryT, k); }]];
   const grip = (dx = .15, dy = .07) => { o.getWorldPosition(v); return v.add(new THREE.Vector3(dx, dy, .06)).clone(); };
@@ -5277,7 +5285,7 @@ function toggleOpen() {
     else steps.push([.4, k => side(1 - k)], [.55, k => lift(1 - k), sfx.pop]);
     steps.push(handBack());
   } else if (P.type === 'boite') {   // couvercle, puis chaque objet sort et se range à côté de la boîte
-    const piv = ins.obj, s1 = P.s1 ||= piv.scale.x, dx = (P.tot + .03) / 2, sort = t => { const n = P.pos.length; P.pos.forEach((q, i) => { const u = Math.min(1, Math.max(0, t * (1 + (n - 1) * .22) - i * .22)), a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1), e = b * b * (3 - 2 * b); q.o.position.lerpVectors(q.dep, q.fin, e); q.o.position.y += P.h * 1.04 * Math.sin(a * Math.PI / 2) * (1 - e); q.o.scale.setScalar(q.k0 + (1 - q.k0) * e); q.o.position.x += (P.w / 2 + .03) * e; });
+    const piv = ins.obj, s1 = P.s1 ||= piv.scale.x, dx = (P.tot + .03) / 2, sort = t => { const n = P.pos.length; P.pos.forEach((q, i) => { const u = Math.min(1, Math.max(0, t * (1 + (n - 1) * .22) - i * .22)), a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1), e = b * b * (3 - 2 * b); q.o.position.lerpVectors(q.dep, q.fin, e); q.o.position.y += P.h * 1.04 * Math.sin(a * Math.PI / 2) * (1 - e); q.o.scale.setScalar(q.k0 + ((q.k1 || 1) - q.k0) * e); q.o.position.x += (P.w / 2 + .03) * e; });
       P.boite.g.position.x = -dx * t; o.position.x = -dx * t; piv.scale.setScalar(s1 * (1 + (P.zoom - 1) * t)); };
     if (opening) steps.push([.45, k => P.boite.ouvrir(k), () => { o.visible = true; sfx.box(); }], [.75 + P.pos.length * .13, sort]); else steps.push([.6 + P.pos.length * .1, k => sort(1 - k), () => { o.visible = false; }], [.4, k => P.boite.ouvrir(1 - k), sfx.box]);
   } else if (P.type === 'hinge') {

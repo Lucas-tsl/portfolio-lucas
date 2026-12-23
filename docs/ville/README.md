@@ -10,6 +10,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
+| Trousses, sacs, pinceaux, sachets, pochons | `public/ville/js/maroquinerie.js` |
+| Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
 | Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
@@ -44,6 +46,8 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Changer les produits de la caisse** : `CAISSE` dans `decors.js`.
 - **Ajouter un look** : une entrée dans `looks.json`, avec `occasions`. Les versions Light et Full face sont calculées.
 - **Ajouter un argument de vente** : `familles` ou `accords` dans `conseils.json`. Seulement des faits publiés par la marque, sans effet santé promis.
+- **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
+- **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu d'un coffret Jozz** : `JOZZ` dans `contenus.js`.
 
 ## Vérifier
@@ -64,6 +68,7 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 
 - Les produits en rayon sont fusionnés par boutique : seules les zones de prise invisibles sont cliquables.
 - Une géométrie modifiée à partir d'un cylindre ou d'une boîte doit recevoir `G.type = 'BufferGeometry'`, sinon la version allégée la recrée.
+- Les objets mis en scène ont deux finesses : détaillée en main (`hq`), légère en rayon. Comparer `voir.py boutiques` avant et après : il affiche les triangles et les appels de dessin.
 - Un personnage est fusionné en trois objets : sa couleur est dans ses sommets, pas dans sa matière.
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.

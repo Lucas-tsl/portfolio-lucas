@@ -5,7 +5,7 @@
 import sys
 from commun import image, lancer, page, planche
 
-VUES = {"fond": (-1.2, 3.2, -2.5, 1.6, -4), "caisse": (-3.4, -1.35, -3.8, 1.4, -3.8), "arriere": (-1.75, -4.3, -4, 1.35, -5.6), "coin": (3.2, -2.3, 5.75, 1.35, -4.75), "gauche": (-1.2, 1.6, -6, 2.3, 1.2), "entree": (0, 5.2, 0, 1.9, -3), "facade": (2.5, 14, 0, 2.6, 6)}
+VUES = {"snacks": (3.9, -1.2, 6.4, 1.2, -1.2), "sacs": (-4.6, -.3, -6.6, 1.25, -.3), "etal": (-2.3, 2.9, -2.3, 1.05, .6), "fond": (-1.2, 3.2, -2.5, 1.6, -4), "caisse": (-3.4, -1.35, -3.8, 1.4, -3.8), "arriere": (-1.75, -4.3, -4, 1.35, -5.6), "coin": (3.2, -2.3, 5.75, 1.35, -4.75), "gauche": (-1.2, 1.6, -6, 2.3, 1.2), "entree": (0, 5.2, 0, 1.9, -3), "facade": (2.5, 14, 0, 2.6, 6)}
 PLACER = """([b,v])=>{const G=__game,B=G.BRANDS.find(q=>q.id===b),c=Math.cos(B.rot),s=Math.sin(B.rot),W=(x,z)=>[B.pos[0]+x*c+z*s,B.pos[1]-x*s+z*c],[px,pz]=W(v[0],v[1]),[tx,tz]=W(v[2],v[4]),P=G.player;
  P.pos.x=px;P.pos.z=pz;P.yaw=Math.atan2(px-tx,pz-tz);P.pitch=Math.atan2(v[3]-1.65,Math.hypot(tx-px,tz-pz))}"""
 
