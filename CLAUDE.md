@@ -35,3 +35,12 @@ Pour chaque feature ou fix :
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog, docs)
 - `content/blog/` et `content/docs/` — contenu Markdown
 - `src/lib/og-image.tsx` — template partagé pour les OG images
+
+## Ville du Groupe Novi
+
+Avant de toucher à `public/ville` ou `public/essayage`, lire `docs/ville/README.md` (architecture, données, vérifications, pièges).
+
+- Nouveau code du jeu : un module dans `public/ville/js/`, pas dans `index.html`.
+- Produits, prix, rangement, conseils et looks sont des données JSON : ne pas les écrire en dur.
+- Après un changement visuel : regarder les planches de `tools/ville/voir.py`. Après un changement de rayon : lancer `tools/ville/portee.py`.
+- Ne merger la ville sur `main` qu'avec l'accord explicite de Lucas : le merge met en ligne.

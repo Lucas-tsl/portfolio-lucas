@@ -1,0 +1,2729 @@
+{
+ "senteurs": {
+  "614": {
+   "nom": "Rose Sublime",
+   "prix": 2500,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/rose-sublime-2/",
+   "stock": true,
+   "formats": "30ml, 100ml",
+   "contenances": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "ROSE SUBLIME, un parfum floral fruité qui combine la vivacité des agrumes avec la délicatesse de la rose et du géranium, enveloppée par des accords de musc et de bois pour une allure sophistiquée.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/07/les-senteurs-gourmandes-rose-sublime-eau-de-parfum-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/les-senteurs-gourmandes-rose-sublime-eau-de-parfum-roses-citron-bois-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/les-senteurs-gourmandes-rose-sublime-eau-de-parfum-flacon-allonge-1000x1000.webp"
+   ]
+  },
+  "629": {
+   "nom": "Amber Oud",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/amber-oud/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "AMBER OUD, l'énergie vive de la bergamote et la délicatesse de la rose, rencontre la sensualité du oud et de l'ambre, pour un parfum boisé oriental fascinant.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_AMBER-OUD-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/AMBER-OUD-PARFUM-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/AMBER-OUD-1-1000x1000.webp"
+   ]
+  },
+  "632": {
+   "nom": "Incense Oud",
+   "prix": 2500,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/incense-oud/",
+   "stock": true,
+   "formats": "30ml, 100ml",
+   "contenances": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "INCENSE OUD, un parfum boisé cuiré qui marie avec élégance la fumée envoûtante de l'encens à la noblesse des bois, révélant la puissance du cuir et de l'oud.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/INACTIF_INCENSE-OUD-100ML-1000x1000.jpg",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Incense-oud.png"
+   ]
+  },
+  "651": {
+   "nom": "Vanille de la Réunion",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/vanille-de-la-reunion/",
+   "stock": true,
+   "formats": "30ml, 15ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "VANILLE DE LA RÉUNION, un parfum gourmand vanillé qui célèbre la richesse et la chaleur enveloppante de la vanille, harmonieusement entrelacée avec des notes fraîches d'agrumes et la tendresse délicate des fleurs.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-DE-LA-REUNION-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/12/les-senteurs-gourmandes-vanille-de-la-reunion-eau-de-parfum-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/VANILLE-DE-LA-REUNION-PARFUM-1000x1000.webp"
+   ]
+  },
+  "657": {
+   "nom": "Vanille Chocolat",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/vanille-chocolat/",
+   "stock": true,
+   "formats": "100ml, 30ml, 15ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "Eau de Parfum VANILLE CHOCOLAT, un parfum gourmand épicé qui éveille les sens avec des accords vibrants de fruits et de fleurs, une touche épicée de noix de muscade et de cumin, le tout enveloppé par une vanille et un chocolat profonds.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-CHOCOLAT-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/12-3-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/82.png"
+   ]
+  },
+  "662": {
+   "nom": "Vanille Orientale",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/vanille-orientale/",
+   "stock": true,
+   "formats": "15ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     0
+    ]
+   },
+   "desc": "VANILLE ORIENTALE, un parfum gourmand où la réglisse et l'anis se mêlent à la douceur du caramel et la richesse enveloppante de la vanille et du musc, évoquant les parfums envoûtants et mystérieux de l'Orient.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/DC_VANILLE_ORIENTALE_100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/vanille-orientale.png"
+   ]
+  },
+  "673": {
+   "nom": "Café Tonka",
+   "prix": 1300,
+   "url": "https://lessenteursgourmandes.fr/produit/cafe-tonka-2/",
+   "stock": true,
+   "desc": "CAFÉ TONKA, un parfum gourmand épicé où l'arôme intense du café torréfié et du cacao se mêle à la douceur enveloppante de la fève tonka et à la chaleur du bois de cèdre.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/40-1.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/40-1.png"
+   ]
+  },
+  "674": {
+   "nom": "Tendre Madeleine",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/tendre-madeleine-2/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "TENDRE MADELEINE, une harmonie gourmande et épicée où la vivacité des agrumes se mêle à la douceur de l'amande et à la chaleur enveloppante de la cannelle et de la vanille.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_TENDRE-MADELEINE-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/50.jpg",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/TENDRE-MADELEINE-1000x1000.webp"
+   ]
+  },
+  "676": {
+   "nom": "Black Oud",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/black-oud/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "BLACK OUD, un parfum boisé épicé où l'encens intense et le pamplemousse éclatant fusionnent avec la chaleur du santal, du musc et du vétiver.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/3663395128802-zoom-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/les-senteurs-gourmandes-black-oud-eau-de-parfum-rose-pamplemousse-epices-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/les-senteurs-gourmandes-black-oud-eau-de-parfum-flacon-allonge-1000x1000.webp"
+   ]
+  },
+  "680": {
+   "nom": "Rose Oud",
+   "prix": 2000,
+   "url": "https://lessenteursgourmandes.fr/produit/rose-oud-2/",
+   "stock": true,
+   "desc": "ROSE OUD, un parfum boisé fleuri où la rose riche se fond dans la douceur sophistiquée de la vanille et du bois de santal.\nContenance : 15 ml",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/43-1.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Rose-oud.png"
+   ]
+  },
+  "685": {
+   "nom": "Musc Blanc",
+   "prix": 2500,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/musc-blanc/",
+   "stock": true,
+   "formats": "30ml, 100ml",
+   "contenances": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "Un parfum Musc Blanc floral et envoûtant — muguet délicat, rose sophistiquée et musc blanc pur. 87% naturel, fabriqué en France avec 21 jours de macération. Sillage doux et longue tenue. Disponible en 30ml et 100ml. Livraison offerte dès 40€.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_MUSC-BLANC-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/MUSC-BLANC-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/MUSC-BLANC-PARFUM-1000x1000.webp"
+   ]
+  },
+  "686": {
+   "nom": "Figue Sauvage",
+   "prix": 2500,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/figue-sauvage/",
+   "stock": true,
+   "formats": "30ml, 100ml",
+   "contenances": {
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "Eau de Parfum FIGUE SAUVAGE, un parfum fruité chypré puissant avec des notes de figue et d'orange, soutenues par l'intensité du musc et du santal.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_FIGUE-SAUVAGE-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/FIGUE-SAUVAGE-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/FIGUE-SAUVAGE-3-1000x1000.webp"
+   ]
+  },
+  "698": {
+   "nom": "Thé Absolu",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/the-absolu/",
+   "stock": true,
+   "formats": "15ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     0
+    ]
+   },
+   "desc": "THÉ ABSOLU, un parfum floral vert tonique où l'accord raffiné du thé se mêle harmonieusement à des notes pétillantes de bergamote et de menthe fraîche. Des nuances réconfortantes de musc blanc, d'ambre chaleureux et de vétiver lui offrent une profondeur apaisante.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/DC_THE_ABSOLU_100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/The-absolu-2.png"
+   ]
+  },
+  "699": {
+   "nom": "Prune Jasmin",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/prune-jasmin/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "PRUNE JASMIN, la douceur sucrée de la prune et du cassis rencontre l'élégance du jasmin, enveloppée par la chaleur de la vanille et du musc, pour un parfum fruité floral envoûtant.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_PRUNE-JASMIN-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/PRUNE-JASMIN-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/PRUNE-JASMIN-1-1000x1000.webp"
+   ]
+  },
+  "719": {
+   "nom": "Douceur d'agrumes",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/douceur-d-agrumes/",
+   "stock": true,
+   "formats": "100ml",
+   "contenances": {
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "DOUCEUR D'AGRUMES, un parfum hespéridé où l'énergie de l'orange, du citron et du pamplemousse, rencontre la douceur du musc et de la vanille.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/DC_DOUCEUR_D_AGRUMES_100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Douceur-dagrumes.png"
+   ]
+  },
+  "733": {
+   "nom": "Gel douche",
+   "prix": 350,
+   "url": "https://lessenteursgourmandes.fr/produit/gel-douche-rechargeable-2/",
+   "stock": false,
+   "desc": "Ce GEL DOUCHE RECHARGEABLE parfume votre corps et vos cheveux, transformant chaque douche en une évasion vers des horizons ensoleillés.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Gel-douche-rechargeable-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Sahmpoing-solideparfume-1.png"
+   ]
+  },
+  "735": {
+   "nom": "Mandarine Envoûtante",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/mandarine-envoutante/",
+   "stock": true,
+   "formats": "15ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "MANDARINE ENVOÛTANTE, un parfum hespéridé aromatique qui capture la vivacité de la mandarine et la fraîcheur du basilic dans un sillage boisé sec pour une touche sophistiquée.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_MANDARINE-ENVOUTANTE-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/113-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/114-1000x1000.webp"
+   ]
+  },
+  "738": {
+   "nom": "Bois de Néroli",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/bois-de-neroli/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "Eau de Parfum\nBOIS DE NEROLI, un parfum floral boisé où les agrumes délicats se mêlent à la profondeur captivante du vétiver et du musc.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_BOIS-DE-NEROLI-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Les-Senteurs-Gourmandes-Bois-de-Neroli-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/Parfum-Bois-de-Neroli-1000x1000.webp"
+   ]
+  },
+  "746": {
+   "nom": "SET DÉCOUVERTE",
+   "prix": 1000,
+   "url": "https://lessenteursgourmandes.fr/produit/set-decouverte-2/",
+   "stock": true,
+   "desc": "Découvrez l'univers ensoleillé et gourmand des Senteurs Gourmandes à travers un set découverte composé de 10 mini fioles de 2ml glissées dans un joli pochon en coton. Une invitation à explorer nos créations parfumées, entre douceur, sensualité et évasion.\nPlongez dans nos parfums emblématiques – floraux, fruités, vanillés ou boisés – et laissez-vous séduire par celui qui deviendra votre signature olfactive.\nÀ l'achat…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/11/lsg-set-decouverte-30dki00105-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/11/lsg-set-decouverte-30dki00105-3-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/11/lsg-set-decouverte-30dki00105-2-1000x1000.webp"
+   ]
+  },
+  "47828": {
+   "nom": "Fraîcheur Pamplemousse",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/fraicheur-pamplemousse/",
+   "stock": true,
+   "formats": "15ml, 30ml, 100ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "FRAÎCHEUR PAMPLEMOUSSE associe la vivacité pétillante de la bergamote, du pamplemousse et de la lavande à l'élégance subtile de la rose. En fond, le patchouli et le santal apportent une profondeur sensuelle, créant une fragrance fraîche et sophistiquée qui enveloppe d'une aura raffinée.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_FRAICHEUR-PAMPLEMOUSSE-100ML-1000x1000.jpg",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/01/FRAICHEUR-PAMPLEMOUSSE-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/01/FRAICHEUR-PAMPLEMOUSSE-1-1000x1000.webp"
+   ]
+  },
+  "48775": {
+   "nom": "Coffret Mandarine Envoûtante",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/coffret-mandarine-envoutante-2025/",
+   "stock": true,
+   "desc": "Découvrez notre coffret parfumé MANDARINE ENVOUTANTE, la combinaison parfaite d'un parfum aromatique et de son savon assorti. Cette création élégante sublime votre quotidien. Idéal pour offrir ou se faire plaisir.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/FDM-COFFRET-EDPSAV-MANDARINE-ENVOUTANTE-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/FDM-COFFRET-EDPSAV-MANDARINE-ENVOUTANTE-TOP-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/03/3663395129205-visuel_4-1000x1000.png"
+   ]
+  },
+  "48778": {
+   "nom": "Coffret Bois de Néroli",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/coffret-bois-de-neroli-2025/",
+   "stock": true,
+   "desc": "Coffret parfumé BOIS DE NÉROLI – Parfum floral boisé & savon assorti\nOffrez une expérience sensorielle unique avec notre coffret parfumé BOIS DE NÉROLI. Ce duo élégant associe un parfum floral boisé aux notes délicates et un savon parfumé assorti, pour prolonger le plaisir olfactif au quotidien. Une idée cadeau raffinée, idéale pour faire plaisir ou se faire plaisir. Fabriqué avec soin, ce coffret évoque douceur,…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/FDM-COFFRET-EDPSAV-BOIS-DE-NEROLI-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/FDM-COFFRET-EDPSAV-BOIS-DE-NEROLI-TOP-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/03/3663395129182-visuel_4-1-1000x1000.png"
+   ]
+  },
+  "50625": {
+   "nom": "LITCHI FLEURI",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/litchi-fleuri/",
+   "stock": true,
+   "desc": "LITCHI FLEURI associe la fraîcheur pétillante du litchi et du cassis à un cœur délicieusement gourmand de framboise et de lait de coco. En fond, le santal crémeux et la vanille veloutée révèlent une douceur sensuelle et réconfortante, composant une brume parfumée à l'aura exotique et florale.\nÀ vaporiser sans modération sur le corps et les cheveux, pour une caresse délicate et enivrante.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-LITCHI-FLEURI-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/LITCHI-FLEURI-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/LITCHI-FLEURI-1-1000x1000.png"
+   ]
+  },
+  "50627": {
+   "nom": "HIBISCUS RUBIS",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/hibiscus-rubis/",
+   "stock": true,
+   "desc": "HIBISCUS RUBIS dévoile un sillage captivant, où l'énergie vive du pamplemousse et du poivre rose se mêle à la sensualité flamboyante de la grenade, de l'hibiscus et de l'orchidée rubis. En fond, les notes boisées de cèdre, de cashmeran et de mousse signent une empreinte audacieuse et envoûtante. Une brume parfumée sans alcool, douce et captivante, à vaporiser sans modération sur le corps et les cheveux.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-HIBISCUS-RUBIS-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/BRUME-HIBISCUS-RUBIS-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/HIBISCUS-RUBIS-1000x1000.png"
+   ]
+  },
+  "50628": {
+   "nom": "SABLE CHAUD",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/sable-chaud/",
+   "stock": true,
+   "desc": "SABLE CHAUD capture l'éclat doré d'un soleil caressant, mêlant la fraîcheur délicate de la fleur de lotus à la douceur enveloppante du lait de coco. En cœur, la tubéreuse et l'ylang-ylang déploient des accents solaires, réchauffés par des notes de sable chaud. En fond, la vanille dorée et l'ambre sensuel laissent un sillage lumineux et addictif.\nUne brume parfumée sans alcool, gorgée de liberté et de soleil, à…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-SABLE-CHAUD-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/BRUME-SABLE-CHAUD-1-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/06/SABLE-CHAUD-2-1000x1000.png"
+   ]
+  },
+  "51342": {
+   "nom": "BOIS DES EAUX",
+   "prix": 2000,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/bois-des-eaux/",
+   "stock": true,
+   "formats": "30ml, 100ml, 15ml",
+   "contenances": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "BOIS DES EAUX associe la fraîcheur vibrante de la bergamote et du thé à la douceur floral de la lavande et de la fleur de sel. En fond, le cèdre vient apporter une touche sèche et élégante, révélant une fragrance à la fois captivante, audacieuse et pleine de caractère. Une composition lumineuse et équilibrée, qui laisse sur la peau une empreinte élégante et moderne.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_BOIS-DES-EAUX-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/07/BOIS-DES-EAUX-1-1000x1000.png",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/07/BOIS-DES-EAUX-1000x1000.webp"
+   ]
+  },
+  "52579": {
+   "nom": "Coffret Vanille de la Réunion",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/coffret-vanille-de-la-reunion-noel-2025/",
+   "stock": true,
+   "desc": "Découvrez notre coffret parfumé VANILLE DE LA RÉUNION, une fragrance chaude et gourmande portée par la vanille, la pomme et le patchouli. Accompagné d'un vaporisateur de sac réutilisable, pour emporter votre parfum partout avec vous.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-VANILLE-DE-LA-REUNION-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-VANILLE-DE-LA-REUNION-TOP-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/08/76-1000x1000.png"
+   ]
+  },
+  "52591": {
+   "nom": "Coffret Bois des Eaux",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/coffret-bois-des-eaux/",
+   "stock": true,
+   "desc": "Découvrez notre coffret parfumé BOIS DES EAUX, une fragrance boisée aquatique portée par la bergamote, le thé et le bois de cèdre. Accompagné d'un vaporisateur de sac réutilisable, pour emporter votre parfum partout avec vous.\nLe vaporisateur de sac inclus dans le coffret peut être doré ou argenté, selon la version du coffret.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-BOIS-DES-EAUX-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-BOIS-DES-EAUX-TOP-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/08/Coffret-bois-des-eaux-1000x1000.png"
+   ]
+  },
+  "52599": {
+   "nom": "Coffret Fraîcheur Pamplemousse",
+   "prix": 3900,
+   "url": "https://lessenteursgourmandes.fr/produit/coffret-fraicheur-pamplemousse/",
+   "stock": true,
+   "desc": "Découvrez notre coffret parfumé FRAÎCHEUR PAMPLEMOUSSE, une fragrance fruitée et pétillante portée par le pamplemousse, la rose et un fond boisé de santal. Accompagné d'un vaporisateur de sac réutilisable, pour emporter votre parfum partout avec vous.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-FRAICHEUR-PAMPLEMOUSSE-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/NOEL-COFFRET-EDP-100-VAPO-FRAICHEUR-PAMPLEMOUSSE-TOP-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2025/08/Coffret-Fraicheur-Pamplemousse-1-1000x1000.png"
+   ]
+  },
+  "57182": {
+   "nom": "Poire Magnolia",
+   "prix": 2500,
+   "apartir": true,
+   "url": "https://lessenteursgourmandes.fr/produit/poiremagnolia/",
+   "stock": true,
+   "formats": "30ml, 100ml",
+   "contenances": {
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "desc": "POIRE MAGNOLIA associe la fraîcheur lumineuse de la bergamote à la gourmandise juteuse de la poire, comme une caresse de l'aube sur la peau. En cœur, un bouquet floral délicat de magnolia, de pivoine, de rose et de jasmin s'épanouit avec grâce, porté par un souffle printanier. En fond, le bois de santal et le musc blanc enveloppent la composition d'une douceur raffinée, révélant une fragrance tendre et lumineuse.",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_POIRE-MAGNOLIA-100ML-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/01/Poire-Magnolia-2-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/01/Poire-Magnolia-Les-Senteurs-Gourmandes-1000x1000.webp"
+   ]
+  },
+  "58215": {
+   "nom": "MANGUE TIARE",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/mangue-tiare/",
+   "stock": true,
+   "desc": "MANGUE TIARÉ s'ouvre sur un accord fruité et rafraîchissant où la pastèque juteuse et la pêche blanche veloutée dévoilent une douceur estivale. En cœur, la mangue gourmande se mêle à la framboise acidulée et à la fleur de tiaré pour créer un bouquet exotique et solaire. En fond, le cèdre, le cristal de mousse et les muscs blancs prolongent le sillage avec une sensualité douce et enveloppante.\nUne brume parfumée sans…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-MANGUE-TIARE-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/MANGUE-TIARE-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/MANGUE-TIARE-LES-SENTEURS-GOURMANDES-1000x1000.webp"
+   ]
+  },
+  "58217": {
+   "nom": "BOUQUET LUMIERE",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/bouquet-lumiere/",
+   "stock": true,
+   "desc": "BOUQUET LUMIÈRE s'ouvre sur un accord frais et éclatant où l'ylang-ylang solaire se mêle à la vivacité du citron et à la touche fruitée du cassis. En cœur, la rose délicate s'accorde à la violette poudrée et au muguet pour créer un bouquet floral élégant et harmonieux. En fond, le muscs blanc, le benjoin et le cèdre prolongent le sillage avec une douceur enveloppante et raffinée.\nUne brume parfumée sans alcool,…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-BOUQUET-LUMIERE-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/Bouquet-Lumiere-2-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/BOUQUET-LUMIERE-Les-Senteurs-Gourmandes-1000x1000.webp"
+   ]
+  },
+  "58218": {
+   "nom": "VANILLE NUAGE",
+   "prix": 1800,
+   "url": "https://lessenteursgourmandes.fr/produit/vanille-nuage/",
+   "stock": true,
+   "desc": "VANILLE NUAGE dévoile une gourmandise aérienne où la pistache croquante et l'amande délicate s'ouvrent sur la fraîcheur subtile du muguet. En cœur, l'héliotrope poudré et le jasmin délicat s'entrelacent avec une touche de fleur de sel pour créer un accord doux et raffiné. En fond, la vanille chaleureuse, le santal crémeux et la fève tonka prolongent le sillage avec une sensualité enveloppante et addictive.\nUne brume…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/BRUME-PARFUMEE-200ML-VANILLE-NUAGE-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/VANILLE-NUAGE-1-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/VANILLE-NUAGE-2-1000x1000.webp"
+   ]
+  },
+  "64055": {
+   "nom": "Emballage cadeau - Pochon en coton. Le coloris est envoyé aléato",
+   "prix": 250,
+   "url": "https://lessenteursgourmandes.fr/produit/emballage-cadeaupochon-en-coton/",
+   "stock": true,
+   "desc": "Un joli pochon en coton aux couleurs de l'univers Les Senteurs Gourmandes, idéal pour glisser et protéger vos essentiels.\nIl peut notamment être utilisé pour emballer un parfum et en faire un joli cadeau, mais aussi pour ranger et transporter vos brumes, accessoires ou petits objets du quotidien.\nSon motif coloré existe en 4 coloris.\nLe coloris est envoyé aléatoirement selon les disponibilités.\nRéutilisable à…",
+   "photosSite": [
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/10/les-quatre-pochons-en-packshot-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/10/parfums-sortant-du-pochon-rouge-1000x1000.webp",
+    "https://lessenteursgourmandes.fr/wp-content/uploads/2026/10/gros-plan-sur-les-pochons-superposes-1000x1000.webp"
+   ]
+  }
+ },
+ "physiomins": {
+  "134": {
+   "nom": "Velouté protéiné poulet",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/nutrition-proteinee/134-alimentaire-physiomins-veloute-proteine-poulet-preparation-proteinee-en-poudre-mixte-phs0k00225-3663395608489.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Saveur velouté au poulet\nLes préparations protéinées en poudre sont des suppléments pour composer vos repas.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/134-1.webp"
+   ]
+  },
+  "137": {
+   "nom": "Velouté protéiné légumes",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/nutrition-proteinee/137-alimentaire-physiomins-veloute-proteine-legumes-preparation-en-poudre-proteinee-mixte-phs0k00525-3663395196672.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Saveur velouté aux légumes\nLes préparations protéinées en poudre sont des suppléments pour composer vos repas.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/137-1.webp"
+   ]
+  },
+  "138": {
+   "nom": "Velouté protéiné champignons",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/nutrition-proteinee/138-alimentaire-physiomins-veloute-proteine-champignons-preparation-en-poudre-proteinee-mixte-phs0k00625-3663395794649.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Saveur velouté aux champignons\nLes préparations protéinées en poudre sont des suppléments pour composer vos repas.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/138-1.webp"
+   ]
+  },
+  "140": {
+   "nom": "Soupe thaï protéinée",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/nutrition-proteinee/140-alimentaire-physiomins-soupe-thai-proteinee-preparation-en-poudre-proteinee-mixte-phs0k10125-3663395246391.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Saveur exotique thaï\nLes préparations protéinées en poudre sont des suppléments pour composer vos repas. Que vous soyez en phase de rééquilibrage alimentaire ou à la recherche d'une alimentation hyper-protéinée, la soupe protéinée saveur thaï s'intègrera parfaitement à votre plan nutritionnel.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/140-1.webp"
+   ]
+  },
+  "152": {
+   "nom": "Barre chocolat protéinée croustillante",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/snack-/152-soin-physiomins-barre-chocolat-proteinee-croustillante-riche-en-fibres-et-en-proteines-mixte-phs0l00215-3663395453829.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Saveur chocolat enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/152-1.webp"
+   ]
+  },
+  "153": {
+   "nom": "Barre noix de coco protéinée croustillante",
+   "prix": 990,
+   "url": "https://www.physiomins.com/snack-/153-soin-physiomins-barre-noix-de-coco-proteinee-croustillante-riche-en-proteines-et-en-fibres-mixte-phs0l00315-3663395204001.html",
+   "stock": true,
+   "desc": "Ce produit à une DDM (date de durabilité minimale) plus courte. Il reste sûr, efficace et parfaitement utilisable.\n✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Saveur noix de coco enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/153-1.webp"
+   ]
+  },
+  "156": {
+   "nom": "Barre cranberry grenade protéinée croustillante",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/snack-/156-alimentaire-physiomins-barre-cranberry-grenade-proteinee-croustillante-riche-en-proteines-et-en-fibres-mixte-phs0l00615-3663395820690.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Saveur chocolat enrobage chocolat noir\n✓ Sans sucres ajoutés\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/156-1.webp"
+   ]
+  },
+  "161": {
+   "nom": "Barre double chocolat protéinée",
+   "prix": 990,
+   "url": "https://www.physiomins.com/snack-/161-alimentaire-physiomins-barre-double-chocolat-proteinee-riche-en-proteines-et-en-fibres-mixte-phs0l01115-3760215893176.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Saveur double chocolat\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/161-1.webp"
+   ]
+  },
+  "162": {
+   "nom": "Gaufrettes protéinées vanille",
+   "prix": 1590,
+   "url": "https://www.physiomins.com/snack-/162-alimentaire-physiomins-gaufrettes-proteinees-vanille-en-cas-riche-en-proteines-mixte-phs0l20115-3663395704334.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Saveur gourmande : vanille\nPrêtes à consommer, les gaufrettes protéinées sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/162-1.webp"
+   ]
+  },
+  "163": {
+   "nom": "Gaufrettes protéinées chocolat",
+   "prix": 1590,
+   "url": "https://www.physiomins.com/snack-/163-alimentaire-physiomins-gaufrettes-proteinees-chocolat-en-cas-proteine-mixte-phs0l20215-3663395607123.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Saveur gourmande : chocolat\nPrêtes à consommer, les gaufrettes protéinées sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/163-1.webp"
+   ]
+  },
+  "164": {
+   "nom": "Gaufrettes protéinées mocha café",
+   "prix": 1590,
+   "url": "https://www.physiomins.com/snack-/164-alimentaire-physiomins-gaufrettes-proteinees-mocha-cafe-en-cas-proteine-mixte-phs0l20315-3663395326628.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Saveur gourmande : mocha café\nPrêtes à consommer, les gaufrettes protéinées sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.\nCatégorie Anti Gaspi : DLUO courtes\nDans la limite des stocks disponible.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/164-1.webp"
+   ]
+  },
+  "168": {
+   "nom": "Gaufrettes chocolat noisette protéinées",
+   "prix": 1590,
+   "url": "https://www.physiomins.com/snack-/168-alimentaire-physiomins-gaufrettes-chocolat-noisette-proteinees-en-cas-proteine-mixte-phs0l20715-3663395671629.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Saveur gourmande : chocolat noisette\nPrêtes à consommer, les gaufrettes protéinées sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/168-1.webp"
+   ]
+  },
+  "172": {
+   "nom": "Madeleine allégée en sucres",
+   "prix": 790,
+   "url": "https://www.physiomins.com/snack-/172-alimentaire-physiomins-madeleine-allegee-en-sucres-sans-sucre-ajoutes-mixte-phs0l30225-3663395638714.html",
+   "stock": true,
+   "desc": "✓ Faible teneur en sucres\nPrêtes à consommer, les madeleines allégées en sucres sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/172-1.webp"
+   ]
+  },
+  "173": {
+   "nom": "Muesli protéiné chocolat caramel",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/petit-dejeuner-boissons/173-alimentaire-physiomins-muesli-proteine-chocolat-caramel-petit-dejeuner-proteine-mixte-phs0l40115-3663395487916.html",
+   "stock": true,
+   "desc": "✓ 11,7g de protéines par sachet\n✓ Granola composé de pétales de soja et flocons d'avoine complets\n✓ Saveur gourmande : chocolat caramel\nLe muesli Physiomins riche en protéines se déguste au petit déjeuner ou comme collation saine et gourmande pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/173-1.webp"
+   ]
+  },
+  "174": {
+   "nom": "Muesli protéiné fruits rouges",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/petit-dejeuner-boissons/174-alimentaire-physiomins-muesli-proteine-fruits-rouges-petit-dejeuner-proteine-mixte-phs0l40215-3663395905342.html",
+   "stock": true,
+   "desc": "✓ 11,4g de protéines par sachet\n✓ Granola composé de pétales de soja et flocons d'avoine complets\n✓ Saveur gourmande : fruits rouges\nLe muesli Physiomins riche en protéines se déguste au petit déjeuner ou comme collation saine et gourmande pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/174-1.webp"
+   ]
+  },
+  "184": {
+   "nom": "Brownie allégé en sucres",
+   "prix": 790,
+   "url": "https://www.physiomins.com/snack-/184-alimentaire-physiomins-brownie-allege-en-sucres-saveur-cacao-mixte-phs0l60125-3663395163759.html",
+   "stock": true,
+   "desc": "✓ Faible teneur en sucres\n✓ Saveur cacao\nPrêt à consommer, le brownie à faible teneur en sucre se déguste comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/184-1.webp"
+   ]
+  },
+  "188": {
+   "nom": "Boisson protéinée pêche mangue",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/boissons/188-soin-physiomins-boisson-proteinee-peche-mangue-boisson-froide-riche-en-proteines-mixte-phs0m00230-3663395782615.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Faible teneur en sucres\n✓ À mélanger soi-même avec de l'eau\nLes boissons protéinées Physiomins sont des suppléments pour composer vos petits-déjeuners ou vos pauses gourmandes de la journée.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/188-1.webp"
+   ]
+  },
+  "190": {
+   "nom": "Chocolat chaud protéiné",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/boissons/190-soin-physiomins-chocolat-chaud-proteine-boisson-chaude-riche-en-proteines-mixte-phs0m20130-3663395675672.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ Sans sucres ajoutés\n✓ Riche en calcium et en fibres\n✓ À mélanger soi-même avec de l'eau\nLes boissons protéinées Physiomins sont des suppléments pour composer vos petits-déjeuners ou vos pauses gourmandes de la journée.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/190-1.webp"
+   ]
+  },
+  "191": {
+   "nom": "Cappuccino protéiné",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/boissons/191-soin-physiomins-cappuccino-proteine-boisson-chaude-riche-en-proteines-mixte-phs0m20230-3663395306798.html",
+   "stock": true,
+   "desc": "✓ 18g de protéines par portion\n✓ À mélanger soi-même avec de l'eau\nLes boissons protéinées Physiomins sont des suppléments pour composer vos petits-déjeuners ou vos pauses gourmandes de la journée.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/191-1.webp"
+   ]
+  },
+  "199": {
+   "nom": "Spaghettis bolognaise protéinés",
+   "prix": 1225,
+   "url": "https://www.physiomins.com/soupes-plats-desserts/199-alimentaire-physiomins-spaghettis-bolognaise-proteines-preparation-en-poudre-proteinee-mixte-phs0k25240-3663395864298.html",
+   "stock": true,
+   "desc": "✓ 12g de protéines par portion\n✓ Riche en fibres\n✓ Recette à base de soja\n✓ Facile à préparer",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/199-1.webp"
+   ]
+  },
+  "201": {
+   "nom": "Chips protéinées sel et vinaigre",
+   "prix": 990,
+   "url": "https://www.physiomins.com/aperitif/201-soin-physiomins-chips-proteinees-sel-et-vinaigre-riche-en-proteines-et-pauvre-en-glucides-mixte-phs0k40115-3663395926866.html",
+   "stock": true,
+   "desc": "Ce produit à une DDM (date de durabilité minimale) plus courte. Il reste sûr, efficace et parfaitement utilisable.\nDDM : 30/06/2026\n✓ 11g de protéines par portion\n✓ Pauvre en glucides (2,8g par portion)\n✓ Riche en fibres\n✓ Saveur sel et vinaigre\nPrêtes à consommer, les chips protéinées saveur sel et vinaigre sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la journée ou à…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/201-1.webp"
+   ]
+  },
+  "202": {
+   "nom": "Chips protéinées barbecue",
+   "prix": 990,
+   "url": "https://www.physiomins.com/aperitif/202-soin-physiomins-chips-proteinees-barbecue-riche-en-proteines-et-pauvre-en-glucides-mixte-phs0k40215-3663395650020.html",
+   "stock": true,
+   "desc": "Ce produit à une DDM (date de durabilité minimale) plus courte. Il reste sûr, efficace et parfaitement utilisable.\nDDM : 31/05/2026\n✓ 11g de protéines par portion\n✓ Pauvre en glucides (4,4g par portion)\n✓ Riche en fibres\n✓ Saveur barbecue\nPrêtes à consommer, les chips protéinées saveur sel et vinaigre sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la journée ou à l'apéritif.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/202-1.webp"
+   ]
+  },
+  "203": {
+   "nom": "Chips protéinées tortilla fromage",
+   "prix": 990,
+   "url": "https://www.physiomins.com/aperitif/203-soin-physiomins-chips-proteinees-tortilla-fromage-riche-en-proteines-et-pauvre-en-glucides-mixte-phs0k40315-3663395903041.html",
+   "stock": true,
+   "desc": "✓ 11g de protéines par portion\n✓ Pauvre en glucides (4,9g par portion)\n✓ Riche en fibres\n✓ Saveur tortilla fromage\nPrêtes à consommer, les chips protéinées saveur sel et vinaigre sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la journée ou à l'apéritif.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/203-1.webp"
+   ]
+  },
+  "204": {
+   "nom": "Barre double chocolat caramel protéinée",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/snack-/204-alimentaire-physiomins-barre-double-chocolat-caramel-proteinee-riche-en-proteines-et-en-fibres-mixte-phs0l01215-3663395562897.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur gourmande : double chocolat caramel\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/204-1.webp"
+   ]
+  },
+  "205": {
+   "nom": "Barre chocolat noisette faible en sucres",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/205-alimentaire-physiomins-barre-chocolat-noisette-faible-en-sucres-riche-en-proteines-et-sans-sucres-ajoutes-mixte-phs0l01315-3663395498165.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Pauvre en sucres : < 5g de glucides par portion\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur chocolat noisette\nPrêtes à consommer, les barres protéinées Physiomins à faible teneur en sucres sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/205-1.webp"
+   ]
+  },
+  "206": {
+   "nom": "Barre fraise faible en sucres",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/206-alimentaire-physiomins-barre-fraise-faible-en-sucres-riche-en-proteines-et-sans-sucres-ajoutes-mixte-phs0l01415-3663395369632.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Pauvre en sucres : < 5g de glucides par portion\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur fraise\nPrêtes à consommer, les barres protéinées Physiomins à faible teneur en sucres sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/206-1.webp"
+   ]
+  },
+  "207": {
+   "nom": "Barre pistache faible en sucres",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/207-alimentaire-physiomins-barre-pistache-faible-en-sucres-riche-en-proteines-et-sans-sucres-ajoutes-mixte-phs0l01515-3663395469479.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Pauvre en sucres : < 5g de glucides par portion\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur chocolat pistache\nPrêtes à consommer, les barres protéinées Physiomins à faible teneur en sucres sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/207-1.webp"
+   ]
+  },
+  "208": {
+   "nom": "Boules protéinées chocolat au lait",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/snack-/208-alimentaire-physiomins-boules-proteinees-chocolat-au-lait-riches-en-proteines-mixte-phs0l45215-3663395588569.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Boules de soja soufflé\n✓ Enrobage chocolat au lait\nPrêtes à consommer, les boules de soja protéinées saveur chocolat au lait sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/208-1.webp"
+   ]
+  },
+  "210": {
+   "nom": "Milk-shake fraise substitut de repas",
+   "prix": 1790,
+   "url": "https://www.physiomins.com/substituts-de-repas/210-soin-physiomins-milk-shake-fraise-substitut-de-repas-riche-en-proteines-et-en-fibres-mixte-phs0l65125-3663395355376.html",
+   "stock": true,
+   "desc": "Ce produit à une DDM (date de durabilité minimale) plus courte. Il reste sûr, efficace et parfaitement utilisable.\nDDM : 30/06/2026\n✓ 1 milk-shake = un repas complet\n✓ 1 portion + 250 ml de lait écrémé = 19g de protéines\n✓ Riche en fibres\n✓ Saveur fraise\nFacile à préparer, les milk-shakes Physiomins riches en protéines remplacent occasionnellement un repas. Ils contiennent tous les nutriments et apports caloriques…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/210-1.webp"
+   ]
+  },
+  "211": {
+   "nom": "Milk-shake chocolat substitut de repas",
+   "prix": 1790,
+   "url": "https://www.physiomins.com/substituts-de-repas/211-soin-physiomins-milk-shake-chocolat-substitut-de-repas-riche-en-proteines-et-en-fibres-mixte-phs0l65225-3663395903225.html",
+   "stock": true,
+   "desc": "✓ 1 milk-shake = un repas complet\n✓ 1 portion + 250 ml de lait écrémé = 19g de protéines\n✓ Riche en fibres\n✓ Saveur chocolat\nFacile à préparer, les milk-shakes Physiomins riches en protéines remplacent occasionnellement un repas. Ils contiennent tous les nutriments et apports caloriques dont votre organisme a besoin.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/211-1.webp"
+   ]
+  },
+  "214": {
+   "nom": "Shaker gradué",
+   "prix": 600,
+   "url": "https://www.physiomins.com/nutrition-proteinee/214-alimentaire-physiomins-shaker-gradue-mixte-phs9400555-3663395436365.html",
+   "stock": true,
+   "desc": "✓ Contenance : 300 ml\n✓ Couvercle hermétique sans fuite\n✓ Compatible avec le micro-ondes\n✓ Pratique à transporter",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/214-1.webp"
+   ]
+  },
+  "218": {
+   "nom": "Tisane Digestion",
+   "prix": 432,
+   "url": "https://www.physiomins.com/digestion-microbiote/218-soin-physiomins-tisane-digestion-facilite-la-digestion-mixte-phs0b00305-3663395337976.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Menthe Poivrée aide à réduire les spasmes et facilite la digestion\n✓ La Mélisse permet la relaxation du corps en luttant contre les troubles du sommeil et le stress chronique\n✓ Le Fenouil aide à la digestion et soulage les douleurs abdominales et d'estomac\nPosologie : Prenez 15 ml, 2 fois par jour, 15 minutes avant les principaux repas",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/218-1.webp"
+   ]
+  },
+  "219": {
+   "nom": "Thé Drainant",
+   "prix": 720,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/219-soin-physiomins-the-drainant-draine-l-exces-d-eau-mixte-phs0d00610-3663395628746.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Thé Vert aide à réduire la rétention d'eau et les toxines grâce à ses propriétés diurétiques\n✓ L'Hibiscus renforce l'élimination rénale de l'eau\n✓ La Vigne Rouge stimule la circulation et favorise le retour veineux\nPosologie : versez de l'eau frémissante dans une tasse, laissez infuser le sachet 3-5 min selon l'intensité désirée.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/219-1.webp"
+   ]
+  },
+  "228": {
+   "nom": "Energie",
+   "prix": 1900,
+   "url": "https://www.physiomins.com/vitalite-energie/228-complement-alimentaire-physiomins-energie-lutte-contre-la-fatigue-passagere-mixte-phs0a01605-3663395969375.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ L'Acérola Source naturelle de Vitamine C, elle contribue à réduire la fatigue, participe à un métabolisme énergétique normal et soutient le fonctionnement normal du système immunitaire.\n✓ Le Guarana Source naturelle de caféine, il aide à soutenir la vigilance et le tonus en cas de fatigue passagère.\n✓ La Maca Plante traditionnellement utilisée pour soutenir la vitalité et accompagner…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/228-1.webp"
+   ]
+  },
+  "230": {
+   "nom": "Sérénité",
+   "prix": 1900,
+   "url": "https://www.physiomins.com/vitalite-energie/230-soin-physiomins-serenite-diminue-le-stress-mixte-phs0a01005-3663395820195.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Coquelicot favorise l'amélioration de la qualité du sommeil et la réduction de la nervosité.\n✓ La Lavande contribue à diminuer l'anxiété et a un effet relaxant\n✓ Le Melon diminue le stress et maintient une bonne performance mentale et physique.\nvegan\nsans\ncolorants\nartificiels\nsans\ngluten\nPosologie : Prenez 1 gélule avec un verre d'eau, de préférence le matin.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/230-1.webp"
+   ]
+  },
+  "235": {
+   "nom": "Élimination",
+   "prix": 2000,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/235-soin-physiomins-elimination-reduit-l-exces-d-eau-mixte-phs0d00910-3663395660746.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Frêne favorise l'élimination des toxines et draine l'excès d'eau de l'organisme grâce à ses propriétés diurétiques\n✓ Le Guarana facilite la circulation sanguine et la lipolyse pour enclencher la perte de poids\n✓ Le Radis Noir c aide à détoxifier le foie\nvegan\nsans\ncolorants\nartificiels\nPosologie : Prenez 4 comprimés avec un verre d'eau le matin.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/235-1.webp"
+   ]
+  },
+  "236": {
+   "nom": "Expert Cellulite",
+   "prix": 1800,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/236-soin-physiomins-expert-cellulite-lutte-contre-les-capitons-cutanes-mixte-phs0d01010-3663395300628.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Guarana facilite la circulation sanguine et la lipolyse pour enclencher la perte de poids\n✓ Le Pissenlit contribue à drainer et à éliminer les toxines de l'organisme\n✓ Le Thé Vert aide à réduire la rétention d'eau et les toxines grâce à ses propriétés diurétiques\nvegan\nsans\ncolorants\nartificiels\nPosologie : Prenez 25 ml purs ou dilués dans un verre d'eau",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/236-1.webp"
+   ]
+  },
+  "237": {
+   "nom": "Silhouette Légère",
+   "prix": 1900,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/237-soin-physiomins-silhouette-legere-reduit-les-zones-rebelles-mixte-phs0d01110-3663395254464.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Thé Vert aide à réduire la rétention d'eau et les toxines grâce à ses propriétés diurétiques\n✓ Le Fenouil facilite la digestion et soulage les maux d'estomac et les douleurs abdominales\n✓ Le complexe d'extraits végétaux active la circulation et favorise le confort digestif\nvegan\nsans\ncolorants\nartificiels\nsans\ngluten\nPosologie : Prenez 15 ml, 2 fois par jour, 15 minutes avant les…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/237-1.webp"
+   ]
+  },
+  "302": {
+   "nom": "Tonus Vitalité",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/vitalite-energie/302-soin-physiomins-tonus-vitalite-diminue-la-fatigue-mixte-phs0a00505-3663395352962.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Spiruline contribue à stimuler l'énergie\n✓ Vitamines A, B, C, E : anti-oxydants puissants\n✓ Les Minéraux boostent l'énergie et jouent le rôle d'anti fatigue\nPosologie : Prenez 1 gélule le matin et 1 le midi, 15 minutes avant le repas.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/302-1.webp"
+   ]
+  },
+  "310": {
+   "nom": "Régulation",
+   "prix": 1750,
+   "url": "https://www.physiomins.com/brule-graisse/310-soin-physiomins-regulation-destocke-et-brule-les-graisses-mixte-phs0d10710-3663395978063.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Guarana facilite la circulation sanguine et la lipolyse pour enclencher la perte de poids\n✓ L'Avoine régule la sensation de faim et piège les graisses\n✓ Les Queues de Cerise favorisent le bon fonctionnement rénal et le drainage des déchets\nvegan\nsans\ncolorants\nartificiels\nPosologie : Prenez 4 comprimés pendant le repas principal avec un verre d'eau.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/310-1.webp"
+   ]
+  },
+  "311": {
+   "nom": "Brûle Graisse",
+   "prix": 1800,
+   "url": "https://www.physiomins.com/brule-graisse/311-complement-alimentaire-physiomins-brule-graisse-elimination-des-graisses-mixte-phs0d10910-3663395238549.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Noix de Kola favorise la transformation des graisses en énergie.\n✓ Le Guarana la circulation sanguine et la lipolyse pour enclencher la perte de poids\n✓ Le Thé Vert aide à réduire la rétention d'eau et les toxines grâce à ses propriétés diurétiques.\nsans\ncolorants\nartificiels\nPosologie : Prenez 3 gélules le matin et 3 le midi avec un verre d'eau pendant le repas.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/311-1.webp"
+   ]
+  },
+  "314": {
+   "nom": "Booster",
+   "prix": 1900,
+   "url": "https://www.physiomins.com/brule-graisse/314-soin-physiomins-booster-accelere-le-metabolisme-et-brule-les-graisses-mixte-phs0d20510-3663395799903.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Cassis soutient le métabolisme et stimule les fonctions d'élimination\n✓ Le L-Carnitine favorise le déstockage des graisses et la production d'énergie\n✓ Le Kola stimule le système nerveux et aide à brûler les graisses\nvegan\nsans\ncolorants\nartificiels\nsans\ngluten\nPosologie : Prenez 25 ml, purs ou dilués dans un verre d'eau.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/314-1.webp"
+   ]
+  },
+  "315": {
+   "nom": "Capteur de Graisses",
+   "prix": 1000,
+   "url": "https://www.physiomins.com/brule-graisse/315-soin-physiomins-capteur-de-graisses-absorbe-les-graisses-sucres-mixte-phs0d20610-3663395986990.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Nopal permet de limiter le stockage des graisses ingérées lors d'un repas\n✓ Le Sureau facilite l'élimination des toxines de l'organisme\n✓ Le Chrome favorise la régulation du taux de glycémie dans le sang pour réduire les envies de sucres et de grignotages\nvegan\nsans\ngluten\nPosologie : Diluez 1 stick dans un verre d'eau, 30 min avant le repas le midi.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/315-1.webp"
+   ]
+  },
+  "316": {
+   "nom": "Détox",
+   "prix": 1800,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/316-soin-physiomins-detox-soutient-les-systemes-de-detoxification-mixte-phs0d00710-3663395267693.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ L'artichaut favorise la digestion et la détoxification du foie pour l'élimination des toxines\n✓ Le Pissenlit contribue à drainer et à éliminer les toxines de l'organisme\n✓ Le Fenouil aide à la digestion et soulage les maux d'estomac et les douleurs abdominales\nvegan\nsans\ncolorants\nartificiels\nPosologie : Prenez 30 ml, purs ou dilués dans un verre d'eau le matin.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/316-1.webp"
+   ]
+  },
+  "324": {
+   "nom": "Drainage",
+   "prix": 1800,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/324-soin-physiomins-drainage-draine-et-purifie-mixte-phs0d00810-3663395979411.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Pissenlit contribue à drainer, à éliminer les toxines de l'organisme grâce à son action diurétique\n✓ L'Ortie piquante facilite le drainage et l'élimination rénale de l'eau\n✓ Le Fenouil facilite la digestion et soulage les douleurs abdominales et d'estomac\nvegan\nsans\ncolorants\nartificiels\nPosologie : Diluez 25 ml dans un verre d'eau le matin",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/324-1.webp"
+   ]
+  },
+  "325": {
+   "nom": "CURE DÉFENSES",
+   "prix": 6800,
+   "url": "https://www.physiomins.com/immunite/325-cure-defenses.html",
+   "stock": true,
+   "desc": "L'association de ces 3 compléments alimentaires permet de renforcer vos défenses naturelles, soutenir l'immunité et rééquilibrer le microbiote intestinal pour un bien-être global.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/325-1.webp"
+   ]
+  },
+  "326": {
+   "nom": "CURE ANTI-FATIGUE",
+   "prix": 4500,
+   "url": "https://www.physiomins.com/vitalite-energie/326-cure-anti-fatigue.html",
+   "stock": true,
+   "desc": "Cure d'un mois\nCes 2 compléments alimentaires agissent en synergie pour lutter contre la fatigue, soutenir l'organisme et vous aider à retrouver tonus, vitalité et énergie au quotidien.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/326-1.webp"
+   ]
+  },
+  "328": {
+   "nom": "CURE BRÛLEUR DE GRAISSES",
+   "prix": 5450,
+   "url": "https://www.physiomins.com/brule-graisse/328-cure-brule-graisses.html",
+   "stock": true,
+   "desc": "L'association de ces 3 compléments alimentaires permet de renforcer les effets des ingrédients naturels sur votre organisme et de prolonger leurs bienfaits.\n_____________\n« Cette cure d'un mois booste votre organisme, déstocke les graisses et stabilise vos résultats en fin de cure. Le kola et la caféine stimulent votre métabolisme pour que votre corps puise dans ses réserves de graisses. »\nConseil de notre…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/328-1.webp"
+   ]
+  },
+  "330": {
+   "nom": "CURE STOP GRIGNOTAGE",
+   "prix": 3950,
+   "url": "https://www.physiomins.com/coupe-faim/330-cure-stop-grignotage.html",
+   "stock": true,
+   "desc": "L'association de ces 2 compléments alimentaires permet de renforcer les effets des ingrédients naturels sur votre organisme et de prolonger leurs bienfaits.\n_____________\n« Cette cure d'un mois régule votre appétit en diminuant progressivement les grignotages et les pulsions alimentaires. L'oligo-élément chrome vient réduire vos envies de sucre alors que le guarana et l'avoine brûlent les graisses. »\nConseil de notre…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/330-1.webp"
+   ]
+  },
+  "333": {
+   "nom": "CURE SILHOUETTE LEGERE",
+   "prix": 5700,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/333-cure-silhouette-legere.html",
+   "stock": true,
+   "desc": "L'association de ces 3 compléments alimentaires permet de renforcer les effets des ingrédients naturels sur votre organisme et de prolonger leurs bienfaits.\n_____________\n« Cette cure d'un mois est idéale pour combattre les problématiques de rétention d'eau et vient affiner la silhouette sur le bas du corps. »\nConseil de notre diététicienne",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/333-1.webp"
+   ]
+  },
+  "338": {
+   "nom": "Jeunesse",
+   "prix": 4900,
+   "url": "https://www.physiomins.com/peau/338-soin-physiomins-jeunesse-beaute-de-la-peau-mixte-phs0e00505-3663395330601.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Collagène Marin permet l'hydratation, la protection et l'élasticité de la peau\n✓ La Vitamine C joue le rôle d'antioxydant pour la peau et stimule la production du collagène\n✓ Le Zinc favorise la génération de nouvelles cellules grâce à ses propriétés antioxydantes\n✓ Collagène à bas poids moléculaire pour une haute assimilation.\nsans gluten\nPosologie : Prenez 1 stick, à diluer dans…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/338-1.webp"
+   ]
+  },
+  "339": {
+   "nom": "Gourde en verre",
+   "prix": 1500,
+   "url": "https://www.physiomins.com/nos-produits/339-accessoire-physiomins-gourde-en-verre-contenance-420-ml-mixte-phs9400655-3663395330441.html",
+   "stock": true,
+   "desc": "Idéale pour diluer vos draineurs\nL'alternative aux bouteilles en plastique jetables\nHousse protectrice amovible",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/339-1.webp"
+   ]
+  },
+  "345": {
+   "nom": "Acti-Sommeil",
+   "prix": 2400,
+   "url": "https://www.physiomins.com/sommeil/345-soin-physiomins-acti-sommeil-reduit-le-temps-d-endormissement-mixte-phs0a01305-3663395353297.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La mélatonine : Aussi appelée \"hormone du sommeil\", la mélatonine favorise le sommeil en régulant le cycle circadien, en améliorant la qualité du sommeil et en aidant à réduire le temps d'endormissement. 2 gummies contiennent 1,9 mg de mélatonine, une dose optimale pour favoriser l'endormissement rapidement sans provoquer d'effets secondaires le lendemain !\nvegan\nPosologie : Prenez 2…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/345-1.webp"
+   ]
+  },
+  "346": {
+   "nom": "Immunité",
+   "prix": 2400,
+   "url": "https://www.physiomins.com/immunite/346-soin-physiomins-immunite-systeme-immunitaire-mixte-phs0a01405-3663395853476.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Vitamine D contribue à renforcer les barrières immunitaires\n✓ La Vitamine C stimule la production des cellules immunitaires\n✓ Le Zinc régule les réponses immunitaires\nvegan\nPosologie : Prenez 2 gummies par jour.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/346-1.webp"
+   ]
+  },
+  "385": {
+   "nom": "Peau Tonifiée",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/beaute-de-la-peau/385-soin-physiomins-peau-tonifiee-creme-corps-mixte-phs0u00265-3663395375794.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ L'Acide Hyaluronique favorise l'hydratation, la protection et la régénération de la peau\n✓ Le Beurre de Karité nourrit et hydrate la peau en profondeur\n✓ L'Huile d'Amande Douce améliore l'élasticité de la peau et accélère sa réparation",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/385-1.webp"
+   ]
+  },
+  "386": {
+   "nom": "Jambes Légères",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/circulation/386-soin-physiomins-jambes-legeres-gel-corps-mixte-phs0u00165-3663395764659.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Vigne Rouge stimule la circulation et favorise le retour veineux\n✓ Les Huiles Essentielles de Niaouli et Eucalyptus favorisent la dilatation des vaisseaux pour faciliter la circulation sanguine\n✓ Le Menthol améliore le flux sanguin en créant une sensation de fraîcheur",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/386-1.webp"
+   ]
+  },
+  "387": {
+   "nom": "Anti Cellulite",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/minceur/387-soin-physiomins-anti-cellulite-gel-corps-mixte-phs0u00565-3663395765175.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Prêle favorise le drainage, la fermeté et la réduction de l'apparence de la cellulite\n✓ Le Lierre affine et sculpte la silhouette et les zones rebelles en améliorant la circulation sanguine de la peau\n✓ Le Collagène permet l'hydratation, la protection et l'élasticité de la peau",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/387-1.webp"
+   ]
+  },
+  "388": {
+   "nom": "Zones Rebelles",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/minceur/388-soin-physiomins-zones-rebelles-serum-corps-mixte-phs0u00665-3663395454789.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Caféine contribue à la tonification de la peau et la combustion des graisses\n✓ Le Lierre affine et sculpte la silhouette et les zones rebelles en améliorant la circulation sanguine de la peau",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/388-1.webp"
+   ]
+  },
+  "389": {
+   "nom": "Cryo Silhouette",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/minceur/389-soin-physiomins-cryo-silhouette-gel-creme-corps-mixte-phs0u00465-3663395855609.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Fucus aide à éliminer les toxines et les liquides du corps en stimulant la circulation sanguine\n✓ La Caféine contribue à la tonification de la peau et la combustion des graisses\n✓ Le Menthol améliore le flux sanguin en créant une sensation de fraîcheur",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/389-1.webp"
+   ]
+  },
+  "390": {
+   "nom": "Thermo Sculpt",
+   "prix": 2100,
+   "url": "https://www.physiomins.com/minceur/390-soin-physiomins-thermo-sculpt-gel-corps-mixte-phs0u00365-3663395198003.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Lierre affine et sculpte la silhouette et les zones rebelles en améliorant la circulation sanguine de la peau\n✓ La Caféine contribue à la tonification de la peau et la combustion des graisses\n✓ Le Nicotinate de Benzyle favorise la pénétration des actifs grâce à son effet chauffant",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/390-1.webp"
+   ]
+  },
+  "391": {
+   "nom": "ROUTINE ANTI-CELLULITE",
+   "prix": 3700,
+   "url": "https://www.physiomins.com/draineurs-retention-d-eau/391-routine-anti-cellulite.html",
+   "stock": true,
+   "desc": "Les bienfaits :\n✓ Routine In & Out\n✓ Idéal pour lutter contre la cellulite aqueuse et/ou adipeuse\n✓ Favorise la diminution des capitons",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/391-1.webp"
+   ]
+  },
+  "394": {
+   "nom": "ROUTINE BOOSTER",
+   "prix": 6000,
+   "url": "https://www.physiomins.com/brule-graisse/394-routine-booster.html",
+   "stock": true,
+   "desc": "Les bienfaits :\n✓ Routine In & Out pour booster l'élimination des graisses\n✓ Booster active le métabolisme de base\n✓ Sérum hautement concentré en actifs\n✓ Synergie avec les actions de Thermo Sculpt",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/394-1.webp"
+   ]
+  },
+  "395": {
+   "nom": "ROUTINE ZONES REBELLES",
+   "prix": 5700,
+   "url": "https://www.physiomins.com/minceur/395-routines-zones-rebelles.html",
+   "stock": true,
+   "desc": "Les bienfaits :\n✓ Routine In & Out pour déstocker les amas graisseux\n✓ Combinaison de la noix de Kola de Brûle Graisse et de la caféine de Zones Rebelles\n✓ Favorise l'élimination\n✓ Gel cryo avec action du fucus",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/395-1.webp"
+   ]
+  },
+  "396": {
+   "nom": "ROUTINE TONIQUE",
+   "prix": 6900,
+   "url": "https://www.physiomins.com/beaute-de-la-peau/396-Routine-Tonique-3663395375794.html",
+   "stock": true,
+   "desc": "Les bienfaits :\n✓ Raffermir tonifier et nourrir la peau\n✓ Actions combinées du collagène et de l'acide hyaluronique\n✓ Procurer hydratation et élasticité\n✓ Résultat une peau jeune et lisse",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/396-1.webp"
+   ]
+  },
+  "399": {
+   "nom": "Barre fluffy croustillante citron meringué",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/nos-produits/399-alimentaire-physiomins-barre-fluffy-croustillante-citron-meringue-riche-en-proteines-et-sans-sucres-ajoutes-mixte-phs0l01615-3663395413168.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Pauvre en sucres : <5g de glucides par portion\n✓ Riche en fibres\n✓ Saveur citron meringué\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/399-1.webp"
+   ]
+  },
+  "402": {
+   "nom": "Pâte à tartiner protéinée choco'noisettes",
+   "prix": 990,
+   "url": "https://www.physiomins.com/nutrition-proteinee/402-alimentaire-physiomins-pate-a-tartiner-proteinee-choco-noisettes-riche-en-proteines-et-a-faible-teneur-en-sucres-mixte-phs0l017-3663395867138.html",
+   "stock": true,
+   "desc": "✓ 21g de protéines\n✓ Pauvre en sucres : 2,1%\n✓ Saveur chocolat-noisette\n✓ Sans huile de palme\nLa Pâte à Tartiner Choco'noisettes Physiomins riche en protéines est à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/402-1.webp"
+   ]
+  },
+  "404": {
+   "nom": "Crêpe nature protéinée",
+   "prix": 875,
+   "url": "https://www.physiomins.com/nutrition-proteinee/404-alimentaire-physiomins-crepe-nature-proteinee-riche-en-proteines-et-a-faible-teneur-en-sucres-mixte-phs0l40425-3663395766806.html",
+   "stock": true,
+   "desc": "Boîte de 5 sachets\n✓ 18g de protéines par portion\n✓ Pauvre en sucres : 1g de sucres par portion\n✓ Sans sucres ajoutés\n✓ Pauvre en matières grasses : <1g de matières grasses par portion\n✓ Idéal pour une collation sucrée ou en accompagnement de repas salé\nRapides à préparer et faciles à réaliser, les Crêpes Natures Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/404-1.webp"
+   ]
+  },
+  "405": {
+   "nom": "Trousse Mon Duo Belles Nuits",
+   "prix": 3900,
+   "url": "https://www.physiomins.com/nos-produits/405-soin-physiomins-trousse-mon-duo-belles-nuits-serenite-spray-sommeil-et-masque-de-nuit-mixte-phs0a01205-3663395681857.html",
+   "stock": true,
+   "desc": "Ce produit à une DDM (date de durabilité minimale) plus courte. Il reste sûr, efficace et parfaitement utilisable.\nDDM : 30/06/2026\nLes actifs & leurs bienfaits :\n✓ Le Coquelicot favorise l'amélioration de la qualité du sommeil et la réduction de la nervosité.\n✓ La Lavande contribue à diminuer l'anxiété et a un effet relaxant.\n✓ La Mélatonine aide à l'endormissement et améliore la qualité du sommeil.\n✓ La Fleur…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/405-1.webp"
+   ]
+  },
+  "407": {
+   "nom": "Ventre Plat",
+   "prix": 2400,
+   "url": "https://www.physiomins.com/brule-graisse/407-soin-physiomins-ventre-plat-elimination-des-graisses-digestion-transit-mixte-phs0d20710-3663395190977.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Thé Vert Accroît l'oxydation des graisses et aide à contrôler le poids.\n✓ La Noix de Kola Aide à brûler les graisses et favorise leur transformation en énergie.\n✓ La Menthe Poivrée Favorise le transit et réduit les inconforts.\n✓ La Chicorée Favorise la digestion.\nPosologie : Prendre 2 gélules par jour, de préférence le matin, avec un grand verre d'eau.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/407-1.webp"
+   ]
+  },
+  "409": {
+   "nom": "ROUTINE VENTRE PLAT",
+   "prix": 4400,
+   "url": "https://www.physiomins.com/nos-produits/409-routine-ventre-plat.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Routine In & Out pour sculpter et tonifier la zone abdominale\n✓ Triple action de Ventre Plat sur le confort digestif et intestinal, sur les ballonnements et sur les graisses localisées\n✓ Synergie avec l'action chauffante de Zones Rebelles\n✓ Contribue à la tonification de la peau et la combustion des graisses",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/409-1.webp"
+   ]
+  },
+  "414": {
+   "nom": "Ménopause Paisible",
+   "prix": 2900,
+   "url": "https://www.physiomins.com/nos-produits/414-soin-physiomins-menopause-paisible-soulage-les-symptomes-de-la-menopause-femme-phs0a01105-3663395333039.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Safran (Safr'Inside™* actif breveté) contribue à soulager les symptômes de la ménopause.\n✓ Le Houblon aide à maintenir une ménopause calme et confortable.\n✓ La Sauge aide à réduire la transpiration et les sueurs nocturnes\n✓ La Vitamine B6 contribue à réduire la fatigue et à réguler l'activité hormonale.\nvegan\nsans\ngluten\nPosologie : Prenez 2 gélules par jour avec un grand verre…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/414-1.webp"
+   ]
+  },
+  "417": {
+   "nom": "Barre spiruline et cacahuètes",
+   "prix": 1014,
+   "url": "https://www.physiomins.com/snack-/417-alimentaire-physiomins-barre-spiruline-et-cacahuetes-riche-en-proteines-et-reduite-en-sucres-super-aliment-spiruline-mixte-phs0-3663395388473.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ 1g de spiruline par portion\n✓ Pauvre en sucres : < 5g de glucides par portion\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur cacahuète, enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/417-1.webp"
+   ]
+  },
+  "418": {
+   "nom": "Huile Silhouette",
+   "prix": 2400,
+   "url": "https://www.physiomins.com/minceur/418-kit-mon-duo-anti-cellulite-3663395454789.html",
+   "stock": true,
+   "desc": "Association d'huiles essentielles de :\n✓ Citron : Amincissante, tonifiante et revitalisante\n✓ Orange : Calmante et ré-équilibrante\n✓ Romarin : Régénérante et relaxante\n✓ Menthe : Stimulante et rafraîchissante\n✓ Géranium et Cyprès : Astringentes et tonifiantes",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/418-1.webp"
+   ]
+  },
+  "419": {
+   "nom": "Roller Massant",
+   "prix": 1500,
+   "url": "https://www.physiomins.com/minceur/419-accessoire-physiomins-roller-massant-mixte-phs9400755-3663395936568.html",
+   "stock": true,
+   "desc": "✓ Booste les bénéfices de notre Huile Silhouette\n✓ Action mécanique ciblée\n✓ Prise en main facile et utilisation efficace",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/419-1.webp"
+   ]
+  },
+  "420": {
+   "nom": "Complexe Minceur",
+   "prix": 5900,
+   "url": "https://www.physiomins.com/brule-graisse/420-soin-physiomins-complexe-minceur-elimination-des-graisses-et-fermete-de-la-peau-mixte-phs0d20810-3663395966411.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Collagène Minceur : Améliore l'élasticité et la fermeté de la peau, avec un impact positif sur l'aspect peau d'orange.\n✓ Morosil™ & Guarana : Brûle les graisses, lutte contre les capitons et aide à la gestion du poids.\n✓ Vinaigre de cidre de pomme & Chrome : Maintient une glycémie normale et contribue au métabolisme normal des macronutriments.\n✓ Acide Hyaluronique : Hydrate, protège…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/420-1.webp"
+   ]
+  },
+  "424": {
+   "nom": "Barre café et chocolat",
+   "prix": 990,
+   "url": "https://www.physiomins.com/snack-/424-alimentaire-physiomins-barre-cafe-et-chocolat-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-grasses-mixte-phs0l019-3663395939675.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Réduite en sucres* : <5g de glucides par portion\n✓ Riche en fibres\n✓ Saveur café, enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/424-1.webp"
+   ]
+  },
+  "425": {
+   "nom": "Barre fluffy croustillante chocolat praliné",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/425-alimentaire-physiomins-barre-fluffy-croustillante-chocolat-praline-riche-en-proteines-et-fibres-faible-en-sucres-mixte-phs0l021-3663395905557.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Faible en sucres : <5g de glucides par portion\n✓ Riche en fibres\n✓ Saveur chocolat praliné\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/425-1.webp"
+   ]
+  },
+  "426": {
+   "nom": "Pain brun protéiné",
+   "prix": 1590,
+   "url": "https://www.physiomins.com/nos-produits/426-alimentaire-physiomins-pain-brun-proteine-riche-en-proteines-et-a-faible-teneur-en-sucres-mixte-phs0l40325-3663395526608.html",
+   "stock": true,
+   "desc": "Riche en protéines (15g par sachet de 3 tranches) et pauvre en sucres (2g par sachet de 3 tranches), ce pain brun comblera vos petites faims et acompagnera vos repas, sans aucune culpabilité.\nTrès pratique, le sachet de 3 tranches se glisse facilement dans votre sac pour être dégusté rapidement avant le sport, en en-cas au bureau...\nCe pain brun répond parfaitement à vos besoins nutritionnels dans le cadre d'un…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/426-1.webp"
+   ]
+  },
+  "428": {
+   "nom": "Barre spéculoos et chocolat",
+   "prix": 990,
+   "url": "https://www.physiomins.com/snack-/428-alimentaire-physiomins-barre-speculoos-et-chocolat-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-grasses-mixte-phs-3663395281545.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Faible en sucres : <5g de glucides par portion\n✓ Riche en fibres\n✓ Saveur gourmande spéculoos, enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/428-1.webp"
+   ]
+  },
+  "433": {
+   "nom": "Barre nougat et chocolat",
+   "prix": 1650,
+   "url": "https://www.physiomins.com/snack-/433-alimentaire-physiomins-barre-nougat-et-chocolat-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-grasses-mixte-phs0l0-3663395922073.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Faible en sucres : <5g de sucres par portion\n✓ Riche en fibres et source de vitamines\n✓ Saveur gourmande nougat, enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/433-1.webp"
+   ]
+  },
+  "434": {
+   "nom": "Barre amande calisson et chocolat",
+   "prix": 990,
+   "url": "https://www.physiomins.com/snack-/434-soin-physiomins-barre-amande-calisson-et-chocolat-riche-en-proteines-et-fibre-mixte-phs0l02415-3663395394542.html",
+   "stock": true,
+   "desc": "✓ 9g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Réduite en sucres et matières grasses*\n✓ Riche en fibres et source de vitamine\n✓ Saveur amande calisson, enrobage chocolat noir\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/434-1.webp"
+   ]
+  },
+  "442": {
+   "nom": "Barre granola aux noisettes",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/442-alimentaire-physiomins-barre-granola-aux-noisettes-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-grasses-mixte-phs-3663395660760.html",
+   "stock": true,
+   "desc": "✓ 15g de protéines par barre\n✓ Faible en sucres*\n✓ Riche en fibres\n✓ Format nomade à glisser dans son sac\n✓ Saveur gourmande de noisette\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/442-1.webp"
+   ]
+  },
+  "443": {
+   "nom": "CURE DÉMARRAGE ( STARTER )",
+   "prix": 6000,
+   "url": "https://www.physiomins.com/complements-alimentaires/443-cure-demarrage-starter-.html",
+   "stock": true,
+   "desc": "Cure d'un mois\nCes 3 compléments alimentaires agissent en synergie pour préparer votre organisme et démarrer au mieux votre rééquilibrage alimentaire.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/443-1.webp"
+   ]
+  },
+  "446": {
+   "nom": "Biscuit vanille enrobé au chocolat au lait",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/446-alimentaire-physiomins-biscuit-vanille-enrobe-au-chocolat-au-lait-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-gr-3663395240825.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ Faible en sucres : <5g par portion\n✓ Riche en fibres\n✓ Saveur gourmande vanille & chocolat au lait\n✓ Format nomade à glisser dans son sac\nPrêt à consommer, les biscuits Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/446-1.webp"
+   ]
+  },
+  "447": {
+   "nom": "Brosse de Drainage Lymphatique",
+   "prix": 1500,
+   "url": "https://www.physiomins.com/nos-produits/447-accessoire-physiomins-brosse-de-drainage-lymphatique-brosse-de-drainage-lymphatique-mixte-phs9400855-3663395935585.html",
+   "stock": true,
+   "desc": "✓ Stimule la circulation sanguine et lymphatique\n✓ Action exfoliante et lissante\n✓ Favorise l'élimination de la cellulite",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/447-1.webp"
+   ]
+  },
+  "448": {
+   "nom": "Coffret Mon Duo Drainant",
+   "prix": 2800,
+   "url": "https://www.physiomins.com/nos-produits/448-soin-physiomins-coffret-mon-duo-drainant-drainage-et-brosse-de-drainage-lymphatique-mixte-phs0u00965-3663395675368.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Le Pissenlit contribue à drainer, à éliminer les toxines de l'organisme grâce à son action diurétique\n✓ L'Ortie piquante facilite le drainage et l'élimination rénale de l'eau\n✓ Le Fenouil facilite la digestion et soulage les douleurs abdominales et d'estomac\nUtilisation : Diluer 25ml de Drainage dans un verre d'eau selon les conseils d'utilisation. Utiliser la Brosse de Drainage…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/448-1.webp"
+   ]
+  },
+  "450": {
+   "nom": "Poudre Minceur",
+   "prix": 3900,
+   "url": "https://www.physiomins.com/minceur-perte-de-poids/450-complement-alimentaire-physiomins-poudre-minceur-augmente-la-satiete-mixte-phs0d21010-3663395214567.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ La Poudre de Protéine : Riche en acides aminés essentiels, elle contribue au maintien et au développement de la masse musculaire, particulièrement important lors d'un programme minceur.\n✓ Le Konjac : Fibre végétale reconnue pour contribuer à la perte de poids dans le cadre d'un rééquilibrage alimentaire. Il favorise le contrôle de l'appétit et augmente la sensation de satiété.\n✓ Le…",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/450-1.webp"
+   ]
+  },
+  "451": {
+   "nom": "Barre crunch chocolat au lait",
+   "prix": 1690,
+   "url": "https://www.physiomins.com/snack-/451-alimentaire-physiomins-barre-crunch-chocolat-au-lait-riche-en-proteines-et-fibres-reduite-en-sucres-et-matieres-grasses-mixte-p-3663395599596.html",
+   "stock": true,
+   "desc": "✓ 10g de protéines par portion\n✓ Format nomade à glisser dans son sac\n✓ Faible en sucres* : <5g portion\n✓ Riche en fibres\n✓ Saveur gourmande au chocolat au lait\nPrêtes à consommer, les barres Physiomins riches en protéines sont à déguster comme en-cas sain et gourmand pour combler les petites faims pendant la matinée ou au goûter.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/451-1.webp"
+   ]
+  },
+  "452": {
+   "nom": "Beauté",
+   "prix": 2400,
+   "url": "https://www.physiomins.com/nos-produits/452-soin-physiomins-beaute-cheveux-ongles-mixte-phs0e00705-3663395413649.html",
+   "stock": true,
+   "desc": "Les actifs & leurs bienfaits :\n✓ Biotine (B8)participe au maintien de cheveux normaux\n✓ Séléniumaide à préserver des cheveux et des ongles normaux\n✓ Zinc un allié du maintien de cheveux et d'ongles normaux\n✓ L-cystine acide aminé soufré, brique de la kératine qui structure cheveux et ongles\nPosologie : Prendre 2 gummies par jour.",
+   "photos": [
+    "/ville/catalogue/photos/physiomins/452-1.webp"
+   ]
+  }
+ },
+ "jozz": {
+  "364": {
+   "nom": "SAC CABAS TRESSÉ",
+   "prix": 2695,
+   "url": "https://jozzbeauty.com/produit/sac-cabas-tresse/",
+   "stock": true,
+   "desc": "En paille tressée et similicuir marron, ce sac adopte un large format parfait pour la ville ou la plage. Transportez toutes vos affaires indispensables avec style et sans manquer d'espace.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2023/05/34-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2023/05/33-600x600.png"
+   ]
+  },
+  "1876": {
+   "nom": "GOMME DÉPILATOIRE - Jozzie",
+   "prix": 2595,
+   "url": "https://jozzbeauty.com/produit/gomme-depilatoire-jozzie/",
+   "stock": true,
+   "desc": "Découvrez la Gomme Dépilatoire Jozzie : éliminez vos poils sans effort ni douleur pour une peau douce et lisse jusqu'à 1 semaine. Oubliez rasoirs et épilateurs !",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_Gomme_Depilatoire_Recto-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/417439317_238657429282019_8088152644716498511_n-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_Gomme_Depilatoire_Verso-600x600.png"
+   ]
+  },
+  "2188": {
+   "nom": "RADIANCE HIGHLIGHTERS PALETTE",
+   "prix": 1795,
+   "url": "https://jozzbeauty.com/produit/radiance-highlighters-palette/",
+   "stock": true,
+   "desc": "Laissez-vous séduire par la palette Radiance renfermant 4 highlighters éclatants dans un écrin doré raffiné. Grâce à leurs textures nacrées faciles à travailler,\nmodulez votre glow selon vos envies : d'une brillance naturelle à un éclat intense.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2023/09/RADIANCE-HIGHLIGHTERS-PALETTE-2-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/JOZZ_Photo_FAP-scaled-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/416008320_227661397048289_6763682598688279727_n-600x600.jpg"
+   ]
+  },
+  "2606": {
+   "nom": "ROSEBLUSH PALETTE - Trio de blush",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/roseblush-palette-trio-blush/",
+   "stock": true,
+   "desc": "Trio de fards à joues en teintes mauve, pêche et corail irisé. Formule soyeuse qui se fond sur la peau, adaptée à toutes les carnations.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_ROSEBLUSH_Palette_Ouverte-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/01/JOZZ_PALETTE_ROSEBLUSH_SOME-scaled-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2024/03/JOZZ_PALETTE_ROSEBLUSH_Texture_SOME-scaled-600x600.jpg"
+   ]
+  },
+  "2642": {
+   "nom": "BLOOMING CRUSH PALETTE",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/blooming-crush-fards-mauves-maquillage-yeux/",
+   "stock": false,
+   "desc": "13 fards hautement pigmentés, teintes rosées, mauves et irisées dans un écrin doré. Parfait pour des looks sophistiqués et passionnés dans des teintes romantiques.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_BLOOMING_CRUSH_Palette_Pack_Primaire-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/03/Palette-Blooming-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_BLOOMING_CRUSH_Palette_Pack_Primaire_Ferme-600x600.png"
+   ]
+  },
+  "2657": {
+   "nom": "LASH TO THE STARS MASCARA",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/lash-to-the-stars-mascara/",
+   "stock": true,
+   "desc": "Allonge, épaissit et recourbe les cils en un seul passage. Volume extrême sans alourdir, texture légère. Sans paraben. Fabriqué en Europe.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_LASH_TO_THE_STARS_MASCARA-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/03/MASCARA-LASH-TO-THE-STARS-1-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/03/MASCARA-LASH-TO-THE-STARS-600x600.png"
+   ]
+  },
+  "2968": {
+   "nom": "MUST-HAVE PALETTE",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/must-have-palette-maquillage-polyvalent/",
+   "stock": true,
+   "desc": "Une palette de 7 fards irisés et 2 mats, alliant teintes pralinées, marronnées et claires. Riches en pigments, ses reflets bruns et champagne apportent une dimension incroyable à vos looks. Un must-have à emporter partout.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_Palette_MUST_HAVE-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/07/MUST-HAVE-PALETTE-600x600.png"
+   ]
+  },
+  "2974": {
+   "nom": "NUDE LOOK PALETTE",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/nude-look-palette-maquillage-naturel/",
+   "stock": true,
+   "desc": "Une palette de 12 teintes couture pour transformer votre regard avec des looks envoûtants. Des nuances romantiques et sensuelles, aux textures douces et soyeuses, idéales pour des looks neutres au quotidien.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_PALETTE_NUDE_LOOK-min-1-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/07/Design-sans-titre-47-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_PALETTE_NUDE_LOOK_Fermee-min-600x600.png"
+   ]
+  },
+  "2977": {
+   "nom": "Mascara CURL & SCULPT",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/curl-sculpt-mascara-volume-courbure/",
+   "stock": true,
+   "desc": "Défiez la gravité avec ce mascara recourbant : il allonge, épaissit et recourbe vos cils dès le premier passage.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_MASCARA_CURL_SCULPT-min-600x600.png"
+   ]
+  },
+  "3000": {
+   "nom": "LOVE LETTER PALETTE",
+   "prix": 2695,
+   "url": "https://jozzbeauty.com/produit/love-letter-palette-palette-de-fards-roses/",
+   "stock": true,
+   "desc": "Véritable déclaration d'amour aux tons rosés, cette palette harmonieuse réunit 12 fards aux nuances délicates et envoûtantes de rose, idéale pour créer des looks romantiques et sophistiqués.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/07/JOZZ_Palette_LOVE_LETTER-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/07/JOZZ_LOVE_LETTER_PALETTE_SOME-scaled-600x600.jpg"
+   ]
+  },
+  "3013": {
+   "nom": "Bronzer - FLAWLESS BRONZE",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/flawless-bronze/",
+   "stock": true,
+   "desc": "Réchauffez votre teint ou sculptez vos contours avec ce duo de bronzers mats. Leur couvrance modulable offre un effet hâlé naturel, sublimant l'éclat et la bonne mine de toutes les carnations.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_FAWLESS_BRONZE_Ouvert-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_FAWLESS_BRONZE-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_FAWLESS_BRONZE_Ferme-min-600x600.png"
+   ]
+  },
+  "3186": {
+   "nom": "MINI TIMELESS NEUTRALS PALETTE",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/mini-timeless-neutrals-palette/",
+   "stock": true,
+   "desc": "La version compacte de la Timeless Neutrals, avec ses teintes nudes, parfaites pour des looks élégants et intemporels au quotidien.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_Palette_TIMELESS_NEUTRALS_6FAP-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/3-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/4-600x600.png"
+   ]
+  },
+  "3191": {
+   "nom": "TIMELESS NEUTRALS PALETTE",
+   "prix": 2695,
+   "url": "https://jozzbeauty.com/produit/timeless-neutrals-palette-teintes-elegantes/",
+   "stock": true,
+   "desc": "Sublimez votre regard en quelques instants avec les nuances profondes et chaleureuses de la Timeless Neutrals. Un incontournable pour votre collection, cette palette offre 12 fards marrons et neutres qui mettent en valeur toutes les couleurs d'iris.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_Palette_TIMELESS_NEUTRALS-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/6-600x600.png"
+   ]
+  },
+  "3208": {
+   "nom": "SNOW QUEEN PALETTE",
+   "prix": 1795,
+   "url": "https://jozzbeauty.com/produit/snow-queen-palette-palette-maquillage/",
+   "stock": true,
+   "desc": "La nouvelle Palette Snow Queen contient 15 fards à paupières ultra-pigmentés, alliant harmonies neutres marronées et fards pailletés. Parfaite pour des looks variés, du naturel sophistiqué au scintillant festif, elle capture l'essence magique des fêtes.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/71-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/3663395208603-visuel_2-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/3663395208603-visuel_3-600x600.jpg"
+   ]
+  },
+  "3236": {
+   "nom": "COFFRET COLLECTION VERNIS TIME TO SHINE",
+   "prix": 2995,
+   "url": "https://jozzbeauty.com/produit/coffret-vernis-time-to-shine/",
+   "stock": true,
+   "desc": "Le Coffret Collection Vernis *Time to Shine* fait briller vos ongles avec 12 vernis longue tenue, dont 3 teintes pailletées pour un look glamour. De teintes intemporelles comme le baby blue et le vert émeraude à des couleurs festives comme le rouge intense et le rose pâle, ce coffret pailleté doré est parfait pour toutes les occasions.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/48-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/49-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/47-600x600.png"
+   ]
+  },
+  "4022": {
+   "nom": "Mascara COLOR VELVET",
+   "prix": 1695,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/mascara-pigment-colore-intense/",
+   "stock": true,
+   "formats": "Violet, Bleu, Brown, Vert, Burgundy",
+   "desc": "La gamme Color Velvet, disponible en 5 teintes vibrantes, allonge vos cils tout en offrant un regard panoramique. Sa formule enrichie délivre un pigment intense pour un effet coloré et spectaculaire.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_COLOR_VELVET_Bleu-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/Gamme-Color-Velvet-600x600.png"
+   ]
+  },
+  "4036": {
+   "nom": "Crayon Yeux",
+   "prix": 895,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/crayons-yeux-waterproof-intense/",
+   "stock": true,
+   "formats": "N°1 Black Velvet, N°2 Chestnut Brownie, N°3 Midnight Navy, N°4 Emeraude, N°5 Smokey Grey, N°6 Golden Brown, N°7 Smokey Quartz, N°8 Champagne, N°9 Peacock Blue, N°10 Highlight, N°11 Silver Star, N°12 Apple Sparkle, N°13 Mermaid, N°14 Electric Blue, N°15 Plum Addiction",
+   "desc": "Découvrez nos iconiques crayons yeux à la texture ultra-crémeuse pour une application d'une fluidité absolue. Leur mine haute précision délivre une couleur riche et profonde dès le premier passage. Grâce à leur formule waterproof longue tenue, votre regard reste impeccable et sublimé tout au long de la journée.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/JOZZ_CRAYON_N°7_SMOKEY_QUARTZ-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/Crayon-Yeux-600x600.webp"
+   ]
+  },
+  "4076": {
+   "nom": "Velvet Eyeliner",
+   "prix": 1495,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/eyeliner-pointe-ultra-fine/",
+   "stock": true,
+   "formats": "Brown, Black",
+   "desc": "Disponible en noir intense ou brun élégant, le Velvet Liner possède une pointe ultra-fine qui glisse sur la paupière pour dessiner un trait fin et précis. Une application facile et une intensité longue durée pour vous créer tous les styles, du plus chic au plus graphique.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/BROWN_VELVET_EYELINER-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/1-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/2-1-600x600.png"
+   ]
+  },
+  "4829": {
+   "nom": "ECLIPSEYE PALETTE",
+   "prix": 1895,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/palettes-fards-eclipses/",
+   "stock": true,
+   "formats": "N°1 La palette Twilight Neutrals, N°2 La palette Starlight Love",
+   "desc": "Découvrez nos palettes inspirées des éclipses lunaires. La palette Twilight Neutrals offre des teintes neutres, marronnées et dorées, parfaites pour le quotidien. La palette Starlight Love associe fards mats bois de rose et pailletés, pour un éclat étoilé sur vos paupières.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_ECLIPSEYE_PALETTE_Ouverte-1-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/01/JOZZ_MINI_TIMELESS_NEUTRALS_PALETTEJOZZ_ECLYPSEYE-2-scaled-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2025/01/JOZZ_ECLYPSEYE_SOME-scaled-600x600.jpg"
+   ]
+  },
+  "7515": {
+   "nom": "VELVET GLAM EXTEND MASCARA",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/velvet-lashextend-mascara/",
+   "stock": true,
+   "desc": "Sa texture légère glisse sans effort, enveloppant chaque cil de la racine à la pointe, pour une définition inégalée.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/02/JOZZ_MASCARA_VELVET_GLAM_EXTEND-min-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/02/velvet-glam-extend-600x600.jpg"
+   ]
+  },
+  "7957": {
+   "nom": "SUNSET SIENNA PALETTE",
+   "prix": 2695,
+   "url": "https://jozzbeauty.com/produit/sunset-sienna-palette/",
+   "stock": true,
+   "desc": "Une harmonie de 12 fards terre de sienne, ode à la chaleur et à la richesse des paysages orientaux.\nIdéale pour créer des looks intenses et sophistiqués, chaque ombre à paupières offre une texture veloutée et une pigmentation exceptionnelle.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/02/Sunset-Palette-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/09/5-600x600.png"
+   ]
+  },
+  "8490": {
+   "nom": "The Mirror Kiss Set",
+   "prix": 2595,
+   "url": "https://jozzbeauty.com/produit/the-mirror-kiss-set/",
+   "stock": true,
+   "desc": "Offrez-vous le meilleur du soin et de la brillance avec ce coffret exclusif réunissant les 3 teintes bestseller de nos Huiles Lèvres Mirror Kiss. Ces huiles hybrides, enrichies en Vitamine E et en Huille de Jojoba, allient soin et maquillage pour des lèvres nourries, repulpées et magnifiées en un seul geste. Leur formule légère et ultra-brillante offre un fini miroir qui capte la lumière, tout en procurant un confort…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Design-sans-titre-2025-03-25T133149.251-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395426694-visuel_2-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395426694-visuel_3-600x600.jpg"
+   ]
+  },
+  "8494": {
+   "nom": "COFFRET 5 VERNIS DOLCE ESTIVA",
+   "prix": 1395,
+   "url": "https://jozzbeauty.com/produit/coffret-vernis/",
+   "stock": true,
+   "desc": "Plongez vos ongles dans les couleurs vibrantes de l'été avec le Coffret Nail Lacquer Dolce Estiva. Ce set bestseller réunit quatre teintes irrésistibles qui capturent l'essence des journées ensoleillées : un rose framboise éclatant, un orange corail plein de pep's, un jaune pastel citronné et un bleu électrique audacieux. Idéal pour apporter une touche de fraîcheur et de vitalité à votre manucure, chaque teinte de…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Coffret-Vernis-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395426694-visuel_3-600x600.jpg"
+   ]
+  },
+  "8496": {
+   "nom": "Glow Essentials Set",
+   "prix": 2495,
+   "url": "https://jozzbeauty.com/produit/glow-essentials-set/",
+   "stock": true,
+   "desc": "Illuminez votre été avec le Glow Essentials Set, un coffret réunissant trois incontournables pour révéler votre beauté en toute simplicité : l'Huile à lèvres Mirror Kiss dans une nouvelle teinte exclusive habillera vos lèvres d'une brillance irrésistible tout en les nourrissant. Donnez à vos cils une dimension spectaculaire avec le Mascara Volume Lash to the Stars. Enfin, sublimez vos paupières avec la Mini Palette…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Glow-Essentials-Set-1-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395426694-visuel_3-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Glow-Essentials-Set-600x600.png"
+   ]
+  },
+  "8499": {
+   "nom": "Bronzer Sun Sculpt Duo",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/bronzer-sun-sculpt-duo/",
+   "stock": true,
+   "desc": "Réchauffez votre teint d'un éclat ensoleillé avec le Bronzer Sun Sculpt Duo.\nSes deux teintes complémentaires – une nuance plus claire à l'extérieur et une plus foncée au centre – se mélangent harmonieusement pour sculpter tout en offrant une finition à la fois douce et hâlée, comme si vous reveniez d'une escapade sous le soleil italien.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Bronzer-Sun-Sculpt-Duo-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Bronzer-Sun-Sculpt-Duo-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Bronzer-Sun-Sculpt-Duo_1-600x600.webp"
+   ]
+  },
+  "8502": {
+   "nom": "Highlighter Radiant Sun",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/highlighter-radiant-sun/",
+   "stock": true,
+   "desc": "Laissez-vous transporter par la Dolce Vita et révélez une peau éclatante, comme baignée de soleil méditerranéen. Révélez toute la luminosité de votre teint avec l'Highlighter Radiant Sun. Sa teinte dorée scintillante illumine votre peau d'un éclat naturel et sophistiqué. D'un simple geste, Radiant Sun dépose un voile lumineux qui sublime vos traits pour un effet éclatant.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Design-sans-titre-2025-03-25T140053.910-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Bronzer-Sun-Sculpt-Duo_1-1-600x600.webp"
+   ]
+  },
+  "8538": {
+   "nom": "Palette Dolce Estiva",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/palette-dolce-estiva/",
+   "stock": true,
+   "desc": "Composée de 9 fards à paupières dans des teintes rosées et chaleureuses, la palette Dolce Estiva capture l'essence d'un coucher de soleil sur la côte méditerranéenne. Chaque nuance, soigneusement sélectionnée, s'accorde parfaitement pour créer des looks lumineux, du plus subtil au plus intense. Ses fards ultra-pigmentés s'appliquent avec facilité et tiennent toute la journée, offrant une couleur vibrante sans…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Palette-Dolce-Estiva-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Palette-600x600.jpg"
+   ]
+  },
+  "8545": {
+   "nom": "Trousse à Maquillage",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/trousse-a-maquillage/",
+   "stock": false,
+   "desc": "Emportez une touche de fraîcheur estivale partout avec cette jolie trousse en gaze de coton matelassé. Son motif Dolce Estiva fleuri et coloré capture l'esprit de l'été, tout en offrant un espace pratique pour y glisser vos essentiels beauté. Parfaite pour ranger vos produits favoris, cette trousse allie style et fonctionnalité, idéale pour vos escapades ou pour ajouter une note de gaieté à votre…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Trousse-a-Maquillage-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Dolce-Estiva-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Trousse-a-Maquillage-600x600.png"
+   ]
+  },
+  "8556": {
+   "nom": "Set de Pinceau - Travel Size",
+   "prix": 1495,
+   "url": "https://jozzbeauty.com/produit/set-de-pinceau-travel-size/",
+   "stock": true,
+   "desc": "Emportez votre routine maquillage partout avec vous grâce au\nSet de Pinceaux Travel Size Dolce Estiva. Conçu pour les beauty addicts en\nmouvement, ce kit compact allie praticité, performance et esthétisme, le tout\ndans une jolie pochette en tissu à motif estival, aussi chic que fonctionnelle.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Set-de-Pinceau-Travel-Size-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395426694-visuel_3-600x600.jpg"
+   ]
+  },
+  "9735": {
+   "nom": "KISS&GLOW SET N2 FLIRT ALERT",
+   "prix": 2495,
+   "url": "https://jozzbeauty.com/produit/kissglow-set-n2-flirt-alert-de/",
+   "stock": true,
+   "desc": "Craquez pour le coffret Kiss & Glow, l'alliance parfaite pour un teint lumineux et des lèvres irrésistibles. Ce duo réunit nos deux indispensables de la collection : le blush Cheeky Charm en teinte Flirt Alert, un corail aux sous-tons rosés qui apporte un éclat immédiat à vos joues, et le baume Silky Shine en teinte Romance in Florence, un rose tendre qui habille vos lèvres d'une douceur irrésistible. L'effet «…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/04/15-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/04/17-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395851540-visuel_2-600x600.jpg"
+   ]
+  },
+  "10449": {
+   "nom": "Glitters Only Palette",
+   "prix": 1395,
+   "url": "https://jozzbeauty.com/produit/glitters-only-palette-2/",
+   "stock": true,
+   "desc": "Pour des fêtes étincelantes, craquez pour la Palette Glitters Only. Ses 4 fards crème ultra-pailletés dans des teintes burgundy, rosé irisé et bronze chaud habillent vos paupières d'un éclat spectaculaire, du premier toast jusqu'au bout de la nuit.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/6-1-600x600.webp"
+   ],
+   "nouveau": {
+    "forme": "palette",
+    "type": "Palette",
+    "c": "#8a1f38",
+    "c2": "#e8c8b0,#c88a70,#8a5040,#f0dcc8,#b87058,#5a342c;3"
+   }
+  },
+  "10465": {
+   "nom": "Coffret Trio Blush Multi-Usage",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/coffret-trio-blush-multi-usage/",
+   "stock": true,
+   "desc": "La touche bonne mine qui fait tout le look !\nLe Coffret Trio Blush Kit réunit 3 teintes lumineuses et modulables à appliquer aussi bien sur les joues, les lèvres que les paupières. Une texture douce, fondante, facile à estomper au doigt comme au pinceau, pour un effet frais ou plus intense selon vos envies.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-3-600x600.webp"
+   ]
+  },
+  "10472": {
+   "nom": "Palette Blushs - Blush the Night Away Palette",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/blush-the-night-away-palette/",
+   "stock": true,
+   "desc": "Prête à faire rougir vos joues ? La palette Blush the Night Away sublime votre teint avec 6 teintes vibrantes au fini velouté. Du rose nude au corail chaud, en passant par des nuances plus framboise, terracotta et pêche rosée, chaque teinte a été pensée pour flatter toutes les carnations et s'adapter à toutes vos envies.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-4-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/PALETTE-GLITTERS-ONLY-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/5-2-600x600.webp"
+   ]
+  },
+  "10496": {
+   "nom": "Palette Highlighters - The Midnight Glow Palette",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/highlighter-the-midnight-glow-palette/",
+   "stock": true,
+   "desc": "Avec ses 6 highlighters envoûtants, la Midnight Glow Palette sublime le teint avec un éclat intense et ultra-lumineux !\nSes nuances précieuses aux reflets dorés, rosés et cuivrés apportent une lumière sophistiquée à toutes les carnations. Leur texture soyeuse fusionne instantanément avec la peau pour un glow naturel ou intensifié selon vos envies. Pour briller de mille feux jusqu'au bout de la nuit !",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/The-Midnight-Glow-Palette-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/The-Midnight-Glow-Palette-3-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/The-Midnight-Glow-Palette-600x600.webp"
+   ]
+  },
+  "10507": {
+   "nom": "All-in-One Glam Palette",
+   "prix": 2695,
+   "url": "https://jozzbeauty.com/produit/all-in-one-glam-palette/",
+   "stock": true,
+   "desc": "Présentée dans un élégant écrin en forme de lettre, la Maxi Palette All-in-One Glam est bien plus qu'une simple palette… c'est un véritable passeport beauté pour toutes vos soirées de fin d'année !\nDécouvrez, une collection complète pensée pour révéler votre éclat :\n30 fards à paupières aux finis mats, satinés et lumineux, parfaits pour composer des looks raffinés et audacieux.\n2 blushs vibrants, 1 bronzer velouté et…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-5-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-1-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-7-600x600.webp"
+   ]
+  },
+  "10512": {
+   "nom": "Everlasting Liner burgundy",
+   "prix": 995,
+   "url": "https://jozzbeauty.com/produit/everlasting-liner/",
+   "stock": true,
+   "desc": "Un bordeaux profond et audacieux qui électrise le regard. Grâce à son format double embout, ce crayon vous permet d'intensifier le contour des yeux avec sa mine ultra-pigmentée, puis de fondre la matière à l'aide de son embout mousse pour créer un smoky sensuel, parfaitement maîtrisé.\nSublimant aussi bien les iris clairs que foncés, il insuffle une touche moderne qui transforme un maquillage classique en véritable…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-7-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-min-1-600x600.webp"
+   ]
+  },
+  "10520": {
+   "nom": "Everlasting Liner bronze",
+   "prix": 995,
+   "url": "https://jozzbeauty.com/produit/everlasting-liner-bronze/",
+   "stock": true,
+   "desc": "Ce crayon bronze chaud aux reflets métalliques est votre nouvel allié pour un regard illuminé en un clin d'œil. Sa texture crémeuse glisse parfaitement à la racine des cils pour un tracé précis, intense et longue tenue.\nUtilisez l'embout mousse pour estomper le trait et créer un effet fumé lumineux, parfait pour sublimer les yeux en douceur.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-6-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-min-1-600x600.webp"
+   ]
+  },
+  "10528": {
+   "nom": "Mascara Pailleté Argent - Glitter Goddess",
+   "prix": 1295,
+   "url": "https://jozzbeauty.com/produit/glitter-goddess-lashes-argente/",
+   "stock": true,
+   "desc": "Révélez la déesse qui sommeille en vous ! Sublimez votre regard d'un éclat glacé avec le mascara top coat pailleté Glitter Godess Lashes argenté aux reflets cristallins ! Idéal pour accentuer un smoky ou illuminer un trait de liner, il transforme vos cils en de véritables bijoux. À appliquer seul pour un voile scintillant, ou par-dessus votre mascara habituel pour capturer la lumière à chaque battement de cils, il…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-8-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-3-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/5-min-600x600.webp"
+   ]
+  },
+  "10529": {
+   "nom": "Cracker Beauté Secret Santa",
+   "prix": 895,
+   "url": "https://jozzbeauty.com/produit/cracker-beaute-secret-santa/",
+   "stock": true,
+   "desc": "Ajoutez un peu de magie à vos fêtes, ce cracker beauté est le choix idéal pour un cadeau abordable qui ravira à coup sûr ! Ce petit trésor renferme trois essentiels beauté : une palette de 6 fards à paupières aux teintes marronées et burgundy, dont quatre irisées, un mini vernis à ongles burgundy, et un gloss à lèvres teinté pour une touche de couleur et de brillance.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-7-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-4-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-9-600x600.webp"
+   ]
+  },
+  "10551": {
+   "nom": "A Gift For You - Cadeau Beauté",
+   "prix": 750,
+   "url": "https://jozzbeauty.com/produit/a-gift-for-you-cadeau-beaute/",
+   "stock": true,
+   "desc": "Glamour et festif, le coffret A Gift For You est le cadeau prêt-à-offrir (ou s'offrir) par excellence ! Dans sa jolie boîte scintillante, deux essentiels pour illuminer le regard :\nUne palette de 4 fards à paupières aux teintes chaudes et lumineuses et un crayon yeux intense, parfait pour souligner le regard avec style.\nUn duo irrésistible à petit prix, à glisser sous le sapin pour faire plaisir sans se tromper.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-3-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-3-600x600.webp"
+   ]
+  },
+  "10558": {
+   "nom": "The Lip Affair Collection - Coffret Lèvres",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/the-lip-affair-collection-coffret-levres/",
+   "stock": true,
+   "desc": "Un coffret en forme de bouche irrésistible contenant quatre indispensables pour des lèvres nourries et sublimées :\nUn Rouge à Lèvres Satin – Fini confortable et couleur intense\nUn Lip Gloss lumineux – Brillance miroir et teinte intemporelle irrésistible\nUne Huile Nourrissante Lèvres – Laisse les lèvres nourries et légèrement teintés\nUn Baume à Lèvres Teinté – Texture enrobante, douce et cocooning",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-4-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-min-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-4-600x600.webp"
+   ]
+  },
+  "10563": {
+   "nom": "Pearly Kiss - Rouge à Lèvres Pailleté",
+   "prix": 1695,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/pearly-kiss/",
+   "stock": true,
+   "formats": "N°3 Cinnamon, N°2 Rosewood, N°4 Scarlet Red, N°1 Timeless Nude",
+   "desc": "Préparez-vous à faire tourner les têtes avec ce rouge à lèvres pailleté; vos lèvres deviennent l'accessoire star de vos looks de fête.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-6-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/RAL-Pearly-Kiss-min-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-3-600x600.webp"
+   ]
+  },
+  "10572": {
+   "nom": "Coffret Eyessentials",
+   "prix": 1795,
+   "url": "https://jozzbeauty.com/produit/coffret-eyessentials/",
+   "stock": true,
+   "desc": "LE coffret pour un regard de fête complet ! Idéal pour briller du premier toast à la dernière coupe de champagne au pied du sapin. Ce set est composé de :\n« The Burgundy Palette » et ses 5 fards aux reflets festifs\nGlitter Goddess – Mascara aux paillettes dorées qui captent la lumière dès la première application\nObsession Eyes – Mascara longueur pour des cils infinis\nEye-Catching – Un eyeliner noir ultra‑précis pour…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-7-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-8-600x600.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-7-600x600.png"
+   ]
+  },
+  "10582": {
+   "nom": "Calendrier de l'Avent - Premium",
+   "prix": 2840,
+   "url": "https://jozzbeauty.com/produit/calendrier-de-lavent/",
+   "stock": true,
+   "desc": "Vivez chaque matin de décembre comme l'ouverture d'une scène festive avec le Calendrier de l'Avent : The Christmas Party.\nLâchez les paillettes, déclenchez la musique et libérez la magie : derrière chaque volet, un trésor maquillage pour faire vibrer votre beauté jusqu'au bout de la nuit. Plongez dans un tourbillon de lumières scintillantes, de rythmes envoûtants et d'émotions partagées, où confettis dorés et verres…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-min-6-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/JOZZ_Calendrier_de_lAvent_avec_produits-scaled-600x600.jpg",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-8-600x600.webp"
+   ]
+  },
+  "10592": {
+   "nom": "Party Perfect - Essentiels Maquillage",
+   "prix": 1695,
+   "url": "https://jozzbeauty.com/produit/party-perfect-essentiels-maquillage/",
+   "stock": false,
+   "desc": "Faites pétiller les fêtes avec notre incontournable coffret Party Perfect dans son écrin festif, idéal à déposer au pied du sapin. Ce globe maquillage enferme cinq essentiels permettant de réaliser un look complet et élégant en quelques minutes.\nÀ l'intérieur, découvrez la palette « Festives Look » aux teintes scintillantes, le Couture Mascara avec sa brosse conique qui allonge et définit les cils, un Vernis Burgundy…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-11-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/4-min-4-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-12-600x600.webp"
+   ]
+  },
+  "10596": {
+   "nom": "Set Manucure",
+   "prix": 1395,
+   "url": "https://jozzbeauty.com/produit/set-manucure-2/",
+   "stock": true,
+   "desc": "Alliant élégance et fonctionnalité, ce Set Manucure en simili-cuir doré révèle un intérieur burgundy sophistiqué, pensé comme un écrin pour quatre indispensables manucure dorés au fini mat. Précis, pratiques et soigneusement rangés, ils se glissent dans ce bel étui pour vous accompagner avec style au quotidien ou en voyage. Un indispensable chic à offrir ou à s'offrir, parfait pour une routine beauté soignée jusqu'au…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-13-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-12-600x600.webp"
+   ]
+  },
+  "10607": {
+   "nom": "Trousse de Toilette",
+   "prix": 1895,
+   "url": "https://jozzbeauty.com/produit/trousse-de-toilette-2/",
+   "stock": true,
+   "desc": "Emportez la magie des fêtes partout avec notre Trousse de Toilette en velours burgundy et ses finitions dorées, ajoutant une touche chic et festive. Son grand format vous permettra de ranger facilement tous vos essentiels beauté avec style et fonctionnalité.\nDimensions : 22 x 18 x 8 cm",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-14-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-15-600x600.webp"
+   ]
+  },
+  "10610": {
+   "nom": "Kit Démaquillage - The Self-Care Essentials",
+   "prix": 1195,
+   "url": "https://jozzbeauty.com/produit/kit-demaquillage-the-self-care-essentials/",
+   "stock": true,
+   "desc": "Votre duo d'indispensables pour une routine démaquillage sans fausse note ! Transformez votre routine de soin beauté quotidienne en une véritable expérience spa avec le kit démaquillage The Self-Care Essentials. Conçues pour les routines skincares exigeantes, les manchettes et le bandeau de soin absorbent efficacement l'eau pour éviter les couleurs le long des bras et dégager le visage lors du démaquillage. Leur…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/1-min-15-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/Party-Perfect-Brush-Kit-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-min-16-600x600.webp"
+   ]
+  },
+  "10655": {
+   "nom": "Timeless Neutrals Set",
+   "prix": 2995,
+   "url": "https://jozzbeauty.com/produit/timeless-neutrals-set/",
+   "stock": true,
+   "desc": "Offrez l'élégance intemporelle avec le Timeless Neutrals Essentials Set. Ce coffret réunit trois essentiels Jozz Beauty dans un format parfait à glisser sous le sapin — ou à offrir (ou s'offrir) toute l'année !\nÀ l'intérieur : une huile à lèvres nourrissante pour faire briller les lèvres, un crayon yeux longue tenue pour intensifier le regard, et la mini palette Timeless Neutrals, aux teintes douces et universelles,…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/NA°2-Rosewood-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/2-11-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/09/3-min-11-600x600.webp"
+   ]
+  },
+  "10820": {
+   "nom": "Glittery Palette",
+   "prix": 1495,
+   "url": "https://jozzbeauty.com/produit/glittery-palette/",
+   "stock": true,
+   "desc": "Découvrez la nouvelle Glittery Palette et succombez aux sublimes fards de cette festive palette 15 fards à paupières.\nAvec ses 6 fards mats, 6 fards irisés et 3 fards marbrés, vous avez toutes les possibilités pour vous créer une multitude de looks, des plus sophistiqués aux plus naturels.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/11/Glittery-Palette-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/11/Glittery-Palette-Jozz-Beauty-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2025/11/Glittery-Palette-Jozz-600x600.webp"
+   ]
+  },
+  "11729": {
+   "nom": "Gel Sourcils - Fix & Define",
+   "prix": 1395,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/gel-sourcils-fix-define/",
+   "stock": false,
+   "formats": "N°0 CLEAR, N°1 NEUTRAL BLONDE, N°2 SOFT BROWN, N°3 BRUNETTE",
+   "desc": "Sourcils indisciplinés ? Le gel fixateur Fix & Define dompte et gaine les poils les plus rebelles. Sa formule légère, innovante et non collante assure un maintien souple toute la journée, sans cartonner ni laisser de résidus. Trois teintes naturelles pour densifier la ligne, et un gel transparent universel pour un fini « brow lift » invisible.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/02/Gel-Sourcil-Clear-Image-Produit-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/02/Gel-Sourcil-Image-Visuel-600x600.webp"
+   ]
+  },
+  "11742": {
+   "nom": "Crayon Sourcils - Sculpt & Define",
+   "prix": 1195,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/crayon-sourcils-sculpt-define/",
+   "stock": true,
+   "formats": "N°1 NEUTRAL BLONDE, N°2 SOFT BROWN, N°3 WARM BROWN, N°4 BRUNETTE",
+   "desc": "Redessinez votre regard grâce au crayon à sourcils Sculpt & Define. UIne mine ultra-fine, conçue pour imiter le poil à la perfection permettant de combler les zones clairsemées et de redéfinir la ligne de vos sourcils. Résultat : une ligne sculptée sur mesure et un effet « poil à poil » plus vrai que nature.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/02/Crayon-Sourcils-Precision-Neutral-Blonde-Image-Produit-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/02/Crayon-Sourcils-Precision-Image-Visuel-600x600.webp"
+   ]
+  },
+  "11797": {
+   "nom": "Fard à Paupières liquide - Eclipseye",
+   "prix": 1495,
+   "apartir": true,
+   "url": "https://jozzbeauty.com/produit/fard-a-paupieres-liquide-eclipseye/",
+   "stock": true,
+   "formats": "N°1 STELLA, N°2 SHOOTING STAR, N°3 COMET, N°4 STARDUST, N°5 METEOR, N°6 COPPER STAR, N°7 NEBULA, N°8 VENUS",
+   "desc": "Les Eclipseye captent tous les regards ! Leur texture liquide ultra-légère glisse parfaitement sur la paupière grâce à un embout mousse confortable, pour une application simple et précise. Une formule enrichie jusqu'à 92 % d'ingrédients d'origine naturelle, sept teintes métalliques vibrantes – accompagnées d'un marron mat audacieux – pour un regard intense et audacieux.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/02/FAP-Eclipseye-Stella-Image-Produit_1-1-600x600.webp"
+   ]
+  },
+  "11925": {
+   "nom": "Trousse Maquillage Léopard - Savana",
+   "prix": 1495,
+   "url": "https://jozzbeauty.com/produit/trousse-maquillage-leopard-savana/",
+   "stock": false,
+   "desc": "Adoptez la trousse de maquillage Savana au motif léopard indémodable, véritable signature de la collection Earthly Paradise. Sublimée par un liseré orangé vibrant, elle insuffle une énergie solaire et vitaminée à votre routine quotidienne.\nAussi tendance que fonctionnelle, cette trousse au format compact est l'alliée parfaite de vos escapades pour garder vos essentiels beauté à portée de main. Que ce soit pour…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Trousse_Le__opard-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Trousse-lifestyle-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Trousse_Le__opard_3-4-600x600.webp"
+   ]
+  },
+  "11927": {
+   "nom": "Vanity Léopard - fauve",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/vanity-leopard-fauve/",
+   "stock": false,
+   "desc": "Organisez votre routine beauté à la perfection grâce au Vanity léopard Fauve ! Ses deux compartiments distincts vous permettent de séparer astucieusement vos produits de soin de votre maquillage, pour retrouver tous vos essentiels en un clin d'œil.\nHabillé du motif léopard signature de notre collection Earthly Paradise, ce joli vanity s'illumine d'un liseré orangé vibrant qui rappelle l'énergie solaire de la gamme.…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Vanity_Le__opard-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Trousse-lifestyle-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Vanity_Leopard_3-4-_1_-600x600.webp"
+   ]
+  },
+  "11928": {
+   "nom": "Trousse Bi-Matière Léopard - Wild",
+   "prix": 2095,
+   "url": "https://jozzbeauty.com/produit/trousse-bi-matiere-leopard-wild/",
+   "stock": false,
+   "desc": "Voyagez au cœur des tropiques avec la trousse « Wild », une pièce unique qui fusionne notre motif léopard signature au raphia tressé. Pensée pour les amoureuses d'organisation, cette trousse spacieuse dispose d'un double compartiment ingénieux qui vous permet de séparer vos produits de soin de votre maquillage pour une routine impeccable en un clin d'œil.\nDimensions : 23x12x13cm",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Trousse_Le__opard_GM-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Trousse_Le__opard_GM_3-4-600x600.webp"
+   ]
+  },
+  "11929": {
+   "nom": "Porte-Clés Rouge à Lèvres - Nomad",
+   "prix": 995,
+   "url": "https://jozzbeauty.com/produit/porte-cles-porte-rouge-a-levres/",
+   "stock": true,
+   "desc": "Apportez une touche d'audace et de praticité à votre quotidien avec le Porte-clés porte rouge à lèvres Nomad. Inspiré de la tendance ultra-actuelle de l'accumulation d'accessoires sur les sacs, ce petit bijou de maroquinerie au motif léopard sauvage est votre prochain indispensable style et beauté !\nConçu pour accueillir et protéger votre rouge à lèvres fétiche, il vous permet de réaliser vos retouches beauté en un…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Porte_Cle__-600x600.webp"
+   ]
+  },
+  "11930": {
+   "nom": "Kit pinceaux de voyage Léopard",
+   "prix": 1495,
+   "url": "https://jozzbeauty.com/produit/kit-pinceaux-de-voyage-leopard/",
+   "stock": false,
+   "desc": "Emportez votre routine maquillage partout avec vous grâce au Kit pinceaux de voyage Earthly Paradise. Conçu pour les beauty addicts en mouvement, ce kit allie performance et esthétisme dans une élégante pochette au motif léopard signature, aussi compacte que fonctionnelle. Ce set réunit quatre pinceaux essentiels pour le teint et les yeux, arborant une finition métal raffinée pour une application précise et un fini…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Kit_Pinceaux_de_Voyage-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Trousse-lifestyle-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/JOZZ_Pinceaux_Pack_Primaire-600x600.webp"
+   ]
+  },
+  "11966": {
+   "nom": "Poudre de soleil multi-couleurs - EARTHLY GLOW",
+   "prix": 1795,
+   "url": "https://jozzbeauty.com/produit/poudre-de-soleil-multi-couleurs-earthly-glow/",
+   "stock": false,
+   "desc": "Réinventez votre éclat avec la poudre de soleil multicouleurs Earthly Glow, une alliance unique de légèreté et de luminosité naturelle. Grâce à sa combinaison harmonieuse de trois teintes de fards aux nuances ensoleillées et vitaminées, elle sublime instantanément chaque carnation d'un effet « bonne mine » frais et vibrant. Sa texture fine permet une intensité modulable selon vos envies, offrant un fini sur-mesure…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Poudre-Soleil-Earthly-Glow-Image-Produit-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Wild-Eyes-Duo-image-lifestyle-scaled-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/03/Poudre-Soleil-Earthly-Glow-Image-Produit-1-600x600.webp"
+   ]
+  },
+  "13014": {
+   "nom": "Calendrier de l'après - Time To Shine",
+   "prix": 1995,
+   "url": "https://jozzbeauty.com/produit/calendrier-de-lapres-time-to-shine/",
+   "stock": true,
+   "desc": "La magie continue… Le Calendrier de l'Après Time To Shine prolonge l'émerveillement des fêtes en vous offrant une parenthèse enchantée entre Noël et le passage à la nouvelle année. 7 jours ou chaque fenêtre révèle une nouvelle surprise beauté pour patienter, prendre soin de soi et accueillir la nouvelle année sous les plus beaux éclats.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/CAL-APRES-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/CAL-APRES-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/CAL-APRES-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13020": {
+   "nom": "Mini Cracker Triangle - Time To Shine",
+   "prix": 695,
+   "url": "https://jozzbeauty.com/produit/mini-cracker-triangle-time-to-shine/",
+   "stock": false,
+   "desc": "Véritable écrin pyramidal aux reflets d'or et paré d'étoiles filantes, ce cracker abrite un duo indispensable pour faire rayonner votre beauté. À l'intérieur ? Un mini mascara pour un regard captivant et un mini lipgloss pour des lèvres délicieusement scintillantes. À suspendre au sapin, à glisser sur vos tables de fête ou à offrir comme une attention magique… Faites scintiller vos fêtes à prix tout doux !",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Mini-cracker-triangle-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Mini-cracker-triangle-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Mini-cracker-triangle-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13027": {
+   "nom": "Cracker 3 Wishes Trio Teint",
+   "prix": 1195,
+   "url": "https://jozzbeauty.com/produit/cracker-3-wishes-trio-teint/",
+   "stock": false,
+   "desc": "Faites rayonner votre teint où que vous soyez avec le Cracker 3 Wishes ! Ce coffret surprise renferme un trio irrésistible de fards poudres pour révéler l'éclat naturel du visage : un blush pêche frais et vitaminé, un highlighter doré lumineux et un bronzer à la teinte parfaitement équilibrée pour un effet bonne mine instantané. Grâce à son format ultra-compact et nomade, il se glisse partout et vous accompagne au…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/TRIO-TEINT-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/TRIO-TEINT-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/TRIO-TEINT-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13036": {
+   "nom": "Swirl Balm - Trio Time To Shine",
+   "prix": 1495,
+   "url": "https://jozzbeauty.com/produit/swirl-balm-trio-time-to-shine/",
+   "stock": true,
+   "desc": "Quand la gourmandise s'allie au soin ! Trois délicieuses senteurs se déclinent dans ces baumes à lèvres à la texture fondante pour vous offrir des lèvres incroyablement confortables et sublimées ! Chaque pot dévoile une fragrance gourmande unique pour varier les plaisirs à chaque instant de la journée : 🍒 Cherry Chérie : une délicieuse senteur de cerise fruitée 🍑 Lovely Peach : un parfum de pêche juteuse et…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/COFFRET-BAUME-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/COFFRET-BAUME-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/COFFRET-BAUME-PHOTO-3-2eme-vue-sur-la-home-600x600.webp"
+   ]
+  },
+  "13042": {
+   "nom": "Kiss Fever - Trio Lip Balm Gloss",
+   "prix": 995,
+   "url": "https://jozzbeauty.com/produit/kiss-fever-trio-lip-balm-gloss/",
+   "stock": false,
+   "desc": "La Kiss Fever s'empare de vos lèvres !\nCraquez pour ce trio de baumes à lèvres hybrides qui associe la brillance miroir d'un gloss au confort d'un baume soin. Déclinés en trois teintes irrésistibles, du nude lumineux au marron glacé, ils se portent seuls ou se mixent au gré de vos envies pour créer un look qui vous ressemble.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-Kiss-Fever-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-Kiss-Fever-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-Kiss-Fever-PHOTO-3-mettre-en-vue-2-sur-la-home-600x600.webp"
+   ]
+  },
+  "13048": {
+   "nom": "Coffret Iconiques Maquillage - Time To Shine",
+   "prix": 1595,
+   "url": "https://jozzbeauty.com/produit/coffret-iconiques-maquillage-time-to-shine/",
+   "stock": false,
+   "desc": "It's your time to shine avec notre coffret The Beauty Icons ! Ce cracker XL réunit 5 indispensables maquillage pour un look complet, captivant et ultra-glamour.\nLaissez-vous séduire par l'alliance parfaite d'un regard sculpté par le crayon double embout noir et marron, de cils vertigineux grâce au mascara volume, et de paupières illuminées par un duo de fards scintillants. Vos lèvres s'habillent d'un rouge satiné…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-beauty-Icons-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-beauty-Icons-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-beauty-Icons-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13053": {
+   "nom": "Surprise Beauté - Time To Shine",
+   "prix": 1595,
+   "url": "https://jozzbeauty.com/produit/surprise-beaute-time-to-shine/",
+   "stock": true,
+   "desc": "Ce joli coffret duo yeux renferme les secrets d'un regard signature envoûtant.\nIl réunit une mini palette de six fards à paupières aux harmonies délicates de bois de rose et d'or champagne, accompagnée d'un mascara noir pour sublimer les cils d'un volume spectaculaire et d'une longueur infinie. Un duo incontournable pour illuminer le regard et faire scintiller les fêtes de mille éclats.",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-signature-look-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-signature-look-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-signature-look-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13068": {
+   "nom": "Coffret Essentiels Yeux - Time To Shine",
+   "prix": 1395,
+   "url": "https://jozzbeauty.com/produit/coffret-essentiels-yeux-time-to-shine/",
+   "stock": true,
+   "desc": "Illuminez les fêtes d'un simple regard !\nNotre coffret Essentiels Yeux réunit quatre indispensables pour créer un look de fêtes irrésistible. Sublimez vos paupières avec deux palettes aux nuances champagne et aux reflets dorés, tracez un regard parfaitement défini grâce à l'eyeliner feutre noir haute précision, puis intensifiez vos cils avec notre mascara noir intense pour un volume XXL. Le coffret idéal pour révéler…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Coffret-Eyessentials-set-PHOTO-1-600x600.webp"
+   ]
+  },
+  "13073": {
+   "nom": "Trousse maquillage - Time To Shine",
+   "prix": 1595,
+   "url": "https://jozzbeauty.com/produit/trousse-maquillage-time-to-shine/",
+   "stock": false,
+   "desc": "Faites scintiller votre quotidien avec la trousse maquillage Time to Shine !\nAvec ses sequins champagne scintillants et son format généreux, cette trousse devient l'écrin idéal de tous vos essentiels beauté. Chic, lumineuse et résolument festive, elle vous accompagne partout en ajoutant une touche d'élégance à chacun de vos instants.\nL'accessoire parfait pour apporter une touche de magie et de paillettes sous le…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-maquillage-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-maquillage-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-maquillage-PHOTO-3-600x600.webp"
+   ]
+  },
+  "13078": {
+   "nom": "Trousse de toilette - Time To Shine",
+   "prix": 1795,
+   "url": "https://jozzbeauty.com/produit/trousse-de-toilette-time-to-shine/",
+   "stock": false,
+   "desc": "Emportez la magie des fêtes dans tous vos escapades avec la grande trousse de toilette Time to Shine !\nPensée pour accueillir tous vos indispensables beauté, elle vous accompagne avec élégance au quotidien comme en voyage. Habillée de ses sequins couleur champagne ultra-glamour, son format XL en fait un accessoire aussi pratique que raffiné, véritable écrin de vos essentiels.\nL'accessoire parfait et étincelant, à…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-de-toilette-PHOTO-1-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-de-toilette-PHOTO-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/08/Trousse-de-toilette-PHOTO-4-600x600.webp"
+   ]
+  },
+  "13440": {
+   "nom": "Coffret Party Essentials",
+   "prix": 2095,
+   "url": "https://jozzbeauty.com/produit/coffret-party-essentials/",
+   "stock": true,
+   "desc": "Craquez pour ce coffret d'indispensables pour briller en toute occasion.\nGlissé dans une élégante trousse en velours burgundy, ce coffret réunit deux essentiels pour un look festif réussi :\nUn gloss dans un une teinte irrésistible qui fera tourner les têtes\nUne palette de 6 fards à paupières aux finis irisés et pailletés, parfaite pour composer des looks glamour du soir.\nCompact, chic et prêt-à-offrir, Party…",
+   "photosSite": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/11/13-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/11/14-2-600x600.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/11/15-4-600x600.png"
+   ]
+  }
+ },
+ "pureden": {
+  "2244": {
+   "nom": "Crème Solaire Fluide Invisible SPF 50 Visage et Corps",
+   "prix": 2450,
+   "url": "https://pureden.fr/produits/creme-solaire-fluide-invisible-spf-50-visage-et-corps/",
+   "stock": true,
+   "desc": "Protégez et sublimez votre peau sans compromis avec la Crème Solaire Fluide SPF 50 PUR EDEN au fini invisible.\nLa Crème Solaire Fluide SPF 50 offre une haute protection contre les rayons UVA et UVB. Elle protège efficacement contre les effets néfastes du soleil, et prévient le vieillissement cutané induit par le soleil.\nSa texture fluide laisse un fini parfaitement invisible sur toutes les carnations. La peau est…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Solaire-Fluide-Invisible-SPF-50-Visage-et-Corps_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Solaire_Visuel_1-800x800.webp"
+   ]
+  },
+  "2291": {
+   "nom": "Eau Micellaire Essentielle",
+   "prix": 2450,
+   "url": "https://pureden.fr/produits/eau-micellaire-essentielle/",
+   "stock": true,
+   "desc": "Le geste essentiel du démaquillage\nL'Eau Micellaire Essentielle est l'alliée incontournable de votre rituel de démaquillage. Cette eau micellaire unique combine l'efficacité d'un démaquillant avec la légèreté et la fraîcheur d'une eau.\nGrâce à sa formule innovante, l'Eau Micellaire Essentielle élimine en douceur les impuretés, les traces de maquillage et les particules de pollution, laissant votre peau parfaitement…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Eau-Micellaire-Essentielle_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Eau-Micellaire-Essentielle_Visuel_2-800x800.webp"
+   ]
+  },
+  "12943": {
+   "nom": "Sérum Hydratant 24H",
+   "prix": 4850,
+   "url": "https://pureden.fr/produits/serum-hydratant-24h-30ml/",
+   "stock": true,
+   "desc": "Pour une hydratation continue 24H\nConcentré en actifs hydratants pour une action intense 24H, ce sérum précieux prévient la déshydratation et recharge la peau en eau. Sa texture légère ultra-fluide s'absorbe rapidement, sans fini gras ou collant. La peau est repulpée, plus belle, et retrouve souplesse et confort.\nRiche en huile essentielle bienfaisante, ce sérum offre un véritable voyage olfactif pour renouer avec…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Serum-Hydratant-24H_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Serum-Hydratant-24H_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/03/PUR_EDEN_Serum-Hydratant-24H_Visuel_3-800x800.webp"
+   ]
+  },
+  "13054": {
+   "nom": "Masque Hydratant Relaxant",
+   "prix": 2590,
+   "url": "https://pureden.fr/produits/masque-hydratant-relaxant/",
+   "stock": true,
+   "desc": "Pour un concentré d'hydratation\nCe masque offre une hydratation instantanée et une sensation immédiate de fraîcheur aux peaux assoiffées. Dès l'application, vous ressentirez une vague de fraîcheur revitalisante qui désaltère les peaux les plus déshydratées pour les rendre plus douces et plus souples.\nL'hydratation est la clé pour une peau magnifique, notre masque est conçu pour répondre à ce besoin essentiel. Nous…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Hydratant-Relaxant_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Hydratant-Relaxant_Visuel_2-800x800.webp"
+   ]
+  },
+  "13058": {
+   "nom": "Crème Riche Hydratante",
+   "prix": 3950,
+   "url": "https://pureden.fr/produits/creme-riche-hydratante/",
+   "stock": true,
+   "desc": "Pour marier confort et hydratation\nSpécialement formulé pour les peaux déshydratées et sèches, ce soin riche fondant réconforte et recharge la peau en eau grâce à une synergie d'actifs hydratants et nourrissants. Elle agit comme un bouclier protecteur, empêchant la déshydratation et rétablissant l'équilibre hydrique naturel de votre peau. Véritable trésor de réconfort pour les peaux déshydratées et sèches, restaurez…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Riche-Hydratante_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Riche-Hydratante_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2023/05/PUR_EDEN_Creme-Riche-Hydratante_Visuel_3-800x800.webp"
+   ]
+  },
+  "13066": {
+   "nom": "Soin Matifiant Purifiant",
+   "prix": 3300,
+   "url": "https://pureden.fr/produits/soin-matifiant-purifiant/",
+   "stock": true,
+   "desc": "Pour une pureté au quotidien\nVéritable allié pour les peaux grasses ou à imperfections, ce soin onctueux matifie la peau, resserre les pores, lutte contre les imperfections, tout en apportant une hydratation équilibrée.\nLe soin matifiant purifiant agit en profondeur pour contrôler l'excès de sébum, réduire la brillance indésirable et favoriser une peau nette et matifiée. Grâce à sa combinaison d'actifs purifiants, il…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Matifiant-Purifiant_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Matifiant-Purifiant_Visuel_2-800x800.webp"
+   ]
+  },
+  "13070": {
+   "nom": "Masque Éclat Anti-rides",
+   "prix": 3600,
+   "url": "https://pureden.fr/produits/masque-eclat-anti-rides/",
+   "stock": true,
+   "desc": "Le coup d'éclat jeunesse\nRepulpant, régénérant et lissant, le Masque Éclat Anti-rides agit en profondeur pour combattre les signes de vieillissement cutané. Sa texture crème enveloppe la peau pour l'apaiser et stimuler le processus de régénération cellulaire. Grâce à une synergie d'aloe vera, d'huile de germe de blé bio et d'algue marine anti-rides, ce masque cible instantanément les rides et redonne de l'éclat à la…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Eclat-Anti-rides_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Eclat-Anti-rides_Visuel_2-800x800.webp"
+   ]
+  },
+  "13074": {
+   "nom": "Soin Jeunesse Yeux et Lèvres",
+   "prix": 4350,
+   "url": "https://pureden.fr/produits/soin-jeunesse-yeux-et-levres/",
+   "stock": true,
+   "desc": "Pour un regard et un sourire sublimés\nLe Soin Jeunesse Yeux et Lèvres est une solution ciblée spécialement formulée pour la zone délicate du contour de l'œil et des lèvres. Il agit en profondeur pour lisser les rides et ridules, offrant une apparence plus lisse et plus jeune à votre regard. Grâce à son applicateur froid, il décongestionne et diminue les poches, pour un regard visiblement défatigué et revitalisé. La…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Jeunesse-Yeux-et-Levres_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Jeunesse-Yeux-et-Levres_Visuel_2-800x800.webp"
+   ]
+  },
+  "13090": {
+   "nom": "Fluide Hydratant Intense",
+   "prix": 3950,
+   "url": "https://pureden.fr/produits/fluide-hydratant-intense/",
+   "stock": true,
+   "desc": "Pour une hydratation intense tout en légèreté\nLa formule experte du Fluide Hydratant Intense est riche en acide hyaluronique et aloe vera bio pour recharger la peau en eau durablement, tout en atténuant les zones de brillance.\nCe fluide hydratant a une texture légère et fraîche qui pénètre rapidement et profondément dans la peau, offrant une hydratation intense et durable. Il forme un bouclier protecteur qui préserve…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Hydratant-Intense_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Hydratant-Intense_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Hydratant-Intense_Visuel_4-800x800.webp"
+   ]
+  },
+  "13096": {
+   "nom": "Huile Sèche Fabuleuse Corps & Cheveux",
+   "prix": 3750,
+   "url": "https://pureden.fr/produits/huile-seche-fabuleuse-corps-cheveux/",
+   "stock": true,
+   "desc": "Pour nourrir et sublimer\nL'Huile Sèche Fabuleuse est un produit 2-en-1 qui sublime corps et cheveux en un seul geste. Sa texture légère laisse un fini satiné et lumineux sans aucun effet gras.\nRiche en huile de coco bio et centella asiatica réparatrices, cette huile sèche vient nourrir efficacement la peau et les longueurs des cheveux. Sa formule luxueuse agit en profondeur pour une nutrition intense et durable. Jour…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Huile-Seche-Fabuleuse-Corps-Cheveux_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Huile-Seche-Fabuleuse-Corps-Cheveux_Visuel_2-800x800.webp"
+   ]
+  },
+  "13100": {
+   "nom": "Crème Mains Fabuleuse",
+   "prix": 1360,
+   "url": "https://pureden.fr/produits/creme-mains-fabuleuse/",
+   "stock": true,
+   "desc": "Réparation et confort\nLa Crème Mains Fabuleuse est un véritable trésor de douceur et de soin pour vos mains. Spécialement formulé pour nourrir intensément la peau sèche et sur-sollicitée des mains, ce soin les enveloppe d'un voile protecteur pour les garder douces et hydratées tout au long de la journée.\nCe soin est un concentré d'actifs nourrissants et hydratants, qui pénètrent rapidement sans laisser de film gras.…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Mains-Fabuleuse_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Mains-Fabuleuse_Visuel_2-800x800.webp"
+   ]
+  },
+  "13105": {
+   "nom": "Gel Nettoyant Essentiel",
+   "prix": 2050,
+   "url": "https://pureden.fr/produits/gel-nettoyant-essentiel/",
+   "stock": true,
+   "desc": "Pour nettoyer en douceur\nLe Gel Nettoyant Essentiel est le soin ultime pour une peau parfaitement nettoyée en douceur. Au contact de l'eau, ce gel se transforme en une mousse douce et légère.\nRiche en aloe vera bio, le Gel Nettoyant Essentiel nettoie la peau tout en la protégeant de la déshydratation. Sa formule délicate élimine efficacement impuretés et traces de pollution, tout en préservant l'équilibre naturel de…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gel-Nettoyant-Essentiel_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gel-Nettoyant-Essentiel_Visuel_2-800x800.webp"
+   ]
+  },
+  "13109": {
+   "nom": "Lait Nettoyant Essentiel",
+   "prix": 2100,
+   "url": "https://pureden.fr/produits/lait-nettoyant-essentiel/",
+   "stock": true,
+   "desc": "Tout en onctuosité\nLe Lait Nettoyant Essentiel est l'association parfaite entre l'efficacité d'un démaquillant-nettoyant et la douceur d'un lait.\nAu contact de la peau, ce lait nettoyant se transforme en une émulsion légère qui se dissout facilement sous l'eau, offrant un rinçage rapide, sans aucun résidu gras.\nRiche en extrait de camomille matricaire bio, et huiles bio de noisette et de germe de blé, le Lait…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Lait-Nettoyant-Essentiel_Visuel_1-800x800.webp"
+   ]
+  },
+  "13116": {
+   "nom": "Gommage Visage Essentiel",
+   "prix": 2200,
+   "url": "https://pureden.fr/produits/gommage-visage-essentiel/",
+   "stock": true,
+   "desc": "Gommage visage bio certifié, tout en douceur\nGrâce à sa texture délicate et ses grains fins, le Gommage Visage Essentiel offre une exfoliation tout en douceur de la peau du visage.\nSa formule innovante à base d'aloe vera bio et de perlite désincruste les pores et élimine cellules mortes et impuretés, pour une peau nette et fraîche.\nImmédiatement, le grain de peau est affiné et lissé. La peau est douce, confortable,…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gommage-Visage-Essentiel_Visuel_1-800x800.webp"
+   ]
+  },
+  "13962": {
+   "nom": "Brume Parfumée",
+   "prix": 3000,
+   "url": "https://pureden.fr/produits/brume-parfumee/",
+   "stock": true,
+   "desc": "L'aromathérapie au service de votre bien-être émotionnel\nPlongez dans une expérience sensorielle exceptionnelle avec notre Brume Parfumée. Un voyage olfactif où l'aromathérapie rencontre le bien-être émotionnel. Notre formule unique combine une synergie d'huiles essentielles bio soigneusement sélectionnées pour apaiser, libérer les tensions, recentrer l'esprit et insuffler une énergie positive.",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Brume-Parfumee_Visuel_1-800x800.webp"
+   ]
+  },
+  "14850": {
+   "nom": "L'Eau Energisante",
+   "prix": 4250,
+   "url": "https://pureden.fr/produits/eau-energisante/",
+   "stock": true,
+   "desc": "Les bienfaits d'une eau de soin parfumée sur votre bien-être et votre peau.\nLes notes fraîches et pétillantes de citron et de bergamote éveillent les sens avec une énergie positive.\nMêlées au romarin et au patchouli, aux accents verts et boisés, elles composent une senteur vivifiante, synonyme de bonne humeur.\nL'aloe vera bio et l'eau florale de rose bio, connus pour leurs vertus hydratantes et apaisantes prennent…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_LEau-Energisante_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_LEau-Energisante_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_LEau-Energisante_Visuel_3-800x800.webp"
+   ]
+  },
+  "15182": {
+   "nom": "Roll-on Aroma Beaux Rêves",
+   "prix": 1500,
+   "url": "https://pureden.fr/produits/roll-on-aroma-beaux-reves/",
+   "stock": true,
+   "desc": "Le soin de soi par l'aromathérapie bio : mieux dormir.\nBeauté et bien-être sont intimement liés. Prendre soin de l'un peut naturellement améliorer l'autre, créant un cercle vertueux. PUR EDEN crée sa collection AROMA, aux huiles essentielles bio savamment dosées pour soulager les petits maux du quotidien et favoriser votre bien-être.\nC'est pendant le sommeil que la peau se régénère. Un sommeil de qualité est donc…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Roll-on-Aroma-Beaux-reves_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Aroma_Visuel_1-800x800.webp"
+   ]
+  },
+  "15192": {
+   "nom": "Roll-on Aroma Sérénité",
+   "prix": 1500,
+   "url": "https://pureden.fr/produits/roll-on-serenite/",
+   "stock": true,
+   "desc": "Le soin de soi par l'aromathérapie bio : apaiser le stress.\nBeauté et bien-être sont intimement liés. Prendre soin de l'un peut naturellement améliorer l'autre, créant un cercle vertueux. PUR EDEN crée sa collection AROMA, aux huiles essentielles bio savamment dosées pour soulager les petits maux du quotidien et favoriser votre bien-être.\nLe stress et l'anxiété ont des effets négatifs sur la peau. Formulé à base…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Roll-on-Aroma-Serenite_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Aroma_Visuel_1-800x800.webp"
+   ]
+  },
+  "15195": {
+   "nom": "Roll-on Aroma Bonne Humeur",
+   "prix": 1500,
+   "url": "https://pureden.fr/produits/roll-on-aroma-bonne-humeur/",
+   "stock": true,
+   "desc": "Le soin de soi par l'aromathérapie bio : retrouver énergie et optimisme.\nBeauté et bien-être sont intimement liés. Prendre soin de l'un peut naturellement améliorer l'autre, créant un cercle vertueux. PUR EDEN crée sa collection AROMA, aux huiles essentielles bio savamment dosées pour soulager les petits maux du quotidien et favoriser votre bien-être.\nFatigue, morosité impactent notre bien-être et notre peau. Formulé…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Roll-on-Aroma-Bonne-Humeur_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Aroma_Visuel_1-800x800.webp"
+   ]
+  },
+  "15198": {
+   "nom": "Roll-on Aroma Concentration",
+   "prix": 1500,
+   "url": "https://pureden.fr/produits/roll-on-aroma-concentration/",
+   "stock": true,
+   "desc": "Le soin de soi par l'aromathérapie bio : retrouver clarté d'esprit, fixer son attention.\nBeauté et bien-être sont intimement liés. Prendre soin de l'un peut naturellement améliorer l'autre, créant un cercle vertueux. PUR EDEN crée sa collection AROMA, aux huiles essentielles bio savamment dosées pour soulager les petits maux du quotidien et favoriser votre bien-être.\nLa fatigue, le stress peuvent nous empêcher de…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Roll-on-Aroma-Concentration_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Aroma_Visuel_1-800x800.webp"
+   ]
+  },
+  "15229": {
+   "nom": "Crème Solaire Fluide Invisible SPF 30 Visage et Corps",
+   "prix": 2450,
+   "url": "https://pureden.fr/produits/creme-solaire-fluide-spf-30/",
+   "stock": true,
+   "desc": "La Crème Solaire Fluide SPF 30 offre une haute protection contre les rayons UVA et UVB. Elle protège efficacement contre les effets néfastes du soleil, et prévient le vieillissement cutané induit par le soleil.\nSa texture fluide laisse un fini parfaitement invisible sur toutes les carnations. La peau est douce et veloutée.\nFabriqué en France",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Creme-Solaire-Fluide-SPF-30_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Solaire_Visuel_1-800x800.webp"
+   ]
+  },
+  "15238": {
+   "nom": "Huile Solaire SPF 30 Corps et Cheveux",
+   "prix": 2450,
+   "url": "https://pureden.fr/produits/huile-solaire-spf-30-corps-et-cheveux/",
+   "stock": true,
+   "desc": "Protégez et sublimez votre peau et vos cheveux sans compromis avec l'Huile Solaire SPF 30 PUR EDEN.\nL'Huile Solaire SPF 30 offre une haute protection contre les rayons UVA et UVB. Elle protège efficacement contre les effets néfastes du soleil, et prévient le vieillissement cutané induit par le soleil.\nLa peau est satinée, sublimée. Les cheveux sont nourris.\nFabriqué en France",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Huile-Solaire-SPF30-Corps-et-Cheveux_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Huile-Solaire-SPF30-Corps-et-Cheveux_Visuel_2-800x800.webp"
+   ]
+  },
+  "15326": {
+   "nom": "Fluide Corps Fabuleux Hydratant 24H",
+   "prix": 2950,
+   "url": "https://pureden.fr/produits/fluide-corps-fabuleux-hydratant-24h/",
+   "stock": true,
+   "desc": "Le Fluide Corps Fabuleux, à la texture légère et ultra-fluide, est spécialement formulé pour toutes les peaux, même les plus déshydratées. Enrichi en acide hyaluronique, aloe vera bio et huile d'argan bio, il assure une hydratation continue pendant 24 heures, préserve la barrière cutanée et apaise les sensations de tiraillement. Désaltérée et réconfortée, la peau retrouve souplesse, douceur et une agréable sensation…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Corps-Fabuleux-Hydratant-24H_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Corps-Fabuleux-Hydratant-24H_Visuel_2-800x800.webp"
+   ]
+  },
+  "15365": {
+   "nom": "Masque Exfoliant Purifiant",
+   "prix": 2750,
+   "url": "https://pureden.fr/produits/masque-exfoliant-purifiant/",
+   "stock": true,
+   "desc": "Pour une pureté instantanée\nCe masque 2-en-1 associe un masque purifiant à un exfoliant doux. Il agit en profondeur pour déloger les impuretés et éliminer les cellules mortes, révélant une peau purifiée, matifiée et nette. Grâce à sa combinaison unique d'ingrédients naturels, il resserre les pores et atténue les imperfections, laissant votre peau visiblement plus lisse et plus éclatante.\nPlongez dans une expérience…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Exfoliant-Purifiant_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Masque-Exfoliant-Purifiant_Visuel_2-800x800.webp"
+   ]
+  },
+  "15372": {
+   "nom": "Soin Hydratant Regard",
+   "prix": 2500,
+   "url": "https://pureden.fr/produits/soin-hydratant-regard/",
+   "stock": true,
+   "desc": "Anti-poches et anti-cernes\nPrenez soin de votre regard avec notre Soin Hydratant Regard. Laissez-le hydrater, apaiser et revitaliser la zone délicate du contour de l'œil. Ce soin rafraîchissant et léger agit en profondeur pour réduire les cernes et les poches, tout en atténuant les signes de fatigue et de stress. Grâce à sa formule à la fois experte et naturelle, il revitalise le regard, laissant une sensation de…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Hydratant-Regard_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Hydratant-Regard_Visuel_2-800x800.webp"
+   ]
+  },
+  "15379": {
+   "nom": "Soin Fondant Anti-rides",
+   "prix": 5600,
+   "url": "https://pureden.fr/produits/soin-fondant-anti-rides/",
+   "stock": true,
+   "desc": "Pour une peau regénérée et confortable\nLe Soin Fondant Anti-Rides est une synergie d'huiles essentielles bio tonifiantes (cyprès, girofle, sauge) et d'huiles riches nourrissantes (noisette et germe de blé) dans un texture onctueuse non grasse. Une expérience de soin bien-être grâce à notre formule experte, spécialement conçue pour agir sur les différents signes de l'âge et régénérer les peaux en perte de vitalité.\nCe…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Fondant-Anti-rides_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Soin-Fondant-Anti-rides_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/03/PUR_EDEN_Soin-Fondant-Anti-rides_Visuel_3-800x800.webp"
+   ]
+  },
+  "15385": {
+   "nom": "Gommage Corps Fabuleux",
+   "prix": 2700,
+   "url": "https://pureden.fr/produits/gommage-corps-fabuleux/",
+   "stock": true,
+   "desc": "Pour une peau comme neuve\nLe Gommage Corps Fabuleux est le parfait équilibre entre efficacité et douceur. Sa texture crème à base de poudre de noyau d'abricot permet d'éliminer les cellules mortes et d'affiner le grain de peau.\nRiche en beurre de karité bio,il laisse la peau douce et confortable. Parfaitement exfoliée, elle est prête à recevoir la suite des soins.\nLe délicat parfum de notes fraîches et vertes de ce…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gommage-Corps-Fabuleux_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gommage-Corps-Fabuleux_Visuel_2-800x800.webp"
+   ]
+  },
+  "15393": {
+   "nom": "Lotion Essentielle",
+   "prix": 2000,
+   "url": "https://pureden.fr/produits/lotion-essentielle/",
+   "stock": true,
+   "desc": "Pour tonifier et apaiser\nLa Lotion Essentielle est l'étape ultime pour bien préparer la peau à recevoir les bienfaits des soins quotidiens et garantir une efficacité optimale. Utilisée après le nettoyage, elle apporte une touche finale d'efficacité et de douceur avant l'application des soins.\nSpécialement formulée pour parfaire le démaquillage, la Lotion Essentielle agit en harmonie avec la peau, la laissant…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Lotion-Essentielle_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Lotion-Essentielle_Visuel_2-800x800.webp"
+   ]
+  },
+  "15666": {
+   "nom": "Démaquillant Doux Bi-Phase Essentiel",
+   "prix": 2050,
+   "url": "https://pureden.fr/produits/demaquillant-doux-bi-phase-essentiel/",
+   "stock": true,
+   "desc": "Le Démaquillant Doux Bi-phase Essentiel élimine en douceur le maquillage des yeux, même waterproof.\nEnrichi en eau florale de camomille bio, il respecte la zone sensible du contour de l'œil, et laisse la peau fraîche, apaisée, et parfaitement propre, sans effet gras. Agiter énergiquement le flacon et déposer quelques gouttes sur un coton. Appliquer sur les zones à démaquiller et retirer délicatement le maquillage.…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Demaquillant-Doux-Bi-Phase-Essentiel_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Demaquillant-Doux-Bi-Phase-Essentiel_Visuel_2-800x800.webp"
+   ]
+  },
+  "16294": {
+   "nom": "Coffret Ma routine Aroma-Hydratante",
+   "prix": 4990,
+   "url": "https://pureden.fr/produits/coffret-routine-aroma-hydratante/",
+   "stock": true,
+   "desc": "Une routine hydratante complète avec la Crème Riche Hydratante pour un usage quotidien, et le duo Gommage Visage Essentiel et Masque Hydratant Relaxant pour un rituel de soin deux fois par semaine.\nDes actifs précieux et des huiles essentielles bio bienfaisantes pour une double efficacité physique et émotionnelle.\nUne peau fraîche instantanément, intensément hydratée, repulpée et réconfortée. Grâce aux huiles…",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Coffret-Routine-Aroma-Hydratante_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Coffret-Routine-Aroma-Hydratante_Visuel_2-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Coffret-Routine-Aroma-Hydratante_Visuel_3-800x800.webp"
+   ]
+  },
+  "26295": {
+   "nom": "Sérum Anti-Âge Jour",
+   "prix": 4900,
+   "url": "https://pureden.fr/produits/serum-anti-age-jour/",
+   "stock": true,
+   "desc": "Le sérum jeunesse 3-en-1\nVéritable synergie d'actifs précieux, ce sérum bi-phasé cible efficacement 3 signes de l'âge. Grâce à son effet tenseur immédiat*, la peau est lissée et raffermie dès l'application. Jour après jour, son élasticité est améliorée, les rides sont réduites, elle est plus éclatante.\nEfficacité prouvée :\n-15% de rides**\n86% peau plus ferme***\n82% peau lumineuse***",
+   "photosSite": [
+    "https://pureden.fr/wp-content/uploads/2026/01/PUR_EDEN_Serum-Anti-Age-Jour_Visuel_1-800x800.webp",
+    "https://pureden.fr/wp-content/uploads/2026/01/PUR_EDEN_Serum-Anti-Age-Jour_Visuel_2-800x800.webp"
+   ]
+  }
+ }
+}

@@ -48,7 +48,7 @@ const villeCsp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://lessenteursgourmandes.fr https://jozzbeauty.com https://pureden.fr", // photos produits lues sur les sites des marques
   "media-src 'self' blob:",
   "connect-src 'self' wss://ville-novi.onrender.com https://ville-novi.onrender.com https://cloudflareinsights.com",
   "frame-ancestors 'none'",
@@ -58,7 +58,30 @@ const villeCsp = [
 const villeHeaders = [
   ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "Permissions-Policy"),
   { key: "Content-Security-Policy", value: villeCsp },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), interest-cohort=()" },
+  // caméra : seulement pour le miroir d'essayage (/essayage), ouvert dans une iframe du même site
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), interest-cohort=()" },
+];
+
+// Miroir d'essayage Jozz Beauty (/essayage, fichiers statiques de public/essayage), ouvert depuis la ville.
+// MediaPipe a besoin d'eval() : la page est donc isolée du reste du site, sans script en ligne, et
+// connect-src 'self' + form-action 'none' empêchent toute image de la caméra de partir vers un autre serveur.
+// Mêmes règles dans public/_headers, qui s'applique aux fichiers statiques en production.
+const essayageCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join("; ");
+const essayageHeaders = [
+  ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "Permissions-Policy"),
+  { key: "Content-Security-Policy", value: essayageCsp },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), interest-cohort=()" },
 ];
 
 const nextConfig: NextConfig = {
@@ -66,15 +89,20 @@ const nextConfig: NextConfig = {
   // Effet secondaire : les faux positifs Tailwind v4 (@property…) apparaissent aussi dans le validateur HTML W3C.
   experimental: { inlineCss: true },
   // la ville est une page statique (public/ville/index.html, avec <base href="/ville/"> pour ses chemins relatifs)
-  rewrites: async () => [{ source: "/ville", destination: "/ville/index.html" }],
+  rewrites: async () => [
+    { source: "/ville", destination: "/ville/index.html" },
+    { source: "/essayage", destination: "/essayage/index.html" },
+  ],
   headers: async () => [
     {
-      // tout le site sauf la ville, qui a ses propres règles ci-dessous
-      source: "/((?!ville(?:/|$)).*)",
+      // tout le site sauf la ville et le miroir d'essayage, qui ont leurs propres règles ci-dessous
+      source: "/((?!ville(?:/|$)|essayage(?:/|$)).*)",
       headers: securityHeaders,
     },
     { source: "/ville", headers: villeHeaders },
     { source: "/ville/:path*", headers: villeHeaders },
+    { source: "/essayage", headers: essayageHeaders },
+    { source: "/essayage/:path*", headers: essayageHeaders },
     {
       // Préproduction et adresses techniques (*.workers.dev, localhost) : jamais indexées par les moteurs,
       // pour éviter le contenu en double avec le domaine officiel

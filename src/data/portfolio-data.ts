@@ -107,7 +107,7 @@ export const portfolioData = {
       id: "ville-groupe-novi",
       title: "La ville du Groupe Novi — visite 3D multijoueur",
       description:
-        "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Tout est construit par le code, sans modèle 3D ni fichier son importé.",
+        "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Un miroir permet d'essayer le maquillage Jozz Beauty sur soi. Tout est construit par le code, sans modèle 3D tout fait ni fichier son importé.",
       summary: "Une ville de Noël en 3D dans le navigateur : les boutiques du Groupe Novi, leurs vrais produits et les autres visiteurs.",
       role: "Conception, développement 3D, son et design",
       context: "perso",
@@ -129,16 +129,18 @@ export const portfolioData = {
       },
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
-        "Les vrais produits en 3D : on les prend en main, on les fait tourner, on les ouvre, on les teste, avec une fiche claire (notes, caractéristiques, conseils, composition) et un lien vers la boutique",
+        "Plus de 220 vrais produits en 3D : on les prend en main, on les ouvre, on les déballe, on les vaporise, avec une fiche qui compare les produits et les contenances, et un lien vers la boutique",
+        "Miroir d'essayage du maquillage : 36 looks par occasion en version Light, Complet ou Full face, filtre de confort facultatif, aucune image envoyée hors du navigateur",
+        "Catalogue synchronisé avec les quatre sites de vente (WooCommerce et PrestaShop) : prix, stock, contenances et nouveautés",
         "Multijoueur en temps réel : pseudo seulement, chat écrit de proximité modéré (insultes, liens, répétitions), voix de proximité pair à pair avec relais TURN",
         "Vue à la 1re ou à la 3e personne, ondes au-dessus de qui parle, liste des visiteurs, possibilité de masquer quelqu'un",
         "Interface de jeu mobile en paysage : joystick, boutons d'action, micro et chat, plein écran ; réglage de qualité automatique pour les téléphones",
         "Menus façon jeu vidéo : écran de paramètres à onglets, « appuyer pour parler », et un personnage du créateur sur la place qui ouvre le carnet du projet",
       ],
       challenge:
-        "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans importer de modèles 3D ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
+        "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans reprendre de modèles 3D tout faits ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
       result:
-        "En ligne sur ce portfolio depuis décembre 2026 : six versions en un mois, une seule page HTML d'environ 4 000 lignes plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
+        "En ligne sur ce portfolio depuis décembre 2026 : vingt et une versions en un mois, une page HTML d'environ 5 900 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
       timeline: [
         { date: "Version 1.0", label: "La ville", description: "La place, la fontaine, les quatre boutiques et leurs vrais produits en 3D, décor de Noël, musique et bruitages synthétisés." },
         { date: "Version 1.1", label: "Une ville vivante, à plusieurs", description: "Vendeurs qui parlent, terrasses, enfants et animaux, panneaux ; premier multijoueur avec chat et voix de proximité." },
@@ -151,6 +153,10 @@ export const portfolioData = {
         { date: "Version 1.8", label: "Les saisons", description: "Noël jusqu'au 6 janvier, puis un décor d'hiver aux couleurs des marques : fanions, guirlandes guinguette et comptines." },
         { date: "Version 1.9", label: "Finitions", description: "Vitrines aux couleurs des marques (stores rayés et lambrequins lettrés), la police du portfolio sur l'écran d'accueil, une interface unifiée et un bouton de retour au portfolio." },
         { date: "Version 2.0", label: "Le parcours d'achat", description: "Panier dans toute la ville, passage en caisse au comptoir de chaque boutique, paiement simulé et ticket de caisse à télécharger ; l'entonnoir d'achat se suit dans l'espace privé." },
+        { date: "Versions 2.1 à 2.4", label: "Le réalisme", description: "Produits refaits d'après les photos officielles, personnages sculptés et premier miroir d'essayage Jozz Beauty." },
+        { date: "Versions 2.5 à 2.8", label: "Les looks et le grand réassort", description: "Looks prêts à porter dans le miroir, toute la gamme Jozz en rayon, puis plus de 220 produits des quatre marques sur de nouveaux présentoirs." },
+        { date: "Version 2.9", label: "Des gestes plus humains", description: "Une vraie main, des passants qui flânent et discutent, des paquets à déballer, des boutiques aménagées et un onglet pour comparer les produits." },
+        { date: "Version 2.10", label: "À la bonne taille", description: "Parfums en 15, 30 et 100 ml d'après les vrais flacons, et filtre de confort facultatif dans le miroir." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },

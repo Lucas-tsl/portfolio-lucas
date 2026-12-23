@@ -1,0 +1,67 @@
+import { readFileSync } from "node:fs";
+import { mkdtemp, mkdir, readFile, copyFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import sharp from "sharp";
+import { describe, expect, it } from "vitest";
+import { deviner, nomPropre, recuperer, texte } from "../../scripts/catalogues.mjs";
+
+const fichier = path.join(process.cwd(), "public/ville/catalogue/gamme.json");
+type Marque = { produits: { id: string; nom: string; prix: number; forme: string; url: string }[]; rayons: { etageres: [string, string[]][]; [k: string]: unknown }; deja: string[] };
+const gamme: Record<string, Marque> = JSON.parse(readFileSync(fichier, "utf8"));
+const NOM = /^[\p{L}\p{N} '’&.,·+\-()%]{1,64}$/u; // même règle que ville-stats.ts
+
+describe("catalogue des boutiques", () => {
+  it.each(Object.entries(gamme))("%s : produits valides, uniques et tous rangés", (_, m) => {
+    const ids = m.produits.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(m.produits.map((p) => p.nom)).size).toBe(ids.length);
+    for (const p of m.produits) { expect(p.nom).toMatch(NOM); expect(p.prix).toBeGreaterThan(0); expect(p.url).toMatch(/^https:\/\//); }
+    const { etageres, ...presentoirs } = m.rayons;
+    const refs = [...etageres.flatMap(([, l]) => l), ...Object.values(presentoirs).flatMap((l) => (l as string[]).slice(1))].flatMap((s) => s.split(" ")).filter((r) => /^\d/.test(r));
+    expect([...new Set(refs)].sort()).toEqual([...ids].sort());
+  });
+});
+
+describe("script de récupération", () => {
+  it("nettoie les textes et les noms", () => {
+    expect(texte("<p>L&rsquo;été &#8211; 20&nbsp;%</p><p>Doux</p>")).toBe("L'été – 20 %\nDoux");
+    expect(nomPropre("Blush Stick &#8211; Blush Me Up !")).toBe("Blush Stick - Blush Me Up");
+    expect(nomPropre("x".repeat(90))).toHaveLength(64);
+  });
+  it("devine une forme pour un produit inconnu", () => {
+    expect(deviner("jozz", "Trousse Été").forme).toBe("trousse");
+    expect(deviner("senteurs", "MONOÏ SOLEIL", "Nos brumes parfumées").forme).toBe("brume");
+    expect(deviner("pureden", "Nouveau soin").forme).toBe("tubeS");
+  });
+  it("lit les deux types de site, garde l'ancien catalogue en cas de panne", async () => {
+    let panne = false;
+    const image = await sharp({ create: { width: 900, height: 900, channels: 3, background: "#c44" } }).png().toBuffer();
+    const serveur = createServer((q, r) => {
+      const envoyer = (o: unknown) => { r.setHeader("content-type", "application/json"); r.end(JSON.stringify(o)); };
+      if (panne) { r.statusCode = 403; return r.end("bloqué"); }
+      if (q.url === "/photo%20%C3%A9t%C3%A9.png") { r.setHeader("content-type", "image/png"); return r.end(image); }
+      if (q.url!.startsWith("/wp-json")) return envoyer([{ id: 662, name: "Vanille Orientale", permalink: "https://x/y", prices: { price: "2100" }, variations: [{ attributes: [{ value: "15ml" }] }, { attributes: [{ value: "100ml" }] }], short_description: "<p>Doux</p>", categories: [], images: [{ src: `http://${q.headers.host}/photo été.png` }], is_in_stock: true }, { id: 99999, name: "Coffret Neuf", permalink: "https://x/n", prices: { price: "3900" }, categories: [], images: [] }, { id: 62747, name: "[QA MONITORING] NE PAS COMMANDER", prices: {} }]);
+      const page = +new URL(q.url!, "http://a").searchParams.get("page")!;
+      envoyer({ pagination: { pages_count: 2 }, products: [{ id_product: page === 1 ? 420 : 407, name: "Complexe &amp; co", price_amount: 59, url: "https://p", description_short: "" }] });
+    });
+    await new Promise<void>((ok) => serveur.listen(0, ok));
+    const base = `http://localhost:${(serveur.address() as { port: number }).port}`, jeu = await mkdtemp(path.join(tmpdir(), "cat-")), sortie = path.join(jeu, "sortie");
+    await mkdir(sortie); await copyFile(fichier, path.join(jeu, "gamme.json"));
+    const sites = { senteurs: { nom: "LSG", base, type: "woocommerce" }, physiomins: { nom: "PHY", base, type: "prestashop", liste: "/l" } }, options = { photos: true, sortie, sites: sites as never, jeu };
+    const { resultat } = await recuperer(["senteurs", "physiomins"], options);
+    expect(resultat.senteurs["662"]).toMatchObject({ prix: 2100, apartir: true, formats: "15ml, 100ml", desc: "Doux" });
+    expect(resultat.senteurs["99999"].nouveau.forme).toBe("coffret");
+    expect(resultat.senteurs["62747"]).toBeUndefined();
+    expect(Object.keys(resultat.physiomins).sort()).toEqual(["407", "420"]);
+    expect(await readFile(path.join(sortie, "PHY", "produits.csv"), "utf8")).toContain("Complexe & co");
+    expect(resultat.senteurs["662"].photos).toEqual(["/ville/catalogue/photos/senteurs/662-1.webp"]);
+    expect((await sharp(path.join(jeu, "photos/senteurs/662-1.webp")).metadata()).width).toBe(700);
+    panne = true;
+    const apres = await recuperer(["senteurs"], options);
+    expect(apres.echec).toBe(true);
+    expect(apres.resultat.senteurs["662"].prix).toBe(2100);
+    serveur.close();
+  });
+});

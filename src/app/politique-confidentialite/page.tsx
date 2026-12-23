@@ -151,6 +151,12 @@ export default function PolitiqueConfidentialitePage() {
             l&apos;autre visiteur, sauf si la connexion passe par le relais de Cloudflare.
           </p>
           <p className="mt-3">
+            Le miroir d&apos;essayage Jozz Beauty (page /essayage) n&apos;utilise la caméra que si vous l&apos;activez. Les
+            points du visage sont calculés dans votre navigateur, uniquement pour placer le maquillage : ni l&apos;image, ni
+            ces points ne sont envoyés ou enregistrés, et la caméra se coupe quand vous fermez le miroir. Une photo
+            n&apos;est gardée que si vous la téléchargez vous-même.
+          </p>
+          <p className="mt-3">
             Les liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée
             vous concernant) pour que chaque marque sache que la visite vient du jeu.
           </p>

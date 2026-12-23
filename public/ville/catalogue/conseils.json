@@ -1,0 +1,530 @@
+{
+ "note": "Conseil de vente du jeu. Uniquement des faits lus sur les sites des marques (décembre 2026) : pas d'effet promis, pas de remise inventée. Références : identifiant du catalogue, ou g:… pour la gamme permanente Jozz. formats : contenance en ml -> [centimes, en stock] ; valeurs de secours, remplacées par sites.json quand scripts/catalogues.mjs a tourné.",
+ "formats": {
+  "senteurs": {
+   "614": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "629": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "632": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "651": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "657": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "660": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "662": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     0
+    ]
+   },
+   "674": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "676": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "685": {
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "686": {
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "690": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "698": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     0
+    ]
+   },
+   "699": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "719": {
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "735": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "738": {
+    "15": [
+     2000,
+     0
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "47828": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "51342": {
+    "15": [
+     2000,
+     1
+    ],
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "57182": {
+    "30": [
+     2500,
+     0
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   },
+   "622": {
+    "15": [
+     2000,
+     1
+    ],
+    "100": [
+     3900,
+     1
+    ]
+   }
+  }
+ },
+ "familles": {
+  "senteurs": [],
+  "jozz": [
+   {
+    "titre": "Souligner le regard",
+    "membres": {
+     "4036": "Ultra-crémeux, waterproof, longue tenue",
+     "g:eye-define": "Rétractable, waterproof, texture plus fondante",
+     "g:inktint": "Encre colorée waterproof, or ou émeraude",
+     "4076": "Eyeliner à pointe ultra-fine, pour un trait net"
+    }
+   },
+   {
+    "titre": "Rouges à lèvres",
+    "membres": {
+     "g:satin-silk": "Fini satiné, soin, couleur modulable",
+     "g:velvet-divine": "Fini mat velouté, couleur intense",
+     "10563": "Fini pailleté"
+    }
+   },
+   {
+    "titre": "Gloss et soins des lèvres",
+    "membres": {
+     "g:silky-shine": "Baume teinté : jojoba, macadamia, rose",
+     "g:mirror-kiss": "Huile à la vitamine E, brillance miroir",
+     "g:loving-shine": "Gloss repulpant non collant, 85 % d’origine naturelle"
+    }
+   },
+   {
+    "titre": "Blush",
+    "membres": {
+     "g:color-crush": "Poudre, une couleur",
+     "g:cheeky-charm": "Blush et enlumineur en un seul geste",
+     "g:blush-me-up": "Stick crème, pour les joues et les lèvres",
+     "2606": "Palette de trois teintes à mélanger"
+    }
+   },
+   {
+    "titre": "Bronzer",
+    "membres": {
+     "g:bronze-me-up": "Stick crème, à estomper au doigt",
+     "8499": "Duo poudre",
+     "11966": "Poudre de soleil",
+     "3013": "Duo mat, pour sculpter et réchauffer"
+    }
+   },
+   {
+    "titre": "Palettes yeux",
+    "membres": {
+     "10820": "Fards pailletés",
+     "3186": "Format mini des Timeless Neutrals",
+     "2968": "9 fards",
+     "3191": "12 fards",
+     "7957": "12 fards, tons chauds"
+    }
+   }
+  ],
+  "pureden": [
+   {
+    "titre": "Crèmes et fluides visage",
+    "membres": {
+     "13066": "Peaux grasses ou à imperfections : matifie",
+     "13058": "Peaux sèches : crème riche fondante",
+     "13090": "Texture légère, acide hyaluronique et aloe vera bio",
+     "15379": "Anti-rides : huiles essentielles et huiles riches bio"
+    }
+   },
+   {
+    "titre": "Sérums",
+    "membres": {
+     "12943": "Hydratation 24 h, texture ultra-fluide",
+     "26295": "Bi-phasé 3-en-1 : effet tenseur, trois signes de l’âge"
+    }
+   },
+   {
+    "titre": "Contour des yeux",
+    "membres": {
+     "15372": "Hydrate, cible poches et cernes",
+     "13074": "Yeux et lèvres : lisse rides et ridules"
+    }
+   },
+   {
+    "titre": "Masques",
+    "membres": {
+     "13054": "Hydratation immédiate",
+     "15365": "Masque et exfoliant doux 2-en-1",
+     "13070": "Repulpe et lisse, anti-rides"
+    }
+   },
+   {
+    "titre": "Démaquiller et nettoyer",
+    "membres": {
+     "15393": "Lotion : tonifie après le nettoyage",
+     "13105": "Gel qui devient mousse, aloe vera bio",
+     "15666": "Bi-phase, retire aussi le waterproof",
+     "13109": "Lait onctueux, démaquille et nettoie",
+     "2291": "Eau micellaire, texture légère"
+    }
+   },
+   {
+    "titre": "Solaires",
+    "membres": {
+     "15229": "Crème fluide, indice 30",
+     "2244": "Crème fluide, indice 50, fini invisible",
+     "15238": "Huile corps et cheveux, indice 30"
+    }
+   }
+  ],
+  "physiomins": []
+ },
+ "coffrets": {
+  "pureden": {
+   "16294": [
+    "13058",
+    "13116",
+    "13054"
+   ]
+  },
+  "jozz": {
+   "8490": [
+    "g:mirror-kiss",
+    "g:mirror-kiss",
+    "g:mirror-kiss"
+   ],
+   "9735": [
+    "g:cheeky-charm",
+    "g:silky-shine"
+   ]
+  }
+ },
+ "accords": {
+  "senteurs": {
+   "parfum": [
+    "58218",
+    "746",
+    "64055"
+   ],
+   "mini": [
+    "746",
+    "64055"
+   ],
+   "brume": [
+    "733",
+    "746"
+   ],
+   "coffret": [
+    "64055",
+    "746"
+   ],
+   "*": [
+    "746",
+    "64055"
+   ]
+  },
+  "jozz": {
+   "levres": [
+    "g:silky-lip-liner",
+    "g:color-crush",
+    "g:glow-me-up"
+   ],
+   "liner": [
+    "7515",
+    "g:satin-silk",
+    "3186"
+   ],
+   "teint": [
+    "g:glow-me-up",
+    "g:perfectly-set",
+    "g:flawless-fix"
+   ],
+   "Mascara": [
+    "g:eye-define",
+    "11729"
+   ],
+   "Palette yeux": [
+    "7515",
+    "8556",
+    "g:eye-define"
+   ],
+   "Bronzer": [
+    "g:glow-me-up",
+    "8556"
+   ],
+   "Coffret": [
+    "10607",
+    "10596"
+   ],
+   "Coffret de Noël": [
+    "10607",
+    "11929"
+   ],
+   "Trousse": [
+    "8556",
+    "g:silky-shine"
+   ],
+   "*": [
+    "7515",
+    "g:silky-shine"
+   ]
+  },
+  "pureden": {
+   "Crème visage": [
+    "13116",
+    "13054",
+    "15393"
+   ],
+   "Fluide visage": [
+    "13116",
+    "15393"
+   ],
+   "Sérum": [
+    "13058",
+    "15372"
+   ],
+   "Masque": [
+    "13116",
+    "15393"
+   ],
+   "Nettoyant": [
+    "15393",
+    "13058"
+   ],
+   "Démaquillant": [
+    "15393",
+    "13105"
+   ],
+   "Solaire": [
+    "13096",
+    "15326"
+   ],
+   "Aromathérapie": [
+    "13962",
+    "14850"
+   ],
+   "Coffret": [
+    "15393",
+    "15198"
+   ],
+   "*": [
+    "13100",
+    "15195"
+   ]
+  },
+  "physiomins": {
+   "Barres protéinées": [
+    "214",
+    "339"
+   ],
+   "Substitut de repas": [
+    "214",
+    "339"
+   ],
+   "Boisson protéinée": [
+    "214",
+    "339"
+   ],
+   "Infusion": [
+    "339"
+   ],
+   "Crème corps": [
+    "419",
+    "447"
+   ],
+   "Huile corps": [
+    "419",
+    "447"
+   ],
+   "Soin corps": [
+    "419",
+    "447"
+   ],
+   "*": [
+    "339",
+    "218"
+   ]
+  }
+ }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Miroir d’essayage · Jozz Beauty</title>
+<base href="/essayage/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="scene" aria-label="Miroir">
+    <canvas id="vue" width="1280" height="960" hidden></canvas>
+    <div id="accueil">
+      <img src="/ville/img/logo-jozz-brand.png" alt="Jozz Beauty" width="150" height="77">
+      <h1>Essayez les teintes sur vous</h1>
+      <p>Des looks prêts à porter pour chaque occasion, ou vos propres mélanges : les couleurs suivent votre visage en direct.</p>
+      <div class="btns"><button id="bCam" class="plein">Activer la caméra</button><button id="bPhoto">Utiliser une photo</button></div>
+      <label class="doux"><input type="checkbox" id="douxDepart"> Commencer avec un filtre doux : peau lissée et lumière agréable</label>
+      <p class="prive">Tout se passe dans votre navigateur. Aucune image n’est envoyée ni enregistrée.</p>
+      <p id="msg" role="alert"></p>
+    </div>
+    <div id="etat" role="status" hidden></div>
+    <div id="outils" hidden>
+      <button id="bFiltre" aria-expanded="false" aria-controls="filtres">Filtre</button>
+      <button id="bAvant" title="Maintenir pour voir sans maquillage">Avant</button>
+      <button id="bShot">Prendre une photo</button>
+      <button id="bStop">Couper la caméra</button>
+    </div>
+  </section>
+  <aside id="panneau">
+    <header><nav id="onglets" role="tablist"></nav><button id="fermer" aria-label="Fermer le miroir" hidden>×</button></header>
+    <div id="contenu"></div>
+    <div id="filtres" role="group" aria-label="Filtre de confort" hidden></div>
+    <footer id="look"></footer>
+  </aside>
+</main>
+<input type="file" id="fichier" accept="image/*" hidden>
+<script src="moteur/face_mesh.js"></script>
+<script src="essayage.js" type="module"></script>
+</body>
+</html>

@@ -56,11 +56,88 @@ test.describe("La ville du Groupe Novi", () => {
     expect(href).toContain("utm_content=acheter");
   });
 
+  test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {
+    await enterCity(page);
+    const ouvrir = (ref: string) => page.evaluate((r) => {
+      const g = (window as unknown as { __game: { shelves: { userData: { product: { ref?: string } } }[]; openInspectFor: (t: unknown) => void } }).__game;
+      g.openInspectFor(g.shelves.find((o) => o.userData.product.ref === r));
+    }, ref);
+    await ouvrir("16294");
+    await page.locator("#insActions button").first().click();
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await page.locator("#b-comparer").click();
+    await expect(page.locator("#insPText")).toContainText("87,40");
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("657");
+    await page.locator('#insFormats [data-ml="100"]').click();
+    await expect(page.locator("#insAdd")).toContainText("39,00");
+    // la contenance choisie change le flacon tenu en main
+    const rayon = () => page.evaluate(() => {
+      const g = (window as unknown as { __game: { ins: { obj: { children: { children: { geometry?: { computeBoundingBox: () => void; boundingBox: { max: { x: number } } } }[] }[] } } } }).__game;
+      return Math.max(...g.ins.obj.children[0].children.filter((o) => o.geometry).map((o) => { o.geometry!.computeBoundingBox(); return o.geometry!.boundingBox.max.x; }));
+    });
+    const grand = await rayon();
+    await page.locator('#insFormats [data-ml="15"]').click();
+    expect(await rayon()).toBeLessThan(grand * 0.6);
+  });
+
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {
     const res = await request.post("/api/ville-stats", {
       headers: { Origin: "https://exemple-pirate.test", "Content-Type": "application/json" },
       data: { events: [{ kind: "session" }] },
     });
     expect(res.status()).toBe(403);
+  });
+
+  test("le miroir d'essayage s'ouvre dans sa page isolée et se referme", async ({ page }) => {
+    await enterCity(page);
+    await page.evaluate(() => (window as unknown as { __game: { openMirror: () => void } }).__game.openMirror());
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("heading", { name: "Essayez les teintes sur vous" })).toBeVisible();
+    await miroir.getByRole("button", { name: /Smoky prune/ }).click();
+    await expect(miroir.getByRole("heading", { name: "Smoky prune" })).toBeVisible();
+    await miroir.getByRole("checkbox", { name: "Porter Flawless Fix" }).uncheck();
+    await expect(miroir.locator(".total")).toContainText("5 produits sur 6");
+    await miroir.getByRole("button", { name: "Ajouter la sélection au panier" }).click();
+    await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Satin Silk Lipwear · Monica")))).toBe(true);
+    expect(await page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Flawless Fix")))).toBe(false);
+    await miroir.getByRole("tab", { name: "Gamme" }).click();
+    await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
+    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await expect(page.locator("#mirror")).toHaveCount(0);
+  });
+
+  test("la gamme Jozz est en rayon et une teinte prise en main s'essaie dans le miroir", async ({ page }) => {
+    await enterCity(page);
+    const rayon = await page.evaluate(() => {
+      type Objet = { userData: { product: { name: string; gid?: string } } };
+      const jeu = (window as unknown as { __game: { shelves: Objet[]; openInspect: (o: Objet) => void } }).__game;
+      const gamme = jeu.shelves.filter((o) => o.userData.product.gid);
+      jeu.openInspect(gamme.find((o) => o.userData.product.name === "Velvet Divine Lipstick · Flirty")!);
+      return new Set(gamme.map((o) => o.userData.product.gid)).size;
+    });
+    expect(rayon).toBe(18);
+    // les quatre boutiques présentent tout leur catalogue, et aucun produit de rayon n'est sous 80 cm
+    const { manquants, plusBas } = await page.evaluate(() => {
+      type Objet = { userData: { product: { ref?: string } }; parent: { userData: { rayon?: boolean }; position: { y: number } } };
+      const { shelves, BRANDS } = (window as unknown as { __game: { shelves: Objet[]; BRANDS: { catalogue: Map<string, unknown> }[] } }).__game;
+      const vus = new Set(shelves.map((o) => o.userData.product.ref));
+      return { manquants: BRANDS.flatMap((b) => [...b.catalogue.keys()].filter((id) => !vus.has(id))), plusBas: Math.min(...shelves.filter((o) => o.parent.userData.rayon).map((o) => o.parent.position.y)) };
+    });
+    expect(manquants).toEqual([]);
+    expect(plusBas).toBeGreaterThan(0.8);
+    await page.locator("#insShades").getByRole("button", { name: "Soulmate" }).click();
+    await expect(page.locator("#insName")).toHaveText("Velvet Divine Lipstick · Soulmate");
+    await page.locator("#insActions").getByRole("button", { name: "Essayer sur moi" }).click();
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("button", { name: "SOULMATE" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("le miroir n'autorise aucune connexion vers un autre serveur", async ({ request }) => {
+    const headers = (await request.get("/essayage/index.html")).headers();
+    expect(headers["content-security-policy"]).toContain("connect-src 'self';");
+    expect(headers["permissions-policy"]).toContain("camera=(self)");
+    expect((await request.get("/")).headers()["permissions-policy"]).toContain("camera=()");
   });
 });

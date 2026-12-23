@@ -23,3 +23,7 @@ test-results/
 .wrangler/
 .dev.vars
 tsconfig.tsbuildinfo
+
+# planches de contrôle de la ville
+.captures/
+__pycache__/

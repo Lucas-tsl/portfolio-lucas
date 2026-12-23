@@ -25,6 +25,7 @@ const BRAND_COLOR: Record<string, string> = {
 /** Noms lisibles des panneaux et onglets suivis par le jeu */
 const PANEL_LABEL: Record<string, string> = {
   info: "Panneau devant une boutique",
+  comparer: "Onglet Comparer",
   tendances: "Panneau Tendances (place)",
   specs: "Onglet Spécifications",
   notes: "Onglet Notes olfactives",
@@ -34,6 +35,9 @@ const PANEL_LABEL: Record<string, string> = {
   quiz: "Quiz parfum",
   ouvrir: "Produit ouvert",
   tester: "Produit testé (spray, gouttes…)",
+  essayage: "Miroir d'essayage ouvert",
+  "essai caméra": "Essayage avec la caméra",
+  "essai photo": "Essayage avec une photo",
 };
 
 const nf = new Intl.NumberFormat("fr-FR");
