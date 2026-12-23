@@ -53,16 +53,27 @@ const YEUX = [
 const LEVRES = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
 const BOUCHE = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
 
-/* ---------- Lissage One-Euro : stable à l'arrêt, sans retard en mouvement ---------- */
-const lis = { x:null, dx:null, t:0 };
+/* ---------- Lissage One-Euro en deux temps ----------
+   La tête (position, taille, inclinaison) est suivie vivement ; dans le repère de la tête, chaque point est lissé plus fort.
+   Le maquillage ne tremble donc plus à l'arrêt et ne traîne pas quand on bouge. */
+const ANCRES = [33, 133, 362, 263, 168, 6, 1, 234, 454, 10, 152];
+const lis = { x:null, dx:null, t:0, ref:null, pose:null, dp:null, out:null };
+const reset = () => { lis.x = null; };
+function pose2d(pts) {   // meilleure similitude ancres de référence -> ancres actuelles : [cx, cy, a, b]
+  const n = ANCRES.length; let cx = 0, cy = 0, a = 0, b = 0, q = 0; ANCRES.forEach(i => { cx += pts[i * 2] / n; cy += pts[i * 2 + 1] / n; });
+  if (!lis.ref) lis.ref = ANCRES.map(i => [pts[i * 2] - cx, pts[i * 2 + 1] - cy]);
+  ANCRES.forEach((i, k) => { const [u, v] = lis.ref[k], x = pts[i * 2] - cx, y = pts[i * 2 + 1] - cy; a += u * x + v * y; b += u * y - v * x; q += u * u + v * v; });
+  return [cx, cy, a / q, b / q];
+}
 function lisser(pts, t, taille) {
-  if (!lis.x || lis.x.length !== pts.length || t - lis.t > 400) { lis.x = pts.slice(); lis.dx = new Float32Array(pts.length); lis.t = t; return lis.x; }
-  const dt = Math.max(1, t - lis.t) / 1000, a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt)), ad = a(1);
-  for (let i = 0; i < pts.length; i++) {
-    const d = (pts[i] - lis.x[i]) / dt; lis.dx[i] += ad * (d - lis.dx[i]);
-    lis.x[i] += a(1.4 + 9 * Math.abs(lis.dx[i]) / taille) * (pts[i] - lis.x[i]);
-  }
-  lis.t = t; return lis.x;
+  const neuf = !lis.x || lis.x.length !== pts.length || t - lis.t > 400; if (neuf) lis.ref = null;
+  const P = pose2d(pts), loc = q => { const m = q[2] * q[2] + q[3] * q[3], o = new Float32Array(pts.length); for (let i = 0; i < pts.length; i += 2) { const x = pts[i] - q[0], y = pts[i + 1] - q[1]; o[i] = (x * q[2] + y * q[3]) / m; o[i + 1] = (y * q[2] - x * q[3]) / m; } return o; }, L = loc(P);
+  if (neuf) { lis.x = L; lis.dx = new Float32Array(pts.length); lis.pose = P; lis.dp = [0, 0, 0, 0]; lis.out = new Float32Array(pts.length); lis.t = t; return pts; }
+  const dt = Math.max(1, t - lis.t) / 1000, a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt)), ad = a(1.2), T0 = taille / Math.hypot(P[2], P[3]);
+  const ech = [taille, taille, 1, 1]; for (let k = 0; k < 4; k++) { const d = (P[k] - lis.pose[k]) / dt / ech[k]; lis.dp[k] += ad * (d - lis.dp[k]); lis.pose[k] += a(1.2 + 36 * Math.abs(lis.dp[k])) * (P[k] - lis.pose[k]); }
+  for (let i = 0; i < L.length; i++) { const d = (L[i] - lis.x[i]) / dt / T0; lis.dx[i] += ad * (d - lis.dx[i]); lis.x[i] += a(.6 + 8 * Math.abs(lis.dx[i])) * (L[i] - lis.x[i]); }
+  const [cx, cy, A, B] = lis.pose; for (let i = 0; i < L.length; i += 2) { const x = lis.x[i], y = lis.x[i + 1]; lis.out[i] = cx + x * A - y * B; lis.out[i + 1] = cy + x * B + y * A; }
+  lis.t = t; return lis.out;
 }
 
 /* ---------- Rendu WebGL2 ---------- */
@@ -90,7 +101,7 @@ function initGL() {
 uniform sampler2D img, A, B, C, D; uniform vec4 bronze, eclat; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
 uniform vec4 lid, creux, coin, liner, levres, contour;         // rgb linéaire + opacité
 uniform vec3 eLid, eCreux, eCoin; uniform vec4 pail;           // éclat des nacres ; x paupière, y creux, z coin, w liner
-uniform vec4 oeil[2]; uniform float gloss, bordure;            // centre et axe de chaque œil, en pixels
+uniform vec4 oeil[2]; uniform float gloss, wl; uniform vec3 peau;            // centre et axe de chaque œil, en pixels
 vec3 lin(vec3 c){ return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
 vec3 srgb(vec3 c){ c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }
 float L(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
@@ -98,7 +109,10 @@ float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); re
 // teinte la peau : couleur du produit × relief lumineux réel de la peau
 vec3 pose(vec3 c, vec3 base, vec3 teinte, float ref, float contraste){
   float r = clamp(L(base) / max(ref, .01), .15, 2.6), jour = clamp(pow(ref / .28, .6), .3, 1.12);
-  return teinte * pow(r, contraste) * jour; }
+  // la couleur de la lumière ambiante, lue sur la peau, teinte aussi le produit
+  vec3 amb = mix(vec3(1.), clamp((peau / max(L(peau), .01)) / vec3(1.47, .89, .69), .6, 1.7), .55); amb /= L(amb);
+  return teinte * amb * pow(r, contraste) * jour; }
+vec4 doux(sampler2D s, vec2 q, vec2 d){ vec4 v = texture(s, q) * 4.; for (int i = 0; i < 8; i++) { float a = float(i) * .7854; v += texture(s, q + d * vec2(cos(a), sin(a)) * (i % 2 == 0 ? 1. : 1.7)); } return v / 12.; }
 void main(){
   vec2 q = vec2(uv.x, 1. - uv.y); vec3 base = lin(texture(img, q).rgb), c = base;
   if (actif > .5) {
@@ -108,18 +122,28 @@ void main(){
     float w = max(length(e.zw), 1.); vec2 ax = e.zw / w, rel = p - e.xy, loc = vec2(dot(rel, ax), dot(rel, vec2(-ax.y, ax.x))) / w;
     vec2 cell = floor(loc * 95.); float g = h(cell), scint = smoothstep(.80, 1., g) * (.55 + .45 * sin(g * 90. + (ax.x + rel.y / w) * 14.));
     float relief = clamp(L(base) / max(lumiere, .01), 0., 2.);
-    vec4 d4 = texture(D, q);
-    vec3 br = sqrt(bronze.rgb / max(max(bronze.r, bronze.g), .01)); br = mix(vec3(L(br)), br, .55) / mix(1., 1.12, .55); c = mix(c, c * mix(vec3(1.), br * .94, .8), min(1., d4.r * 1.5) * bronze.a * ouvert);                       // le bronzer fonce et réchauffe
-    c += (1. - c) * eclat.rgb * min(1., d4.g * 1.6) * eclat.a * ouvert * (.10 + .34 * smoothstep(.75, 1.7, relief)) * clamp(lumiere * 2.6, .3, 1.);          // l'enlumineur renforce la lumière
-    float mL = a.r * lid.a * ouvert, mC = a.g * creux.a * ouvert, mI = a.b * coin.a * ouvert;
-    vec3 t = pose(c, base, lid.rgb, lumiere, .75) + eLid * pail.x * (scint * .30 + pow(relief, 3.) * .085) * lumiere * 2.4; c = mix(c, t, mL * forceG);
-    t = pose(c, base, creux.rgb, lumiere, .8) + eCreux * pail.y * scint * .12 * lumiere * 2.; c = mix(c, t, mC * forceG);
-    t = pose(c, base, coin.rgb, lumiere, .7) + eCoin * pail.z * (scint * .35 + .10) * lumiere * 2.4; c = mix(c, t, mI * forceG);
-    vec2 d = vec2(max(1., w * .009)) / px; float tr = (b.r * 2. + texture(B, q + d * vec2(1, 0)).r + texture(B, q - d * vec2(1, 0)).r + texture(B, q + d * vec2(0, 1)).r + texture(B, q - d * vec2(0, 1)).r) / 6.;
-    float mT = smoothstep(.12, .95, tr) * liner.a * mix(1., ouvert, .5); t = pose(c, base, liner.rgb, lumiere, .55) + liner.rgb * pail.w * scint * 1.2; c = mix(c, t, mT);
-    c = mix(c, pose(c, base, contour.rgb * .85, lumLevres, .7), smoothstep(.1, .9, texture(C, q).r) * contour.a);                        // le contour passe sous le rouge
-    vec2 e2 = vec2(max(1., w * .014)) / px; float lv = smoothstep(.12, .92, (b.g * 2. + texture(B, q + e2 * vec2(1, 0)).g + texture(B, q - e2 * vec2(1, 0)).g + texture(B, q + e2 * vec2(0, 1)).g + texture(B, q - e2 * vec2(0, 1)).g) / 6.); float r = L(base) / max(lumLevres, .01);
-    t = pose(c, base, levres.rgb, lumLevres, gloss > .5 ? 1.15 : .85) + vec3(1.) * gloss * pow(clamp(r - 1.05, 0., 1.2), 1.6) * .55; c = mix(c, t, lv * levres.a);
+    // ressemblance avec la peau du visage : cheveux, lunettes, main ou fond ne sont pas maquillés
+    vec3 cb = base / max(L(base), .004), cp = peau / max(L(peau), .004);
+    float chair = (1. - smoothstep(.55, 1.25, distance(cb, cp))) * smoothstep(.10, .30, L(base) / max(L(peau), .01));
+    vec4 d4 = texture(D, q); float joue = ouvert * chair;
+    vec3 br = sqrt(bronze.rgb / max(max(bronze.r, bronze.g), .01)); br = mix(vec3(L(br)), br, .62) / mix(1., 1.12, .62);
+    c = mix(c, c * mix(vec3(1.), br * .92, .8), smoothstep(0., .95, d4.r) * bronze.a * joue);                                                                    // le bronzer fonce et réchauffe
+    float ec = smoothstep(0., .9, d4.g) * eclat.a * joue, sat = smoothstep(.7, 1.6, relief);
+    c += (1. - c) * eclat.rgb * ec * (.07 + .50 * sat * sat) * clamp(lumiere * 2.6, .3, 1.);                                                                // l'enlumineur renforce la lumière déjà présente
+    // fards : la couverture monte vite puis plafonne, comme une poudre estompée ; les cils et le pli restent visibles
+    vec3 M = clamp(vec3(a.r * lid.a, a.g * creux.a, a.b * coin.a) * 1.35, 0., 1.); M = M * (2. - M) * .92 * ouvert * forceG; M *= mix(.55, 1., chair);
+    vec3 t = pose(c, base, lid.rgb, lumiere, .8) + eLid * pail.x * (scint * .34 + pow(relief, 3.) * .10) * lumiere * 2.4; c = mix(c, t, M.x);
+    t = pose(c, base, creux.rgb, lumiere, .85) + eCreux * pail.y * scint * .12 * lumiere * 2.; c = mix(c, t, M.y);
+    t = pose(c, base, coin.rgb, lumiere, .75) + eCoin * pail.z * (scint * .38 + .12) * lumiere * 2.4; c = mix(c, t, M.z);
+    vec2 d = vec2(max(1., w * .009)) / px; float mT = smoothstep(.10, .95, doux(B, q, d).r) * liner.a * mix(1., ouvert, .5);
+    t = pose(c, base, liner.rgb, lumiere, .55) + liner.rgb * pail.w * scint * 1.2; c = mix(c, t, mT);
+    // lèvres : rouge et crayon forment une seule couche. d4.b vaut environ .5 au bord et 1 au cœur de la lèvre
+    vec2 e2 = vec2(max(1., wl * .009)) / px; float dedans = smoothstep(.14, .86, doux(B, q, e2).g), large = smoothstep(.14, .86, doux(C, q, e2).r), coeur = smoothstep(.50, .88, d4.b), r = L(base) / max(lumLevres, .01);
+    float reflet = pow(clamp(r - 1.02, 0., 1.3), 1.5);
+    vec3 rouge = pose(c, base, levres.rgb, lumLevres, mix(.92, 1.2, gloss)) * mix(.90, 1.04, coeur) + vec3(1.) * reflet * mix(.05, .62, gloss) * max(lumLevres * 2.4, .35);
+    vec3 crayon = pose(c, base, contour.rgb * .88, lumLevres, .8); float trait = (1. - coeur) * step(.001, contour.a);
+    float mR = dedans * levres.a * mix(.86, 1., coeur), mK = large * trait * .9;
+    c = mix(c, mix(rouge, crayon, clamp(trait * mix(1., .75, step(.001, levres.a)), 0., 1.)), max(mR, mK));
   }
   o = vec4(srgb(c), 1.);
 }`),
@@ -133,11 +157,10 @@ function envoyer(unite, tex, src) { gl.activeTexture(gl.TEXTURE0 + unite); gl.bi
 
 /* ---------- Masques ---------- */
 const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-function trace(c, pts, lisse = true) {   // contour fermé et lissé
-  c.beginPath(); const n = pts.length;
-  if (!lisse) { pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); return; }
-  const m = (i, j) => mix(pts[i % n], pts[j % n], .5); c.moveTo(...m(0, 1));
-  for (let i = 1; i <= n; i++) c.quadraticCurveTo(...pts[i % n], ...m(i, i + 1)); c.closePath();
+function trace(c, pts) {   // contour fermé qui passe exactement par les points (Catmull-Rom) : l'arc de Cupidon et les coins sont respectés
+  const n = pts.length, P = i => pts[(i + n) % n]; c.beginPath(); c.moveTo(...pts[0]);
+  for (let i = 0; i < n; i++) { const a = P(i - 1), b = P(i), d = P(i + 1), e = P(i + 2); c.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]); }
+  c.closePath();
 }
 function masques(pt, W, H) {
   const k = Math.min(1, 640 / W); mA.width = Math.round(W * k); mA.height = Math.round(H * k); mB.width = mC.width = W; mB.height = mC.height = H;
@@ -166,30 +189,34 @@ function masques(pt, W, H) {
   cb.fillStyle = '#0f0'; trace(cb, O); cb.fill(); cb.globalCompositeOperation = 'source-over';
   const bouche = Math.hypot(pt(13)[0] - pt(14)[0], pt(13)[1] - pt(14)[1]);
   if (bouche > wl * .02) { cb.fillStyle = '#000'; trace(cb, I); cb.fill(); }                             // dents protégées
-  cc.strokeStyle = '#f00'; cc.lineWidth = wl * .035; cc.lineJoin = 'round'; trace(cc, O.map((p, i) => mix(p, I[i], .1))); cc.stroke();
+  // crayon : la lèvre, débordée d'un trait fin ; le shader n'en garde que le bord
+  cc.fillStyle = cc.strokeStyle = '#f00'; cc.lineWidth = wl * .022; cc.lineJoin = 'round'; trace(cc, O); cc.fill(); cc.stroke();
+  if (bouche > wl * .02) { cc.globalCompositeOperation = 'source-over'; cc.fillStyle = '#000'; trace(cc, I); cc.fill(); }
+  cd.fillStyle = '#00f'; trace(cd, O); cd.fill();                                                        // profondeur dans la lèvre, après flou
   // joues : traits larges, fondus ensuite. Bronzer du haut de l'oreille vers le coin de la bouche, enlumineur au-dessus de la pommette
   const fw = Math.hypot(pt(234)[0] - pt(454)[0], pt(234)[1] - pt(454)[1]), trait = (c, pts, l, coul) => { c.strokeStyle = coul; c.lineWidth = l * fw; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) c.quadraticCurveTo(...pts[i], ...mix(pts[i], pts[i + 1], .5)); c.lineTo(...pts[pts.length - 1]); c.stroke(); };
   [[234, 93, 123, 147, 50, 187, 116, 117, 118, 21, 54, 103], [454, 323, 352, 376, 280, 411, 345, 346, 347, 251, 284, 332]].forEach(j => {
     const [o1, o2, a1, a2, b1, b2, h1, h2, h3, t1, t2, t3] = j.map(pt);
-    trait(cd, [mix(mix(o1, o2, .35), a1, .18), mix(a1, a2, .35), mix(b1, b2, .35)], .075, 'rgb(255,0,0)'); trait(cd, [mix(t1, pt(9), .06), mix(t2, pt(9), .06), mix(t3, pt(9), .06)], .045, 'rgb(120,0,0)');
-    trait(cd, [mix(h1, o1, .1), h2, mix(h3, h2, .35)], .038, 'rgb(0,255,0)'); });
-  trait(cd, [pt(168), pt(197), pt(5)], .013, 'rgb(0,190,0)');
+    trait(cd, [mix(mix(o1, o2, .35), a1, .18), mix(a1, a2, .35), mix(b1, b2, .35)], .105, 'rgb(235,0,0)'); trait(cd, [mix(t1, pt(9), .06), mix(t2, pt(9), .06), mix(t3, pt(9), .06)], .07, 'rgb(105,0,0)');
+    trait(cd, [mix(h1, o1, .1), h2, mix(h3, h2, .35)], .058, 'rgb(0,255,0)'); });
+  trait(cd, [pt(168), pt(197), pt(5)], .02, 'rgb(0,190,0)');
   return { yeux, O, I, wl, fw };
 }
-function lumiere(points, W) {   // luminosité moyenne de la peau, lue sur une vignette
-  const k = petit.width / W; let s = 0, n = 0; const d = cp.getImageData(0, 0, petit.width, petit.height).data;
-  points.forEach(p => { const x = Math.round(p[0] * k), y = Math.round(p[1] * k); if (x < 0 || y < 0 || x >= petit.width || y >= petit.height) return; const i = (y * petit.width + x) * 4, f = v => (v / 255) ** 2.2; s += .2126 * f(d[i]) + .7152 * f(d[i + 1]) + .0722 * f(d[i + 2]); n++; });
-  return n ? s / n : .25;
+function mesure(points, W) {   // couleur moyenne (linéaire) lue sur une vignette, sans les points les plus sombres et les plus clairs
+  const k = petit.width / W, d = cp.getImageData(0, 0, petit.width, petit.height).data, f = v => (v / 255) ** 2.2, V = [];
+  points.forEach(p => { const x = Math.round(p[0] * k), y = Math.round(p[1] * k); if (x < 0 || y < 0 || x >= petit.width || y >= petit.height) return; const i = (y * petit.width + x) * 4, c = [f(d[i]), f(d[i + 1]), f(d[i + 2])]; V.push([.2126 * c[0] + .7152 * c[1] + .0722 * c[2], ...c]); });
+  if (!V.length) return [.25, .3, .24, .2]; V.sort((a, b) => a[0] - b[0]); const e = Math.floor(V.length * .2), G = V.slice(e, V.length - e || undefined); return [0, 1, 2, 3].map(i => G.reduce((s, v) => s + v[i], 0) / G.length);
 }
-const FINIS = { baume:[.42, .7], huile:[.45, 1], gloss:[.62, 1], satin:[.8, .35], mat:[.92, 0] };
-let dernier = null, lumY = .25, lumL = .2;
+const FINIS = { baume:[.46, .7], huile:[.5, 1], gloss:[.66, 1], satin:[.86, .4], mat:[.94, 0] };
+let dernier = null, lumY = .25, lumL = .2, peau = [.3, .24, .2];
 function dessiner(lm) {
   const W = image.width, H = image.height; if (vue.width !== W || vue.height !== H) { vue.width = W; vue.height = H; }
   let M = null;
   if (lm) {
     const pt = i => [lm[i * 2], lm[i * 2 + 1]]; M = masques(pt, W, H);
     petit.width = 200; petit.height = Math.round(200 * H / W); cp.drawImage(image, 0, 0, petit.width, petit.height);
-    const ly = lumiere(M.yeux.flatMap(y => [2, 3, 4, 5, 6].map(i => mix(y.U[i], y.C[i], .7))), W), ll = lumiere([0, 17, 37, 267, 84, 314].map((o, j) => mix(pt(o), pt([13, 14, 82, 312, 87, 317][j]), .5)), W);
+    const [ly] = mesure(M.yeux.flatMap(y => [2, 3, 4, 5, 6].map(i => mix(y.U[i], y.C[i], .7))), W), [ll] = mesure([0, 17, 37, 267, 84, 314].map((o, j) => mix(pt(o), pt([13, 14, 82, 312, 87, 317][j]), .5)), W);
+    const [, ...pc] = mesure([50, 280, 117, 346, 205, 425, 101, 330, 9, 151, 195].map(pt), W); peau = peau.map((v, i) => v + (pc[i] - v) * (dernier ? .2 : 1));
     lumY += (ly - lumY) * (dernier ? .2 : 1); lumL += (ll - lumL) * (dernier ? .2 : 1);
   }
   dernier = lm;
@@ -197,7 +224,7 @@ function dessiner(lm) {
   if (M) {
     envoyer(1, P.B, mB); envoyer(2, P.C, mC); envoyer(3, P.A, mA);
     gl.useProgram(P.flou.p); gl.uniform1i(P.flou.u.t, 3); const w = M.yeux[0].w * mA.width / W, pas = Math.max(.5, w * .0165);
-    envoyer(3, P.D, mD); const pj = Math.max(.5, M.fw * mA.width / W * .0068);
+    envoyer(3, P.D, mD); const pj = Math.max(.5, M.fw * mA.width / W * .0098);
     [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1], [P.g1, [pj / mA.width, 0], P.D], [P.g2, [0, pj / mA.height], P.g1]].forEach(([dst, d, src]) => {
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, dst); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, mA.width, mA.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, P.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dst, 0); gl.viewport(0, 0, mA.width, mA.height);
@@ -208,7 +235,7 @@ function dessiner(lm) {
   gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3); gl.uniform1i(u.D, 4);
   gl.uniform1f(u.actif, M && !etat.avant ? 1 : 0);
   if (M) {
-    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL);
+    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform3f(u.peau, ...peau);
     const pail = [0, 0, 0, 0];
     [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
     const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
@@ -244,7 +271,7 @@ async function camera() {
     flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false });
     $('accueil').hidden = true; await moteur();
     video = document.createElement('video'); video.playsInline = video.muted = true; video.srcObject = flux; await video.play();
-    miroir = true; tourne = true; lis.x = null; $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Couper la caméra'; versJeu('camera'); boucle();
+    miroir = true; tourne = true; reset(); $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Couper la caméra'; versJeu('camera'); boucle();
   } catch (e) {
     couper(false);
     erreur({ NotAllowedError:'L’accès à la caméra a été refusé. Autorisez-la dans la barre d’adresse, ou utilisez une photo.', NotFoundError:'Aucune caméra trouvée. Vous pouvez utiliser une photo.', NotReadableError:'La caméra est déjà utilisée par une autre application. Fermez-la puis réessayez.', SansCamera:'La caméra n’est disponible qu’en HTTPS ou sur localhost. Vous pouvez utiliser une photo.' }[e.name] || 'Le miroir n’a pas pu démarrer sur ce navigateur. Essayez avec Chrome, Edge ou Safari à jour.'); console.warn(e);
@@ -308,7 +335,7 @@ function vuesFards() {
 }
 function vuesNuanciers(zone) {
   return CAT.filter(p => p.zone === zone).map(p => { const cle = ['contour', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : zone, s = etat[cle];
-    return `<div class="ligne"><div class="tete"><div><b>${esc(p.nom)}</b><span class="sous">${esc(p.type)} · ${euro(p.prix)}</span></div><button data-fiche="${p.id}">Fiche</button></div><div class="nuancier">${p.teintes.map((t, i) => pastille(t, !!s && s.id === p.id && s.t === i, `data-pose="${cle}" data-id="${p.id}" data-t="${i}"`)).join('')}</div><p class="teinte">${s && s.id === p.id ? esc(teinte(s).nom) : ''}</p></div>`; }).join('');
+    return `<div class="ligne"><div class="tete"><div><b>${esc(p.nom)}</b><span class="sous">${esc(p.type)} · ${euro(p.prix)}</span></div><button data-fiche="${p.id}">Fiche</button></div><div class="nuancier">${p.teintes.map((t, i) => pastille(t, !!s && s.id === p.id && s.t === i, `data-pose="${cle}" data-id="${p.id}" data-t="${i}"`)).join('')}</div><p class="teinte">${s && s.id === p.id ? esc(teinte(s).nom) + (embarque ? ` <button class="lien" data-ajout="${p.id}" data-t="${s.t}">Ajouter au panier</button>` : '') : ''}</p></div>`; }).join('');
 }
 const vignette = p => p.local ? `<img class="vig" src="${p.local[0]}" alt="">` : `<span class="vig pal" aria-hidden="true">${(p.teintes.length ? p.teintes.slice(0, 6) : [{ hex:'#ead9d3' }]).map(t => `<i style="background:${t.hex}"></i>`).join('')}</span>`;
 function vueGamme() {
@@ -336,6 +363,7 @@ document.addEventListener('click', e => {
   else if ('garder' in d) { enregistrer(); vers = true; }
   else if (d.oublier) { mesLooks = mesLooks.filter(l => l.id !== d.oublier); garder(); etat.look = null; }
   else if ('panierlook' in d) { versJeu('panierlook', { lignes:lignes(lookActif()).map(([p, t]) => ({ id:p.id, t })) }); b.textContent = 'Look ajouté au panier'; b.disabled = true; return; }
+  else if (d.ajout) { versJeu('panierlook', { lignes:[{ id:d.ajout, t:+d.t }] }); b.textContent = 'Ajouté'; b.disabled = true; return; }
   else if (d.look) poserFards(FARDS[+d.look]);
   else if (d.zone) { etat.zones[d.zone] = d.t === '' ? null : +d.t; etat.look = null; }
   else if (d.pose) { etat.look = null; const s = etat[d.pose]; etat[d.pose] = s && s.id === d.id && s.t === +d.t ? null : { id:d.id, t:+d.t }; }
@@ -359,7 +387,10 @@ $('fermer').hidden = !embarque; $('fermer').addEventListener('click', () => { co
 addEventListener('keydown', e => { if (e.key === 'Escape' && embarque) { couper(); versJeu('fermer'); } });
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'couper') couper(); });
 addEventListener('pagehide', () => couper(false));
-const ouvrir = new URLSearchParams(location.search).get('onglet'); if (ONGLETS[ouvrir]) etat.onglet = ouvrir;
+const params = new URLSearchParams(location.search), ouvrir = params.get('onglet'); if (ONGLETS[ouvrir]) etat.onglet = ouvrir;
 poserLook(MODELES.find(l => l.id === 'doree') || MODELES[0]); if (ouvrir === 'yeux') { poserFards(FARDS[1]); POSES.forEach(k => { etat[k] = null; }); }
-afficher(true); versJeu('pret');
+// produit pris en main dans la boutique : le miroir s'ouvre sur cette seule teinte
+{ const p = CAT.find(p => p.id === params.get('produit')), t = +params.get('t');
+  if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.epaisseur = 1; etat[['contour', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
+afficher(true); versJeu('pret'); if (params.has('produit')) { const b = document.querySelector('[data-pose][aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
 if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner, poserLook, MODELES };   // tests automatiques

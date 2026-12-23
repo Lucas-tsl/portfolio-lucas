@@ -61,6 +61,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .fiche ul { list-style:none; padding:0; display:grid; gap:6px; } .fiche li { display:flex; gap:10px; align-items:center; font-size:14px; } .fiche li i { width:24px; height:24px; border-radius:50%; flex:none; }
 .fiche .btns { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; } .fiche a.btn { display:inline-flex; align-items:center; text-decoration:none; }
 .fiche details { border-top:1px solid var(--ligne); padding:12px 0; } .fiche summary { font-weight:600; cursor:pointer; min-height:28px; } .fiche details p { font-size:14px; margin-top:8px; white-space:pre-line; overflow-wrap:anywhere; }
+.lien { border:0; background:none; padding:4px 0 4px 10px; min-height:0; color:var(--jozz); text-decoration:underline; font:inherit; cursor:pointer; }
 .grille { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
 .look { display:block; text-align:left; border:1.5px solid var(--ligne); background:#fff; border-radius:12px; padding:0 0 10px; overflow:hidden; }
 .look[aria-pressed=true] { border-color:var(--jozz); box-shadow:0 0 0 1px var(--jozz); }

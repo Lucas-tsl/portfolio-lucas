@@ -270,6 +270,9 @@
   #insSheet #insBadges { justify-content:flex-start; margin-top:10px; }
   #insSheet #insBadges span { background:color-mix(in srgb, var(--brand,#333) 13%, white); color:var(--brand,#333); }
   #insSheet #insBadges span.best { background:#ffd76a; color:#3a2a10; }
+  #insShades { display:flex; flex-wrap:wrap; gap:9px; margin:14px 0 16px; }
+  #insShades button { width:32px; height:32px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.22); cursor:pointer; padding:0; }
+  #insShades button[aria-pressed=true] { box-shadow:0 0 0 2.5px var(--brand,#333); }
   #insSheet #insBtns { position:static; display:flex; flex-wrap:wrap; gap:3px; background:#eee6da; padding:4px; border-radius:13px; }
   #insSheet .ibtn { position:static; flex:1 1 auto; justify-content:center; background:transparent; box-shadow:none; padding:8px 10px; font-size:13px; border-radius:10px; color:#5d564d; }
   #insSheet .ibtn:hover { transform:none; color:var(--ink); background:rgba(255,255,255,.55); }
@@ -532,7 +535,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.5 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.6 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -548,7 +551,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.5</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.6</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -612,7 +615,8 @@
           <li><b>v2.2 · Fidèles aux photos</b><span>Les douze produits refaits d’après les photos officielles : flacons de parfum ronds, étiquettes enroulées autour du verre, jus transparents, capots et pipettes aux bonnes formes. Les coffrets Jozz Beauty s’ouvrent sur leur vrai contenu.</span></li>
           <li><b>v2.3 · Le miroir</b><span>Chez Jozz Beauty, un miroir pour essayer les fards du coffret 3 Wishes, les liners et les rouges à lèvres avec sa caméra ou une photo. Tout se calcule dans le navigateur, aucune image n’est envoyée. Avec les fiches de la gamme permanente.</span></li>
           <li><b>v2.4 · Des personnages sculptés</b><span>Conseillères, clientes et passants refaits dans Blender : visages, mains, coiffures, vestes, jupes et chaussures modelés, avec un squelette qui plie coudes et genoux. Les conseillères tiennent vraiment le produit dans la main.</span></li>
-          <li class="now"><b>v2.5 · Les looks</b><span>Huit looks complets dans le miroir Jozz Beauty : yeux, teint et lèvres accordés, avec la liste des produits et le prix. On peut les modifier, enregistrer les siens et tout ajouter au panier d’un clic. Le bronzer et l’enlumineur s’essaient aussi.</span></li>
+          <li><b>v2.5 · Les looks</b><span>Huit looks complets dans le miroir Jozz Beauty : yeux, teint et lèvres accordés, avec la liste des produits et le prix. On peut les modifier, enregistrer les siens et tout ajouter au panier d’un clic. Le bronzer et l’enlumineur s’essaient aussi.</span></li>
+          <li class="now"><b>v2.6 · Toute la gamme en rayon</b><span>Les 15 produits permanents Jozz Beauty sont modélisés d’après les photos officielles et rangés par rayon : lèvres, teint, yeux. Chaque teinte se prend en main et s’essaie dans le miroir, où le maquillage est plus fidèle.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -647,7 +651,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.5</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.6</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -660,7 +664,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.5</div>
+<div id="badge" class="hidden">Prototype v2.6</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -703,6 +707,7 @@
   </aside>
   <section id="insSheet">
   <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insPrice"></div><div id="insBadges"></div></div>
+  <div id="insShades" class="hidden" role="group" aria-label="Teintes"></div>
   <div id="insBtns" role="tablist">
     <button class="ibtn" id="b-notes" data-k="notes"><i>🌸</i>Notes olfactives</button>
     <button class="ibtn" id="b-specs" data-k="specs"><i>📋</i>Caractéristiques</button>
@@ -817,7 +822,7 @@ const BRANDS = [
   { id:'jozz', name:'Jozz Beauty', short:'Jozz', tagline:'Maquillage', primary:'#8c2234', accent:'#f8ece6', floor:'#efdcd5', pos:[0,20], rot:Math.PI,
     logo:'img/logo-jozz-brand.png', logoW:'img/logo-jozz-white.png',
     style:{ wall:'#fbf1ec', shelfWood:'#ffffff', shelfSide:'#e2c48f', counter:'#ffffff' },
-    greet:"Bienvenue chez Jozz Beauty ! Nos coffrets de Noël sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !",
+    greet:"Bienvenue chez Jozz Beauty ! Toute la gamme est en rayon, teinte par teinte : lèvres, teint, yeux et coffrets de Noël. Prenez un produit en main, puis essayez-le dans le miroir !",
     // Fiches réelles (source : jozzbeauty.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
       { name:'Coffret Pinceaux Time To Shine', type:'brushset', label:'img/box-brush.webp', real:true, price:'18,95 €',
@@ -1179,11 +1184,146 @@ function panMat(color) {   // fard pressé, légèrement pailleté
   return panMats.get(color);
 }
 
+/* ---------- v2.6 : gamme permanente Jozz Beauty ----------
+   Formes relevées sur les photos officielles (jozzbeauty.com, vues le 23/12/2026). Les cotes sont en pixels de la photo ;
+   K les convertit en mètres d'après la contenance quand elle est imprimée (tube 12 ml, spray 120 ml), sinon elle est estimée.
+   En rayon (hq = false) les rouges, sticks et crayons sont présentés ouverts, comme des testeurs. */
+function sqGeo(w, h, r = .08, b = .03) {   // bloc à base carrée, arêtes adoucies, posé sur y = 0
+  const k = `sq${w},${h},${r},${b}`;
+  if (!latheCache.has(k)) {
+    const B = w * b, a = w / 2 - B, R = Math.max(w * r - B, w * .01), s = new THREE.Shape();
+    s.moveTo(-a + R, -a); s.lineTo(a - R, -a); s.quadraticCurveTo(a, -a, a, -a + R); s.lineTo(a, a - R); s.quadraticCurveTo(a, a, a - R, a);
+    s.lineTo(-a + R, a); s.quadraticCurveTo(-a, a, -a, a - R); s.lineTo(-a, -a + R); s.quadraticCurveTo(-a, -a, -a + R, -a);
+    const G = new THREE.ExtrudeGeometry(s, { depth:h - 2 * B, bevelEnabled:true, bevelSize:B, bevelThickness:B, bevelSegments:1, curveSegments:2 });
+    G.rotateX(-Math.PI / 2); G.translate(0, B, 0); G.deleteAttribute('uv'); G.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(G.attributes.position.count * 2), 2)); latheCache.set(k, G);
+  }
+  return latheCache.get(k);
+}
+const inkMats = new Map(), SCRIPT = '"Snell Roundhand", "Segoe Script", "Brush Script MT", cursive', SERIF = 'Georgia, "Times New Roman", serif', SANS = 'Geist, system-ui, sans-serif';
+function inkMat(key, w, h, draw, metal = false) {   // impression sur fond transparent
+  if (!inkMats.has(key)) { const m = new THREE.MeshStandardMaterial({ map:textureFrom(w, h, draw), transparent:true, depthWrite:false, roughness:metal ? .35 : .6, metalness:metal ? .35 : 0, envMapIntensity:.5 }); m.userData.ro = 3; inkMats.set(key, m); }
+  return inkMats.get(key);
+}
+// lignes de texte : [texte, police, taille, décalage]. vertical : le texte monte le long du produit
+function inkLines(key, w, h, color, lines, vertical) {
+  return inkMat(key, w, h, x => { x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.translate(w / 2, h / 2); if (vertical) x.rotate(-Math.PI / 2);
+    lines.forEach(([t, f, s, y]) => { x.font = f.replace('$', s + 'px'); const max = (vertical ? h : w) * .97, m = x.measureText(t).width; x.save(); x.translate(0, y); if (m > max) x.scale(max / m, max / m); x.fillText(t, 0, 0); x.restore(); }); });
+}
+const wrapInk = (g, r, y0, y1, half, m) => mesh(geo('cyl', r, r, y1 - y0, 18, 1, true, -half, half * 2), m, 0, (y0 + y1) / 2, 0, g);
+const logoInk = c => tintedLogo('img/logo-jozz-white.png', c);
+const jGold = () => mat('#dfbd78', { metalness:1, roughness:.17 }), jSatin = () => mat('#dcc79c', { metalness:.85, roughness:.34 });
+function bulletGeo(key, r, h, cut, seg) {   // bâton de rouge taillé en biseau
+  const k = `bul${key}:${seg}`; if (latheCache.has(k)) return latheCache.get(k);
+  const G = new THREE.CylinderGeometry(r, r, h, seg, 10), P = G.attributes.position;
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i) + h / 2, t = Math.max(0, (y / h - .45) / .55), x = P.getX(i), z = P.getZ(i), q = 1 - .3 * t * t; P.setXYZ(i, x * q, Math.min(y, h - cut * h * (.5 + x * q / r * .5)), z * q); }
+  G.computeVertexNormals(); G.type = 'BufferGeometry'; latheCache.set(k, G); return G;
+}
+function buildJozz(g, p, hq) {
+  const S = hq ? 56 : 20, c = p.color, gold = jGold(), cap = new THREE.Group(), lid = (y, o = {}) => { cap.position.y = y; g.add(cap); g.userData.parts = { type:'cap', obj:cap, lift:.05, aside:.04, twist:false, ...o }; };
+  const white = mat('#fbfaf8', { roughness:.35 }), stem = (K, r, h, tip, th) => {   // applicateur sous le bouchon
+    if (!hq) return; mesh(geo('cyl', r * K, r * K, h * K, 14), white, 0, -h / 2 * K, 0, cap); const m = mesh(geo('sph', 1, 18, 12), mat(c, { roughness:.25 }), 0, -(h + th * .7) * K, 0, cap); m.scale.set(tip * K, th * K, tip * .62 * K); };
+  switch (p.gid) {
+    case 'silky-shine': { // tube souple 12 ml, tête en bas : capuchon beige arrondi, bout crénelé
+      const K = 2e-4, tube = '#' + new THREE.Color(c).lerp(new THREE.Color('#d4617f'), .55).getHexString(), key = 'tube';
+      if (!latheCache.has(key + S)) {   // du rond (bas) au plat (haut)
+        const n = S, m = 12, G = new THREE.CylinderGeometry(1, 1, 1, n, m, true), P = G.attributes.position;
+        for (let i = 0; i < P.count; i++) { const t = P.getY(i) + .5, a = Math.atan2(P.getX(i), P.getZ(i)), rx = 36 + 25 * Math.pow(t, 1.1), rz = 36 * Math.pow(1 - t, .75) + 2.2; P.setXYZ(i, Math.sin(a) * rx * K, (138 + 312 * t) * K, Math.cos(a) * rz * K); }
+        G.computeVertexNormals(); G.type = 'BufferGeometry'; latheCache.set(key + S, G); }   // type neutre : lowGeo ne doit pas le recréer en cylindre
+      mesh(latheCache.get(key + S), mat(tube, { roughness:.32, side:THREE.DoubleSide }), 0, 0, 0, g);
+      mesh(geo('box', 124 * K, 26 * K, 5 * K), mat(tube, { roughness:.4 }), 0, 462 * K, 0, g);
+      if (hq) for (let i = 0; i < 22; i++) mesh(geo('box', 2.4 * K, 24 * K, 6.4 * K), mat(tube, { roughness:.5 }), (-59 + i * 5.62) * K, 462 * K, 0, g);
+      const ink = inkLines('silky', 256, 720, '#fff1f2', [['Silky Shine', 'italic 700 $ ' + SERIF, 104, -42], ['TINTED LIP BALM', '500 $ ' + SANS, 34, 38], ['BAUME À LÈVRES TEINTÉ', 'italic 400 $ ' + SANS, 24, 78]], true);
+      const f = mesh(geo('plane', 72 * K, 200 * K), ink, 2 * K, 262 * K, 27.5 * K, g); f.rotation.x = -.083;
+      const l = mesh(geo('plane', 66 * K, 33.7 * K), logoInk('#fff1f2'), 0, 408 * K, 10.8 * K, g); l.rotation.x = -.14;
+      lid(0, { lift:-.034, aside:.04 }); mesh(prof('ssc', K, [[0,0],[14,2],[27,10],[34,24],[36,44],[36,136],[33,139],[0,139]], S), mat('#dcc6bd', { roughness:.45 }), 0, 0, 0, cap);
+      break; }
+    case 'mirror-kiss': { // huile : flacon carré en verre épais, grand capuchon rose poudré
+      const K = 1.85e-4; mesh(sqGeo(82 * K, 236 * K, .2), liquidMat(c, .62), 0, 16 * K, 0, g); mesh(sqGeo(112 * K, 264 * K, .16), fresnelMat('#fff4f6', .07, .62), 0, 0, 0, g);
+      mesh(geo('plane', 78 * K, 220 * K), inkLines('mirror', 256, 720, '#fff3cf', [['Mirror Kiss', '700 $ ' + SERIF, 112, -52], ['HUILE NOURRISSANTE LÈVRES', '500 $ ' + SANS, 40, 34], ['NOURISHING LIP OIL', 'italic 400 $ ' + SANS, 32, 82]], true), 0, 132 * K, 57 * K, g);
+      lid(264 * K, { lift:.062, aside:.05 }); mesh(sqGeo(113 * K, 206 * K, .1), mat('#ebcabd', { roughness:.5 }), 0, 0, 0, cap); stem(K, 15, 134, 20, 42);
+      break; }
+    case 'loving-shine': { // gloss : flacon carré, bague et capuchon dorés à arêtes biseautées
+      const K = 1.9e-4; mesh(sqGeo(78 * K, 262 * K, .12), mat(c, { roughness:.22 }), 0, 22 * K, 0, g); mesh(sqGeo(106 * K, 288 * K, .1), fresnelMat('#ffffff', .05, .55), 0, 0, 0, g);
+      mesh(geo('plane', 76 * K, 212 * K), inkLines('loving', 256, 720, '#fbe9b8', [['Loving Shine', '700 $ ' + SCRIPT, 104, -44], ['LIP GLOSS HYDRATANT', '500 $ ' + SANS, 44, 40], ['MOISTURISING LIP GLOSS', 'italic 400 $ ' + SANS, 30, 84]], true), 0, 150 * K, 54 * K, g);
+      mesh(sqGeo(106 * K, 56 * K, .16, .07), jSatin(), 0, 288 * K, 0, g); lid(348 * K, { lift:.075, aside:.05 }); mesh(sqGeo(107 * K, 122 * K, .16, .07), jSatin(), 0, 0, 0, cap); mesh(geo('cyl', 44 * K, 44 * K, 8 * K, S), white, 0, -2 * K, 0, cap); stem(K, 11, 226, 16, 32);
+      break; }
+    case 'satin-silk': { // rouge à lèvres doré à base carrée
+      const K = 1.7e-4; mesh(sqGeo(136 * K, 112 * K, .06), jSatin(), 0, 0, 0, g); mesh(sqGeo(114 * K, 48 * K, .06), jSatin(), 0, 108 * K, 0, g);
+      mesh(prof('sst', K, [[49,0],[50,2],[50,200],[48,205],[41,205],[41,150]], S), gold, 0, 152 * K, 0, g); mesh(bulletGeo('ss', 37 * K, 160 * K, .34, S), mat(c, { roughness:.3 }), 0, 312 * K, 0, g);
+      if (hq) { lid(113 * K, { lift:.08, aside:.05 }); mesh(sqGeo(136 * K, 374 * K, .06), jSatin(), 0, 0, 0, cap); }
+      break; }
+    case 'velvet-divine': { // rouge mat fin : corps carré rose, tube noir ovale
+      const K = 2.05e-4, rose = mat('#dc7f95', { roughness:.55 }), noir = mat('#15161c', { roughness:.16, envMapIntensity:.9 });
+      mesh(sqGeo(68 * K, 224 * K, .08), rose, 0, 0, 0, g); mesh(sqGeo(60 * K, 20 * K, .1), noir, 0, 223 * K, 0, g);
+      const t = mesh(prof('vdt', K, [[27,0],[27,14],[24,16],[24,182],[22,186],[18,186]], S), noir, 0, 243 * K, 0, g), b = mesh(bulletGeo('vd', 20 * K, 60 * K, .4, S), mat(c, { roughness:.75 }), 0, 405 * K, 0, g); t.scale.z = b.scale.z = .8;
+      mesh(geo('plane', 56 * K, 196 * K), inkLines('velvet', 200, 700, '#b0506b', [['VELVET DIVINE LIPSTICK', '600 $ ' + SANS, 58, -28], ['ROUGE À LÈVRES VELOURS', '500 $ ' + SANS, 36, 34]], true), 0, 112 * K, 34.6 * K, g);
+      const s = mesh(geo('plane', 72 * K, 36.7 * K), logoInk('#b0506b'), 34.6 * K, 60 * K, 0, g); s.rotation.set(0, Math.PI / 2, Math.PI / 2);
+      if (hq) { lid(242 * K, { lift:.06, aside:.045 }); mesh(sqGeo(68 * K, 240 * K, .08), rose, 0, 0, 0, cap); }
+      break; }
+    case 'silky-lip-liner': case 'eye-define': { // crayons rétractables ; la bague du bas porte la teinte
+      const K = 2.7e-4, eye = p.gid === 'eye-define', body = eye ? mat('#f0d3c4', { roughness:.42 }) : mat('#1a1d2c', { roughness:.2, envMapIntensity:.8 }), col = mat(c, { roughness:.35 });
+      mesh(prof('plr', K, [[0,0],[13,0],[14.5,2],[14.5,35]], S), col, 0, 0, 0, g); mesh(prof('plb', K, [[14.5,0],[14.5,253],[13,256],[11.5,256],[11.5,274],[10.5,276],[5.5,417],[0,417]], S), body, 0, 35 * K, 0, g);
+      mesh(prof('plm', K, [[5,0],[5,9],[1.6,19],[0,20]], S), mat(c, { roughness:.55 }), 0, 450 * K, 0, g);
+      const ink = eye ? inkLines('eyedef', 128, 640, '#8d6a35', [['Eye Define', 'italic 800 $ ' + SERIF, 58, -26], ['CRAYON YEUX WATERPROOF', '600 $ ' + SANS, 30, 24]], true) : inkLines('lipliner', 128, 640, '#f0d9a0', [['Silky Lip Liner', '700 $ ' + SCRIPT, 66, -18], ['CRAYON À LÈVRES LONGUE TENUE', '500 $ ' + SANS, 24, 34]], true);
+      wrapInk(g, 14.8 * K, 118 * K, 262 * K, 1, ink); const lg = wrapInk(g, 14.85 * K, 52 * K, 92 * K, .68, inkLines('jz' + eye, 80, 160, eye ? '#8d6a35' : '#f0d9a0', [['jozz', '800 $ ' + SERIF, 66, 0]], true));
+      if (hq) { lid(291 * K, { lift:.055, aside:.03 }); mesh(prof('plc', K, [[14.6,0],[15,2],[15,178],[13.5,183],[0,184]], S), eye ? gold : body, 0, 0, 0, cap); }
+      break; }
+    case 'bronze-me-up': case 'glow-me-up': { // stick crème doré ; capuchon métallisé imprimé
+      const K = 1.75e-4, gl = p.gid === 'glow-me-up', cc = mat(gl ? '#f3d9cd' : '#c8683f', { metalness:.35, roughness:.38 });
+      mesh(prof('stb', K, [[0,0],[76,0],[80,4],[80,102],[77,107],[70,108]], S), gold, 0, 0, 0, g); mesh(prof('stc', K, [[69,0],[69,26]], S), mat('#f1e6d2', { roughness:.3 }), 0, 107 * K, 0, g);
+      mesh(prof('stt', K, [[70,0],[70,218],[67,222],[58,222],[58,200]], S), gold, 0, 131 * K, 0, g);
+      mesh(prof('std', K, [[54,0],[54,28],[51,42],[42,53],[26,60],[0,62]], S), mat(c, gl ? { roughness:.28, metalness:.25 } : { roughness:.45 }), 0, 350 * K, 0, g);
+      if (hq) { lid(132 * K, { lift:.065, aside:.055 }); mesh(prof('stk', K, [[76,0],[78,2],[78,284],[74,290],[0,290]], S), cc, 0, 0, 0, cap);
+        const ik = gl ? '#c39a52' : '#fff0e2'; wrapInk(cap, 78.6 * K, 128 * K, 236 * K, .8, inkLines(p.gid, 512, 440, ik, [[gl ? 'Glow me up !' : 'Bronze me up !', '700 $ ' + SCRIPT, 92, -110], ['Cream Stick', '700 $ ' + SCRIPT, 78, -10], [gl ? 'ENLUMINEUR EN STICK' : 'BRONZER EN STICK', '600 $ ' + SANS, 42, 90]])); wrapInk(cap, 78.7 * K, 46 * K, 92 * K, .58, logoInk(ik)); }
+      break; }
+    case 'radiant-soft-skin': { // fond de teint : verre dépoli, capuchon doré
+      const K = 2.5e-4; mesh(prof('rsj', K, [[0,40],[44,40],[50,48],[50,268],[46,276],[0,276]], S), mat(c, { roughness:.5 }), 0, 0, 0, g);
+      mesh(prof('rsb', K, [[0,0],[58,0],[66,5],[68,16],[68,270],[64,281],[54,285],[0,285]], S), fresnelMat('#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .45).getHexString(), .34, .78, { roughness:.6 }), 0, 0, 0, g);
+      wrapInk(g, 68.6 * K, 190 * K, 234 * K, .62, logoInk('#b98f3e')); wrapInk(g, 68.6 * K, 66 * K, 172 * K, .78, inkLines('radskin', 512, 512, '#b98f3e', [['Radiant', '700 $ ' + SCRIPT, 116, -160], ['SOFT SKIN', '500 $ ' + SANS, 78, -40], ['FOND DE TEINT ÉCLAT', '500 $ ' + SANS, 38, 120], ['FINI LUMINEUX NATUREL', '500 $ ' + SANS, 38, 176]]));
+      mesh(prof('rsp', K, [[0,0],[30,0],[30,40],[12,44],[12,80],[24,84],[24,110],[0,112]], S), white, 0, 285 * K, 0, g);
+      lid(285 * K, { lift:.055, aside:.06 }); mesh(prof('rsc', K, [[62,0],[66,1],[66,12],[65,13],[66,14],[66,176],[60,183],[0,185]], S), gold, 0, 0, 0, cap);
+      break; }
+    case 'radiant-cover': { // anti-cernes : tube transparent, capuchon doré, applicateur
+      const K = 1.85e-4; mesh(prof('rcj', K, [[0,24],[30,24],[42,34],[45,50],[45,288],[0,288]], S), mat(c, { roughness:.35 }), 0, 0, 0, g); mesh(prof('rcb', K, [[0,0],[50,0],[54,4],[55,12],[55,298],[0,298]], S), fresnelMat('#ffffff', .06, .6), 0, 0, 0, g);
+      wrapInk(g, 55.6 * K, 92 * K, 284 * K, .85, inkLines('radcov', 300, 620, '#b98f3e', [['Radiant Cover', '700 $ ' + SCRIPT, 100, -74], ['CONCEALER', '600 $ ' + SANS, 72, 16], ['ANTI-CERNES HYDRATANT', '500 $ ' + SANS, 38, 88]], true)); wrapInk(g, 55.7 * K, 34 * K, 76 * K, .72, logoInk('#b98f3e'));
+      lid(299 * K, { lift:.07, aside:.045 }); mesh(prof('rcc', K, [[50,0],[54,1],[54,162],[50,167],[0,167]], S), gold, 0, 0, 0, cap); stem(K, 9, 196, 15, 30);
+      break; }
+    case 'perfectly-set': { // poudre libre : pot plat transparent, couvercle doré gravé
+      const K = 2.9e-4; mesh(prof('psj', K, [[0,12],[104,12],[108,18],[108,44],[0,46]], S), mat('#edcdb8', { roughness:1 }), 0, 0, 0, g); mesh(prof('psb', K, [[0,0],[112,0],[117,4],[117,48],[112,52],[108,53],[108,70],[104,70],[104,46]], S), fresnelMat('#fff6f2', .09, .62), 0, 0, 0, g);
+      lid(53 * K, { lift:.045, aside:.05 }); mesh(prof('psc', K, [[113,0],[116,1],[116,42],[112,46],[0,46]], S), gold, 0, 0, 0, cap);
+      const l = mesh(geo('plane', 110 * K, 56 * K), logoInk('#a47a34'), 0, 46.6 * K, 0, cap); l.rotation.x = -Math.PI / 2; wrapInk(cap, 116.6 * K, 6 * K, 40 * K, .29, logoInk('#a47a34'));
+      if (hq) for (let i = 0; i < 60; i++) { const a = i * 2.4, r = Math.sqrt(i / 60) * 96; mesh(geo('sph', 5 * K, 8, 6), mat('#e9c6b0', { roughness:1 }), Math.cos(a) * r * K, 44 * K, Math.sin(a) * r * K, g); }
+      break; }
+    case 'glow-plus': { // base illuminatrice : flacon dépoli, bague dorée, pipette blanche
+      const K = 1.95e-4; mesh(prof('gpj', K, [[0,26],[74,26],[82,36],[82,262],[74,272],[0,272]], S), mat('#ecd0c6', { roughness:.4 }), 0, 0, 0, g); mesh(prof('gpb', K, [[0,0],[80,0],[91,5],[94,16],[94,264],[90,278],[78,284],[0,284]], S), fresnelMat('#f3dfe0', .34, .8, { roughness:.55 }), 0, 0, 0, g);
+      wrapInk(g, 94.7 * K, 206 * K, 252 * K, .5, logoInk('#a98443')); wrapInk(g, 94.7 * K, 30 * K, 190 * K, .8, inkLines('glowp', 512, 540, '#a98443', [['GLOW+', '700 $ ' + SERIF, 112, -180], ['BASE ILLUMINATRICE', '500 $ ' + SANS, 48, -90], ['ILLUMINATING PRIMER', 'italic 500 $ ' + SANS, 36, -36], ['INGRÉDIENTS D’ORIGINE NATURELLE', '500 $ ' + SANS, 30, 70], ['EXTRAITS DE THÉ VERT + GINSENG', '500 $ ' + SANS, 30, 150]]));
+      lid(284 * K, { lift:.062, aside:.055, action:'drop', actionLabel:'Presser la pipette', emitObj:cap, emit:new THREE.Vector3(0, -240 * K, 0), liquid:'#ecd0c6' }); mesh(prof('gpc', K, [[82,0],[86,2],[86,74],[82,78],[0,78]], S), gold, 0, 0, 0, cap);
+      const bulb = new THREE.Group(); bulb.position.y = 78 * K; cap.add(bulb); mesh(prof('gpu', K, [[34,0],[33,8],[28,24],[27,76],[24,94],[14,105],[0,108]], S), white, 0, 0, 0, bulb); g.userData.parts.squeeze = bulb;
+      if (hq) mesh(geo('cyl', 13 * K, 8 * K, 230 * K, 14), fresnelMat('#ffffff', .2, .8), 0, -115 * K, 0, cap);
+      break; }
+    case 'flawless-fix': { // spray 120 ml : flacon rosé dépoli, cadre doré, capuchon blanc
+      const K = 3.7e-4; mesh(prof('ffj', K, [[0,8],[46,8],[49,14],[49,262],[0,262]], S), liquidMat('#efd5de', .55, .5), 0, 0, 0, g); mesh(prof('ffb', K, [[0,0],[48,0],[53,4],[54,12],[54,290],[51,296],[44,298],[0,298]], S), fresnelMat('#f1dbe4', .3, .78, { roughness:.55 }), 0, 0, 0, g);
+      wrapInk(g, 54.4 * K, 232 * K, 272 * K, .75, logoInk('#b98f3e'));
+      wrapInk(g, 54.4 * K, 24 * K, 230 * K, .92, inkMat('flawless', 480, 960, (x, w, h) => { x.strokeStyle = x.fillStyle = '#b98f3e'; x.lineWidth = 9; x.strokeRect(12, 12, w - 24, h * .8); x.textAlign = 'center';
+        [['Flawless', '700 100px ' + SERIF, .2], ['Fix', '700 100px ' + SCRIPT, .33], ['SPRAY FIXATEUR', '500 46px ' + SANS, .53], ['DE MAQUILLAGE', '500 46px ' + SANS, .59], ['MAKEUP SETTING SPRAY', 'italic 500 32px ' + SANS, .67], ['120 ml', '600 42px ' + SANS, .94]].forEach(([t, f, y]) => { x.font = f; x.fillText(t, w / 2, h * y, w - 60); }); }));
+      mesh(prof('ffp', K, [[0,0],[36,0],[38,3],[38,46],[24,48],[24,72],[20,74],[20,110],[0,112]], S), white, 0, 298 * K, 0, g); const nz = mesh(geo('cyl', 6 * K, 6 * K, 2 * K, 12), mat('#d8d4d2'), 0, 392 * K, 20.4 * K, g); nz.rotation.x = Math.PI / 2;
+      lid(299 * K, { lift:.075, aside:.07, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, 392 * K, 24 * K) }); mesh(prof('ffc', K, [[52,0],[53,1],[53,142],[50,147],[0,148]], S), white, 0, 0, 0, cap);
+      break; }
+    case 'inktint': { // eyeliner liquide : tube entièrement à la couleur de la teinte
+      const K = 2.6e-4, m = mat(c, { roughness:.3, metalness:.12 }); mesh(prof('itb', K, [[0,0],[21,0],[24,3],[24,213],[0,213]], S), m, 0, 0, 0, g);
+      wrapInk(g, 24.4 * K, 30 * K, 162 * K, .95, inkLines('inktint', 180, 560, '#ffffff', [['InkTint Liner', '700 $ ' + SERIF, 84, -34], ['COLORED LIQUID EYELINER', '600 $ ' + SANS, 34, 32]], true)); wrapInk(g, 24.5 * K, 176 * K, 198 * K, .85, logoInk('#ffffff'));
+      lid(215 * K, { lift:.055, aside:.035 }); mesh(prof('itc', K, [[23,0],[24,1],[24,226],[22,230],[0,231]], S), m, 0, 0, 0, cap);
+      if (hq) { mesh(geo('cyl', 4 * K, 4 * K, 150 * K, 10), mat('#121212'), 0, -75 * K, 0, cap); const t = mesh(geo('cone', 4 * K, 34 * K, 10), mat(c, { roughness:.4 }), 0, -167 * K, 0, cap); t.rotation.x = Math.PI; }
+      break; }
+  }
+}
+
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
   const glass = hq ? PHYS_GLASS() : GLASS();
   const g = new THREE.Group();
   const P = brand.primary, A = brand.accent;
+  if (p.type === 'jozz') { buildJozz(g, p, hq); return g; }
   switch (p.type) {
     /* v2.2 : formes relevées sur les photos officielles. Les profils [rayon, hauteur] sont en pixels de la photo ;
        K convertit en mètres d'après la contenance (volume intérieur = ml annoncés). */
@@ -2716,7 +2856,7 @@ function doorSfx(open) {
 const INFO = {
   senteurs:{ q:'Les Senteurs Gourmandes, c’est quoi ?', lines:['Des parfums gourmands.', 'Best-sellers : Vanille Patchouli, Vanille Monoï et Vanille Noire.'] },
   physiomins:{ q:'Physiomins, c’est quoi ?', lines:['Minceur & nutrition.', 'Suivi diététique, compléments alimentaires et soins.'] },
-  jozz:{ q:'Jozz Beauty, c’est quoi ?', lines:['Une marque de maquillage.', 'Pinceaux, fards et vernis, en jolis coffrets.'] },
+  jozz:{ q:'Jozz Beauty, c’est quoi ?', lines:['Une marque de maquillage.', 'Rouges à lèvres, teint, yeux, et de jolis coffrets de Noël.'] },
   pureden:{ q:'Pur Eden, c’est quoi ?', lines:['Des soins bio aux huiles essentielles.', 'Aromathérapie, fabriqués en France.'] },
 };
 function wrapText(x, text, maxW) { const words = text.split(' '), out = []; let l = ''; words.forEach(w => { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > maxW && l) { out.push(l); l = w; } else l = t; }); if (l) out.push(l); return out; }
@@ -2752,6 +2892,7 @@ function openInfo(brand) {
   $('quizQ').innerHTML = `<span style="color:${brand.primary}">${esc(info.q)}</span>`;
   $('quizWhy').innerHTML = `<b>${esc(brand.tagline)}</b><br>${info.lines.map(esc).join('<br>')}<br><br>${esc(brand.greet)}`;
   $('quizOpts').innerHTML = `<p class="note" style="margin:0 0 6px">Dans cette boutique :</p>` + brand.products.map(p => `<button disabled style="cursor:default">${esc(p.name)}</button>`).join('') +
+    (brand.gamme && brand.gamme.length ? `<p class="note" style="margin:6px 0">Et la gamme permanente, ${brand.gamme.length} références : ${esc([...new Set(brand.gamme.map(p => p.base))].join(', '))}.</p>` : '') +
     `<a class="buyBtn" style="--brand:${brand.primary}" href="${utm(site, 'panneau')}" target="_blank" rel="noopener">Voir le site ${esc(brand.name)}</a><button class="primary" id="infoClose" style="background:${brand.primary};border-color:${brand.primary}">Fermer</button>`;
   $('quizNote').textContent = `${brand.name} · Échap pour fermer`;
   $('infoClose').addEventListener('click', () => closeQuiz(false));
@@ -2804,6 +2945,46 @@ function stockSlot(parent, slot, p, brand, seed, stock) {
   }
   mesh(geo('plane', .11, .0385), priceTag(p, brand), slot.x, slot.y - .02, .2262, parent);
 }
+/* ---------- v2.6 : la gamme permanente Jozz Beauty en rayon ----------
+   Une entrée par teinte, à partir des fiches du miroir (/essayage/catalogue.json). */
+const nomTeinte = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
+const nomGamme = (p, t) => p.id === 'trio-3-wishes' ? p.nom : p.nom.replace(/ ! Cream Stick$/, '') + (t == null ? '' : ' · ' + nomTeinte(p.teintes[t].nom));
+const lireJson = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+const [catalogueJozz, photosJozz] = await Promise.all([lireJson('/essayage/catalogue.json'), lireJson('/essayage/photos/index.json')]);
+const GAMME = (catalogueJozz && catalogueJozz.produits) || [];
+const RAYONS_JOZZ = [null,   // 1re étagère : coffrets de Noël
+  { titre:'Les lèvres', ids:['velvet-divine', 'satin-silk', 'loving-shine', 'mirror-kiss', 'silky-shine', 'silky-lip-liner', 'satin-silk', 'loving-shine', 'velvet-divine'] },   // de la planche du bas à celle du haut
+  { titre:'Le teint', ids:['flawless-fix', 'radiant-soft-skin', 'glow-plus', 'bronze-me-up', 'perfectly-set', 'glow-me-up', 'radiant-cover', 'radiant-soft-skin', 'glow-plus'] },
+  { titre:'Les yeux', ids:['inktint', 'cubebox', 'eye-define', 'brushset', 'inktint', 'cubebox', 'eye-define', 'inktint', 'eye-define'] }];
+{ const b = BRANDS.find(b => b.id === 'jozz');
+  b.gamme = GAMME.filter(p => p.id !== 'trio-3-wishes').flatMap(p => (p.teintes.length ? p.teintes.map((_, t) => t) : [null]).map(t => ({
+    name:nomGamme(p, t), type:'jozz', gid:p.id, t, base:nomGamme(p, null), color:t == null ? '#ead0c4' : p.teintes[t].hex, price:p.prix.toFixed(2).replace('.', ',') + ' €', url:p.url, real:true, zone:p.zone,
+    images:(photosJozz && photosJozz[p.id]) || [], badges:[p.type, p.famille],
+    info:{ specs:`${t == null ? '' : `Teinte : ${nomTeinte(p.teintes[t].nom)}\n`}Prix : ${p.prix.toFixed(2).replace('.', ',')} €\n${p.desc}`, ...(p.composition ? { composition:p.composition } : {}) } }))); }
+const rayonMat = (titre, brand) => new THREE.MeshStandardMaterial({ map:textTexture(titre, { w:1024, h:160, bg:brand.primary, fg:'#ffffff', font:'700 92px Georgia, serif' }), roughness:.6 });
+// fond de présentoir : nom du produit et nuancier, lisibles depuis l'allée
+const fondMats = new Map();
+function fondMat(id, L, brand) {
+  if (!fondMats.has(id)) fondMats.set(id, new THREE.MeshStandardMaterial({ roughness:.55, map:textureFrom(1024, 344, (x, w, h) => {
+    const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#fdf3ee'); gr.addColorStop(1, '#f3d6cd'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    x.fillStyle = brand.primary; x.textBaseline = 'middle'; x.font = '700 62px Georgia, "Times New Roman", serif'; x.fillText(L[0].base, 36, 58, w - 72);
+    x.font = '500 30px Geist, system-ui, sans-serif'; x.fillStyle = '#6d4a48'; x.fillText(L[0].badges[0], 38, 110);
+    if (L.length > 1) L.forEach((p, i) => { const R = 25, cx = w - 40 - R - (L.length - 1 - i) * 62; x.fillStyle = p.color; x.beginPath(); x.arc(cx, 116, R, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.stroke(); });
+  }) }));
+  return fondMats.get(id);
+}
+// un emplacement = un produit, toutes ses teintes côte à côte sur un présentoir. Les objets sont fusionnés ; seules les zones de prise restent cliquables.
+function gammeSlot(parent, slot, id, brand, stock) {
+  const L = brand.gamme.filter(p => p.gid === id); if (!L.length) return;
+  const sz = sizeOf(L[0], brand), pas = sz.x + .009, ecart = .016, n = L.length, f = Math.max(1, Math.min(12, Math.floor((.76 + ecart) / (n * pas + ecart * n)))), bloc = f * pas, tot = n * bloc + (n - 1) * ecart, z = .19 - sz.z / 2;
+  const tray = mesh(geo('box', +(tot + .02).toFixed(4), .01, +(sz.z + .024).toFixed(4)), mat('#ffffff', { roughness:.25 }), slot.x, slot.y + .005, z, parent); stock.push(tray);
+  L.forEach((p, i) => { const x0 = slot.x - tot / 2 + i * (bloc + ecart) + bloc / 2;
+    for (let k = 0; k < f; k++) { const g = buildProduct(p, brand); g.position.set(x0 + (k - (f - 1) / 2) * pas, slot.y + .01, z); parent.add(g); stock.push(g); }
+    const h = new THREE.Group(); h.position.set(x0, slot.y + .01, z); parent.add(h); h.userData = { kind:'product', product:p, brand }; interactables.push(h);
+    mesh(geo('box', +(bloc + ecart).toFixed(4), +(sz.y + .03).toFixed(4), +(sz.z + .04).toFixed(4)), solidM, 0, sz.y / 2, 0, h); });
+  mesh(geo('plane', .79, .265), fondMat(id, L, brand), slot.x, slot.y + .1335, -.02, parent); mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), slot.x, slot.y + .136, -.0255, parent);
+  const tag = { name:L[0].base, price:L[0].price + (n > 1 ? ` (${n} teintes)` : '') }; mesh(geo('plane', .11, .0385), priceTag(tag, brand), slot.x, slot.y - .02, .2262, parent);
+}
 function makeShop(brand) {
   const s = new THREE.Group();
   terrace(brand);
@@ -2848,7 +3029,12 @@ function makeShop(brand) {
   const stock = [];
   products.forEach((p, k) => sizeOf(p, brand));
   let i = 0;
-  units.forEach(u => u.slots.forEach(slot => { const p = products[i % products.length]; i++; stockSlot(u.group, slot, p, brand, i, stock); }));
+  units.forEach((u, k) => {
+    const R = brand.gamme && brand.gamme.length ? RAYONS_JOZZ[k] || { titre:'Coffrets de Noël' } : null;
+    if (R) mesh(geo('plane', 1.5, .234), rayonMat(R.titre, brand), 0, 2.03, -.172, u.group);
+    u.slots.forEach((slot, j) => { const id = R && R.ids && R.ids[j]; if (id && brand.gamme.some(p => p.gid === id)) { gammeSlot(u.group, slot, id, brand, stock); return; }
+      const p = (id && products.find(p => p.type === id)) || products[i % products.length]; i++; stockSlot(u.group, slot, p, brand, i, stock); });
+  });
   // podium : plateau tournant avec le produit vedette à taille réelle et un chevalet de marque
   const pod = mesh(geo('cyl', .45, .5, .95, 28), mat('#ffffff', { roughness:.4 }), 2.2, .475, 2.6, s); pod.castShadow = true; colliders.push(pod);
   blob(s, 2.2, 2.6, 1.5, 1.5, 0, .45, .107);
@@ -3019,7 +3205,7 @@ const winterBulbs = (() => {
 /** Textes qui changent avec la saison (vendeurs, panneaux, carnet) */
 function applySeasonText() {
   const jozz = BRANDS.find(b => b.id === 'jozz');
-  if (jozz) jozz.greet = XMAS ? 'Bienvenue chez Jozz Beauty ! Nos coffrets de Noël sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !'
+  if (jozz) jozz.greet = XMAS ? 'Bienvenue chez Jozz Beauty ! Toute la gamme est en rayon, teinte par teinte : lèvres, teint, yeux et coffrets de Noël. Prenez un produit en main, puis essayez-le dans le miroir !'
                               : 'Bienvenue chez Jozz Beauty ! Nos coffrets sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !';
 }
 
@@ -3841,7 +4027,7 @@ const TREND = { pos:new THREE.Vector3(2.6, 0, 6.4), live:false };
 function trendRows() {
   const g = globalStats, rows = [];
   if (g && Array.isArray(g.products)) g.products.forEach(r => {
-    const brand = BRANDS.find(b => b.name === r.brand), product = brand && brand.products.find(p => p.name === r.item);
+    const brand = BRANDS.find(b => b.name === r.brand), product = brand && productByName(brand, r.item);
     if (!product || rows.length >= 5) return;
     const buy = (g.buys || []).find(b => b.brand === r.brand && b.item === r.item);
     rows.push({ brand, product, n:r.count, buys:buy ? buy.count : 0 });
@@ -3922,11 +4108,6 @@ const priceCents = p => { const m = /(\d+)(?:,(\d{2}))?\s*€/.exec((p && p.pric
 const euro = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
 const brandById = id => BRANDS.find(b => b.id === id);
 const productByName = (b, n) => b && [...(b.products || []), ...(b.gamme || [])].find(p => p.name === n);
-// v2.5 : la gamme permanente Jozz (fiches du miroir) peut aussi aller au panier, sans être en rayon
-const nomTeinte = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
-const nomGamme = (p, t) => p.id === 'trio-3-wishes' ? p.nom : p.nom.replace(/ ! Cream Stick$/, '') + (t == null ? '' : ' · ' + nomTeinte(p.teintes[t].nom));
-const GAMME = await fetch('/essayage/catalogue.json').then(r => r.json()).then(c => c.produits).catch(() => []);
-{ const b = BRANDS.find(b => b.id === 'jozz'), prix = p => p.prix.toFixed(2).replace('.', ',') + ' €'; b.gamme = GAMME.slice(1).flatMap(p => (p.teintes.length ? p.teintes.map((_, t) => t) : [null]).map(t => ({ name:nomGamme(p, t), price:prix(p), url:p.url }))); }
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('novi-cart') || '[]'); } catch {}
 cart = (Array.isArray(cart) ? cart : []).filter(l => l && productByName(brandById(l.b), l.n) && l.q > 0).map(l => ({ b:l.b, n:l.n, q:Math.min(9, l.q | 0) }));
@@ -4414,7 +4595,11 @@ function openInspect(t) {
     $('insBuy').textContent = 'Acheter directement sur le site ↗';
   }
   if (guideTarget && guideTarget.userData.product.name === p.name) { guideTarget = null; guideArrow.visible = false; }
-  showPhoto(p);
+  showPhoto(p); $('insPhoto').classList.toggle('hidden', !!p.gid && !(p.images || []).length);
+  const teintes = p.gid ? brand.gamme.filter(q => q.gid === p.gid) : [];
+  $('insShades').classList.toggle('hidden', teintes.length < 2); $('insShades').innerHTML = '';
+  if (teintes.length > 1) teintes.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.style.background = q.color; b.title = q.name.split(' · ')[1]; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', q === p);
+    b.addEventListener('click', () => { if (q === ins.product || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); }); $('insShades').append(b); });
   $('inspect').style.setProperty('--brand', brand.primary);
   document.querySelectorAll('.ibtn').forEach(b => b.classList.toggle('hidden', !p.info[b.dataset.k]));
   $('insPrice').textContent = p.price || '';
@@ -4425,15 +4610,17 @@ function openInspect(t) {
   setTarget(null);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
 }
+function endInspectStats() {
+  if (!ins.product || !stats.products[ins.product.name]) return;
+  const ms = performance.now() - inspectStart;
+  stats.products[ins.product.name].ms += ms; saveStats();
+  track('product', stats.products[ins.product.name].brand, ins.product.name, ms);
+}
 function closeInspect(viaKey = false) {
   if (!inspecting) return;
   inspecting = false;
   resetInspectExtras();
-  if (ins.product && stats.products[ins.product.name]) {
-    const ms = performance.now() - inspectStart;
-    stats.products[ins.product.name].ms += ms; saveStats();
-    track('product', stats.products[ins.product.name].brand, ins.product.name, ms);
-  }
+  endInspectStats();
   $('inspect').classList.add('hidden');
   $('lightbox').classList.add('hidden');
   closedAt = performance.now();
@@ -4713,6 +4900,9 @@ function renderActions() {
     b2.title = ins.isOpen ? '' : 'Ouvrez d’abord le produit';
     b2.addEventListener('click', doAction); box.append(b2);
   }
+  if (ins.product && ins.product.zone) {   // la teinte tenue en main s'ouvre directement dans le miroir
+    const p = ins.product, b3 = document.createElement('button'); b3.className = 'abtn primary'; b3.textContent = 'Essayer sur moi'; b3.addEventListener('click', () => openMirror(null, p)); box.append(b3);
+  }
   if (ins.product && ins.product.type === 'cubebox') {   // les fards du trio s'essaient sur soi
     const b3 = document.createElement('button'); b3.className = 'abtn primary'; b3.textContent = 'Essayer sur moi'; b3.addEventListener('click', () => openMirror('yeux')); box.append(b3);
   }
@@ -4720,10 +4910,10 @@ function renderActions() {
 /* ---------- v2.3 : miroir d'essayage Jozz Beauty ----------
    Page isolée (/essayage) dans une iframe : ses règles de sécurité sont à part et la caméra n'est demandée que là. */
 let mirror = null;
-function openMirror(onglet) {
+function openMirror(onglet, p) {
   if (mirror) return;
   mirror = document.createElement('div'); mirror.id = 'mirror';
-  mirror.innerHTML = `<iframe src="/essayage/index.html${onglet ? '?onglet=' + onglet : ''}" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>`; document.body.append(mirror);
+  mirror.innerHTML = `<iframe src="/essayage/index.html${p ? `?produit=${p.gid}&t=${p.t}` : onglet ? '?onglet=' + onglet : ''}" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>`; document.body.append(mirror);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
   keys.clear(); setTarget(null); $('resumeHint').classList.add('hidden'); track('panel', 'Jozz Beauty', 'essayage');
 }

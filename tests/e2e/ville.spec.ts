@@ -79,6 +79,23 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#mirror")).toHaveCount(0);
   });
 
+  test("la gamme Jozz est en rayon et une teinte prise en main s'essaie dans le miroir", async ({ page }) => {
+    await enterCity(page);
+    const rayon = await page.evaluate(() => {
+      type Objet = { userData: { product: { name: string; gid?: string } } };
+      const jeu = (window as unknown as { __game: { shelves: Objet[]; openInspect: (o: Objet) => void } }).__game;
+      const gamme = jeu.shelves.filter((o) => o.userData.product.gid);
+      jeu.openInspect(gamme.find((o) => o.userData.product.name === "Velvet Divine Lipstick · Flirty")!);
+      return new Set(gamme.map((o) => o.userData.product.gid)).size;
+    });
+    expect(rayon).toBe(15);
+    await page.locator("#insShades").getByRole("button", { name: "Soulmate" }).click();
+    await expect(page.locator("#insName")).toHaveText("Velvet Divine Lipstick · Soulmate");
+    await page.locator("#insActions").getByRole("button", { name: "Essayer sur moi" }).click();
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("button", { name: "SOULMATE" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("le miroir n'autorise aucune connexion vers un autre serveur", async ({ request }) => {
     const headers = (await request.get("/essayage/index.html")).headers();
     expect(headers["content-security-policy"]).toContain("connect-src 'self';");
