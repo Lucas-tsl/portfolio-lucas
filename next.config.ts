@@ -85,6 +85,9 @@ const essayageHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // CSS (une seule feuille, ~18 Ko compressés) intégrée au HTML : plus de requête CSS qui bloque le premier affichage.
+  // Effet secondaire : les faux positifs Tailwind v4 (@property…) apparaissent aussi dans le validateur HTML W3C.
+  experimental: { inlineCss: true },
   // la ville est une page statique (public/ville/index.html, avec <base href="/ville/"> pour ses chemins relatifs)
   rewrites: async () => [
     { source: "/ville", destination: "/ville/index.html" },
@@ -118,6 +121,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+  // Pages dynamiques (forum) : <title> et <meta> toujours dans le <head>, pour tous les visiteurs. Par défaut, Next 15
+  // les « diffuse » dans le <body> sauf pour une liste de robots connus : HTML invalide (validateur W3C) et
+  // métadonnées manquées par les robots absents de cette liste.
+  htmlLimitedBots: /.*/,
 };
 
 export default nextConfig;

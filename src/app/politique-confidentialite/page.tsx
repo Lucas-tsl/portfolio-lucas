@@ -96,7 +96,8 @@ export default function PolitiqueConfidentialitePage() {
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Cookies</h2>
           <p className="mt-3">
             Ce site n&apos;utilise aucun cookie de traçage, de mesure d&apos;audience ou de ciblage publicitaire.
-            Seul un cookie technique peut être déposé par le navigateur pour mémoriser la préférence de thème (clair/sombre).
+            Seul un cookie technique peut être déposé par le navigateur pour mémoriser la préférence de thème (clair/sombre),
+            ainsi que le cookie technique du forum (« forum_auteur », voir plus bas) si vous y publiez un message.
             L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus un cookie de session
             technique qui n&apos;est jamais déposé chez les visiteurs.
           </p>
@@ -108,6 +109,29 @@ export default function PolitiqueConfidentialitePage() {
             Le formulaire de contact est protégé contre les robots par Cloudflare Turnstile. Ce service analyse des
             signaux techniques du navigateur (sans cookie publicitaire ni suivi entre sites) dans le seul but de
             distinguer un visiteur humain d&apos;un programme automatisé.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Le forum</h2>
+          <p className="mt-3">
+            Le forum (/blog/forum) ne demande ni compte ni adresse e-mail. Pour chaque message, sont enregistrés dans la base
+            Cloudflare du site : le pseudo choisi, le texte, la date et l&apos;adresse IP. Le pseudo et le texte sont publiés ;
+            l&apos;adresse IP ne l&apos;est jamais. Elle sert à limiter le spam et à exclure un auteur qui ne respecte pas la
+            charte, et elle est conservée un an, comme l&apos;impose aux hébergeurs de contenus le décret n° 2021-1362 pris pour
+            l&apos;application de la LCEN, puis effacée. Base légale : l&apos;intérêt légitime (faire vivre un espace
+            d&apos;échange protégé des abus) et cette obligation légale.
+          </p>
+          <p className="mt-3">
+            Un cookie technique, « forum_auteur » (identifiant aléatoire, valable un an, seule son empreinte est stockée),
+            reconnaît votre navigateur d&apos;un message à l&apos;autre pour publier directement vos messages une fois le premier
+            approuvé. Il est strictement nécessaire au service demandé et ne sert à aucun suivi. Votre pseudo est aussi mémorisé
+            dans votre navigateur (stockage local) pour ne pas avoir à le retaper. Les envois sont protégés par Cloudflare
+            Turnstile, comme le formulaire de contact.
+          </p>
+          <p className="mt-3">
+            Les messages restent publiés tant que la discussion existe. Pour faire supprimer vos messages, écrivez à
+            contact@lucas-troteseil.fr en indiquant leur adresse. Règles complètes : charte du forum (/blog/forum/charte).
           </p>
         </section>
 

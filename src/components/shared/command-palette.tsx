@@ -3,7 +3,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
-import { ArrowRight, FolderOpen, GraduationCap, Home, Mail, Newspaper, Puzzle, Search, User, Wrench, X } from "lucide-react";
+import { ArrowRight, FolderOpen, GraduationCap, Home, Mail, MessagesSquare, Newspaper, Puzzle, Search, User, Wrench, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { useCommandPalette } from "@/context/command-palette";
@@ -26,6 +26,7 @@ const NAV_COMMANDS: CommandItem[] = [
   { id: "formations", label: "Formations",      href: "/formations", icon: <GraduationCap size={15} />, group: "Navigation" },
   { id: "outils",   label: "Boîte à outils",    href: "/outils",   icon: <Wrench size={15} />,    group: "Navigation" },
   { id: "blog",     label: "Blog",              href: "/blog",     icon: <Newspaper size={15} />, group: "Navigation" },
+  { id: "forum",    label: "Forum",             href: "/blog/forum", icon: <MessagesSquare size={15} />, group: "Navigation" },
   { id: "contact",  label: "Contact",           href: "/#contact", icon: <Mail size={15} />,      group: "Navigation" },
 ];
 

@@ -6,6 +6,7 @@ const siteLinks = [
   { href: "/saito", label: "Extensions Saito" },
   { href: "/outils", label: "Boîte à outils" },
   { href: "/formations", label: "Formations" },
+  { href: "/blog/forum", label: "Forum" },
 ];
 
 const legalLinks = [

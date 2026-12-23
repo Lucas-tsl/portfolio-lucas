@@ -207,6 +207,15 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <p className="text-sm text-zinc-500">Vous avez aimé cet article ?</p>
             <BlogShare title={title} url={pageUrl} />
           </div>
+          <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+            Une question, une remarque ?{" "}
+            <Link
+              href={`/blog/forum/nouvelle?article=${slug}`}
+              className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
+            >
+              Discuter de cet article sur le forum
+            </Link>
+          </p>
         </div>
 
         {toc.length > 0 ? (
