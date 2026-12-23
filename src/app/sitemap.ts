@@ -11,7 +11,7 @@ import { BASE_URL } from "@/lib/site";
 const PAGE_UPDATED = {
   home: "2026-12-03",
   about: "2026-12-02",
-  projects: "2026-12-10", // liste des projets ET pages détail
+  projects: "2026-12-23", // liste des projets ET pages détail
   formations: "2026-12-02",
   saito: "2026-12-21", // page /saito ET pages /saito/[slug] (documentation)
   outils: "2026-12-11",
@@ -19,6 +19,7 @@ const PAGE_UPDATED = {
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
   confidentialite: "2026-12-23",
+  ville: "2026-12-23", // jeu /ville ET page des boutiques et produits
   forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
 } as const;
 
@@ -60,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // La ville (page statique du jeu) et sa version texte : boutiques et produits
+  const villeRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/ville`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/projects/ville-groupe-novi/boutiques`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
+  ];
+
   const saitoRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/saito`, lastModified: new Date(PAGE_UPDATED.saito), changeFrequency: "monthly", priority: 0.9 },
     ...saitoPlugins.map((p) => ({
@@ -70,5 +77,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...saitoRoutes, ...projectRoutes, ...blogRoutes];
+  return [...staticRoutes, ...saitoRoutes, ...projectRoutes, ...villeRoutes, ...blogRoutes];
 }

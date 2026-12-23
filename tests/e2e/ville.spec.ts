@@ -14,14 +14,14 @@ async function enterCity(page: Page) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/ville/index.html");
   // Écran de chargement terminé (textures, logos) puis écran d'accueil
-  await expect(page.locator("#loader")).toBeHidden({ timeout: 60_000 });
+  await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });   // 15 à 55 s sans carte graphique
   await expect(page.locator("#start")).toBeVisible();
   await page.locator("#pseudo").fill("TestAuto");
   await page.locator("#go").click();
 }
 
 test.describe("La ville du Groupe Novi", () => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
 
   test("se charge sans erreur JavaScript et affiche l'état du salon", async ({ page }) => {
     const errors: string[] = [];

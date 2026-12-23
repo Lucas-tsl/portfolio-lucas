@@ -119,6 +119,10 @@ export const portfolioData = {
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
       wakeUrl: "https://ville-novi.onrender.com/ping",
+      articles: ["ville-3d-groupe-novi-marques-navigateur"],
+      resources: [
+        { label: "Les quatre boutiques et leurs produits", href: "/projects/ville-groupe-novi/boutiques", description: "La liste en texte, avec le lien vers chaque fiche officielle", kind: "page" },
+      ],
       preview: {
         alt: "Vue en hauteur de la place : la fontaine au centre, les bancs, les passants et les quatre boutiques autour.",
         caption: "Un tour de la place, filmé dans le jeu (16 secondes, sans son).",
@@ -140,7 +144,7 @@ export const portfolioData = {
       challenge:
         "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans reprendre de modèles 3D tout faits ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
       result:
-        "En ligne sur ce portfolio depuis décembre 2026 : vingt et une versions en un mois, une page HTML d'environ 5 900 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
+        "En ligne sur ce portfolio depuis décembre 2026 : vingt-trois versions en un mois, une page HTML d'environ 5 900 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
       timeline: [
         { date: "Version 1.0", label: "La ville", description: "La place, la fontaine, les quatre boutiques et leurs vrais produits en 3D, décor de Noël, musique et bruitages synthétisés." },
         { date: "Version 1.1", label: "Une ville vivante, à plusieurs", description: "Vendeurs qui parlent, terrasses, enfants et animaux, panneaux ; premier multijoueur avec chat et voix de proximité." },
@@ -157,6 +161,8 @@ export const portfolioData = {
         { date: "Versions 2.5 à 2.8", label: "Les looks et le grand réassort", description: "Looks prêts à porter dans le miroir, toute la gamme Jozz en rayon, puis plus de 220 produits des quatre marques sur de nouveaux présentoirs." },
         { date: "Version 2.9", label: "Des gestes plus humains", description: "Une vraie main, des passants qui flânent et discutent, des paquets à déballer, des boutiques aménagées et un onglet pour comparer les produits." },
         { date: "Version 2.10", label: "À la bonne taille", description: "Parfums en 15, 30 et 100 ml d'après les vrais flacons, et filtre de confort facultatif dans le miroir." },
+        { date: "Version 2.11", label: "Hors du paquet", description: "Trousses et sacs refaits d'après les photos ; barres, plats et boissons servis à côté de leur emballage." },
+        { date: "Version 2.12", label: "Regarder de près", description: "Zoom naturel en boutique et sur la fiche, rayons rehaussés, coffrets et cures avec leur vraie boîte et leurs vrais produits." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },

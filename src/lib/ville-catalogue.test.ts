@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
+import { boutiquesVille } from "./ville-produits";
 import { describe, expect, it } from "vitest";
 import { deviner, nomPropre, recuperer, texte } from "../../scripts/catalogues.mjs";
 
@@ -35,6 +36,19 @@ describe("coffrets et cures", () => {
       expect((c.items ?? c.cure ?? []).length, id).toBeGreaterThan(0);
       for (const r of c.cure ?? []) expect(r.startsWith("@") || tous.has(r), `${id} : ${r}`).toBe(true);
       for (const [type, a] of c.items ?? []) { expect(code, `${id} : ${type}`).toMatch(new RegExp(`\\n    ${type}\\(`)); if (type === "ref" || type === "parfum") expect(tous.has(a as string), `${id} : ${a}`).toBe(true); }
+    }
+  });
+});
+
+describe("page des boutiques et produits", () => {
+  it("présente les quatre marques, sans doublon, avec des liens vers leur site officiel", () => {
+    const B = boutiquesVille();
+    expect(B.map((b) => b.id).sort()).toEqual(Object.keys(gamme).sort());
+    for (const b of B) {
+      const liens = b.types.flatMap((t) => t.produits.map((p) => p.url));
+      expect(new Set(liens).size).toBe(liens.length);
+      expect(liens).toHaveLength(b.total);
+      for (const u of liens) expect(new URL(u).hostname.replace(/^www\./, ""), u).toBe(new URL(b.url).hostname.replace(/^www\./, ""));
     }
   });
 });

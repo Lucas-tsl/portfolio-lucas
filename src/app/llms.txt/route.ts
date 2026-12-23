@@ -3,6 +3,7 @@ import { profile, projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { TOOL_CATEGORIES, tools } from "@/data/tools-data";
 import { readContentDirectory } from "@/lib/content";
+import { boutiquesVille } from "@/lib/ville-produits";
 import { BASE_URL } from "@/lib/site";
 
 // /llms.txt (https://llmstxt.org) : résumé du site en Markdown pour les assistants IA et moteurs génératifs.
@@ -38,6 +39,12 @@ export async function GET() {
     "## Projets",
     "",
     ...projects.map((p) => `- [${p.title}](${BASE_URL}/projects/${p.id}): ${p.summary}`),
+    "",
+    "## La ville du Groupe Novi (jeu 3D dans le navigateur)",
+    "",
+    `- [Jouer](${BASE_URL}/ville): visite de quatre boutiques en 3D, gratuite, sans compte ni installation. Le paiement y est simulé.`,
+    `- [Boutiques et produits](${BASE_URL}/projects/ville-groupe-novi/boutiques): la liste en texte des produits présentés, avec le lien vers leur fiche officielle.`,
+    ...boutiquesVille().map((b) => `- [${b.nom}](${b.url}): ${b.resume} ${b.total} produits présentés dans la ville.`),
     "",
     "## Boîte à outils",
     "",

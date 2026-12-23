@@ -10,7 +10,7 @@ updatedAt: "2026-12-23"
 status: "Publié"
 ---
 
-Je travaille pour le Groupe Novi, qui réunit quatre marques : **Les Senteurs Gourmandes** (parfums), **Physiomins** (compléments alimentaires), **Jozz Beauty** (maquillage) et **Pur Eden** (soins). Chacune a sa boutique en ligne, et ces boutiques se ressemblent toutes : une grille de produits, une fiche, un panier. En décembre, j'ai voulu essayer autre chose : une petite ville en 3D où l'on se promène d'une boutique à l'autre, jouable dans le navigateur, sans rien installer.
+Je travaille pour le Groupe Novi, qui réunit quatre marques : [Les Senteurs Gourmandes](https://lessenteursgourmandes.fr) (parfums), [Physiomins](https://www.physiomins.com) (compléments alimentaires), [Jozz Beauty](https://jozzbeauty.com) (maquillage) et [Pur Eden](https://pureden.fr) (soins). Chacune a sa boutique en ligne, et ces boutiques se ressemblent toutes : une grille de produits, une fiche, un panier. En décembre, j'ai voulu essayer autre chose : une petite ville en 3D où l'on se promène d'une boutique à l'autre, jouable dans le navigateur, sans rien installer.
 
 ![La place de la ville : la fontaine au centre, les passants, les guirlandes de Noël et les boutiques Pur Eden et Les Senteurs Gourmandes autour](/images/blog/ville-groupe-novi/place-marche.webp)
 
@@ -26,7 +26,7 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 
 ![Écran d'accueil de la ville : le titre « La ville du Groupe Novi », les logos des quatre marques et les commandes du jeu](/images/blog/ville-groupe-novi/ecran-accueil.webp)
 
-- **Les vrais produits, en 3D.** Plus de 220 produits des catalogues sont en rayon : parfums, sérums, cures, barres protéinées, palettes, trousses… On les prend en main, on les fait tourner, et une fiche s'ouvre avec le prix, les caractéristiques et un lien vers la vraie boutique.
+- **Les vrais produits, en 3D.** Plus de 220 produits des catalogues sont en rayon : parfums, sérums, cures, barres protéinées, palettes, trousses… On les prend en main, on les fait tourner, et une fiche s'ouvre avec le prix, les caractéristiques et un lien vers la vraie boutique. [La liste complète, marque par marque](/projects/ville-groupe-novi/boutiques), existe aussi en texte.
 - **Un vendeur dans chaque boutique**, qui salue et répond, et des passants qui flânent, s'arrêtent devant une vitrine ou discutent entre eux.
 - **Les autres visiteurs.** On les croise sur la place, on leur écrit dans un chat de proximité, et on peut leur parler à la voix quand on est assez près.
 - **Un miroir d'essayage** chez Jozz Beauty, pour voir le maquillage sur son propre visage.
@@ -37,11 +37,13 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 
 ### Prendre, ouvrir, comparer
 
-Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe et son contenu se range à côté. Les parfums existent en 15, 30 et 100 ml, modélisés d'après les photos du site : choisir une contenance change le flacon que l'on a en main.
+Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Une cure montre les compléments qui la composent, et une crème sort de son tube en noisette. Les parfums existent en 15, 30 et 100 ml, modélisés d'après les photos du site : choisir une contenance change le flacon que l'on a en main.
+
+Pour lire une étiquette, on se penche vers le rayon d'un clic droit ou à la molette. Une fois le produit en main, un zoom s'approche du détail visé.
 
 La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'une même famille du moins cher au plus cher, avec ce qui les distingue vraiment. Quand un coffret revient moins cher que ses produits achetés séparément, elle donne les deux prix.
 
-![Le coffret Ma routine Aroma-Hydratante de Pur Eden déballé : la boîte ouverte et ses trois soins, avec la fiche qui compare 49,90 € à 87,40 € pour les produits à l'unité](/images/blog/ville-groupe-novi/deballer.webp)
+![Le coffret Ma routine Aroma-Hydratante de Pur Eden déballé : la boîte ouverte et ses trois soins dans leur calage, avec la fiche qui compare 49,90 € à 87,40 € pour les produits à l'unité](/images/blog/ville-groupe-novi/deballer.webp)
 
 ### Essayer le maquillage sur soi
 
@@ -107,7 +109,7 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 
 ## Ce que j'en retiens
 
-- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.10, sa vingt et unième version, et chacune était jouable.
+- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.12, sa vingt-troisième version, et chacune était jouable.
 - **La sécurité ne s'ajoute pas à la fin.** Dès qu'un chat ouvert aux inconnus existe, la modération devient le sujet principal, avant les graphismes.
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.
 - **Le navigateur est une vraie plateforme de jeu.** Pas d'installation ni de boutique d'applications : un lien suffit pour qu'un client entre dans la ville.

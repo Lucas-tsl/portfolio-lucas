@@ -1,5 +1,6 @@
 "use client";
 
+import { urlMarque } from "@/data/marques-novi";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Mountain, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
@@ -38,16 +39,8 @@ const currentActivities: { icon: LucideIcon; title: string; description: string;
   },
 ];
 
-/* URLs des marques — à vérifier/compléter */
-const BRAND_URLS: Record<string, string> = {
-  "Les Senteurs Gourmandes": "https://www.lessenteursgourmandes.com",
-  "Jozz Beauty":             "https://www.jozzbeauty.fr",
-  "Physiomins":              "https://www.physiomins.fr",
-  "Pur Eden":               "https://pureden.fr",
-};
-
 function BrandLink({ name }: { name: string }) {
-  const href = BRAND_URLS[name] ?? "#";
+  const href = urlMarque(name);
   return (
     <a
       href={href}
