@@ -91,6 +91,7 @@ const nextConfig: NextConfig = {
   // la ville est une page statique (public/ville/index.html, avec <base href="/ville/"> pour ses chemins relatifs)
   rewrites: async () => [
     { source: "/ville", destination: "/ville/index.html" },
+    { source: "/ville/labo", destination: "/ville/labo/index.html" }, // comparaison de rendus, non référencée
     { source: "/essayage", destination: "/essayage/index.html" },
   ],
   headers: async () => [

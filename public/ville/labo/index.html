@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><base href="/ville/labo/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Labo de rendu : trois versions de la boutique Jozz Beauty</title>
+<style>
+  :root { color-scheme: light; --encre: #2a1a1d; --doux: #6d575b; --trait: #dccfcd; --carmin: #8c1f34; --fond: #f7f2ef; }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 1160px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 32px) 72px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; } h2 { font-size: 1.35rem; margin: 48px 0 12px; }
+  p { max-width: 68ch; margin: 0 0 14px; } a { color: var(--carmin); }
+  .choix { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 12px; } fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } legend { float: left; margin-right: 8px; color: var(--doux); }
+  .choix label { position: relative; } .choix input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choix span { display: block; padding: 8px 14px; border: 1px solid var(--trait); border-radius: 8px; background: #fff; } .choix input:checked + span { background: var(--encre); border-color: var(--encre); color: #fff; }
+  .choix input:focus-visible + span, #curseur:focus-visible ~ .barre { outline: 3px solid var(--carmin); outline-offset: 2px; }
+  .scene { --x: 50%; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #2a1a1d; }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } #droite { clip-path: inset(0 0 0 var(--x)); }
+  .barre { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+  .barre::after { content: ''; position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px #0006; }
+  #curseur { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .nom { position: absolute; top: 12px; padding: 5px 10px; border-radius: 6px; background: #2a1a1dd9; color: #fff; font-size: .88rem; pointer-events: none; } #nomG { left: 12px; } #nomD { right: 12px; }
+  .visites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; } .visites a { display: block; padding: 16px 18px; border: 1px solid var(--trait); border-radius: 10px; background: #fff; color: inherit; text-decoration: none; } .visites a:hover { border-color: var(--carmin); } .visites a:focus-visible { outline: 3px solid var(--carmin); outline-offset: 2px; }
+  .visites b { display: block; color: var(--carmin); } .visites small { color: var(--doux); font-size: .92rem; }
+  .table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--trait); vertical-align: top; } th:first-child { text-align: left; padding-left: 0; font-weight: 500; } thead th { font-weight: 650; }
+  @media (max-width: 600px) { table { font-size: .84rem; } th, td { padding: 9px 5px; } }
+  .note { color: var(--doux); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La boutique Jozz Beauty, rendue de trois façons</h1>
+  <p>Mêmes meubles, mêmes produits, mêmes points de vue. Seuls changent la façon de calculer la lumière et le moteur 3D. Glissez la barre pour comparer deux versions.</p>
+  <form class="choix" id="choix"></form>
+  <div class="scene" id="scene">
+    <img id="gauche" alt="" width="1600" height="900"><img id="droite" alt="" width="1600" height="900">
+    <input id="curseur" type="range" min="0" max="100" value="50" aria-label="Position de la séparation entre les deux versions"><div class="barre"></div>
+    <div class="nom" id="nomG"></div><div class="nom" id="nomD"></div>
+  </div>
+
+  <h2>Visiter</h2>
+  <div class="visites">
+    <a href="visite.html?v=a"><b>A, rendu actuel</b><small>Three.js. La lumière est calculée à chaque image, les ombres au sol sont peintes.</small></a>
+    <a href="visite.html?v=b"><b>B, Three.js et lumière Blender</b><small>La lumière est calculée une fois dans Blender, puis rangée dans une image.</small></a>
+    <a href="visite.html?v=c"><b>C, Babylon.js 9 et lumière Blender</b><small>Même lumière que B, avec l'autre grand moteur 3D du web.</small></a>
+  </div>
+  <p class="note" style="margin-top:12px">ZQSD ou flèches pour marcher, glisser pour regarder. Sur téléphone, le côté gauche de l'écran fait marcher et le côté droit fait regarder. Les images par seconde s'affichent en haut.</p>
+
+  <h2>Mesures</h2>
+  <div class="table"><table><thead><tr><th scope="col">Boutique seule</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody id="mesures"></tbody></table></div>
+  <p class="note" style="margin-top:12px">Mesures faites par <code>tools/ville/labo/mesurer.mjs</code> sur un ordinateur sans carte graphique : elles comparent les versions entre elles. Les images par seconde ne peuvent se lire que sur un vrai appareil, dans chaque visite.</p>
+
+  <h2>Ce que ces versions ne montrent pas</h2>
+  <p>La boutique est vide de ses clientes et de sa vendeuse, les produits ne se prennent pas en main et il n'y a que l'éclairage de jour. La version A reproduit les réglages du jeu en ligne, avec un objet par matière ; le jeu complet en dessine davantage.</p>
+  <p><a href="/ville">Retour à la ville</a></p>
+</main>
+<script type="module">
+const V = { a: 'A, rendu actuel', b: 'B, lumière Blender', c: 'C, Babylon.js 9' }, L = { fond: 'Vue d’ensemble', entree: 'Entrée', caisse: 'Caisse', coin: 'Coin rouge à lèvres', gauche: 'Mur gauche' }, $ = (i) => document.getElementById(i), f = $('choix');
+const groupe = (nom, titre, choix, actif) => { const s = document.createElement('fieldset'); s.innerHTML = `<legend>${titre}</legend>` + Object.entries(choix).map(([k, t]) => `<label><input type="radio" name="${nom}" value="${k}"${k === actif ? ' checked' : ''}><span>${t}</span></label>`).join(''); f.append(s); };
+groupe('vue', 'Vue', L, 'fond'); groupe('g', 'À gauche', { a: 'A', b: 'B', c: 'C' }, 'a'); groupe('d', 'À droite', { a: 'A', b: 'B', c: 'C' }, 'b');
+const montrer = () => { const d = new FormData(f), vue = d.get('vue'); for (const [img, nom, v] of [['gauche', 'nomG', d.get('g')], ['droite', 'nomD', d.get('d')]]) { $(img).src = `captures/${v}-${vue}.webp`; $(img).alt = `${L[vue]}, version ${V[v]}`; $(nom).textContent = V[v]; } };
+f.addEventListener('change', montrer); montrer(); $('curseur').addEventListener('input', (e) => $('scene').style.setProperty('--x', e.target.value + '%'));
+const n = (x, d = 0) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const LIGNES = [['Poids à télécharger', (m) => `${n(m.octets / 1e6, 2)} Mo`], ['Fichiers', (m) => n(m.fichiers)], ['Objets dessinés par image, au plus', (m) => n(m.objets)], ['Triangles dessinés par image, au plus', (m) => n(m.triangles)], ['Temps du processeur par image', (m) => `${n(m.processeur, 1)} ms`]];
+try { const m = await (await fetch('mesures.json')).json(); $('mesures').innerHTML = LIGNES.map(([t, g]) => `<tr><th scope="row">${t}</th>${['a', 'b', 'c'].map((v) => `<td>${g(m[v])}</td>`).join('')}</tr>`).join(''); } catch { $('mesures').innerHTML = '<tr><td colspan="4">Les mesures n’ont pas pu être chargées.</td></tr>'; }
+</script>
+</body>
+</html>

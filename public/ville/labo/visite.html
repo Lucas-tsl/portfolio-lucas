@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><base href="/ville/labo/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Labo de rendu : visite de la boutique</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d1917; color: #fff; font: 15px/1.4 system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .barre { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+  .haut { top: max(12px, env(safe-area-inset-top)); } .bas { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .barre > * { pointer-events: auto; background: #1d1917d9; color: #fff; border: 1px solid #ffffff40; border-radius: 8px; padding: 9px 12px; font: inherit; text-decoration: none; cursor: pointer; }
+  .barre > [aria-current] { background: #fff; color: #1d1917; } .barre > output { margin-left: auto; font-variant-numeric: tabular-nums; cursor: default; }
+  .barre > :focus-visible { outline: 3px solid #ffb36b; outline-offset: 2px; }
+  .barre > output:empty { display: none; }
+  #etat { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; background: #1d1917; } #etat[hidden] { display: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "/ville/vendor/three.module.min.js", "three/addons/environments/RoomEnvironment.js": "/ville/vendor/RoomEnvironment.js" } }</script>
+</head>
+<body>
+<canvas id="toile" aria-label="Boutique Jozz Beauty en 3D"></canvas>
+<nav class="barre haut" id="versions"><a href="/ville/labo">Comparer</a><output id="mesure"></output></nav>
+<div class="barre bas" id="vues"></div>
+<div id="etat" role="status">Chargement de la boutique…</div>
+<script type="module">
+import { Visite, VUES } from './commun.js';
+const q = new URLSearchParams(location.search), v = ['a', 'b', 'c'].includes(q.get('v')) ? q.get('v') : 'b', $ = (i) => document.getElementById(i), debut = performance.now();
+const NOMS = { a: 'A, actuel', b: 'B, Three.js + Blender', c: 'C, Babylon.js 9' }, LIEUX = { entree: 'Entrée', fond: 'Fond', caisse: 'Caisse', coin: 'Coin rouge à lèvres', gauche: 'Mur gauche' };
+for (const [k, n] of Object.entries(NOMS)) { const a = document.createElement('a'); a.href = `/ville/labo/visite.html?v=${k}`; a.textContent = n; if (k === v) a.setAttribute('aria-current', 'page'); $('mesure').before(a); }
+try {
+  const jeu = await (await import(`./version-${v}.js`)).creer($('toile')), visite = new Visite($('toile'), jeu.plan);
+  for (const k of Object.keys(VUES)) { const b = document.createElement('button'); b.textContent = LIEUX[k]; b.onclick = () => visite.aller(k); $('vues').append(b); }
+  const taille = () => jeu.taille(innerWidth, innerHeight, Math.min(devicePixelRatio, 1.5)); addEventListener('resize', taille); taille();
+  jeu.rendre(visite); $('etat').hidden = true;
+  const pret = performance.now() - debut; window.__labo = { jeu, visite, pret };
+  let avant = performance.now(), depuis = avant, n = 0;
+  const image = (t) => {
+    visite.avancer((t - avant) / 1000); avant = t; jeu.rendre(visite); n++;
+    if (t - depuis > 1000) { const i = jeu.infos(); $('mesure').textContent = `${Math.round(n * 1000 / (t - depuis))} images/s, ${i.objets} objets dessinés`; n = 0; depuis = t; }
+    requestAnimationFrame(image);
+  };
+  if (!q.has('fixe')) requestAnimationFrame(image);                    // ?fixe : une seule image, pour les mesures et les captures
+} catch (e) { console.error(e); $('etat').hidden = false; $('etat').textContent = `La boutique n'a pas pu se charger (${e.message}).`; window.__labo = { erreur: e.message }; }
+</script>
+</body>
+</html>
