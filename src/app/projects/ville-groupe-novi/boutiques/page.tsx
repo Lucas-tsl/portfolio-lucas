@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
+import { pageMarque } from "@/data/marques-novi";
 import { BASE_URL } from "@/lib/site";
 import { boutiquesVille } from "@/lib/ville-produits";
 
@@ -11,7 +12,7 @@ export const dynamic = "force-static";
 
 const URL_PAGE = `${BASE_URL}/projects/ville-groupe-novi/boutiques`;
 const TITRE = "Les 4 boutiques du Groupe Novi et leurs produits en 3D";
-const DESCRIPTION = "Les Senteurs Gourmandes, Physiomins, Jozz Beauty et Pur Eden : tous les produits à découvrir dans la ville 3D, avec le lien vers chaque site officiel.";
+const DESCRIPTION = "Les Senteurs Gourmandes, Physiomins, Jozz Beauty et Pur Eden : les gammes à découvrir dans la ville 3D, boutique par boutique, et le lien vers chaque site.";
 const IMAGE = { url: "/images/projects/ville-groupe-novi/partage.jpg", width: 1200, height: 630, alt: "La place de la ville du Groupe Novi en 3D, avec sa fontaine et ses boutiques" };
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function BoutiquesPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Projets", href: "/projects" }, { label: "La ville du Groupe Novi", href: "/projects/ville-groupe-novi" }, { label: "Boutiques et produits" }]} />
       <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{TITRE}</h1>
       <p className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">
-        La <Link href="/projects/ville-groupe-novi" className={lien}>ville du Groupe Novi</Link> est un jeu 3D où l&apos;on visite quatre boutiques et prend leurs produits en main. Voici, en texte, les {total} produits présentés, avec le lien vers leur fiche officielle.
+        La <Link href="/projects/ville-groupe-novi" className={lien}>ville du Groupe Novi</Link> est un jeu 3D où l&apos;on visite quatre boutiques et prend leurs produits en main. Elle présente {total} produits : chaque boutique a sa page, avec la liste complète et le lien vers les fiches officielles.
       </p>
       <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
         Je travaille en alternance pour le Groupe Novi. Les prix et la disponibilité sont à lire sur le site de chaque marque.
@@ -64,10 +65,10 @@ export default function BoutiquesPage() {
       <nav aria-label="Marques" className="mt-8">
         <ul className="grid gap-3 sm:grid-cols-2">
           {boutiques.map((b) => (
-            <li key={b.id}><a href={`#${b.id}`} className="block rounded-xl border border-zinc-200 px-4 py-3 transition hover:border-emerald-300 dark:border-zinc-800">
+            <li key={b.id}><Link href={pageMarque(b)} className="block rounded-xl border border-zinc-200 px-4 py-3 transition hover:border-emerald-300 dark:border-zinc-800">
               <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">{b.nom}</span>
               <span className="text-xs text-zinc-600 dark:text-zinc-400">{b.domaine} · {b.total} produits</span>
-            </a></li>
+            </Link></li>
           ))}
         </ul>
       </nav>
@@ -76,17 +77,16 @@ export default function BoutiquesPage() {
           <h2 id={`${b.id}-titre`} className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">{b.nom}</h2>
           <p className="mt-3 leading-7 text-zinc-700 dark:text-zinc-300">{b.resume}</p>
           <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">{b.dansLaVille}</p>
-          <p className="mt-3 text-sm"><a href={b.url} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400 ${lien}`}>Site officiel {b.nom} <ExternalLink size={13} aria-hidden="true" /><span className="sr-only"> (nouvel onglet)</span></a></p>
-          <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {b.types.map((t) => (
-              <div key={t.type} className={t.produits.length > 12 ? "sm:col-span-2" : undefined}>
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{t.type}</h3>
-                <ul className={`mt-2 space-y-1.5 text-sm text-zinc-700 dark:text-zinc-300${t.produits.length > 12 ? " sm:columns-2 sm:gap-8" : ""}`}>
-                  {t.produits.map((p) => <li key={p.url}><a href={p.url} target="_blank" rel="noopener" className={lien}>{p.nom}</a></li>)}
-                </ul>
-              </div>
+          {/* la liste complète est sur la page de la boutique : ici, un aperçu, pour ne pas publier deux fois le même contenu */}
+          <ul className="mt-4 space-y-1.5 text-sm text-zinc-700 dark:text-zinc-300">
+            {b.types.slice(0, 5).map((t) => (
+              <li key={t.type}><strong className="font-medium text-zinc-900 dark:text-zinc-100">{t.type}</strong> ({t.produits.length}) : {t.produits.slice(0, 3).map((p) => p.nom).join(", ")}{t.produits.length > 3 && "…"}</li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href={pageMarque(b)} className={`inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400 ${lien}`}>Les {b.total} produits {b.nom} <ArrowRight size={13} aria-hidden="true" /></Link>
+            <a href={b.url} target="_blank" rel="noopener" className={`inline-flex items-center gap-1.5 ${lien}`}>Site officiel <ExternalLink size={13} aria-hidden="true" /><span className="sr-only"> {b.nom} (nouvel onglet)</span></a>
+          </p>
         </section>
       ))}
       <section aria-labelledby="questions" className="mt-16">

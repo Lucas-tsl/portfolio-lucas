@@ -3,6 +3,7 @@ import path from "node:path";
 import { readContentDirectory } from "@/lib/content";
 import { projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
+import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
 import { BASE_URL } from "@/lib/site";
 
 // Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
@@ -19,7 +20,7 @@ const PAGE_UPDATED = {
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
   confidentialite: "2026-12-23",
-  ville: "2026-12-23", // jeu /ville ET page des boutiques et produits
+  ville: "2026-12-23", // jeu /ville ET pages des boutiques et produits
   forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
 } as const;
 
@@ -65,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const villeRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/ville`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/projects/ville-groupe-novi/boutiques`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
+    ...MARQUES_NOVI.map((m) => ({ url: `${BASE_URL}${pageMarque(m)}`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 
   const saitoRoutes: MetadataRoute.Sitemap = [

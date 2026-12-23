@@ -23,6 +23,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
+| Lien direct vers une boutique (`/ville?boutique=jozz`) | `public/ville/js/arrivee.js` |
+| Pages HTML des boutiques et produits (référencement) | `src/app/projects/ville-groupe-novi/boutiques/`, données dans `src/lib/ville-produits.ts`, textes dans `src/data/marques-novi.ts` |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
 
 Le nouveau code va dans un module de `public/ville/js/`, pas dans `index.html`.
