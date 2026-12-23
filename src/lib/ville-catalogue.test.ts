@@ -24,6 +24,21 @@ describe("catalogue des boutiques", () => {
   });
 });
 
+describe("coffrets et cures", () => {
+  type Coffret = { forme?: string; fond?: string; items?: unknown[][]; cure?: string[] };
+  const coffrets: Record<string, Coffret> = JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue/coffrets.json"), "utf8"));
+  const code = readFileSync(path.join(process.cwd(), "public/ville/js/coffrets.js"), "utf8"), tous = new Map(Object.values(gamme).flatMap((m) => m.produits.map((p) => [p.id, p] as const)));
+  it("chaque coffret du catalogue a son contenu, et chaque contenu existe", () => {
+    for (const p of tous.values()) if (/^(coffret|cracker|pyramide|cure)/.test(p.forme)) expect(coffrets[p.id], p.nom).toBeDefined();
+    for (const [id, c] of Object.entries(coffrets)) {
+      expect(tous.has(id), id).toBe(true);
+      expect((c.items ?? c.cure ?? []).length, id).toBeGreaterThan(0);
+      for (const r of c.cure ?? []) expect(r.startsWith("@") || tous.has(r), `${id} : ${r}`).toBe(true);
+      for (const [type, a] of c.items ?? []) { expect(code, `${id} : ${type}`).toMatch(new RegExp(`\\n    ${type}\\(`)); if (type === "ref" || type === "parfum") expect(tous.has(a as string), `${id} : ${a}`).toBe(true); }
+    }
+  });
+});
+
 describe("script de récupération", () => {
   it("nettoie les textes et les noms", () => {
     expect(texte("<p>L&rsquo;été &#8211; 20&nbsp;%</p><p>Doux</p>")).toBe("L'été – 20 %\nDoux");

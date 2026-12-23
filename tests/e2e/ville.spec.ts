@@ -65,6 +65,13 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("16294");
     await page.locator("#insActions button").first().click();
     await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    // le zoom approche la caméra, et « Lire l'étiquette » remet le produit de face
+    const zoom = () => page.evaluate(() => (window as unknown as { __game: { ins: { zoom: number } } }).__game.ins.zoom);
+    await page.locator("#zoomP").click();
+    await expect.poll(zoom, { timeout: 15_000 }).toBeGreaterThan(0.1);
+    await page.keyboard.press("l");
+    await expect.poll(zoom, { timeout: 15_000 }).toBeGreaterThan(0.3);
+    await page.keyboard.press("l");
     await page.locator("#b-comparer").click();
     await expect(page.locator("#insPText")).toContainText("87,40");
     await page.locator("#insClose").click();

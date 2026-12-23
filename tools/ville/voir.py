@@ -1,6 +1,7 @@
 """Planches de contrôle, à regarder après chaque changement visuel.
   python3 tools/ville/voir.py boutiques [senteurs,jozz,…] [fond,caisse,coin,gauche,entree,facade]
   python3 tools/ville/voir.py deballer 428,162,16294        produits emballés, ouverts (identifiants du catalogue)
+  python3 tools/ville/voir.py loupe jozz fond                à l'œil nu, puis de près
   python3 tools/ville/voir.py passants                       gestes et expressions"""
 import sys
 from commun import image, lancer, page, planche
@@ -26,6 +27,16 @@ async def deballer(refs="428,162,203,134,52591,13048,16294"):
             await pg.evaluate("document.getElementById('insClose').click()"); await pg.wait_for_timeout(700)
     planche(F, 3, "deballer.jpg")
 
+async def loupe(marques="senteurs,physiomins,jozz,pureden", vues="fond,gauche"):
+    """Le même rayon à l'œil nu, puis en regardant de près (clic droit)."""
+    V = vues.split(","); F = []
+    async with page() as pg:
+        for m in marques.split(","):
+            for v in V:
+                await pg.evaluate(PLACER, [m, VUES[v]]); await pg.evaluate("__game.player.pitch-=.10"); await pg.wait_for_timeout(1500); F.append(await image(pg))
+                await pg.evaluate("__game.LOUPE.tenir(true)"); await pg.wait_for_timeout(2600); F.append(await image(pg)); await pg.evaluate("__game.LOUPE.tenir(false)"); await pg.wait_for_timeout(1500)
+    planche(F, 4, "loupe.jpg")
+
 async def passants():
     F = []
     async with page() as pg:
@@ -36,6 +47,6 @@ async def passants():
     planche(F, 3, "passants.jpg")
 
 if __name__ == "__main__":
-    A = sys.argv[1:]; F = {"boutiques": boutiques, "deballer": deballer, "passants": passants}
+    A = sys.argv[1:]; F = {"boutiques": boutiques, "deballer": deballer, "loupe": loupe, "passants": passants}
     if not A or A[0] not in F: sys.exit(__doc__)
     lancer(F[A[0]](*A[1:]))
