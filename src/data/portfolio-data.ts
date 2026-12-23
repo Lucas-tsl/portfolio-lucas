@@ -119,6 +119,9 @@ export const portfolioData = {
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
       wakeUrl: "https://ville-novi.onrender.com/ping",
+      // Pour corriger le compteur : changer hours et asOf, et passer estimated à false si les heures sont comptées.
+      // Estimation : commits de ce dépôt et de novi-map, séances coupées après 2 h sans commit, plus 1 h avant le premier commit de chacune.
+      workTime: { hours: 25, estimated: true, asOf: "2026-12-23" },
       articles: ["ville-3d-groupe-novi-marques-navigateur"],
       resources: [
         { label: "Les quatre boutiques et leurs produits", href: "/projects/ville-groupe-novi/boutiques", description: "La liste en texte, avec le lien vers chaque fiche officielle", kind: "page" },
