@@ -19,7 +19,7 @@ const marques = ["senteurs", "physiomins", "jozz", "pureden"].map(marque);
 
 describe("conseil de vente", () => {
   it.each(marques.map((m) => [m.id, m] as const))("%s : toutes les références existent", (id, m) => {
-    const refs = [...(conseils.familles[id] ?? []).flatMap((f: { membres: object }) => Object.keys(f.membres)), ...Object.entries(conseils.coffrets[id] ?? {}).flatMap(([k, v]) => [k, ...(v as string[])]), ...Object.values(conseils.accords[id] ?? {}).flat(), ...Object.keys(conseils.formats[id] ?? {}).filter((r) => !["660", "690"].includes(r))] as string[];
+    const refs = [...(conseils.familles[id] ?? []).flatMap((f: { membres: object }) => Object.keys(f.membres)), ...Object.entries(conseils.coffrets[id] ?? {}).flatMap(([k, v]) => [k, ...(v as string[])]), ...Object.values(conseils.accords[id] ?? {}).flat(), ...Object.keys(conseils.formats[id] ?? {}).filter((r) => !["622", "660", "690"].includes(r))] as string[];
     expect(refs.filter((r) => !trouver(m, r))).toEqual([]);
   });
 

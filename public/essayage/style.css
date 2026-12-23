@@ -89,3 +89,13 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .occasions button, .niveaux button { border:1px solid var(--ligne); background:#fff; color:var(--encre); }
 .versions button { border-radius:14px !important; border-width:1px !important; }
 .versions .sous { font-weight:400; color:var(--doux); margin-top:3px; }
+.doux { display:inline-flex; align-items:center; gap:10px; margin:4px auto 14px; font-size:14px; line-height:1.35; text-align:left; cursor:pointer; } .doux input { width:20px; height:20px; flex:none; accent-color:var(--jozz); }
+#panneau { position:relative; }
+#filtres { position:absolute; left:12px; right:12px; bottom:80px; max-height:calc(100% - 96px); overflow:auto; padding:14px 18px; background:#fff; color:var(--encre); border:1px solid var(--ligne); border-radius:18px; box-shadow:0 14px 40px rgba(60,20,30,.25); z-index:4; }
+#filtres[hidden] { display:none; } .ftete { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.inter { display:flex; align-items:center; gap:10px; border:0; background:none; padding:6px 0; min-height:40px; font-weight:600; color:var(--encre); } .inter i { width:42px; height:24px; border-radius:99px; background:#cdbcb7; position:relative; transition:background .15s; } .inter i::after { content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .15s; } .inter[aria-checked=true] i { background:var(--jozz); } .inter[aria-checked=true] i::after { transform:translateX(18px); }
+.fx { width:40px; height:40px; border:0; background:none; font-size:24px; color:var(--doux); }
+.puces { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; } .puces button { padding:8px 13px; min-height:38px; border:1px solid var(--ligne); border-radius:99px; background:#fff; color:var(--encre); font-size:13px; } .puces button[aria-pressed=true] { background:var(--jozz); color:#fff; border-color:transparent; }
+.ftitre { margin:8px 0 6px; font-weight:600; font-size:14px; } .fnote { margin:4px 0 0; font-size:12.5px; line-height:1.4; color:var(--doux); } #filtres input:disabled { opacity:.45; }
+#filtres .reglage { margin-top:6px; font-size:13px; } #filtres .reglage input { height:26px; }
+@media (max-width:820px) { #filtres { bottom:58px; max-height:calc(100% - 66px); padding:10px 14px; } }

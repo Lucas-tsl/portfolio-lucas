@@ -72,6 +72,14 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("657");
     await page.locator('#insFormats [data-ml="100"]').click();
     await expect(page.locator("#insAdd")).toContainText("39,00");
+    // la contenance choisie change le flacon tenu en main
+    const rayon = () => page.evaluate(() => {
+      const g = (window as unknown as { __game: { ins: { obj: { children: { children: { geometry?: { computeBoundingBox: () => void; boundingBox: { max: { x: number } } } }[] }[] } } } }).__game;
+      return Math.max(...g.ins.obj.children[0].children.filter((o) => o.geometry).map((o) => { o.geometry!.computeBoundingBox(); return o.geometry!.boundingBox.max.x; }));
+    });
+    const grand = await rayon();
+    await page.locator('#insFormats [data-ml="15"]').click();
+    expect(await rayon()).toBeLessThan(grand * 0.6);
   });
 
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {

@@ -15,13 +15,15 @@
     <div id="accueil">
       <img src="/ville/img/logo-jozz-brand.png" alt="Jozz Beauty" width="150" height="77">
       <h1>Essayez les teintes sur vous</h1>
-      <p>Vingt looks prêts à porter, ou vos propres mélanges : les couleurs suivent votre visage en direct.</p>
+      <p>Des looks prêts à porter pour chaque occasion, ou vos propres mélanges : les couleurs suivent votre visage en direct.</p>
       <div class="btns"><button id="bCam" class="plein">Activer la caméra</button><button id="bPhoto">Utiliser une photo</button></div>
+      <label class="doux"><input type="checkbox" id="douxDepart"> Commencer avec un filtre doux : peau lissée et lumière agréable</label>
       <p class="prive">Tout se passe dans votre navigateur. Aucune image n’est envoyée ni enregistrée.</p>
       <p id="msg" role="alert"></p>
     </div>
     <div id="etat" role="status" hidden></div>
     <div id="outils" hidden>
+      <button id="bFiltre" aria-expanded="false" aria-controls="filtres">Filtre</button>
       <button id="bAvant" title="Maintenir pour voir sans maquillage">Avant</button>
       <button id="bShot">Prendre une photo</button>
       <button id="bStop">Couper la caméra</button>
@@ -30,6 +32,7 @@
   <aside id="panneau">
     <header><nav id="onglets" role="tablist"></nav><button id="fermer" aria-label="Fermer le miroir" hidden>×</button></header>
     <div id="contenu"></div>
+    <div id="filtres" role="group" aria-label="Filtre de confort" hidden></div>
     <footer id="look"></footer>
   </aside>
 </main>

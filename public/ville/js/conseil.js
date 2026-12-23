@@ -8,7 +8,7 @@ export function creerConseil({ conseils, sites = {}, prix, trouver }) {
   /** Contenances d'un produit : [{ ml, cents, stock, parLitre }] ; [] s'il n'en a qu'une. */
   function formats(brand, p) {
     const parId = id => (sites[brand.id]?.[id]?.contenances) || C.formats[brand.id]?.[id]; let F = p.ref && parId(p.ref);
-    if (!F && !p.ref && brand.catalogue) { const m = /\/produit\/([^/]+)/.exec(p.url || ''), id = m && { 'vanille-patchouli':'660', 'vanille-noire':'690' }[m[1]]; F = id && parId(id); }
+    if (!F && !p.ref && brand.catalogue) { const m = /\/produit\/([^/]+)/.exec(p.url || ''), id = m && { 'vanille-patchouli':'660', 'vanille-noire':'690', 'vanille-monoi':'622' }[m[1]]; F = id && parId(id); }
     return Object.entries(F || {}).map(([ml, [cents, stock]]) => ({ ml:+ml, cents, stock:!!stock, aux100:Math.round(cents / ml * 100) })).sort((a, b) => a.ml - b.ml);
   }
   /** Produits comparables, du moins cher au plus cher : [{ p, cents, fait, ici }]. */

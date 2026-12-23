@@ -10,10 +10,12 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
+| Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
+| Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
 
 Le nouveau code va dans un module de `public/ville/js/`, pas dans `index.html`.
@@ -34,7 +36,7 @@ Une information n'est écrite qu'à un endroit.
 
 Références dans les rayons et les conseils : `657` pour un identifiant du catalogue, `g:satin-silk` pour la gamme permanente Jozz, `*0` pour un produit vedette.
 
-Si le pare-feu d'un site refuse la copie des images (erreur 403), le script garde leur adresse dans `photosSite` et le jeu les affiche depuis le site. Un nouveau domaine d'images doit être ajouté à `img-src`, dans `next.config.ts` et `public/_headers`.
+Si le pare-feu d'un site refuse la copie des images (erreur 403), le script garde leur adresse dans `photosSite` et le jeu les affiche depuis le site. Attendre entre deux images n'y change rien : le refus tombe dès la première. Pour copier les originaux, l'administrateur Cloudflare peut créer une règle « Ignorer » limitée à `/wp-content/uploads/` et à l'en-tête `X-Catalogue-Novi` égal à une clé secrète, puis on lance `NOVI_CLE_IMAGES=la-cle node scripts/catalogues.mjs`. Ne jamais écrire cette clé dans le dépôt. Un nouveau domaine d'images doit être ajouté à `img-src`, dans `next.config.ts` et `public/_headers`.
 
 ## Changements courants
 
@@ -66,4 +68,5 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
 - La politique de sécurité de `/ville` et `/essayage` interdit tout script externe. Pour les images, seuls les sites des marques sont autorisés, et seulement dans `/ville`.
+- Le filtre de confort s'applique avant le maquillage et reste actif sur « Avant » : la comparaison ne montre que les produits. Garder la mention « ce n'est pas l'effet des produits ».
 - Ne jamais publier de capture du miroir montrant une vraie personne.

@@ -18,6 +18,8 @@ import { promisify } from "node:util";
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dossierJeu = path.join(racine, "public/ville/catalogue");
 const UA = "portfolio-lucas/1.0 (catalogue des marques du Groupe Novi)";
+// Si le pare-feu du site connaît cette clé (règle Cloudflare « Ignorer » sur l'en-tête X-Catalogue-Novi), les images peuvent être copiées.
+const CLE = process.env.NOVI_CLE_IMAGES, ENTETES = { "User-Agent": UA, ...(CLE ? { "X-Catalogue-Novi": CLE } : {}) };
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const SITES = {
@@ -56,8 +58,9 @@ export function deviner(marque, nom, categories = "") {
 async function lire(url, options = {}, essais = 3) {
   for (let i = 1; ; i++) {
     try {
-      const r = await fetch(encodeURI(decodeURI(url)), { ...options, headers: { "User-Agent": UA, ...options.headers } });
+      const r = await fetch(encodeURI(decodeURI(url)), { ...options, headers: { ...ENTETES, ...options.headers } });
       if (r.ok) return { corps: Buffer.from(await r.arrayBuffer()), type: r.headers.get("content-type") ?? "", pages: +(r.headers.get("x-wp-totalpages") ?? 1) };
+      if (r.status === 429) await pause(Math.min(60, +(r.headers.get("retry-after") ?? 10) || 10) * 1000);   // trop de demandes : on attend le temps indiqué par le site
       if (r.status < 500 && r.status !== 429) throw Object.assign(new Error(`le site répond ${r.status} ${r.statusText}`), { definitif: true });
       throw new Error(`le site répond ${r.status}`);
     } catch (e) {
@@ -115,7 +118,7 @@ export async function recuperer(marques, { photos = true, sortie = path.join(hom
           const { corps } = await lire(u), ext = path.extname(new URL(u).pathname) || ".jpg", d = path.join(dest, nomDossier(p.nom)); await mkdir(d, { recursive: true }); await writeFile(path.join(d, `${i + 1}${ext}`), corps); nPhotos++; refus = 0;
           if (dansJeu) { const f = `photos/${m}/${p.id}-${i + 1}.webp`; await mkdir(path.join(jeu, "photos", m), { recursive: true }); await sharp(corps).resize(700, 700, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).webp({ quality: 80 }).toFile(path.join(jeu, f)); locales.push(`/ville/catalogue/${f}`); }
         } catch (e) { raisons.set(e.message, (raisons.get(e.message) ?? 0) + 1); if (/répond 403/.test(e.message) && ++refus >= 3) break; }
-        await pause(60);
+        await pause(site.type === "woocommerce" ? 700 : 60);   // une image à la fois, sans presser le site
       }
       // sans nouvelle photo (option --sans-photos ou panne), on garde celles déjà récupérées
       const avant = resultat[m]?.[p.id]?.photos ?? [], ph = locales.length ? locales : avant;

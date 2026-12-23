@@ -1,6 +1,7 @@
 // Miroir d'essayage Jozz Beauty : la caméra (ou une photo) reste dans le navigateur.
 // 1. MediaPipe Face Mesh place 478 points sur le visage ; 2. on dessine des masques (paupière, creux, lèvres…) ;
 // 3. un shader WebGL2 teinte la peau en gardant ses ombres et sa texture.
+import { CONFORT, LUMIERES, lireFiltre, garderFiltre, vueFiltres } from './filtres.js';
 import { OCCASIONS, NIVEAUX, version, prixDe, produitsDe, ajouts } from './versions.js';
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -22,6 +23,7 @@ const ZONES = { lid:'Paupière', creux:'Creux de la paupière', coin:'Coin inter
 const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, blush:null, bronzer:null, enlumineur:null, epaisseur:1, intensite:.75, intTeint:1, avant:false, onglet:'looks', fiche:null, look:null };
 const POSES = ['liner', 'levres', 'contour', 'blush', 'bronzer', 'enlumineur'];
 etat.occasion = ''; etat.niveau = 'complet';   // filtre de la liste, et version portée (light, complet, full)
+etat.filtre = lireFiltre();   // filtre de confort (filtres.js), coupé par défaut
 etat.sans = []; etat.prepa = [];   // produits décochés du look, et produits de préparation portés
 function poserFards(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; etat.look = null; }
 /* ---------- Looks : un modèle (looks.json) ou un look enregistré par le visiteur ---------- */
@@ -105,7 +107,7 @@ function initGL() {
   P = {
     flou:programme('uniform sampler2D t; uniform vec2 d; void main(){ vec4 s = vec4(0.); float w = 0.; for (int i = -8; i <= 8; i++) { float k = exp(-float(i * i) / 24.); s += texture(t, uv + d * float(i)) * k; w += k; } o = s / w; }'),
     fin:programme(`
-uniform sampler2D img, A, B, C, D, E; uniform vec2 prepa; uniform vec4 bronze, eclat, blush; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
+uniform sampler2D img, A, B, C, D, E; uniform vec2 prepa; uniform vec3 soin, ambiance; uniform float douceur, fw; uniform vec4 bronze, eclat, blush; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
 uniform vec4 lid, creux, coin, liner, levres, contour;         // rgb linéaire + opacité
 uniform vec3 eLid, eCreux, eCoin; uniform vec4 pail;           // éclat des nacres ; x paupière, y creux, z coin, w liner
 uniform vec4 oeil[2]; uniform float gloss, wl; uniform vec3 peau;            // centre et axe de chaque œil, en pixels
@@ -119,9 +121,23 @@ vec3 pose(vec3 c, vec3 base, vec3 teinte, float ref, float contraste){
   // la couleur de la lumière ambiante, lue sur la peau, teinte aussi le produit
   vec3 amb = mix(vec3(1.), clamp((peau / max(L(peau), .01)) / vec3(1.47, .89, .69), .6, 1.7), .55); amb /= L(amb);
   return teinte * amb * pow(r, contraste) * jour; }
+// lissage qui respecte les contours : seuls les voisins de luminosité proche comptent
+vec3 lisse(vec2 q, vec3 c, float r, float s){ vec3 v = c * 1.5; float w = 1.5, l = L(c); for (int i = 0; i < 22; i++) { float a = float(i) * 2.39996, d = sqrt((float(i) + .5) / 22.); vec3 t = lin(texture(img, q + vec2(cos(a), sin(a)) * d * r / px).rgb); float e = (L(t) - l) / max(l, .02), k = exp(-e * e / (s * s)) * (1. - .45 * d); v += t * k; w += k; } return v / w; }
 vec4 doux(sampler2D s, vec2 q, vec2 d){ vec4 v = texture(s, q) * 4.; for (int i = 0; i < 8; i++) { float a = float(i) * .7854; v += texture(s, q + d * vec2(cos(a), sin(a)) * (i % 2 == 0 ? 1. : 1.7)); } return v / 12.; }
 void main(){
-  vec2 q = vec2(uv.x, 1. - uv.y); vec3 base = lin(texture(img, q).rgb), c = base;
+  vec2 q = vec2(uv.x, 1. - uv.y); vec3 base = lin(texture(img, q).rgb);
+  // filtre de confort : appliqué à la peau avant le maquillage, donc identique « avant » et « après »
+  if (soin.x + soin.y + soin.z > 0.) {
+    vec3 t0 = base / max(L(base), .004), tp = peau / max(L(peau), .004); vec4 m = texture(B, q); float lb = max(L(base), .002);
+    float zone = texture(E, q).r * (1. - smoothstep(.55, 1.25, distance(t0, tp))) * smoothstep(.08, .28, lb / max(L(peau), .01)) * (1. - max(m.b, m.g));
+    if (zone > .01) {
+      vec3 fin = lisse(q, base, fw * .022, .16), c1 = mix(base, fin + (base - fin) * .28, zone * soin.x);
+      vec3 large = lisse(q, base, fw * .060, .85); float creuxP = clamp((L(large) - L(c1)) / max(L(large), .01), 0., 1.), ride = smoothstep(.015, .07, creuxP) * (1. - smoothstep(.40, .62, creuxP));
+      c1 *= 1. + (L(large) / max(L(c1), .002) - 1.) * ride * .92 * soin.y * zone;                                    // éclaircit les petits creux (ridules, cernes), pas les sourcils ni les narines
+      vec3 uni = tp * L(c1); c1 = mix(c1, uni, zone * soin.y * .22); c1 += (vec3(1.) - c1) * c1 * zone * soin.z * .42 + peau * zone * soin.z * .05;
+      base = c1; } }
+  base = mix(base, 1. - (1. - base) * (1. - base), douceur) * ambiance;
+  vec3 c = base;
   if (actif > .5) {
     vec4 a = texture(A, q), b = texture(B, q); float ouvert = 1. - smoothstep(.25, .75, b.b);
     // repère attaché à l'œil : les paillettes suivent la paupière
@@ -262,8 +278,9 @@ function dessiner(lm) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); const { p, u } = P.fin; gl.useProgram(p);
   gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3); gl.uniform1i(u.D, 4); gl.uniform1i(u.E, 5);
   gl.uniform1f(u.actif, M && !etat.avant ? 1 : 0);
+  { const f = etat.filtre, on = f.actif, l = on ? LUMIERES[f.lumiere] : LUMIERES.naturelle; gl.uniform3f(u.ambiance, ...l.rvb); gl.uniform1f(u.douceur, l.douceur); gl.uniform3f(u.soin, ...(M && on ? [f.lisse, f.repos, f.eclat] : [0, 0, 0])); }
   if (M) {
-    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform2f(u.prepa, etat.prepa.includes('perfectly-set') ? .85 : 0, etat.prepa.includes('glow-plus') ? 1 : 0); gl.uniform3f(u.peau, ...peau);
+    gl.uniform2f(u.px, W, H); gl.uniform1f(u.fw, M.fw); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform2f(u.prepa, etat.prepa.includes('perfectly-set') ? .85 : 0, etat.prepa.includes('glow-plus') ? 1 : 0); gl.uniform3f(u.peau, ...peau);
     const pail = [0, 0, 0, 0];
     [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
     const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
@@ -319,7 +336,7 @@ async function boucle() {
 }
 function couper(accueil = true) {
   tourne = false; if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; video = null; dire('');
-  if (accueil) { $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
+  if (accueil) { $('filtres').hidden = true; $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
 }
 async function photo(f) {
   if (!f) return; couper(false); $('msg').textContent = '';
@@ -332,6 +349,21 @@ async function photo(f) {
   } catch (e) { console.warn(e); erreur('Cette image n’a pas pu être lue. Essayez un fichier JPG ou PNG.'); }
 }
 const rafraichir = () => { if (!tourne && dernier) dessiner(dernier); };
+
+/* ---------- Filtre de confort ---------- */
+function majFiltre(garde = true) {
+  const f = etat.filtre; if (garde) garderFiltre(f);
+  $('bFiltre').textContent = f.actif ? 'Filtre activé' : 'Filtre'; $('bFiltre').classList.toggle('plein', f.actif); $('douxDepart').checked = f.actif;
+  const ouvert = !$('filtres').hidden, foc = document.activeElement && $('filtres').contains(document.activeElement) ? document.activeElement.dataset.f : null; if (ouvert) { $('filtres').innerHTML = vueFiltres(f); if (foc) { const e = $('filtres').querySelector(`[data-f="${foc}"]`); if (e) e.focus(); } }
+  rafraichir();
+}
+const ouvrirFiltres = v => { $('filtres').hidden = !v; $('bFiltre').setAttribute('aria-expanded', v); majFiltre(false); };
+$('bFiltre').addEventListener('click', () => ouvrirFiltres($('filtres').hidden));
+$('douxDepart').addEventListener('change', e => { Object.assign(etat.filtre, e.target.checked ? { ...CONFORT.naturel.v, prereglage:'naturel', actif:true } : { actif:false }); majFiltre(); });
+$('filtres').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = etat.filtre, d = b.dataset;
+  if ('fermer' in d) { ouvrirFiltres(false); $('bFiltre').focus(); return; }
+  if ('bascule' in d) f.actif = !f.actif; else if (d.pre) Object.assign(f, CONFORT[d.pre].v, { prereglage:d.pre, actif:true }); else if (d.lum) { f.lumiere = d.lum; f.actif = true; } else return; majFiltre(); });
+$('filtres').addEventListener('input', e => { const k = e.target.dataset.cran; if (!k) return; etat.filtre[k] = +e.target.value; etat.filtre.prereglage = null; garderFiltre(etat.filtre); $('filtres').querySelectorAll('[data-pre]').forEach(b => b.setAttribute('aria-pressed', 'false')); rafraichir(); });
 
 /* ---------- Interface ---------- */
 const court = p => p.nom.replace(/ ! Cream Stick$/, ''), joli = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
@@ -435,5 +467,5 @@ poserLook(enVersion(MODELES.find(l => etat.occasion ? l.occasions.includes(etat.
 // produit pris en main dans la boutique : le miroir s'ouvre sur cette seule teinte
 { const p = CAT.find(p => p.id === params.get('produit')), t = +params.get('t');
   if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.prepa = []; etat.epaisseur = 1; etat[['contour', 'blush', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
-afficher(true); versJeu('pret'); if (params.has('produit')) { const b = document.querySelector('[data-pose][aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
+majFiltre(false); afficher(true); versJeu('pret'); if (params.has('produit')) { const b = document.querySelector('[data-pose][aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
 if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner, poserLook, MODELES };   // tests automatiques

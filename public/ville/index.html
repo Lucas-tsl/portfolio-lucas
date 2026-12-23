@@ -544,7 +544,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.9 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.10 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -560,7 +560,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.9</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.10</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -628,7 +628,8 @@
           <li><b>v2.6 · Toute la gamme en rayon</b><span>Les 15 produits permanents Jozz Beauty sont modélisés d’après les photos officielles et rangés par rayon : lèvres, teint, yeux. Chaque teinte se prend en main et s’essaie dans le miroir, où le maquillage est plus fidèle.</span></li>
           <li><b>v2.7 · Des étagères à hauteur d’yeux</b><span>Dans les quatre boutiques, les rayons sont remontés entre la taille et les yeux, en gradins, avec le nom de chaque produit. Dans le miroir, chaque produit d’un look se coche ou se décoche pour voir le résultat avec et sans.</span></li>
           <li><b>v2.8 · Le grand réassort</b><span>Plus de 220 produits des quatre marques entrent en boutique : parfums, brumes, sérums, compléments, cures, palettes, trousses et sacs. Ils sont présentés sur de nouveaux meubles : îlot central, colonne à quatre faces, mur de niches, table ronde et étal de caisses. Côté miroir, le bronzer est mieux fondu et douze looks s’ajoutent.</span></li>
-          <li class="now"><b>v2.9 · Des gestes plus humains</b><span>Une vraie main attrape les produits. Les passants marchent, s’arrêtent, discutent et sourient. Les paquets se déballent, le parfum part dans le sens du flacon. Boutiques aménagées : arrière-caisse, spots, colonnes et un coin par marque. La fiche compare les produits et les contenances, et le miroir propose 36 looks par occasion, en version Light, Complet ou Full face.</span></li>
+          <li><b>v2.9 · Des gestes plus humains</b><span>Une vraie main attrape les produits. Les passants marchent, s’arrêtent, discutent et sourient. Les paquets se déballent, le parfum part dans le sens du flacon. Boutiques aménagées : arrière-caisse, spots, colonnes et un coin par marque. La fiche compare les produits et les contenances, et le miroir propose 36 looks par occasion, en version Light, Complet ou Full face.</span></li>
+          <li class="now"><b>v2.10 · À la bonne taille</b><span>Les parfums existent en 15, 30 et 100 ml, modélisés d’après les vrais flacons, avec leur pulvérisateur et un tuyau relié à la pompe. Le miroir propose un filtre de confort, à activer ou non : peau lissée, traits reposés, éclat et cinq lumières.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -663,7 +664,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.9</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.10</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -676,7 +677,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.9</div>
+<div id="badge" class="hidden">Prototype v2.10</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -744,6 +745,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerMain } from './js/main-joueur.js';
 import { creerContenus } from './js/contenus.js';
+import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
@@ -1444,7 +1446,7 @@ function buildCatalogue(g, p, hq) {
   switch (p.forme) {
     case 'brume': { const r = .0195, h = .125; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, .008, .104, 2.6);
       cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(.0185, .044, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
-    case 'mini': { const r = .0092; flacon(r, .074, fresnelMat('#ffffff', .08, .6)); cyl(r * .82, .064, liquidMat(c, .55), .004); tour(g, p, hq, r + .0003, .018, .046, 1.1); cyl(.005, .008, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .074); const cap = lid(.074, { lift:.035, aside:.025, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .083, .005) }); cyl(.0088, .03, woodMat(), 0, cap); break; }
+    case 'mini': flaconLSG(g, p, hq, 15); break;
     case 'flaconbrun': flacon(.021, .098, liquidMat(c, .9)); tour(g, p, hq, .0214, .02, .072, 2.2); cyl(.0125, .03, noir, .097); break;
     case 'pilulier': { const r = .0285; flacon(r, .072, mat('#241013', { roughness:.12, envMapIntensity:.9 })); tour(g, p, hq, r + .0004, .008, .062, 3.0); const cap = lid(.071, { twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, .078, 0), liquid:'#efe2c8' }); cyl(.0285, .02, noir, 0, cap); break; }
     case 'pot': { flacon(.041, .098, mat('#241013', { roughness:.12, envMapIntensity:.9 })); tour(g, p, hq, .0414, .01, .084, 3.0); cyl(.041, .024, noir, .097); break; }
@@ -1495,6 +1497,7 @@ function buildCatalogue(g, p, hq) {
   }
 }
 
+let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
   const glass = hq ? PHYS_GLASS() : GLASS();
@@ -1653,23 +1656,7 @@ function buildProduct(p, brand, hq = false) {
       mesh(geo('plane', bw * .94, bh * .94), autoLabelMat(p, brand, 320, 235), 0, bh/2, bd/2 + .0006, g);
       mesh(geo('box', bw + .002, .012, bd + .002), mat('#ffffff', { roughness:.4 }), 0, .006, 0, g);
       break; }
-    case 'lsg': { // flacon Les Senteurs Gourmandes 100 ml : verre ROND à fond épais, étiquette collée sur l'arrondi, bouchon bois
-      const K = 1.124e-4, clair = p.name.includes('Monoï');
-      mesh(prof('lsj', K, [[0,116],[150,117],[188,122],[204,134],[209,150],[209,686],[206,698],[198,705],[0,705]], SEG), liquidMat(p.color, clair ? .36 : .66), 0, 0, 0, g);   // jus
-      mesh(prof('lsb', K, [[0,3],[186,4],[204,12],[208,26],[208,100],[196,112],[150,112],[0,110]], SEG), fresnelMat('#' + new THREE.Color(p.color).multiplyScalar(.75).getHexString(), clair ? .2 : .36, .85), 0, 0, 0, g);                              // fond de verre massif, teinté par le jus
-      mesh(prof('ls', K, [[0,0],[190,0],[205,4],[212,13],[214,26],[214,692],[211.5,705],[204,714],[190,720],[64,722],[62,740],[0,740]], SEG), fresnelMat(clair ? '#8fa9b0' : '#' + new THREE.Color(p.color).lerp(new THREE.Color('#fff2d8'), .35).getHexString(), .04, .6), 0, 0, 0, g);   // verre
-      const metal = mat('#d8d8d8', { metalness:.95, roughness:.18 }), plast = fresnelMat('#ffffff', .22, .7);
-      mesh(prof('lsp', K, [[0,0],[20,2],[24,30],[60,60],[82,74],[82,104],[0,104]], 32), plast, 0, 618 * K, 0, g);                                                 // pompe vue à travers le verre
-      const tube = mesh(geo('cyl', 7 * K, 7 * K, 500 * K, 8), mat('#f3f3ee', { roughness:.3 }), -38 * K, 375 * K, 0, g); tube.rotation.z = -.15;                    // tube plongeur, un peu de biais
-      mesh(prof('lsm', K, [[0,0],[70,0],[72,3],[72,34],[68,38],[0,38]], 40), metal, 0, 721 * K, 0, g);                                                              // bague sertie
-      mesh(prof('lsa', K, [[0,0],[47,0],[48,4],[48,66],[44,72],[0,70]], 32), metal, 0, 759 * K, 0, g);                                                              // poussoir
-      const nz = mesh(geo('cyl', 9 * K, 9 * K, 3 * K, 14), mat('#26221f'), 0, 800 * K, 48 * K, g); nz.rotation.x = Math.PI / 2;
-      const capG = new THREE.Group(); capG.position.y = 728 * K; g.add(capG);
-      mesh(prof('lsc', K, [[0,0],[105,0],[108,3],[108,241],[105,246],[99,248],[0,248]], SEG), woodMat(), 0, 0, 0, capG);                                            // bouchon bois
-      g.userData.parts = { type:'cap', obj:capG, lift:.04, aside:.045, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, 800 * K, 52 * K) };
-      if (!p.label) { tour(g, p, hq, 215.2 * K, 232 * K, 610 * K, .754); break; }
-      band(g, K, 214, 232, 610, labelMat(p.label), SEG, .754);                                                                                                     // étiquette enroulée sur ±43°
-      break; }
+    case 'lsg': flaconLSG(g, p, hq, p.ml || 100); break;   // js/flacons.js : 15, 30 et 100 ml
     case 'bottle':
       mesh(geo('box', .11, .14, .055), glass, 0, .07, 0, g);
       mesh(geo('box', .096, .115, .043), mat(p.color, { roughness:.25 }), 0, .062, 0, g);
@@ -3192,9 +3179,10 @@ BRANDS.forEach(b => {
   b.nouveautes = Object.entries(S).filter(([id, q]) => q.nouveau && !b.catalogue.has(id)).map(([id, q]) => { b.catalogue.set(id, fiche({ id, ...q.nouveau, nom:q.nom, prix:q.prix, url:q.url }, q)); return id; });
 });
 const trouver = (brand, r) => r[0] === '*' ? brand.products[+r.slice(1)] : r.startsWith('g:') ? (brand.gamme || []).find(p => p.gid === r.slice(2)) : brand.catalogue.get(r);
+const CONSEIL = creerConseil({ conseils:CONSEILS, sites:SITES, prix:p => priceCents(p), trouver });
 const etiquettes = new Map();
 function etiquettePlane(p, brand, w = .12) {
-  const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(204, 74, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText(prix, W - 8, H - 3); })); }
+  const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(204, 74, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText((CONSEIL.formats(brand, p).length > 1 ? 'dès ' : '') + prix, W - 8, H - 3); })); }
   const o = etiquettes.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, w * 74 / 204), o), o.m);
 }
 const panneaux = new Map();
@@ -3224,7 +3212,8 @@ function garnir(s, spot, refs, brand, stock, theme) {
   let x = -larg() / 2; const recul = spot.bord ? .025 : .05;
   L.forEach(({ p, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
     if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - .03); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, .066), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
-    for (let k = 0; k < n; k++) { const g = buildProduct(p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
+    const tailles = p.forme === 'parfum' || p.type === 'lsg' ? CONSEIL.formats(brand, p).map(f => f.ml).reverse() : [];
+    for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[k % tailles.length] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
     const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
     const e = etiquettePlane(p, brand, Math.min(.12, w + E - .004)); e.position.set(cx, spot.bord ? -.02 : .018, spot.bord ? .012 : -.018); e.rotation.x = spot.bord ? -.3 : -.55; h.add(e); stock.push(e); });
 }
@@ -4396,9 +4385,8 @@ const priceCents = p => { const m = /(\d+)(?:,(\d{2}))?\s*€/.exec((p && p.pric
 const euro = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
 const brandById = id => BRANDS.find(b => b.id === id);
 // une contenance choisie s'écrit « Vanille Noire · 100 ml » : même fiche, prix du format
-const auFormat = (p, f) => ({ ...p, name:`${p.name} · ${f.ml} ml`, price:euro(f.cents).replace(/\s/g, ' ') });
+const auFormat = (p, f) => ({ ...p, ml:f.ml, name:`${p.name} · ${f.ml} ml`, price:euro(f.cents).replace(/\s/g, ' ') });
 const productByName = (b, n) => { const p = trouveNom(b, n), m = !p && b && /^(.+) · (\d+) ml$/.exec(n); if (!m) return p; const q = trouveNom(b, m[1]), f = q && CONSEIL.formats(b, q).find(f => f.ml === +m[2]); return f && auFormat(q, f); };
-const CONSEIL = creerConseil({ conseils:CONSEILS, sites:SITES, prix:p => priceCents(p), trouver });
 const trouveNom = (b, n) => b && [...(b.products || []), ...(b.gamme || []), ...(b.catalogue ? b.catalogue.values() : [])].find(p => p.name === n);
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('novi-cart') || '[]'); } catch {}
@@ -4849,6 +4837,14 @@ ins.scene.add(new THREE.HemisphereLight('#ffffff', '#776655', .8));
 { const k = new THREE.DirectionalLight('#ffffff', 2.4); k.position.set(2, 3, 4); ins.scene.add(k);
   const r = new THREE.DirectionalLight('#ffe2c6', 1.2); r.position.set(-3, 1, -2); ins.scene.add(r); }
 
+// contenance choisie : celle demandée, sinon celle du prix affiché en rayon
+function formatDe(p, brand, ml) { const F = CONSEIL.formats(brand, p), c = priceCents(p); return F.find(f => f.ml === ml) || F.find(f => f.cents === c && f.stock) || F.find(f => f.stock) || F[0]; }
+function monterObjet(p, brand) {   // construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
+  if (ins.obj) ins.scene.remove(ins.obj);
+  const g = buildProduct(p, brand, true), box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); g.position.sub(c);
+  const flacon = !!p.ml || p.forme === 'mini', k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); pivot.add(g); pivot.scale.setScalar(k);
+  pivot.position.y = .12 - (flacon ? (1.05 - size.y * k) / 2 : 0); ins.obj = pivot; ins.scene.add(pivot); setupInspectExtras(g, pivot, brand);
+}
 function openInspect(t) {
   inspecting = true;
   const { product:p, brand } = t.userData;
@@ -4864,15 +4860,7 @@ function openInspect(t) {
   }
   ins.renderer.setSize(innerWidth, innerHeight);
   ins.camera.aspect = innerWidth / innerHeight; ins.camera.updateProjectionMatrix();
-  if (ins.obj) ins.scene.remove(ins.obj);
-  const g = buildProduct(p, brand, true);
-  const box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-  g.position.sub(c);
-  const pivot = new THREE.Group(); pivot.add(g);
-  pivot.scale.setScalar(1.05 / Math.max(size.x, size.y, size.z));
-  pivot.position.y = .12;
-  ins.obj = pivot; ins.scene.add(pivot);
-  setupInspectExtras(g, pivot, brand);
+  const f0 = formatDe(p, brand); monterObjet(f0 ? { ...p, ml:f0.ml } : p, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
   renderActions();   // le bouton « Essayer sur moi » dépend du produit
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
@@ -4904,9 +4892,9 @@ function openInspect(t) {
   if (locked) { suppressPause = true; document.exitPointerLock(); }
 }
 function choisirFormat(p, brand, ml) {   // prix, bouton d'achat et contenances
-  const F = CONSEIL.formats(brand, p), pc0 = priceCents(p), f = F.find(f => f.ml === ml) || F.find(f => f.cents === pc0 && f.stock) || F.find(f => f.stock) || F[0], q = f ? auFormat(p, f) : p; ins.achat = q;
+  const F = CONSEIL.formats(brand, p), f = formatDe(p, brand, ml), q = f ? auFormat(p, f) : p; ins.achat = q;
   $('insFormats').classList.toggle('hidden', !F.length); $('insFormats').innerHTML = F.map(g => `<button type="button" data-ml="${g.ml}" aria-pressed="${g === f}" ${g.stock ? '' : 'disabled'}><b>${g.ml} ml</b><span>${euro(g.cents)}</span><small>${g.stock ? `soit ${euro(g.aux100)} les 100 ml` : 'épuisé en ligne'}</small></button>`).join('');
-  $('insFormats').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { choisirFormat(p, brand, +b.dataset.ml); const c = $('insFormats').querySelector(`[data-ml="${b.dataset.ml}"]`); if (c) c.focus(); }));
+  $('insFormats').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { if (ins.busy || b.getAttribute('aria-pressed') === 'true') return; const ry = ins.ry; choisirFormat(p, brand, +b.dataset.ml); resetInspectExtras(); monterObjet({ ...p, ml:+b.dataset.ml }, brand); ins.ry = ry;  const c = $('insFormats').querySelector(`[data-ml="${b.dataset.ml}"]`); if (c) c.focus(); }));
   $('insPrice').textContent = f ? `${euro(f.cents)} les ${f.ml} ml` : p.price || ''; const pc = priceCents(q), l = cart.find(l => l.b === brand.id && l.n === q.name);
   $('insAdd').classList.toggle('hidden', !pc); $('insAdd').textContent = l ? `✓ Dans le panier (${l.q}) · en ajouter un` : `Ajouter au panier · ${euro(pc)}`;
 }
