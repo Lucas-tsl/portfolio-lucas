@@ -1,0 +1,302 @@
+// Miroir d'essayage Jozz Beauty : la caméra (ou une photo) reste dans le navigateur.
+// 1. MediaPipe Face Mesh place 478 points sur le visage ; 2. on dessine des masques (paupière, creux, lèvres…) ;
+// 3. un shader WebGL2 teinte la peau en gardant ses ombres et sa texture.
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const euro = n => n.toLocaleString('fr-FR', { style:'currency', currency:'EUR' });
+const embarque = window.parent !== window;
+const versJeu = m => { if (embarque) parent.postMessage({ essayage:m }, location.origin); };
+
+const CAT = (await (await fetch('catalogue.json')).json()).produits;
+const TRIO = CAT[0];
+const LOOKS = [
+  { nom:'Lumière du jour', z:{ lid:0, creux:2, coin:0 }, f:{ lid:.8, creux:.45, coin:.6 } },
+  { nom:'Éclat du soir', z:{ lid:1, creux:2, coin:0 }, f:{ lid:1, creux:.7, coin:.9 } },
+  { nom:'Smoky naturel', z:{ lid:2, creux:2, coin:1 }, f:{ lid:1, creux:1, coin:.6 } },
+];
+const ZONES = { lid:'Paupière', creux:'Creux de la paupière', coin:'Coin interne' };
+const etat = { zones:{ lid:null, creux:null, coin:null }, force:{ lid:1, creux:.7, coin:.8 }, liner:null, levres:null, contour:null, intensite:.75, avant:false, onglet:'fards', fiche:null };
+function poserLook(l) { etat.zones = { ...l.z }; etat.force = { ...l.f }; }
+poserLook(LOOKS[1]);
+
+/* ---------- Points du visage (numérotation MediaPipe) : du coin externe au coin interne ---------- */
+const YEUX = [
+  { haut:[33,246,161,160,159,158,157,173,133], pli:[130,247,30,29,27,28,56,190,243], sourcil:[46,53,53,52,52,65,65,55,55], bas:[33,7,163,144,145,153,154,155,133] },
+  { haut:[263,466,388,387,386,385,384,398,362], pli:[359,467,260,259,257,258,286,414,463], sourcil:[276,283,283,282,282,295,295,285,285], bas:[263,249,390,373,374,380,381,382,362] },
+];
+const LEVRES = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+const BOUCHE = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
+
+/* ---------- Lissage One-Euro : stable à l'arrêt, sans retard en mouvement ---------- */
+const lis = { x:null, dx:null, t:0 };
+function lisser(pts, t, taille) {
+  if (!lis.x || lis.x.length !== pts.length || t - lis.t > 400) { lis.x = pts.slice(); lis.dx = new Float32Array(pts.length); lis.t = t; return lis.x; }
+  const dt = Math.max(1, t - lis.t) / 1000, a = c => 1 / (1 + 1 / (2 * Math.PI * c * dt)), ad = a(1);
+  for (let i = 0; i < pts.length; i++) {
+    const d = (pts[i] - lis.x[i]) / dt; lis.dx[i] += ad * (d - lis.dx[i]);
+    lis.x[i] += a(1.4 + 9 * Math.abs(lis.dx[i]) / taille) * (pts[i] - lis.x[i]);
+  }
+  lis.t = t; return lis.x;
+}
+
+/* ---------- Rendu WebGL2 ---------- */
+const vue = $('vue'), gl = vue.getContext('webgl2', { preserveDrawingBuffer:true, antialias:false });
+const image = document.createElement('canvas'), cx = image.getContext('2d');                          // image figée, commune au calcul et au rendu
+const mA = document.createElement('canvas'), ca = mA.getContext('2d');                               // R paupière, G creux, B coin interne (flouté)
+const mB = document.createElement('canvas'), cb = mB.getContext('2d');                               // R liner, G lèvres, B œil ouvert (net)
+const mC = document.createElement('canvas'), cc = mC.getContext('2d');                               // R contour des lèvres
+const petit = document.createElement('canvas'), cp = petit.getContext('2d', { willReadFrequently:true });
+let P = null;
+function programme(fs) {
+  const p = gl.createProgram(), vs = '#version 300 es\nout vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }';
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float; in vec2 uv; out vec4 o;\n' + fs]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); });
+  gl.linkProgram(p); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); }
+  return { p, u };
+}
+function texture() { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
+function initGL() {
+  gl.bindVertexArray(gl.createVertexArray());
+  P = {
+    flou:programme('uniform sampler2D t; uniform vec2 d; void main(){ vec4 s = vec4(0.); float w = 0.; for (int i = -8; i <= 8; i++) { float k = exp(-float(i * i) / 24.); s += texture(t, uv + d * float(i)) * k; w += k; } o = s / w; }'),
+    fin:programme(`
+uniform sampler2D img, A, B, C; uniform vec2 px; uniform float actif, forceG, lumiere, lumLevres, temps;
+uniform vec4 lid, creux, coin, liner, levres, contour;         // rgb linéaire + opacité
+uniform vec3 eLid, eCreux, eCoin; uniform vec4 pail;           // éclat des nacres ; x paupière, y creux, z coin, w liner
+uniform vec4 oeil[2]; uniform float gloss, bordure;            // centre et axe de chaque œil, en pixels
+vec3 lin(vec3 c){ return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
+vec3 srgb(vec3 c){ c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }
+float L(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
+float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+// teinte la peau : couleur du produit × relief lumineux réel de la peau
+vec3 pose(vec3 c, vec3 base, vec3 teinte, float ref, float contraste){
+  float r = clamp(L(base) / max(ref, .01), .15, 2.6), jour = clamp(pow(ref / .28, .6), .3, 1.12);
+  return teinte * pow(r, contraste) * jour; }
+void main(){
+  vec2 q = vec2(uv.x, 1. - uv.y); vec3 base = lin(texture(img, q).rgb), c = base;
+  if (actif > .5) {
+    vec4 a = texture(A, q), b = texture(B, q); float ouvert = 1. - smoothstep(.25, .75, b.b);
+    // repère attaché à l'œil : les paillettes suivent la paupière
+    vec2 p = q * px; vec4 e = distance(p, oeil[0].xy) < distance(p, oeil[1].xy) ? oeil[0] : oeil[1];
+    float w = max(length(e.zw), 1.); vec2 ax = e.zw / w, rel = p - e.xy, loc = vec2(dot(rel, ax), dot(rel, vec2(-ax.y, ax.x))) / w;
+    vec2 cell = floor(loc * 95.); float g = h(cell), scint = smoothstep(.80, 1., g) * (.55 + .45 * sin(g * 90. + (ax.x + rel.y / w) * 14.));
+    float relief = clamp(L(base) / max(lumiere, .01), 0., 2.);
+    float mL = a.r * lid.a * ouvert, mC = a.g * creux.a * ouvert, mI = a.b * coin.a * ouvert;
+    vec3 t = pose(c, base, lid.rgb, lumiere, .75) + eLid * pail.x * (scint * .30 + pow(relief, 3.) * .085) * lumiere * 2.4; c = mix(c, t, mL * forceG);
+    t = pose(c, base, creux.rgb, lumiere, .8) + eCreux * pail.y * scint * .12 * lumiere * 2.; c = mix(c, t, mC * forceG);
+    t = pose(c, base, coin.rgb, lumiere, .7) + eCoin * pail.z * (scint * .35 + .10) * lumiere * 2.4; c = mix(c, t, mI * forceG);
+    vec2 d = vec2(max(1., w * .009)) / px; float tr = (b.r * 2. + texture(B, q + d * vec2(1, 0)).r + texture(B, q - d * vec2(1, 0)).r + texture(B, q + d * vec2(0, 1)).r + texture(B, q - d * vec2(0, 1)).r) / 6.;
+    float mT = smoothstep(.12, .95, tr) * liner.a * mix(1., ouvert, .5); t = pose(c, base, liner.rgb, lumiere, .55) + liner.rgb * pail.w * scint * 1.2; c = mix(c, t, mT);
+    float lv = smoothstep(.1, .9, b.g); vec3 lb = base; float r = L(base) / max(lumLevres, .01);
+    t = pose(c, lb, levres.rgb, lumLevres, gloss > .5 ? 1.15 : .85) + vec3(1.) * gloss * pow(clamp(r - 1.05, 0., 1.2), 1.6) * .55; c = mix(c, t, lv * levres.a);
+    c = mix(c, pose(c, base, contour.rgb, lumLevres, .7), smoothstep(.1, .9, texture(C, q).r) * contour.a);
+  }
+  o = vec4(srgb(c), 1.);
+}`),
+  };
+  ['img', 'A', 'B', 'C', 'f1', 'f2'].forEach(k => { P[k] = texture(); });
+  P.fb = gl.createFramebuffer();
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+}
+const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
+function envoyer(unite, tex, src) { gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); }
+
+/* ---------- Masques ---------- */
+const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+function trace(c, pts, lisse = true) {   // contour fermé et lissé
+  c.beginPath(); const n = pts.length;
+  if (!lisse) { pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); return; }
+  const m = (i, j) => mix(pts[i % n], pts[j % n], .5); c.moveTo(...m(0, 1));
+  for (let i = 1; i <= n; i++) c.quadraticCurveTo(...pts[i % n], ...m(i, i + 1)); c.closePath();
+}
+function masques(pt, W, H) {
+  const k = Math.min(1, 640 / W); mA.width = Math.round(W * k); mA.height = Math.round(H * k); mB.width = mC.width = W; mB.height = mC.height = H;
+  [ca, cb, cc].forEach(c => { c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = 'lighter'; }); ca.setTransform(k, 0, 0, k, 0, 0);
+  const yeux = YEUX.map(Y => {
+    const U = Y.haut.map(pt), C = Y.pli.map(pt), S = Y.sourcil.map(pt), D = Y.bas.map(pt), w = Math.hypot(U[0][0] - U[8][0], U[0][1] - U[8][1]);
+    const ext = [(U[0][0] - U[8][0]) / w, (U[0][1] - U[8][1]) / w];                                    // vers l'extérieur de l'œil
+    const haut = C.map((c, i) => mix(c, S[i], [.10, .20, .24, .22, .18, .14, .08, .03, 0][i]));
+    const aile = mix([U[0][0] + ext[0] * w * .16, U[0][1] + ext[1] * w * .16], S[0], .16);
+    ca.fillStyle = '#f00'; trace(ca, [...U, ...haut.slice(1).reverse(), aile]); ca.fill();
+    // creux : bande au-dessus du pli, plus forte vers l'extérieur
+    const b1 = C.map((c, i) => mix(c, U[i], .25)), b2 = C.map((c, i) => mix(c, S[i], [.30, .38, .40, .36, .30, .24, .14, .05, 0][i]));
+    const gr = ca.createLinearGradient(...U[0], ...U[8]); gr.addColorStop(0, 'rgb(0,255,0)'); gr.addColorStop(.55, 'rgb(0,165,0)'); gr.addColorStop(1, 'rgb(0,40,0)');
+    ca.fillStyle = gr; trace(ca, [aile, ...b1.slice(0, 8), ...b2.slice(1, 8).reverse()]); ca.fill();
+    ca.fillStyle = 'rgb(0,200,0)'; trace(ca, [U[0], U[1], U[2], C[2], C[1], aile]); ca.fill();         // coin externe
+    ca.fillStyle = '#00f'; const ci = mix(U[8], C[7], .35); ca.beginPath(); ca.ellipse(ci[0], ci[1], w * .17, w * .12, 0, 0, 7); ca.fill();
+    cb.fillStyle = '#00f'; trace(cb, [...U, ...D.slice(1, 8).reverse()]); cb.fill();                    // l'œil reste intact
+    // trait de liner : fin au coin interne, plus épais dehors, avec une petite virgule
+    const pointe = mix([U[0][0] + ext[0] * w * .17, U[0][1] + ext[1] * w * .17], S[0], .20), ep = [.052, .058, .055, .05, .044, .037, .029, .02, .008];
+    const dessus = U.map((u, i) => { const v = [C[i][0] - u[0], C[i][1] - u[1]], l = Math.hypot(...v) || 1; return [u[0] + v[0] / l * w * ep[i], u[1] + v[1] / l * w * ep[i]]; });
+    const base = U.map((u, i) => mix(u, dessus[i], .12)), passe = a => { for (let i = 0; i < a.length - 1; i++) cb.quadraticCurveTo(...a[i], ...mix(a[i], a[i + 1], .5)); cb.lineTo(...a[a.length - 1]); };
+    cb.fillStyle = '#f00'; cb.beginPath(); cb.moveTo(...U[8]); passe(base.slice(1, 8).reverse()); cb.quadraticCurveTo(...base[0], ...pointe); cb.quadraticCurveTo(...mix(dessus[0], dessus[1], .35), ...dessus[1]); passe([...dessus.slice(2, 8), U[8]]); cb.closePath(); cb.fill();
+    const m = mix(U[0], U[8], .5); return { c:m, ax:[U[8][0] - U[0][0], U[8][1] - U[0][1]], w, U, C };
+  });
+  const O = LEVRES.map(pt), I = BOUCHE.map(pt), wl = Math.hypot(O[0][0] - O[10][0], O[0][1] - O[10][1]);
+  cb.fillStyle = '#0f0'; trace(cb, O); cb.fill(); cb.globalCompositeOperation = 'source-over';
+  const bouche = Math.hypot(pt(13)[0] - pt(14)[0], pt(13)[1] - pt(14)[1]);
+  if (bouche > wl * .02) { cb.fillStyle = '#000'; trace(cb, I); cb.fill(); }                             // dents protégées
+  cc.strokeStyle = '#f00'; cc.lineWidth = wl * .035; cc.lineJoin = 'round'; trace(cc, O.map((p, i) => mix(p, I[i], .1))); cc.stroke();
+  return { yeux, O, I, wl };
+}
+function lumiere(points, W) {   // luminosité moyenne de la peau, lue sur une vignette
+  const k = petit.width / W; let s = 0, n = 0; const d = cp.getImageData(0, 0, petit.width, petit.height).data;
+  points.forEach(p => { const x = Math.round(p[0] * k), y = Math.round(p[1] * k); if (x < 0 || y < 0 || x >= petit.width || y >= petit.height) return; const i = (y * petit.width + x) * 4, f = v => (v / 255) ** 2.2; s += .2126 * f(d[i]) + .7152 * f(d[i + 1]) + .0722 * f(d[i + 2]); n++; });
+  return n ? s / n : .25;
+}
+const FINIS = { baume:[.42, .7], huile:[.45, 1], gloss:[.62, 1], satin:[.8, .35], mat:[.92, 0] };
+let dernier = null, lumY = .25, lumL = .2;
+function dessiner(lm) {
+  const W = image.width, H = image.height; if (vue.width !== W || vue.height !== H) { vue.width = W; vue.height = H; }
+  let M = null;
+  if (lm) {
+    const pt = i => [lm[i * 2], lm[i * 2 + 1]]; M = masques(pt, W, H);
+    petit.width = 200; petit.height = Math.round(200 * H / W); cp.drawImage(image, 0, 0, petit.width, petit.height);
+    const ly = lumiere(M.yeux.flatMap(y => [2, 3, 4, 5, 6].map(i => mix(y.U[i], y.C[i], .7))), W), ll = lumiere([0, 17, 37, 267, 84, 314].map((o, j) => mix(pt(o), pt([13, 14, 82, 312, 87, 317][j]), .5)), W);
+    lumY += (ly - lumY) * (dernier ? .2 : 1); lumL += (ll - lumL) * (dernier ? .2 : 1);
+  }
+  dernier = lm;
+  envoyer(0, P.img, image);
+  if (M) {
+    envoyer(1, P.B, mB); envoyer(2, P.C, mC); envoyer(3, P.A, mA);
+    gl.useProgram(P.flou.p); gl.uniform1i(P.flou.u.t, 3); const w = M.yeux[0].w * mA.width / W, pas = Math.max(.5, w * .0165);
+    [[P.f1, [pas / mA.width, 0], P.A], [P.f2, [0, pas / mA.height], P.f1]].forEach(([dst, d, src]) => {
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, dst); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, mA.width, mA.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, P.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dst, 0); gl.viewport(0, 0, mA.width, mA.height);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform2f(P.flou.u.d, ...d); gl.drawArrays(gl.TRIANGLES, 0, 3); });
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, P.f2);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); const { p, u } = P.fin; gl.useProgram(p);
+  gl.uniform1i(u.img, 0); gl.uniform1i(u.B, 1); gl.uniform1i(u.C, 2); gl.uniform1i(u.A, 3);
+  gl.uniform1f(u.actif, M && !etat.avant ? 1 : 0);
+  if (M) {
+    gl.uniform2f(u.px, W, H); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL);
+    const pail = [0, 0, 0, 0];
+    [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
+    const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
+    gl.uniform4f(u.pail, ...pail); gl.uniform4f(u.liner, ...lin(li ? li.hex : '#000000'), li ? .86 : 0);
+    const f = etat.levres ? FINIS[produit(etat.levres.id).fini] : [0, 0]; gl.uniform4f(u.levres, ...lin(le ? le.hex : '#000000'), le ? f[0] : 0); gl.uniform1f(u.gloss, f[1]); gl.uniform4f(u.contour, ...lin(co ? co.hex : '#000000'), co ? .75 : 0);
+    gl.uniform4fv(u.oeil, M.yeux.flatMap(y => [...y.c, ...y.ax]));
+  }
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ---------- Caméra, photo et détection ---------- */
+let fm = null, flux = null, video = null, tourne = false, attente = null, miroir = true;
+async function moteur() {
+  if (fm) return fm;
+  if (!gl) throw new Error('webgl'); if (!P) initGL();
+  dire('Préparation du miroir…');
+  fm = new window.FaceMesh({ locateFile:f => 'moteur/' + f });
+  fm.setOptions({ maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:.5, minTrackingConfidence:.5 });
+  fm.onResults(r => { if (attente) { const f = attente; attente = null; f(r.multiFaceLandmarks && r.multiFaceLandmarks[0]); } });
+  await fm.initialize(); return fm;
+}
+async function analyser() {
+  const res = new Promise(ok => { attente = ok; }); await fm.send({ image }); const l = await Promise.race([res, new Promise(ok => setTimeout(ok, 50))]); attente = null;
+  if (!l) return null; const a = new Float32Array(l.length * 2); l.forEach((p, i) => { a[i * 2] = p.x * image.width; a[i * 2 + 1] = p.y * image.height; }); return a;
+}
+function dire(t) { $('etat').textContent = t || ''; $('etat').hidden = !t; }
+function erreur(t) { $('msg').textContent = t; dire(''); $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
+async function camera() {
+  $('msg').textContent = ''; $('bCam').disabled = true;
+  try {
+    if (!navigator.mediaDevices) throw Object.assign(new Error(), { name:'SansCamera' });
+    flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false });
+    $('accueil').hidden = true; await moteur();
+    video = document.createElement('video'); video.playsInline = video.muted = true; video.srcObject = flux; await video.play();
+    miroir = true; tourne = true; lis.x = null; $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Couper la caméra'; versJeu('camera'); boucle();
+  } catch (e) {
+    couper(false);
+    erreur({ NotAllowedError:'L’accès à la caméra a été refusé. Autorisez-la dans la barre d’adresse, ou utilisez une photo.', NotFoundError:'Aucune caméra trouvée. Vous pouvez utiliser une photo.', NotReadableError:'La caméra est déjà utilisée par une autre application. Fermez-la puis réessayez.', SansCamera:'La caméra n’est disponible qu’en HTTPS ou sur localhost. Vous pouvez utiliser une photo.' }[e.name] || 'Le miroir n’a pas pu démarrer sur ce navigateur. Essayez avec Chrome, Edge ou Safari à jour.'); console.warn(e);
+  } finally { $('bCam').disabled = false; }
+}
+let sans = 0;
+async function boucle() {
+  if (!tourne) return;
+  if (video.readyState >= 2 && !document.hidden) {
+    const W = video.videoWidth, H = video.videoHeight; if (image.width !== W || image.height !== H) { image.width = W; image.height = H; }
+    cx.setTransform(-1, 0, 0, 1, W, 0); cx.drawImage(video, 0, 0); cx.setTransform(1, 0, 0, 1, 0, 0);
+    try { let l = await analyser(); if (!tourne) return; if (l) { sans = 0; l = lisser(l, performance.now(), Math.hypot(l[66] - l[526], l[67] - l[527])); } else sans++; dessiner(l); dire(sans > 12 ? 'Placez votre visage face à la caméra' : ''); }
+    catch (e) { console.error(e); couper(false); erreur('Le miroir s’est arrêté. Rechargez la page pour réessayer.'); return; }
+  }
+  if (video.requestVideoFrameCallback && !document.hidden) video.requestVideoFrameCallback(() => boucle()); else setTimeout(boucle, 60);
+}
+function couper(accueil = true) {
+  tourne = false; if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; video = null; dire('');
+  if (accueil) { $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
+}
+async function photo(f) {
+  if (!f) return; couper(false); $('msg').textContent = '';
+  try {
+    const b = await createImageBitmap(f, { imageOrientation:'from-image' }), k = Math.min(1, 1400 / Math.max(b.width, b.height));
+    image.width = Math.round(b.width * k); image.height = Math.round(b.height * k); cx.drawImage(b, 0, 0, image.width, image.height);
+    $('accueil').hidden = true; await moteur(); let l = null; for (let i = 0; i < 4 && !l; i++) l = await analyser(); for (let i = 0; i < 2 && l; i++) l = await analyser() || l;
+    if (!l) { erreur('Aucun visage trouvé sur cette photo. Essayez une photo de face, bien éclairée.'); return; }
+    miroir = false; dernier = null; dessiner(l); dire(''); $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Changer d’image'; versJeu('photo');
+  } catch (e) { console.warn(e); erreur('Cette image n’a pas pu être lue. Essayez un fichier JPG ou PNG.'); }
+}
+const rafraichir = () => { if (!tourne && dernier) dessiner(dernier); };
+
+/* ---------- Interface ---------- */
+const produit = id => CAT.find(p => p.id === id), teinte = s => produit(s.id).teintes[s.t];
+const pastille = (t, on, attr) => `<button class="${t.paillete ? 'pail' : ''}" style="--c:${t.hex}" aria-pressed="${on}" aria-label="${esc(t.nom)}" title="${esc(t.nom)}" ${attr}></button>`;
+const ONGLETS = { fards:'Fards', liner:'Liners', levres:'Lèvres', gamme:'La gamme' };
+function vuesFards() {
+  const actif = LOOKS.findIndex(l => Object.keys(ZONES).every(z => l.z[z] === etat.zones[z]));
+  return `<h2>Trio Yeux 3 Wishes</h2><p class="sous">Les trois fards du coffret, à combiner. ${euro(TRIO.prix)}</p>
+    <div class="looks">${LOOKS.map((l, i) => `<button data-look="${i}" aria-pressed="${i === actif}"><span class="mini">${['lid', 'creux', 'coin'].map(z => `<i style="background:${TRIO.teintes[l.z[z]].hex}"></i>`).join('')}</span>${l.nom}</button>`).join('')}</div>
+    ${Object.entries(ZONES).map(([z, n]) => `<h3>${n}</h3><div class="nuancier">${TRIO.teintes.map((t, i) => pastille(t, etat.zones[z] === i, `data-zone="${z}" data-t="${i}"`)).join('')}<button class="rien" data-zone="${z}" data-t="" aria-pressed="${etat.zones[z] === null}" aria-label="Aucun fard">–</button></div><p class="teinte">${etat.zones[z] === null ? 'Aucun fard' : esc(TRIO.teintes[etat.zones[z]].nom)}</p>`).join('')}
+    <label class="reglage">Intensité<input type="range" id="int" min=".2" max="1" step=".05" value="${etat.intensite}"></label>
+    <div class="fiche"><div class="btns">${embarque ? '<button class="plein" data-panier>Ajouter au panier</button>' : ''}<button data-fiche="${TRIO.id}">Voir la fiche</button></div></div>`;
+}
+function vuesNuanciers(zone) {
+  return CAT.filter(p => p.zone === zone).map(p => { const cle = p.fini === 'contour' ? 'contour' : zone, s = etat[cle];
+    return `<div class="ligne"><div class="tete"><div><b>${esc(p.nom)}</b><span class="sous">${esc(p.type)} · ${euro(p.prix)}</span></div><button data-fiche="${p.id}">Fiche</button></div><div class="nuancier">${p.teintes.map((t, i) => pastille(t, !!s && s.id === p.id && s.t === i, `data-pose="${cle}" data-id="${p.id}" data-t="${i}"`)).join('')}</div><p class="teinte">${s && s.id === p.id ? esc(teinte(s).nom) : ''}</p></div>`; }).join('');
+}
+const vignette = p => p.local ? `<img class="vig" src="${p.local[0]}" alt="">` : `<span class="vig pal" aria-hidden="true">${(p.teintes.length ? p.teintes.slice(0, 6) : [{ hex:'#ead9d3' }]).map(t => `<i style="background:${t.hex}"></i>`).join('')}</span>`;
+function vueGamme() {
+  if (etat.fiche) return vueFiche(produit(etat.fiche));
+  return `<h2>La gamme Jozz Beauty</h2><p class="sous">${CAT.length} produits, ${CAT.reduce((n, p) => n + p.teintes.length, 0)} teintes</p>` + CAT.map(p => `<button class="carte" data-fiche="${p.id}">${vignette(p)}<span><b>${esc(p.nom)}</b><span class="sous">${esc(p.type)} · ${euro(p.prix)}</span></span></button>`).join('');
+}
+function vueFiche(p) {
+  return `<div class="fiche"><button class="retour" data-retour>← Toute la gamme</button>${p.local ? `<div class="gal">${p.local.map(s => `<img src="${s}" alt="${esc(p.nom)}">`).join('')}</div>` : ''}<h2>${esc(p.nom)}</h2><p class="sous">${esc(p.type)}</p><p class="prix">${euro(p.prix)}</p><p>${esc(p.desc)}</p>
+    <div class="btns">${p.zone ? `<button class="plein" data-essai="${p.zone}">Essayer les teintes</button>` : ''}<a class="btn" href="${p.url}?utm_source=ville-novi&utm_medium=essayage" target="_blank" rel="noopener">Voir sur le site</a></div>
+    ${p.teintes.length ? `<h3>${p.teintes.length} teintes</h3><ul>${p.teintes.map(t => `<li><i style="background:${t.hex}"></i>${esc(t.nom)}</li>`).join('')}</ul><br>` : ''}
+    ${p.long ? `<details><summary>Description complète</summary><p>${esc(p.long)}</p></details>` : ''}
+    ${p.composition.map(c => `<details><summary>Composition${p.composition.length > 1 ? ' · ' + esc(c.teintes.join(', ')) : ''}</summary><p>${esc(c.inci)}</p></details>`).join('')}</div>`;
+}
+function afficher(haut) {
+  $('onglets').innerHTML = Object.entries(ONGLETS).map(([k, n]) => `<button role="tab" data-onglet="${k}" aria-selected="${k === etat.onglet}">${n}</button>`).join('');
+  const y = $('contenu').scrollTop; $('contenu').innerHTML = { fards:vuesFards, liner:() => vuesNuanciers('liner'), levres:() => vuesNuanciers('levres'), gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
+  const n = (Object.values(etat.zones).some(z => z !== null) ? 1 : 0) + ['liner', 'levres', 'contour'].filter(k => etat[k]).length;
+  $('look').innerHTML = `<span>${n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n ? '<button data-vider>Tout retirer</button>' : ''}`;
+  rafraichir();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let haut = false;
+  if (d.onglet) { etat.onglet = d.onglet; etat.fiche = null; haut = true; }
+  else if (d.look) poserLook(LOOKS[+d.look]);
+  else if (d.zone) etat.zones[d.zone] = d.t === '' ? null : +d.t;
+  else if (d.pose) { const s = etat[d.pose]; etat[d.pose] = s && s.id === d.id && s.t === +d.t ? null : { id:d.id, t:+d.t }; }
+  else if (d.fiche) { etat.onglet = 'gamme'; etat.fiche = d.fiche; haut = true; }
+  else if ('retour' in d) { etat.fiche = null; haut = true; }
+  else if (d.essai) { etat.onglet = d.essai; haut = true; }
+  else if ('vider' in d) { etat.zones = { lid:null, creux:null, coin:null }; etat.liner = etat.levres = etat.contour = null; }
+  else if ('panier' in d) { versJeu('panier'); b.textContent = 'Ajouté au panier'; return; }
+  else return;
+  afficher(haut);
+});
+document.addEventListener('input', e => { if (e.target.id === 'int') { etat.intensite = +e.target.value; rafraichir(); } });
+const avant = v => { etat.avant = v; $('bAvant').classList.toggle('plein', v); rafraichir(); };
+$('bAvant').addEventListener('pointerdown', () => avant(true)); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => $('bAvant').addEventListener(n, () => etat.avant && avant(false)));
+$('bAvant').addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) avant(true); }); $('bAvant').addEventListener('keyup', () => avant(false));
+$('bCam').addEventListener('click', camera); $('bPhoto').addEventListener('click', () => $('fichier').click()); $('fichier').addEventListener('change', e => { photo(e.target.files[0]); e.target.value = ''; });
+$('bStop').addEventListener('click', () => couper());
+$('bShot').addEventListener('click', () => vue.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'essayage-jozz.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .92));
+$('fermer').hidden = !embarque; $('fermer').addEventListener('click', () => { couper(); versJeu('fermer'); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && embarque) { couper(); versJeu('fermer'); } });
+addEventListener('message', e => { if (e.origin === location.origin && e.data === 'couper') couper(); });
+addEventListener('pagehide', () => couper(false));
+afficher(true); versJeu('pret');
+if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner };   // tests automatiques

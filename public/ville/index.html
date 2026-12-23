@@ -435,6 +435,9 @@
   .gmBtn.out { margin-top:14px; font-size:15px; color:rgba(255,255,255,.6); }
   .gmBtn.out small { display:block; font-size:11.5px; font-weight:500; color:rgba(255,255,255,.4); margin-top:2px; }
 
+  /* =================== v2.3 : miroir d'essayage =================== */
+  #mirror { position:fixed; inset:0; z-index:200; background:#1c1214; }
+  #mirror iframe { width:100%; height:100%; border:0; display:block; }
   /* =================== v2.0 : panier, caisse et ticket =================== */
   #bag { position:fixed; right:14px; top:212px; z-index:6; display:flex; align-items:center; gap:8px; padding:7px 14px 7px 11px; border-radius:999px; cursor:pointer;
     background:var(--hud-bg); color:var(--hud-ink); border:1px solid var(--hud-line); box-shadow:var(--hud-shadow); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font:600 13px var(--ui); }
@@ -528,7 +531,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.2 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.3 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -544,7 +547,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.2</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.3</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -605,7 +608,8 @@
           <li><b>v1.9 · Finitions</b><span>Vitrines aux couleurs des marques (stores rayés et bandeaux lettrés), police du portfolio sur l’écran d’accueil, notifications, chat et pastille de connexion au même style, bouton « Retour au portfolio » dans le menu.</span></li>
           <li><b>v2.0 · Le parcours d’achat</b><span>Panier dans toute la ville, passage en caisse au comptoir de chaque boutique, mode de remise, paiement simulé et ticket de caisse à télécharger. Démonstration : rien n’est débité.</span></li>
           <li><b>v2.1 · Plus vrai que nature</b><span>Produits à leurs vraies dimensions (flacons calés sur leur contenance, verre épais, jus visible, bagues et bouchons), rayons garnis avec étiquettes prix, testeurs et mouillettes au bar à parfums. Personnages mieux proportionnés qui clignent des yeux et parlent, et dans chaque boutique une conseillère qui sert une cliente : elle va chercher le produit, le fait sentir ou tester, puis le lui tend.</span></li>
-          <li class="now"><b>v2.2 · Fidèles aux photos</b><span>Les douze produits refaits d’après les photos officielles : flacons de parfum ronds, étiquettes enroulées autour du verre, jus transparents, capots et pipettes aux bonnes formes. Les coffrets Jozz Beauty s’ouvrent sur leur vrai contenu.</span></li>
+          <li><b>v2.2 · Fidèles aux photos</b><span>Les douze produits refaits d’après les photos officielles : flacons de parfum ronds, étiquettes enroulées autour du verre, jus transparents, capots et pipettes aux bonnes formes. Les coffrets Jozz Beauty s’ouvrent sur leur vrai contenu.</span></li>
+          <li class="now"><b>v2.3 · Le miroir</b><span>Chez Jozz Beauty, un miroir pour essayer les fards du coffret 3 Wishes, les liners et les rouges à lèvres avec sa caméra ou une photo. Tout se calcule dans le navigateur, aucune image n’est envoyée. Avec les fiches de la gamme permanente.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -640,7 +644,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.2</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.3</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -653,7 +657,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.2</div>
+<div id="badge" class="hidden">Prototype v2.3</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -2246,7 +2250,7 @@ function interiorDetails(s, brand) {
   const pose = (p, x, z, ry, sit) => { p.root.position.set(x, sit ? 0 : .1, z); p.root.rotation.y = ry; if (sit) { sitPose(p, sit); } s.add(p.root); bake(p.root); };
   const b = randomPerson(i * 3 + 2);
   if (brand.id === 'physiomins') { pose(b, -3.15, 2.6, -Math.PI / 2, .57); }
-  else if (brand.id === 'jozz') { pose(b, -5.85, 2.6, -Math.PI / 2, .55); }
+  else if (brand.id === 'jozz') { pose(b, -3.4, 4.2, -Math.PI * .75, .5); }   // assise sur le pouf : la place devant le miroir reste libre
   else if (brand.id === 'senteurs') { b.arms[0].rotation.x = -.8; pose(b, -4.2, 3.75, Math.PI); solid(s, -4.2, 3.75, .5, .5); }
   else { b.arms[1].rotation.x = -.7; pose(b, -4.3, 3.6, Math.PI); solid(s, -4.3, 3.6, .5, .5); }
   // un client qui se promène dans la boutique
@@ -2332,6 +2336,10 @@ function decorShop(s, brand) {
       const bulb = mat('#fff6e6', { emissive:'#ffe2b8', emissiveIntensity:2.2 });
       for (let i = 0; i < 6; i++) { const x = -.6 + i * .24; mesh(geo('sph', .035, 10, 8), bulb, x, 1.99, -.22, v); }
       for (let i = 0; i < 4; i++) { const y = 1.12 + i * .26; mesh(geo('sph', .035, 10, 8), bulb, -.66, y, -.22, v); mesh(geo('sph', .035, 10, 8), bulb, .66, y, -.22, v); }
+      // zone cliquable du miroir : ouvre l'essayage
+      const mz = new THREE.Group(); mz.position.set(0, 1.5, -.2); v.add(mz); mesh(geo('box', 1.32, 1.02, .08), solidM, 0, 0, 0, mz);
+      mz.userData = { kind:'mirror', brand }; interactables.push(mz);
+      const plq = mesh(geo('plane', .62, .13), new THREE.MeshStandardMaterial({ map:textTexture('Essayez les teintes', { w:744, h:156, bg:brand.primary, fg:'#ffffff', font:'600 74px Georgia, serif' }), roughness:.5 }), 0, 2.16, -.21, v);
       const stool = mesh(geo('cyl', .22, .2, .45, 20), mat(brand.primary, { roughness:.6 }), 0, .225, .55, v); stool.castShadow = true; colliders.push(stool);
       blob(s, -6.2, 2.6, 1.4, 2.2, 0, .35, .107);
       add(geo('cyl', .38, .4, .42, 24), mat('#f2c9d6', { roughness:.8 }), -3.4, .21, 4.2, true);
@@ -3635,9 +3643,9 @@ function setTarget(t) {
   if (t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = true;
     $('crosshair').classList.add('active');
-    const u = t.userData, label = u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
+    const u = t.userData, label = u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
     $('prompt').textContent = isTouch ? label : `${label}  ·  Clic / E`;
-    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
+    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
   } else {
     hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden'); $('tAct').classList.remove('ready'); $('tActLbl').textContent = '';
   }
@@ -3646,6 +3654,7 @@ function interact(t = target) {
   if (!t || inspecting || picking) return;
   const u = t.userData;
   if (u.kind === 'seat') sitDown(t);
+  else if (u.kind === 'mirror') openMirror();
   else if (u.kind === 'info') openInfo(u.brand);
   else if (u.kind === 'trend') openTrends();
   else if (u.kind === 'remote') return;
@@ -4316,6 +4325,7 @@ function openInspect(t) {
   ins.obj = pivot; ins.scene.add(pivot);
   setupInspectExtras(g, pivot, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
+  renderActions();   // le bouton « Essayer sur moi » dépend du produit
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
   (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
   pickSound();
@@ -4630,7 +4640,33 @@ function renderActions() {
     b2.title = ins.isOpen ? '' : 'Ouvrez d’abord le produit';
     b2.addEventListener('click', doAction); box.append(b2);
   }
+  if (ins.product && ins.product.type === 'cubebox') {   // les fards du trio s'essaient sur soi
+    const b3 = document.createElement('button'); b3.className = 'abtn primary'; b3.textContent = 'Essayer sur moi'; b3.addEventListener('click', openMirror); box.append(b3);
+  }
 }
+/* ---------- v2.3 : miroir d'essayage Jozz Beauty ----------
+   Page isolée (/essayage) dans une iframe : ses règles de sécurité sont à part et la caméra n'est demandée que là. */
+let mirror = null;
+function openMirror() {
+  if (mirror) return;
+  mirror = document.createElement('div'); mirror.id = 'mirror';
+  mirror.innerHTML = '<iframe src="/essayage/index.html" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>'; document.body.append(mirror);
+  if (locked) { suppressPause = true; document.exitPointerLock(); }
+  keys.clear(); setTarget(null); $('resumeHint').classList.add('hidden'); track('panel', 'Jozz Beauty', 'essayage');
+}
+function closeMirror() {
+  if (!mirror) return; mirror.remove(); mirror = null; closedAt = performance.now(); clock.getDelta();
+  if (!inspecting && !dragMode && !isTouch) showResume();
+}
+addEventListener('message', e => {
+  if (!mirror || e.origin !== location.origin || e.source !== mirror.firstChild.contentWindow || !e.data) return;
+  const m = e.data.essayage;
+  if (m === 'fermer') closeMirror();
+  else if (m === 'pret') mirror.firstChild.focus();
+  else if (m === 'camera' || m === 'photo') track('panel', 'Jozz Beauty', m === 'camera' ? 'essai caméra' : 'essai photo');
+  else if (m === 'panier') { const b = BRANDS.find(b => b.id === 'jozz'); addToCart(b.products.find(p => p.type === 'cubebox'), b); }
+});
+addEventListener('keydown', e => { if (mirror) { e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); closeMirror(); } } }, true);
 function countUse(k) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
 
 function toggleOpen() {
@@ -5175,6 +5211,7 @@ addEventListener('resize', () => {
 const clock = new THREE.Clock();
 let mapT = 0;
 function frame() {
+  if (mirror) { clock.getDelta(); requestAnimationFrame(frame); return; }   // la ville se met en pause : toute la puissance va au miroir
   const dt = Math.min(clock.getDelta(), .05);
   if (inspecting) {
     if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy += (.35 - ins.vy) * Math.min(1, dt * 2); }
@@ -5211,7 +5248,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

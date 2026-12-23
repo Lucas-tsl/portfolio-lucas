@@ -1,0 +1,790 @@
+{
+ "source": "Matrice Jozz, gamme permanente (décembre 2026)",
+ "produits": [
+  {
+   "id": "trio-3-wishes",
+   "nom": "Cracker 3 Wishes Trio Yeux",
+   "type": "Fards à paupières",
+   "famille": "Coffret de Noël",
+   "prix": 11.95,
+   "zone": "fards",
+   "fini": "poudre",
+   "desc": "Trois fards compacts à combiner : un champagne lumineux, un bronze pailleté et un brun mat, dans une boîte cadeau rouge à suspendre au sapin.",
+   "long": "",
+   "url": "https://jozzbeauty.com/produit/cracker-3-wishes-trio-yeux/",
+   "local": [
+    "/ville/img/trio-1.webp",
+    "/ville/img/trio-2.webp",
+    "/ville/img/trio-3.webp"
+   ],
+   "photos": [],
+   "teintes": [
+    {
+     "nom": "Champagne lumineux",
+     "hex": "#c4a08d",
+     "eclat": "#fef0df",
+     "paillete": true
+    },
+    {
+     "nom": "Bronze pailleté",
+     "hex": "#a2655e",
+     "eclat": "#f5c4bb",
+     "paillete": true
+    },
+    {
+     "nom": "Brun mat",
+     "hex": "#86534e"
+    }
+   ],
+   "composition": []
+  },
+  {
+   "id": "silky-shine",
+   "nom": "Silky Shine",
+   "type": "Baume à Lèvres",
+   "famille": "Les lèvres",
+   "prix": 12.95,
+   "zone": "levres",
+   "fini": "baume",
+   "desc": "Infusées en huiles précieuses de jojoba, de macadamia et de rose, ces baumes apportent une hydratation immédiate. Chaque application est une véritable caresse, procurant une sensation de confort et de soin, pour des lèvres naturellement sublimées. La texture enrobante, douce et cocooning des nouveaux Silky Shine glisse sur vos lèvres, les habillant d’un voile de couleur subtile tout en les nourrissant.",
+   "long": "Offrez à vos lèvres une hydratation et une brillance incomparables avec les baumes à lèvres Silky Shine. Enrichis en huiles précieuses de jojoba, de macadamia et de rose, ces baumes allient soin et maquillage pour des lèvres nourries, souples et éclatantes. Leur formule innovante procure une hydratation immédiate, tout en enveloppant vos lèvres d’une texture douce et cocooning qui les protège tout au long de la journée.\n\nLes Silky Shine se déclinent en six teintes délicates et sublimes, idéales pour sublimer vos lèvres avec un voile de couleur subtile. Que vous préfériez un ton nude naturel, un rose délicat ou une teinte plus audacieuse, il y a une nuance parfaite pour chaque occasion et chaque humeur. Grâce à leur texture enrobante, ces baumes glissent sans effort et offrent un confort longue durée, sans effet collant, pour une finition ultra-brillante et pleine de légèreté.\n\nLes huiles nourrissantes qu’ils contiennent agissent comme un véritable soin pour vos lèvres, les maintenant hydratées et douces, même pendant les journées les plus chargées. Idéals pour un look quotidien lumineux et naturel, les Silky Shine apportent une touche de sophistication et de brillance à votre maquillage, tout en prenant soin de vos lèvres.\n\nPratiques et élégants, ces baumes sont également parfaits pour des retouches rapides en déplacement. Glissez-les facilement dans votre sac à main et redonnez immédiatement éclat et confort à vos lèvres où que vous soyez.\n\nAdoptez les Silky Shine pour des lèvres nourries, sublimées et irrésistiblement brillantes, tout en profitant de leur soin intensif.",
+   "url": "https://jozzbeauty.com/produit/silky-shine/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/14-2.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/3663395208139-visuel_2.jpg"
+   ],
+   "teintes": [
+    {
+     "nom": "Espresso In Milano",
+     "hex": "#7f4842"
+    },
+    {
+     "nom": "Amore Mio",
+     "hex": "#f0dbd8"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "Espresso In Milano"
+     ],
+     "inci": "ETHYLHEXYL PALMITATE, HYDROGENATED POLYDECENE, HYDROGENATED STYRENE/ISOPRENE COPOLYMER, OCTYLDODECANOL, CERESIN, MICROCRYSTALLINE WAX, DIISOSTEARYL MALATE, ROSE FLOWER OIL, SIMMONDSIA CHINENSIS (JOJOBA)SEED OIL, TOCOPHERYL ACETATE, MACADAMIA TERNIFOLIA SEED OIL, PHENOXYETHANOL, PARFUM (vanillin). MAY CONTAIN [+/-]: CI 77891 (TITANIUM DIOXIDE), CI 45410 (RED 28 LAKE), CI 77491 (RED IRON OXIDE),CI 77492 (YELLOW IRON OXIDE),CI 15850 (RED 7 LAKE),CI 77499 (BLACK IRON OXIDE),CI 15850 (RED 6 LAKE)."
+    },
+    {
+     "teintes": [
+      "Amore Mio"
+     ],
+     "inci": "ETHYLHEXYL PALMITATE, HYDROGENATED POLYDECENE, HYDROGENATED STYRENE/ISOPRENE COPOLYMER, OCTYLDODECANOL,CALCIUM ALUMINUM BOROSILICATE,CI 77891,SILICA,CI 77861, CERESIN, MICROCRYSTALLINE WAX, DIISOSTEARYL MALATE, ROSE FLOWER OIL, SIMMONDSIA CHINENSIS (JOJOBA)SEED OIL, TOCOPHERYL ACETATE, MACADAMIA TERNIFOLIA SEED OIL, PHENOXYETHANOL, PARFUM (vanillin)."
+    }
+   ]
+  },
+  {
+   "id": "mirror-kiss",
+   "nom": "Mirror Kiss",
+   "type": "Huile à Lèvres",
+   "famille": "Les lèvres",
+   "prix": 13.95,
+   "zone": "levres",
+   "fini": "huile",
+   "desc": "Les huiles lèvres Mirror Kiss possèdent une formule nourrissante enrichie en vitamine E et légèrement teintée. Avec leur embout applicateur mousse confortable, elles offrent une brillance miroir, lissent les lèvres et les sublime d’une légère touche colorée.",
+   "long": "Fondez pour Mirror Kiss, notre huile à lèvres innovante, conçue pour sublimer vos lèvres tout en les nourrissant. Cette huile légère offre une brillance miroir éclatante et une touche de couleur subtile, alliant ainsi soin et maquillage en un seul geste.\n\nEnrichie en vitamine E, Mirror Kiss nourrit et hydrate vos lèvres en profondeur. Ces ingrédients nourrissants contribuent à maintenir l’hydratation de vos lèvres, les laissant douces et repulpées tout au long de la journée.\n\nGrâce à son embout applicateur mousse confortable, les Mirror Kiss offrent une application précise et agréable. leur texture non collante glisse aisément sur les lèvres, leur apportant une brillance intense et une légère teinte. Disponible en 10 teintes, chaque nuance sublime les lèvres d’une couleur délicate, idéale pour un look naturel ou sophistiqué selon vos envies.\n\nConseils d’utilisation pour des lèvres sublimées :\n\n• Application quotidienne : Pour des lèvres brillantes et hydratées, appliquez Mirror Kiss directement sur vos lèvres à tout moment de la journée.\n• Pour des lèvres définies : Redéfinissez votre contour de lèvres avec nos Silky Lip Liners, estompez au doigt vers l’intérieur puis appliquez Mirror Kiss pour une finition parfaite.\n• En duo avec un rouge à lèvres : Pour un effet glossy personnalisé, appliquez Mirror Kiss par-dessus votre rouge à lèvres habituel.\n• Soin de nuit : Utilisez Mirror Kiss avant de vous coucher pour nourrir vos lèvres pendant la nuit, les réveillant douces et hydratées.\n\nIntégrez Mirror Kiss dans votre routine beauté pour des lèvres irrésistibles, alliant soin et éclat en toute simplicité.",
+   "url": "https://jozzbeauty.com/produit/huile-levres-miroir-kiss/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/JOZZ_MIRROR_KISS-min.png"
+   ],
+   "teintes": [
+    {
+     "nom": "N°7 FELICITA",
+     "hex": "#fb2d55"
+    },
+    {
+     "nom": "N°8 CHERRY ICON",
+     "hex": "#9e2335"
+    },
+    {
+     "nom": "N°9 BROWNIE KISS",
+     "hex": "#b73838"
+    },
+    {
+     "nom": "N°10 IT GIRL",
+     "hex": "#e14d49"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°7 FELICITA"
+     ],
+     "inci": "Hydrogenated Polydecene, Caprylic/Capric Triglyceride, Isohexadecane, Hydrogenated Styrene/Isoprene Copolymer, CI 77891, CI 15850, Phenoxyethanol, Tocopheryl Acetate, Simmondsia chinensis seed oil, Rosin, Ethylhexylglycerin, Aqua, Sodium Chloride, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate."
+    },
+    {
+     "teintes": [
+      "N°8 CHERRY ICON"
+     ],
+     "inci": "Hydrogenated Polyisobutene, Polyisobutene, Cetyl Ethylhexanoate, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Tridecyl Trimellitate, Hydrogenated Styrene/Isoprene Copolymer, Silica Dimethyl Silylate, Phenoxyethanol, CI 15850, Barium Sulfate, Colophonium, CI 77891, Parfum, Aluminum Hydroxide, Ethylhexylglycerin, CI 42090, Benzyl Salicylate, Benzyl Alcohol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Hexyl Cinnamal, Hydroxycitronellal."
+    },
+    {
+     "teintes": [
+      "N°9 BROWNIE KISS"
+     ],
+     "inci": "Hydrogenated Polyisobutene, Polyisobutene, Cetyl Ethylhexanoate, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Tridecyl Trimellitate, Hydrogenated Styrene/Isoprene Copolymer, Silica Dimethyl Silylate, CI 77491, CI 77891, CI 15850, Phenoxyethanol, Rosin, Parfum, Ethylhexylglycerin, Aqua, Sodium Chloride, Benzyl Salicylate, Benzyl Alcohol, CI 77499, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Hexyl Cinnamal, Hydroxycitronellal."
+    },
+    {
+     "teintes": [
+      "N°10 IT GIRL"
+     ],
+     "inci": "Hydrogenated Polyisobutene, Polyisobutene, Cetyl Ethylhexanoate, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Tridecyl Trimellitate, Hydrogenated Styrene/Isoprene Copolymer, Silica Dimethyl Silylate, CI 15850, Phenoxyethanol, Aluminum Hydroxide, Parfum, CI 77491, Aqua, CI 45410, CI 77891, Ethylhexylglycerin, Sodium Chloride, Sodium Sulfate, Benzyl Salicylate, Benzyl Alcohol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, CI 77499, Hexyl Cinnamal, Hydroxycitronellal."
+    }
+   ]
+  },
+  {
+   "id": "loving-shine",
+   "nom": "Loving Shine",
+   "type": "Gloss",
+   "famille": "Les lèvres",
+   "prix": 14.95,
+   "zone": "levres",
+   "fini": "gloss",
+   "desc": "Composés à 85% d'ingrédients naturels, les gloss Loving Shine offrent une brillance inégalée et un effet \"lèvres repulpées\" immédiat, tout en garantissant une finition non collante . Leur formule hydratante lisse durablement vos lèvres pour un confort optimal. Disponibles en 10 teintes irrésistibles !",
+   "long": "Laissez-vous séduire par nos gloss Loving Shine, conçus pour offrir à vos lèvres une brillance éclatante tout en les nourrissant en profondeur. Légers et non collanst ils glissent aisément, apportant une touche de couleur subtile et une finition brillante qui sublime instantanément votre sourire.\n\nCaractéristiques principales :\n• Hydratation durable : Enrichi en ingrédients nourrissants tels que l’huile de ricin et le beurre de karité, ce gloss hydrate vos lèvres tout au long de la journée, les laissant douces, lisses et repulpées.\n• Brillance intense : Offrant une finition miroir, il illumine vos lèvres et apporte une brillance éclatante, idéale pour rehausser n’importe quel look, du plus naturel au plus sophistiqué.\n• Application confortable : Grâce à son embout applicateur ergonomique, le gloss se pose avec précision et sans bavure, pour un résultat homogène et agréable.\n• Variété de teintes : Disponible en 10 teintes différents, du nude discret au rouge vibrant, il s’adapte à toutes les occasions et toutes les préférences, vous permettant de varier les styles selon votre humeur ou l’événement.\n\nConseils d’utilisation :\n• Application quotidienne : Pour des lèvres brillantes et hydratées, appliquez le gloss Loving Shine directement sur vos lèvres à tout moment de la journée, pour un éclat instantané.\n• Pour des lèvres définies : Redéfinissez le contour de vos lèvres avec nos Silky Lip Liners, estompez légèrement vers l’intérieur puis appliquez Mirror Kiss pour une finition parfaite et un look structuré.\n• En duo avec un rouge à lèvres : Pour un effet glossy personnalisé, appliquez le gloss Loving Shine par-dessus votre rouge à lèvres habituel et obtenez une brillance sublime et une intensité de couleur unique.\n\nIntégrez nos gloss Loving Shine dans votre routine beauté pour des lèvres irrésistibles en toute simplicité !",
+   "url": "https://jozzbeauty.com/produit/gloss-levres-hydratant/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/JOZZ_LOVING_SHINE_GLOSS_01-min.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/LIPGLOSS-LOVING-SHINE.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°00 SWEET MUSE",
+     "hex": "#e7b3a5"
+    },
+    {
+     "nom": "N°7 TRUE ROMANCE",
+     "hex": "#f3454b"
+    },
+    {
+     "nom": "N°8 CARAMEL KISS",
+     "hex": "#d48178"
+    },
+    {
+     "nom": "N°9 CAPUCCINO DATE",
+     "hex": "#d77767"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°00 SWEET MUSE",
+      "N°7 TRUE ROMANCE",
+      "N°8 CARAMEL KISS",
+      "N°9 CAPUCCINO DATE"
+     ],
+     "inci": "RICINUS COMMUNIS (CASTOR) SEED OIL * SILICA DIMETHYL SILYLATE * COPERNICIA CERIFERA CERA [COPERNICA CERIFERA (CARNAUBA) WAX] * DIMER DILINOLEYL DIMER DILINOLEATE * BUTYROSPERMUM PARKII (SHEA) BUTTER * HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL * CANNABIS SATIVA SEED OIL * CAPRYLIC/CAPRIC TRIGLYCERIDE * BETA-SITOSTEROL * SQUALENE * TOCOPHEROL * MICA * SILICA * SYNTHETIC FLUORPHLOGOPITE * CALCIUM SODIUM BOROSILICATE * CALCIUM ALUMINUM BOROSILICATE * TROPOLONE * 1,2-HEXANEDIOL * CAPRYLYL GLYCOL * TIN OXIDE * AROMA (FLAVOR) * ANETHOLE * VANILLIN (+/-) MAY CONTAIN: CI 77891 (TITANIUM DIOXIDE) * CI 77491 (IRON OXIDES) * CI 77492 (IRON OXIDES) * CI 77499 (IRON OXIDES) * CI 77742 (MANGANESE VIOLET) * CI 42090 (BLUE 1 LAKE) * CI 19140 (YELLOW 5 LAKE) * CI 15850 (RED 7 LAKE) * CI 15850 (RED 6) * CI 73360 (RED 30)"
+    }
+   ]
+  },
+  {
+   "id": "satin-silk",
+   "nom": "Satin Silk Lipwear",
+   "type": "Rouge à Lèvres",
+   "famille": "Les lèvres",
+   "prix": 15.95,
+   "zone": "levres",
+   "fini": "satin",
+   "desc": "Succombez aux 10 teintes satinées des nouveaux Satin Silk Lipwear, rouges à lèvres confortables tout en légèreté pour de jolies lèvres ultra-lisses irrésistibles ! Leur formule soin enrichie en agents nourrissants permet d’obtenir des lèvres hydratées, douces, et une intensité couleur modulable.",
+   "long": "Succombez au Satin Silk Lipwear, le rouge à lèvres satiné qui allie soin et couleur pour des lèvres sublimées en toute légèreté. Disponible en dix teintes irrésistibles, ce rouge à lèvres offre une expérience sensorielle unique, enveloppant vos lèvres d’une couleur modulable et d’un fini soyeux. \n\nLe Satin Silk Lipwear est enrichi en agents nourrissants, assurant une hydratation optimale et un confort durable. Sa texture légère et crémeuse glisse facilement sur les lèvres, les laissant douces, lisses et repulpées. Fini les sensations de sécheresse, vos lèvres restent souples et éclatantes tout au long de la journée.\n\nGrâce à sa pigmentation modulable, le Satin Silk Lipwear permet d’ajuster l’intensité de la couleur selon vos envies. Appliquez une seule couche pour un effet naturel en journée, ou superposez les couches pour un look plus audacieux en soirée. Les dix teintes disponibles s’adaptent à toutes les carnations et toutes les occasions, du nude discret au rouge éclatant. \n\nConseils d’utilisation pour un résultat optimal :\n\nPréparer les lèvres : Pour une application uniforme, exfoliez délicatement vos lèvres et appliquez un baume hydratant. \nTracer le contour : Utilisez un crayon lèvres assorti pour définir le contour de vos lèvres et éviter que la couleur ne file. \nAppliquer le rouge à lèvres : Commencez par le centre des lèvres et étirez la couleur vers les commissures pour une couvrance homogène. \nEstomper : Pour un effet plus diffus, tapotez légèrement avec le doigt ou un pinceau. \n Astuce beauté : associez-le avec nos crayons lèvres Silky Lip Liner à la teinte pour un duo lèvres irrésistible.",
+   "url": "https://jozzbeauty.com/produit/rouges-levres-satines-legers/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/JOZZ_RAL_SATIN_SILK_01-min.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/01/JOZZ_ROUGES_A_LEVRES_SOME-2-scaled.jpg"
+   ],
+   "teintes": [
+    {
+     "nom": "N°7 AUDREY",
+     "hex": "#d07864"
+    },
+    {
+     "nom": "N°8 ALMA",
+     "hex": "#dc4d5a"
+    },
+    {
+     "nom": "N°9 OLIVIA",
+     "hex": "#b44f45"
+    },
+    {
+     "nom": "N°10 MONICA",
+     "hex": "#7a3036"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°7 AUDREY"
+     ],
+     "inci": "RICINUS COMMUNIS (CASTOR) SEED OIL * ISOSTEARYL ISOSTEARATE * CAPRYLIC/CAPRIC TRIGLYCERIDE * DIMER DILINOLEYL DIMER DILINOLEATE * TRIBEHENIN * C10-18 TRIGLYCERIDES * SYNTHETIC WAX * BIS-DIGLYCERYL POLYACYLADIPATE-2 * HELIANTHUS ANNUUS SEED CERA [HELIANTHUS ANNUUS (SUNFLOWER) SEED WAX] * COPERNICIA CERIFERA CERA [COPERNICA CERIFERA (CARNAUBA) WAX] * CARICA PAPAYA (PAPAYA) FRUIT EXTRACT * HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL * ASCORBYL PALMITATE * TOCOPHEROL * SQUALENE * BETA-SITOSTEROL * PHENOXYETHANOL * TROPOLONE * AROMA (FLAVOR) * LINALYL ACETATE * VANILLIN (+/-) MAY CONTAIN:CI 77891 (TITANIUM DIOXIDE) * CI 77491 (IRON OXIDES) * CI 77492 (IRON OXIDES) * CI 77499 (IRON OXIDES) * CI 77742 (MANGANESE VIOLET) * CI 42090 (BLUE 1 LAKE) * CI 19140 (YELLOW 5 LAKE) * CI 15850 (RED 7 LAKE) * CI 15850 (RED 6) * CI 16035 (RED 40 LAKE)"
+    },
+    {
+     "teintes": [
+      "N°8 ALMA",
+      "N°9 OLIVIA",
+      "N°10 MONICA"
+     ],
+     "inci": "RICINUS COMMUNIS (CASTOR) SEED OIL * ISOSTEARYL ISOSTEARATE * CAPRYLIC/CAPRIC TRIGLYCERIDE * DIMER DILINOLEYL DIMER DILINOLEATE * TRIBEHENIN * C10-18 TRIGLYCERIDES * SYNTHETIC WAX * BIS-DIGLYCERYL POLYACYLADIPATE-2 * HELIANTHUS ANNUUS SEED CERA [HELIANTHUS ANNUUS (SUNFLOWER) SEED WAX] * COPERNICIA CERIFERA CERA [COPERNICA CERIFERA (CARNAUBA) WAX] * CARICA PAPAYA (PAPAYA) FRUIT EXTRACT * HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL * ASCORBYL PALMITATE * TOCOPHEROL * SQUALENE * BETA-SITOSTEROL * PHENOXYETHANOL * TROPOLONE * AROMA (FLAVOR) * LINALYL ACETATE * VANILLIN (+/-) MAY CONTAIN: CI 77891 (TITANIUM DIOXIDE) * CI 77491 (IRON OXIDES) * CI 77492 (IRON OXIDES) * CI 77499 (IRON OXIDES) * CI 77742 (MANGANESE VIOLET) * CI 42090 (BLUE 1 LAKE) * CI 19140 (YELLOW 5 LAKE) * CI 15850 (RED 7 LAKE) * CI 15850 (RED 6) * CI 16035 (RED 40 LAKE)"
+    }
+   ]
+  },
+  {
+   "id": "silky-lip-liner",
+   "nom": "Silky Lip Liner",
+   "type": "Crayon à Lèvres",
+   "famille": "Les lèvres",
+   "prix": 9.95,
+   "zone": "levres",
+   "fini": "contour",
+   "desc": "Réalisez le match parfait avec les crayons lèvres rétractables Silky Lip Liner assortis aux 10 teintes de nos rouges à lèvres Satin Silk Lipwear. Leur formule longue tenue au fini velouté mat s’applique sans effort et glisse sur les lèvres, permettant de dessiner le contour avec précision.",
+   "long": "Découvrez nos Silky Lip Liner, les crayons à lèvres rétractables qui subliment votre sourire avec élégance et précision. Disponibles en dix teintes parfaitement assorties à nos rouges à lèvres Satin Silk Lipwear, il est l’allié idéal pour un maquillage des lèvres impeccable, structuré et longue tenue.\n\nGrâce à sa formule veloutée au fini mat, le Silky Lip Liner glisse en douceur sur les lèvres, permettant de dessiner un contour net et défini sans effort. Sa texture crémeuse facilite l’application, offrant un confort optimal tout au long de la journée, sans dessécher.\n\nConçu pour résister aux aléas du quotidien, ce crayon à lèvres assure une tenue longue durée sans transfert ni bavure. Que ce soit pour une journée bien remplie ou une soirée élégante, vos lèvres restent parfaitement dessinées et intensément colorées.\n\nLes dix teintes de nos crayons lèvres ont été soigneusement sélectionnées pour s’harmoniser avec les 10 teintes de nos rouges à lèvres Satin Silk Lipwear. Que vous optiez pour un look naturel, nude ou audacieux et sophistiqué, le Silky Lip Liner vient structurer et sublimer chaque maquillage.\n\nConseils d’utilisation :\n\n• Définir le contour : tracez le bord naturel des lèvres.\n• Remplir les lèvres : pour un effet lipstick longue durée.\n• Estomper : créez un effet ombré tendance avec un pinceau.\n\n💄 Astuce beauté : associez-le avec notre rouge à lèvres Satin Silk Lipwear pour un duo lèvres irrésistible.",
+   "url": "https://jozzbeauty.com/produit/crayons-levres-silky-lip-liner/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2024/10/JOZZ_SILKY_LIP_LINER_01_CHLOE-min.png",
+    "https://jozzbeauty.com/wp-content/uploads/2024/11/2.png"
+   ],
+   "teintes": [
+    {
+     "nom": "N°7 AUDREY",
+     "hex": "#d07864"
+    },
+    {
+     "nom": "N°8 ALMA",
+     "hex": "#dc4d5a"
+    },
+    {
+     "nom": "N°9 OLIVIA",
+     "hex": "#b44f45"
+    },
+    {
+     "nom": "N°10 MONICA",
+     "hex": "#7a3036"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°7 AUDREY"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera Cera, Silica Dimethyl Silylate, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 15850"
+    },
+    {
+     "teintes": [
+      "N°8 ALMA"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera Cera, Silica Dimethyl Silylate, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 15851"
+    },
+    {
+     "teintes": [
+      "N°9 OLIVIA"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera Cera, Silica Dimethyl Silylate, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 15852"
+    },
+    {
+     "teintes": [
+      "N°10 MONICA"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera Cera, Silica Dimethyl Silylate, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 15853"
+    }
+   ]
+  },
+  {
+   "id": "velvet-divine",
+   "nom": "Velvet Divine Lipstick",
+   "type": "Rouge à Lèvres",
+   "famille": "Les lèvres",
+   "prix": 16.95,
+   "zone": "levres",
+   "fini": "mat",
+   "desc": "Laissez-vous séduire par nos nouveaux rouges à lèvres Velvet Divine Lipsticks ! Leur formule mate et veloutée enveloppe vos lèvres d'une couleur intense poudrée, tout en leur procurant un confort inégalé tout au long de la journée.",
+   "long": "Fatiguée des rouges à lèvres mats qui dessèchent et tiraillent ? Optez pour les Velvet Divine Lipsticks ! Cette nouvelle génération de rouge à lèvres mat a été spécialement conçue pour être confortable.\n\nOubliez la sensation de lourdeur : leur formule unique procure un fini velouté somptueux, qui glisse sans effort sur la peau. Dès le premier passage, vous ressentez une sensation de confort extrême et enveloppante qui dure des heures, vous permettant de profiter pleinement de votre journée ou de votre soirée sans retouche inconfortable. La promesse d'un mat impeccable, sans jamais sacrifier le bien-être de vos lèvres.\n\nChaque Velvet Divine Lipstick est un concentré de pigmentation. Il est formulé pour délivrer une couleur vibrante et intense en un seul geste !\nPour vous offrir un maximum de possibilités, les Velvet Divine Lipsticks existent en 6 teintes soigneusement sélectionnées. Du nudes discret et intemporel, parfaits pour un look de jour élégant, au rouge passionné et aux nuances audacieuses idéales pour illuminer vos soirées. Que vous recherchiez un rouge à lèvres longue tenue pour vos journées chargées ou une teinte riche qui habille les lèvres avec élégance, notre gamme répond à toutes vos attentes.\n\nPour un résultat optimal, exfoliez légèrement vos lèvres avant l'application. Appliquez ensuite le rouge à lèvres confortable directement sur les lèvres, en partant du centre vers l'extérieur. Son embout précis vous permet de définir facilement le contour de vos lèvres sans avoir nécessairement recours à un crayon. \n\nIntégrez ce rouge à lèvres confortable à votre routine beauté. Grâce à sa formulation unique, vous profitez d'un maquillage des lèvres qui allie performance, intensité et une douceur inédite. Un must Have à avoir pour de jolies finition mat pour des lèvres divinement belles et sublimées, sans jamais sacrifier votre confort !",
+   "url": "https://jozzbeauty.com/produit/rouge-a-levres-velours-velvet-divine-lipstick/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/N°1-Dreamy.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Rouge-a-Levres-Velours-Velvet-Divine-Lipstick.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "DREAMY",
+     "hex": "#da8e89"
+    },
+    {
+     "nom": "FLIRTY",
+     "hex": "#d77780"
+    },
+    {
+     "nom": "ADORE",
+     "hex": "#dd5054"
+    },
+    {
+     "nom": "SELFLOVE",
+     "hex": "#9c150f"
+    },
+    {
+     "nom": "HONEY",
+     "hex": "#901510"
+    },
+    {
+     "nom": "SOULMATE",
+     "hex": "#d13f6e"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "DREAMY"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15850"
+    },
+    {
+     "teintes": [
+      "FLIRTY"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15851"
+    },
+    {
+     "teintes": [
+      "ADORE"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15852"
+    },
+    {
+     "teintes": [
+      "SELFLOVE"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15853"
+    },
+    {
+     "teintes": [
+      "HONEY"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15854"
+    },
+    {
+     "teintes": [
+      "SOULMATE"
+     ],
+     "inci": "Octyldodecanol, Ricinus communis seed oil, Candelilla cera, Caprylic/capric triglyceride, Cellulose, Oryza sativa bran cera, Cetyl alcohol, Copernicia cerifera cera, Synthetic wax, Hydrogenated coconut oil, Caprylyl glycol, Tocopheryl acetate, Aroma, Ethyl vanillin, Tocopherol, Dehydroacetic acid, Dipropylene glycol, Glyceryl caprylate, Linalyl acetate, Triethoxycaprylylsilane, Dimethyl phenethyl acetate, Pogostemon cablin oil, Beta-caryophyllene. May contain: CI 77891, CI 77491, CI 45410, CI 15850, CI 77492, CI 19140, CI 15850, CI 77499, CI 42090, CI 15855"
+    }
+   ]
+  },
+  {
+   "id": "bronze-me-up",
+   "nom": "Bronze Me Up ! Cream Stick",
+   "type": "Bronzer Stick",
+   "famille": "Le Teint",
+   "prix": 15.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Réchauffez, sculptez, rayonnez avec les bronzers sticks Bronze Me Up! Leur texture crème au fini velouté est conçue pour se fondre parfaitement à la peau, permettant de réchauffer et de structurer le visage en un seul geste fluide.",
+   "long": "Le bronzer stick Bronze Me Up! est l'indispensable pour sculpter votre visage et obtenir un teint hâlé sans effort. Contrairement aux poudres, ce bronzer crème ne fait qu'un avec la peau grâce à sa texture fondante unique. Son fini velouté garantit un résultat extrêmement naturel, sans démarcation ni effet \"plaques\", même pour les novices du contouring. Sa formule crémeuse est légère et s’applique avec une incroyable facilité, que vous utilisiez un pinceau, une éponge ou simplement vos doigts.\n\nDisponibles en 2 teintes expertes modulables :\n\nLa teinte n°1 Soft Contour est idéale pour celles qui souhaitent structurer leur visage et créer des ombres naturelles (contouring). Cette teinte subtile permet de définir les pommettes et la mâchoire pour un effet affinant et raffiné.\n\nLa teinte n°2 Bronze Tan est parfaite pour celles qui cherchent à réchauffer leur teint et capturer l'éclat du soleil (bronzing). Utilisez cette nuance pour un effet retour de vacances immédiat sur le front, les joues et l'arête du nez.\n\nCes sticks tout-en-un s'appliquent en un seul geste et s'estompent en quelques secondes, vous faisant gagner un temps précieux. Adoptez les Bronze Me Up! pour un maquillage du teint zéro défaut. Réchauffez, sculptez et rayonnez : le secret d'un teint radieux et naturellement éclatant qui est désormais entre vos mains !",
+   "url": "https://jozzbeauty.com/produit/bronzer-stick-bronze-me-up/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Bronzer-Stick-Bronze-Me-Up-N°1-SOFT-CONTOUR.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Bronzer-Stick-Bronze-Me-Up-.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°1 SOFT CONTOUR",
+     "hex": "#a6694a"
+    },
+    {
+     "nom": "N°2 BRONZE TAN",
+     "hex": "#b44f44"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°1 SOFT CONTOUR",
+      "N°2 BRONZE TAN"
+     ],
+     "inci": "ETHYLHEXYL PALMITATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, MICA, DICAPRYLYL CARBONATE, CERA MICROCRISTALLINA, SYNTHETIC WAX, BIS-DIGLYCERYL POLYACYLADIPATE-2, PARAFFIN, SILICA, GLYCOL MONTANATE, PHENOXYETHANOL, TOCOPHERYL ACETATE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, TOCOPHEROL. MAY CONTAIN [+/-]: CI 77491, CI 77492, CI 77499, CI 77891, CI 15850, TIN OXIDE."
+    }
+   ]
+  },
+  {
+   "id": "glow-me-up",
+   "nom": "Glow Me Up ! Cream Stick",
+   "type": "Highlighter Stick",
+   "famille": "Le Teint",
+   "prix": 15.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Obtenez un éclat naturel et instantané en un seul geste avec les enlumineurs sticks Glow Me Up! Leur texture soyeuse est conçue pour fusionner avec la peau, comme un véritable voile de lumière pour sublimer votre teint. Que vous optiez pour une intensité subtile ou un glow plus intense, cet enlumineur offre un résultat parfaitement maîtrisé et modulable.",
+   "long": "Sublimez votre teint avec les highlighters sticks Glow Me Up!, vos futurs essentiels pour un teint lumineux et un glow sophistiqué. Fini les poudres qui marquent les textures ; cet enlumineur crème est doté d'une texture soyeuse qui fusionne instantanément avec la peau. Le résultat ? Un effet seconde peau qui révèle la lumière naturelle de votre visage, sans jamais laisser de traces artificielles. L'intensité est totalement modulable, vous permettant de passer d'un éclat subtil de jour à un glow intense pour vos soirées. Sa tenue est irréprochable, assurant un éclat durable sans s’estomper au fil des heures.\n\nPour que chaque carnation trouve son match parfait, nos enlumineurs sticks sont disponibles en 2 teintes incontournables :\n\nChampagne Glow, une jolie teinte champagne est parfaite pour illuminer les peaux claires à moyennes, ajoutant une dimension irisée et raffinée. Idéale pour un éclat frais et polyvalent !\n\nGolden Muse, une nuance dorée qui apporte une chaleur sublime et un effet soleil radieux. Parfaite pour les peaux mates à foncées !\n\nLe format stick est idéal pour une application rapide et précise. Appliquez-les sur le haut des pommettes, l'arc de Cupidon et sous l'arcade sourcilière pour sublimer votre teint en un clin d'œil. Ne cherchez plus les meilleurs highlighters sticks : Glow Me Up! vous promet un effet miroir maîtrisé et une lumière divine, tout en restant incroyablement facile à estomper.",
+   "url": "https://jozzbeauty.com/produit/highlighter-stick-glow-me-up/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Highlighter-Stick-Glow-Me-Up-N°1-CHAMPAGNE-GLOW.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Highlighter-Stick-Glow-Me-Up-N°1-CHAMPAGNE-GLOW-visuel-2.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°1 CHAMPAGNE GLOW",
+     "hex": "#e9b8a1"
+    },
+    {
+     "nom": "N°2 GOLDEN MUSE",
+     "hex": "#cec4a9"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°1 CHAMPAGNE GLOW",
+      "N°2 GOLDEN MUSE"
+     ],
+     "inci": "ETHYLHEXYL PALMITATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, MICA, DICAPRYLYL CARBONATE, CERA MICROCRISTALLINA, SYNTHETIC WAX, BIS-DIGLYCERYL POLYACYLADIPATE-2, PARAFFIN, SILICA, GLYCOL MONTANATE, PHENOXYETHANOL, TOCOPHERYL ACETATE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, TOCOPHEROL. MAY CONTAIN [+/-]: CI 77491, CI 77492, CI 77499, CI 77891, CI 15850, TIN OXIDE."
+    }
+   ]
+  },
+  {
+   "id": "radiant-soft-skin",
+   "nom": "Radiant Soft Skin",
+   "type": "Fond De Teint",
+   "famille": "Le Teint",
+   "prix": 19.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Découvrez notre fond de teint éclat à la formule sensorielle, composée à 70% d'ingrédients d'origine naturelle. Enrichi en ferments marins de l'île de Tonga, il aide à renforcer la barrière cutanée pour une peau plus forte. Sa texture liquide et modulable assure une application facile et un teint parfaitement unifié. Grâce à ses poudres matifiantes qui contrôlent l'excès de brillance, il offre un fini lumineux naturel qui conserve sa fraîcheur et sa vitalité tout au long de la journée.",
+   "long": "Le fond de teint que vous attendiez est arrivé. Avec sa formule sensorielle composée à 70% d'ingrédients d'origine naturelle, il ne se contente pas d'embellir : il prend soin de votre peau. Les poudres matifiantes qu'il contient assurent un fini unifié et maîtrisé, parfait pour contrôler les brillances sans jamais étouffer le teint et tout en garantissant un teint éclatant et un fini lumineux naturel.\n\nLes fonds de teints Radiant Soft Skin sont enrichis en puissants ferments marins de l'île de Tonga, un actif exceptionnel qui aide activement à renforcer la barrière cutanée et à protéger l'épiderme au quotidien. Leur texture liquide et modulable garantit une application facile et homogène, permettant de construire la couvrance désirée tout en laissant la peau respirer. Résultat ? Un teint frais qui maintient sa luminosité naturelle.\n\nTrouvez votre couleur idéale est essentiel pour un teint parfait. Disponible en 6 teintes soigneusement élaborées, chacune possède un sous-ton précis pour une harmonie parfaite avec votre carnation :\n\nN°1 Ivory Light : Sous-ton Neutre (Idéal pour les peaux très claires)\nN°2 Oat Latte : Sous-ton Chaud (Parfait pour un léger éclat doré)\nN°3 Petal : Sous-ton Rose Neutre (Pour un effet bonne mine subtil)\nN°4 Soft Cream : Sous-ton Chaud (Pour les peaux claires à moyennes)\nN°5 Stone Nude : Sous-ton Neutre (Une teinte polyvalente pour les peaux moyennes)\nN°6 Honey : Sous-ton Chaud (Pour les teints plus hâlés et ambrés)\n\nPour un résultat impeccable et sans défaut, créez la combinaison ultime avec nos 6 anti-cernes, Radiant Cover Concealer, complémentaires parfaitement assortis à nos nuances de fonds de teint. \n\nAdoptez ce fond de teint soin pour un maquillage longue tenue qui allie beauté et protection. C'est le secret d'un teint sublime, confortable, et parfaitement unifié !",
+   "url": "https://jozzbeauty.com/produit/fond-de-teint-radiant-soft-skin/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Fond-de-teint-Radiant-Soft-Skin-N°1-Yvory-Light.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°1 IVORY LIGHT - NEUTRE",
+     "hex": "#ddbfa7"
+    },
+    {
+     "nom": "N°2 OAT LATTE - CHAUD",
+     "hex": "#efc7a3"
+    },
+    {
+     "nom": "N°3 PETAL - ROSE NEUTRE",
+     "hex": "#e2b7a7"
+    },
+    {
+     "nom": "N°4 SOFT CREAM - CHAUD",
+     "hex": "#dbb38f"
+    },
+    {
+     "nom": "N°5 STONE NUDE - NEUTRE",
+     "hex": "#c0a393"
+    },
+    {
+     "nom": "N°6 HONEY - CHAUD",
+     "hex": "#cfa688"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°1 IVORY LIGHT - NEUTRE",
+      "N°2 OAT LATTE - CHAUD",
+      "N°3 PETAL - ROSE NEUTRE",
+      "N°4 SOFT CREAM - CHAUD",
+      "N°5 STONE NUDE - NEUTRE",
+      "N°6 HONEY - CHAUD"
+     ],
+     "inci": "AQUA (WATER) * ISODODECANE * CAPRYLIC/CAPRIC TRIGLYCERIDE * GLYCERIN * CELLULOSE (BAMBUSA ARUNDINACEA) * SORBITAN ISOSTEARATE * POLYGLYCERYL-4 OLEATE * ALUMINUM STARCH OCTENYLSUCCINATE * BUTYLENE GLYCOL * DISTEARDIMONIUM HECTORITE * MAGNESIUM SULFATE * SODIUM CHLORIDE * HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL * BETA-SITOSTEROL * SQUALENE * MICROCOCCUS LYSATE * TOCOPHEROL * POLYGLYCERYL-3 POLYRICINOLEATE * POLYGLYCERYL-2 TETRAISOSTEARATE * ALUMINUM HYDROXIDE * SODIUM DEHYDROACETATE * PHENOXYETHANOL * ETHYLHEXYLGLYCERIN * PARFUM (FRAGRANCE) * LINALYL ACETATE * AMYL SALICYLATE * TETRAMETHYL ACETYLOCTAHYDRONAPHTHALENES (+/-) MAY CONTAIN: CI 77891 (TITANIUM DIOXIDE) * CI 77491 (IRON OXIDES) * CI 77492 (IRON OXIDES) * CI 77499 (IRON OXIDES) * CI 77742 (MANGANESE VIOLET) * CI 77007 (ULTRAMARINES) * CI 77510 (FERRIC AMMONIUM FERROCYANIDE) * CI 42090 (BLUE 1 LAKE) * CI 19140 (YELLOW 5 LAKE) * CI 15850 (RED 7 LAKE) * CI 15850 (RED 6)"
+    }
+   ]
+  },
+  {
+   "id": "radiant-cover",
+   "nom": "Radiant Cover Concealer",
+   "type": "Anti-Cernes",
+   "famille": "Le Teint",
+   "prix": 15.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Le Radiant Cover Concealer est votre nouveau secret pour un regard parfait ! Cet un anti-cernes hydratant unifie, illumine le regard et corrige les petites imperfections en un seul geste. Sa formule crémeuse fond sur la peau pour un fini satiné et naturel, corrigeant sans effort cernes et défauts sans marquer les ridules. Il offre également une protection pour le contour délicat de l'œil, garantissant un confort optimal et une tenue impeccable tout au long de la journée.",
+   "long": "La formule crémeuse et hydratante du Radiant Cover Concealer a été conçue pour apporter à la fois correction et confort, sans effet desséchant.Il corrige sans marquer les ridules, assurant une couvrance moyenne à totale des cernes et des petites imperfections. Résultat ? Un fini satiné et naturel qui illumine le regard instantanément.\n\nParfaitement coordonnées avec notre fond de teint Radiant Soft Skin, chacune de ses 6 teintes possède un sous-ton précis pour vous garantir un match invisible :\n\nN°1 Ivory Light : Sous-ton Neutre\nN°2 Oat Latte : Sous-ton Chaud\nN°3 Petal : Sous-ton Rose Neutre (Idéal pour neutraliser les cernes bleutés)\nN°4 Soft Cream : Sous-ton Chaud\nN°5 Stone Nude : Sous-ton Neutre\nN°6 Honey : Sous-ton Chaud\n\nCe correcteur hydratant est le partenaire idéal pour les peaux sèches ou le contour de l'œil délicat. Il ne se contente pas d'unifier ; il protège le contour de l'œil, garantissant que votre maquillage reste frais et radieux toute la journée.\n\nUtilisez-le également pour illuminer la zone T et camoufler les rougeurs. Commandez votre nuance pour un regard reposé et un teint zéro défaut !",
+   "url": "https://jozzbeauty.com/produit/anti-cernes-radiant-cover-concealer/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Anticernes-Radiant-Cover-Concealer-N°1-Ivory-Light.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Radiant-Cover-Concealer-Jozz-Beauty.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°1 IVORY LIGHT - NEUTRE",
+     "hex": "#ddbfa7"
+    },
+    {
+     "nom": "N°2 OAT LATTE - CHAUD",
+     "hex": "#efc7a3"
+    },
+    {
+     "nom": "N°3 PETAL - ROSE NEUTRE",
+     "hex": "#e2b7a7"
+    },
+    {
+     "nom": "N°4 SOFT CREAM - CHAUD",
+     "hex": "#dbb38f"
+    },
+    {
+     "nom": "N°5 STONE NUDE - NEUTRE",
+     "hex": "#c0a393"
+    },
+    {
+     "nom": "N°6 HONEY - CHAUD",
+     "hex": "#cfa688"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°1 IVORY LIGHT - NEUTRE",
+      "N°2 OAT LATTE - CHAUD",
+      "N°3 PETAL - ROSE NEUTRE",
+      "N°4 SOFT CREAM - CHAUD",
+      "N°5 STONE NUDE - NEUTRE",
+      "N°6 HONEY - CHAUD"
+     ],
+     "inci": "AQUA (WATER) * C9-12 ALKANE * ISOAMYL LAURATE * GLYCERIN * TRI (POLYGLYCERYL-3/LAURYL) HYDROGENATED TRILINOLEATE * POLYGLYCERYL-4 ISOSTEARATE * SILICA * TRIHYDROXYSTEARIN * SODIUM CHLORIDE * COCOS NUCIFERA (COCONUT) OIL * HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL * CHONDRUS CRISPUS EXTRACT * GIGARTINA STELLATA EXTRACT * PROPANEDIOL * SODIUM HYALURONATE * SQUALENE * HYALURONIC ACID * HYDROLYZED HYALURONIC ACID * SODIUM HYALURONATE CROSSPOLYMER * HYDROLYZED GLYCOSAMINOGLYCANS * TOCOPHERYL ACETATE * PENTYLENE GLYCOL * POLYGLYCERYL-2 TETRAISOSTEARATE * CETYL ALCOHOL * TOCOPHEROL * BETA-SITOSTEROL * ALUMINUM HYDROXIDE * POTASSIUM SORBATE * SODIUM BENZOATE * PHENOXYETHANOL * ETHYLHEXYLGLYCERIN (+/-) MAY CONTAIN: CI 77891 (TITANIUM DIOXIDE) * CI 77491 (IRON OXIDES) * CI 77492 (IRON OXIDES) * CI 77499 (IRON OXIDES) * CI 77742 (MANGANESE VIOLET) * CI 77007 (ULTRAMARINES) * CI 77510 (FERRIC AMMONIUM FERROCYANIDE) * CI 42090 (BLUE 1 LAKE) * CI 19140 (YELLOW 5 LAKE) * CI 16035 (RED 40 LAKE) * CI 77163 (BISMUTH OXYCHLORIDE)"
+    }
+   ]
+  },
+  {
+   "id": "perfectly-set",
+   "nom": "Perfectly Set Powder",
+   "type": "Poudre Libre Matifiante",
+   "famille": "Le Teint",
+   "prix": 18.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Cette poudre libre matifiante, formulée à 93% d'ingrédients d'origine naturelle, est conçue pour lisser la peau. Elle se dépose avec légèreté sur le teint pour créer un effet floutant qui vient minimiser l'apparence des pores, assurant un fini mat naturel et impeccable tout au long de la journée.",
+   "long": "Découvrez la Perfectly Set Powder, l'étape finale de votre routine makeup pour un teint mat et parfaitement fixé. Cette poudre libre matifiante est la solution idéale pour prolonger la tenue de votre maquillage sans alourdir le visage. Avec une formule composée à 93% d'ingrédients d'origine naturelle, elle combine l'efficacité d'un produit professionnel et le respect de votre peau.\n\nDès l'application, elle agit comme un filtre lissant, minimisant instantanément l'apparence des pores et des ridules pour une surface de peau impeccable. Spécialement conçue pour absorber l'excès de sébum et contrôler la brillance tout au long de la journée, elle vient floutter votre peau à la perfection !\n\nMalgré son action matifiante puissante, pas d'effet plat ou crayeux. La Perfectly Set Powder garantit un fini mat naturel, laissant le teint respirer et conservant toute sa luminosité. Sa texture impalpable se fond totalement dans le fond de teint et l'anti-cernes sans marquer les zones de sécheresse.\n\nIntégrez cette poudre naturelle à votre routine beauté pour fixer vos produits crèmes et liquides. Que vous cherchiez une poudre pour fixer le maquillage ou simplement une poudre matifiante naturelle, la Perfectly Set Powder vous offre un teint parfait qui dure, du matin au soir !",
+   "url": "https://jozzbeauty.com/produit/poudre-libre-perfectly-set-powder/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Poudre-Libre-Perfectly-Set-Powder.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Poudre-Libre-Perfectly-Set-Powder-1.webp"
+   ],
+   "teintes": [],
+   "composition": [
+    {
+     "teintes": [],
+     "inci": "Zea mays starch, Silica, Dimethicone, CI 77891, Caprylyl glycol, Ethylhexylglycerin, Mica, CI 77492, Dehydroacetic acid, Sodium dehydroacetate, CI 77491, Tocopherol, CI 77499, Lauroyl lysine."
+    }
+   ]
+  },
+  {
+   "id": "glow-plus",
+   "nom": "Glow +",
+   "type": "Base Illuminatrice",
+   "famille": "Le Teint",
+   "prix": 16.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Composée à 92% d'ingrédients d'origine naturelle et enrichi en extraits de thé vert et de Ginseng, la base illuminatrice Glow + sublime le teint, réveille l'éclat naturel et prépare idéalement la peau à l'application du maquillage.",
+   "long": "Préparez votre peau à la perfection avec la base illuminatrice Glow +, l'essentiel pour un teint éclatant avant même l'application du fond de teint. Formulé avec 82% d'ingrédients d'origine naturelle, ce primer va au-delà d'une simple base de maquillage en agissant comme un véritable soin.\n\nSa formule unique est enrichie en puissants extraits naturels : le Thé Vert aide à protéger la peau des agressions extérieures, tandis que le Ginseng est reconnu pour ses propriétés revitalisantes et énergisantes. Cette synergie naturelle contribue à réveiller l'éclat de la peau et à la maintenir en pleine forme.\n\nLa base Glow + possède également une teinte universelle qui s'adapte sans effort à toutes les carnations. Sa texture légère et fine sublime le teint sans jamais laisser de film gras ou de traces. Elle agit comme un voile réflecteur de lumière, réveillant l'éclat naturel de la peau de l'intérieur.\n\nUtilisez cette base de teint illuminatrice seule pour un effet bonne mine subtil ou comme première étape de votre routine pour garantir que votre maquillage tienne toute la journée. Elle prépare idéalement la peau et facilite l'application de vos produits suivants pour un teint lumineux et d'une peau visiblement plus saine !",
+   "url": "https://jozzbeauty.com/produit/base-illuminatrice-glow-plus/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Base-Illuminatrice-–-Glow-plus.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Base-Illuminatrice-–-Glow-plus-visuel-2.webp"
+   ],
+   "teintes": [],
+   "composition": [
+    {
+     "teintes": [],
+     "inci": "Aqua, Glycerin, Caprylic/capric triglyceride, Mica, Hydrogenated polyisobutene, CI 77891, Silica, Glyceryl stearate, Propylene glycol, Parfum, Cetyl alcohol, Ethylhexylglycerin, Phenoxyethanol, Sodium dehydroacetate, Magnesium aluminum silicate, Stearic acid, Lecithin, Sodium hyaluronate, Xanthan gum, Tetramethyl acetyloctahydronaphthalenes, Synthetic fluorphlogopite, Hexamethyl indanopyran, Sodium stearate, Panax ginseng root extract, CI 77491, CI 77492, CI 77499, Vanillin, Linalyl acetate, Camelia sinensis extract, Pinene, Hexadecanolactone, Tin oxide."
+    }
+   ]
+  },
+  {
+   "id": "flawless-fix",
+   "nom": "Flawless Fix",
+   "type": "Spray Fixateur",
+   "famille": "Le Teint",
+   "prix": 16.95,
+   "zone": null,
+   "fini": null,
+   "desc": "Garantissez une tenue irréprochable à votre maquillage avec le spray fixateur Flawless Fix ! Cette brume légère et rafraîchissante est idéale pour prolonger la tenue de votre teint. Résultat : un maquillage longue tenue et un teint impeccable tout au long de la journée.",
+   "long": "Ne laissez plus votre maquillage filer ! Le spray fixateur Flawless Fix estvotre prochaine arme secrète pour garantir une tenue irréprochable à votre look. Plus qu'une simple brume, c'est une formule performante qui crée un voile protecteur invisible sur votre peau.\n\nSa brume légère et rafraîchissante est l'étape finale parfaite. Elle ne se contente pas d'être agréable ; elle prolonge la tenue de votre teint en scellant toutes les couches de maquillage, du fond de teint au blush. C'est LA solution idéale pour éviter que le maquillage ne s'estompe ou ne file dans les plis au fil des heures.\n\nRésultat ? Un maquillage longue tenue qui résiste aux journées chargées, à la chaleur et à l'humidité, vous assurant un teint impeccable tout au long de la journée. Il est également conçu pour offrir un fini naturel, éliminant l'aspect poudré et fusionnant les différentes textures de votre maquillage.\n\nPour l'utiliser, une fois votre makeup terminé, maintenez le fixateur à environ 10 cm de votre visage et vaporisez uniformément.",
+   "url": "https://jozzbeauty.com/produit/spray-fixateur-flawless-fix/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Spray-Fixateur-Flawless-Fix.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Spray-Fixateur-Flawless-Fix-1.webp"
+   ],
+   "teintes": [],
+   "composition": [
+    {
+     "teintes": [],
+     "inci": "AQUA, DIPROPYLENE GLYCOL, POLYESTER-5, 1,2-HEXANEDIOL, PHENOXYETHANOL, VP/VA COPOLYMER, DIPOTASSIUM GLYCYRRHIZATE, HYDROXYPROPYL STARCH, ETHYLHEXYLGLYCERIN, POLYGLYCERYL-6 STEARATE, HYDROXYACETOPHENONE, BUTYLENE GLYCOL, PEG-40 HYDROGENATED CASTOR OIL, POLYGLYCERYL-6 BEHENATE, PARFUM, CI 16255."
+    }
+   ]
+  },
+  {
+   "id": "inktint",
+   "nom": "InkTint Liner",
+   "type": "Eyeliner Liquide Coloré",
+   "famille": "Les Yeux",
+   "prix": 12.95,
+   "zone": "liner",
+   "fini": "liner",
+   "desc": "Osez la couleur avec les nouveaux InkTint Liner, disponibles en six teintes vibrantes pour un rendu intense et magnétique ! Transformez chaque trait en une œuvre d’audace et de caractère.\nLeur formule waterproof résiste à toutes vos aventures – que ce soit en pleine euphorie festival ou simplement en train d’affronter une journée bien remplie – et leur applicateur pinceau est idéal pour tracer des lignes fines ou épaisses avec une précision parfaite.",
+   "long": "Conçus pour offrir une application précise et une tenue longue durée, nos InkTint Liners permettent de créer des looks variés, du plus discret au plus audacieux, pour un regard captivant en toutes circonstances. Leur formule est enrichie en ingrédients soigneusement sélectionnés pour leur efficacité et leur douceur, garantissant une application fluide et uniforme, sans irritation pour les yeux sensibles.\n\nRésistants à l’eau, ils sont la promesse d’un maquillage impeccable tout au long de la journée, sans bavures ni estompage. Que vous affrontiez une journée chargée, que vous passiez des heures sous la pluie ou que vous profitiez d’une soirée animée, ce liner reste en place et parfait.\n\nDoté d’une pointe fine et flexible, les Inktint Liners permettent de dessiner des traits fins et précis ou des lignes plus épaisses, selon l’intensité du look que vous souhaitez. Sa texture glissante facilite l’application, même pour les débutants, et offre un résultat professionnel à chaque utilisation, pour un regard défini avec finesse. Sa facilité d’application et de manipulation vous permet de jouer avec votre créativité, que ce soit pour des looks classiques ou plus avant-gardistes.\n\nDisponible en plusieurs teintes vibrantes, dont bronze, riviera, azura, burgundy, gold & emeraude les Inktint Liners vous permettent d’ajouter une touche de couleur unique à vos yeux. Que vous préfériez un maquillage naturel avec des tons neutres ou un look plus audacieux avec des couleurs vives, cet eyeliner est l’accessoire idéal pour sublimer votre regard.\n\nFacile à emporter, pratique et indispensable, les Inktint Liners deviendront rapidement un incontournable dans votre trousse de maquillage !",
+   "url": "https://jozzbeauty.com/produit/inktint-liner/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/Azura.png",
+    "https://jozzbeauty.com/wp-content/uploads/2025/03/InkTint-Liner.jpg"
+   ],
+   "teintes": [
+    {
+     "nom": "GOLD",
+     "hex": "#d2ab76",
+     "paillete": true
+    },
+    {
+     "nom": "EMERAUDE",
+     "hex": "#3a93a4"
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "GOLD"
+     ],
+     "inci": "AQUA, ACRYLATES/OCTYLACRYLAMIDE COPOLYMER, PROPYLENE GLYCOL,BUTYLENE GLYCOL, POLYSORBATE 80, SORBITAN SESQUIOLEATE,PVP, TRIETHANOLAMINE, PHENOXYETHANOL, POLYACRYLIC ACID, IODOPROPYNYL BUTYLCARBAMATE. MAY CONTAIN [+/-]: CI 77019 ( MICA),SYNTHETIC FLUORPHLOGOPITE,CI 77491 (RED IRON OXIDE),CI 77861(TIN OXIDE),CI 77891 (TITANIUM DIOXIDE)."
+    },
+    {
+     "teintes": [
+      "EMERAUDE"
+     ],
+     "inci": "AQUA, ACRYLATES/OCTYLACRYLAMIDE COPOLYMER, PROPYLENE GLYCOL,BUTYLENE GLYCOL, POLYSORBATE 80, PVP, SORBITAN SESQUIOLEATE, TRIETHANOLAMINE, PHENOXYETHANOL, POLYACRYLIC ACID, IODOPROPYNYL BUTYLCARBAMATE. MAY CONTAIN [+/-]: SYNTHETIC FLUORPHLOGOPITE,CI 77891 (TITANIUM DIOXIDE), CI 77491 (IRON OXIDE RED), CI 77510 (FERRIC FERROCYANIDE),CI 77861 (TIN OXIDE),CI 77019 ( MICA), CI 42090 (BLUE 1 LAKE),CI 77499 (BLACK IRON OXIDE), CI 77266 (BLACK 2)."
+    }
+   ]
+  },
+  {
+   "id": "eye-define",
+   "nom": "Eye Define",
+   "type": "Crayon Yeux Waterproof",
+   "famille": "Les Yeux",
+   "prix": 12.95,
+   "zone": "liner",
+   "fini": "crayon",
+   "desc": "Adoptez nos Eye Define, la nouvelle génération de crayons yeux rétractables à la texture ultra-crémeuse et fondante. Leur formule haute performance waterproof assure une tenue irréprochable toute la journée. Obtenez un tracé intense et précis qui sublime le regard en deux secondes chrono.",
+   "long": "Découvrez nos crayons yeux rétractables, l'outil indispensable pour un regard sublimé sans effort. Grâce à sa texture ultra-crémeuse et fondante, l'application devient incroyablement facile. Le crayon glisse sur la paupière et la muqueuse, vous permettant d'obtenir un tracé intense et précis en un seul passage, que vous cherchiez un trait fin et subtil ou un effet plus audacieux.\n\nSa formule waterproof assure une tenue irréprochable et une longue durée qui résiste aux journées chargées. Dites adieu aux bavures et aux transferts ; votre maquillage reste parfait du matin au soir.\n\nPour vous garantir une précision maximale à chaque utilisation, ce crayon yeux intègre un taille-crayon astucieux et pratique directement à son extrémité. L'assurance d'une pointe toujours aiguisée, sans effort, pour un contrôle absolu du tracé.\n\nPour s'adapter à toutes vos audaces, notre collection se décline en 10 teintes spectaculaires. Que vous soyez adepte des classiques avec le Couture Black, des bruns chauds comme l'Espresso Muse et le Cinnamon, ou que vous préfériez les reflets lumineux des finis chatoyants tels que Shimmer Kaki, Midnight Sparkle, Shimmer Navy, Sunlight Bronze et Gossip Gold, vous trouverez forcément la nuance qui illuminera votre iris. Laissez-vous également séduire par la profondeur du Burgundy et de l'Aquamarine. Choisissez votre crayon yeux waterproof idéal pour un look sublimé en toutes circonstances !",
+   "url": "https://jozzbeauty.com/produit/crayon-yeux-waterproof-eye-define/",
+   "photos": [
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Crayon-retractable-yeux-EYE-DEFINE-N°1-Black-Couture.webp",
+    "https://jozzbeauty.com/wp-content/uploads/2026/01/Crayon-Yeux-waterproof-Eye-Define.webp"
+   ],
+   "teintes": [
+    {
+     "nom": "N°1 COUTURE BLACK",
+     "hex": "#000000"
+    },
+    {
+     "nom": "N°2 ESPRESSO MUSE",
+     "hex": "#774b3b"
+    },
+    {
+     "nom": "N°3 CINNAMON",
+     "hex": "#8f5a39"
+    },
+    {
+     "nom": "N°4 SHIMMER KAKI",
+     "hex": "#877b49",
+     "paillete": true
+    },
+    {
+     "nom": "N°5 MIDNIGHT SPARKLE",
+     "hex": "#2d2c2e",
+     "paillete": true
+    },
+    {
+     "nom": "N°6 BURGUNDY",
+     "hex": "#893e5a"
+    },
+    {
+     "nom": "N°7 SHIMMER NAVY",
+     "hex": "#245aa2",
+     "paillete": true
+    },
+    {
+     "nom": "N°8 AQUAMARINE",
+     "hex": "#59bbc6"
+    },
+    {
+     "nom": "N°9 SUNLIGHT BRONZE",
+     "hex": "#9e7456",
+     "paillete": true
+    },
+    {
+     "nom": "N°10 GOSSIP GOLD",
+     "hex": "#d5c49c",
+     "paillete": true
+    }
+   ],
+   "composition": [
+    {
+     "teintes": [
+      "N°1 COUTURE BLACK"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15850"
+    },
+    {
+     "teintes": [
+      "N°2 ESPRESSO MUSE"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15851"
+    },
+    {
+     "teintes": [
+      "N°3 CINNAMON"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15852"
+    },
+    {
+     "teintes": [
+      "N°4 SHIMMER KAKI"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15853"
+    },
+    {
+     "teintes": [
+      "N°5 MIDNIGHT SPARKLE"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15854"
+    },
+    {
+     "teintes": [
+      "N°6 BURGUNDY"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15855"
+    },
+    {
+     "teintes": [
+      "N°7 SHIMMER NAVY"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15856"
+    },
+    {
+     "teintes": [
+      "N°8 AQUAMARINE"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15857"
+    },
+    {
+     "teintes": [
+      "N°9 SUNLIGHT BRONZE"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15858"
+    },
+    {
+     "teintes": [
+      "N°10 GOSSIP GOLD"
+     ],
+     "inci": "Isododecane, Hydrogenated Polycyclopentadiene, Ozokerite, Ceresin, C24-28 Alkyldimethylsiloxy Trimethylsiloxysilicate, Polyethylene, Bis-Diglyceryl Polyacyladipate-2, Copernicia Cerifera, Cera, Mica, Tocopherol, CI 77499, CI 77492, CI 77491, CI 77891, CI 77007, CI 15859"
+    }
+   ]
+  }
+ ]
+}

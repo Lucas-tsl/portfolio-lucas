@@ -63,4 +63,22 @@ test.describe("La ville du Groupe Novi", () => {
     });
     expect(res.status()).toBe(403);
   });
+
+  test("le miroir d'essayage s'ouvre dans sa page isolée et se referme", async ({ page }) => {
+    await enterCity(page);
+    await page.evaluate(() => (window as unknown as { __game: { openMirror: () => void } }).__game.openMirror());
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("heading", { name: "Essayez les teintes sur vous" })).toBeVisible();
+    await miroir.getByRole("tab", { name: "La gamme" }).click();
+    await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
+    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await expect(page.locator("#mirror")).toHaveCount(0);
+  });
+
+  test("le miroir n'autorise aucune connexion vers un autre serveur", async ({ request }) => {
+    const headers = (await request.get("/essayage/index.html")).headers();
+    expect(headers["content-security-policy"]).toContain("connect-src 'self';");
+    expect(headers["permissions-policy"]).toContain("camera=(self)");
+    expect((await request.get("/")).headers()["permissions-policy"]).toContain("camera=()");
+  });
 });
