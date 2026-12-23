@@ -86,7 +86,7 @@ export const tools: Tool[] = [
     category: "dev",
     what: "Automatisation déclenchée par le dépôt (CI/CD, tâches planifiées).",
     when: "Dès qu'une tâche doit tourner seule, à chaque publication ou à heure fixe.",
-    how: "Monitoring quotidien d'un tunnel de commande, génération des zips de release, et signalement des pages modifiées à Bing (IndexNow) après chaque déploiement de ce site.",
+    how: "Monitoring quotidien d'un tunnel de commande et génération des zips de release.",
     related: { href: "/projects/lsg-checkout-monitor", label: "LSG Checkout Monitor" },
     logo: "si:siGithubactions",
   },
@@ -226,7 +226,7 @@ export const tools: Tool[] = [
     category: "seo",
     what: "Protocole pour signaler une page publiée ou modifiée à Bing, Yandex, Seznam et Naver.",
     when: "Automatiquement, après chaque déploiement.",
-    how: "Un workflow GitHub Actions déduit les pages modifiées du commit, les filtre par le sitemap et les envoie.",
+    how: "Le déploiement Cloudflare compare le sitemap avant et après la mise en ligne, puis envoie les pages nouvelles ou modifiées.",
   },
   {
     name: "PageSpeed Insights",

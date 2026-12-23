@@ -157,6 +157,8 @@ Le projet est déployé automatiquement sur **Cloudflare Workers** (via OpenNext
 - `npm run cf:build` : build Cloudflare en local
 - `npm run preview` : build + aperçu local du Worker
 - `npm run deploy` : déploiement manuel
+- `npm run cf:deploy` : commande de déploiement de Workers Builds (Settings → Build → Deploy command). Met en ligne, puis signale à IndexNow (Bing…) les pages dont la date a changé dans `src/app/sitemap.ts` ou le frontmatter
+- `node scripts/indexnow.mjs --all` : signale toutes les pages à la main
 
 Les variables d'environnement sont à configurer dans le dashboard Cloudflare (Workers → portfolio-lucas → Settings → Variables).
 

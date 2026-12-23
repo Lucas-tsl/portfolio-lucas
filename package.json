@@ -9,6 +9,7 @@
     "cf:build": "opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:deploy": "node scripts/deployer.mjs",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf:preview": "opennextjs-cloudflare populateCache remote && wrangler preview",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
