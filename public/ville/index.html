@@ -528,7 +528,7 @@
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le depuis la liste « en ligne ».</small></label>
     <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.1 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.2 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -544,7 +544,7 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.1</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.2</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
@@ -604,7 +604,8 @@
           <li><b>v1.8 · Les saisons</b><span>Noël jusqu’au 6 janvier, puis un décor d’hiver : fanions aux couleurs des marques, guirlandes guinguette et comptines. Réglable dans les paramètres.</span></li>
           <li><b>v1.9 · Finitions</b><span>Vitrines aux couleurs des marques (stores rayés et bandeaux lettrés), police du portfolio sur l’écran d’accueil, notifications, chat et pastille de connexion au même style, bouton « Retour au portfolio » dans le menu.</span></li>
           <li><b>v2.0 · Le parcours d’achat</b><span>Panier dans toute la ville, passage en caisse au comptoir de chaque boutique, mode de remise, paiement simulé et ticket de caisse à télécharger. Démonstration : rien n’est débité.</span></li>
-          <li class="now"><b>v2.1 · Plus vrai que nature</b><span>Produits à leurs vraies dimensions (flacons calés sur leur contenance, verre épais, jus visible, bagues et bouchons), rayons garnis avec étiquettes prix, testeurs et mouillettes au bar à parfums. Personnages mieux proportionnés qui clignent des yeux et parlent, et dans chaque boutique une conseillère qui sert une cliente : elle va chercher le produit, le fait sentir ou tester, puis le lui tend.</span></li>
+          <li><b>v2.1 · Plus vrai que nature</b><span>Produits à leurs vraies dimensions (flacons calés sur leur contenance, verre épais, jus visible, bagues et bouchons), rayons garnis avec étiquettes prix, testeurs et mouillettes au bar à parfums. Personnages mieux proportionnés qui clignent des yeux et parlent, et dans chaque boutique une conseillère qui sert une cliente : elle va chercher le produit, le fait sentir ou tester, puis le lui tend.</span></li>
+          <li class="now"><b>v2.2 · Fidèles aux photos</b><span>Les douze produits refaits d’après les photos officielles : flacons de parfum ronds, étiquettes enroulées autour du verre, jus transparents, capots et pipettes aux bonnes formes. Les coffrets Jozz Beauty s’ouvrent sur leur vrai contenu.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -639,7 +640,7 @@
     <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
     <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
     <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.1</span></p>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.2</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -652,7 +653,7 @@
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
 <div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.1</div>
+<div id="badge" class="hidden">Prototype v2.2</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -737,7 +738,7 @@ const BRANDS = [
     greet:"Bienvenue ! Nos trois meilleures ventes sont à l'honneur : Vanille Patchouli, Vanille Monoï et Vanille Noire.",
     // Fiches réelles (source : lessenteursgourmandes.fr, consulté le 11/12/2026)
     products:[
-      { name:'Vanille Patchouli', type:'lsg', color:'#e8bd72', label:'img/label-patchouli.jpg', real:true, price:'39,00 € les 100 ml',
+      { name:'Vanille Patchouli', type:'lsg', color:'#cf8d45', label:'img/wrap-patchouli.webp', real:true, price:'39,00 € les 100 ml',
         images:['img/patchouli-pack.webp','img/patchouli-1.webp','img/patchouli-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-patchouli/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-PATCHOULI-100ML-1000x1000.webp',
@@ -748,7 +749,7 @@ const BRANDS = [
           conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas s'exposer au soleil après application. Tenir hors de portée des enfants. Inflammable.",
           composition:"Base : alcool, parfum, eau.\nEnviron 85 % d'ingrédients d'origine naturelle (100 ml, norme ISO 16128).\nLa liste INCI diffère selon le format : se référer à l'emballage.\nNon testé sur les animaux, sans ingrédient d'origine animale.",
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
-      { name:'Vanille Monoï', type:'lsg', color:'#f1efe2', label:'img/label-monoi.jpg', real:true, price:'39,00 € les 100 ml',
+      { name:'Vanille Monoï', type:'lsg', color:'#a9c9d3', label:'img/wrap-monoi.webp', real:true, price:'39,00 € les 100 ml',
         images:['img/monoi-pack.webp','img/monoi-1.webp','img/monoi-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-monoi/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/74-1000x1000.png',
@@ -759,7 +760,7 @@ const BRANDS = [
           conseils:"Vaporiser sur les points de pulsation : poignets, cou, derrière les oreilles.\n\nPrécautions : ne pas vaporiser près des yeux ni sur une peau irritée, ne pas avaler, éviter le soleil après application. Inflammable : tenir éloigné des flammes et de la chaleur.",
           composition:"Alcool (d'origine blé), eau, parfum.\nAllergènes listés : linalol, limonène, coumarine, vanilline…\nEnviron 90 % d'ingrédients d'origine naturelle (norme ISO 16128).\nNon testé sur les animaux, sans ingrédient d'origine animale.",
           recyclage:"Flacon en verre recyclable : bac à verre une fois vide.\nÉtui en carton recyclable : bac papier/carton." } },
-      { name:'Vanille Noire', type:'lsg', color:'#dda43a', label:'img/label-noire.jpg', real:true, price:'39,00 € les 100 ml',
+      { name:'Vanille Noire', type:'lsg', color:'#dc8a00', label:'img/wrap-noire.webp', real:true, price:'39,00 € les 100 ml',
         images:['img/noire-pack.webp','img/noire-1.webp','img/noire-2.webp'],
         url:'https://lessenteursgourmandes.fr/produit/vanille-noire/',
         imageSite:'https://lessenteursgourmandes.fr/wp-content/uploads/2026/06/LSG_EDP_VANILLE-NOIRE-100ML-1000x1000.webp',
@@ -777,7 +778,7 @@ const BRANDS = [
     greet:"Bonjour ! Chez Physiomins, on associe suivi diététique, compléments et soins. Prenez un produit pour l'ouvrir et le découvrir.",
     // Fiches réelles (source : physiomins.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Huile Silhouette · Coffret Mon Duo Anti-Cellulite', type:'oilbottle', label:'img/label-huile.jpg', real:true, price:'34,00 € le coffret',
+      { name:'Huile Silhouette · Coffret Mon Duo Anti-Cellulite', type:'oilbottle', label:'img/wrap-huile.webp', real:true, price:'34,00 € le coffret',
         url:'https://www.physiomins.com/minceur/416-kit-mon-duo-anti-cellulite-3663395454789.html',
         images:['img/huile-1.webp','img/huile-2.webp','img/huile-3.webp'],
         badges:['Nouveau','100 % d\'origine naturelle','Fabriqué en France'],
@@ -786,7 +787,7 @@ const BRANDS = [
           conseils:"Déposer quelques gouttes d'huile sur la zone à traiter, puis passer le roller en allers-retours rapides jusqu'à ce que l'huile pénètre.\n\nPrécautions : usage externe, ne pas avaler. Sur peau saine, ni sur le visage ni près des yeux. Réservé à l'adulte, tenir hors de portée des enfants. Déconseillé aux femmes enceintes ou allaitantes. Contient des huiles essentielles : se laver les mains après usage.",
           composition:"Huiles essentielles de citron, menthe, orange, géranium, cyprès et romarin, dans des huiles de tournesol et de pépins de raisin, avec de la vitamine E.",
           recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacon ou pilulier vidé au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
-      { name:'Microbiote Équilibré', type:'pilljar', label:'img/label-micro.jpg', real:true, price:'23,00 €',
+      { name:'Microbiote Équilibré', type:'pilljar', label:'img/wrap-micro.webp', real:true, price:'23,00 €',
         url:'https://www.physiomins.com/digestion-microbiote/435-soin-physiomins-microbiote-equilibre-reequilibre-la-flore-intestinale-mixte-phs0a01505-3663395790900.html',
         images:['img/micro-1.webp','img/micro-2.webp','img/micro-3.webp'],
         badges:['8 souches probiotiques','Sans gluten','Fabriqué en France'],
@@ -795,7 +796,7 @@ const BRANDS = [
           conseils:"1 gélule par jour avec un verre d'eau, de préférence à jeun, 20 à 30 minutes avant un repas.\nConseillé en cas d'inconfort digestif (ballonnements, maux de ventre), notamment lors d'un changement d'alimentation.\n\nPrécautions : ne remplace pas une alimentation variée et équilibrée. Ne pas dépasser la dose journalière. Tenir hors de portée des jeunes enfants. Femmes enceintes ou allaitantes : demander l'avis d'un professionnel de santé. Conserver au sec et au frais.",
           composition:"8 souches probiotiques (Bifidobacterium lactis, Lactobacillus plantarum, L. rhamnosus GG, L. acidophilus…), oligofructose (150 mg, fibre prébiotique), vitamine B2. Gélule végétale.",
           recyclage:"La fiche produit ne donne pas de consigne de tri.\nEn règle générale : flacon ou pilulier vidé au bac de tri des emballages, étui carton au bac papier, selon les consignes de votre commune." } },
-      { name:'Modération', type:'syrup', label:'img/label-mode.jpg', real:true, price:'22,00 € (500 ml)',
+      { name:'Modération', type:'syrup', label:'img/wrap-mode.webp', real:true, price:'22,00 € (500 ml)',
         url:'https://www.physiomins.com/nos-produits/437-soin-physiomins-moderation-maintient-une-glycemie-normale-augmente-la-satiete-limite-les-grignotages-mixte-phs0d20910-3663395862881.html',
         images:['img/mode-1.webp','img/mode-2.webp','img/mode-3.webp'],
         badges:['Vegan','Sans gluten','Fabriqué en France'],
@@ -811,7 +812,7 @@ const BRANDS = [
     greet:"Bienvenue chez Jozz Beauty ! Nos coffrets de Noël sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !",
     // Fiches réelles (source : jozzbeauty.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Coffret Pinceaux Time To Shine', type:'brushset', label:'img/label-brush.jpg', real:true, price:'18,95 €',
+      { name:'Coffret Pinceaux Time To Shine', type:'brushset', label:'img/box-brush.webp', real:true, price:'18,95 €',
         url:'https://jozzbeauty.com/produit/coffret-pinceaux-time-to-shine/',
         images:['img/brush-1.webp','img/brush-2.webp'],
         badges:['5 pinceaux','Pochette dorée incluse'],
@@ -820,7 +821,7 @@ const BRANDS = [
           conseils:"Teint : fond de teint liquide, crème ou poudre, pour un fini uniforme.\nEstompeur : fondre les fards et adoucir les transitions (smoky eye).\nBiseauté : dessiner les sourcils ou un trait d'eye-liner.\nFards à paupières : déposer la couleur sur la paupière mobile.\nRas de cils : travailler au plus près des cils pour intensifier le regard.",
           composition:"Poils doux et manche ergonomique selon la marque. Les matières ne sont pas précisées sur la fiche.",
           recyclage:"Consignes non précisées sur la fiche. La pochette protège les pinceaux de la poussière." } },
-      { name:'Cracker 3 Wishes Trio Yeux', type:'cubebox', label:'img/label-trio.jpg', real:true, price:'11,95 €',
+      { name:'Cracker 3 Wishes Trio Yeux', type:'cubebox', label:'img/box-trio-face.webp', real:true, price:'11,95 €',
         url:'https://jozzbeauty.com/produit/cracker-3-wishes-trio-yeux/',
         images:['img/trio-1.webp','img/trio-2.webp','img/trio-3.webp'],
         badges:['Coffret de Noël','À suspendre au sapin'],
@@ -829,7 +830,7 @@ const BRANDS = [
           conseils:"Champagne : au coin interne ou au centre de la paupière.\nBronze : pour un éclat du soir.\nBrun mat : dans le creux de la paupière ou pour un smoky naturel.\nLa boîte peut se poser sur la table ou se suspendre au sapin.",
           composition:"Base commune : fluorphlogopite synthétique, mica, diméthicone, stéarate de magnésium, silice, nitrure de bore…\nLes pigments varient selon la teinte. Liste INCI complète sur la fiche produit.",
           recyclage:"Un logo de tri figure sur la fiche produit, mais son contenu n'est pas lisible en ligne : se référer à l'emballage." } },
-      { name:'Coffret 5 Vernis The Nail Edit', type:'nailbox', label:'img/label-nail.jpg', real:true, price:'13,95 €',
+      { name:'Coffret 5 Vernis The Nail Edit', type:'nailbox', label:'img/box-nail.webp', real:true, price:'13,95 €',
         url:'https://jozzbeauty.com/produit/coffret-5-vernis-the-nail-edit/',
         images:['img/nail-1.webp','img/nail-2.webp','img/nail-3.webp'],
         badges:['Coffret de Noël','Collection The Christmas Party'],
@@ -845,7 +846,7 @@ const BRANDS = [
     greet:"Bonjour ! Pur Eden, ce sont des soins bio aux huiles essentielles, fabriqués en France. Je vous conseille volontiers.",
     // Fiches réelles (source : pureden.fr, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Concentré Anti-rides Nuit', type:'pdropper', label:'img/label-conc.jpg', real:true, price:'56,00 € (30 ml)',
+      { name:'Concentré Anti-rides Nuit', type:'pdropper', label:'img/print-conc.webp', real:true, price:'56,00 € (30 ml)',
         url:'https://pureden.fr/produits/concentre-anti-rides-nuit/',
         images:['img/conc-1.webp','img/conc-2.webp'],
         badges:['Certifié bio','Vegan','Fabriqué en France'],
@@ -854,7 +855,7 @@ const BRANDS = [
           conseils:"Le soir, comme un sérum, sur le visage, le cou et le décolleté bien nettoyés.\nRésultat annoncé par la marque : -24 % de rides en 4 semaines (mesure sur 21 volontaires).",
           composition:"Huiles de tournesol, de noisette, de germe de blé et de ricin, huiles essentielles de lavande, thym, cyprès et romarin, vitamine E.",
           recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche." } },
-      { name:'Déodorant Fraîcheur Fabuleux', type:'rollon', label:'img/label-deo.jpg', real:true, price:'10,50 € (50 ml)',
+      { name:'Déodorant Fraîcheur Fabuleux', type:'rollon', label:'img/print-deo.webp', real:true, price:'10,50 € (50 ml)',
         url:'https://pureden.fr/produits/deodorant-fraicheur-fabuleux/',
         images:['img/deo-1.webp','img/deo-2.webp','img/deo-3.webp'],
         badges:['100 % d\'origine naturelle','Vegan','Fabriqué en France'],
@@ -863,7 +864,7 @@ const BRANDS = [
           conseils:"Appliquer sur une peau propre et sèche.\nIl neutralise les odeurs grâce à un actif antibactérien, avec un parfum frais d'agrumes.",
           composition:"Citrate de triéthyle (actif antibactérien issu de la fermentation du maïs), extrait de mauve bio, aloe vera bio, alcool, propanediol, parfum.",
           recyclage:"La marque indique des emballages recyclables, en privilégiant le verre et le plastique recyclé.\nLa consigne de tri précise n'est pas indiquée sur la fiche." } },
-      { name:'SOS Peau Nette', type:'rolltube', label:'img/label-sos.jpg', real:true, price:'20,00 € (10 ml)',
+      { name:'SOS Peau Nette', type:'rolltube', label:'img/wrap-sos.webp', real:true, price:'20,00 € (10 ml)',
         url:'https://pureden.fr/produits/sos-peau-nette/',
         images:['img/sos-1.webp','img/sos-2.webp'],
         badges:['Cosmos Organic','100 % d\'origine naturelle','Fabriqué en France'],
@@ -980,7 +981,7 @@ function geo(kind, ...a) {
   return geoCache.get(k);
 }
 function mesh(g, m, x=0, y=0, z=0, parent) {
-  const o = new THREE.Mesh(g, m); o.position.set(x, y, z);
+  const o = new THREE.Mesh(g, m); o.position.set(x, y, z); if (m.userData.ro) o.renderOrder = m.userData.ro;   // liquide, puis verre, puis impression
   if (parent) parent.add(o);
   return o;
 }
@@ -1012,11 +1013,12 @@ function PHYS_GLASS() {
 
 const texLoader = new THREE.TextureLoader();
 const labelMats = new Map();
-function labelMat(url) {
+function labelMat(url, ink = false) {   // ink : impression sur le flacon, fond transparent
   if (!labelMats.has(url)) {
     loadState.texTotal++;
     const t = texLoader.load(url, texDone, undefined, texDone); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    labelMats.set(url, new THREE.MeshStandardMaterial({ map:t, roughness:.55 }));
+    const m = new THREE.MeshStandardMaterial({ map:t, color:'#ebebeb', roughness:.55, envMapIntensity:.4, transparent:ink, depthWrite:!ink }); if (ink) m.userData.ro = 3;
+    labelMats.set(url, m);
   }
   return labelMats.get(url);
 }
@@ -1065,7 +1067,7 @@ function woodMat() {
   x.fillStyle = '#4e3426'; x.fillRect(0, 0, 128, 64);
   for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(${Math.random() < .5 ? '30,18,12' : '110,78,56'},${.12 + Math.random() * .2})`; x.fillRect(Math.random() * 128, 0, 1 + Math.random() * 2, 64); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
-  return (woodM = new THREE.MeshStandardMaterial({ map:t, roughness:.72 }));
+  return (woodM = new THREE.MeshStandardMaterial({ map:t, color:'#b7a197', roughness:.6, envMapIntensity:.5 }));
 }
 const autoLabels = new Map();
 function autoLabelMat(p, brand, cw, ch) {
@@ -1090,128 +1092,234 @@ function autoLabelMat(p, brand, cw, ch) {
   return autoLabels.get(key);
 }
 
+/* ---------- v2.2 : verre, liquides et étiquettes ---------- */
+// profil de révolution relevé sur photo : [rayon, hauteur] en pixels, K = mètres par pixel
+function prof(key, K, pts, seg = 48) {
+  const k = `p:${key}:${seg}`;
+  if (!latheCache.has(k)) latheCache.set(k, new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * K, y * K)), seg));
+  return latheCache.get(k);
+}
+// verre : presque invisible de face, marqué sur les bords, et les reflets restent visibles (effet de Fresnel)
+const fresCache = new Map();
+function fresnelMat(color, a0, a1, o = {}) {
+  const k = color + a0 + a1 + JSON.stringify(o);
+  if (!fresCache.has(k)) {
+    const m = new THREE.MeshStandardMaterial({ color, roughness:.05, metalness:0, envMapIntensity:1, transparent:true, depthWrite:false, ...o });
+    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
+      `float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.6);
+       diffuseColor.a = min(1., mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, fr) + max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b)) * .55);
+       #include <opaque_fragment>`); };
+    m.customProgramCacheKey = () => `fres${a0},${a1}`; m.userData.ro = 2; fresCache.set(k, m);
+  }
+  return fresCache.get(k);
+}
+const liqCache = new Map();
+function liquidMat(color, opacity, roughness = .25) {
+  const k = color + opacity;
+  if (!liqCache.has(k)) {
+    const m = new THREE.MeshStandardMaterial({ color, roughness, envMapIntensity:.15, transparent:true, opacity, emissive:new THREE.Color(color).multiplyScalar(.1) });
+    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ab = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+      outgoingLight *= mix(vec3(1.), diffuse * .55 + .12, ab); vec3 nn = normalize(normal);
+      outgoingLight *= 1. + .55 * pow(max(0., 1. - abs(nn.x + .42) * 2.4), 2.) + .3 * pow(max(0., 1. - abs(nn.x - .62) * 4.), 2.);   // lumière concentrée par le verre
+      diffuseColor.a = min(1., diffuseColor.a + ab * .45);
+      #include <opaque_fragment>`); };
+    m.customProgramCacheKey = () => 'liq';
+    m.userData.ro = 1; liqCache.set(k, m);
+  }
+  return liqCache.get(k);
+}
+// étiquette ou impression enroulée autour du flacon, entre les hauteurs y0 et y1. half = demi-angle ; tour complet par défaut
+const paperBack = new THREE.MeshStandardMaterial({ color:'#e9e6df', roughness:.8, side:THREE.BackSide });
+function band(g, K, R, y0, y1, m, seg, half = Math.PI) {
+  const full = half === Math.PI, n = full ? seg : Math.ceil(seg * half / Math.PI) + 2, r = (R + 1.2) * K + .0001;
+  const G = geo('cyl', r, r, (y1 - y0) * K, n, 1, true, -half, half * 2);
+  mesh(G, m, 0, (y0 + y1) / 2 * K, 0, g);
+  if (!full) mesh(G, paperBack, 0, (y0 + y1) / 2 * K, 0, g);   // dos de l'étiquette, vu à travers le flacon
+}
+const cutMats = new Map();
+function cutMat(url, o = {}) {   // image détourée (fenêtre du coffret, pochette)
+  if (!cutMats.has(url)) { const m = labelMat(url).clone(); m.alphaTest = .5; Object.assign(m, o); cutMats.set(url, m); }
+  return cutMats.get(url);
+}
+function tintedLogo(url, color) {
+  const k = url + color;
+  if (!cutMats.has(k)) { const m = labelMat(url, true).clone(); m.color.set(color); m.userData.ro = 3; cutMats.set(k, m); }
+  return cutMats.get(k);
+}
+function ribbonGeo(key, pts, w) {   // ruban plat qui suit une courbe
+  const k = 'rub' + key; if (latheCache.has(k)) return latheCache.get(k);
+  const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0))), N = 48, pos = [], idx = [];
+  c.getSpacedPoints(N).forEach((p, i) => { const tw = Math.sin(i / N * Math.PI) * .35; [-1, 1].forEach(s => pos.push(p.x + s * w / 2 * Math.sin(tw), p.y, p.z + s * w / 2 * Math.cos(tw))); if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); G.setIndex(idx); G.computeVertexNormals();
+  latheCache.set(k, G); return G;
+}
+let brisM;
+function bristleMat() {   // poils : bordeaux à la base, pointe claire
+  if (brisM) return brisM;
+  const t = textureFrom(256, 128, (x, w, h) => {
+    const gr = x.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#6b2c35'); gr.addColorStop(.42, '#8a444d'); gr.addColorStop(.72, '#dcbfc6'); gr.addColorStop(1, '#f3e8ec'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { x.fillStyle = i % 2 ? 'rgba(60,20,28,.13)' : 'rgba(255,255,255,.13)'; x.fillRect(Math.random() * w, 0, 1, h); }
+  });
+  return (brisM = new THREE.MeshStandardMaterial({ map:t, roughness:.95, envMapIntensity:.3 }));
+}
+const panMats = new Map();
+function panMat(color) {   // fard pressé, légèrement pailleté
+  if (!panMats.has(color)) {
+    const t = textureFrom(128, 128, (x, w, h) => { x.fillStyle = color; x.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(255,${200 + i % 50},${190 + i % 60},${.05 + Math.random() * .25})`; x.fillRect(Math.random() * w, Math.random() * h, 1, 1); } });
+    panMats.set(color, new THREE.MeshStandardMaterial({ map:t, roughness:.6, metalness:.15 }));
+  }
+  return panMats.get(color);
+}
+
 function buildProduct(p, brand, hq = false) {
+  const SEG = hq ? 80 : 32;
   const glass = hq ? PHYS_GLASS() : GLASS();
   const g = new THREE.Group();
   const P = brand.primary, A = brand.accent;
   switch (p.type) {
-    /* v2.1 : dimensions réelles, en mètres. Chaque flacon est calé sur sa contenance (volume intérieur ≈ ml annoncés),
-       avec épaisseur de verre, jus visible, bague, pas de vis et bouchon aux bonnes proportions. */
-    case 'pilljar': { // pilulier PEHD 150 ml, 30 gélules (Microbiote Équilibré) : Ø 5,8 cm × 9,4 cm bouchon compris
-      const R = .029, H = .086;
-      mesh(lathe('pilljar2', [[0,0],[R-.003,0],[R,.003],[R,H-.009],[R-.003,H-.004],[.0225,H-.0015],[.0225,H+.008],[0,H+.008]]), mat('#2a1620', { roughness:.32, metalness:.05 }), 0, 0, 0, g);
-      mesh(geo('cyl', .0232, .0232, .0022, 30), mat('#24131c', { roughness:.4 }), 0, H + .002, 0, g);   // bague d'inviolabilité
-      const LH = .062, th = LH * .815 / (R * 1.01);
-      mesh(geo('cyl', R*1.01, R*1.01, LH, 36, 1, true, -th/2, th), labelMat(p.label), 0, H * .47, 0, g);
-      const cap = new THREE.Group(); cap.position.y = H - .001; g.add(cap);
-      mesh(ribbedCyl(.0272, .026, 44), mat('#121212', { roughness:.55 }), 0, .013, 0, cap);
-      mesh(geo('cyl', .0262, .0262, .0012, 36), mat('#1c1c1c', { roughness:.3 }), 0, .0262, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.065, twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, H + .008, 0), liquid:'#efe2c8' };
+    /* v2.2 : formes relevées sur les photos officielles. Les profils [rayon, hauteur] sont en pixels de la photo ;
+       K convertit en mètres d'après la contenance (volume intérieur = ml annoncés). */
+    case 'pilljar': { // pilulier (Microbiote Équilibré) : grand couvercle lisse, col à bague ; contenance du pot estimée à 100 ml
+      const K = 1.19e-4;
+      mesh(prof('pj', K, [[0,4],[105,0],[125,2],[150,10],[172,28],[183,48],[187,66],[187.5,90],[187.5,498],[186,522],[181,541],[170,556],[157,568],[151,576],[150,594],[164,597],[167,602],[167,620],[163,626],[150,628],[148,650],[138,650],[136,612],[0,612]], SEG), mat('#1d1013', { roughness:.12, envMapIntensity:.9 }), 0, 0, 0, g);
+      band(g, K, 187.5, 61, 471, labelMat(p.label), SEG);
+      const cap = new THREE.Group(); cap.position.y = 627 * K; g.add(cap);
+      mesh(prof('pjc', K, [[0,0],[172,0],[176,3],[176,8],[174.5,72],[172,82],[166,87],[158,88],[0,88]], SEG), mat('#121213', { roughness:.28, envMapIntensity:.9 }), 0, 0, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.03, aside:.05, twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, 650 * K, 0), liquid:'#efe2c8' };
       break; }
-    case 'syrup': { // flacon Boston ambré 500 ml (Modération) : Ø 7,6 cm × 19 cm bouchon compris
-      const amber = mat('#3a1a08', { roughness:.06, metalness:.05, transparent:true, opacity:.94, envMapIntensity:1.1 });
-      mesh(lathe('syrup2', [[0,0],[.035,0],[.038,.004],[.038,.122],[.0365,.133],[.031,.145],[.022,.153],[.0152,.157],[.0152,.163],[.0165,.164],[.0165,.168],[.0152,.169],[.0152,.172],[0,.172]]), amber, 0, 0, 0, g);
-      mesh(lathe('syrupJus', [[0,.004],[.0348,.004],[.0348,.12],[.033,.131],[.0275,.14],[0,.14]]), mat('#5a1e0c', { roughness:.2 }), 0, 0, 0, g);   // jus derrière le verre
-      const LH = .086, th = LH * .927 / .0385;
-      mesh(geo('cyl', .0385, .0385, LH, 40, 1, true, -th/2, th), labelMat(p.label), 0, .064, 0, g);
-      const cap = new THREE.Group(); cap.position.y = .162; g.add(cap);
-      mesh(ribbedCyl(.0172, .024, 36), mat('#151515', { roughness:.5 }), 0, .012, 0, cap);
-      mesh(geo('cyl', .0165, .0165, .0012, 30), mat('#202020', { roughness:.3 }), 0, .0242, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.075, twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, .172, 0), liquid:'#b8452a' };
+    case 'syrup': { // flacon ambré 500 ml (Modération) : épaules tombantes, bouchon strié à bague d'inviolabilité
+      const K = 2.475e-4;
+      mesh(prof('syj', K, [[0,10],[110,10],[128,18],[140,42],[149,95],[149,385],[143,436],[130,479],[111,522],[78,562],[0,562]], SEG), liquidMat('#3d1407', .95), 0, 0, 0, g);
+      mesh(prof('sy', K, [[0,6],[95,3],[112,0],[122,4],[134,16],[144,38],[151,68],[154,95],[154.5,385],[151.5,414],[147.5,436],[143,458],[135.5,479],[127.5,500],[118,522],[104,543],[83,565],[67,584],[59,600],[57,615],[57,640],[0,640]], SEG), fresnelMat('#2f1105', .72, .96), 0, 0, 0, g);
+      band(g, K, 155, 80, 418, labelMat(p.label), SEG);
+      const black = mat('#141414', { roughness:.35 });
+      mesh(prof('syb', K, [[58,0],[62,0],[66,2],[67,8],[67,22],[64,25],[58,25]], SEG), black, 0, 627 * K, 0, g);
+      mesh(geo('cyl', 48 * K, 48 * K, 2 * K, 28), mat('#140604', { roughness:.6 }), 0, 641 * K, 0, g);   // goulot ouvert
+      const cap = new THREE.Group(); cap.position.y = 654 * K; g.add(cap);
+      mesh(ribbedCyl(67 * K, 50 * K, 60), black, 0, 25 * K, 0, cap);
+      mesh(prof('syc', K, [[69,0],[69,3],[60,10],[0,12]], SEG), black, 0, 49 * K, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.065, twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, 654 * K, 0), liquid:'#b8452a' };
       break; }
-    case 'oilbottle': { // flacon PET 100 ml d'huile de massage (Huile Silhouette) : Ø 3,8 cm × 13 cm
-      mesh(lathe('oil2', [[0,0],[.017,0],[.019,.003],[.019,.088],[.0172,.096],[.0122,.102],[.0096,.104],[.0096,.111],[0,.111]]), glass, 0, 0, 0, g);
-      mesh(lathe('oilJus', [[0,.0025],[.0176,.0025],[.0176,.088],[.0158,.094],[0,.094]]), mat('#eea04a', { roughness:.12, transparent:true, opacity:.9 }), 0, 0, 0, g);
-      const LH = .062, th = LH * .374 / .0193;
-      mesh(geo('cyl', .0193, .0193, LH, 36, 1, true, -th/2, th), labelMat(p.label), 0, .047, 0, g);
-      const cap = new THREE.Group(); cap.position.y = .105; g.add(cap);
-      const white = mat('#f5f5f2', { roughness:.35 });
-      mesh(geo('cyl', .0118, .0122, .021, 30), white, 0, .0105, 0, cap);                         // capsule service
-      mesh(geo('cyl', .0098, .0098, .0016, 26), mat('#e6e6e1', { roughness:.25 }), 0, .0212, 0, cap); // disque basculant
-      g.userData.parts = { type:'cap', obj:cap, lift:.03, aside:.055, twist:true, action:'pour', actionLabel:'Verser quelques gouttes', tilt:true, emit:new THREE.Vector3(0, .111, 0), liquid:'#eea04a' };
+    case 'oilbottle': { // huile de massage : 250 ml, lu sur l'étiquette (Huile Silhouette)
+      const K = 2.759e-4;
+      mesh(prof('oij', K, [[0,7],[76,7],[85,20],[86,40],[86,485],[83.5,503],[79,514],[0,514]], SEG), liquidMat('#e8a520', .74), 0, 0, 0, g);
+      mesh(prof('oi', K, [[0,10],[60,4],[70,0],[80,3],[86,10],[88.5,22],[89,40],[89,485],[88,497],[85,510],[78,522],[66,533],[53,541],[46,544],[44,548],[44,556],[0,556]], SEG), fresnelMat('#ffffff', .06, .6), 0, 0, 0, g);
+      band(g, K, 89, 84, 455, labelMat(p.label), SEG);
+      const cap = new THREE.Group(); cap.position.y = 549 * K; g.add(cap);
+      mesh(prof('oic', K, [[0,0],[45,0],[46.5,2],[46.5,50],[45,58],[41,64],[35,66],[0,66]], SEG), mat('#f4f5f5', { roughness:.3 }), 0, 0, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.055, twist:true, action:'pour', actionLabel:'Verser quelques gouttes', tilt:true, emit:new THREE.Vector3(0, 556 * K, 0), liquid:'#eea04a' };
       break; }
-    case 'pdropper': { // flacon pipette 30 ml (Concentré Anti-rides Nuit) : Ø 3,3 cm × 10,5 cm pipette comprise
-      mesh(lathe('pdrop2', [[0,0],[.015,0],[.0165,.003],[.0165,.052],[.0146,.057],[.0098,.0603],[.0086,.0612],[.0086,.066],[0,.066]]), mat('#f3d65a', { roughness:.12, transparent:true, opacity:.88, envMapIntensity:1.1 }), 0, 0, 0, g);
-      mesh(lathe('pdropJus', [[0,.004],[.0148,.004],[.0148,.044],[0,.044]]), mat('#e9b92c', { roughness:.2, transparent:true, opacity:.75 }), 0, 0, 0, g);
-      const LH = .036, th = LH * .65 / .0168;
-      mesh(geo('cyl', .0168, .0168, LH, 36, 1, true, -th/2, th), labelMat(p.label), 0, .028, 0, g);
-      const cap = new THREE.Group(); cap.position.y = .061; g.add(cap);
-      mesh(geo('cyl', .0104, .0104, .019, 32), mat('#d9d9d9', { metalness:.9, roughness:.16 }), 0, .0095, 0, cap);
-      mesh(geo('cyl', .0106, .0106, .0015, 32), mat('#bdbdbd', { metalness:.9, roughness:.3 }), 0, .0005, 0, cap);
-      const bulb = new THREE.Group(); bulb.position.y = .019; cap.add(bulb);
-      const rubber = mat('#f3f2ee', { roughness:.55 }); // tétine en caoutchouc blanc, comme sur la photo
-      mesh(geo('cyl', .0074, .0078, .016, 20), rubber, 0, .008, 0, bulb);
-      mesh(geo('sph', .0074, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), rubber, 0, .016, 0, bulb);
-      mesh(geo('cyl', .0022, .0014, .054, 10), GLASS(), 0, -.027, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.062, aside:.055, twist:false, action:'drop', actionLabel:'Presser la pipette', emitObj:cap, emit:new THREE.Vector3(0, -.054, 0), squeeze:bulb, liquid:'#f0c840' };
+    case 'pdropper': { // flacon pipette 30 ml en verre dépoli, à pied (Concentré Anti-rides Nuit)
+      const K = 8.5e-5;
+      mesh(prof('pdj', K, [[0,42],[152,42],[172,54],[180,76],[180,566],[174,592],[154,612],[0,612]], SEG), liquidMat('#efc008', .97, .5), 0, 0, 0, g);
+      mesh(prof('pd', K, [[0,0],[138,0],[148,4],[152,12],[152,34],[160,38],[172,46],[180,60],[182.5,76],[182.5,570],[180,592],[172,608],[158,618],[140,622],[100,624],[98,640],[0,640]], SEG), fresnelMat('#ead36a', .28, .8, { roughness:.55 }), 0, 0, 0, g);
+      band(g, K, 182.5, 86, 528, labelMat(p.label, true), SEG);
+      const cap = new THREE.Group(); cap.position.y = 622 * K; g.add(cap);
+      mesh(prof('pdc', K, [[0,0],[114,0],[117,3],[117,196],[114,200],[0,200]], SEG), mat('#dcdcdc', { metalness:1, roughness:.12 }), 0, 0, 0, cap);
+      const bulb = new THREE.Group(); bulb.position.y = 200 * K; cap.add(bulb);
+      mesh(prof('pdb', K, [[54,0],[54,10],[52.5,14],[52.5,132],[49,153],[40,171],[24,182],[0,185]], SEG), fresnelMat('#eef1f2', .28, .85), 0, 0, 0, bulb);
+      mesh(prof('pdi', K, [[0,0],[46,0],[46,26],[38,30],[0,30]], 24), mat('#c9ccce', { roughness:.2 }), 0, 0, 0, bulb);
+      mesh(geo('cyl', 24 * K, 14 * K, 480 * K, 14), fresnelMat('#ffffff', .2, .8), 0, -240 * K, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.052, aside:.045, twist:false, action:'drop', actionLabel:'Presser la pipette', emitObj:cap, emit:new THREE.Vector3(0, -480 * K, 0), squeeze:bulb, liquid:'#f0c840' };
       break; }
-    case 'rollon': { // déodorant roll-on 50 ml (Déodorant Fraîcheur Fabuleux) : Ø 3,9 cm × 12 cm capot compris
-      const pp = mat('#f7f7f4', { roughness:.32 });
-      mesh(lathe('rollon2', [[0,0],[.0172,0],[.0195,.003],[.0195,.066],[.0186,.07],[.0172,.072],[0,.072]]), pp, 0, 0, 0, g);
-      const LH = .05, th = LH * .703 / .0197;
-      mesh(geo('cyl', .0197, .0197, LH, 36, 1, true, -th/2, th), labelMat(p.label), 0, .034, 0, g);
-      mesh(geo('cyl', .0142, .0172, .008, 30), pp, 0, .076, 0, g);                                   // logement de bille
-      const ball = mesh(geo('sph', .0125, 24, 16), mat('#ffffff', { roughness:.06, metalness:.05, transparent:true, opacity:.92 }), 0, .0815, 0, g);
-      const cap = new THREE.Group(); cap.position.y = .07; g.add(cap);
-      const capM = mat('#fbfbf9', { roughness:.28 });
-      mesh(geo('cyl', .0199, .0199, .03, 36), capM, 0, .015, 0, cap);
-      mesh(geo('sph', .0199, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), capM, 0, .03, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.04, aside:.055, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
+    case 'rollon': { // déodorant bille 50 ml : corps imprimé, grand capot en dôme (Déodorant Fraîcheur Fabuleux)
+      const K = 9.1e-5, pp = mat('#edf1f4', { roughness:.3 });
+      mesh(prof('ro', K, [[0,0],[165,0],[178,4],[190,14],[216,44],[217.5,56],[217.5,640],[216,652],[207,654],[205,690],[190,712],[168,728],[0,728]], SEG), pp, 0, 0, 0, g);
+      band(g, K, 217.5, 88, 615, labelMat(p.label, true), SEG);
+      const ball = mesh(geo('sph', 152 * K, 36, 24), mat('#ffffff', { roughness:.08 }), 0, 740 * K, 0, g);
+      const cap = new THREE.Group(); cap.position.y = 655 * K; g.add(cap);
+      mesh(prof('roc', K, [[0,0],[214,0],[217.5,3],[217.5,82],[215.5,85],[217,89],[214,121],[212,153],[208.5,184],[201,215],[190,247],[175,278],[157,309],[135,341],[112,360],[88,369],[60,372],[0,373]], SEG), mat('#f3f6f8', { roughness:.36 }), 0, 0, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.045, aside:.055, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
       break; }
-    case 'rolltube': { // roll-on verre 10 ml (SOS Peau Nette) : Ø 1,9 cm × 9,4 cm capot compris
-      mesh(lathe('rolltube2', [[0,0],[.0085,0],[.0095,.002],[.0095,.064],[.0082,.066],[.0078,.068],[0,.068]]), glass, 0, 0, 0, g);
-      mesh(lathe('rolltubeJus', [[0,.0035],[.0078,.0035],[.0078,.058],[0,.058]]), mat('#6b5420', { roughness:.2, transparent:true, opacity:.85 }), 0, 0, 0, g);
-      const LH = .046, th = LH * .266 / .0097;
-      mesh(geo('cyl', .0097, .0097, LH, 28, 1, true, -th/2, th), labelMat(p.label), 0, .032, 0, g);
-      mesh(geo('cyl', .0068, .0078, .006, 20), mat('#f2f2f0', { roughness:.4 }), 0, .07, 0, g);
-      const ball = mesh(geo('sph', .0048, 16, 12), mat('#e8e8e8', { metalness:.9, roughness:.12 }), 0, .0745, 0, g);
-      const cap = new THREE.Group(); cap.position.y = .064; g.add(cap);
-      mesh(geo('cyl', .0101, .0101, .03, 28), mat('#fbfbf9', { roughness:.3 }), 0, .015, 0, cap);
-      mesh(geo('cyl', .0096, .0096, .0012, 24), mat('#efefec', { roughness:.25 }), 0, .0302, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.045, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
+    case 'rolltube': { // roll-on en verre 10 ml (SOS Peau Nette)
+      const K = 7.07e-5;
+      mesh(prof('rtj', K, [[0,22],[98,22],[112,32],[113,60],[113,1004],[110,1024],[102,1038],[0,1040]], SEG), liquidMat('#4d3806', .95), 0, 0, 0, g);
+      mesh(prof('rt', K, [[0,0],[100,0],[112,6],[116,18],[116,1010],[114,1028],[106,1042],[90,1046],[88,1066],[0,1066]], SEG), fresnelMat('#cfc6a4', .06, .6), 0, 0, 0, g);
+      band(g, K, 116, 94, 978, labelMat(p.label), SEG);
+      mesh(prof('rth', K, [[0,0],[88,0],[88,26],[74,40],[0,40]], 28), mat('#f4f4f2', { roughness:.35 }), 0, 1050 * K, 0, g);
+      const ball = mesh(geo('sph', 66 * K, 24, 16), mat('#e8e8e8', { metalness:1, roughness:.1 }), 0, 1096 * K, 0, g);
+      const cap = new THREE.Group(); cap.position.y = 1044 * K; g.add(cap);
+      mesh(prof('rtc', K, [[0,0],[99,0],[101,3],[98.5,205],[95,220],[86,229],[76,231],[0,231]], SEG), mat('#f7f8f8', { roughness:.3 }), 0, 0, 0, cap);
+      g.userData.parts = { type:'cap', obj:cap, lift:.03, aside:.032, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball };
       break; }
-    case 'cubebox': { // boîte cadeau cube à ruban (Cracker 3 Wishes)
-      const S = .075, red = mat('#d3302e', { roughness:.55 });
-      mesh(geo('box', S, S, S), red, 0, S/2, 0, g);
-      mesh(geo('plane', S * .98, S * .98), labelMat(p.label), 0, S/2, S/2 + .0006, g);
-      const lid = new THREE.Group(); lid.position.set(0, S, -S/2); g.add(lid);
-      mesh(geo('box', S + .002, .003, S + .002), red, 0, .0015, S/2, lid);
-      const rib = mesh(new THREE.TorusGeometry(.018, .0025, 8, 20, Math.PI), mat('#e23a3a', { roughness:.35 }), 0, .003, S/2, lid);
+    case 'cubebox': { // cube cadeau à ruban de satin (Cracker 3 Wishes) ; dimensions estimées
+      const S = .075, red = mat('#cf1f2b', { roughness:.45 }), T = .0016;
+      [[0, 'img/box-trio-face.webp'], [1, 'img/box-trio-cote.webp'], [2, 'img/box-trio-face.webp'], [3, 'img/box-trio-cote.webp']].forEach(([k, u]) => {
+        const f = new THREE.Group(); f.rotation.y = k * Math.PI / 2; g.add(f);
+        mesh(geo('box', S - T, S, T), red, 0, S / 2, S / 2 - T / 2 - .0002, f); mesh(geo('plane', S, S), labelMat(u), 0, S / 2, S / 2, f);
+      });
+      mesh(geo('box', S - T, T, S - T), red, 0, T / 2, 0, g);
+      const lid = new THREE.Group(); lid.position.set(0, S, -S / 2); g.add(lid);
+      mesh(geo('box', S + .0006, .0018, S + .0006), red, 0, .0009, S / 2, lid);
+      const satin = mat('#e0202c', { roughness:.32, side:THREE.DoubleSide });
+      mesh(ribbonGeo('cube', [[0,0],[.002,.016],[.005,.036],[.013,.058],[.022,.068],[.0275,.064],[.026,.05],[.016,.028],[.006,.011],[.001,0]], .0085), satin, 0, .0018, S / 2, lid);
       const content = new THREE.Group(); content.position.y = S * .45; g.add(content);
-      [['#c9a46a', '#b9786c'], ['#d9c7a4', '#e3cbb0'], ['#8a4b2c', '#7b4b3f']].forEach(([c, pan], i) => {
-        const cpt = new THREE.Group(); cpt.position.y = i * .013; content.add(cpt);
-        mesh(geo('cyl', .028, .028, .011, 30), mat(c, { roughness:.35, metalness:.2 }), 0, 0, 0, cpt);
-        mesh(geo('cyl', .021, .021, .002, 26), mat(pan, { roughness:.85 }), 0, .0058, 0, cpt);
-      });
-      g.userData.parts = { type:'hinge', obj:lid, content, rise:.07 };
+      let fan = null;
+      if (hq) {   // trois fards empilés, vus de face, qui s'étagent comme sur la photo ; le premier porte le couvercle au logo
+        const discs = [['#7d4324', '#74443f', -.022], ['#d8bb8a', '#cba891', -.011], ['#b98742', '#99564f', 0]].map(([tray, pan, z]) => {
+          const c = new THREE.Group(); c.position.z = z; content.add(c);
+          const b = mesh(prof('tray', .001, [[0,0],[26.5,0],[28,1.2],[28,7.6],[27.2,8.6],[24,8.8],[23.4,8],[23.2,7],[0,7]], 56), mat(tray, { roughness:.32, metalness:.15 }), 0, 0, 0, c); b.rotation.x = Math.PI / 2;
+          const q = mesh(geo('cyl', .0228, .0228, .001, 48), panMat(pan), 0, 0, .0074, c); q.rotation.x = Math.PI / 2;
+          mesh(geo('box', .012, .003, .004), mat(tray, { roughness:.45, metalness:.1 }), 0, -.0268, .0062, c);
+          return c;
+        });
+        const cov = new THREE.Group(); cov.position.z = .0105; content.add(cov);
+        const cm = mesh(prof('cov', .001, [[0,0],[27.5,0],[28.3,.8],[28.3,3],[27.4,3.9],[0,4]], 56), mat('#dfb08d', { roughness:.35, metalness:.2 }), 0, 0, 0, cov); cm.rotation.x = Math.PI / 2;
+        mesh(geo('plane', .026, .0133), tintedLogo('img/logo-jozz-white.png', '#1a1210'), 0, .003, .0043, cov);
+        fan = t => { discs[1].position.y = .024 * t; discs[2].position.y = .048 * t; cov.position.y = .066 * t; };
+      }
+      g.userData.parts = { type:'hinge', obj:lid, content, rise:.07, fan };
       break; }
-    case 'nailbox': { // coffret plat à fenêtre (The Nail Edit)
-      const BW = .17, BH = .088, BD = .026;
-      mesh(geo('box', BW, BH, BD), mat('#7a2034', { roughness:.5 }), 0, BH/2, 0, g);
-      mesh(geo('plane', BW * .99, BH * .99), labelMat(p.label), 0, BH/2, BD/2 + .0006, g);
+    case 'nailbox': { // coffret à fenêtre (The Nail Edit) : vrais flacons visibles derrière la découpe ; dimensions estimées
+      const BW = .2, BH = .0999, BD = .03, wine = mat('#6d1d33', { roughness:.5 });
       const content = new THREE.Group(); g.add(content);
-      ['#c8202f', '#7d1428', '#6a2340', '#b0182c', '#efeaea'].forEach((c, i) => { // flacons ronds à long capot doré, comme sur la photo
-        const b = new THREE.Group(); b.position.set(-.06 + i * .03, .012, 0); content.add(b);
-        mesh(lathe('nail', [[0,0],[.0095,0],[.0108,.003],[.0108,.019],[.0085,.024],[.0045,.026],[0,.026]]), mat(c, { roughness:.12, transparent:i === 4, opacity:i === 4 ? .55 : 1 }), 0, 0, 0, b);
-        mesh(geo('cyl', .0058, .0062, .03, 18), GOLD(), 0, .041, 0, b);
-      });
+      if (!hq) {   // en rayon : boîte fermée, photo de la face avant
+        mesh(geo('box', BW, BH, BD), wine, 0, BH / 2, 0, g); mesh(geo('plane', BW, BH), labelMat('img/box-nail.webp'), 0, BH / 2, BD / 2 + .0003, g);
+      } else {
+        const dark = mat('#34101c', { roughness:.7 }), T = .0012;
+        mesh(geo('box', BW, BH, T), wine, 0, BH / 2, -BD / 2, g); mesh(geo('plane', BW - .002, BH - .002), dark, 0, BH / 2, -BD / 2 + T, g);
+        [[0, T / 2], [0, BH - T / 2]].forEach(([x, y]) => mesh(geo('box', BW, T, BD), wine, x, y, 0, g));
+        [-1, 1].forEach(sd => mesh(geo('box', T, BH, BD), wine, sd * (BW / 2 - T / 2), BH / 2, 0, g));
+        mesh(geo('box', BW - .003, .0012, BD - .003), dark, 0, .0185, 0, g);
+        mesh(geo('plane', BW, BH), cutMat('img/box-nail-ajour.webp'), 0, BH / 2, BD / 2 + .0002, g);
+        const K = 2e-4, gold = mat('#ecc983', { metalness:1, roughness:.2 });
+        ['#8f0518', '#43091a', '#782636', '#5a0d20', null].forEach((c, i) => {
+          const b = new THREE.Group(); b.position.set((-.329 + [0, .164, .327, .491, .653][i]) * BW, .0192, 0); content.add(b);
+          if (c) mesh(prof('nlj', K, [[0,30],[34,31],[45,40],[55,112],[54,124],[42,131],[0,131]], 40), mat(c, { roughness:.18, envMapIntensity:.7 }), 0, 0, 0, b);
+          mesh(prof('nl', K, [[0,0],[38,0],[43,5],[46,14],[60,112],[60,122],[56,131],[46,136],[30,138],[0,138]], 40), fresnelMat('#ffffff', c ? .05 : .16, .65), 0, 0, 0, b);
+          mesh(prof('nlc', K, [[0,0],[40,0],[41,3],[28,133],[25,138],[0,138]], 40), gold, 0, 132 * K, 0, b);
+          mesh(geo('cyl', 60.5 * K, 51.5 * K, 66 * K, 14, 1, true, -.72, 1.44), labelMat('img/print-nail.webp', true), 0, 75 * K, 0, b);
+        });
+      }
+      g.userData.parts = { type:'reveal', obj:content, rise:.088, spread:0 };
+      break; }
+    case 'brushset': { // coffret vitrine : pochette dorée, cinq pinceaux corail et bandeau (Time To Shine) ; dimensions estimées
+      const BW = .17, BH = .1435, BD = .03, gold = mat('#d8b871', { roughness:.38, metalness:.45 });
+      const content = new THREE.Group(); g.add(content);
+      if (!hq) {
+        mesh(geo('box', BW, BH, BD), gold, 0, BH / 2, 0, g); mesh(geo('plane', BW, BH), labelMat('img/box-brush.webp'), 0, BH / 2, BD / 2 + .0003, g);
+      } else {
+        const T = .0014, F = .0052;
+        mesh(geo('box', BW, BH, T), gold, 0, BH / 2, -BD / 2, g); mesh(geo('plane', BW - .003, BH - .003), mat('#6c6f71', { roughness:.6 }), 0, BH / 2, -BD / 2 + T, g);
+        [T / 2, BH - T / 2].forEach(y => mesh(geo('box', BW, T, BD), gold, 0, y, 0, g)); [-1, 1].forEach(sd => mesh(geo('box', T, BH, BD), gold, sd * (BW - T) / 2, BH / 2, 0, g));
+        [F / 2, BH - F / 2].forEach(y => mesh(geo('box', BW, F, T), gold, 0, y, BD / 2, g)); [-1, 1].forEach(sd => mesh(geo('box', F, BH, T), gold, sd * (BW - F) / 2, BH / 2, BD / 2, g));
+        const pg = new THREE.PlaneGeometry(.153, .1115, 16, 12), pp = pg.attributes.position;   // pochette légèrement bombée
+        for (let i = 0; i < pp.count; i++) pp.setZ(i, .007 * Math.cos(pp.getX(i) / .153 * Math.PI) * Math.cos(pp.getY(i) / .1115 * Math.PI));
+        pg.computeVertexNormals(); mesh(pg, cutMat('img/pochette.webp', { roughness:.42, metalness:.25 }), 0, .0585, -.0105, g);
+        mesh(geo('plane', BW - 2 * F, .0325), labelMat('img/bande-brush.webp'), 0, BH * .44, BD / 2 - .0012, g);
+        mesh(geo('plane', .044, .0224), tintedLogo('img/logo-jozz-white.png', '#e3b95c'), 0, BH * .165, BD / 2 - .001, g);
+        mesh(geo('plane', BW - 2 * F, BH - 2 * F), fresnelMat('#ffffff', .05, .5), 0, BH / 2, BD / 2 - .0005, g);
+        const K = 2.95e-4, coral = mat('#f7806f', { roughness:.3 }), fer = mat('#dcb070', { metalness:1, roughness:.22 });
+        // [x, manche, virole, poils, rayon manche, rayon des poils]
+        [[-.303, 245, 113, 100, 17, 39], [-.11, 312, 82, 46, 10, 19], [.053, 312, 78, 42, 10.5, 14.5], [.195, 312, 84, 24, 8.5, 10], [.337, 312, 88, 26, 8, 6.5]].forEach(([x, h, f, w, r, q], i) => {
+          const b = new THREE.Group(); b.position.set(x * BW, .006, .0045); content.add(b);
+          mesh(prof('bh' + i, K, [[0,0],[r*.55,1],[r*.72,8],[r*.8,60],[r,h*.8],[r*.92,h],[0,h]], 28), coral, 0, 0, 0, b);
+          mesh(prof('bf' + i, K, [[r*.97,0],[r*.97,4],[r*.9,8],[r*.9,f*.6],[Math.max(r*.8,q*.62),f],[0,f]], 28), fer, 0, h * K, 0, b);
+          const t = mesh(prof('bb' + i, K, [[q*.6,0],[q*.82,w*.2],[q,w*.45],[q*.93,w*.66],[q*.66,w*.87],[q*.3,w*.97],[0,w]], 28), bristleMat(), 0, (h + f - 1) * K, 0, b); if (i) t.scale.z = .55;
+          if (i === 3) t.rotation.z = -.12;   // pinceau biseauté
+        });
+      }
       g.userData.parts = { type:'reveal', obj:content, rise:.075 };
-      break; }
-    case 'brushset': { // coffret transparent de pinceaux (Time To Shine)
-      const BW = .12, BH = .1, BD = .025;
-      mesh(geo('box', BW, BH, BD), mat('#d9c38d', { roughness:.4, metalness:.4 }), 0, BH/2, 0, g);
-      mesh(geo('plane', BW * .99, BH * .99), labelMat(p.label), 0, BH/2, BD/2 + .0006, g);
-      const content = new THREE.Group(); g.add(content);
-      // manches roses, viroles dorées, poils clairs à pointe rosée (photo) ; tout tient dans la boîte fermée
-      const bristle = mat('#f1e4de', { roughness:.95 }), tip = mat('#d99098', { roughness:.95 });
-      [.022, .018, .016, .013, .011].forEach((w, i) => {
-        const b = new THREE.Group(); b.position.set(-.04 + i * .02, 0, 0); content.add(b);
-        mesh(geo('cyl', .0033, .0038, .056, 10), mat('#f2a39c', { roughness:.35 }), 0, .033, 0, b);
-        mesh(geo('cyl', .0042, .0036, .013, 12), GOLD(), 0, .0675, 0, b);
-        mesh(geo('cyl', w * .42, w * .2, w * .7, 12), bristle, 0, .074 + w * .35, 0, b);
-        mesh(geo('sph', w * .42, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), tip, 0, .074 + w * .7, 0, b);
-      });
-      g.userData.parts = { type:'reveal', obj:content, rise:.06 };
       break; }
     case 'cure': { // coffret de cure Physiomins
       const bw = .15, bh = .11, bd = .07;
@@ -1219,21 +1327,21 @@ function buildProduct(p, brand, hq = false) {
       mesh(geo('plane', bw * .94, bh * .94), autoLabelMat(p, brand, 320, 235), 0, bh/2, bd/2 + .0006, g);
       mesh(geo('box', bw + .002, .012, bd + .002), mat('#ffffff', { roughness:.4 }), 0, .006, 0, g);
       break; }
-    case 'lsg': { // flacon Les Senteurs Gourmandes 100 ml : verre rectangulaire 6,6 × 3,6 cm, 12,3 cm bouchon bois compris
-      const BW = .066, BH = .088, BD = .036, BASE = .012, WALL = .004;
-      mesh(roundedSlab(BW, BH, BD, .006), glass, 0, 0, 0, g);                                                          // verre
-      mesh(roundedSlab(BW - .004, BASE, BD - .004, .004), hq ? PHYS_GLASS() : mat('#ffffff', { transparent:true, opacity:.5, roughness:.05 }), 0, .001, 0, g); // fond épais
-      const JW = BW - 2 * WALL, JD = BD - 2 * WALL, JH = (BH - BASE - WALL) * .9;                                    // ≈ 100 ml de jus, rempli à 90 %
-      mesh(roundedSlab(JW, JH, JD, .003), hq ? mat(p.color, { roughness:.12 }) : mat(p.color, { roughness:.15, transparent:true, opacity:.85 }), 0, BASE + .0005, 0, g);
-      mesh(geo('cyl', .0016, .0016, BH - BASE - .006, 8), mat('#ffffff', { transparent:true, opacity:.45 }), 0, BASE + (BH - BASE) / 2, -.004, g); // tube plongeur
-      mesh(geo('cyl', .0112, .0116, .0075, 28), mat('#d8d8d8', { metalness:.85, roughness:.22 }), 0, BH + .0035, 0, g);              // bague sertie
-      mesh(geo('cyl', .0056, .0056, .011, 16), mat('#e5e5e5', { metalness:.85, roughness:.2 }), 0, BH + .012, 0, g);                 // poussoir
-      const nozzle = mesh(geo('cyl', .0011, .0011, .001, 8), mat('#1a1a1a'), 0, BH + .0135, .0056, g); nozzle.rotation.x = Math.PI / 2; // orifice du diffuseur
-      const capG = new THREE.Group(); capG.position.y = BH + .007; g.add(capG);
-      mesh(geo('cyl', .0124, .0124, .033, 32), woodMat(), 0, .0165, 0, capG);                                                        // bouchon bois
-      g.userData.parts = { type:'cap', obj:capG, lift:.045, aside:.06, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, BH + .0135, .006) };
-      const LH = .048, LW = LH * 256/333;
-      mesh(geo('plane', LW, LH), labelMat(p.label), 0, BH * .53, BD/2 + .0008, g);                                                 // étiquette avant
+    case 'lsg': { // flacon Les Senteurs Gourmandes 100 ml : verre ROND à fond épais, étiquette collée sur l'arrondi, bouchon bois
+      const K = 1.124e-4, clair = p.name.includes('Monoï');
+      mesh(prof('lsj', K, [[0,116],[150,117],[188,122],[204,134],[209,150],[209,686],[206,698],[198,705],[0,705]], SEG), liquidMat(p.color, clair ? .36 : .66), 0, 0, 0, g);   // jus
+      mesh(prof('lsb', K, [[0,3],[186,4],[204,12],[208,26],[208,100],[196,112],[150,112],[0,110]], SEG), fresnelMat('#' + new THREE.Color(p.color).multiplyScalar(.75).getHexString(), clair ? .2 : .36, .85), 0, 0, 0, g);                              // fond de verre massif, teinté par le jus
+      mesh(prof('ls', K, [[0,0],[190,0],[205,4],[212,13],[214,26],[214,692],[211.5,705],[204,714],[190,720],[64,722],[62,740],[0,740]], SEG), fresnelMat(clair ? '#8fa9b0' : '#' + new THREE.Color(p.color).lerp(new THREE.Color('#fff2d8'), .35).getHexString(), .04, .6), 0, 0, 0, g);   // verre
+      const metal = mat('#d8d8d8', { metalness:.95, roughness:.18 }), plast = fresnelMat('#ffffff', .22, .7);
+      mesh(prof('lsp', K, [[0,0],[20,2],[24,30],[60,60],[82,74],[82,104],[0,104]], 32), plast, 0, 618 * K, 0, g);                                                 // pompe vue à travers le verre
+      const tube = mesh(geo('cyl', 7 * K, 7 * K, 500 * K, 8), mat('#f3f3ee', { roughness:.3 }), -38 * K, 375 * K, 0, g); tube.rotation.z = -.15;                    // tube plongeur, un peu de biais
+      mesh(prof('lsm', K, [[0,0],[70,0],[72,3],[72,34],[68,38],[0,38]], 40), metal, 0, 721 * K, 0, g);                                                              // bague sertie
+      mesh(prof('lsa', K, [[0,0],[47,0],[48,4],[48,66],[44,72],[0,70]], 32), metal, 0, 759 * K, 0, g);                                                              // poussoir
+      const nz = mesh(geo('cyl', 9 * K, 9 * K, 3 * K, 14), mat('#26221f'), 0, 800 * K, 48 * K, g); nz.rotation.x = Math.PI / 2;
+      const capG = new THREE.Group(); capG.position.y = 728 * K; g.add(capG);
+      mesh(prof('lsc', K, [[0,0],[105,0],[108,3],[108,241],[105,246],[99,248],[0,248]], SEG), woodMat(), 0, 0, 0, capG);                                            // bouchon bois
+      g.userData.parts = { type:'cap', obj:capG, lift:.04, aside:.045, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, 800 * K, 52 * K) };
+      band(g, K, 214, 232, 610, labelMat(p.label), SEG, .754);                                                                                                     // étiquette enroulée sur ±43°
       break; }
     case 'bottle':
       mesh(geo('box', .11, .14, .055), glass, 0, .07, 0, g);
@@ -1354,7 +1462,7 @@ function flushBatches() {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.computeBoundingSphere();
-    const mm = new THREE.Mesh(g, b.m); mm.castShadow = b.shadow; mm.receiveShadow = true; b.group.add(mm);
+    const mm = new THREE.Mesh(g, b.m); mm.renderOrder = b.m.userData.ro || 0; mm.castShadow = b.shadow; mm.receiveShadow = true; b.group.add(mm);
   });
   batchMap.clear();
 }
@@ -2585,7 +2693,7 @@ function sizeOf(p, brand) {
 const loCache = new Map(), stockGroups = [];
 function lowGeo(G) {
   if (loCache.has(G.uuid)) return loCache.get(G.uuid);
-  const P = G.parameters, h = n => Math.max(8, Math.round(n / 2.5)); let L = G;
+  const P = G.parameters, h = n => Math.max(8, 2 * Math.round(n / 4)); let L = G;
   if (G.type === 'CylinderGeometry' && !G.userData.ribbed) L = new THREE.CylinderGeometry(P.radiusTop, P.radiusBottom, P.height, h(P.radialSegments), 1, P.openEnded, P.thetaStart, P.thetaLength);
   else if (G.type === 'LatheGeometry') L = new THREE.LatheGeometry(P.points, h(P.segments), P.phiStart, P.phiLength);
   else if (G.type === 'SphereGeometry') L = new THREE.SphereGeometry(P.radius, h(P.widthSegments), Math.max(4, P.heightSegments >> 1), P.phiStart, P.phiLength, P.thetaStart, P.thetaLength);
@@ -2686,6 +2794,7 @@ function makeShop(brand) {
   shopZones.push({ brand, floor, group:s, vendor:vendorP, host:hostP });
 }
 BRANDS.forEach(makeShop);
+BRANDS.find(b => b.id === 'jozz').products.forEach(p => buildProduct(p, BRANDS[2], true));   // précharge les images des coffrets détaillés
 
 /* =========================================================
    AMBIANCE : jour/nuit, Noël, neige, passants
@@ -4543,10 +4652,10 @@ function toggleOpen() {
     steps.push(handBack());
   } else if (P.type === 'hinge') {
     steps.push(handTo());
-    steps.push([.6, k => { const t = opening ? k : 1 - k; o.rotation.x = -2.5 * t; if (P.content) P.content.position.y = base.y * 0 + .075 * .45 + P.rise * t; rightHand.position.copy(grip(.2, .05)); }, sfx.box]);
+    steps.push([.6, k => { const t = opening ? k : 1 - k; o.rotation.x = -2.5 * t; if (P.content) P.content.position.y = .075 * .45 + P.rise * t; if (P.fan) P.fan(t); rightHand.position.copy(grip(.2, .05)); }, sfx.box]);
     steps.push(handBack());
   } else {
-    steps.push([.7, k => { const t = opening ? k : 1 - k; o.position.y = base.y + P.rise * t; o.children.forEach((c, i) => { c.rotation.z = (i - (o.children.length - 1) / 2) * -.16 * t; }); }, sfx.box]);
+    steps.push([.7, k => { const t = opening ? k : 1 - k; o.position.y = base.y + P.rise * t; o.children.forEach((c, i) => { c.rotation.z = (i - (o.children.length - 1) / 2) * -.16 * t * (P.spread ?? 1); }); }, sfx.box]);
   }
   sfx.box();
   seq(steps, () => { ins.isOpen = opening; ins.busy = false; ins.hold = opening; renderActions(); });
