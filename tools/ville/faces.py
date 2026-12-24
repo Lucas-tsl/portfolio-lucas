@@ -112,12 +112,12 @@ def effacer_bords(im, gauche, droite, zone):
     return Image.composite(im.convert('RGB'), Image.new('RGB', im.size, fond), m.filter(ImageFilter.GaussianBlur(w * .012)))
 
 
-def derouler(im):
-    """Étiquette photographiée sur un cylindre : on retrouve le demi-tour à plat."""
+def derouler(im, demi=np.pi / 2):
+    """Étiquette photographiée sur un cylindre, remise à plat. demi : angle vu de part et d'autre du milieu, un quart de tour par défaut."""
     a = np.asarray(im)
     w = a.shape[1]
-    t = (np.arange(w) + .5) / w * np.pi - np.pi / 2
-    x = np.clip((np.sin(t) + 1) / 2 * w - .5, 0, w - 1)
+    t = ((np.arange(w) + .5) / w * 2 - 1) * demi
+    x = np.clip((np.sin(t) / np.sin(demi) + 1) / 2 * w - .5, 0, w - 1)
     g = np.floor(x).astype(int)
     d = np.minimum(g + 1, w - 1)
     k = (x - g)[None, :, None]
@@ -189,6 +189,40 @@ def composer(im, blocs, ratio, couleur, w=900):
     return sortie
 
 
+def raviver(im, aplats):
+    """Étiquette aux aplats francs, photographiée de trop loin : les fonds redeviennent unis et le bord des lettres redevient net.
+    aplats : [bas de la bande en part de la hauteur, couleur, force de l'encre (0 : bande sans texte)], de haut en bas."""
+    a = np.asarray(im.convert('RGB'), float)
+    h, w = a.shape[:2]
+    fond, haut = np.zeros_like(a), 0
+    for bas, couleur, _ in aplats:
+        fond[haut:round(bas * h)] = [int(couleur[i:i + 2], 16) for i in (1, 3, 5)]
+        haut = round(bas * h)
+    gris = np.asarray(im.convert('L').filter(ImageFilter.GaussianBlur(w / 900)), float)
+    encre = np.zeros((h, w))
+    haut = 0
+    for bas, _, _ in aplats:   # chaque bande a sa lumière : le fond est ce qu'elle a de plus clair, colonne par colonne
+        z = slice(haut, round(bas * h))
+        clair = np.percentile(gris[z], 88, axis=0)
+        k = w // 8 | 1
+        clair = np.convolve(np.pad(clair, k // 2, 'edge'), np.ones(k) / k, 'valid')
+        encre[z] = np.clip(1 - gris[z] / clair[None], 0, 1)
+        haut = z.stop
+    plein = Image.fromarray((encre * 255).astype('uint8')).filter(ImageFilter.MaxFilter(max(3, w // 90) | 1)).filter(ImageFilter.GaussianBlur(w / 220))
+    plein = np.maximum(np.asarray(plein, float) / 255, .02)   # noirceur du trait voisin : un texte gris reste gris
+    t = np.clip((encre / plein - .34) / .34, 0, 1)
+    t = t * t * (3 - 2 * t) * np.clip((plein - .10) / .10, 0, 1) 
+    haut, marge = 0, round(.02 * w)   # au bord de l'étiquette et entre deux bandes, une ombre n'est pas un trait
+    for bas, _, force in aplats:
+        z = slice(haut, round(bas * h))
+        t[z] *= np.minimum(1, plein[z] * force)
+        t[max(0, z.start - marge // 2):z.start + marge // 2] = t[z.stop - marge // 2:z.stop] = 0
+        haut = z.stop
+    t[:, :marge] = t[:, -marge:] = 0
+    noir = np.array([28, 26, 24.])
+    return Image.fromarray((fond * (1 - t[..., None]) + noir * t[..., None]).round().astype('uint8'))
+
+
 def assembler(im, cases, colonnes, cote=200):
     """Une vignette carrée par fard, rangées dans l'ordre de maquillage.json. Le jeu rend à chacune la forme de son godet."""
     grille = Image.new('RGB', (colonnes * cote, -(-len(cases) // colonnes) * cote))
@@ -239,7 +273,7 @@ def main():
             w = max(np.hypot(*(c[1] - c[0])), np.hypot(*(c[2] - c[3])))
             h = max(np.hypot(*(c[3] - c[0])), np.hypot(*(c[2] - c[1])))
             ratio = s.get('ratio') or h / w
-            w = min(900, round(max(w, h / ratio) * (s.get('k', 1.5) if im.width < 1100 else 1)))
+            w = min(900, round(max(w, h / ratio) * (s.get('k', 1.5) if im.width < 1100 or s.get('aplats') else 1)))
             coins, (haut, bas) = np.array(s['coins'], float), s.get('arc', (0, 0))
             cote = coins[[3, 2]] - coins[[0, 1]]   # les arcs débordent des quatre coins : on relève la zone un peu plus grande
             coins = np.concatenate([coins[:2] - cote * max(0, -haut), coins[[2, 3]] + cote[::-1] * max(0, bas)])
@@ -253,12 +287,12 @@ def main():
             if s.get('lisse'):
                 face = eclairer(face, s['lisse'], bool(s.get('marges')))
             if s.get('cylindre'):
-                face = derouler(face)
+                face = derouler(face, s.get('demi', np.pi / 2))
             if s.get('marges'):
                 face = effacer_bords(face, *s['marges'], s['lisse'])
             if s.get('tourne'):
                 face = face.rotate(s['tourne'], expand=True)
-            face = face.filter(ImageFilter.UnsharpMask(1.6, 70, 2))
+            face = raviver(face, s['aplats']) if s.get('aplats') else face.filter(ImageFilter.UnsharpMask(1.6, 70, 2))
             if s.get('encre'):
                 face = encrer(face, s['encre'])
             if s.get('voile'):

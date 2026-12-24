@@ -54,7 +54,9 @@ test.describe("La ville, tous les chantiers ensemble", () => {
     await expect(page.locator("#roue button").first()).toBeHidden();
     await expect(page.locator("#qBtn")).toBeHidden();
     const [enigme, dialogue] = await Promise.all([page.locator("#qHud").boundingBox(), page.locator("#vendeur").boundingBox()]);
-    expect(enigme!.x + enigme!.width).toBeLessThanOrEqual(dialogue!.x);
+    // Le vendeur parle en sous-titres, en bas : l'énigme reste entièrement au-dessus ou à côté
+    const separes = enigme!.x + enigme!.width <= dialogue!.x || enigme!.y + enigme!.height <= dialogue!.y;
+    expect(separes, JSON.stringify({ enigme, dialogue })).toBe(true);
 
     // La roue laisse la place au carnet
     await jeu(page, (g) => { g.VENDEURS.fermer(); g.MULTI.roue.ouvrir(); });

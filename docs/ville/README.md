@@ -14,7 +14,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vraies faces des produits, prises sur les photos officielles | `public/ville/js/faces.js`, images `public/ville/catalogue/faces/`, voir plus bas |
 | Coffrets et cures : habillage des boîtes, calage, objets de maquillage | `public/ville/js/coffrets.js` |
 | Maquillage Jozz : palettes, poudriers, mascaras, gloss, crayons | `public/ville/js/maquillage.js` |
-| Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
+| Tubes, flacons, pots et étuis Pûr Eden et Physiomins, gel douche et étiquettes des parfums des Senteurs Gourmandes | `public/ville/js/contenants.js` |
 | Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
 | Essai des coffrets et palettes : article sorti sur le plateau, teintes, échantillon ; liste des articles (sans 3D, testée) | `public/ville/js/essais.js`, `essais.css` ; `articles.js` |
 | Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
@@ -36,6 +36,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vitrines : produits, factices géants, écran, affiche, bandeau défilant | `public/ville/js/vitrines.js`, voir plus bas |
 | Messages lus en haut des sites des marques | `src/lib/ville-bandeaux.ts`, route `/api/ville-bandeaux` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
+| Interface plein cadre : lieu, menu unique, sous-titres du vendeur, action du moment ; couleurs de toute l'interface | `public/ville/js/plein-cadre.js` et `public/ville/css/plein-cadre.css`, voir plus bas |
 | Du panier aux vrais sites des marques | `public/ville/js/achats.js`, voir plus bas |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
@@ -110,7 +111,7 @@ Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du pr
 - `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
 - Au dos d'un flacon ou d'un tube, que les photos ne montrent pas, `faces.js` prolonge les couleurs sans répéter le texte.
 
-Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant), `arc` (flèche des bords haut et bas quand la photo est prise d'un peu haut, en part de la hauteur), `marges` (part gauche et droite au-delà desquelles la couleur unie remplace les textes de côté, illisibles une fois déroulés). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
+Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant), `arc` (flèche des bords haut et bas quand la photo est prise d'un peu haut, en part de la hauteur), `marges` (part gauche et droite au-delà desquelles la couleur unie remplace les textes de côté, illisibles une fois déroulés), `demi` (avec `cylindre`, demi-angle couvert par la face quand elle ne fait pas un demi-tour), `aplats` (étiquette aux couleurs franches prise de loin : fonds unis et lettres remises au net). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
 
 Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.json` efface les textes de la face et les récrit au même endroit (pâte à tartiner, 402). Ne recopier que ce qui se lit sur l'emballage.
 
@@ -154,6 +155,18 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Interface plein cadre
+
+La 3D occupe tout l'écran. En haut, le nom du lieu, le panier s'il n'est pas vide, et Menu. En bas, l'action du moment et ce que vise le regard. `plein-cadre.js` n'a pas d'état propre : il relit celui du jeu et appelle les fonctions existantes, reçues dans `creerPleinCadre(ctx)`.
+
+- **Menu unique** (`#pause`) : plan, panier, quêtes, visiteurs, personnage, paramètres, statistiques, commandes, règles, portfolio, avec la carte à droite. Une nouvelle fonction s'ajoute là, pas à l'écran.
+- **Un seul panneau ouvert à la fois**, en plein écran sur la scène assombrie. `toutFermer()` ferme les autres ; `body.cPanneau` cache le reste.
+- **Vendeur en sous-titres** : seule la dernière réplique s'affiche, « Relire » montre tout l'échange. S'il est loin, on s'avance jusqu'au comptoir, le regard se tourne vers lui et le champ se resserre (`loupe.serrer`).
+- **Touche T** : `action()` choisit selon la situation. Sur la place il ouvre le plan ; en boutique il parle au vendeur ; pendant la conversation il mène au rayon ; en suivant le vendeur il prend le produit ; produit en main il l'ajoute au panier. Il s'efface pendant un mini-jeu.
+- **Une seule carte** (`#minimap`), déplacée entre le menu, le plan et l'écran (réglage « Mini-carte à l'écran », éteint au départ).
+- **Fiche produit** : tout défile dans `#insCorps`, sauf les boutons d'achat (`.insCta`) qui restent entiers dessous, quelle que soit la hauteur d'écran ; texte à gauche, objet au centre, photos à droite ; sur téléphone, objet à gauche et fiche à droite. `insLayout` centre l'objet entre les deux.
+- **Couleurs, police, arrondis** : les variables en tête de `plein-cadre.css`. Dans les panneaux, les mêmes variables sont inversées (texte clair) : écrire `var(--encre)` et non une couleur.
 
 ## Du panier aux vrais sites
 
@@ -289,14 +302,14 @@ python3 tools/ville/portee.py
 python3 tools/ville/quetes.py acces
 python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
 npm run build
-npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-plein-cadre.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
 
 ## Quand plusieurs modules se partagent l'écran
 
-- **Touches déjà prises** : E, F, C, M, B, V, G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
+- **Touches déjà prises** : E, F, C, M, B, V, T (action du moment), G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
 - Pendant une conversation avec un vendeur, `body.vdOuvert` est posé : le carnet et la roue ne s'ouvrent pas, l'énigme passe à gauche du dialogue.
 - Un nouvel élément d'interface s'ajoute à la liste de `quetes.css` (`.qpanneau`, `.qcine`), pour disparaître pendant les jeux et la cinématique.
 - `tests/e2e/ville-ensemble.spec.ts` vérifie ces croisements.
