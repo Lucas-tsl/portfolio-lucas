@@ -40,12 +40,22 @@ describe("produits fidèles aux photos", () => {
     const dossier = path.join(process.cwd(), "public/ville/catalogue/faces"), planche = await sharp(path.join(dossier, "planche.webp")).metadata();
     const sources = JSON.parse(readFileSync(path.join(process.cwd(), "tools/ville/faces.json"), "utf8"));
     expect(Object.keys(faces)).toEqual(Object.keys(sources)); // un ajout dans la source impose de relancer faces.py
+    const essayage = JSON.parse(readFileSync(path.join(process.cwd(), "public/essayage/catalogue.json"), "utf8")) as { produits: { id: string }[] };
+    const permanents = new Set(essayage.produits.map((p) => p.id.replace(/-/g, ""))); // gamme permanente Jozz : « glowplus » pour glow-plus
     for (const [cle, f] of Object.entries(faces)) {
-      expect(ids.has(cle.split("-")[0]), cle).toBe(true);
+      expect(ids.has(cle.split("-")[0]) || permanents.has(cle), cle).toBe(true);
       const [x, y, l, h] = f.vignette, image = await sharp(path.join(dossier, `${cle}.webp`)).metadata();
       expect(x + l, cle).toBeLessThanOrEqual(planche.width!);
       expect(y + h, cle).toBeLessThanOrEqual(planche.height!);
       expect(image.height! / image.width!, cle).toBeCloseTo(f.ratio, 2);
+    }
+  });
+  it("chaque produit de la gamme permanente Jozz a ses photos officielles", () => {
+    const essayage = path.join(process.cwd(), "public/essayage"), json = (f: string) => JSON.parse(readFileSync(path.join(essayage, f), "utf8"));
+    const photos: Record<string, string[]> = json("photos/index.json");
+    for (const p of json("catalogue.json").produits as { id: string }[]) {
+      expect(photos[p.id]?.length, p.id).toBeGreaterThan(0);
+      for (const u of photos[p.id]) expect(readFileSync(path.join(process.cwd(), "public", u)).length, u).toBeGreaterThan(1000);
     }
   });
   it("toutes les palettes et tous les poudriers Jozz sont décrits, avec des teintes valides", () => {

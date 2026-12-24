@@ -171,6 +171,24 @@ def encrer(im, couleur):
     return Image.fromarray(np.dstack([teinte, alpha]).round().astype('uint8'), 'RGBA')
 
 
+def composer(im, blocs, ratio, couleur, w=900):
+    """Impression sur flacon, recomposée depuis l'étui où la même encre est noire sur fond clair.
+    blocs : zone de l'étui puis place sur le flacon, en pourcentages (x0, y0, x1, y1 chacune)."""
+    gris = im.convert('L')
+    fond = np.asarray(gris.filter(ImageFilter.MaxFilter(41)).filter(ImageFilter.GaussianBlur(14)), float)
+    net = np.asarray(gris.filter(ImageFilter.GaussianBlur(1.3)), float)   # le flou efface le grain du carton
+    encre = np.clip((.72 - net / fond) / .30, 0, 1)
+    encre = Image.fromarray((encre * 255).astype('uint8'))
+    toile = Image.new('L', (w, round(w * ratio)))
+    for *zone, a, b, c, d in blocs:
+        x0, y0, x1, y1 = [round(v / 100 * t) for v, t in zip(zone, im.size * 2)]
+        a, b, c, d = [round(v / 100 * t) for v, t in zip((a, b, c, d), toile.size * 2)]
+        toile.paste(encre.crop((x0, y0, x1, y1)).resize((c - a, d - b), Image.LANCZOS), (a, b))
+    sortie = Image.new('RGBA', toile.size, couleur)
+    sortie.putalpha(toile)
+    return sortie
+
+
 def assembler(im, cases, colonnes, cote=200):
     """Une vignette carrée par fard, rangées dans l'ordre de maquillage.json. Le jeu rend à chacune la forme de son godet."""
     grille = Image.new('RGB', (colonnes * cote, -(-len(cases) // colonnes) * cote))
@@ -214,7 +232,9 @@ def main():
             if s.get('cases'):
                 face = assembler(im, s['cases'], s['colonnes'], 200 if len(s['cases']) > 1 else 640)
                 face.save(sortie, quality=84, method=6)
-        if not s.get('cases') and (not o.refs or ref in o.refs or not sortie.exists()):
+            elif s.get('blocs'):
+                composer(im, s['blocs'], s['ratio'], s['encre']).save(sortie, quality=88, method=6)
+        if not s.get('cases') and not s.get('blocs') and (not o.refs or ref in o.refs or not sortie.exists()):
             c = np.array(s['coins'], float) * [[im.width / 100, im.height / 100]]
             w = max(np.hypot(*(c[1] - c[0])), np.hypot(*(c[2] - c[3])))
             h = max(np.hypot(*(c[3] - c[0])), np.hypot(*(c[2] - c[1])))
