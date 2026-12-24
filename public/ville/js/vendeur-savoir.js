@@ -70,12 +70,14 @@ const titre = (n) => (n === n.toUpperCase() && !EXCEPTIONS.test(n) ? n.toLowerCa
 export function construireFiches({ boutique, gamme = {}, sites = {}, jozz = [], conseils = {}, vendeurs = {} }) {
   const S = sites[boutique] || {}, aJour = Object.keys(S).length > 0, atout = {};
   for (const f of (conseils.familles && conseils.familles[boutique]) || []) Object.assign(atout, f.membres);
-  const L = ((vendeurs[boutique] || {}).vedettes || []).map((v, i) => ({ ref: '*' + i, nom: v.nom, type: v.type, cents: v.prix, faits: v.desc, stock: true, vedette: true }));
+  // contenances du site, comme dans la fiche du jeu (conseil.js)
+  const formatsDe = (id) => Object.entries((S[id] && S[id].contenances) || ((conseils.formats || {})[boutique] || {})[id] || {}).map(([ml, [cents, stock]]) => ({ ml: +ml, cents, stock: !!stock })).sort((a, b) => a.ml - b.ml);
+  const L = ((vendeurs[boutique] || {}).vedettes || []).map((v, i) => { const F = v.id ? formatsDe(v.id) : []; return { ref: '*' + i, nom: v.nom, type: v.type, cents: F.length ? Math.min(...F.map((x) => x.cents)) : v.prix, des: F.length > 1, faits: v.desc, stock: true, vedette: true, formats: F.length ? F : undefined }; });
   const produits = (gamme[boutique] || {}).produits || [], connus = new Set(produits.map((p) => p.id));
   const nouveaux = Object.entries(S).filter(([id, s]) => s.nouveau && !connus.has(id)).map(([id, s]) => ({ id, nom: s.nom, type: s.nouveau.type || 'Nouveauté', prix: s.prix }));   // parus sur le site depuis la dernière gamme
   for (const p of [...produits, ...nouveaux]) {
     const s = S[p.id]; if (aJour && !s) continue;
-    const F = Object.entries((s && s.contenances) || {}).map(([ml, [cents, stock]]) => ({ ml: +ml, cents, stock: !!stock })).sort((a, b) => a.ml - b.ml);
+    const F = formatsDe(p.id);
     L.push({ ref: p.id, nom: titre(p.nom), type: p.type, cents: (s && s.prix) || p.prix, des: F.length > 1 || !!(s && s.apartir), faits: faitsDe(boutique, p.type, s && s.desc), atout: atout[p.id], stock: !s || s.stock !== false, formats: F.length ? F : undefined });
   }
   if (boutique === 'jozz') for (const p of jozz) if (p.id !== 'trio-3-wishes') L.push({ ref: 'g:' + p.id, nom: p.nom.replace(/ ! Cream Stick$/, ''), type: p.type, cents: Math.round(p.prix * 100), faits: faitsDe('jozz', p.type, p.desc), atout: atout['g:' + p.id], stock: true, teintes: p.teintes.length > 1 ? p.teintes.map((t) => t.nom.replace(/^N°\d+ /, '').toLowerCase()) : undefined });
@@ -147,6 +149,7 @@ export function chercher(fiches, message, { limite = 3, sauf = [] } = {}) {
     if ((max && f.cents > max) || (min && f.cents < min) || sauf.includes(f.ref)) continue;
     if (f.sensible && !mots(f.type).some((m) => Q.get(m) === 1)) continue;
     let note = 0; for (const [m, w] of Q) if (f.sac.has(m)) note += w * f.sac.get(m) * Math.log(1 + fiches.length / df.get(m));
+    const T = mots(f.type); if (T.length && T.every((m) => Q.get(m) === 1)) note *= 1.4;   // le type exact demandé passe avant un nom qui le contient (porte-clés « rouge à lèvres »)
     if (refus.some((m) => f.sac.has(m))) note *= .15;
     if (note > 0 || (!Q.size && (max || min))) R.push({ f, note: note * (f.stock ? 1 : .6) + (f.vedette ? .3 : 0) });
   }

@@ -814,6 +814,7 @@ import { SAISONS, TEMPS, saisonDuJour, saisonValide, tempsValide } from './js/sa
 import { creerMultijoueur } from './js/multijoueur.js';
 import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
+import { creerRepere } from './js/repere.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -2789,7 +2790,7 @@ function decorShop(s, brand) {
       brand.products.forEach((p, i) => {
         const prod = { ...p, info:p.info }, g = buildProduct(prod, brand), a = i * Math.PI * 2 / 3;
         g.position.set(-4.2 + Math.cos(a) * .42, 1.055, 2.6 + Math.sin(a) * .42); g.rotation.y = -a + Math.PI / 2;
-        g.userData = { kind:'product', product:prod, brand }; s.add(g); interactables.push(g); hitBox(g, sizeOf(prod, brand));
+        g.userData = { kind:'product', product:prod, brand, rayon:{ genre:'bar', titre:'Testeurs' } }; s.add(g); interactables.push(g); hitBox(g, sizeOf(prod, brand));
         const card = mesh(geo('plane', .07, .03), new THREE.MeshStandardMaterial({ map:textTexture('Testeur', { w:280, h:120, bg:'#fbefe0', fg:'#8a5a3b', font:'700 64px Georgia, serif' }), roughness:.6 }), 0, .0, 0, s);
         card.position.set(-4.2 + Math.cos(a) * .6, 1.058, 2.6 + Math.sin(a) * .6); card.rotation.set(-Math.PI / 2, 0, -a - Math.PI / 2);
       });
@@ -3385,18 +3386,21 @@ function makeShop(brand) {
   const stock = [];
   products.forEach((p, k) => sizeOf(p, brand));
   let i = 0;
+  /** Retient le rayon de chaque produit posé par `poser`, pour dire où il se trouve. */
+  const enRayon = (genre, titre, poser) => { const n = interactables.length; poser(); for (const o of interactables.slice(n)) if (o.userData.kind === 'product') o.userData.rayon = { genre:typeof genre === 'string' ? genre : genre(s.worldToLocal(o.getWorldPosition(new THREE.Vector3()))), titre }; };
   units.forEach((u, k) => {
     const [theme, liste] = (brand.rayons && brand.rayons.etageres[k]) || ['', []], R = brand.gamme && RAYONS_JOZZ[k];
     if (theme) mesh(geo('plane', 1.5, .234), rayonMat(theme, brand), 0, 2.06, -.172, u.group);
     stock.push(...u.extra); const q = u.group;
-    u.slots.forEach((slot, j) => { const id = R && R.ids[j], refs = liste[j];
+    enRayon('etagere', theme, () => u.slots.forEach((slot, j) => { const id = R && R.ids[j], refs = liste[j];
       if (!refs && id && brand.gamme.some(p => p.gid === id)) { gammeSlot(q, slot, id, brand, stock); return; }
       if (refs && refs.split(' ').some(r => trouver(brand, r))) garnir(q, { x:slot.x, y:slot.y, z:slot.z + .225, w:.8, fond:true, bord:true }, refs, brand, stock, theme);
-      else stockSlot(q, slot, products[i++ % products.length], brand, i, stock); });
+      else stockSlot(q, slot, products[i++ % products.length], brand, i, stock); }));
   });
   if (brand.rayons) {   // nouveaux présentoirs
-    const R = brand.rayons; ilot(s, 1.1, -.7, brand, R.ilot, stock); colonne(s, 3.75, -.15, brand, R.tour, stock); niches(s, -W / 2 + .36, -.3, Math.PI / 2, brand, R.niches, stock);
-    if (R.caisses) caisses(s, -2.3, .7, 0, brand, R.caisses, stock); else tableRonde(s, -2.3, .9, brand, R.table, stock);
+    const R = brand.rayons;
+    enRayon('ilot', R.ilot[0], () => ilot(s, 1.1, -.7, brand, R.ilot, stock)); enRayon('colonne', R.tour[0], () => colonne(s, 3.75, -.15, brand, R.tour, stock)); enRayon('niches', R.niches[0], () => niches(s, -W / 2 + .36, -.3, Math.PI / 2, brand, R.niches, stock));
+    if (R.caisses) enRayon('caisses', R.caisses[0], () => caisses(s, -2.3, .7, 0, brand, R.caisses, stock)); else enRayon('table', R.table[0], () => tableRonde(s, -2.3, .9, brand, R.table, stock));
   }
   // podium : plateau tournant avec le produit vedette à taille réelle et un chevalet de marque
   const pod = mesh(geo('cyl', .45, .5, .95, 28), mat('#ffffff', { roughness:.4 }), 2.2, .475, 2.6, s); pod.castShadow = true; colliders.push(pod);
@@ -3406,14 +3410,14 @@ function makeShop(brand) {
   mesh(geo('cyl', .16, .17, .03, 32), mat('#f4f4f2', { roughness:.15, metalness:.1 }), 0, .015, 0, turn);
   mesh(geo('box', .14, .06, .14), mat('#ffffff', { transparent:true, opacity:.35, roughness:.03, envMapIntensity:1.4, depthWrite:false }), 0, .06, 0, turn); // socle acrylique
   const hero = buildProduct(products[0], brand); hero.position.y = .09; turn.add(hero);
-  hero.userData = { kind:'product', product:products[0], brand }; interactables.push(hero); hitBox(hero, sizeOf(products[0], brand));
+  hero.userData = { kind:'product', product:products[0], brand, rayon:{ genre:'podium', titre:'Coup de cœur' } }; interactables.push(hero); hitBox(hero, sizeOf(products[0], brand));
   const tent = new THREE.Group(); tent.position.set(2.2, .99, 2.95); s.add(tent);
   [-1, 1].forEach(sd => { const pl = mesh(geo('plane', .2, .12), new THREE.MeshStandardMaterial({ map:textTexture('Coup de cœur', { w:400, h:240, bg:brand.primary, fg:'#ffffff', sub:products[0].name.split(' · ')[0], font:'700 64px Georgia, serif' }), side:THREE.DoubleSide, roughness:.6 }), 0, .055, sd * .025, tent); pl.rotation.x = sd * .38; if (sd < 0) pl.rotation.y = Math.PI; });
 
   decorShop(s, brand);
   interiorDetails(s, brand);
-  amenager(s, brand, stock);
-  VITRINES.poser(s, brand, stock);
+  enRayon(p => p.z < -3 ? 'mur' : 'comptoir', '', () => amenager(s, brand, stock));
+  enRayon('vitrine', '', () => VITRINES.poser(s, brand, stock));
   makeConvo(s, brand);
   addDoors(s);
   const stockG = new THREE.Group(); scene.add(stockG); stockGroups.push(stockG);
@@ -4694,21 +4698,13 @@ function renderQuiz() {
 }
 function findProduct(name) {
   let best = null, bd = Infinity; const v = new THREE.Vector3();
-  interactables.forEach(o => { if (o.userData.kind === 'product' && o.userData.product.name === name) { o.getWorldPosition(v); const d = v.distanceTo(player.pos); if (d < bd) { bd = d; best = o; } } });
+  interactables.forEach(o => { if (o.userData.kind === 'product' && o.userData.product.name === name) { o.getWorldPosition(v); const d = v.distanceTo(player.pos) + (o.userData.rayon?.genre === 'vitrine' ? 100 : 0); if (d < bd) { bd = d; best = o; } } });
   return best;
 }
-const guideArrow = new THREE.Group(); guideArrow.visible = false; scene.add(guideArrow);
-mesh(geo('cone', .11, .28, 16), mat('#ffd76a', { emissive:'#ffb800', emissiveIntensity:1.5 }), 0, 0, 0, guideArrow).rotation.x = Math.PI;
-let guideTarget = null;
+// Produit cherché (vendeur, quiz, quêtes) : cadre et étiquette, voir js/repere.js
+const REPERE = creerRepere({ camera, joueur:player, libre:() => started && !planOpen && !quizOpen && !inspecting && !mirror });
 function startGuide(name) {
-  guideTarget = findProduct(name); if (!guideTarget) return;
-  guideArrow.visible = true; toast('Suivez la flèche', `${name} vous attend sur l’étagère.`, 3500);
-}
-const gv = new THREE.Vector3();
-function updateGuide(dt) {
-  if (!guideTarget) return;
-  guideTarget.getWorldPosition(gv);
-  guideArrow.position.set(gv.x, gv.y + .55 + Math.sin(worldT * 3) * .06, gv.z); guideArrow.rotation.y += dt * 2;
+  const o = findProduct(name); REPERE.viser(o); if (o) toast('Suivez le repère', `${name} est encadré en rayon.`, 3500);
 }
 
 /* =========================================================
@@ -4934,7 +4930,7 @@ function openInspect(t) {
     $('insBuy').href = utm(p.url, 'acheter');
     $('insBuy').textContent = 'Acheter directement sur le site ↗';
   }
-  if (guideTarget && guideTarget.userData.product.name === p.name) { guideTarget = null; guideArrow.visible = false; }
+  if (REPERE.objet && REPERE.objet.userData.product.name === p.name) REPERE.viser(null);
   showPhoto(p); $('insPhoto').classList.toggle('hidden', !!(p.gid || p.ref) && !(p.images || []).length && !VIDEOS.pour(brand, p).length);
   const teintes = p.gid ? brand.gamme.filter(q => q.gid === p.gid) : [];
   $('insShades').classList.toggle('hidden', teintes.length < 2); $('insShades').innerHTML = '';
@@ -5878,7 +5874,7 @@ const VENDEURS = creerVendeurs({
   donnees:{ gamme:GAMMES, sites:SITES, conseils:CONSEILS, vendeurs:await lireJson('catalogue/vendeurs.json') || {}, jozz:GAMME, gammeJozz:RAYONS_JOZZ.map(r => r && r.ids.filter(Boolean)) },
   dire:speak, bulle:(p, texte) => bubble(p.root, texte, 3400, 2.4), son:{ voix:localStorage.getItem('novi-vendeur-voix') !== '0' },
   etiquette:texte => { const { t, a } = nameTex(texte), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, depthWrite:false })); s.scale.set(.12 * a, .12, 1); s.renderOrder = 19; return s; },
-  ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:t => { guideTarget = t; guideArrow.visible = !!t; }, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
+  ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:REPERE.viser, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
   souris:{ liberer() { setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } }, reprendre(touche) { closedAt = performance.now(); if (dragMode || isTouch) return; if (touche) showResume(); else requestLock(); } },
   caisse:openCheckout, quiz:openQuiz, panier:brand => cartCount(cart.filter(l => l.b === brand.id)), occupe:() => inspecting || planOpen || quizOpen || !!mirror,
   vu:brand => { const p = ins.brand === brand.name && ins.product; return !p ? null : p.gid ? 'g:' + p.gid : p.ref || (i => i < 0 ? null : '*' + i)(brand.products.findIndex(q => q.name === p.name)); },
@@ -5912,7 +5908,7 @@ function frame() {
     } else if (!started || !quetes.cadrer(dt)) {
       flyBy();
     }
-    quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); updateGuide(dt); runTweens(dt); updateFx(dt); updateMains(dt);
+    quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); REPERE.maj(); runTweens(dt); updateFx(dt); updateMains(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     fluide.alleger(camera.position); fluide.avancer();
     if (loadState.compile) renderMain();
@@ -5936,7 +5932,7 @@ const quetes = await creerQuetes({
   photo:(b, p) => (p.images || [])[0] || '', personne:() => randomPerson(5), marcher:walkPose, cacherJoueur:() => { if (me.av) me.av.root.visible = false; },
   solide:(x, z, w, d, h) => boxes.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, terrainH(x, z) + h, z + d / 2))),
   nuit:v => { nuitForcee = v; },
-  guider:o => { guideTarget = o; guideArrow.visible = !!o; }, compter:(marque, cle) => { stats.panels[cle] = (stats.panels[cle] || 0) + 1; saveStats(); track('panel', marque, cle); },
+  guider:o => REPERE.viser(o), compter:(marque, cle) => { stats.panels[cle] = (stats.panels[cle] || 0) + 1; saveStats(); track('panel', marque, cle); },
   // fige le jeu et rend la souris pendant un panneau, puis la reprend (clavier : après Échap, le navigateur attend un clic)
   geler:(on, clavier) => {
     if (on) { quizOpen = true; $('resumeHint').classList.add('hidden'); setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } return; }
@@ -5944,7 +5940,7 @@ const quetes = await creerQuetes({
   },
 });
 // crochet de test (sans effet en jeu)
-window.__game = { VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

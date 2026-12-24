@@ -13,18 +13,21 @@
   "vedettes": [
    {
     "nom": "Vanille Patchouli",
+    "id": "660",
     "type": "Eau de parfum",
     "prix": 3900,
     "desc": "Eau de parfum boisée et gourmande. Tête : orange, bergamote. Cœur : anis, miel. Fond : bois de santal, patchouli."
    },
    {
     "nom": "Vanille Monoï",
+    "id": "622",
     "type": "Eau de parfum",
     "prix": 3900,
     "desc": "Eau de parfum solaire et florale. Tête : bergamote, petit grain. Cœur : ylang-ylang, notes solaires (avec jasmin et rose). Fond : musc, vanille."
    },
    {
     "nom": "Vanille Noire",
+    "id": "690",
     "type": "Eau de parfum",
     "prix": 3900,
     "desc": "Eau de parfum gourmande et épicée. Tête : bergamote, baies roses. Cœur : muguet, ylang-ylang. Fond : bois de cèdre, vanille."
