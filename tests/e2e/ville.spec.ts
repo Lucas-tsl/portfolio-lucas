@@ -5,7 +5,7 @@ import { test, expect, type Page } from "@playwright/test";
 // alors afficher la pastille d'état et rester jouable seul.
 
 type Game = {
-  lumiere: { etat: string };
+  lumiere: { etat: string; lieux: { id: string; pret: boolean }[] };
   talkToDev: () => void;
   openInspectFor: (target: unknown) => void;
   shelves: { userData: { product: { name: string } } }[];
@@ -36,9 +36,11 @@ test.describe("La ville du Groupe Novi", () => {
 
   const etatLumiere = (page: Page) => () => page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.etat);
 
-  test("la lumière Blender de la boutique Jozz se charge", async ({ page }) => {
+  test("la lumière Blender des quatre boutiques se charge", async ({ page }) => {
     await enterCity(page);
     await expect.poll(etatLumiere(page), { timeout: 45_000 }).toBe("pret");
+    const pretes = await page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.lieux.filter((l) => l.pret).map((l) => l.id).sort());
+    expect(pretes).toEqual(["jozz", "physiomins", "pureden", "senteurs"]);
   });
 
   test("la ville tient sans la lumière Blender", async ({ page }) => {

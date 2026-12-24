@@ -69,7 +69,7 @@ def calculer(O, porte, monde, rapide, dit):
         q = dedans(O, PP[k] + NN[k] * .01); PP[k] = PP[k] + NN[k] * .13 * ~q[:, None]; q[~q] = dedans(O, PP[k][~q] + NN[k][~q] * .01); ok.append(q)
     ok = np.concatenate(ok); PP, NN = np.concatenate(PP), np.concatenate(NN); cote = int(np.ceil(np.sqrt(len(PP)))); c = capteurs(PP, NN, cote); dit(len(PP), "capteurs, image", cote)
     m = bpy.data.materials.new("mesure"); m.use_nodes = True; im = bpy.data.images.new("mesure", cote, cote, float_buffer=True); t = m.node_tree; i = t.nodes.new("ShaderNodeTexImage"); i.image = im; t.nodes.active = i; c.data.materials.append(m)
-    bpy.ops.object.select_all(action="DESELECT"); c.select_set(True); bpy.context.view_layer.objects.active = c; b = sc.render.bake; b.use_pass_direct = b.use_pass_indirect = True; b.use_pass_color = False; cy.use_denoising = False; cy.samples = 4 if rapide else 40
+    bpy.ops.object.select_all(action="DESELECT"); c.select_set(True); bpy.context.view_layer.objects.active = c; b = sc.render.bake; b.use_pass_direct = b.use_pass_indirect = True; b.use_pass_color = False; cy.use_denoising = False; cy.samples = 4 if rapide else 24
     fond = next(x for x in monde.node_tree.nodes if x.type == "BACKGROUND"); jour = fond.inputs[1].default_value; lampes = [o for o in bpy.data.objects if o.type == "LIGHT" and o != porte]; E = [next(x for x in q.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Emission Strength"] for q in bpy.data.materials if q != m]
     R = {"P": P, "bon": bon, "ok": ok, "n": n}
     for nom, nuit in (("lampes", True), ("jour", False)):

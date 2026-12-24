@@ -51,13 +51,14 @@ def lampe(type_, pos, puissance, couleur, taille=.05, vers=None, angle=1.2):
     if vers is not None:
         import mathutils; o.rotation_euler = mathutils.Vector((vers[0], -vers[2], vers[1])).to_track_quat("-Z", "Y").to_euler()
     return o
-CHAUD, DOUX, ROSE = (1, .80, .58), (1, .88, .74), (1, .16, .38)
+NEON = {"jozz": (1, .16, .38), "senteurs": (1, .34, .11), "physiomins": (.12, .63, .2), "pureden": (.21, .67, .46)}[os.environ.get("BOUTIQUE", "jozz")]   # couleurs des néons de decors.js
+CHAUD, DOUX = (1, .80, .58), (1, .88, .74)
 def rail(x0, z0, x1, z1, n, v):
     for i in range(n):
         t = (i + .5) / n; d = (v[0] * .48, -.88, v[1] * .48); lampe("SPOT", (x0 + (x1 - x0) * t + d[0] * .16, 3.62 + d[1] * .16, z0 + (z1 - z0) * t + d[2] * .16), 330, CHAUD, .05, d)
 rail(-.4, -4.35, 4.5, -4.35, 5, (0, -1)); rail(5, -2.5, 5, 2.6, 5, (1, 0)); rail(-5.1, -4.4, -2.4, -4.4, 3, (0, -1)); rail(-5.4, -1.3, -5.4, .7, 2, (-1, 0))
 for x, z in ((0, 2.6), (4.6, -.4), (-1.2, -1.2)): lampe("POINT", (x, H - 1.42, z), 95, CHAUD, .09)
-lampe("AREA", (-6.7, 3.2, -.3), 16, ROSE, (2.5, .4), (1, 0, 0)); lampe("AREA", (0, 4.7, .3), 60, DOUX, (9, 6), (0, -1, 0))
+lampe("AREA", (-6.7, 3.2, -.3), 16, NEON, (2.5, .4), (1, 0, 0)); lampe("AREA", (0, 4.7, .3), 60, DOUX, (9, 6), (0, -1, 0))
 W = bpy.data.worlds.new("ciel"); sc.world = W; W.use_nodes = True; f = next(n for n in W.node_tree.nodes if n.type == "BACKGROUND"); f.inputs[0].default_value = (.72, .86, 1, 1); f.inputs[1].default_value = 1.4
 PORTE = lampe("AREA", (0, 1.8, D / 2 + .3), 170, (.82, .92, 1), (3, 3), (0, -.25, -1))   # jour qui entre par la porte
 

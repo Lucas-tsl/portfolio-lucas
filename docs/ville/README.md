@@ -18,7 +18,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
 | Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
-| Lumière Blender des boutiques (Jozz pour l'instant) | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
+| Lumière Blender des quatre boutiques | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
@@ -61,26 +61,26 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 
 ## Lumière Blender
 
-La boutique Jozz est éclairée par une lumière calculée d'avance dans Blender Cycles (la version B du labo). Le jeu garde ses meubles, ses produits et ses personnages : `lumiere.js` ajoute quelques lignes au shader de toutes les `MeshStandardMaterial`, et chaque pixel situé dans la boutique lit la lumière de l'endroit où il se trouve.
+Les quatre boutiques sont éclairées par une lumière calculée d'avance dans Blender Cycles (la version B du labo). Le jeu garde ses meubles, ses produits et ses personnages : `lumiere.js` ajoute quelques lignes au shader de toutes les `MeshStandardMaterial`, et chaque pixel situé dans une boutique lit la lumière de l'endroit où il se trouve.
 
-- `volume.bin.gz` : la lumière dans l'air, tous les 16 cm, avec sa direction. Elle éclaire meubles, produits, personnages et objet tenu en main.
+- `volume.webp` : la lumière dans l'air, tous les 16 cm, avec sa direction. Elle éclaire meubles, produits, personnages et objet tenu en main.
 - `carte.webp` : le sol, les murs et le toit, tous les 4 à 5 cm. Elle porte les ombres sous les meubles.
 - `reflets.webp` : panorama de la pièce pour les reflets.
+- `lumiere/mesures.json` : dimensions communes aux quatre boutiques, qui ont la même coque.
 - Lampes et jour sont deux relevés séparés, que le jeu additionne selon l'heure.
-- Les fichiers se chargent une fois la ville ouverte. S'ils manquent, la boutique garde l'éclairage d'origine. `__game.lumiere.activer(false)` compare avec et sans.
+- Les fichiers se chargent une fois la ville ouverte, la boutique la plus proche d'abord. Une boutique dont les fichiers manquent garde l'éclairage d'origine. `__game.lumiere.activer(false)` compare avec et sans.
 - Une matière qui a son propre `onBeforeCompile` doit appeler `lumiere.brancher(s, r)`, sinon elle garde l'ancien éclairage.
 
-Changer un produit de place ne demande rien. Après avoir déplacé un meuble ou une lampe, refaire le calcul (environ 20 minutes sur 4 cœurs) :
+Changer un produit de place ne demande rien. Après avoir déplacé un meuble, une étagère ou une lampe, refaire le calcul (environ 15 minutes par boutique sur 4 cœurs) :
 
 ```
+export BOUTIQUE=jozz LABO=/tmp/bake/jozz            # ou senteurs, physiomins, pureden
 node tools/ville/labo/extraire.mjs
-cd tools/ville/labo && python preparer.py && python elaguer.py
+cd tools/ville/labo && python preparer.py
 python eclairer.py --reflets                        # panorama
 python eclairer.py --volume                         # lumière (--essai --volume : brouillon en 3 minutes)
-python volume_ecrire.py jozz
+python volume_ecrire.py $BOUTIQUE
 ```
-
-Pour une autre boutique : adapter l'extraction et les lampes de `eclairer.py`, écrire dans `lumiere/<boutique>/` et étendre `lumiere.placer` à plusieurs lieux (il n'en gère qu'un).
 
 ## Labo de rendu
 

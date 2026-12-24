@@ -1,7 +1,7 @@
 // Étape 1 : ouvre le vrai jeu dans un navigateur et recopie la boutique Jozz Beauty telle qu'il la construit.
 // Sorties dans $LABO (/tmp/labo par défaut) : scene.json (matières), geo*.bin (triangles), t*.png (textures), pano.png (la place, vue de la boutique).
 // Lancer : node tools/ville/labo/extraire.mjs   (demande Playwright ; $CHROMIUM pour choisir le navigateur)
-//          avec --place pour ne refaire que pano.png
+//          avec --place pour ne refaire que pano.png ; $BOUTIQUE = senteurs, physiomins ou pureden pour une autre boutique que jozz
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '../../../public'), SORTIE = process.env.LABO ?? '/tmp/labo';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 mkdirSync(SORTIE, { recursive: true });
-const PLACE = process.argv.includes('--place');
+const PLACE = process.argv.includes('--place'), BOUTIQUE = process.env.BOUTIQUE ?? 'jozz';
 for (const f of PLACE ? [] : readdirSync(SORTIE)) if (/^(geo\d+\.bin|t\d+\.png)$/.test(f)) rmSync(join(SORTIE, f));   // restes d'une extraction précédente
 
 const serveur = createServer((q, r) => {
@@ -27,10 +27,10 @@ await page.waitForFunction("window.__game && !document.getElementById('start').c
 await page.evaluate("__game.settings.quality='high';__game.applySettings()"); await page.waitForTimeout(500);
 await page.evaluate('window.requestAnimationFrame=()=>0');             // jeu figé : sans carte graphique, il occuperait tout le processeur
 
-const scene = await page.evaluate(async (placeSeule) => {
+const scene = await page.evaluate(async ([placeSeule, boutique]) => {
   const T = await import('three'), G = __game; let racine = G.shelves[0]; while (racine.parent) racine = racine.parent; racine.updateMatrixWorld(true);
   // repère de la boutique : origine au centre du sol, porte vers +z
-  const versBoutique = new T.Matrix4().compose(new T.Vector3(0, .54, 20), new T.Quaternion().setFromEuler(new T.Euler(0, Math.PI, 0)), new T.Vector3(1, 1, 1)).invert();
+  const place = G.lumiere.lieux.find((l) => l.id === boutique).groupe.matrixWorld, versBoutique = place.clone().invert(), centre = new T.Vector3().setFromMatrixPosition(place);
   const b64 = (u) => { let s = ''; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); };
   const matieres = new Map(), images = new Map(), ignores = {}, M = new T.Matrix4(), IM = new T.Matrix4(), N = new T.Matrix3(), q = [new T.Vector3(), new T.Vector3(), new T.Vector3()], w = new T.Vector3(), uv = new T.Vector2(), teinte = new T.Color();
   if (!placeSeule) racine.traverse((o) => {
@@ -72,7 +72,7 @@ const scene = await page.evaluate(async (placeSeule) => {
     c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); await ecrire(`t${i}.png`, c.toDataURL('image/png').split(',')[1]);
   }
   // panorama de la place pris du milieu de la boutique ; tout ce qui est à moins de 8,9 m, donc la boutique, est coupé
-  const cube = new T.WebGLCubeRenderTarget(1024), cc = new T.CubeCamera(8.9, 190, cube); cc.position.set(0, 1.65 + .54, 20); racine.add(cc);
+  const cube = new T.WebGLCubeRenderTarget(1024), cc = new T.CubeCamera(8.9, 190, cube); cc.position.set(centre.x, 1.65 + centre.y, centre.z); racine.add(cc);
   const ton = G.renderer.toneMapping; G.renderer.toneMapping = T.NoToneMapping; cc.update(G.renderer, racine); G.renderer.toneMapping = ton;
   const plat = new T.Scene(), rt = new T.WebGLRenderTarget(2048, 1024), px = new Uint8Array(2048 * 1024 * 4);
   plat.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: { t: { value: cube.texture } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
@@ -82,7 +82,7 @@ const scene = await page.evaluate(async (placeSeule) => {
   for (let y = 0; y < 1024; y++) id.data.set(px.subarray((1023 - y) * 8192, (1024 - y) * 8192), y * 8192); for (let i = 3; i < id.data.length; i += 4) id.data[i] = 255;
   x.putImageData(id, 0, 0); await ecrire('pano.png', c.toDataURL('image/png').split(',')[1]);
   return { out, ignores };
-}, PLACE);
+}, [PLACE, BOUTIQUE]);
 if (!PLACE) writeFileSync(join(SORTIE, 'scene.json'), JSON.stringify(scene));
 console.log(scene.out.length, 'matières', scene.out.reduce((a, x) => a + x.tri, 0), 'triangles, ignorés :', scene.ignores);
 await nav.close(); serveur.close();
