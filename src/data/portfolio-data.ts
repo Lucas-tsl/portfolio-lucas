@@ -122,6 +122,23 @@ export const portfolioData = {
       // Pour corriger le compteur : changer hours et asOf, et passer estimated à false si les heures sont comptées.
       // Estimation : commits de ce dépôt et de novi-map, séances coupées après 2 h sans commit, plus 1 h avant le premier commit de chacune.
       workTime: { hours: 25, estimated: true, asOf: "2026-12-23" },
+      featured: {
+        pitch:
+          "Une petite ville en 3D qui s'ouvre dans le navigateur, sans rien installer. On s'y promène, on entre dans les boutiques des quatre marques du Groupe Novi et on y croise d'autres visiteurs.",
+        metric: { value: "220+", label: "vrais produits à prendre en main" },
+        points: [
+          "Quatre boutiques à visiter, sur ordinateur comme sur téléphone",
+          "Un miroir pour essayer le maquillage Jozz Beauty sur soi",
+          "Chat écrit et voix de proximité entre visiteurs",
+        ],
+        stack: ["Three.js", "JavaScript", "Blender", "WebRTC"],
+        cover: {
+          src: "/images/projects/ville-groupe-novi/cover.webp",
+          alt: "La place de la ville en 3D : la fontaine, les passants et les boutiques Les Senteurs Gourmandes et Physiomins sous les guirlandes",
+          width: 1008,
+          height: 630,
+        },
+      },
       articles: ["ville-3d-groupe-novi-marques-navigateur"],
       resources: [
         { label: "Les quatre boutiques et leurs produits", href: "/projects/ville-groupe-novi/boutiques", description: "La liste en texte, avec le lien vers chaque fiche officielle", kind: "page" },
