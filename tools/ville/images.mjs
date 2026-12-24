@@ -2,6 +2,7 @@
 //   npm run build && npm run start                      (autre terminal)
 //   node tools/ville/images.mjs                         toutes les images ; ou seulement quelques noms : node tools/ville/images.mjs vitrine atelier
 //   node tools/ville/images.mjs film noel|hiver         la vidéo d'aperçu de la page projet (ffmpeg requis)
+//   node tools/ville/images.mjs chargement [noel …]     le fond de l'écran de chargement, une image par saison
 // ESSAI=dossier écrit des JPEG de contrôle à cet endroit et ne touche pas aux images du site. CHROMIUM=chemin d'un Chromium déjà installé.
 // L'horloge du jeu est avancée à la main : mêmes images sur une machine lente.
 // La vidéo dessine 480 images : compter un quart d'heure sans carte graphique.
@@ -206,12 +207,21 @@ async function film(nav, saison) {
   ff.stdin.end(); await fini; await v.page.close();
 }
 
+/** Fond de l'écran de chargement : la place vue d'en haut, à chaque saison. Assombrie et recadrée par la page. */
+async function chargement(nav, saison) {
+  const v = await ouvrir(nav, { taille: [900, 900], suite: `?saison=${saison}&meteo=soleil`, entrer: false, qualite: "medium" }); await v.avance(3);
+  await sansInterface(v.page); await survol(v.page, [5, 4.6, 11.5], [-1, 2.6, -4], 66); const png = await v.page.screenshot(); await v.page.close();
+  const dossier = ESSAI ?? path.join(RACINE, "public/ville/img"); await mkdir(dossier, { recursive: true }); await sharp(png).webp({ quality: 72 }).toFile(path.join(dossier, `chargement-${saison}.webp`));
+}
+
 const demandes = process.argv.slice(2);
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 try {
   if (demandes[0] === "film") {
     if (!["noel", "hiver"].includes(demandes[1])) throw new Error("Choisir film noel ou film hiver.");
     await film(nav, demandes[1]);
+  } else if (demandes[0] === "chargement") {
+    for (const s of demandes.length > 1 ? demandes.slice(1) : ["noel", "hiver", "printemps", "ete", "automne"]) await chargement(nav, s);
   } else {
   const noms = demandes.length ? demandes : Object.keys(IMAGES), inconnus = noms.filter((n) => !IMAGES[n]);
   if (inconnus.length) throw new Error(`Image inconnue : ${inconnus.join(", ")}. Choix : ${Object.keys(IMAGES).join(", ")}`);

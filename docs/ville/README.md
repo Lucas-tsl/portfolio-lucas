@@ -86,6 +86,8 @@ Une information n'est écrite qu'à un endroit.
 
 Références dans les rayons et les conseils : `657` pour un identifiant du catalogue, `g:satin-silk` pour la gamme permanente Jozz, `*0` pour un produit vedette.
 
+Les photos des fiches sont servies par le jeu (`photos` dans `sites.json`), et non par les sites des marques : leur protection peut refuser un visiteur (vu sur un téléphone en 4G avec un VPN), et la fiche n'affichait que des cadres vides. `node scripts/catalogues.mjs --photos` copie celles qui manquent encore, sans toucher aux prix ; à lancer après l'arrivée d'un produit. Une photo injoignable disparaît de la fiche (`showPhoto`).
+
 Si le pare-feu d'un site refuse la copie des images (erreur 403), le script garde leur adresse dans `photosSite` et le jeu les affiche depuis le site. Attendre entre deux images n'y change rien : le refus tombe dès la première. Pour copier les originaux, l'administrateur Cloudflare peut créer une règle « Ignorer » limitée à `/wp-content/uploads/` et à l'en-tête `X-Catalogue-Novi` égal à une clé secrète, puis on lance `NOVI_CLE_IMAGES=la-cle node scripts/catalogues.mjs`. Ne jamais écrire cette clé dans le dépôt. Un nouveau domaine d'images doit être ajouté à `img-src`, dans `next.config.ts` et `public/_headers`.
 
 ## Changements courants
@@ -166,6 +168,8 @@ La 3D occupe tout l'écran. En haut, le nom du lieu, le panier s'il n'est pas vi
 - **Touche T** : `action()` choisit selon la situation. Sur la place il ouvre le plan ; en boutique il parle au vendeur ; pendant la conversation il mène au rayon ; en suivant le vendeur il prend le produit ; produit en main il l'ajoute au panier. Il s'efface pendant un mini-jeu.
 - **Une seule carte** (`#minimap`), déplacée entre le menu, le plan et l'écran (réglage « Mini-carte à l'écran », éteint au départ).
 - **Fiche produit** : tout défile dans `#insCorps`, sauf les boutons d'achat (`.insCta`) qui restent entiers dessous, quelle que soit la hauteur d'écran ; texte à gauche, objet au centre, photos à droite ; sur téléphone, objet à gauche et fiche à droite. `insLayout` centre l'objet entre les deux.
+- **Chargement** (`#loader`) : la place à la saison du jour, `img/chargement-<saison>.webp`, refaite par `node tools/ville/images.mjs chargement`. Le jeu occupe le processeur pendant ce temps : n'animer que `transform` et `opacity`, le reste se fige.
+- **Accueil en portrait** : pseudo et « Entrer » dans le premier écran, puis le mode d'emploi, les réglages et les liens. L'ordre est donné par `order` dans `plein-cadre.css`.
 - **Couleurs, police, arrondis** : les variables en tête de `plein-cadre.css`. Dans les panneaux, les mêmes variables sont inversées (texte clair) : écrire `var(--encre)` et non une couleur.
 
 ## Du panier aux vrais sites
