@@ -1,0 +1,21 @@
+/* Onglet « Vidéos » de la fiche produit (videos.js) */
+.vidCadre { position:relative; width:min(100%, 244px); aspect-ratio:9/16; margin:4px auto 0; border-radius:16px; overflow:hidden; background:#17130f; color:#fff; display:grid; place-items:center; text-align:center; font-size:14px; }
+.vidCadre.large { width:100%; aspect-ratio:16/9; }
+.vidCadre iframe, .vidCadre video { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:contain; }
+.vidAffiche { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:#efe7db; cursor:pointer; }
+.vidAffiche img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.vidAffiche::after { content:''; position:absolute; inset:0; background:rgba(20,14,8,.22); transition:background .15s; }
+.vidAffiche:hover::after { background:rgba(20,14,8,.08); }
+.vidAffiche:focus-visible, .vidListe button:focus-visible { outline:3px solid var(--brand,#333); outline-offset:-3px; }
+.vidLire { position:absolute; z-index:1; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 6px 22px rgba(0,0,0,.3); }
+.vidLire svg { width:32px; height:32px; fill:var(--brand,#333); }
+#insPanel .vidTitre { margin:12px 0 0; font-weight:600; font-size:14px; text-align:center; color:var(--ink); }
+#insPanel .vidNote { margin:2px 0 0; font-size:12px; text-align:center; color:#6d655c; }
+.vidListe { list-style:none; margin:14px 0 0; padding:0; }
+.vidListe button { display:flex; justify-content:space-between; align-items:baseline; gap:12px; width:100%; min-height:40px; padding:9px 10px; border:0; border-bottom:1px solid #e9e2d8; background:none; color:var(--ink); font:inherit; font-size:14px; text-align:left; cursor:pointer; }
+.vidListe button:hover { background:#f7f1e8; }
+.vidListe button[aria-pressed=true] { background:#f4eee5; border-radius:10px; border-color:transparent; font-weight:600; }
+.vidListe small { color:#6d655c; font-weight:400; font-variant-numeric:tabular-nums; }
+#insPanel .vidComptes { display:flex; justify-content:center; gap:18px; margin:14px 0 4px; font-size:13px; }
+.vidComptes a { color:var(--brand,#333); font-weight:600; }
+@media (orientation:landscape) and (max-height:520px) { .vidCadre { width:min(100%, 200px); } }

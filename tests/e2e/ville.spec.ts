@@ -98,6 +98,30 @@ test.describe("La ville du Groupe Novi", () => {
     expect(href).toContain("utm_content=acheter");
   });
 
+  test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant le clic", async ({ page }) => {
+    const appels: string[] = [];
+    await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<title>lecteur</title>" }); });
+    await enterCity(page);
+    await page.evaluate(() => {
+      const g = (window as unknown as { __game: { shelves: { userData: { product: { ref?: string } } }[]; openInspectFor: (t: unknown) => void } }).__game;
+      g.openInspectFor(g.shelves.find((o) => o.userData.product.ref === "699"));
+    });
+    await page.locator("#b-videos").click();
+    await expect(page.locator(".vidTitre")).toHaveText("Découvrir Prune Jasmin");
+    expect(appels).toEqual([]);
+    await page.locator(".vidAffiche").click();
+    await expect(page.locator(".vidCadre iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/kSoUBuS2PgY\?/);
+    await expect.poll(() => appels.length).toBeGreaterThan(0);
+    // changer d'onglet ou reposer le produit coupe la vidéo
+    await page.locator("#b-specs").click();
+    await expect(page.locator(".vidCadre")).toHaveCount(0);
+    await page.locator("#b-videos").click();
+    await page.locator(".vidListe button").nth(1).click();
+    await expect(page.locator(".vidCadre iframe")).toHaveCount(1);
+    await page.locator("#insClose").click();
+    await expect(page.locator(".vidCadre iframe")).toHaveCount(0);
+  });
+
   test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {
     await enterCity(page);
     const ouvrir = (ref: string) => page.evaluate((r) => {

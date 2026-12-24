@@ -157,6 +157,12 @@ export default function PolitiqueConfidentialitePage() {
             n&apos;est gardée que si vous la téléchargez vous-même.
           </p>
           <p className="mt-3">
+            Les fiches produit proposent des vidéos des marques. Rien n&apos;est chargé tant que vous ne lancez pas une
+            vidéo. Elle est alors lue par YouTube, dans son mode de confidentialité avancée (youtube-nocookie.com), ou
+            depuis le site de la marque : ce service reçoit votre adresse IP et applique sa propre politique de
+            confidentialité.
+          </p>
+          <p className="mt-3">
             Les liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée
             vous concernant) pour que chaque marque sache que la visite vient du jeu.
           </p>

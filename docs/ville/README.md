@@ -35,6 +35,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
+| Vidéos des marques dans la fiche produit (onglet « Vidéos ») | `public/ville/js/videos.js`, `videos.css`, voir plus bas |
 | Lien direct vers une boutique (`/ville?boutique=jozz`) | `public/ville/js/arrivee.js` |
 | Pages HTML des boutiques et produits (référencement) | `src/app/projects/ville-groupe-novi/boutiques/`, données dans `src/lib/ville-produits.ts`, textes dans `src/data/marques-novi.ts` |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
@@ -55,6 +56,7 @@ Une information n'est écrite qu'à un endroit.
 | `tools/ville/faces.json` | Où se trouve chaque face sur sa photo officielle (coins en %) | À la main |
 | `public/ville/catalogue/faces/` | Faces redressées, planche des vignettes et son index | `tools/ville/faces.py` |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
+| `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
@@ -89,6 +91,16 @@ Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en po
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
 Emballages non montrés par les sites, donc laissés neutres : barres, sachets, repas et boissons Physiomins.
+
+## Vidéos des marques
+
+`videos.json` liste les vidéos de `comptes` (chaînes YouTube et comptes Instagram liés dans le pied de page des sites). Une ligne par vidéo :
+
+- `id` : identifiant YouTube, ou `site-…` pour un extrait hébergé sur le site de la marque (`source: "site"`, adresse dans `fichier`).
+- `titre` : court et factuel, sans promesse de santé. `duree` en secondes, `format` `vertical` ou `horizontal`.
+- `produits` : références des produits montrés (`657`, `g:satin-silk`, `*0`). Liste vide pour un film de marque, qui n'apparaît dans aucune fiche.
+
+L'onglet « Vidéos » n'apparaît que si le produit en a au moins une. Rien ne part vers YouTube avant le clic : l'affiche est la photo du produit. Le lecteur est `youtube-nocookie.com`, seul domaine autorisé dans `frame-src` (`next.config.ts` et `public/_headers`). Une iframe YouTube ne peut pas devenir une texture 3D : pour un écran dans la ville, utiliser les extraits `source: "site"`.
 
 ## Lumière Blender
 

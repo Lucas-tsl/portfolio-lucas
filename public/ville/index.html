@@ -505,6 +505,7 @@
   .receipt { display:block; width:min(100%, 340px); margin:4px auto 0; border-radius:6px; filter:drop-shadow(0 10px 24px rgba(0,0,0,.18)); }
   .dlBtn { display:block; text-align:center; text-decoration:none; padding:12px; border-radius:12px; font:600 15px var(--ui); background:var(--ink); color:#fff; }
 </style>
+<link rel="stylesheet" href="js/videos.css">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three.module.min.js",
@@ -761,6 +762,7 @@
   <div id="insFormats" class="hidden" role="group" aria-label="Contenance"></div>
   <div id="insBtns" role="tablist">
     <button class="ibtn" id="b-notes" data-k="notes"><i>🌸</i>Notes olfactives</button>
+    <button class="ibtn" id="b-videos" data-k="videos"><i>▶️</i>Vidéos</button>
     <button class="ibtn" id="b-specs" data-k="specs"><i>📋</i>Caractéristiques</button>
     <button class="ibtn" id="b-conseils" data-k="conseils"><i>💡</i>Conseils</button>
     <button class="ibtn" id="b-comparer" data-k="comparer"><i>⚖️</i>Comparer</button>
@@ -797,6 +799,7 @@ import { creerContenants } from './js/contenants.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
+import { creerVideos } from './js/videos.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
 import { creerFluidite } from './js/fluidite.js';
@@ -1015,7 +1018,7 @@ const TYPE_INFO = {
               composition:"Base lavante douce ou émulsion, extraits végétaux.\nListe INCI à reprendre depuis la fiche produit.",
               recyclage:"Tube vidé et bouchon : bac de tri des emballages." },
 };
-const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', comparer:'Comparer', acheter:'Clics « Acheter »', quiz:'Quiz parfum', ouvrir:'Produits ouverts', tester:'Produits testés (spray, gouttes…)', tendances:'Panneau Tendances' };
+const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', comparer:'Comparer', videos:'Vidéos', acheter:'Clics « Acheter »', quiz:'Quiz parfum', ouvrir:'Produits ouverts', tester:'Produits testés (spray, gouttes…)', tendances:'Panneau Tendances' };
 
 /* =========================================================
    RENDU
@@ -3289,6 +3292,8 @@ BRANDS.forEach(b => {
 });
 const trouver = (brand, r) => r[0] === '*' ? brand.products[+r.slice(1)] : r.startsWith('g:') ? (brand.gamme || []).find(p => p.gid === r.slice(2)) : brand.catalogue.get(r);
 const CONSEIL = creerConseil({ conseils:CONSEILS, sites:SITES, prix:p => priceCents(p), trouver });
+// la musique se tait pendant une vidéo ; les voix des visiteurs passent par un autre chemin et restent audibles
+const VIDEOS = creerVideos({ donnees:lireJson('catalogue/videos.json'), son:ouvert => { if (AU.ctx) AU.master.gain.setTargetAtTime(ouvert && settings.sound ? settings.volume : 0, AU.ctx.currentTime, .15); } });
 const etiquettes = new Map();
 function etiquettePlane(p, brand, w = .15) {
   const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(306, 111, (x, W0, H0) => { const W = 204, H = 74; x.scale(W0 / W, H0 / H); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText((CONSEIL.formats(brand, p).length > 1 ? 'dès ' : '') + prix, W - 8, H - 3); })); }
@@ -4958,7 +4963,7 @@ function openInspect(t) {
   if (teintes.length > 1) teintes.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.style.background = q.color; b.title = q.name.split(' · ')[1]; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', q === p);
     b.addEventListener('click', () => { if (q === ins.product || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); }); $('insShades').append(b); });
   $('inspect').style.setProperty('--brand', brand.primary);
-  document.querySelectorAll('.ibtn').forEach(b => b.classList.toggle('hidden', b.dataset.k === 'comparer' ? !htmlComparer(p, brand) : !p.info[b.dataset.k]));
+  document.querySelectorAll('.ibtn').forEach(b => b.classList.toggle('hidden', b.dataset.k === 'comparer' ? !htmlComparer(p, brand) : b.dataset.k === 'videos' ? !VIDEOS.pour(brand, p).length : !p.info[b.dataset.k]));
   ins.format = null; choisirFormat(p, brand);
   $('inspect').classList.remove('hidden');
   showInfo(p.info.notes ? 'notes' : 'specs', false); insLayout();
@@ -4988,7 +4993,7 @@ function endInspectStats() {
 }
 function closeInspect(viaKey = false) {
   if (!inspecting) return;
-  inspecting = false;
+  inspecting = false; VIDEOS.arreter();
   resetInspectExtras();
   endInspectStats();
   $('inspect').classList.add('hidden');
@@ -5037,12 +5042,13 @@ function fmtInfo(text) {   // « Clé : valeur » devient une ligne de tableau, 
   }).join('');
 }
 function showInfo(k, count) {
-  const p = ins.product, brand = brandByName(ins.brand), cmp = k === 'comparer' && p && htmlComparer(p, brand); if (!p || !(cmp || p.info[k])) return;
+  const p = ins.product, brand = brandByName(ins.brand), cmp = k === 'comparer' && p && htmlComparer(p, brand), vid = k === 'videos' && p && VIDEOS.pour(brand, p).length; if (!p || !(cmp || vid || p.info[k])) return;
+  VIDEOS.arreter();
   ins.key = k;
   document.querySelectorAll('.ibtn').forEach(x => x.classList.toggle('on', x.dataset.k === k));
   if (count) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
   $('insPTitle').textContent = `${PANEL_TITLES[k]} · ${p.name}`;
-  $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
+  if (vid) VIDEOS.afficher($('insPText'), brand, p); else $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
   if (cmp) $('insPText').querySelectorAll('[data-voir]').forEach(b => b.addEventListener('click', () => { const q = productByName(brand, b.dataset.voir); if (!q || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); if (!$('b-comparer').classList.contains('hidden')) showInfo('comparer', false); }));
 }
 function insLayout() {   // décale le produit 3D pour qu'il ne passe pas sous la fiche
