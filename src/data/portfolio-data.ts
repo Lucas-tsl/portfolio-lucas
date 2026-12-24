@@ -193,7 +193,7 @@ export const portfolioData = {
         { date: "Version 2.13", label: "Comme sur la photo", description: "Vraies faces des emballages prises sur les photos officielles, lumière des boutiques calculée dans Blender, jeu plus fluide et rayons toujours pleins." },
         { date: "Version 2.14", label: "Noël et la météo", description: "Neige qui se pose et garde les traces de pas, grand sapin, traîneau et spectacle de Noël ; sept temps et quatre saisons." },
         { date: "Version 2.15", label: "On se parle, on joue", description: "Vendeurs IA au comptoir, salon multijoueur sur Cloudflare avec gestes et salons privés, chasse aux quatre sceaux et cinq mini-jeux." },
-        { date: "Version 2.16", label: "Vitrines et tours de main", description: "Vitrines animées, personnage à deux mains, vidéos des marques dans les fiches, vrais goulots, contenances des parfums côte à côte, et un panier qui ouvre les produits sur les vrais sites." },
+        { date: "Version 2.16", label: "Vitrines et tours de main", description: "Vitrines animées, personnage à deux mains, vidéos des marques dans les fiches, vrais goulots, contenances des parfums côte à côte, articles des coffrets à tester un par un, et un panier qui ouvre les produits sur les vrais sites." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur devant la fontaine, sous la neige et les guirlandes de Noël", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },

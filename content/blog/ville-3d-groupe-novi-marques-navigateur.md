@@ -45,7 +45,7 @@ Chaque boutique a deux vitrines, de part et d'autre de la porte. On y trouve des
 
 ### Prendre, ouvrir, comparer
 
-Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Une cure montre les compléments qui la composent, et une crème se montre en noisette à côté de son tube. Un bouchon dévissé laisse voir le goulot, la canule ou la capsule.
+Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Chaque article du coffret se teste ensuite à part, et chaque teinte d'une palette se choisit avec son échantillon. Une cure montre les compléments qui la composent, et une crème se montre en noisette à côté de son tube. Un bouchon dévissé laisse voir le goulot, la canule ou la capsule.
 
 ![Le coffret Ma routine Aroma-Hydratante de Pur Eden porté à deux mains dans la boutique](/images/blog/ville-groupe-novi/deux-mains.webp)
 
