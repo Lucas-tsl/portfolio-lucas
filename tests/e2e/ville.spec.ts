@@ -214,6 +214,26 @@ test.describe("La ville du Groupe Novi", () => {
     expect(await rayon()).toBeLessThan(grand * 0.6);
   });
 
+  test("les deux mains prennent un produit, et la tête du personnage reste droite après un geste", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await enterCity(page);
+    type Main = { root: { visible: boolean }; occupe: () => boolean };
+    type Jeu = Game & { mains: { droite: Main; gauche: Main }; pickUp: (t: unknown) => void; setView: (v: string) => void; MULTI: { faire: (g: string) => void }; me: { av: { head: { rotation: { x: number; y: number; z: number } } } } };
+    const visibles = () => page.evaluate(() => { const m = (window as unknown as { __game: Jeu }).__game.mains; return m.droite.root.visible && m.gauche.root.visible; });
+    await expect.poll(visibles, { timeout: 15_000 }).toBe(true);
+    const occupees = await page.evaluate(() => { const g = (window as unknown as { __game: Jeu }).__game; g.pickUp(g.shelves[0]); return [g.mains.droite.occupe(), g.mains.gauche.occupe()]; });
+    expect(occupees).toEqual([true, true]);
+    await expect(page.locator("#inspect")).toBeVisible({ timeout: 30_000 });
+    await page.locator("#insClose").click();
+    // la révérence ajoute sa rotation à la tête : répétée à chaque image, elle la faisait tourner sans fin
+    await page.evaluate(() => { const g = (window as unknown as { __game: Jeu }).__game; g.setView("tp"); g.MULTI.faire("reverence"); });
+    await page.waitForTimeout(3500);
+    const tete = await page.evaluate(() => { const r = (window as unknown as { __game: Jeu }).__game.me.av.head.rotation; return Math.max(Math.abs(r.x), Math.abs(r.y), Math.abs(r.z)); });
+    expect(tete).toBeLessThan(0.9);
+    expect(errors).toEqual([]);
+  });
+
   test("un lien direct ouvre le jeu dans la boutique demandée", async ({ page }) => {
     await enterCity(page, "/ville?boutique=jozz");
     const marque = () => page.evaluate(() => {
