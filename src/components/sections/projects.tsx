@@ -7,7 +7,7 @@ import { projects } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 
 // Projets mis en avant sur l'accueil : leur version courte est dans le champ `featured` de portfolio-data.ts
-const FEATURED_PROJECT_IDS = ["navi", "kaizen-formations"];
+const FEATURED_PROJECT_IDS = ["kaizen-formations", "ville-groupe-novi"];
 
 type FeaturedProject = (typeof projects)[number] & {
   featured: NonNullable<(typeof projects)[number]["featured"]>;
@@ -45,7 +45,7 @@ export function ProjectsSection() {
                 .filter((v) => v.liveUrl)
                 .map((v) => ({ label: `Site ${v.label}`, url: v.liveUrl as string }))
             : project.liveUrl
-              ? [{ label: "Site en ligne", url: project.liveUrl }]
+              ? [{ label: project.liveLabel ?? "Site en ligne", url: project.liveUrl }]
               : [];
 
           return (

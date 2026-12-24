@@ -139,8 +139,6 @@ export interface Project {
   liveUrl: string;
   /** Libellé du bouton « Voir en ligne » quand il ne convient pas (ex. « Jouer ») */
   liveLabel?: string;
-  /** Adresse appelée à l'ouverture de la page pour réveiller un serveur endormi (ex. offre gratuite Render) */
-  wakeUrl?: string;
   /** Courte vidéo muette en boucle, affichée en tête de la page détail */
   preview?: ProjectPreview;
   /** Compteur des heures de travail, affiché en tête de la page détail */

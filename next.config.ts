@@ -32,8 +32,7 @@ const securityHeaders = [
       // Notion images + Unsplash
       "img-src 'self' data: blob: https://s3.us-west-2.amazonaws.com https://prod-files-secure.s3.us-west-2.amazonaws.com https://secure.notion-static.com https://img.notionusercontent.com https://images.unsplash.com",
       // Cloudflare Web Analytics (envoi des mesures)
-      // + réveil du serveur du mini-jeu /ville (Render) depuis sa page projet
-      "connect-src 'self' https://cloudflareinsights.com https://ville-novi.onrender.com",
+      "connect-src 'self' https://cloudflareinsights.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -42,7 +41,7 @@ const securityHeaders = [
 ];
 
 // Ville du Groupe Novi (/ville, fichiers statiques de public/ville) : jeu 3D multijoueur.
-// Il lui faut le WebSocket du serveur de chat (Render) et le micro pour la voix de proximité.
+// Il lui faut le WebSocket du salon ('self', voir worker.ts), celui du serveur de secours (Render) et le micro pour la voix de proximité.
 // Mêmes règles dans public/_headers, qui s'applique aux fichiers statiques en production.
 const villeCsp = [
   "default-src 'self'",
