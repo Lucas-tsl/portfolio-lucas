@@ -8,7 +8,7 @@ export const GESTES = {
   danse:{ nom:'Danser', emoji:'💃', d:7, humeur:'joie', bras:t => { const s = Math.sin(t * 7); return [[-1.35 - s * .55, -.42, 1.15 + s * .3], [-1.35 + s * .55, .42, 1.15 - s * .3]]; },
     corps(p, t, k) { const s = Math.sin(t * 7), c = Math.abs(Math.cos(t * 7)); p.body.position.y += (c * .045 - .035) * k; p.body.position.x += s * .05 * k; p.body.rotation.y += Math.sin(t * 3.5) * .45 * k; p.body.rotation.z -= s * .06 * k;
       p.legs.forEach((l, i) => { const h = Math.max(0, i ? s : -s); l.rotation.x -= h * .45 * k; l.userData.knee.rotation.x += h * .85 * k; }); } },
-  coeur:{ nom:'Envoyer un cœur', emoji:'❤️', d:2.6, bras:() => [[-.03, -.08, .2], [-.72, -.42, 1.95]], humeur:'joie', corps(p, t, k) { p.head.rotation.z += .14 * k; } },
+  coeur:{ nom:'Envoyer un cœur', emoji:'❤️', d:2.6, bras:t => { const k = Math.sin(t * 5) * .04; return [[-.60 + k, .62, 1.62], [-.60 + k, -.62, 1.62]]; }, humeur:'joie', corps(p, t, k) { p.head.rotation.z += .14 * k; } },
   rire:{ nom:'Rire', emoji:'😄', d:2.8, bras:t => { const s = Math.sin(t * 16) * .04; return [[-.36 + s, .34, 1.42], [-.40 - s, -.34, 1.46]]; }, humeur:'joie', corps(p, t, k) { incliner(p, (-.10 + Math.sin(t * 16) * .025) * k); p.head.rotation.x -= .16 * k; } },
   pouce:{ nom:'Pouce levé', emoji:'👍', d:2.4, bras:t => [[-.03, -.08, .2], [-1.02 + Math.sin(t * 6) * .04, .06, .85]], humeur:'joie' },
   montre:{ nom:'Montrer du doigt', emoji:'👉', d:2.8, bras:() => [[-.04, -.08, .2], [-1.42, .14, .10]] },

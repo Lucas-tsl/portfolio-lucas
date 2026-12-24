@@ -7,7 +7,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Sujet | Fichier |
 |---|---|
 | Boucle du jeu, boutiques, produits en main, panier, caisse | `public/ville/index.html` (un seul module, Three.js r160 local) |
-| Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
+| Les deux mains du joueur : squelette, marche, inertie | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
+| Gestes des mains : prise d'un produit, roue de gestes, gestes d'attente | `public/ville/js/gestes-mains.js` |
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
 | Vraies faces des produits, prises sur les photos officielles | `public/ville/js/faces.js`, images `public/ville/catalogue/faces/`, voir plus bas |
@@ -247,6 +248,8 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 - Une géométrie modifiée à partir d'un cylindre ou d'une boîte doit recevoir `G.type = 'BufferGeometry'`, sinon la version allégée la recrée.
 - Les objets mis en scène ont deux finesses : détaillée en main (`hq`), légère en rayon. Comparer `voir.py boutiques` avant et après : il affiche les triangles et les appels de dessin.
 - Un personnage est fusionné en trois objets : sa couleur est dans ses sommets, pas dans sa matière.
+- La main gauche est la main droite retournée (échelle négative). Ses positions s'écrivent comme à droite, et rien ne doit être posé dedans : une étiquette y serait à l'envers.
+- Un geste ajoute sa rotation à la tête du personnage. Il faut donc remettre la tête à zéro à chaque image avant `jouer()`, sinon elle tourne sans fin.
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
 - La politique de sécurité de `/ville` et `/essayage` interdit tout script externe. Pour les images, seuls les sites des marques sont autorisés, et seulement dans `/ville`.
