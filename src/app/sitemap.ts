@@ -11,7 +11,7 @@ import { BASE_URL } from "@/lib/site";
 // Google ignore les lastmod qui changent à chaque visite, mais exploite ceux qui sont fiables.
 const PAGE_UPDATED = {
   home: "2026-12-24",
-  about: "2026-12-02",
+  about: "2026-12-24",
   projects: "2026-12-23", // liste des projets ET pages détail
   formations: "2026-12-02",
   saito: "2026-12-21", // page /saito ET pages /saito/[slug] (documentation)

@@ -30,7 +30,7 @@ export const cvExperience: CvEntry[] = [
   },
   {
     title: "Développeur web",
-    detail: "Simulegal, Paris",
+    detail: "Simulegal, Paris, stage",
     period: "Janv. à mars 2024",
     text: "Design, intégration et référencement web, avec PHP, Elementor, Divi et Canva.",
   },
