@@ -507,6 +507,7 @@
   .dlBtn { display:block; text-align:center; text-decoration:none; padding:12px; border-radius:12px; font:600 15px var(--ui); background:var(--ink); color:#fff; }
 </style>
 <link rel="stylesheet" href="js/videos.css">
+<link rel="stylesheet" href="js/essais.css">
 <link rel="stylesheet" href="css/salon.css">
 <script type="importmap">
 { "imports": {
@@ -755,7 +756,7 @@
 <div id="rotate"><div><div class="ph"></div>Tournez votre téléphone<br><small style="font-weight:400;opacity:.8">La ville se visite en mode paysage.</small></div></div>
 
 <div id="inspect" class="hidden">
-  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir · <kbd>Espace</kbd> tester</div>
+  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir<span id="insTester"> · <kbd>Espace</kbd> tester</span></div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="vidCadre"></div>
@@ -798,6 +799,7 @@ import { creerCoffrets } from './js/coffrets.js';
 import { chargerFaces } from './js/faces.js';
 import { creerBouchons } from './js/bouchons.js';
 import { creerSoins } from './js/soins.js';
+import { creerEssais } from './js/essais.js';
 import { COULEURS_VRAIES, creerPresentation, grainCarton, studio } from './js/presentation.js';
 import { creerLoupe } from './js/loupe.js';
 import { creerMaroquinerie } from './js/maroquinerie.js';
@@ -1416,7 +1418,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES, ACHATS_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json', 'catalogue/achats.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
+const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES, ACHATS_DONNEES, ESSAIS_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json', 'catalogue/achats.json', 'catalogue/essais.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -4911,13 +4913,13 @@ function rangerBouchon(g, box) {
   const P = g.userData.parts; if (!P || P.type !== 'cap' || P.charniere) return; g.updateMatrixWorld(true); const creux = bouch().evider(P.obj, P.lift < 0 ? -1 : 1); if (creux && !P.sansGoulot) bouch().completer(g, P, creux); if (P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
   const corps = new THREE.Box3(), lire = q => { if (q === P.obj) return; if (q.isMesh) corps.expandByObject(q); else q.children.forEach(lire); }; lire(g); P.pose = new THREE.Vector3(corps.max.x - o.x + (b.max.x - b.min.x) / 2 + .010, box.min.y - bas, .012);
 }
-function monterObjet(p, brand) {   // construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
+function monterObjet(p, brand, { g:pret, demo, seul } = {}) {   // seul : article sorti d'un coffret (essais.js). Construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
   if (ins.obj) ins.scene.remove(ins.obj);
-  const g = buildProduct(p, brand, true), box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); g.position.sub(c);
-  const flacon = !!p.ml || p.forme === 'mini', k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); rangerBouchon(g, box); pivot.add(g); pivot.scale.setScalar(k);
+  const g = pret || buildProduct(p, brand, true), box = ins.boite = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); g.position.sub(c);
+  const flacon = !pret && (!!p.ml || p.forme === 'mini'), k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); rangerBouchon(g, box); pivot.add(g); pivot.scale.setScalar(k);
   pivot.position.y = .12 - (flacon ? (1.05 - size.y * k) / 2 : 0); ins.y0 = pivot.position.y; ins.obj = pivot; ins.scene.add(pivot); PRESENTOIR.poser(g);
-  if (flacon) { const rayon = b => (b.max.x - b.min.x) / 2, voisins = p.ml ? CONSEIL.formats(brand, p).filter(f => f.ml !== p.ml).map(f => { const g = buildProduct({ ...p, ml:f.ml }, brand, true); return { g, ml:f.ml, r:rayon(new THREE.Box3().setFromObject(g)) }; }) : []; PRESENTOIR.comparer(1.05, [{ ml:p.ml, r:rayon(box) }, ...voisins], box.min.y - c.y); }
-  const e = soins().echantillon(p, brand); if (e) PRESENTOIR.ajouterDemo(e, box.min.x - e.userData.w / 2 - .006, box.min.y, Math.max(0, box.max.z * .4), g);
+  if (flacon) { const rayon = b => (b.max.x - b.min.x) / 2, voisins = p.ml && !seul ? CONSEIL.formats(brand, p).filter(f => f.ml !== p.ml).map(f => { const g = buildProduct({ ...p, ml:f.ml }, brand, true); return { g, ml:f.ml, r:rayon(new THREE.Box3().setFromObject(g)) }; }) : []; PRESENTOIR.comparer(1.05, [{ ml:p.ml, r:rayon(box) }, ...voisins], box.min.y - c.y); }
+  const e = demo === undefined ? soins().echantillon(p, brand) : demo; if (e) PRESENTOIR.ajouterDemo(e, box.min.x - e.userData.w / 2 - .006, box.min.y, Math.max(0, box.max.z * .4), g);
   setupInspectExtras(g, pivot, brand);
 }
 function openInspect(t) {
@@ -4936,7 +4938,7 @@ function openInspect(t) {
   ins.camera.aspect = innerWidth / innerHeight; ins.camera.updateProjectionMatrix();
   const f0 = formatDe(p, brand); monterObjet(f0 ? { ...p, ml:f0.ml } : p, brand);
   Object.assign(ins, { rx:.25, ry:-.5, vy:.5, dist:4, product:p, key:'', brand:brand.name });
-  renderActions();   // le bouton « Essayer sur moi » dépend du produit
+  ESSAIS.ouvrir(p, brand); renderActions();   // le bouton « Essayer sur moi » dépend du produit
   if (['barre', 'sachet', 'boiteG', 'trousseP'].includes(p.forme) || p.ref === '13440') { const o = ins.obj; setTimeout(() => { if (inspecting && ins.obj === o && !ins.isOpen && !ins.busy) toggleOpen(true); }, 500); }   // l'aliment sort tout seul, le paquet reste à côté
   $('insBrand').textContent = brand.name; $('insName').textContent = p.name;
   (stats.products[p.name] ||= { n:0, ms:0, brand:brand.name }).n++; inspectStart = performance.now(); saveStats();
@@ -5054,9 +5056,9 @@ function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; 
   const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7, g = petitEcran.matches ? 0 : gal.getBoundingClientRect().right,
     l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
     cx = side ? Math.max(l / 2, Math.min((g + l) / 2, l - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
-  $('inspect').style.setProperty('--cx', cx + 'px');
+  const he = ESSAIS.hauteur(); $('inspect').style.setProperty('--cx', cx + 'px'); $('inspect').style.setProperty('--cw', (side ? 2 * Math.min(cx - g, l - cx) - 16 : W - 20) + 'px');
   ins.renderer.setSize(W, H); ins.camera.aspect = W / H;
-  ins.camera.setViewOffset(W, H, W / 2 - cx, side ? 0 : (H - r.top) / 2 - 10, W, H);
+  ins.camera.setViewOffset(W, H, W / 2 - cx, (side ? he * .75 : (H - r.top) / 2 - 10 + (he && he + 14)), W, H); ins.recul = !side && he ? 1.8 : 1;
   ins.camera.updateProjectionMatrix();
 }
 $('insClose').addEventListener('click', () => closeInspect(false));
@@ -5296,7 +5298,7 @@ function resetInspectExtras() {
 const ACTION_LABELS = { cap:['Ouvrir le bouchon', 'Refermer le bouchon'], hinge:['Ouvrir la boîte', 'Refermer la boîte'], reveal:['Sortir le contenu', 'Tout ranger'], boite:['Déballer', 'Remballer'], compact:['Refermer', 'Rouvrir'] };
 function renderActions() {
   const box = $('insActions'); box.innerHTML = '';
-  const P = ins.parts; if (!P) return;
+  const P = ins.parts; if (!P) { ESSAIS.actions(box); return; }
   const b1 = document.createElement('button'); b1.className = 'abtn';
   b1.innerHTML = `${ACTION_LABELS[P.type][ins.isOpen ? 1 : 0]} <kbd>O</kbd>`; b1.disabled = ins.busy;
   b1.addEventListener('click', toggleOpen); box.append(b1);
@@ -5312,14 +5314,15 @@ function renderActions() {
   if (ins.product && ins.product.type === 'cubebox') {   // les fards du trio s'essaient sur soi
     const b3 = document.createElement('button'); b3.className = 'abtn primary'; b3.textContent = 'Essayer sur moi'; b3.addEventListener('click', () => openMirror('yeux')); box.append(b3);
   }
+  ESSAIS.actions(box);
 }
 /* ---------- v2.3 : miroir d'essayage Jozz Beauty ----------
    Page isolée (/essayage) dans une iframe : ses règles de sécurité sont à part et la caméra n'est demandée que là. */
 let mirror = null;
-function openMirror(onglet, p) {
+function openMirror(onglet, p, essai) {   // essai : articles d'un coffret ou d'une palette (js/essais.js)
   if (mirror) return;
   mirror = document.createElement('div'); mirror.id = 'mirror';
-  mirror.innerHTML = `<iframe src="/essayage/index.html${p ? `?produit=${p.gid}&t=${p.t}` : onglet ? '?onglet=' + onglet : ''}" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>`; document.body.append(mirror);
+  mirror.innerHTML = `<iframe src="/essayage/index.html${essai ? '?essai=' + encodeURIComponent(JSON.stringify(essai)) : p ? `?produit=${p.gid}&t=${p.t}` : onglet ? '?onglet=' + onglet : ''}" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>`; document.body.append(mirror);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
   keys.clear(); setTarget(null); $('resumeHint').classList.add('hidden'); track('panel', 'Jozz Beauty', 'essayage');
 }
@@ -5339,6 +5342,7 @@ addEventListener('message', e => {
       const n = nomGamme(g, t); if (!productByName(b, n)) return; const l = cart.find(l => l.b === b.id && l.n === n); if (l) l.q = Math.min(9, l.q + 1); else cart.push({ b:b.id, n, q:1 }); track('cart', b.name, n); });
     saveCart(); tone(660, 990, .12, .05, 'triangle'); $('bag').classList.remove('pop'); void $('bag').offsetWidth; $('bag').classList.add('pop'); stats.panels.panier = (stats.panels.panier || 0) + 1; saveStats();
   }
+  else if (m === 'paniercoffret') { if (inspecting && ins.product) addToCart(ins.product, brandByName(ins.brand)); }
   else if (m === 'panier') { const b = BRANDS.find(b => b.id === 'jozz'); addToCart(b.products.find(p => p.type === 'cubebox'), b); }
 });
 addEventListener('keydown', e => { if (mirror) { e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); closeMirror(); } } }, true);
@@ -5417,6 +5421,9 @@ function doAction() {
   } else done();
 }
 $('insActions').addEventListener('pointerdown', e => e.stopPropagation());
+const ESSAIS = creerEssais({ ins, hote:$('inspect'), astuce:$('insTester'), donnees:{ coffrets:COFFRETS || {}, maquillage:MAQUILLAGE || {}, essais:{ types:{}, coffrets:{}, palettes:{}, ...ESSAIS_DONNEES } }, trouver, mesh, geo, mat, coffrets:cofs, soins, presentoir:PRESENTOIR,
+  monter:monterObjet, vider:resetInspectExtras, dessinerActions:renderActions, cadrer:insLayout, basculer:toggleOpen, miroir:e => openMirror(null, null, e), mesurer:() => ins.boite,
+  vaporiser() { const b = ins.boite; mist(ins.prodG.localToWorld(new THREE.Vector3(0, b.max.y - .004, .006)), new THREE.Vector3(0, .05, 1).applyQuaternion(ins.prodG.getWorldQuaternion(new THREE.Quaternion())).normalize()); sfx.spray(); countUse('tester'); } });
 
 /* =========================================================
    ENTRÉES
@@ -5452,7 +5459,7 @@ addEventListener('keydown', e => {
   if (inspecting && e.code === 'KeyO') { toggleOpen(); return; }
   if (inspecting && e.code === 'KeyL') { lireEtiquette(); return; }
   if (inspecting && /^(Equal|NumpadAdd|Minus|NumpadSubtract|Digit6)$/.test(e.code) && e.target.id !== 'zoomR') { PRESENTOIR.zoom(PRESENTOIR.but + (/Equal|Add/.test(e.code) ? .15 : -.15)); return; }
-  if (inspecting && e.code === 'Space') { e.preventDefault(); doAction(); return; }
+  if (inspecting && e.code === 'Space') { if (ESSAIS.dansLaBarre(e.target)) return; e.preventDefault(); if (ins.parts && ins.parts.action) doAction(); else if (!e.repeat) ESSAIS.espace(); return; }
   if (e.code === 'Escape' && planOpen) { e.preventDefault(); closePlan(true); return; }
   if (e.code === 'Escape' && quizOpen) { e.preventDefault(); closeQuiz(true); return; }
   if (e.code === 'KeyB' && quizOpen && $('quiz').classList.contains('shopModal') && !co) { e.preventDefault(); closeQuiz(true); return; }
@@ -5961,7 +5968,7 @@ const quetes = await creerQuetes({
   },
 });
 // crochet de test (sans effet en jeu)
-window.__game = { VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { ESSAIS, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

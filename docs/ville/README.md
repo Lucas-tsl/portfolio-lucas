@@ -16,6 +16,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Maquillage Jozz : palettes, poudriers, mascaras, gloss, crayons | `public/ville/js/maquillage.js` |
 | Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
 | Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
+| Essai des coffrets et palettes : article sorti sur le plateau, teintes, échantillon ; liste des articles (sans 3D, testée) | `public/ville/js/essais.js`, `essais.css` ; `articles.js` |
 | Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
 | Goulots, capsules à charnière et dessous de bouchons (fiche produit seulement) | `public/ville/js/bouchons.js` |
 | Regarder de près dans la boutique (clic droit, molette, F) | `public/ville/js/loupe.js` |
@@ -42,6 +43,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
+| Coffret ou palette de la boutique essayé dans le miroir (vérification de `?essai=`) | `public/essayage/coffret.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
 | Vidéos des marques dans la galerie de la fiche produit | `public/ville/js/videos.js`, `videos.css`, voir plus bas |
 | Multijoueur : assemblage, puis connexion, visiteurs, gestes, personnage, feu d'artifice | `public/ville/js/multijoueur.js`, `connexion.js`, `visiteurs.js`, `gestes.js`, `apparence.js`, `feux.js`, `css/salon.css`, voir plus bas |
@@ -63,6 +65,7 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
 | `public/ville/catalogue/achats.json` | Identifiants des produits, teintes et contenances sur les sites, produits épuisés | `scripts/catalogues.mjs` (seul : `--achats`) |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
+| `public/ville/catalogue/essais.json` | Nom, teintes et pose de chaque article à essayer dans un coffret ou une palette | À la main, d'après les photos des sites |
 | `public/ville/catalogue/maquillage.json` | Taille, fards, boîtier et décor du couvercle de chaque palette, mascara, gloss et crayon | À la main, d'après les photos des sites |
 | `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
 | `tools/ville/faces.json` | Où se trouve chaque face sur sa photo officielle (coins en %) | À la main |
@@ -92,6 +95,7 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
 - **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
+- **Essai d'un coffret ou d'une palette** : dans `essais.json`, `coffrets` a une ligne par objet de `items`, dans le même ordre (`{}` garde la règle de `types`). `teintes` nomme les couleurs (`*` à la fin : pailleté), `poses` dit où le miroir les pose (`zone:fini`). Une palette va sur les paupières, sauf mention dans `palettes`. Vérifier avec `essais.py tout`.
 - **Rendre un produit fidèle à sa photo** : une ligne dans `maquillage.json` ou `contenants.json`, sous l'identifiant du produit, et sa face dans `tools/ville/faces.json`. Les cotes sont en millimètres. Un produit absent de ces fichiers garde la forme générique de `buildCatalogue`. Dans une palette, chaque fard s'écrit `#rrggbb` suivi de son fini : `*` pailleté, `+` irisé, `~` marbré, rien pour un mat.
 
 ## Vraies faces des produits
@@ -275,6 +279,8 @@ python3 tools/ville/voir.py boutiques
 python3 tools/ville/voir.py deballer 428,16294
 python3 tools/ville/voir.py loupe jozz fond
 python3 tools/ville/voir.py passants
+python3 tools/ville/essais.py planche 8490,13440   # coffret, puis chaque article ouvert avec son échantillon
+python3 tools/ville/essais.py tout
 python3 tools/ville/portee.py
 python3 tools/ville/quetes.py acces
 python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
