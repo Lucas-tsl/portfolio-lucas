@@ -290,6 +290,30 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#quizWhy")).toContainText(/Une surprise dès 30\s€ d’achat/);
   });
 
+  test("le film d'une vitrine continue quand l'affichage ralentit", async ({ page }) => {
+    await enterCity(page);
+    const film = () => page.evaluate(() => {
+      type Jeu = { VITRINES: { lieux: { brand: { id: string }; film: HTMLVideoElement | null }[] }; fluide: { cran: number } };
+      const g = (window as unknown as { __game: Jeu }).__game, f = g.VITRINES.lieux.find((l) => l.brand.id === "jozz")!.film;
+      return { cran: g.fluide.cran, tourne: !!f && !f.paused && f.currentTime > 0 };
+    });
+    await page.evaluate(() => {   // devant la façade, côté place
+      const g = (window as unknown as { __game: { player: { pos: { x: number; z: number } }; BRANDS: { id: string; pos: [number, number] }[] } }).__game;
+      const [x, z] = g.BRANDS.find((b) => b.id === "jozz")!.pos, d = Math.hypot(x, z);
+      g.player.pos.x = x * (1 - 9 / d); g.player.pos.z = z * (1 - 9 / d);
+    });
+    await expect.poll(async () => (await film()).tourne, { timeout: 60_000 }).toBe(true);
+    await page.evaluate(() => {   // trente images par seconde simulées : le jeu réduit la finesse jusqu'au dernier cran
+      const { fluide } = (window as unknown as { __game: { fluide: { veiller: (actif: boolean) => void } } }).__game, vrai = performance.now.bind(performance);
+      let t = vrai(); performance.now = () => t;
+      for (let i = 0; i < 600; i++) { t += 30; fluide.veiller(true); }
+      performance.now = vrai;
+    });
+    expect((await film()).cran).toBe(3);
+    await page.waitForTimeout(3000);
+    expect((await film()).tourne).toBe(true);
+  });
+
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {
     const res = await request.post("/api/ville-stats", {
       headers: { Origin: "https://exemple-pirate.test", "Content-Type": "application/json" },
