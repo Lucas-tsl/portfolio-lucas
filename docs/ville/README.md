@@ -40,6 +40,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
+| Vidéos des marques dans la galerie de la fiche produit | `public/ville/js/videos.js`, `videos.css`, voir plus bas |
 | Multijoueur : assemblage, puis connexion, visiteurs, gestes, personnage, feu d'artifice | `public/ville/js/multijoueur.js`, `connexion.js`, `visiteurs.js`, `gestes.js`, `apparence.js`, `feux.js`, `css/salon.css`, voir plus bas |
 | Salon multijoueur (serveur) | `src/salon/`, branché par `worker.ts`, voir plus bas |
 | Quêtes et mini-jeux | `public/ville/js/quetes/`, voir plus bas |
@@ -63,6 +64,7 @@ Une information n'est écrite qu'à un endroit.
 | `tools/ville/faces.json` | Où se trouve chaque face sur sa photo officielle (coins en %) | À la main |
 | `public/ville/catalogue/faces/` | Faces redressées, planche des vignettes et son index | `tools/ville/faces.py` |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
+| `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
@@ -107,6 +109,16 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
 Emballages que les sites ne montrent pas : barres, sachets, repas et boissons Physiomins. Leur carton ou sachet reste neutre et porte la photo officielle du contenu (`-photo`). Le jour où la marque fournit la face réelle, ajouter la référence seule dans `faces.json` : elle passe avant `-photo`.
+
+## Vidéos des marques
+
+`videos.json` liste les vidéos de `comptes` (chaînes YouTube et comptes Instagram liés dans le pied de page des sites). Une ligne par vidéo :
+
+- `id` : identifiant YouTube, ou `site-…` pour un extrait hébergé sur le site de la marque (`source: "site"`, adresse dans `fichier`).
+- `titre` : court et factuel, sans promesse de santé. `duree` en secondes, `format` `vertical` ou `horizontal`.
+- `produits` : références des produits montrés (`657`, `g:satin-silk`, `*0`). Liste vide pour un film de marque, qui n'apparaît dans aucune fiche.
+
+Les vidéos sont des vignettes à la suite des photos du produit, et se lisent à la place de la grande photo. Sur petit écran, `insLayout()` déplace la galerie dans la fiche. Le navigateur ne demande rien à YouTube avant le clic : les vignettes sont relayées par `/api/ville-vignette/[id]`, qui n'accepte que les identifiants de `videos.json`. Le lecteur est `youtube-nocookie.com`, seul domaine autorisé dans `frame-src` (`next.config.ts` et `public/_headers`). Une iframe YouTube ne peut pas devenir une texture 3D : pour un écran dans la ville, utiliser les extraits `source: "site"`.
 
 ## Vendeurs IA
 

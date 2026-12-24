@@ -1,0 +1,39 @@
+/* Galerie de la fiche produit : grande photo, vignettes des photos et des vidéos (videos.js) */
+#inspect > #insPhoto { --l:clamp(190px, 21vw, 300px); --bas:150px; width:var(--l); max-height:calc(100vh - 110px - var(--bas)); }
+@media (min-width:1240px) { #inspect > #insPhoto { --bas:24px; } }   /* assez large : la barre de zoom ne passe plus dessous */
+#insPhoto > * { flex:none; }
+#insPhoto #insThumbs { grid-auto-rows:max-content; flex:0 1 auto; min-height:64px; overflow-y:auto; scrollbar-width:thin; }
+#insThumbs button { position:relative; }
+#insThumbs button:focus-visible { outline:3px solid #ffd76a; outline-offset:-3px; }
+#insThumbs [data-video] { background:linear-gradient(160deg, color-mix(in srgb, var(--brand,#333) 40%, white), var(--brand,#333)); }
+#insThumbs video { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+#insThumbs small { position:absolute; right:4px; bottom:4px; padding:1px 5px; border-radius:5px; background:rgba(15,12,10,.78); color:#fff; font:600 11px/1.4 var(--ui, system-ui); font-variant-numeric:tabular-nums; }
+.vidLire { position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; padding:5px; box-sizing:border-box; border-radius:50%; background:rgba(255,255,255,.94); fill:#1d1b19; }
+#insThumbs .on .vidLire { background:#ffd76a; }
+#vidCadre { display:none; }
+#insPhoto.vid #insPhotoBox { display:none; }
+#insPhoto.vid #vidCadre { position:relative; display:grid; place-items:center; box-sizing:border-box; padding:0; width:min(100%, (100vh - 110px - var(--bas, 60px) - 215px) * 9 / 16); min-width:150px; aspect-ratio:9/16; margin:0 auto; border-radius:14px; overflow:hidden; background:#17130f; color:#fff; font-size:13px; text-align:center; }
+#insPhoto.vid.large #vidCadre { width:100%; aspect-ratio:16/9; }
+#vidCadre iframe, #vidCadre video { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:contain; }
+#insPhoto.vid #insThumbs { display:flex; flex:none; overflow-x:auto; overflow-y:hidden; }   /* pendant la lecture : une seule rangée */
+#insPhoto.vid #insThumbs button { flex:0 0 calc((100% - 12px) / 3); }
+#vidPied p { margin:0; }
+#vidPied .vidTitre:empty { display:none; }
+#vidPied .vidTitre { font-weight:600; font-size:14px; color:#fff; }
+#vidPied .vidNote { margin-top:2px; font-size:12px; line-height:1.4; color:rgba(255,255,255,.72); }
+#vidPied .vidComptes { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:4px; }
+.vidComptes a { display:inline-flex; align-items:center; gap:7px; min-height:32px; font-size:13px; font-weight:600; color:#fff; text-decoration:none; }
+.vidComptes a:hover { text-decoration:underline; }
+.vidComptes svg { width:20px; height:20px; flex:none; }
+
+/* Petit écran : la galerie entre dans la fiche, en une rangée qui défile */
+#insSheet > #insPhoto { position:static; display:flex; width:auto; flex:none; }
+#insSheet > #insPhoto.hidden, #insSheet > #insPhoto:not(.vid) #insPhotoBox, #insSheet > #insPhoto .photoBtn { display:none; }
+#insSheet > #insPhoto #insThumbs { display:flex; flex:none; overflow-x:auto; overflow-y:hidden; }
+#insSheet > #insPhoto #insThumbs button { flex:0 0 68px; height:68px; border-color:#ddd5ca; }
+#insSheet #insThumbs button.on { border-color:var(--brand,#333); }
+#insSheet > #insPhoto.vid #vidCadre { width:min(100%, 244px, (100vh - 60px) * 9 / 16); }
+#insSheet > #insPhoto.vid.large #vidCadre { width:100%; }
+#insSheet .vidTitre, #insSheet .vidComptes a { color:var(--ink); }
+#insSheet .vidNote { color:#6d655c; }
+#insSheet:has(> .vid) .insCta { position:static; }   /* les boutons d'achat ne recouvrent pas la vidéo */
