@@ -69,7 +69,7 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
     l.mAffiche = basic(l.affiche.t); l.mBandeau = basic(l.bandeau.t); l.bandeau.t.wrapS = THREE.RepeatWrapping;
     l.fixeImage = new THREE.TextureLoader().load(`ecrans/${brand.id}.webp`); l.fixeImage.colorSpace = THREE.SRGBColorSpace; l.mEcran = basic(l.fixeImage);
     [['gauche', -1], ['droite', 1]].forEach(([cote, sd]) => {
-      const c = sd * CENTRE, D = d[cote], ecran = c + (D.ecran ? -sd : sd) * MOITIE, coin = 2 * c - ecran,   // à gauche, l'affiche s'écarte du panneau d'information planté devant la porte
+      const c = sd * CENTRE, D = d[cote], ecran = c + (D.ecran ? -sd : sd) * MOITIE, coin = 2 * c - ecran,   // affiche ou écran sur une moitié, produit géant sur l'autre
         y = (HAUT + SOL) / 2, z = (FOND + BORD) / 2;
       bAdd(corps, geo('box', LARGE, HAUT - SOL - .03, BORD - FOND - .02), c, y - .015, z, o); bAdd(bois, geo('box', LARGE, .03, BORD - FOND), c, HAUT - .015, z, o); bAdd(laiton, geo('box', LARGE, .012, .008), c, HAUT - .036, BORD, o);
       solid(s, c, z, LARGE, BORD - FOND, 0, HAUT); occluders.push(solid(s, c, FOND + .01, LARGE, .02, 0, HAUT + FONDS));   // de l'intérieur, on ne vise pas les produits à travers le fond
