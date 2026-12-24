@@ -29,6 +29,11 @@
 #vendeur .vdOk { border-radius:12px; padding:0 14px; }
 #vendeur .vdNote { margin:8px 14px 12px; font-size:11px; line-height:1.35; color:#6a635b; }
 #vendeur :focus-visible { outline:3px solid #f2c14e; outline-offset:2px; }
+/* Pendant la conversation : l'énigme en cours passe à gauche du dialogue, ou s'efface si la place manque */
+body.vdOuvert #qHud { right:calc(min(390px, 100vw - 28px) + 28px); top:222px; }
+body.vdOuvert :is(#qBtn, #bag) { visibility:hidden; }
+body.vdOuvert.touch #qHud { visibility:hidden; }
+@media (max-width:900px), (max-height:640px) { body.vdOuvert #qHud { visibility:hidden; } }
 #vendeurSuivi { position:fixed; left:50%; bottom:62px; transform:translateX(-50%); z-index:7; appearance:none; border:0; border-left:6px solid var(--b); border-radius:12px; background:rgba(251,248,243,.95); color:var(--ink, #1d1b19); padding:9px 16px; font:14px system-ui, sans-serif; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,.25); display:grid; }
 #vendeurSuivi small { color:#6a635b; font-size:12px; }
 @media (max-height:640px) { #vendeur { top:10px; bottom:10px; height:auto; min-height:0; } }

@@ -230,6 +230,13 @@ npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-quetes.spec.ts tests
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
 
+## Quand plusieurs modules se partagent l'écran
+
+- **Touches déjà prises** : E, F, C, M, B, V, G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
+- Pendant une conversation avec un vendeur, `body.vdOuvert` est posé : le carnet et la roue ne s'ouvrent pas, l'énigme passe à gauche du dialogue.
+- Un nouvel élément d'interface s'ajoute à la liste de `quetes.css` (`.qpanneau`, `.qcine`), pour disparaître pendant les jeux et la cinématique.
+- `tests/e2e/ville-ensemble.spec.ts` vérifie ces croisements.
+
 ## Pièges connus
 
 - `mesh()` n'accepte qu'une matière, pas un tableau.

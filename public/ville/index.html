@@ -633,7 +633,7 @@
             <dt><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Se déplacer</dd><dt><kbd>Maj</kbd></dt><dd>Courir</dd>
             <dt><kbd>Souris</kbd></dt><dd>Regarder</dd><dt><kbd>Clic</kbd> <kbd>E</kbd></dt><dd>Interagir</dd>
             <dt><kbd>C</kbd></dt><dd>Vue 1re / 3e personne</dd><dt><kbd>M</kbd></dt><dd>Plan de la ville</dd><dt><kbd>B</kbd></dt><dd>Panier</dd>
-            <dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Libérer la souris</dd>
+            <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Libérer la souris</dd>
             <dt><kbd>V</kbd></dt><dd>Micro (ou appuyer pour parler)</dd><dt><kbd>Échap</kbd></dt><dd>Menu et paramètres</dd></dl></div>
           <div><h3>Téléphone (paysage)</h3><dl class="cxKeys">
             <dt>Joystick</dt><dd>Se déplacer, au bord pour courir</dd><dt>Glisser</dt><dd>Regarder</dd>
@@ -715,7 +715,7 @@
 <div id="loupe" class="hidden" aria-hidden="true"></div>
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
-<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Clic droit, molette ou F : regarder de près · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · G : gestes · J : quêtes · Échap : pause</div>
+<div id="help">ZQSD : se déplacer · Clic / E : interagir · F : regarder de près · Maj : courir · C : vue · Entrée : chat · Tab : souris libre · V : micro · B : panier · G : gestes · J : quêtes · Échap : pause</div>
 <div id="badge" class="hidden">Prototype v2.13</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
@@ -5831,7 +5831,7 @@ $('pseudo').value = localStorage.getItem('novi-pseudo') || '';
 
 const MULTI = creerMultijoueur({ net, scene, renderer, camera, player, me, $, envoyer:netSend, recevoir:onNet, etat:netStatus, dire:chatSys, toast, tactile:isTouch, hash:hashStr, secours:wsUrl, liste:renderOnline, relais:voixRelais,
   person, sitPose, nameTex, blob, ondes:addWaves, interactables, xmasObjs, PEOPLE, SKINS, HAIRS, COATS, masque:isHidden, masquer:toggleHidden, retirer:removeRemote, refaire:() => { if (me.av) buildMe(); }, bloque:blocked, position:maPosition, vue:() => settings.view, ouvrirProduit:openInspect, fabriquer:(p, b) => lowPoly(buildProduct(p, b)), taille:sizeOf,
-  partagee:g => !!CORPS && Object.values(CORPS).includes(g), libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && $('pause').classList.contains('hidden') && $('about').classList.contains('hidden'), main:{ saluer, montrer },
+  partagee:g => !!CORPS && Object.values(CORPS).includes(g), libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !VENDEURS.ouvert && $('pause').classList.contains('hidden') && $('about').classList.contains('hidden'), main:{ saluer, montrer },
   notes:{ explosion:d => { const v = .5 / (1 + d * .06); noiseBurst(.5, 160, .6, v); setTimeout(() => noiseBurst(.7, 2600, .8, v * .22), 260); }, geste:(g, k) => { const v = .05 * k; if (g === 'bravo') for (let i = 0; i < 9; i++) setTimeout(() => noiseBurst(.05, 1500 + Math.random() * 700, 1.4, v * 5), i * 210 + Math.random() * 60); else if (g === 'danse') [523, 659, 784, 659, 880, 784].forEach((f, i) => setTimeout(() => tone(f, f * 1.01, .16, v, 'triangle'), i * 170)); else { tone(784, 790, .1, v); setTimeout(() => tone(1175, 1180, .16, v * .8), 80); } } } });
 
 // démarrage
@@ -5902,7 +5902,7 @@ const VENDEURS = creerVendeurs({
   donnees:{ gamme:GAMMES, sites:SITES, conseils:CONSEILS, vendeurs:await lireJson('catalogue/vendeurs.json') || {}, jozz:GAMME, gammeJozz:RAYONS_JOZZ.map(r => r && r.ids.filter(Boolean)) },
   dire:speak, bulle:(p, texte) => bubble(p.root, texte, 3400, 2.4), son:{ voix:localStorage.getItem('novi-vendeur-voix') !== '0' },
   etiquette:texte => { const { t, a } = nameTex(texte), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, depthWrite:false })); s.scale.set(.12 * a, .12, 1); s.renderOrder = 19; return s; },
-  ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:t => { guideTarget = t; guideArrow.visible = !!t; }, prendre:openInspect,
+  ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:t => { guideTarget = t; guideArrow.visible = !!t; }, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
   souris:{ liberer() { setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } }, reprendre(touche) { closedAt = performance.now(); if (dragMode || isTouch) return; if (touche) showResume(); else requestLock(); } },
   caisse:openCheckout, quiz:openQuiz, panier:brand => cartCount(cart.filter(l => l.b === brand.id)), occupe:() => inspecting || planOpen || quizOpen || !!mirror,
   vu:brand => { const p = ins.brand === brand.name && ins.product; return !p ? null : p.gid ? 'g:' + p.gid : p.ref || (i => i < 0 ? null : '*' + i)(brand.products.findIndex(q => q.name === p.name)); },
@@ -5955,7 +5955,7 @@ function flyBy() {
 /* ---------- Quêtes et mini-jeux (js/quetes) : tout ce que le module a le droit de toucher ---------- */
 const quetes = await creerQuetes({
   mesh, geo, mat, blob, scene, camera, player, settings, interactables, gamme:GAMME, brands:BRANDS, zones:shopZones, terrain:terrainH, esc, toast, tactile:isTouch, son:{ tone, noiseBurst },
-  zone:() => currentZone, libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !picking, detail:g => fluide.boutiques.find(b => b.groupe === g).detail,
+  zone:() => currentZone, libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !picking, dialogue:() => !!VENDEURS.ouvert, detail:g => fluide.boutiques.find(b => b.groupe === g).detail,
   photo:(b, p) => (p.images || [])[0] || '', personne:() => randomPerson(5), marcher:walkPose, cacherJoueur:() => { if (me.av) me.av.root.visible = false; },
   solide:(x, z, w, d, h) => boxes.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, terrainH(x, z) + h, z + d / 2))),
   nuit:v => { nuitForcee = v; },

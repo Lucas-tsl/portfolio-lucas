@@ -94,7 +94,7 @@ export async function creerQuetes(ctx) {
   const valeur = { parfum:j => `${j.record} %`, teintes:j => `${j.record} %`, commande:j => `${j.record} produit${j.record > 1 ? 's' : ''}`, herbier:j => `${j.record} essais`, course:j => chrono(j.record) };
   const fiole = c => `<svg viewBox="0 0 52 72" aria-hidden="true"><rect x="5" y="22" width="42" height="46" rx="8" fill="${c}"/><rect x="2" y="19" width="48" height="52" rx="10" fill="none" stroke="#1d1b1955" stroke-width="2"/><rect x="17" y="2" width="18" height="17" rx="3" fill="#2b1c14"/></svg>`;
   function carnet() {
-    if (!ctx.libre() && !ui.ouvert) return; const e = progres.etat, N = niveau(e.xp), C = e.chasse; ui.bouton.classList.remove('neuf');
+    if ((!ctx.libre() || ctx.dialogue()) && !ui.ouvert) return; const e = progres.etat, N = niveau(e.xp), C = e.chasse; ui.bouton.classList.remove('neuf');
     const marque = k => k === 'course' ? '#3d4a63' : zoneDe(PLACES[k][0]).brand.primary, trouves = C.cours ? C.cours.etapes.slice(0, C.cours.n).map(q => q.b) : [];
     const P = ui.panneau({ titre:'Carnet de quêtes', corps:`<div class="qniv"><strong>${N.nom}</strong><span>${N.reste ? `encore ${N.reste} points` : 'niveau le plus haut'}</span><div class="barre"><i style="transform:scaleX(${N.part.toFixed(3)})"></i></div></div>
       <h3>Les quatre sceaux</h3><p class="doux">${C.cours ? C.cours.n < 4 ? `Chasse en cours, ${C.cours.n} sceau${C.cours.n > 1 ? 'x' : ''} sur 4.` : 'Les quatre sceaux sont réunis. Le coffre vous attend.' : C.faites ? `Coffre ouvert ${C.faites} fois. De nouvelles énigmes vous attendent.` : 'Quatre énigmes, une par boutique, pour ouvrir le coffre de la place.'}</p>
@@ -113,7 +113,7 @@ export async function creerQuetes(ctx) {
   ui.bouton.addEventListener('click', carnet);
   ui.hud.addEventListener('click', e => { const q = e.target.closest('[data-q]'); if (!q) return; if (q.dataset.q === 'stop') { jeux.commande.arreter(); jeux.course.arreter(); } else chasse.aide(q.dataset.q); });
   addEventListener('keydown', e => {
-    if (chasse.finale) { if (!e.repeat) finirCinema(); e.preventDefault(); e.stopImmediatePropagation(); return; } if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (chasse.finale) { if (!e.repeat) finirCinema(); e.preventDefault(); e.stopImmediatePropagation(); return; } if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || ctx.dialogue() || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'KeyJ' && ctx.libre()) { e.preventDefault(); carnet(); } if (e.code === 'KeyH' && ctx.libre() && chasse.etape() && !enJeu()) chasse.aide(progres.etat.chasse.cours.indice ? 'guide' : 'indice'); if (e.code === 'KeyX' && ctx.libre() && enJeu()) { jeux.commande.arreter(); jeux.course.arreter(); }
   }, true);
   function finirCinema() { if (!chasse.finale || chasse.finale.t < 1.2) return; chasse.terminer(); }

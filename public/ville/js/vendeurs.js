@@ -171,10 +171,10 @@ export function creerVendeurs(jeu) {
     ouvert = v; v.timbre = v.D.role.startsWith('Conseillère') ? 1.15 : .95; souris.liberer(); compter(brand);
     boite.style.setProperty('--b', brand.primary); boite.setAttribute('aria-label', `Conversation avec ${v.D.prenom}, ${v.D.role}, ${brand.name}`); pastille.textContent = v.D.prenom[0]; nom.textContent = v.D.prenom; role.textContent = `${v.D.role} · ${brand.name}`; icone();
     if (!v.fil) { v.fil = el('div'); fil.replaceChildren(v.fil); ligne(v, 'lui', v.D.accueil); } else fil.replaceChildren(v.fil);
-    proposer(v); boite.classList.remove('hidden'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, v.D.accueil); return true;
+    proposer(v); boite.classList.remove('hidden'); document.body.classList.add('vdOuvert'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, v.D.accueil); return true;
   }
   /** `garder` : une autre fenêtre s'ouvre ou la souris est déjà reprise. */
-  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (envoi) envoi.abort(); boite.classList.add('hidden'); champ.blur(); if (!garder) souris.reprendre(touche); }
+  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }
 
   return {
     ouvrir, fermer, mener: (id, ref) => mener(V.get(id), [ref]), visiter: (id) => visiter(V.get(id)), envoyer, V, get ouvert() { return ouvert && ouvert.z.brand.id; },

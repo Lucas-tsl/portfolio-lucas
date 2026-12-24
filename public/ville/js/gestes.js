@@ -63,6 +63,7 @@ export function creerRoue({ peutOuvrir, choisir, tactile }) {
     if (!ouverte) return;
     const n = /^(?:Digit|Numpad)([1-8])$/.exec(e.code); if (n) { valider(n[1] - 1); e.preventDefault(); e.stopPropagation(); }
     else if (e.code === 'Escape') { fermer(); e.preventDefault(); e.stopPropagation(); }
+    else if (!/^(Key[WASD]|Arrow|Shift)/.test(e.code)) fermer();   // une autre touche ouvre autre chose (carnet, plan, panier…) : la roue lui laisse la place
   }, true);
   addEventListener('keyup', (e) => { if (e.code !== 'KeyG' || !ouverte || !tenue) return; tenue = false; if (vise >= 0) valider(vise); }, true);   // rien de visé : la roue reste ouverte, on choisit au clic ou au chiffre
   addEventListener('mousemove', (e) => {   // souris capturée par le jeu : ses mouvements désignent un secteur au lieu de tourner la caméra

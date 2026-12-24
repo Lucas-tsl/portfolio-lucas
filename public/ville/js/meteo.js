@@ -27,7 +27,7 @@ export function creerMeteo({ renderer, scene, camera, lumiere, settings, sun, he
     const n = saison(), change = n !== s; s = n; manteau.saison(s);
     if (change) { aRelever = 2; if (temps) { sol = solVise(s, lireTemps()); renderer.shadowMap.needsUpdate = true; } if (s !== 'noel') show = -1; }
   }
-  function qualite(q) { niveau = q; chutes.qualite(PART[q] * (reduit ? .3 : 1)); manteau.U.amFin.value = ciel.U.uFin.value = q === 'low' ? 0 : 1; }
+  function qualite(q) { niveau = q; chutes.qualite(PART[q] * (reduit ? .3 : 1)); manteau.U.amFin.value = ciel.U.uFin.value = q === 'high' ? 1 : 0; }   // grain fin et paillettes : seulement en qualité haute
 
   /* ---------- Sons : pluie, bourrasques, tonnerre, feux, grelots ---------- */
   let bruit = null;

@@ -1,5 +1,5 @@
 // Vérifie le salon multijoueur de bout en bout, avec de vraies connexions, dans le moteur Cloudflare local.
-//   npm run cf:build && npx wrangler dev --port 8787      (dans un autre terminal)
+//   npm run cf:build && npx wrangler dev --local --port 8787      (autre terminal ; --local : sans compte Cloudflare, les vendeurs IA répondent alors depuis le catalogue)
 //   node tools/ville/salon.mjs [http://localhost:8787]    environ 30 secondes
 import assert from "node:assert/strict";
 
