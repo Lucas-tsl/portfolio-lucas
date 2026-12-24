@@ -23,6 +23,13 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
 | Fluidité : détail des boutiques selon la distance, finesse de l'image, mémoire graphique | `public/ville/js/fluidite.js`, voir plus bas |
 | Lumière Blender des quatre boutiques | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
+| Saisons, temps qu'il fait, tirage automatique (données et dates, sans 3D) | `public/ville/js/saisons.js` |
+| Météo : passage d'un temps à l'autre, lumière, brume, sons, spectacle de Noël | `public/ville/js/meteo.js`, voir plus bas |
+| Neige posée, sol mouillé, couleurs de saison (shader) et carte des abris | `public/ville/js/manteau.js` |
+| Flocons, pluie, pétales, feuilles, lucioles | `public/ville/js/precipitations.js` |
+| Nuages, lune, aurore boréale, arc-en-ciel, éclairs, feux d'artifice | `public/ville/js/ciel.js` |
+| Grand sapin, traîneau, guirlandes musicales, boîte à lumières | `public/ville/js/noel.js` |
+| Traces de pas dans la neige | `public/ville/js/empreintes.js` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
@@ -105,6 +112,16 @@ python eclairer.py --reflets                        # panorama
 python eclairer.py --volume                         # lumière (--essai --volume : brouillon en 3 minutes)
 python volume_ecrire.py $BOUTIQUE
 ```
+
+## Météo et saisons
+
+- `?saison=noel|hiver|printemps|ete|automne` et `?meteo=soleil|nuages|neige|tempete|pluie|orage|brouillard` forcent une ambiance. Les mêmes choix sont dans les réglages.
+- En « Auto », la saison suit la date (Noël du 1er décembre au 6 janvier) et le temps change toutes les 4 minutes. Il est calculé depuis l'heure : tous les visiteurs ont le même, sans serveur. Fréquences dans `CLIMAT` (`saisons.js`).
+- La neige n'est pas un objet : le shader blanchit ce qui regarde le ciel. `manteau.relever()` photographie la ville d'en haut une fois par saison pour savoir ce qui est abrité. Un nouveau toit doit avoir `castShadow` pour abriter.
+- Seul le décor posé à l'origine du monde (fusionné par `bAdd`) prend la neige : un objet dont la position dépasse 30 cm de haut reste sec, comme les personnages.
+- Couleurs de saison : le shader reconnaît les verts. Pelouse et feuillage changent, les sapins (vert plus sombre) non.
+- Le spectacle de Noël dure 70 s. Il part à la tombée de la nuit, ou avec la boîte rouge au pied du sapin. Les guirlandes suivent les notes jouées par `musicTick`.
+- Mouvement réduit : ni éclairs, ni feux, ni traîneau, ni scintillement, et trois fois moins de flocons. Qualité basse : 16 % des flocons, pas d'aurore ni de paillettes.
 
 ## Fluidité
 
