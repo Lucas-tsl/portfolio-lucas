@@ -30,6 +30,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Nuages, lune, aurore boréale, arc-en-ciel, éclairs, feux d'artifice | `public/ville/js/ciel.js` |
 | Grand sapin, traîneau, guirlandes musicales, boîte à lumières | `public/ville/js/noel.js` |
 | Traces de pas dans la neige | `public/ville/js/empreintes.js` |
+| Vitrines : produits, factices géants, écran, affiche, bandeau défilant | `public/ville/js/vitrines.js`, voir plus bas |
+| Messages lus en haut des sites des marques | `src/lib/ville-bandeaux.ts`, route `/api/ville-bandeaux` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
@@ -60,6 +62,9 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
 | `tools/ville/faces.json` | Où se trouve chaque face sur sa photo officielle (coins en %) | À la main |
 | `public/ville/catalogue/faces/` | Faces redressées, planche des vignettes et son index | `tools/ville/faces.py` |
+| `public/ville/catalogue/vitrines.json` | Produits et phrases permanentes de chaque vitrine | À la main |
+| `tools/ville/ecrans.json` | Vidéos et photos de chaque film d'écran | À la main |
+| `public/ville/ecrans/` | Films muets et images fixes des écrans | `tools/ville/ecrans.py` |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
@@ -113,6 +118,14 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Vitrines
+
+- **Changer les produits** : `vitrines.json`. Chaque emplacement a deux gradins, `[devant, derrière]`.
+- **Changer un film** : ses plans dans `ecrans.json`, puis `python3 tools/ville/ecrans.py jozz`. Seulement des vidéos ou des photos publiées par la marque sur son site. Une vidéo YouTube ne peut pas devenir une texture 3D. Pur Eden n'a pas de vidéo sur son site : son film est monté à partir de ses photos.
+- **Offres** : ne jamais les écrire dans `vitrines.json`. Le serveur relit le bandeau du haut de chaque site, au plus toutes les 30 minutes, et le jeu l'affiche avec « En ce moment sur… ». Une offre retirée du site, ou dont la date de fin est passée, disparaît. Si un site ne répond pas, seules restent les phrases permanentes. Si un site change de thème, corriger `SOURCES` (`ville-bandeaux.ts`).
+- Un seul film tourne à la fois, chargé en approchant de la boutique. Mouvement réduit, économie de données ou machine lente : image fixe.
+- Les écrans restent sous 80 % de luminosité le jour, 40 % la nuit (`DOUX`), et leur dos est uni : rien n'éblouit depuis l'intérieur.
 
 ## Lumière Blender
 

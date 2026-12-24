@@ -799,6 +799,7 @@ import { creerMaquillage } from './js/maquillage.js';
 import { creerContenants } from './js/contenants.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
+import { creerVitrines } from './js/vitrines.js';
 import { creerConseil } from './js/conseil.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
@@ -1406,7 +1407,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
+const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -3169,20 +3170,29 @@ function infoSign(s, brand) {
   solid(g, 0, 0, 1.75, .3, 0, 2.2); blob(s, -3.45, D / 2 + 2.1, 1.9, .7, .32, .35, .107);
   g.userData = { kind:'info', brand }; interactables.push(g);
 }
-function openInfo(brand) {
+function openPanneau(brand, { etape, titre, texte, corps = '', site, source }) {   // panneau d'information et vitrine : même fenêtre
   if (inspecting || planOpen || quizOpen) return;
-  quizOpen = true; const info = INFO[brand.id], site = new URL(brand.products[0].url).origin;
-  $('quizStep').textContent = 'Panneau d’information';
-  $('quizQ').innerHTML = `<span style="color:${brand.primary}">${esc(info.q)}</span>`;
-  $('quizWhy').innerHTML = `<b>${esc(brand.tagline)}</b><br>${info.lines.map(esc).join('<br>')}<br><br>${esc(brand.greet)}`;
-  $('quizOpts').innerHTML = `<p class="note" style="margin:0 0 6px">Dans cette boutique :</p>` + brand.products.map(p => `<button disabled style="cursor:default">${esc(p.name)}</button>`).join('') +
-    (brand.gamme && brand.gamme.length ? `<p class="note" style="margin:6px 0">Et la gamme permanente, ${brand.gamme.length} références : ${esc([...new Set(brand.gamme.map(p => p.base))].join(', '))}.</p>` : '') +
-    `<a class="buyBtn" style="--brand:${brand.primary}" href="${utm(site, 'panneau')}" target="_blank" rel="noopener">Voir le site ${esc(brand.name)}</a><button class="primary" id="infoClose" style="background:${brand.primary};border-color:${brand.primary}">Fermer</button>`;
+  quizOpen = true;
+  $('quizStep').textContent = etape;
+  $('quizQ').innerHTML = `<span style="color:${brand.primary}">${esc(titre)}</span>`;
+  $('quizWhy').innerHTML = texte;
+  $('quizOpts').innerHTML = `${corps}<a class="buyBtn" style="--brand:${brand.primary}" href="${utm(site, source)}" target="_blank" rel="noopener">Voir le site ${esc(brand.name)}</a><button class="primary" id="infoClose" style="background:${brand.primary};border-color:${brand.primary}">Fermer</button>`;
   $('quizNote').textContent = `${brand.name} · Échap pour fermer`;
   $('infoClose').addEventListener('click', () => closeQuiz(false));
   $('quiz').classList.remove('hidden'); $('resumeHint').classList.add('hidden'); setTarget(null);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
-  track('panel', brand.name, 'info');
+  track('panel', brand.name, source === 'panneau' ? 'info' : source);
+}
+function openInfo(brand) {
+  const info = INFO[brand.id];
+  openPanneau(brand, { etape:'Panneau d’information', titre:info.q, site:new URL(brand.products[0].url).origin, source:'panneau',
+    texte:`<b>${esc(brand.tagline)}</b><br>${info.lines.map(esc).join('<br>')}<br><br>${esc(brand.greet)}`,
+    corps:`<p class="note" style="margin:0 0 6px">Dans cette boutique :</p>` + brand.products.map(p => `<button disabled style="cursor:default">${esc(p.name)}</button>`).join('') +
+      (brand.gamme && brand.gamme.length ? `<p class="note" style="margin:6px 0">Et la gamme permanente, ${brand.gamme.length} références : ${esc([...new Set(brand.gamme.map(p => p.base))].join(', '))}.</p>` : '') });
+}
+function openVitrine(brand) {
+  const { site, domaine, liste } = VITRINES.messages(brand), direct = liste.filter(m => m.direct), bloc = (titre, L) => L.length ? `<b>${esc(titre)}</b><br>${L.map(m => esc(m.texte)).join('<br>')}` : '';
+  openPanneau(brand, { etape:'En vitrine', titre:brand.name, site, source:'vitrine', texte:[bloc(`En ce moment sur ${domaine}`, direct), bloc('La marque', liste.filter(m => !m.direct))].filter(Boolean).join('<br><br>') + (direct.length ? '<br><br>Conditions de l’offre à vérifier sur le site.' : '') });
 }
 /* ---------- v2.1 : mise en rayon réaliste (échelle 1, facings, étiquettes prix) ---------- */
 const prodSize = new Map();
@@ -3363,6 +3373,7 @@ function caisses(s, x, z, ry, brand, [titre, ...L], stock) {   // trois marches 
   L.forEach((r, i) => { const lx = (i % 3 - 1) * .5, k = Math.floor(i / 3), lz = .455 - k * .32; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y:.97 + k * .24, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.44, max:2 }, r, brand, stock, titre); });
 }
 const amenager = creerDecors({ mesh, geo, mat, bAdd, garnir, gammeSlot, buildProduct, sizeOf, textureFrom, solid, blob, darker, enseigne, prof, dims:{ W, D, H } });
+const VITRINES = creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garnir, trouver, buildProduct, sizeOf, solid, darker, wrapText, interactables, occluders, donnees:VITRINES_DONNEES });
 function makeShop(brand) {
   const s = new THREE.Group();
   terrace(brand);
@@ -3435,6 +3446,7 @@ function makeShop(brand) {
   decorShop(s, brand);
   interiorDetails(s, brand);
   amenager(s, brand, stock);
+  VITRINES.poser(s, brand, stock);
   makeConvo(s, brand);
   addDoors(s);
   const stockG = new THREE.Group(); scene.add(stockG); stockGroups.push(stockG);
@@ -3821,6 +3833,7 @@ function applyTime(n) {
 function updateAmbience(dt) {
   worldT += dt;
   applyTime(nightAmount()); lumiere.avancer(dt, player.pos, (1 - nightAmount()) * meteo.jour, sun.color);
+  VITRINES.avancer(dt, camera, nightAmount(), fluide.cran > 2);
   updateWalkers(dt);
   waterAnims.forEach(f => f(dt));
   updateDoors(dt);
@@ -4252,6 +4265,7 @@ function interact(t = target) {
   if (u.kind === 'seat') sitDown(t);
   else if (u.kind === 'mirror') openMirror();
   else if (u.kind === 'info') openInfo(u.brand);
+  else if (u.kind === 'vitrine') openVitrine(u.brand);
   else if (u.kind === 'trend') openTrends();
   else if (u.kind === 'spectacle') meteo.spectacle();
   else if (u.kind === 'remote') MULTI.interagir(u);
@@ -5961,7 +5975,7 @@ const quetes = await creerQuetes({
   },
 });
 // crochet de test (sans effet en jeu)
-window.__game = { quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

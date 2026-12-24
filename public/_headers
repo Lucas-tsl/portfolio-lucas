@@ -26,6 +26,8 @@
   Cache-Control: public, max-age=604800
 /ville/modeles/*
   Cache-Control: public, max-age=86400
+/ville/ecrans/*
+  Cache-Control: public, max-age=86400
 /ville/lumiere/*
   Cache-Control: public, max-age=86400
 /ville/vendor/*
