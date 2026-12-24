@@ -63,7 +63,6 @@
   .ibtn { position:absolute; appearance:none; border:0; background:rgba(251,248,243,.95); color:var(--ink); font-weight:600; font-size:14px; padding:11px 16px; border-radius:999px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:8px; align-items:center; transition:transform .15s, background .15s; }
   .ibtn:hover { transform:scale(1.05); }
   .ibtn.on { background:var(--brand,#333); color:#fff; }
-  .ibtn i { font-style:normal; font-size:16px; }
   #b-specs { left:calc(50% - 300px); top:calc(50% - 110px); }
   #b-conseils { left:calc(50% + 150px); top:calc(50% - 110px); }
   #b-compo { left:calc(50% - 310px); top:calc(50% + 60px); }
@@ -299,7 +298,6 @@
   #insSheet .ibtn { position:static; flex:1 1 auto; justify-content:center; background:transparent; box-shadow:none; padding:8px 10px; font-size:13px; border-radius:10px; color:#5d564d; }
   #insSheet .ibtn:hover { transform:none; color:var(--ink); background:rgba(255,255,255,.55); }
   #insSheet .ibtn.on { background:#fff; color:var(--ink); box-shadow:0 2px 10px rgba(0,0,0,.1); }
-  #insSheet .ibtn i { font-size:14px; }
   #insSheet #insPanel { position:static; transform:none; width:auto; background:none; box-shadow:none; padding:0 2px; border-radius:0; min-height:110px; }
   #insSheet #insPanel h3 { display:none; }
   .irow { display:grid; grid-template-columns:38% 1fr; gap:12px; padding:9px 0; border-bottom:1px solid #ebe3d6; font-size:14px; line-height:1.45; }
@@ -312,7 +310,7 @@
   #insClose { left:24px; top:22px; bottom:auto; transform:none; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); backdrop-filter:blur(6px); }
   #insClose:hover { background:rgba(255,255,255,.2); }
   #insHint { top:76px !important; bottom:auto; left:26px; right:auto; text-align:left; color:rgba(255,255,255,.65); }
-  #inspect #insActions { left:calc((100% - min(410px, 36vw) - 28px) / 2); bottom:28px; width:auto; }
+  #inspect #insActions { left:var(--cx, calc((100% - min(410px, 36vw) - 28px) / 2)); bottom:28px; width:auto; }
   #insPhoto { width:170px; top:110px; transform:none; }
   @media (max-width:900px) {
     #insSheet { left:10px; right:10px; top:auto; bottom:10px; transform:none; width:auto; max-height:48vh; padding:16px; animation:none; border-radius:18px; }
@@ -410,10 +408,10 @@
   }
   .srow select { width:100%; font-size:13px; padding:6px; border-radius:8px; border:1px solid #cfc5b6; background:#fff; }
   #insActions { position:absolute; left:50%; bottom:74px; transform:translateX(-50%); display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:min(94vw,640px); }
-  #insZoom { position:absolute; left:calc((100% - min(410px, 36vw) - 28px) / 2); bottom:88px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:999px; background:rgba(20,18,16,.55); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px); color:#fff; font:600 13px system-ui, sans-serif; white-space:nowrap; }
+  #insZoom { position:absolute; left:var(--cx, calc((100% - min(410px, 36vw) - 28px) / 2)); bottom:88px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:999px; background:rgba(20,18,16,.55); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px); color:#fff; font:600 13px system-ui, sans-serif; white-space:nowrap; }
   #insZoom button { appearance:none; border:0; min-width:34px; height:34px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; font:600 18px/1 system-ui, sans-serif; cursor:pointer; } #insZoom button:hover { background:rgba(255,255,255,.26); }
   #insZoom #zoomL { font-size:13px; padding:0 14px; } #insZoom kbd { background:rgba(255,255,255,.18); border:0; color:inherit; margin-left:4px; }
-  #insPhoto, #insHint { transition:opacity .25s; } #inspect.pres #insPhoto, #inspect.pres #insHint { opacity:0; pointer-events:none; }
+  #insPhoto, #insHint { transition:opacity .25s; } #inspect.pres > #insPhoto:not(.vid), #inspect.pres #insHint { opacity:0; pointer-events:none; }
   #insZoom input { width:min(180px, 20vw); accent-color:#fff; } #insZoom output { min-width:36px; font-variant-numeric:tabular-nums; }
   @media (max-width:900px) { #insZoom kbd { display:none; } #insZoom { left:50%; bottom:calc(48vh + 78px); } #insZoom input { width:26vw; } }
   @media (orientation:landscape) and (max-height:520px) { #insZoom { left:calc((100% - min(52vw, 420px) - 10px) / 2); bottom:66px; } #insZoom input { width:12vw; } }
@@ -504,6 +502,7 @@
   .receipt { display:block; width:min(100%, 340px); margin:4px auto 0; border-radius:6px; filter:drop-shadow(0 10px 24px rgba(0,0,0,.18)); }
   .dlBtn { display:block; text-align:center; text-decoration:none; padding:12px; border-radius:12px; font:600 15px var(--ui); background:var(--ink); color:#fff; }
 </style>
+<link rel="stylesheet" href="js/videos.css">
 <link rel="stylesheet" href="css/salon.css">
 <script type="importmap">
 { "imports": {
@@ -755,20 +754,22 @@
   <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir · <kbd>Espace</kbd> tester</div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
+    <div id="vidCadre"></div>
     <div id="insThumbs"></div>
     <label class="photoBtn" id="insUpload">Déposer la photo<input type="file" id="insFile" accept="image/*"></label>
+    <div id="vidPied" class="hidden"></div>
   </aside>
   <section id="insSheet">
   <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insPrice"></div><div id="insBadges"></div></div>
   <div id="insShades" class="hidden" role="group" aria-label="Teintes"></div>
   <div id="insFormats" class="hidden" role="group" aria-label="Contenance"></div>
   <div id="insBtns" role="tablist">
-    <button class="ibtn" id="b-notes" data-k="notes"><i>🌸</i>Notes olfactives</button>
-    <button class="ibtn" id="b-specs" data-k="specs"><i>📋</i>Caractéristiques</button>
-    <button class="ibtn" id="b-conseils" data-k="conseils"><i>💡</i>Conseils</button>
-    <button class="ibtn" id="b-comparer" data-k="comparer"><i>⚖️</i>Comparer</button>
-    <button class="ibtn" id="b-compo" data-k="composition"><i>🧪</i>Composition</button>
-    <button class="ibtn" id="b-recyc" data-k="recyclage"><i>♻️</i>Recyclage</button>
+    <button class="ibtn" id="b-notes" data-k="notes">Notes olfactives</button>
+    <button class="ibtn" id="b-specs" data-k="specs">Caractéristiques</button>
+    <button class="ibtn" id="b-conseils" data-k="conseils">Conseils</button>
+    <button class="ibtn" id="b-comparer" data-k="comparer">Comparer</button>
+    <button class="ibtn" id="b-compo" data-k="composition">Composition</button>
+    <button class="ibtn" id="b-recyc" data-k="recyclage">Recyclage</button>
   </div>
   <div id="insPanel"><h3 id="insPTitle"></h3><div id="insPText"></div><div class="demo" id="insDemo"></div></div>
   <div class="insCta"><button id="insAdd" class="buyBtn" type="button">Ajouter au panier</button>
@@ -779,7 +780,7 @@
     <button id="zoomM" type="button" aria-label="Reculer">−</button><input id="zoomR" type="range" min="0" max="100" value="0" step="1" aria-label="Approcher le produit"><button id="zoomP" type="button" aria-label="Approcher">+</button><output id="zoomV">1,0×</output>
     <button id="zoomL" type="button">Lire l’étiquette <kbd>L</kbd></button></div>
   <div id="insActions"></div>
-  <button id="insClose" aria-label="Reposer le produit">✕&nbsp; Reposer <kbd>Échap</kbd></button>
+  <button id="insClose" aria-label="Reposer le produit">Reposer <kbd>Échap</kbd></button>
 </div>
 
 <script type="module">
@@ -791,6 +792,7 @@ import { creerGestesMains } from './js/gestes-mains.js';
 import { creerContenus } from './js/contenus.js';
 import { creerCoffrets } from './js/coffrets.js';
 import { chargerFaces } from './js/faces.js';
+import { creerBouchons } from './js/bouchons.js';
 import { creerSoins } from './js/soins.js';
 import { COULEURS_VRAIES, creerPresentation, grainCarton, studio } from './js/presentation.js';
 import { creerLoupe } from './js/loupe.js';
@@ -802,6 +804,7 @@ import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerVitrines } from './js/vitrines.js';
 import { creerConseil } from './js/conseil.js';
+import { creerVideos } from './js/videos.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
 import { creerFluidite } from './js/fluidite.js';
@@ -1023,7 +1026,7 @@ const TYPE_INFO = {
               composition:"Base lavante douce ou émulsion, extraits végétaux.\nListe INCI à reprendre depuis la fiche produit.",
               recyclage:"Tube vidé et bouchon : bac de tri des emballages." },
 };
-const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', comparer:'Comparer', acheter:'Clics « Acheter »', quiz:'Quiz parfum', ouvrir:'Produits ouverts', tester:'Produits testés (spray, gouttes…)', tendances:'Panneau Tendances' };
+const PANEL_TITLES = { specs:'Spécifications', notes:'Notes olfactives', conseils:'Conseils', composition:'Composition', recyclage:'Recyclage', comparer:'Comparer', videos:'Vidéos', acheter:'Clics « Acheter »', quiz:'Quiz parfum', ouvrir:'Produits ouverts', tester:'Produits testés (spray, gouttes…)', tendances:'Panneau Tendances' };
 
 /* =========================================================
    RENDU
@@ -1399,7 +1402,7 @@ function buildJozz(g, p, hq) {
     case 'inktint': { // eyeliner liquide : tube entièrement à la couleur de la teinte
       const K = 2.6e-4, m = mat(c, { roughness:.3, metalness:.12 }); mesh(prof('itb', K, [[0,0],[21,0],[24,3],[24,213],[0,213]], S), m, 0, 0, 0, g);
       wrapInk(g, 24.4 * K, 30 * K, 162 * K, .95, inkLines('inktint', 180, 560, '#ffffff', [['InkTint Liner', '700 $ ' + SERIF, 84, -34], ['COLORED LIQUID EYELINER', '600 $ ' + SANS, 34, 32]], true)); wrapInk(g, 24.5 * K, 176 * K, 198 * K, .85, logoInk('#ffffff'));
-      lid(215 * K, { lift:.055, aside:.035 }); mesh(prof('itc', K, [[23,0],[24,1],[24,226],[22,230],[0,231]], S), m, 0, 0, 0, cap);
+      lid(215 * K, { lift:.055, aside:.035 }); mesh(prof('itc', K, [[20,0],[23,0],[24,1],[24,226],[22,230],[0,231]], S), m, 0, 0, 0, cap);
       if (hq) { mesh(geo('cyl', 4 * K, 4 * K, 150 * K, 10), mat('#121212'), 0, -75 * K, 0, cap); const t = mesh(geo('cone', 4 * K, 34 * K, 10), mat(c, { roughness:.4 }), 0, -167 * K, 0, cap); t.rotation.x = Math.PI; }
       break; }
   }
@@ -1595,7 +1598,8 @@ function buildCatalogue(g, p, hq) {
 }
 
 let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ faces:FACES, mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
-let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ faces:FACES, donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
+let BOUCH = null; const bouch = () => BOUCH ||= creerBouchons({ mesh, mat });   // goulots, charnières et dessous des bouchons (js/bouchons.js)
+let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ bouchons:bouch(), faces:FACES, donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
 let MAQUI = null; const maqui = () => MAQUI ||= creerMaquillage({ faces:FACES, donnees:MAQUILLAGE, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS });
 let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ marqueSurVerre:p => conten().marqueSurVerre(p), mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
@@ -3299,6 +3303,9 @@ BRANDS.forEach(b => {
 });
 const trouver = (brand, r) => r[0] === '*' ? brand.products[+r.slice(1)] : r.startsWith('g:') ? (brand.gamme || []).find(p => p.gid === r.slice(2)) : brand.catalogue.get(r);
 const CONSEIL = creerConseil({ conseils:CONSEILS, sites:SITES, prix:p => priceCents(p), trouver });
+// la musique se tait pendant une vidéo ; les voix des visiteurs passent par un autre chemin et restent audibles
+const VIDEOS = creerVideos({ donnees:lireJson('catalogue/videos.json'), galerie:document.getElementById('insPhoto'), cadre:document.getElementById('vidCadre'), vignettes:document.getElementById('insThumbs'), pied:document.getElementById('vidPied'),
+  lancee:() => { stats.panels.videos = (stats.panels.videos || 0) + 1; saveStats(); track('panel', ins.brand || '', 'videos'); }, son:ouvert => { if (AU.ctx) AU.master.gain.setTargetAtTime(ouvert && settings.sound ? settings.volume : 0, AU.ctx.currentTime, .15); } });
 const etiquettes = new Map();
 function etiquettePlane(p, brand, w = .15) {
   const k = brand.id + p.name; if (!etiquettes.has(k)) { const prix = (p.price.match(/[\d,]+\s*€/) || [''])[0]; etiquettes.set(k, atlasPart(306, 111, (x, W0, H0) => { const W = 204, H = 74; x.scale(W0 / W, H0 / H); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = brand.primary; x.fillRect(0, 0, 7, H); x.fillStyle = '#2b2622'; x.textBaseline = 'top'; x.font = `600 17px ${SANS}`; wrapText(x, p.name.split(' · ')[0], W - 22).slice(0, 2).forEach((l, i) => x.fillText(l, 14, 6 + i * 18, W - 20)); x.font = `800 26px ${SANS}`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText((CONSEIL.formats(brand, p).length > 1 ? 'dès ' : '') + prix, W - 8, H - 3); })); }
@@ -4925,7 +4932,7 @@ const PRESENTOIR = creerPresentation(ins, { mat, changer:k => { const e = $('zoo
 function formatDe(p, brand, ml) { const F = CONSEIL.formats(brand, p), c = priceCents(p); return F.find(f => f.ml === ml) || F.find(f => f.cents === c && f.stock) || F.find(f => f.stock) || F[0]; }
 // le bouchon retiré se pose sur le plateau, à droite du produit ; ceux qui portent une pipette ou un applicateur restent en l'air
 function rangerBouchon(g, box) {
-  const P = g.userData.parts; if (!P || P.type !== 'cap' || P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
+  const P = g.userData.parts; if (!P || P.type !== 'cap' || P.charniere) return; g.updateMatrixWorld(true); const creux = bouch().evider(P.obj, P.lift < 0 ? -1 : 1); if (creux && !P.sansGoulot) bouch().completer(g, P, creux); if (P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
   const corps = new THREE.Box3(), lire = q => { if (q === P.obj) return; if (q.isMesh) corps.expandByObject(q); else q.children.forEach(lire); }; lire(g); P.pose = new THREE.Vector3(corps.max.x - o.x + (b.max.x - b.min.x) / 2 + .010, box.min.y - bas, .012);
 }
 function monterObjet(p, brand) {   // construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
@@ -4969,7 +4976,7 @@ function openInspect(t) {
     $('insBuy').textContent = 'Acheter directement sur le site ↗';
   }
   if (guideTarget && guideTarget.userData.product.name === p.name) { guideTarget = null; guideArrow.visible = false; }
-  showPhoto(p); $('insPhoto').classList.toggle('hidden', !!(p.gid || p.ref) && !(p.images || []).length);
+  showPhoto(p); $('insPhoto').classList.toggle('hidden', !!(p.gid || p.ref) && !(p.images || []).length && !VIDEOS.pour(brand, p).length);
   const teintes = p.gid ? brand.gamme.filter(q => q.gid === p.gid) : [];
   $('insShades').classList.toggle('hidden', teintes.length < 2); $('insShades').innerHTML = '';
   if (teintes.length > 1) teintes.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.style.background = q.color; b.title = q.name.split(' · ')[1]; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', q === p);
@@ -5005,7 +5012,7 @@ function endInspectStats() {
 }
 function closeInspect(viaKey = false) {
   if (!inspecting) return;
-  inspecting = false; MULTI.regarde(null);
+  inspecting = false; VIDEOS.arreter(); MULTI.regarde(null);
   resetInspectExtras();
   endInspectStats();
   $('inspect').classList.add('hidden');
@@ -5062,11 +5069,17 @@ function showInfo(k, count) {
   $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
   if (cmp) $('insPText').querySelectorAll('[data-voir]').forEach(b => b.addEventListener('click', () => { const q = productByName(brand, b.dataset.voir); if (!q || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); if (!$('b-comparer').classList.contains('hidden')) showInfo('comparer', false); }));
 }
-function insLayout() {   // décale le produit 3D pour qu'il ne passe pas sous la fiche
+const petitEcran = matchMedia('(max-width:900px), (orientation:landscape) and (max-height:520px)');
+function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; sur petit écran, la galerie entre dans la fiche
   if (!ins.renderer) return;
-  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7;
+  const gal = $('insPhoto'), hote = petitEcran.matches ? $('insSheet') : $('inspect');
+  if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
+  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7, g = petitEcran.matches ? 0 : gal.getBoundingClientRect().right,
+    l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
+    cx = side ? Math.max(l / 2, Math.min((g + l) / 2, l - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
+  $('inspect').style.setProperty('--cx', cx + 'px');
   ins.renderer.setSize(W, H); ins.camera.aspect = W / H;
-  ins.camera.setViewOffset(W, H, side ? (W - r.left) / 2 : 0, side ? 0 : (H - r.top) / 2 - 10, W, H);
+  ins.camera.setViewOffset(W, H, W / 2 - cx, side ? 0 : (H - r.top) / 2 - 10, W, H);
   ins.camera.updateProjectionMatrix();
 }
 $('insClose').addEventListener('click', () => closeInspect(false));
@@ -5080,7 +5093,7 @@ function setMainPhoto(src, alt) {
   img.onload = () => { img.classList.remove('hidden'); empty.classList.add('hidden'); };
   img.onerror = () => { img.classList.add('hidden'); empty.classList.remove('hidden'); empty.textContent = 'Photo du produit'; };
   img.alt = alt;
-  if (src) img.src = src; else img.onerror();
+  VIDEOS.arreter(); if (src) img.src = src; else img.onerror();
   document.querySelectorAll('#insThumbs button').forEach(b => b.classList.toggle('on', b.dataset.src === src));
 }
 function showPhoto(p) {
@@ -5089,13 +5102,15 @@ function showPhoto(p) {
   list.forEach((src, i) => {
     const b = document.createElement('button'); b.dataset.src = src; b.setAttribute('aria-label', `Photo ${i + 1}`);
     const im = document.createElement('img'); im.src = src; im.alt = ''; b.append(im);
-    b.addEventListener('click', () => setMainPhoto(src, p.name));
+    b.addEventListener('click', () => { setMainPhoto(src, p.name); if (petitEcran.matches) agrandir(src); });
     thumbs.append(b);
   });
+  VIDEOS.afficher(brandByName(ins.brand), p);
   $('insUpload').classList.toggle('hidden', list.length > 0);
   setMainPhoto(photos.get(p.name) || list[0], p.name);
 }
-$('insImg').addEventListener('click', () => { $('lightImg').src = $('insImg').src; $('lightbox').classList.remove('hidden'); });
+function agrandir(src) { $('lightImg').src = src; $('lightbox').classList.remove('hidden'); }
+$('insImg').addEventListener('click', () => agrandir($('insImg').src));
 $('lightbox').addEventListener('click', () => $('lightbox').classList.add('hidden'));
 $('insFile').addEventListener('change', e => {
   const f = e.target.files[0], p = ins.product;
@@ -5362,7 +5377,10 @@ function toggleOpen(auto) {
   const grip = (dx = .15, dy = .07) => { o.getWorldPosition(v); return v.add(new THREE.Vector3(dx, dy, .06)).clone(); };
   const handTo = (d = .35) => [d, k => { rightHand.position.lerpVectors(R_REST, grip(), k); curl(rightHand, .25 + .45 * k); }];
   const handBack = () => [.35, k => { rightHand.position.lerpVectors(grip(), R_REST, k); curl(rightHand, .7 - .45 * k); }];
-  if (P.type === 'cap') {
+  if (P.charniere) {   // le couvercle bascule sur sa charnière et reste attaché ; un tube posé sur sa tête se soulève d'abord
+    const pose = k => { ins.oy = P.leve * k * ins.obj.scale.x; rightHand.position.copy(grip()); }, tourner = k => { o.rotation.x = P.charniere * k; rightHand.position.copy(grip()); };
+    steps.push(handTo()); if (opening) { if (P.leve) steps.push([.4, pose]); steps.push([.45, tourner, sfx.pop]); } else { steps.push([.45, k => tourner(1 - k), sfx.pop]); if (P.leve) steps.push([.4, k => pose(1 - k)]); } steps.push(handBack());
+  } else if (P.type === 'cap') {
     steps.push(handTo());
     const lift = k => { o.position.y = base.y + P.lift * k; if (P.lift < 0) ins.oy = -P.lift * k * ins.obj.scale.x; if (P.twist) o.rotation.y = k * Math.PI * 3; rightHand.position.copy(grip()); };
     const bas = P.lift < 0, side = k => { if (P.pose) { o.position.x = lerp(base.x, P.pose.x, k); o.position.z = lerp(base.z, P.pose.z, k); o.position.y = (bas ? base.y + P.lift : lerp(base.y + P.lift, P.pose.y, k * k)) + Math.sin(k * Math.PI) * (bas ? 0 : .012); rightHand.position.copy(grip()); return; } o.position.x = base.x + P.aside * k; o.position.y = base.y + P.lift * (1 - .3 * k); o.rotation.z = -.35 * k; rightHand.position.copy(grip()); };

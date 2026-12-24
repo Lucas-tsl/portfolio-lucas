@@ -7,7 +7,7 @@
 # Ville du Groupe Novi : jeu 3D multijoueur (même politique que villeHeaders dans next.config.ts).
 # Autorise le WebSocket du salon ('self'), celui du serveur de secours (Render) et le micro pour la voix de proximité.
 /ville/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lessenteursgourmandes.fr https://jozzbeauty.com https://pureden.fr; media-src 'self' blob:; connect-src 'self' wss://ville-novi.onrender.com https://ville-novi.onrender.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lessenteursgourmandes.fr https://jozzbeauty.com https://pureden.fr; media-src 'self' blob: https://lessenteursgourmandes.fr https://jozzbeauty.com https://www.physiomins.com; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self' wss://ville-novi.onrender.com https://ville-novi.onrender.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
   Permissions-Policy: camera=(self), microphone=(self), geolocation=(), interest-cohort=()
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
