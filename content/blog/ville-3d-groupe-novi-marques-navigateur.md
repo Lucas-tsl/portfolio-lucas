@@ -1,6 +1,6 @@
 ---
 title: "Une ville en 3D pour les marques du Groupe Novi, dans une simple page web"
-summary: "Après une interview de Deltakosh, je me suis lancé seul dans un jeu 3D jouable dans le navigateur : une petite ville où l'on visite les boutiques des Senteurs Gourmandes, de Physiomins, de Jozz Beauty et de Pur Eden, où l'on prend leurs vrais produits en main et où l'on croise les autres visiteurs. Un miroir y fait aussi essayer le maquillage. Le déclic, les choix techniques et ce que j'en retiens."
+summary: "Après une interview de Deltakosh, je me suis lancé seul dans un jeu 3D jouable dans le navigateur : une petite ville où l'on visite les boutiques des Senteurs Gourmandes, de Physiomins, de Jozz Beauty et de Pur Eden, où l'on prend leurs vrais produits en main, où un vendeur IA conseille et où l'on croise les autres visiteurs. Le déclic, les choix techniques et ce que j'en retiens."
 seoTitle: "Une ville 3D dans le navigateur pour quatre marques"
 description: "Une ville 3D jouable dans le navigateur pour les quatre marques du Groupe Novi : origine du projet, choix techniques et bilan."
 category: "Projet / 3D"
@@ -12,7 +12,7 @@ status: "Publié"
 
 Je travaille pour le Groupe Novi, qui réunit quatre marques : [Les Senteurs Gourmandes](https://lessenteursgourmandes.fr) (parfums), [Physiomins](https://www.physiomins.com) (compléments alimentaires), [Jozz Beauty](https://jozzbeauty.com) (maquillage) et [Pur Eden](https://pureden.fr) (soins). Chacune a sa boutique en ligne, et ces boutiques se ressemblent toutes : une grille de produits, une fiche, un panier. En décembre, j'ai voulu essayer autre chose : une petite ville en 3D où l'on se promène d'une boutique à l'autre, jouable dans le navigateur, sans rien installer.
 
-![La place de la ville : la fontaine au centre, les passants, les guirlandes de Noël et les boutiques Pur Eden et Les Senteurs Gourmandes autour](/images/blog/ville-groupe-novi/place-marche.webp)
+![La place de la ville sous la neige : la fontaine au centre, les passants, le grand sapin de Noël et les boutiques Jozz Beauty et Pur Eden](/images/blog/ville-groupe-novi/place-marche.webp)
 
 ## Le déclic : une interview de Deltakosh
 
@@ -27,25 +27,74 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 ![Écran d'accueil de la ville : le titre « La ville du Groupe Novi », les logos des quatre marques et les commandes du jeu](/images/blog/ville-groupe-novi/ecran-accueil.webp)
 
 - **Les vrais produits, en 3D.** Plus de 220 produits des catalogues sont en rayon : parfums, sérums, cures, barres protéinées, palettes, trousses… On les prend en main, on les fait tourner, et une fiche s'ouvre avec le prix, les caractéristiques et un lien vers la vraie boutique. [La liste complète, marque par marque](/projects/ville-groupe-novi/boutiques), existe aussi en texte.
-- **Un vendeur dans chaque boutique**, qui salue et répond, et des passants qui flânent, s'arrêtent devant une vitrine ou discutent entre eux.
-- **Les autres visiteurs.** On les croise sur la place, on leur écrit dans un chat de proximité, et on peut leur parler à la voix quand on est assez près.
+- **Des vitrines animées**, avec des produits que l'on peut prendre depuis la rue.
+- **Un vendeur IA dans chaque boutique**, qui conseille et mène jusqu'au rayon, et des passants qui flânent, s'arrêtent devant une vitrine ou discutent entre eux.
+- **Les autres visiteurs.** On les croise sur la place, on leur fait signe, on leur écrit dans un chat de proximité, et on peut leur parler à la voix quand on est assez près.
+- **Des quêtes et des mini-jeux**, pour découvrir les gammes en jouant.
 - **Un miroir d'essayage** chez Jozz Beauty, pour voir le maquillage sur son propre visage.
 - **Un parcours d'achat complet**, de la mise au panier jusqu'au ticket de caisse.
-- **Les saisons** : la ville est en tenue de Noël jusqu'au 6 janvier, puis passe à un décor d'hiver aux couleurs des marques.
+- **Les saisons et la météo** : Noël jusqu'au 6 janvier, puis l'hiver, le printemps, l'été et l'automne, sous le soleil, la pluie ou la neige.
 
 ![L'intérieur de la boutique Jozz Beauty éclairée par la lumière calculée dans Blender : la caisse, les étagères de maquillage, une table ronde et un rouge à lèvres géant](/images/blog/ville-groupe-novi/boutique-jozz.webp)
 
+### S'arrêter devant une vitrine
+
+Chaque boutique a deux vitrines, de part et d'autre de la porte. On y trouve des produits posés sur des gradins, un modèle géant, un écran qui passe un film muet de la marque et un bandeau défilant. Ce bandeau reprend le message affiché en haut du vrai site : quand la marque retire une offre, elle disparaît aussi de la ville.
+
+![Une vitrine des Senteurs Gourmandes vue de la rue : les parfums sur leurs gradins, l'écran de la marque et le bandeau défilant sous un store rayé](/images/blog/ville-groupe-novi/vitrine.webp)
+
 ### Prendre, ouvrir, comparer
 
-Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Une cure montre les compléments qui la composent, et une crème sort de son tube en noisette. Les parfums existent en 15, 30 et 100 ml, modélisés d'après les photos du site : choisir une contenance change le flacon que l'on a en main.
+Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Une cure montre les compléments qui la composent, et une crème se montre en noisette à côté de son tube. Un bouchon dévissé laisse voir le goulot, la canule ou la capsule.
+
+![Le coffret Ma routine Aroma-Hydratante de Pur Eden porté à deux mains dans la boutique](/images/blog/ville-groupe-novi/deux-mains.webp)
+
+Les parfums existent en 15, 30 et 100 ml, modélisés d'après les photos du site. La fiche les aligne côte à côte, à la même échelle : on voit tout de suite ce que l'on achète. Les marques ne publient pas les dimensions de leurs flacons, je les ai donc estimées d'après leur contenance.
+
+![Le parfum Vanille Chocolat en trois contenances côte à côte, 15, 30 et 100 ml, avec le prix de chacune dans la fiche](/images/blog/ville-groupe-novi/contenances.webp)
 
 Pour lire une étiquette, on se penche vers le rayon d'un clic droit ou à la molette. Une fois le produit en main, un zoom s'approche du détail visé. L'emballage est celui de la vraie boutique : même face, mêmes couleurs, mêmes proportions.
 
 ![Le Calendrier de l'après de Jozz Beauty pris en main : la boîte rouge à motifs dorés et son ruban en 3D, à côté de la photo officielle qui a servi de modèle](/images/blog/ville-groupe-novi/produit-fidele.webp)
 
+Les vidéos des marques sont rangées avec les photos : 194 vidéos, reliées à la main aux produits qu'elles montrent. Rien n'est demandé à YouTube avant le clic.
+
 La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'une même famille du moins cher au plus cher, avec ce qui les distingue vraiment. Quand un coffret revient moins cher que ses produits achetés séparément, elle donne les deux prix.
 
 ![Le coffret Ma routine Aroma-Hydratante de Pur Eden déballé : la boîte ouverte et ses trois soins dans leur calage, avec la fiche qui compare 49,90 € à 87,40 € pour les produits à l'unité](/images/blog/ville-groupe-novi/deballer.webp)
+
+### Demander conseil à un vendeur IA
+
+Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon. Il peut aussi faire visiter la boutique.
+
+![Ambre, la conseillère IA des Senteurs Gourmandes, derrière son comptoir : elle répond à « Je cherche un parfum à la vanille » avec des parfums du catalogue](/images/blog/ville-groupe-novi/vendeur.webp)
+
+### Jouer pour découvrir
+
+Un carnet de quêtes propose une chasse aux quatre sceaux : une énigme par boutique, un produit à retrouver, puis un coffre à ouvrir sur la place. Chaque marque a aussi son mini-jeu :
+
+- **Les Senteurs Gourmandes** : composer un parfum goutte à goutte, pour soi ou pour un client ;
+- **Jozz Beauty** : retrouver une teinte en mélangeant des pigments ;
+- **Physiomins** : préparer une commande en 90 secondes ;
+- **Pur Eden** : un jeu de paires sur les plantes des soins.
+
+S'y ajoutent une course autour de la place, contre le fantôme de son meilleur passage, et douze étoiles cachées. On n'y gagne que des points et des médailles, jamais de remise : je ne voulais rien promettre au nom des marques.
+
+![L'atelier du parfumeur : le bécher et la pipette devant l'orgue à parfums, et à droite les ingrédients de tête, de cœur et de fond](/images/blog/ville-groupe-novi/atelier.webp)
+
+### Se croiser
+
+Les visiteurs se voient marcher, et l'on voit même le produit que l'autre tient en main. Huit gestes permettent de saluer, d'applaudir ou de danser. Si deux personnes applaudissent ensemble près de la fontaine, un feu d'artifice part pour toute la ville. On peut aussi choisir son personnage et inviter des amis dans un salon privé, par un simple lien.
+
+![Trois visiteurs de démonstration près de la fontaine : ils saluent, applaudissent et envoient un cœur, leur pseudo au-dessus de la tête](/images/blog/ville-groupe-novi/visiteurs.webp)
+
+### Regarder la neige tomber
+
+En décembre, la neige se pose sur les toits et les pavés, et garde la trace des pas. À la tombée de la nuit, un spectacle commence : les guirlandes suivent les notes de la musique, le traîneau du Père Noël passe dans le ciel, puis viennent les feux d'artifice.
+
+Le reste de l'année, la saison suit la date et le temps change toutes les quatre minutes. Il est calculé à partir de l'heure : tous les visiteurs voient la même pluie au même moment, sans qu'aucun serveur ait à le leur dire.
+
+![Le spectacle de Noël : le grand sapin illuminé, les guirlandes, l'aurore boréale et un feu d'artifice au-dessus des boutiques](/images/blog/ville-groupe-novi/spectacle-noel.webp)
 
 ### Essayer le maquillage sur soi
 
@@ -67,10 +116,10 @@ Le paiement est simulé, et la ville le dit à chaque étape : aucune carte n'es
 
 ### Tout est construit par le code
 
-La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 6 000 lignes et quelques modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun fichier son :
+La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 6 000 lignes et une cinquantaine de modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun fichier son :
 
 - les bâtiments, les meubles, les produits, les animaux, la neige et la fumée des cheminées sont assemblés à partir de formes simples ;
-- les personnages et la main du joueur sont sculptés par un script Python, qui les exporte avec leur squelette ; la démarche, les regards et les gestes sont calculés dans le jeu ;
+- les personnages et les mains du joueur sont sculptés par un script Python, qui les exporte avec leur squelette ; la démarche, les regards et les gestes sont calculés dans le jeu ;
 - le relief des pavés est peint dans un canevas, puis posé comme texture ; les objets répétés par centaines (ampoules des guirlandes, nuages) sont dessinés en une seule fois grâce à l'instanciation, ce qui garde la ville fluide sur un téléphone ;
 - le ciel qui passe du jour à la nuit, la lueur des guirlandes le soir et la fumée des cheminées sont écrits en GLSL, le langage des cartes graphiques ;
 - la musique et les bruitages sont synthétisés par la Web Audio API : chaque note est un oscillateur. Les chants de Noël, comme les comptines de l'hiver, sont joués note par note.
@@ -102,6 +151,17 @@ Au-delà de quelques dizaines de produits, tout saisir à la main n'a plus de se
 
 Il restait à vérifier que tout soit accessible : un test simule un visiteur debout devant chaque étagère et contrôle que chacun des 592 emplacements peut être visé et pris en main.
 
+### Un vendeur IA qui ne peut pas inventer
+
+Un modèle de langage laissé libre finit par inventer un prix ou une vertu. Pour une marque, c'est inacceptable. Celui de la ville est donc encadré :
+
+- **Les questions de fait ne passent pas par l'IA.** Prix, stock, contenances, emplacement : le jeu lit le catalogue et répond seul.
+- **Pour un conseil, l'IA choisit dans une courte liste.** Elle reçoit neuf fiches au plus et répond par des numéros de fiches et deux phrases.
+- **Sa réponse est contrôlée.** Si elle cite un chiffre, un ingrédient, un effet ou un produit absent des fiches retenues, elle est jetée, et le jeu affiche les produits du catalogue.
+- **Aucun conseil de santé.** Chez Physiomins, l'IA ne voit jamais les compléments alimentaires et ne rédige rien.
+
+Le modèle tourne sur Workers AI, le service de Cloudflare, avec un plafond quotidien qui reste dans l'offre gratuite. Une fois ce plafond atteint, les vendeurs continuent de répondre avec le catalogue.
+
 ### Le miroir, sans envoyer d'image
 
 Le miroir repère 478 points du visage avec MediaPipe, puis un shader teinte la peau en gardant ses ombres et sa texture. Le plus long n'a pas été la couleur mais la stabilité : sans lissage, le maquillage tremble à l'arrêt et traîne quand on bouge.
@@ -110,15 +170,17 @@ Tout se passe dans le navigateur. Le miroir tourne dans une page isolée du rest
 
 ### Le multijoueur sans compte ni donnée personnelle
 
-Un petit serveur Node.js relaie les positions et le chat par WebSocket. Personne n'a besoin de compte : un pseudo suffit, et l'écran d'accueil demande explicitement de ne pas y mettre son nom.
+Les positions et le chat passent par WebSocket. Le premier serveur, en Node.js, s'endormait quand personne ne jouait, et le visiteur suivant devait attendre son réveil. Le salon tourne maintenant chez Cloudflare, dans un Durable Object, au même endroit que le site. Chaque salon accueille 24 visiteurs, et rien de ce qui s'y dit n'est enregistré.
+
+Personne n'a besoin de compte : un pseudo suffit, et l'écran d'accueil demande explicitement de ne pas y mettre son nom.
 
 Comme des inconnus se croisent, la modération est arrivée tôt, dès la version 1.2 :
 
 - un filtre d'insultes, de liens et de messages répétés ;
 - des limites par connexion ;
-- un bouton pour masquer un visiteur gênant.
+- un bouton pour masquer un visiteur gênant, et un autre pour le signaler.
 
-La voix passe en pair à pair (WebRTC). Elle ne s'entend que de près, et des ondes s'affichent au-dessus de celui qui parle. Pour qu'elle fonctionne derrière une box ou en 4G, il a fallu ajouter un relais TURN, que la première version n'avait pas.
+La voix passe en pair à pair (WebRTC). Elle ne s'entend que de près, et des ondes s'affichent au-dessus de celui qui parle. Certains réseaux, comme la 4G ou ceux des entreprises, bloquent ces connexions directes : il faut alors passer par un relais TURN.
 
 ### Le téléphone d'abord
 
@@ -130,9 +192,10 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 
 ## Ce que j'en retiens
 
-- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.13, sa vingt-quatrième version, et chacune était jouable.
+- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.16, sa vingt-septième version, et chacune était jouable.
 - **La sécurité ne s'ajoute pas à la fin.** Dès qu'un chat ouvert aux inconnus existe, la modération devient le sujet principal, avant les graphismes.
+- **Une IA se cadre avant de se montrer.** Le plus long n'a pas été de la faire parler, mais de décider ce qu'elle n'a pas le droit de dire.
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.
 - **Le navigateur est une vraie plateforme de jeu.** Pas d'installation ni de boutique d'applications : un lien suffit pour qu'un client entre dans la ville.
 
-L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville) : promenez-vous, prenez un parfum en main, essayez un look, passez en caisse. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).
+L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville) : promenez-vous, demandez conseil à un vendeur, composez un parfum, essayez un look. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).
