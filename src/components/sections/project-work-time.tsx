@@ -21,7 +21,7 @@ export function ProjectWorkTimeCounter({ workTime }: { workTime: ProjectWorkTime
           Heures de travail sur le projet
         </h2>
         <p className="mt-0.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-          {estimated ? "Estimation d'après l'historique Git, au " : "Au "}
+          {estimated ? "Estimation d'après les commits, push et PR, au " : "Au "}
           <time dateTime={asOf}>{dateFormat.format(new Date(asOf))}</time>
         </p>
       </div>
