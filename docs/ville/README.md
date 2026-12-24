@@ -11,6 +11,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
 | Coffrets et cures : habillage des boîtes, calage, objets de maquillage | `public/ville/js/coffrets.js` |
+| Maquillage Jozz : palettes, poudriers, mascaras, gloss, crayons | `public/ville/js/maquillage.js` |
+| Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
 | Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
 | Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
 | Regarder de près dans la boutique (clic droit, molette, F) | `public/ville/js/loupe.js` |
@@ -38,6 +40,8 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/gamme.json` | Produits, forme 3D, couleurs, rangement | `tools/ville/gamme.py` |
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
+| `public/ville/catalogue/maquillage.json` | Taille, fards, boîtier et décor du couvercle de chaque palette, mascara, gloss et crayon | À la main, d'après les photos des sites |
+| `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
@@ -57,6 +61,7 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
 - **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
+- **Rendre un produit fidèle à sa photo** : une ligne dans `maquillage.json` ou `contenants.json`, sous l'identifiant du produit. Les cotes sont en millimètres. Un produit absent de ces fichiers garde la forme générique de `buildCatalogue`. Dans une palette, chaque fard s'écrit `#rrggbb` suivi de son fini : `*` pailleté, `+` irisé, `~` marbré, rien pour un mat.
 
 ## Labo de rendu
 

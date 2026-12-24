@@ -137,6 +137,7 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
       g.userData.parts = { type:'cap', obj:q, lift:.045, aside:.05, twist:false, action:'spray', actionLabel:/Sérum|Fluide/.test(p.name) ? 'Presser la pompe' : 'Vaporiser', emit:em };
     }
   }
+  const autour = (r, h, demi, fin) => { const q = fin ? r + .00025 : r * 1.018; return new THREE.CylinderGeometry(q, q, h, fin ? 72 : 10, 1, true, -demi, demi * 2); };   // en rayon, un peu plus large : les facettes du flacon ne percent pas l'étiquette
   function flacon(g, p, s, fin) {
     const [R, H, E, C] = s.corps, r = R * MM, h = H * MM, S = fin ? 56 : 14, cle = `ct${s.corps}${fin}`, corps = (m, k = 1) => mesh(prof(cle, MM, profil(R, H, E, C, fin), S), m, 0, 0, 0, g).scale.set(k, k, k), c = s.couleur || '#ffffff';
     if (s.matiere === 'ambre') corps(mat('#3a1a0c', { roughness:.1, envMapIntensity:1 })); else if (s.matiere === 'brun') corps(mat('#2a1416', { roughness:.12, envMapIntensity:.9 }));
@@ -144,7 +145,7 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
     else if (s.matiere === 'plein') corps(mat(c, { roughness:.35 })); else if (s.matiere === 'givre') corps(mat(c, { roughness:.55, envMapIntensity:.7 }));
     else { const jus = (a, b, k, o) => mesh(geo('cyl', +(r * .955).toFixed(5), +(r * .955).toFixed(5), +((b - a) * h).toFixed(5), S), liquidMat(k, o), 0, (a + b) / 2 * h, 0, g); if (s.phase) { jus(.03, s.phase[1], s.phase[0], .85); jus(s.phase[1], s.plein, c, .30); } else jus(.03, s.plein, c, new THREE.Color(c).getHSL({}).s > .5 ? .92 : .45); corps(fresnelMat('#ffffff', .05, .5)); }
     const [a, b] = s.imprime, demi = s.demi || (fin ? PI : 1.5), w = R * 2 * demi, V = R * 1.76, ouvert = s.eden?.ouvert, o = etiquette(p, s, w, b - a, V, fin, false, s.phase ? melange(c, s.phase[0], .35) : c, ouvert), y = [a, b].map(v => v * MM);
-    const m = mesh(uvPart(new THREE.CylinderGeometry(r + .00025, r + .00025, y[1] - y[0], fin ? 72 : 10, 1, true, -demi, demi * 2), o), o.m, 0, (y[0] + y[1]) / 2, 0, g); m.renderOrder = ouvert && fin ? 3 : 0; bouchon(g, s, h, S, fin, p);
+    const m = mesh(uvPart(autour(r, y[1] - y[0], demi, fin), o), o.m, 0, (y[0] + y[1]) / 2, 0, g); m.renderOrder = ouvert && fin ? 3 : 0; bouchon(g, s, h, S, fin, p);
   }
   function eau(g, p, s, fin) {   // L'Eau Énergisante : verre épais, courbes blanches et dorées, bouchon boule
     const [R, H] = s.corps, r = R * MM, h = H * MM, S = fin ? 56 : 14, metal = mat('#d4d6d9', { metalness:.95, roughness:.18 }), cyl = (a, b, y, m, q = g) => mesh(geo('cyl', +a.toFixed(5), +a.toFixed(5), +b.toFixed(5), S), m, 0, y + b / 2, 0, q);
@@ -155,7 +156,7 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
   }
   function roll(g, p, s, fin) {
     const [R, H] = s.corps, r = R * MM, h = H * MM, S = fin ? 40 : 12, ambre = mat('#7d430f', { roughness:.12, envMapIntensity:1 }); mesh(prof('roll' + fin, MM, profil(R, H, 2, 5, fin), S), ambre, 0, 0, 0, g);
-    const demi = fin ? PI * .92 : 1.5, D = H * .76, w = R * 2 * demi, o = etiquette(p, s, w, D, R * 1.9, fin, false, s.roll.fond); mesh(uvPart(new THREE.CylinderGeometry(r + .0002, r + .0002, D * MM, fin ? 48 : 8, 1, true, -demi, demi * 2), o), o.m, 0, (9 + D / 2) * MM, 0, g);
+    const demi = fin ? PI * .92 : 1.5, D = H * .76, w = R * 2 * demi, o = etiquette(p, s, w, D, R * 1.9, fin, false, s.roll.fond); mesh(uvPart(autour(r, D * MM, demi, fin), o), o.m, 0, (9 + D / 2) * MM, 0, g);
     const bille = mesh(geo('sph', .0046, 14, 10), mat('#dfe2e6', { metalness:.9, roughness:.12 }), 0, h + .001, 0, g), q = G(); q.position.y = h - .001; g.add(q); mesh(geo('cyl', r * 1.0, r * 1.03, s.bouchon * MM, S), mat(NOIR, { roughness:.3, envMapIntensity:.8 }), 0, s.bouchon * MM / 2, 0, q); g.userData.parts = { type:'cap', obj:q, lift:.045, aside:.03, twist:false, action:'roll', actionLabel:'Faire rouler la bille', ball:bille };
   }
 
