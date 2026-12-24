@@ -65,7 +65,7 @@ La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'u
 
 ### Demander conseil à un vendeur IA
 
-Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon. Il peut aussi faire visiter la boutique.
+Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon, où un cadre entoure le produit. Il peut aussi faire visiter la boutique.
 
 ![Ambre, la conseillère IA des Senteurs Gourmandes, derrière son comptoir : elle répond à « Je cherche un parfum à la vanille » avec des parfums du catalogue](/images/blog/ville-groupe-novi/vendeur.webp)
 
