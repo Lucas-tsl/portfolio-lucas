@@ -235,9 +235,14 @@ test.describe("La ville du Groupe Novi", () => {
       const g = (window as unknown as { __game: { ins: { obj: { children: { children: { geometry?: { computeBoundingBox: () => void; boundingBox: { max: { x: number } } } }[] }[] } } } }).__game;
       return Math.max(...g.ins.obj.children[0].children.filter((o) => o.geometry).map((o) => { o.geometry!.computeBoundingBox(); return o.geometry!.boundingBox.max.x; }));
     });
+    // la caméra garde la même distance : un petit flacon doit rester petit à l'écran
+    const camera = () => page.evaluate(() => (window as unknown as { __game: { ins: { camera: { position: { z: number } } } } }).__game.ins.camera.position.z);
     const grand = await rayon();
+    const loin = await camera();
     await page.locator('#insFormats [data-ml="15"]').click();
     expect(await rayon()).toBeLessThan(grand * 0.6);
+    await page.waitForTimeout(500);
+    expect(await camera()).toBeGreaterThan(loin * 0.97);
   });
 
   test("les deux mains prennent un produit, et la tête du personnage reste droite après un geste", async ({ page }) => {

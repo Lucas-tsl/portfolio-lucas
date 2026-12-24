@@ -106,6 +106,10 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 
 `rangerBouchon` creuse le dessous des bouchons pleins (`evider`) et ajoute un goulot fileté aux flacons au dessus plat (`completer`). Les tubes et flacons de `contenants.js` posent le leur (`goulot`, `charniere`). `contenu` donne la couleur visible dans l'ouverture. Les formes viennent des photos de tubes ouverts et des vidéos des marques ; là où rien ne montre le produit ouvert, elles sont estimées d'après le bouchon. `sansGoulot` dans `parts` évite l'ajout (shaker). Le plateau (`ovale`, `presentation.js`) s'adapte à tout ce qui est posé, bouchon compris.
 
+### Contenances des parfums
+
+`TAILLES` (`flacons.js`) donne les flacons de 15, 30 et 100 ml : proportions relevées sur les photos, échelle déduite du volume de verre, car les sites ne publient pas les dimensions. Dans la fiche, `comparer` (`presentation.js`) aligne les contenances du parfum et garde le même cadre pour toutes ; sans ce cadre commun, la caméra s'approche des petits flacons et les fait paraître aussi grands. Les voisins s'effacent quand on ouvre le flacon.
+
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
 Emballages que les sites ne montrent pas : barres, sachets, repas et boissons Physiomins. Leur carton ou sachet reste neutre et porte la photo officielle du contenu (`-photo`). Le jour où la marque fournit la face réelle, ajouter la référence seule dans `faces.json` : elle passe avant `-photo`.

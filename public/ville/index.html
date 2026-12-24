@@ -3329,7 +3329,7 @@ function garnir(s, spot, refs, brand, stock, theme) {
   L.forEach(({ p, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
     if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - demo.d / 2 + .004); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, +(demo.d + .004).toFixed(3)), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.z += demo.dz[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
     const tailles = p.forme === 'parfum' || p.type === 'lsg' ? CONSEIL.formats(brand, p).map(f => f.ml).reverse() : [];
-    for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[k % tailles.length] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
+    for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[Math.floor(k * tailles.length / n)] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
     const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
     const lw = Math.min(.15, w + E - .004), a = inclinaison(spot.y), lh = lw * 74 / 204, e = etiquettePlane(p, brand, lw); if (spot.bord) { e.position.set(cx, -.002 - lh / 2 * Math.cos(a), .009 + lh / 2 * Math.sin(a)); e.rotation.x = -a; } else { e.position.set(cx, .016, -.018); e.rotation.x = -.95; }
     h.add(e); stock.push(e); });
@@ -4913,7 +4913,7 @@ ins.scene.add(new THREE.HemisphereLight('#ffffff', '#776655', .35));
 { const k = new THREE.DirectionalLight('#fff6ec', 2.0); k.position.set(2, 3, 4); ins.scene.add(k);
   const r = new THREE.DirectionalLight('#ffe2c6', .8); r.position.set(-3, 1, -2); ins.scene.add(r); }
 
-const PRESENTOIR = creerPresentation(ins, { mat, changer:k => { const e = $('zoomR'); if (e) { e.value = Math.round(k * 100); $('inspect').classList.toggle('pres', k > .25); $('zoomV').textContent = (1 + k * 3.2).toFixed(1).replace('.', ',') + '×'; } } });
+const PRESENTOIR = creerPresentation(ins, { mat, textureFrom, changer:k => { const e = $('zoomR'); if (e) { e.value = Math.round(k * 100); $('inspect').classList.toggle('pres', k > .25); $('zoomV').textContent = (1 + k * 3.2).toFixed(1).replace('.', ',') + '×'; } } });
 // contenance choisie : celle demandée, sinon celle du prix affiché en rayon
 function formatDe(p, brand, ml) { const F = CONSEIL.formats(brand, p), c = priceCents(p); return F.find(f => f.ml === ml) || F.find(f => f.cents === c && f.stock) || F.find(f => f.stock) || F[0]; }
 // le bouchon retiré se pose sur le plateau, à droite du produit ; ceux qui portent une pipette ou un applicateur restent en l'air
@@ -4926,6 +4926,7 @@ function monterObjet(p, brand) {   // construit le produit tenu en main ; les pa
   const g = buildProduct(p, brand, true), box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); g.position.sub(c);
   const flacon = !!p.ml || p.forme === 'mini', k = 1.05 / (flacon ? HAUTEUR_100 : Math.max(size.x, size.y, size.z)), pivot = new THREE.Group(); rangerBouchon(g, box); pivot.add(g); pivot.scale.setScalar(k);
   pivot.position.y = .12 - (flacon ? (1.05 - size.y * k) / 2 : 0); ins.y0 = pivot.position.y; ins.obj = pivot; ins.scene.add(pivot); PRESENTOIR.poser(g);
+  if (flacon) { const rayon = b => (b.max.x - b.min.x) / 2, voisins = p.ml ? CONSEIL.formats(brand, p).filter(f => f.ml !== p.ml).map(f => { const g = buildProduct({ ...p, ml:f.ml }, brand, true); return { g, ml:f.ml, r:rayon(new THREE.Box3().setFromObject(g)) }; }) : []; PRESENTOIR.comparer(1.05, [{ ml:p.ml, r:rayon(box) }, ...voisins], box.min.y - c.y); }
   const e = soins().echantillon(p, brand); if (e) PRESENTOIR.ajouterDemo(e, box.min.x - e.userData.w / 2 - .006, box.min.y, Math.max(0, box.max.z * .4), g);
   setupInspectExtras(g, pivot, brand);
 }
