@@ -88,15 +88,17 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du produit, découpée dans la photo du site de la marque. Sans face, le produit garde son dessin (`dessinEtiquette`, `coffrets.js`, `contenants.js`).
 
 - En rayon, le jeu lit `planche.webp` (toutes les vignettes, une seule image). En main, l'image nette `<clé>.webp` est chargée et remplace la vignette sur la même texture.
-- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe) ou `-bande` (fourreau).
+- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe), `-bande` (fourreau), `-cap` (capuchon d'un tube), `-fards` (les fards d'une palette) ou `-photo` (photo du contenu).
 - La boîte prend les proportions de sa face (`ratio`). `fenetre` et `rond` découpent la vitre, `contour` donne la silhouette.
+- `-fards` range un fard par case. `cases` donne le rectangle de chaque fard sur la photo, dans l'ordre de `maquillage.json`, et `colonnes` la largeur de la grille. Le jeu rend à chaque case la forme de son godet.
+- `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
 - Au dos d'un flacon ou d'un tube, que les photos ne montrent pas, `faces.js` prolonge les couleurs sans répéter le texte.
 
 Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
 
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
-Emballages non montrés par les sites, donc laissés neutres : barres, sachets, repas et boissons Physiomins.
+Emballages que les sites ne montrent pas : barres, sachets, repas et boissons Physiomins. Leur carton ou sachet reste neutre et porte la photo officielle du contenu (`-photo`). Le jour où la marque fournit la face réelle, ajouter la référence seule dans `faces.json` : elle passe avant `-photo`.
 
 ## Vendeurs IA
 

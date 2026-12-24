@@ -31,6 +31,7 @@
   "746": {"items": [["fiole", "#c98b4a"], ["fiole", "#8fd0c0"], ["fiole", "#e8a07a"], ["fiole", "#cdbcd8"], ["fiole", "#d8c87a"], ["fiole", "#e8c2c6"], ["fiole", "#a9c23f"], ["fiole", "#b8743c"], ["fiole", "#e8bd72"], ["fiole", "#9a4a5c"]]},
   "16294": {"forme": "boite", "fond": "#5a9ccc", "motif": "hortensia", "or": "#1f4f8c", "marque": "pureden", "titre": "Ma routine aroma-hydratante", "calage": "#e6f0f8", "items": [["ref", "13058"], ["ref", "13116"], ["ref", "13054"]]},
   "405": {"forme": "pochette", "fond": "#f1f1ef", "motif": "feuilles", "or": "#8a8f86", "marque": "physio", "titre": "Mon duo belles nuits", "min": [0.17, 0.2, 0.03], "items": [["brumeNuit"], ["ref", "230"], ["masque", "#eaa3b4"]]},
+  "416": {"forme": "boite", "fond": "#f0b48e", "motif": "feuilles", "or": "#ffffff", "marque": "physio", "titre": "Mon duo anti-cellulite", "calage": "#f4f1ea", "min": [0.18, 0.24, 0.06], "logo": 0.12, "sous": 0.24, "items": [["ref", "418"], ["ref", "419"]]},
   "448": {"forme": "boite", "fond": "#8fc0e2", "motif": "feuilles", "or": "#ffffff", "marque": "physio", "titre": "Mon duo drainant", "calage": "#f4f1ea", "min": [0.17, 0.18, 0.06], "logo": 0.12, "sous": 0.24, "items": [["ref", "324"], ["ref", "447"]]},
   "443": {"cure": ["@Microbiote", "316", "314"]},
   "333": {"cure": ["324", "237", "235"]},

@@ -70,6 +70,7 @@ export function creerContenants({ faces, donnees, mesh, geo, mat, prof, fresnelM
   }
   /** Étiquette des eaux de parfum : carré de marque blanc sur couleur, ou étiquette blanche au nom en minuscules. */
   function parfum(x, W, H, p) {
+    if (faces.peindre(x, W, H, p.ref)) return;
     const encre = etiquettesBlanches[p.ref], u = W / 100, mots = p.name.split(' '), n = mots.length > 2 ? mots.length - (mots[mots.length - 2].length < 4 ? 2 : 1) : 1, a = mots.slice(0, mots.length - n).join(' ') , b = mots.slice(mots.length - n).join(' '), max = 90 * u;
     x.fillStyle = encre ? '#fdfdfb' : p.c2; x.fillRect(0, 0, W, H);
     if (encre) { texte(x, a.toLowerCase(), W / 2, H * .36, 17 * u, { encre, poids:400, max }); texte(x, b.toLowerCase(), W / 2, H * .53, 17 * u, { encre, poids:700, max }); texte(x, 'EAU DE PARFUM', W / 2, H * .82, 6 * u, { encre:'#4a4040', poids:500 }); return; }

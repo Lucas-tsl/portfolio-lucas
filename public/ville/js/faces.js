@@ -16,6 +16,11 @@ export async function chargerFaces() {
     const net = nettes.get(cle)?.im, [a, b, l, h] = net ? [0, 0, net.width, net.height] : f.vignette;
     x.imageSmoothingQuality = 'high'; x.drawImage(net || planche, a + zone[0] * l, b + zone[1] * h, (zone[2] - zone[0]) * l, (zone[3] - zone[1]) * h, 0, 0, W, H); return true;
   }
+  /** Peint le fard n° i d'une palette sur le rectangle X, Y, l, h. La face range un fard par case, en `colonnes`. */
+  function peindreCase(x, cle, i, X, Y, l, h) {
+    const { colonnes:c, cases } = infos(cle), r = Math.ceil(cases / c), a = i % c, b = Math.floor(i / c), e = .012;   // e : marge contre les cases voisines
+    x.save(); x.translate(X, Y); peindre(x, l, h, cle, [(a + e) / c, (b + e) / r, (a + 1 - e) / c, (b + 1 - e) / r]); x.restore();
+  }
   /** Peint le dos d'un tube ou d'un flacon, de X à X + l : les couleurs des deux bords de la face, fondues l'une dans l'autre. */
   function dos(x, l, H, cle, X = 0) {
     const n = 32, bande = (i, a, zone) => { x.save(); x.globalAlpha = a; x.translate(X + i * l / n - .5, 0); peindre(x, l / n + 1, H, cle, zone); x.restore(); };
@@ -50,5 +55,5 @@ export async function chargerFaces() {
     if (miroir) t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
     const m = new THREE.MeshStandardMaterial({ map:t, roughness:.5, envMapIntensity:.45, ...o }); matieres.set(k, m); return m;
   }
-  return { infos, peindre, enrouler, dos, affiner, texture, matiere };
+  return { infos, peindre, peindreCase, enrouler, dos, affiner, texture, matiere };
 }

@@ -30,6 +30,7 @@ describe("produits fidèles aux photos", () => {
   const lire = (nom: string) => JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue", nom), "utf8"));
   const ids = new Set(Object.values(gamme).flatMap((m) => m.produits.map((p) => p.id)));
   for (const site of Object.values(lire("sites.json"))) for (const id of Object.keys(site as object)) ids.add(id); // les produits vedettes n'y sont que là
+  for (const m of Object.values(gamme)) for (const id of m.deja) ids.add(id); // coffret vedette, sans fiche dans sites.json
   it("chaque description correspond à un produit du catalogue", () => {
     const { palettes, tubes, gloss, crayons } = lire("maquillage.json"), { produits, etiquettesBlanches } = lire("contenants.json");
     for (const groupe of [palettes, tubes, gloss, crayons, produits, etiquettesBlanches]) for (const id of Object.keys(groupe)) expect(ids.has(id), id).toBe(true);
@@ -60,7 +61,7 @@ describe("coffrets et cures", () => {
   it("chaque coffret du catalogue a son contenu, et chaque contenu existe", () => {
     for (const p of tous.values()) if (/^(coffret|cracker|pyramide|cure)/.test(p.forme)) expect(coffrets[p.id], p.nom).toBeDefined();
     for (const [id, c] of Object.entries(coffrets)) {
-      expect(tous.has(id), id).toBe(true);
+      expect(tous.has(id) || Object.values(gamme).some((m) => m.deja.includes(id)), id).toBe(true);
       expect((c.items ?? c.cure ?? []).length, id).toBeGreaterThan(0);
       for (const r of c.cure ?? []) expect(r.startsWith("@") || tous.has(r), `${id} : ${r}`).toBe(true);
       for (const [type, a] of c.items ?? []) { expect(code, `${id} : ${type}`).toMatch(new RegExp(`\\n    ${type}\\(`)); if (type === "ref" || type === "parfum") expect(tous.has(a as string), `${id} : ${a}`).toBe(true); }

@@ -873,9 +873,9 @@ const BRANDS = [
     greet:"Bonjour ! Chez Physiomins, on associe suivi diététique, compléments et soins. Prenez un produit pour l'ouvrir et le découvrir.",
     // Fiches réelles (source : physiomins.com, consulté le 11/12/2026), photos fournies par la marque
     products:[
-      { name:'Huile Silhouette · Coffret Mon Duo Anti-Cellulite', type:'oilbottle', label:'img/wrap-huile.webp', real:true, price:'34,00 € le coffret',
+      { name:'Coffret Mon Duo Anti-Cellulite', type:'cat', ref:'416', forme:'coffretG', marque:'physiomins', sorte:'Coffret', color:'#f4b48c', c2:'#5f8069', real:true, price:'34,00 € le coffret',
         url:'https://www.physiomins.com/minceur/416-kit-mon-duo-anti-cellulite-3663395454789.html',
-        images:['img/huile-1.webp','img/huile-2.webp','img/huile-3.webp'],
+        images:['img/duo-1.webp','img/huile-2.webp','img/huile-1.webp'],
         badges:['Nouveau','100 % d\'origine naturelle','Fabriqué en France'],
         info:{
           specs:"Coffret : Huile Silhouette (huile de massage corps) + Roller Massant\nPrix : 34,00 € le coffret\n100 % d'ingrédients d'origine naturelle (selon la marque)\nFabriqué en France par NOVI, à Saint-Astier",
@@ -1421,8 +1421,8 @@ function uvPart(G, o) { const U = G.attributes.uv; for (let i = 0; i < U.count; 
 const imprimes = new Map(); let GRAIN = null;
 function imprime(p, w, h, hq, vu = 1) {   // dessin de l'étiquette : fin quand on tient le produit, dans la planche commune en rayon
   const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}${p.trou ? '|t' : ''}`; if (imprimes.has(k)) return imprimes.get(k);
-  const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
-  const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:FACES.infos(p.ref) ? FACES.texture(W, Math.round(H), p.ref, d) : textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
+  const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), vraie = [p.ref, p.ref + '-photo'].find(FACES.infos), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
+  const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:vraie ? FACES.texture(W, Math.round(H), vraie, d) : textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
 }
 const face = (g, p, hq, w, h, x, y, z) => { const o = imprime(p, w, h, hq); return mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m, x, y, z, g); };
 const tour = (g, p, hq, r, y0, y1, half) => { const o = imprime(p, r * half * 2, y1 - y0, hq, Math.min(1, .98 / half)); return mesh(uvPart(new THREE.CylinderGeometry(r, r, y1 - y0, hq ? 40 : 12, 1, true, -half, half * 2), o), o.m, 0, (y0 + y1) / 2, 0, g); };
@@ -1448,8 +1448,10 @@ function dessinEtiquette(x, W, H, p, vu = 1) {
   if (p.marque === 'physiomins') {
     if (conten().etui(x, W, H, p)) return;
     fond(c); const enc = clair(c) ? '#2c2420' : '#fff';
-    if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // l'emballage réel n'est pas visible sur le site : carton neutre, à la couleur du goût
-      fond('#f6f2ea'); x.fillStyle = c; x.beginPath(); x.moveTo(0, H * .60); x.bezierCurveTo(W * .3, H * .5, W * .7, H * .72, W, H * .58); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+    if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // l'emballage réel n'est pas visible sur le site : carton neutre, avec la photo officielle de ce qu'il contient
+      fond('#f6f2ea');
+      if (FACES.infos(p.ref + '-photo')) { const y = p.forme === 'boiteG' ? .425 : .41; x.fillStyle = c; x.fillRect(0, H * (y - .018), W, H * .02); x.save(); x.translate(0, H * y); FACES.peindre(x, W, H * (1 - y), p.ref + '-photo'); x.restore(); const barre = p.forme === 'barre'; ecrire('PHYSIOMINS', barre ? .075 : .10, barre ? 6.4 : 8, '#2c2420', SERIF, 700); ecrire(p.name, barre ? .25 : .265, barre ? 7.6 : 9.6, darker(c, clair(c) ? .38 : 1), SANS, 700, .94, 2); return; }
+      x.fillStyle = c; x.beginPath(); x.moveTo(0, H * .60); x.bezierCurveTo(W * .3, H * .5, W * .7, H * .72, W, H * .58); x.lineTo(W, H); x.lineTo(0, H); x.fill();
       if (p.forme === 'barre') { x.save(); x.translate(W / 2, H * .80); x.rotate(-.06); x.fillStyle = darker(c, .82); x.beginPath(); x.roundRect(-W * .3, -H * .1, W * .6, H * .2, 5 * u); x.fill(); x.fillStyle = c2; x.beginPath(); x.roundRect(W * .2, -H * .1, W * .1, H * .2, 4 * u); x.fill(); x.restore(); }
       ecrire('PHYSIOMINS', .13, 9, '#2c2420', SERIF, 700); ecrire(p.name, .37, 11, darker(c, clair(c) ? .5 : 1), SANS, 700, .86, 2); return; }
     x.globalAlpha = .16; petales(x, W, H, ['#ffffff'], 5, +p.ref); x.globalAlpha = 1; ecrire('PHYSIOMINS', .14, 10, enc, SERIF, 700); ecrire(p.name.toUpperCase(), .47, 14, clair(c) ? '#3f5f56' : '#fff', SANS, 700, .9, 3); x.fillStyle = enc; x.globalAlpha = .5; x.fillRect(W * .3, H * .74, W * .4, u); x.globalAlpha = 1; ecrire(p.sorte, .85, 6.5, enc, SANS, 500); return;
@@ -1624,15 +1626,6 @@ function buildProduct(p, brand, hq = false) {
       mesh(ribbedCyl(67 * K, 50 * K, 60), black, 0, 25 * K, 0, cap);
       mesh(prof('syc', K, [[69,0],[69,3],[60,10],[0,12]], SEG), black, 0, 49 * K, 0, cap);
       g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.065, twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, 654 * K, 0), liquid:'#b8452a' };
-      break; }
-    case 'oilbottle': { // huile de massage : 250 ml, lu sur l'étiquette (Huile Silhouette)
-      const K = 2.759e-4;
-      mesh(prof('oij', K, [[0,7],[76,7],[85,20],[86,40],[86,485],[83.5,503],[79,514],[0,514]], SEG), liquidMat('#e8a520', .74), 0, 0, 0, g);
-      mesh(prof('oi', K, [[0,10],[60,4],[70,0],[80,3],[86,10],[88.5,22],[89,40],[89,485],[88,497],[85,510],[78,522],[66,533],[53,541],[46,544],[44,548],[44,556],[0,556]], SEG), fresnelMat('#ffffff', .06, .6), 0, 0, 0, g);
-      band(g, K, 89, 84, 455, labelMat(p.label), SEG);
-      const cap = new THREE.Group(); cap.position.y = 549 * K; g.add(cap);
-      mesh(prof('oic', K, [[0,0],[45,0],[46.5,2],[46.5,50],[45,58],[41,64],[35,66],[0,66]], SEG), mat('#f4f5f5', { roughness:.3 }), 0, 0, 0, cap);
-      g.userData.parts = { type:'cap', obj:cap, lift:.035, aside:.055, twist:true, action:'pour', actionLabel:'Verser quelques gouttes', tilt:true, emit:new THREE.Vector3(0, 556 * K, 0), liquid:'#eea04a' };
       break; }
     case 'pdropper': { // flacon pipette 30 ml en verre dépoli, à pied (Concentré Anti-rides Nuit)
       const K = 8.5e-5;
