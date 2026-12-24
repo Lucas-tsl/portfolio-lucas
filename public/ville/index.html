@@ -500,6 +500,10 @@
   .scanList .sum { border-bottom:0; font-weight:700; font-size:16px; padding-top:10px; }
   .simNote { font-size:12.5px !important; color:#8a6a2a !important; background:#fff6dd; border-radius:10px; padding:8px 10px; }
   .receipt { display:block; width:min(100%, 340px); margin:4px auto 0; border-radius:6px; filter:drop-shadow(0 10px 24px rgba(0,0,0,.18)); }
+  .achats { display:grid; gap:6px; margin-top:8px; font-size:13px; } .achats > small { color:var(--muted); font-size:12px; line-height:1.4; } .achats p { margin:4px 0 0; font-weight:600; }
+  .achats .fiche { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; box-shadow:inset 0 0 0 1.5px var(--b); color:var(--ink); text-decoration:none; }
+  .achats .fiche b { flex:none; color:var(--b); } .achats .fiche small { display:block; color:var(--muted); } .achats .fiche.vue { box-shadow:inset 0 0 0 1px #e3d9ca; } .achats .fiche.vue b { color:#2f7a45; }
+  .achats a:focus-visible { outline:3px solid var(--b); outline-offset:2px; }
   .dlBtn { display:block; text-align:center; text-decoration:none; padding:12px; border-radius:12px; font:600 15px var(--ui); background:var(--ink); color:#fff; }
 </style>
 <link rel="stylesheet" href="js/videos.css">
@@ -621,7 +625,7 @@
           <li><b>Chat modéré.</b> Insultes filtrées, liens masqués, messages répétés bloqués, mise en sourdine automatique en cas d'abus.</li>
           <li><b>Vous gardez la main.</b> Masquez un visiteur depuis la liste « en ligne » : vous ne le voyez ni ne l'entendez plus. Trois signalements de personnes différentes l'excluent un quart d'heure.</li>
           <li><b>À deux, tout s'allume.</b> Applaudissez ensemble (touche G) près de la fontaine : un feu d'artifice part pour toute la ville.</li>
-          <li><b>Achats simulés.</b> Le panier reste dans votre navigateur ; le paiement est une démonstration : aucune carte n’est demandée, rien n’est débité ni envoyé.</li>
+          <li><b>Achats simulés.</b> Le panier reste dans votre navigateur ; le paiement à la caisse est une démonstration : aucune carte n’est demandée, rien n’est débité ni envoyé. Pour acheter vraiment, le panier ouvre vos produits sur le site de chaque marque.</li>
           <li><b>Rien n'est enregistré</b> sur le serveur : ni messages, ni positions, ni voix. Les statistiques de visite restent dans votre navigateur ; seuls des compteurs anonymes sont regroupés.</li>
         </ul>
       </section>
@@ -804,6 +808,7 @@ import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerVitrines } from './js/vitrines.js';
 import { creerConseil } from './js/conseil.js';
+import { creerAchats, htmlAchats } from './js/achats.js';
 import { creerVideos } from './js/videos.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
@@ -1411,7 +1416,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
+const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES, ACHATS_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json', 'catalogue/achats.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -4458,6 +4463,18 @@ function addToCart(p, brand) {
 function cartGroups() {
   return BRANDS.map(b => ({ brand:b, lines:cart.filter(l => l.b === b.id) })).filter(g => g.lines.length);
 }
+// Vrais sites : un lien par marque (js/achats.js). La caisse du jeu, elle, reste une démonstration.
+const ACHATS = creerAchats(ACHATS_DONNEES), fichesVues = new Set();
+function liensAchat(brand, lines, source) {
+  const L = lines.map(l => { const p = productByName(brand, l.n), f = p && formatDe(p, brand, p.ml); return p && { p, q:l.q, ml:f && f.ml }; }).filter(Boolean), hote = productUrlHost(brand);
+  return hote ? htmlAchats(ACHATS.plan(brand.id, L), { site:new URL(hote).hostname.replace(/^www\./, ''), couleur:brand.primary, esc, vues:fichesVues, marquer:u => utm(u, source) }) : '';
+}
+$('quizOpts').addEventListener('click', e => {
+  const a = e.target.closest('[data-achat]'); if (!a) return;
+  const noms = JSON.parse(a.dataset.achat), marque = BRANDS.find(b => productByName(b, noms[0]));
+  noms.forEach(n => track('buy', marque ? marque.name : '', n)); flush(); stats.panels.acheter = (stats.panels.acheter || 0) + 1; saveStats();
+  if (a.classList.contains('fiche')) { fichesVues.add(noms[0]); a.classList.add('vue'); a.querySelector('b').textContent = '✓ ouverte'; }
+});
 function openModal() {
   quizOpen = true; $('quiz').classList.remove('hidden'); $('quiz').classList.add('shopModal'); $('resumeHint').classList.add('hidden'); setTarget(null);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
@@ -4467,7 +4484,7 @@ function openCart() {
   const groups = cartGroups(), n = cartCount();
   $('quizStep').textContent = 'Votre panier';
   $('quizQ').textContent = n ? `${n} article${n > 1 ? 's' : ''} · ${euro(cartTotal())}` : 'Votre panier est vide';
-  $('quizWhy').innerHTML = n ? 'On règle à la caisse de chaque boutique. <b>Démonstration :</b> le paiement est simulé, rien n’est débité.'
+  $('quizWhy').innerHTML = n ? 'La caisse de la boutique est un jeu : rien n’est débité. Pour acheter vraiment, ouvrez vos produits sur le site de la marque.'
     : 'Prenez un produit en main sur une étagère, puis choisissez « Ajouter au panier ».';
   const livraison = g => { const t = cartTotal(g.lines), m = SHIP.freeFrom - t; if (m <= 0) return '<p class="cartShip ok">Livraison offerte</p>'; const q = CONSEIL.completer(g.brand, g.lines.map(l => productByName(g.brand, l.n)).filter(Boolean), m);
     return `<div class="cartShip"><p>Plus que <b>${euro(m)}</b> pour la livraison offerte</p><span class="jauge"><i style="width:${Math.round(t / SHIP.freeFrom * 100)}%"></i></span>${q ? `<p class="sug"><span>${esc(nomCourt(q))}<small>${esc(q.sorte || '')} · ${euro(priceCents(q))}</small></span><button data-sug="${esc(q.name)}" data-b="${g.brand.id}">Ajouter</button></p>` : ''}</div>`; };
@@ -4475,7 +4492,7 @@ function openCart() {
       <h4>${esc(g.brand.name)}<span>${euro(cartTotal(g.lines))}</span></h4>
       ${g.lines.map(l => `<div class="cartLine"><span>${esc(l.n)}<small>${euro(lineCents(l) / l.q)} l’unité</small></span>
         <span class="qty"><button class="qbtn" data-b="${g.brand.id}" data-n="${esc(l.n)}" data-d="-1" aria-label="Retirer un ${esc(l.n)}">−</button><b>${l.q}</b><button class="qbtn" data-b="${g.brand.id}" data-n="${esc(l.n)}" data-d="1" aria-label="Ajouter un ${esc(l.n)}">+</button></span></div>`).join('')}
-      ${livraison(g)}<button class="primary payBtn" data-pay="${g.brand.id}">Passer en caisse chez ${esc(g.brand.short)}</button></div>`).join('')
+      ${livraison(g)}<button class="primary payBtn" data-pay="${g.brand.id}">Passer en caisse chez ${esc(g.brand.short)}</button>${liensAchat(g.brand, g.lines, 'panier')}</div>`).join('')
     + `<button id="cartClose">${n ? 'Continuer mes achats' : 'Fermer'}</button>`;
   $('quizOpts').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => {
     const l = cart.find(l => l.b === b.dataset.b && l.n === b.dataset.n); if (!l) return;
@@ -4551,11 +4568,11 @@ function checkoutDone() {
   tone(1320, 1320, .18, .06, 'sine'); setTimeout(() => tone(1760, 1760, .35, .06, 'sine'), 140);
   if (z && z.vendor) { say(z.vendor, 'Merci et à bientôt !', 1.05); z.vendor.wave = 2.2; }
   track('order', brand.name); flush(); stats.orders = (stats.orders || 0) + 1; saveStats();
-  const img = receiptCanvas(co).toDataURL('image/png'), site = productUrlHost(brand);
+  const img = receiptCanvas(co).toDataURL('image/png');
   $('quizStep').textContent = `Commande ${co.id}`; $('quizQ').textContent = 'Merci pour votre commande !';
   $('quizWhy').innerHTML = `<img class="receipt" src="${img}" alt="Ticket de caisse ${esc(brand.name)}, commande ${co.id}, total ${euro(co.total)}">`;
   $('quizOpts').innerHTML = `<a class="dlBtn" download="ticket-${co.id}.png" href="${img}">⬇ Télécharger le ticket</a>`
-    + (site ? `<a class="dlBtn ghostBuy" style="--b:${brand.primary}" target="_blank" rel="noopener" href="${utm(site, 'ticket')}">Retrouver ces produits sur ${esc(new URL(site).hostname.replace(/^www\./, ''))} ↗</a>` : '')
+    + liensAchat(brand, co.lines, 'ticket')
     + `<button class="primary" id="coClose">Continuer la visite</button>`;
   $('quizNote').textContent = 'Commande fictive : rien n’a été débité ni envoyé.';
   $('coClose').addEventListener('click', () => closeQuiz(false));
