@@ -523,11 +523,16 @@
 <div id="vignette"></div>
 
 <div id="loader" class="overlay">
-  <div class="card" style="max-width:420px;text-align:center">
-    <h1>La ville du Groupe Novi</h1>
-    <p id="loadLabel">Chargement du moteur 3D…</p>
-    <div class="bar"><i id="loadBar"></i></div>
-    <p class="note" id="loadPct">0 %</p>
+  <img id="loadFond" alt="">
+  <div class="ldTitre">
+    <p class="kicker">Visite virtuelle en 3D · seul ou à plusieurs</p>
+    <h1>La ville<br>du Groupe Novi</h1>
+  </div>
+  <div class="ldBas">
+    <p class="ldEtape"><span id="loadLabel">Arrivée du moteur 3D…</span><b id="loadPct">0 %</b></p>
+    <div class="ldBarre" id="loadJauge" role="progressbar" aria-label="Chargement de la ville" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadBar"></i></div>
+    <div class="ldAides tactile"><p>Le pouce gauche fait marcher, le droit tourne la tête.</p><p>Visez un produit, puis touchez le bouton rond pour le prendre.</p><p>Le jeu se joue en paysage : tournez votre téléphone.</p></div>
+    <div class="ldAides souris"><p>Z Q S D pour marcher, la souris pour regarder.</p><p>Cliquez sur un produit pour le prendre en main.</p><p>La touche T lance l’action proposée en bas de l’écran.</p></div>
     <!-- Lu par les moteurs et les IA qui n'exécutent pas le JavaScript -->
     <noscript>
       <p>La ville est un jeu 3D qui a besoin de JavaScript. On y visite quatre boutiques du Groupe Novi, dont voici les produits en texte :</p>
@@ -538,6 +543,13 @@
     </noscript>
   </div>
 </div>
+<script type="module">
+  // La place à la saison du jour, le temps que la vraie se construise (images : node tools/ville/images.mjs chargement)
+  import { SAISONS, saisonDuJour } from './js/saisons.js';
+  let reglee; try { reglee = JSON.parse(localStorage.getItem('novi-settings')).theme; } catch {}
+  const voulue = new URLSearchParams(location.search).get('saison') || reglee;
+  document.getElementById('loadFond').src = `img/chargement-${Object.hasOwn(SAISONS, voulue) ? voulue : saisonDuJour()}.webp`;
+</script>
 <script>
   // Si le moteur 3D ne répond pas, on le dit au lieu de laisser une barre figée.
   if (location.protocol === 'file:') {
@@ -555,8 +567,8 @@
     <h1>La ville<br>du Groupe Novi</h1>
     <p class="tag">Promenez-vous sur la place, entrez dans les boutiques des quatre marques, prenez leurs vrais produits en main et croisez les autres visiteurs.</p>
     <div class="chips" id="chips"></div>
-    <button class="ghost" id="aboutBtn">À propos du projet</button>
-    <a class="ghost" href="/projects/ville-groupe-novi/boutiques" style="display:inline-block;text-decoration:none">Les produits en texte</a>
+    <div class="heroLiens"><button class="ghost" id="aboutBtn">À propos du projet</button>
+    <a class="ghost" href="/projects/ville-groupe-novi/boutiques">Les produits en texte</a></div>
   </div>
   <div class="card heroCard">
     <h2>Avant d'entrer</h2>
@@ -839,11 +851,11 @@ function setLoad(label) {
   if (label) document.getElementById('loadLabel').textContent = label;
   const texPart = loadState.texTotal ? loadState.tex / loadState.texTotal : loadState.build;
   const pct = Math.round(25 * loadState.engine + 30 * loadState.build + 35 * texPart + 10 * loadState.compile);
-  document.getElementById('loadBar').style.width = pct + '%';
+  document.getElementById('loadBar').style.transform = `scaleX(${pct / 100})`; document.getElementById('loadJauge').setAttribute('aria-valuenow', pct);
   document.getElementById('loadPct').textContent = pct + ' %';
 }
-setLoad('Moteur 3D chargé. Construction de la ville…');
-function texDone() { loadState.tex++; setLoad(`Textures des produits : ${loadState.tex} / ${loadState.texTotal}`); }
+setLoad('Construction de la place…');
+function texDone() { loadState.tex++; setLoad(`Mise en rayon des produits : ${loadState.tex} sur ${loadState.texTotal}`); }
 
 /* =========================================================
    DONNÉES — à remplacer par les vraies fiches (JSON / CMS)
@@ -3832,7 +3844,7 @@ scene.updateMatrixWorld(true);
 const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
 shopZones.forEach(z => { z.box = new THREE.Box3().setFromObject(z.floor); z.box.max.y = z.box.min.y + 6; });
 renderer.shadowMap.needsUpdate = true;   // seul calcul d'ombres de la session
-loadState.build = 1; setLoad(loadState.texTotal ? null : 'Ville construite');
+loadState.build = 1; setLoad(loadState.texTotal ? null : 'Place construite');
 
 /* =========================================================
    JOUEUR
@@ -5078,7 +5090,13 @@ function showPhoto(p) {
   const thumbs = $('insThumbs'); thumbs.innerHTML = '';
   list.forEach((src, i) => {
     const b = document.createElement('button'); b.dataset.src = src; b.setAttribute('aria-label', `Photo ${i + 1}`);
-    const im = document.createElement('img'); im.src = src; im.alt = ''; b.append(im);
+    const im = document.createElement('img'); im.alt = ''; b.append(im);
+    im.onerror = () => {   // photo injoignable : pas de cadre vide, la suivante prend sa place
+      const active = b.classList.contains('on'), suivante = b.nextElementSibling || b.previousElementSibling; b.remove();
+      if (active) setMainPhoto(suivante && suivante.dataset.src, p.name);
+      if (!thumbs.children.length) { $('insPhoto').classList.add('hidden'); insLayout(); }
+    };
+    im.src = src;
     b.addEventListener('click', () => { setMainPhoto(src, p.name); if (petitEcran.matches) agrandir(src); });
     thumbs.append(b);
   });
@@ -5979,13 +5997,13 @@ const CADRE = creerPleinCadre({
 window.__game = { CADRE, ESSAIS, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
-  setLoad('Préparation des matériaux…');
+  setLoad('Allumage des lumières…');
   requestAnimationFrame(() => {
     // compilation en arrière-plan : la page reste vivante, et rien n'est dessiné tant que ce n'est pas prêt (15 s au plus)
     let fait = false; const suite = () => {
       if (fait) return; fait = true;
       loadState.compile = 1; loadState.build = 1; if (loadState.texTotal) loadState.tex = loadState.texTotal; setLoad('Prêt'); fluide.preparer(scene);
-      setTimeout(() => { $('loader').classList.add('hidden'); $('start').classList.remove('hidden'); }, 250);
+      setTimeout(() => { $('loader').classList.add('fini'); $('start').classList.remove('hidden'); setTimeout(() => $('loader').classList.add('hidden'), 600); }, 250);   // l'image fond dans la vraie place
     };
     setTimeout(suite, 15000); try { renderer.compileAsync(scene, camera).then(suite, suite); } catch { suite(); }
   });
