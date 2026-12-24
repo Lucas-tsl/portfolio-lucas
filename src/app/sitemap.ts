@@ -16,7 +16,7 @@ const PAGE_UPDATED = {
   formations: "2026-12-02",
   saito: "2026-12-21", // page /saito ET pages /saito/[slug] (documentation)
   outils: "2026-12-23",
-  cv: "2026-12-02",
+  cv: "2026-12-24",
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-02",
   confidentialite: "2026-12-23",
