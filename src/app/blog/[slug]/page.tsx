@@ -168,7 +168,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
             {category || "Blog"}
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
+          <h1 className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">
             {title}
           </h1>
           {summary && (

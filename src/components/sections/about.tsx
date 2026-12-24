@@ -4,6 +4,7 @@ import { urlMarque } from "@/data/marques-novi";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 
+import { FocusCard } from "./focus-card";
 import { WordpressProfile } from "./wordpress-profile";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,8 +20,10 @@ export function AboutSection() {
           whileInView={{ y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45, ease }}
+          className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-16"
         >
-          <h2 id="about-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
+          <div>
+          <h2 id="about-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
             À propos
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -62,6 +65,8 @@ export function AboutSection() {
               Projets
             </Link>
           </div>
+          </div>
+          <FocusCard />
         </motion.div>
       </section>
       <WordpressProfile />

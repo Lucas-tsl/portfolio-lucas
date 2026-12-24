@@ -97,7 +97,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
       <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
         <SaitoMark size={80} />
         <div className="min-w-0 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
+          <h1 className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
           <p className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
           <div className="mt-4">
             <SaitoBadges plugin={plugin} />
@@ -155,7 +155,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
 
           {/* Fonctionnalités */}
           <section className="mt-12" aria-labelledby="features-heading">
-            <h2 id="features-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <h2 id="features-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
               Fonctionnalités
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
@@ -174,7 +174,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           {/* Captures */}
           {plugin.screenshots.length > 0 && (
             <section className="mt-12" aria-labelledby="screens-heading">
-              <h2 id="screens-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <h2 id="screens-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
                 Captures d&apos;écran
               </h2>
               {/* Grille de cadres identiques (captures verticales et horizontales mélangées) ; clic = taille réelle */}
@@ -217,7 +217,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           {/* Shortcodes */}
           {plugin.shortcodes && plugin.shortcodes.length > 0 && (
             <section className="mt-12" aria-labelledby="shortcodes-heading">
-              <h2 id="shortcodes-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <h2 id="shortcodes-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
                 Shortcodes et blocs
               </h2>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
@@ -246,7 +246,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           {/* Documentation (content/docs/saito/[slug].md) */}
           {doc && (
             <section className="mt-12 max-w-3xl" aria-labelledby="doc-heading">
-              <h2 id="doc-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <h2 id="doc-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
                 Documentation
               </h2>
               <div className="mt-4">

@@ -57,12 +57,12 @@ export default async function BoutiquePage({ params }: Props) {
     ],
   };
   const lien = "underline decoration-zinc-300 underline-offset-2 transition-colors hover:decoration-emerald-600 dark:decoration-zinc-600";
-  const h2 = "text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100";
+  const h2 = "titre titre-section text-zinc-900 dark:text-zinc-100";
   return (
     <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Projets", href: "/projects" }, { label: "La ville du Groupe Novi", href: "/projects/ville-groupe-novi" }, { label: "Boutiques", href: "/projects/ville-groupe-novi/boutiques" }, { label: b.nom }]} />
-      <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{b.titre}</h1>
+      <h1 className="titre leading-tight text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">{b.titre}</h1>
       <p className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">{b.resume} Sa boutique dans la ville 3D présente {b.total} produits.</p>
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
         {/* page statique hors de Next.js : lien classique */}

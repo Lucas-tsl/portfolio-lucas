@@ -62,7 +62,7 @@ export function ContactSection() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h2 id="contact-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
+          <h2 id="contact-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
             Contact
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">

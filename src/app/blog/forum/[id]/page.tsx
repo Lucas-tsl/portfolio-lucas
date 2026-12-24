@@ -99,7 +99,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Par
         >
           {categoryLabel(thread.category)}
         </Link>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">{thread.title}</h1>
+        <h1 className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{thread.title}</h1>
         <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
           {thread.replies === 0 ? "Pas encore de réponse" : thread.replies === 1 ? "1 réponse" : `${thread.replies} réponses`}
           {thread.article && (

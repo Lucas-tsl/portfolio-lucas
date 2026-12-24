@@ -22,10 +22,7 @@ export function ContentHubSection() {
     <section className="mx-auto w-full container-site px-6 py-14">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
-            Contenus complémentaires
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
+          <h2 className="titre titre-section text-zinc-900 dark:text-zinc-100">
             Un portfolio qui vit au-delà de la vitrine
           </h2>
         </div>

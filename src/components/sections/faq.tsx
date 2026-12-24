@@ -54,7 +54,7 @@ export function FaqSection() {
       </p>
       <h2
         id="faq-heading"
-        className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl"
+        className="titre titre-section mt-3 text-zinc-900 dark:text-zinc-100"
       >
         Questions fréquentes
       </h2>

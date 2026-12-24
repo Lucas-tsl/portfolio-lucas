@@ -7,10 +7,7 @@ export const metadata = {
 export default function PolitiqueConfidentialitePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
-        RGPD
-      </p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">
         Politique de confidentialité
       </h1>
       <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 1er décembre 2026</p>

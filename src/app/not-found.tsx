@@ -21,7 +21,7 @@ export default function NotFound() {
         404
       </p>
 
-      <h1 className="mt-4 text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+      <h1 className="titre leading-tight mt-4 text-2xl text-zinc-900 dark:text-zinc-100">
         Page introuvable
       </h1>
       <p className="mt-3 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">

@@ -50,7 +50,7 @@ export default function BoutiquesPage() {
     <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Projets", href: "/projects" }, { label: "La ville du Groupe Novi", href: "/projects/ville-groupe-novi" }, { label: "Boutiques et produits" }]} />
-      <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">{TITRE}</h1>
+      <h1 className="titre leading-tight text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">{TITRE}</h1>
       <p className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">
         La <Link href="/projects/ville-groupe-novi" className={lien}>ville du Groupe Novi</Link> est un jeu 3D où l&apos;on visite quatre boutiques et prend leurs produits en main. Elle présente {total} produits : chaque boutique a sa page, avec la liste complète et le lien vers les fiches officielles.
       </p>
@@ -90,7 +90,7 @@ export default function BoutiquesPage() {
         </section>
       ))}
       <section aria-labelledby="questions" className="mt-16">
-        <h2 id="questions" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Questions fréquentes</h2>
+        <h2 id="questions" className="titre titre-section text-zinc-900 dark:text-zinc-100">Questions fréquentes</h2>
         <dl className="mt-5 space-y-5">
           {QUESTIONS.map(({ q, r }) => (
             <div key={q}><dt className="font-semibold text-zinc-900 dark:text-zinc-100">{q}</dt><dd className="mt-1 leading-7 text-zinc-700 dark:text-zinc-300">{r}</dd></div>
