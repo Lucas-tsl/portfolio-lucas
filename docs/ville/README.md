@@ -35,6 +35,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vitrines : produits, factices géants, écran, affiche, bandeau défilant | `public/ville/js/vitrines.js`, voir plus bas |
 | Messages lus en haut des sites des marques | `src/lib/ville-bandeaux.ts`, route `/api/ville-bandeaux` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
+| Du panier aux vrais sites des marques | `public/ville/js/achats.js`, voir plus bas |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
@@ -60,6 +61,7 @@ Une information n'est écrite qu'à un endroit.
 |---|---|---|
 | `public/ville/catalogue/gamme.json` | Produits, forme 3D, couleurs, rangement | `tools/ville/gamme.py` |
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
+| `public/ville/catalogue/achats.json` | Identifiants des produits, teintes et contenances sur les sites, produits épuisés | `scripts/catalogues.mjs` (seul : `--achats`) |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/maquillage.json` | Taille, fards, boîtier et décor du couvercle de chaque palette, mascara, gloss et crayon | À la main, d'après les photos des sites |
 | `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
@@ -144,6 +146,16 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Du panier aux vrais sites
+
+La caisse du jeu reste simulée. Sous chaque marque du panier, et sur le ticket, `achats.js` ajoute le chemin vers le vrai site. Un panier mélangé donne un accès par marque, car chaque site encaisse séparément.
+
+- **Jozz, Senteurs, Pur Eden** (WooCommerce) : un lien `/checkout-link/?products=id:quantité,…` ouvre la page de commande avec tous les articles, dans la bonne teinte ou contenance. Il **remplace** le panier déjà commencé sur ce site. Les articles épuisés sont ignorés par le site ; s'ils le sont tous, il affiche une erreur, d'où la liste `epuises`.
+- **Physiomins** (PrestaShop) : aucun lien ne remplit un panier de plusieurs produits, et `/panier?add=1` renvoie à l'accueil un visiteur qui n'a pas encore de cookie du site. Le jeu ouvre donc chaque fiche, quantité réglée par `?quantity_wanted=`.
+- Un produit sans identifiant ou sans choix connu ouvre sa fiche.
+- Nouvelle teinte ou nouveau produit : `node scripts/catalogues.mjs --achats`.
+- Pour vérifier un lien, s'arrêter à la page de commande : ne jamais la valider.
 
 ## Vitrines
 
