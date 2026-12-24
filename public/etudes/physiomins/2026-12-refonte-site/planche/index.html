@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physiomins · Fiche produit et header</title>
+<meta name="claude:search" content="Planche de présentation de maquettes pour la refonte d'une fiche produit e-commerce et de son header. On compare trois directions de fiche, trois modales d'avis, trois headers desktop et mobile, trois pages d'accueil et trois tunnels de commande, avec captures défilantes et liens vers les maquettes cliquables. Mise en page sobre beige et cuivre, comme un book d'agence.">
+<style>
+/* VOICE : book de présentation d'agence, calme et précis, pour une cheffe de marque
+   IDEA : un book de planches qu'on feuillette direction par direction
+   PICTURE : les maquettes elles-mêmes, dans des cadres écran défilants
+   COLOUR and TYPE : beige #F2E9E2 dominant, encre #212529, cuivre #A86E4B en accent ; Montserrat (police du site)
+   LAYOUT : bandes pleine largeur, onglets A/B/C, écran desktop + téléphone côte à côte */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161412);--soft:light-dark(#F2E9E2,#221e1b);--line:light-dark(#DCC7B7,#3a332d);--ink:light-dark(#212529,#efe9e4);--mute:light-dark(#5f666d,#b5aca4);--cu:light-dark(#A86E4B,#e0a47f);--sage:light-dark(#718472,#9fb3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:0}
+a{color:var(--cu)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--soft)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.brand{font-family:Georgia,serif;letter-spacing:.32em;font-size:15px;color:var(--ink)}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:18px 0 16px}
+.hero .lead{font-size:17px;color:var(--mute);max-width:52ch}
+.meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-size:14px}
+.meta b{display:block;font-size:26px;color:var(--cu)}
+.collage{position:relative;height:440px}
+.collage img{position:absolute;box-shadow:0 18px 50px rgba(0,0,0,.18);background:#fff;object-fit:cover;object-position:top}
+.collage .d{width:78%;height:360px;left:0;top:20px}
+.collage .m{width:150px;height:320px;right:4%;top:100px;border:7px solid #1d1d1f}
+.collage .h{width:48%;height:150px;right:20%;bottom:-10px;object-position:0 18%}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:28px;overflow-x:auto;padding:0 max(5vw,16px)}
+.toc a{flex:none;padding:16px 0;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border-bottom:2px solid transparent}
+.toc a:hover{border-color:var(--cu)}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr}.collage{height:320px}.collage .d{height:260px}.collage .m{width:110px;height:230px;top:70px}.collage .h{display:none}}
+</style>
+<header class="band hero">
+  <div class="in">
+    <div>
+      <p class="brand">PHYSIOMINS</p>
+      <h1>Refonte du site : fiche produit, header, accueil, commande, compte et footer</h1>
+      <p class="lead">Trois directions pour chaque élément clé du site (fiche produit, header, accueil, tunnel de commande, mini panier, compte client, footer), toutes dans la charte actuelle : Montserrat, beige, cuivre, coins droits. La direction A est celle que nous recommandons. B et C servent à comparer et à piocher des idées.</p>
+      <div class="meta"><span><b>3</b>directions de fiche</span><span><b>3</b>headers desktop + mobile</span><span><b>3</b>pages d'accueil</span><span><b>3</b>tunnels de commande</span><span><b>3×3</b>mini panier, compte, footer</span><span><b>9 déc.</b>2026</span></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img class="d" src="img/fiche-a-desktop.jpg" alt="">
+      <img class="h" src="img/header-1.jpg" alt="">
+      <img class="m" src="img/fiche-a-mobile.jpg" alt="">
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sommaire"><div class="in"><a href="#fiche">Fiche produit</a><a href="#modale">Modale d'avis</a><a href="#header">Header</a><a href="#accueil">Page d'accueil</a><a href="#tunnel">Tunnel de commande</a><a href="#mini">Mini panier</a><a href="#compte">Compte client</a><a href="#footer">Footer</a></div></nav>
+
+<style>
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:end;margin-bottom:32px}
+.sec-h p{color:var(--mute)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:40px}
+.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:15px;border-bottom:2px solid var(--ink)}
+.cmp thead th small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.cmp tbody th{font-weight:600;width:18%}
+.cmp .rec{background:var(--soft)}
+.tag{display:inline-block;background:var(--sage);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.tabs button{flex:none;font:inherit;font-weight:600;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;padding:14px 22px;color:var(--mute);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--cu)}
+.tabs button:focus-visible{outline:2px solid var(--cu);outline-offset:-2px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.screen{border:1px solid var(--line);background:#fff;height:640px;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.screen img,.phone img{width:100%;display:block}
+.phone{border:9px solid #1d1d1f;height:600px;overflow-y:auto;background:#fff}
+.cap{font-size:12px;color:var(--mute);margin:8px 0 0}
+.pane[hidden]{display:none}
+.pane .note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pane .note p{color:var(--mute);max-width:70ch}
+.open{display:inline-block;font-weight:700;text-decoration:none;border:1px solid var(--cu);padding:10px 16px;white-space:nowrap}
+.open:hover{background:var(--cu);color:#fff}
+@media(max-width:900px){.sec-h{grid-template-columns:1fr;gap:12px}.viewer{grid-template-columns:1fr}.screen{height:460px}.phone{width:300px;margin:0 auto;height:560px}}
+@media(max-width:600px){.cmp{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack tbody th{padding-inline-start:0;width:auto;font-size:15px}}
+</style>
+<section class="band" id="fiche">
+  <div class="in">
+    <div class="sec-h"><h2>Fiche produit : trois directions</h2><p>Le haut de fiche (galerie, infos, achat, réassurance) et la frise de la routine sont communs aux trois. Ce qui change : la modale d'avis, la FAQ, les produits associés et la présentation de la description.</p></div>
+    <table class="cmp stack">
+      <thead><tr><th></th><th class="rec">A · Équilibrée <span class="tag">Recommandée</span><small>Sobre, proche de l'existant</small></th><th>B · Moderne<small>Interactive, orientée panier</small></th><th>C · Éditoriale<small>Conseil, mise en avant de l'expertise</small></th></tr></thead>
+      <tbody>
+        <tr><th>Description &amp; composition</th><td class="rec" data-l="A">Accordéons numérotés, colonne de titre fixe</td><td data-l="B">Onglets horizontaux + encadré « En bref »</td><td data-l="C">Trois cartes + bloc composition sur fond beige</td></tr>
+        <tr><th>Modale d'avis</th><td class="rec" data-l="A">Panneau en 2 colonnes qui monte du bas</td><td data-l="B">Parcours en 3 étapes (note, expérience, titre)</td><td data-l="C">Fenêtre centrée sur une colonne</td></tr>
+        <tr><th>FAQ</th><td class="rec" data-l="A">Éditoriale numérotée, encart contact</td><td data-l="B">Liste + panneau de réponse, filtres par thème</td><td data-l="C">Conversation avec la diététicienne</td></tr>
+        <tr><th>Produits associés</th><td class="rec" data-l="A">Rail défilant, ajout rapide</td><td data-l="B">Routine à cocher, total en direct</td><td data-l="C">Un produit vedette + liste compacte</td></tr>
+        <tr><th>Points forts</th><td class="rec" data-l="A">Rassurant, facile à intégrer, lisible sur mobile</td><td data-l="B">Le plus engageant ; pousse le panier moyen</td><td data-l="C">Valorise Caroline Pagnoux et la transparence</td></tr>
+      </tbody>
+    </table>
+    <div class="tabs" role="tablist" data-tabs="fiche">
+      <button role="tab" aria-selected="true" aria-controls="f-a" id="t-fa">A · Équilibrée</button>
+      <button role="tab" aria-selected="false" aria-controls="f-b" id="t-fb">B · Moderne</button>
+      <button role="tab" aria-selected="false" aria-controls="f-c" id="t-fc">C · Éditoriale</button>
+    </div>
+    <div class="pane" id="f-a" role="tabpanel" aria-labelledby="t-fa">
+      <div class="note"><p>Faites défiler les écrans pour voir la fiche entière. La version cliquable ouvre la modale, les accordéons et le rail.</p><a class="open" href="maquettes/fiche-a.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Fiche A, desktop"><img src="img/fiche-a-desktop.jpg" alt="Fiche produit, direction A, version desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Fiche A, mobile"><img src="img/fiche-a-mobile.jpg" alt="Fiche produit, direction A, version mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <div class="pane" id="f-b" role="tabpanel" aria-labelledby="t-fb" hidden>
+      <div class="note"><p>Même haut de fiche ; la description passe en onglets et les produits associés deviennent une routine à composer.</p><a class="open" href="maquettes/fiche-b.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Fiche B, desktop"><img src="img/fiche-b-desktop.jpg" alt="Fiche produit, direction B, version desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Fiche B, mobile"><img src="img/fiche-b-mobile.jpg" alt="Fiche produit, direction B, version mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <div class="pane" id="f-c" role="tabpanel" aria-labelledby="t-fc" hidden>
+      <div class="note"><p>Ton plus magazine : cartes, composition « en toute transparence », FAQ sous forme de conversation avec la diététicienne.</p><a class="open" href="maquettes/fiche-c.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Fiche C, desktop"><img src="img/fiche-c-desktop.jpg" alt="Fiche produit, direction C, version desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Fiche C, mobile"><img src="img/fiche-c-mobile.jpg" alt="Fiche produit, direction C, version mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <p class="cap" style="margin-top:20px">Les textes, prix et produits viennent de la fiche Cure Stop Grignotage actuelle. Les 3 avis sans texte sont des emplacements, remplis par le module d'avis.</p>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--soft)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trio figure{margin:0;background:var(--bg);border:1px solid var(--line)}
+.trio img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:center 40%}
+.trio figcaption{padding:16px 18px 18px;font-size:14px;color:var(--mute)}
+.trio figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+@media(max-width:900px){.trio{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="modale">
+  <div class="in">
+    <div class="sec-h"><h2>Modale « Donnez votre avis »</h2><p>Aujourd'hui, les étoiles sont isolées à gauche, le champ « avis » passe avant le titre, et rien n'aide à écrire. Les trois versions corrigent ces points ; elles diffèrent par le niveau d'accompagnement.</p></div>
+    <div class="trio">
+      <figure><img src="img/modale-a.jpg" alt="Modale d'avis en panneau à deux colonnes" loading="lazy"><figcaption><b>A · Panneau produit <span class="tag">Recommandée</span></b>Produit et note à gauche, formulaire à droite, barre de complétude de l'avis.</figcaption></figure>
+      <figure><img src="img/modale-b.jpg" alt="Modale d'avis en trois étapes" loading="lazy"><figcaption><b>B · Pas à pas</b>Une question par écran ; tags et « premiers effets ressentis » réutilisables sur la fiche.</figcaption></figure>
+      <figure><img src="img/modale-c.jpg" alt="Modale d'avis centrée sur une colonne" loading="lazy"><figcaption><b>C · Centrée</b>Tout sur une colonne, grandes étoiles avec libellé, bouton actif une fois le formulaire complet.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+.hshot{border:1px solid var(--line);height:720px;overflow-y:auto;background:#F7F4F1}
+.hshot img{width:100%;display:block}
+.pros{font-size:14px}
+.pros h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.pros ul{margin:0 0 20px;padding-left:18px;color:var(--mute)}
+.pros li{margin-bottom:6px}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.hshot{height:520px}}
+</style>
+<section class="band" id="header">
+  <div class="in">
+    <div class="sec-h"><h2>Header desktop et mobile</h2><p>Constat sur le site : méga-menu uniquement textuel avec une longue colonne, « Devenir distributeur » en bouton coloré au même niveau que le shopping, recherche réduite à une icône. Chaque proposition montre le menu ouvert, en desktop et en mobile.</p></div>
+    <div class="tabs" role="tablist" data-tabs="header">
+      <button role="tab" aria-selected="true" aria-controls="h-1" id="t-h1">1 · Classique raffiné</button>
+      <button role="tab" aria-selected="false" aria-controls="h-2" id="t-h2">2 · Compact &amp; sticky</button>
+      <button role="tab" aria-selected="false" aria-controls="h-3" id="t-h3">3 · Par besoin</button>
+    </div>
+    <div class="pane" id="h-1" role="tabpanel" aria-labelledby="t-h1"><div class="hgrid"><div class="hshot" tabindex="0"><img src="img/header-1.jpg" alt="Header proposition 1, desktop et mobile, menus ouverts" loading="lazy"></div>
+      <div class="pros"><h4>Pour</h4><ul><li>Évolution douce de l'existant</li><li>Méga-menu ordonné avec visuel d'offre</li><li>Recherche enfin visible</li></ul><h4>Contre</h4><ul><li>Le header reste haut (environ 140 px)</li></ul><a class="open" href="maquettes/headers.html">Ouvrir les 3 headers</a></div></div></div>
+    <div class="pane" id="h-2" role="tabpanel" aria-labelledby="t-h2" hidden><div class="hgrid"><div class="hshot" tabindex="0"><img src="img/header-2.jpg" alt="Header proposition 2, desktop et mobile, menus ouverts" loading="lazy"></div>
+      <div class="pros"><h4>Pour</h4><ul><li>Une seule ligne, le produit remonte à l'écran</li><li>Meilleures ventes dans le menu</li><li>Recherche toujours visible sur mobile</li></ul><h4>Contre</h4><ul><li>Logo à gauche : rupture avec l'identité centrée actuelle</li></ul><a class="open" href="maquettes/headers.html">Ouvrir les 3 headers</a></div></div></div>
+    <div class="pane" id="h-3" role="tabpanel" aria-labelledby="t-h3" hidden><div class="hgrid"><div class="hshot" tabindex="0"><img src="img/header-3.jpg" alt="Header proposition 3, desktop et mobile, menus ouverts" loading="lazy"></div>
+      <div class="pros"><h4>Pour</h4><ul><li>Entrée par besoin, comme pense la cliente</li><li>Le diagnostic devient un vrai bouton</li><li>Barre d'onglets mobile façon appli</li></ul><h4>Contre</h4><ul><li>Demande de classer les produits par besoin dans le BO</li></ul><a class="open" href="maquettes/headers.html">Ouvrir les 3 headers</a></div></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="accueil">
+  <div class="in">
+    <div class="sec-h"><h2>Page d'accueil : trois directions</h2><p>Chaque direction est montrée avec le header qui lui correspond. Le contenu est celui de l'accueil actuel : accroche, univers, meilleures ventes, avis clients, diagnostic, nouveautés, bloc marque et conseils santé.</p></div>
+    <table class="cmp stack">
+      <thead><tr><th></th><th class="rec">A · Équilibrée<small>Avec le header 1</small></th><th>B · Commerce<small>Avec le header 2</small></th><th>C · Éditoriale<small>Avec le header 3</small></th></tr></thead>
+      <tbody>
+        <tr><th>Haut de page</th><td class="rec" data-l="A">Accroche et preuve sociale à gauche, photo produit à droite, meilleure vente en vignette</td><td data-l="B">Mosaïque : offre du moment en grand, diagnostic et nouveauté à côté</td><td data-l="C">Grand titre « Le pouvoir d'être soi, depuis 1985 » et bande de 3 photos</td></tr>
+        <tr><th>Navigation</th><td class="rec" data-l="A">4 univers en grandes tuiles</td><td data-l="B">Besoins en pastilles + boutique à onglets (meilleures ventes, nouveautés, offres)</td><td data-l="C">8 besoins en tuiles, la cure du moment racontée avec sa frise</td></tr>
+        <tr><th>Diagnostic</th><td class="rec" data-l="A">Bandeau vert sauge en 3 étapes</td><td data-l="B">Première question posée directement sur l'accueil</td><td data-l="C">Bouton principal du haut de page</td></tr>
+        <tr><th>Avis et contenus</th><td class="rec" data-l="A">3 avis en cartes, conseils en 3 colonnes</td><td data-l="B">Note 4,8/5 + avis défilants, article à la une</td><td data-l="C">Experts (diététicienne, médecin), un avis en grand, magazine</td></tr>
+        <tr><th>Idéal pour</th><td class="rec" data-l="A">Moderniser sans rupture</td><td data-l="B">Les temps forts commerciaux (Black Friday, soldes)</td><td data-l="C">Installer l'image de marque et l'expertise</td></tr>
+      </tbody>
+    </table>
+    <div class="tabs" role="tablist" data-tabs="accueil">
+      <button role="tab" aria-selected="true" aria-controls="a-a" id="t-aa">A · Équilibrée</button>
+      <button role="tab" aria-selected="false" aria-controls="a-b" id="t-ab">B · Commerce</button>
+      <button role="tab" aria-selected="false" aria-controls="a-c" id="t-ac">C · Éditoriale</button>
+    </div>
+    <div class="pane" id="a-a" role="tabpanel" aria-labelledby="t-aa">
+      <div class="note"><p>La structure actuelle, remise en ordre : chaque section a un titre clair et une seule action.</p><a class="open" href="maquettes/accueil-a.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Accueil A, desktop"><img src="img/accueil-a-desktop.jpg" alt="Page d'accueil, direction A, desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Accueil A, mobile"><img src="img/accueil-a-mobile.jpg" alt="Page d'accueil, direction A, mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <div class="pane" id="a-b" role="tabpanel" aria-labelledby="t-ab" hidden>
+      <div class="note"><p>Pensée pour vendre : l'offre en grand, la boutique dès le premier écran, le diagnostic commencé sur place.</p><a class="open" href="maquettes/accueil-b.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Accueil B, desktop"><img src="img/accueil-b-desktop.jpg" alt="Page d'accueil, direction B, desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Accueil B, mobile"><img src="img/accueil-b-mobile.jpg" alt="Page d'accueil, direction B, mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <div class="pane" id="a-c" role="tabpanel" aria-labelledby="t-ac" hidden>
+      <div class="note"><p>Ton magazine : on entre par le besoin, on rencontre les experts, puis on lit les conseils.</p><a class="open" href="maquettes/accueil-c.html">Ouvrir la maquette cliquable</a></div>
+      <div class="viewer"><div><div class="screen" tabindex="0" aria-label="Accueil C, desktop"><img src="img/accueil-c-desktop.jpg" alt="Page d'accueil, direction C, desktop" loading="lazy"></div><p class="cap">Desktop, 1440 px</p></div><div><div class="phone" tabindex="0" aria-label="Accueil C, mobile"><img src="img/accueil-c-mobile.jpg" alt="Page d'accueil, direction C, mobile" loading="lazy"></div><p class="cap">Mobile, 390 px</p></div></div>
+    </div>
+    <p class="cap" style="margin-top:20px">Les visuels marqués « Visuel à fournir » manquent aussi sur le site en préproduction (crèmes corps, nutrition protéinée, barres, Microbiote Équilibré).</p>
+  </div>
+</section>
+
+<style>
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{margin:0;flex:none;scroll-snap-align:start}
+.strip figcaption{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.strip figcaption b{width:22px;height:22px;background:var(--cu);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.strip .fr{border:1px solid var(--line);background:#fff;overflow-y:auto}
+.strip .fr img{width:100%;display:block}
+.strip .dsk{width:min(640px,86vw)}.strip .dsk .fr{height:460px}
+.strip .mob{width:240px}.strip .mob .fr{height:480px;border:7px solid #1d1d1f}
+.lbl2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:18px 0 10px}
+</style>
+<section class="band" id="tunnel">
+  <div class="in">
+    <div class="sec-h"><h2>Tunnel de commande : trois directions</h2><p>Relevé sur le tunnel actuel : panier puis 4 étapes en accordéon (informations, adresses, livraison, paiement). Les trois directions reprennent le même panier (2 cures, 125 €), les deux modes Colissimo gratuits et le code PHS30.</p></div>
+    <table class="cmp stack">
+      <thead><tr><th></th><th class="rec">A · En étapes<small>Proche de l'existant</small></th><th>B · Express<small>Le moins de clics</small></th><th>C · Accompagné<small>Conseil et fidélisation</small></th></tr></thead>
+      <tbody>
+        <tr><th>Panier</th><td class="rec" data-l="A">Page panier : jauge de livraison offerte, code promo visible, suggestions hors panier</td><td data-l="B">Tiroir latéral, code appliqué, une suggestion, paiement express</td><td data-l="C">Page panier : rappel de fin de cure, accès au diagnostic, aide de la diététicienne</td></tr>
+        <tr><th>Commande</th><td class="rec" data-l="A">4 étapes, un écran chacune, étapes validées résumées et modifiables</td><td data-l="B">Une seule page : contact, livraison, paiement</td><td data-l="C">4 étapes avec frise verticale, choix « avec ou sans compte » en grandes cartes</td></tr>
+        <tr><th>Livraison</th><td class="rec" data-l="A">Point de retrait avec carte et liste ; codes d'accès seulement pour le domicile</td><td data-l="B">Choix en 2 cartes, point de retrait trouvé par code postal</td><td data-l="C">2 grandes cartes, carte des points, date de livraison estimée</td></tr>
+        <tr><th>Confirmation</th><td class="rec" data-l="A">Suivi en 4 étapes, contact diététicienne, création de compte</td><td data-l="B">Récapitulatif et création de compte en un clic</td><td data-l="C">« Votre programme commence » : réception, début de cure, rappel</td></tr>
+        <tr><th>Idéal pour</th><td class="rec" data-l="A">Fiabiliser le tunnel actuel sans changer de module</td><td data-l="B">Réduire l'abandon, surtout sur mobile</td><td data-l="C">Augmenter le réachat des cures</td></tr>
+      </tbody>
+    </table>
+    <div class="tabs" role="tablist" data-tabs="tunnel"><button role="tab" aria-selected="true" aria-controls="tu-a" id="t-tua">A · En étapes</button><button role="tab" aria-selected="false" aria-controls="tu-b" id="t-tub">B · Express</button><button role="tab" aria-selected="false" aria-controls="tu-c" id="t-tuc">C · Accompagné</button></div><div class="pane" id="tu-a" role="tabpanel" aria-labelledby="t-tua"><div class="note"><p>L'évolution du tunnel actuel : une étape par écran, la progression toujours visible en haut, le récapitulatif fixe à droite.</p><a class="open" href="maquettes/tunnel-a.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop · faites défiler la rangée, puis chaque écran</p><div class="strip"><figure class="dsk"><figcaption><b>1</b>Panier</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-0-desktop.jpg" alt="Tunnel A · En étapes, écran Panier, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>2</b>Informations</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-1-desktop.jpg" alt="Tunnel A · En étapes, écran Informations, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>3</b>Livraison</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-2-desktop.jpg" alt="Tunnel A · En étapes, écran Livraison, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>4</b>Paiement</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-3-desktop.jpg" alt="Tunnel A · En étapes, écran Paiement, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>5</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-4-desktop.jpg" alt="Tunnel A · En étapes, écran Confirmation, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption><b>1</b>Panier</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-0-mobile.jpg" alt="Tunnel A · En étapes, écran Panier, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>2</b>Informations</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-1-mobile.jpg" alt="Tunnel A · En étapes, écran Informations, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>3</b>Livraison</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-2-mobile.jpg" alt="Tunnel A · En étapes, écran Livraison, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>4</b>Paiement</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-3-mobile.jpg" alt="Tunnel A · En étapes, écran Paiement, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>5</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-a-4-mobile.jpg" alt="Tunnel A · En étapes, écran Confirmation, mobile" loading="lazy"></div></figure></div></div><div class="pane" id="tu-b" role="tabpanel" aria-labelledby="t-tub" hidden><div class="note"><p>Le plus court : le panier s'ouvre en tiroir sans quitter la page, puis tout se remplit sur une seule page, avec le paiement express en tête.</p><a class="open" href="maquettes/tunnel-b.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop · faites défiler la rangée, puis chaque écran</p><div class="strip"><figure class="dsk"><figcaption><b>1</b>Panier (tiroir)</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-0-desktop.jpg" alt="Tunnel B · Express, écran Panier (tiroir), desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>2</b>Commande en une page</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-1-desktop.jpg" alt="Tunnel B · Express, écran Commande en une page, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>3</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-2-desktop.jpg" alt="Tunnel B · Express, écran Confirmation, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption><b>1</b>Panier (tiroir)</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-0-mobile.jpg" alt="Tunnel B · Express, écran Panier (tiroir), mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>2</b>Commande en une page</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-1-mobile.jpg" alt="Tunnel B · Express, écran Commande en une page, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>3</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-b-2-mobile.jpg" alt="Tunnel B · Express, écran Confirmation, mobile" loading="lazy"></div></figure></div></div><div class="pane" id="tu-c" role="tabpanel" aria-labelledby="t-tuc" hidden><div class="note"><p>Le plus rassurant : la diététicienne reste présente à chaque étape, un rappel de fin de cure est proposé, et la confirmation présente la suite du programme.</p><a class="open" href="maquettes/tunnel-c.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop · faites défiler la rangée, puis chaque écran</p><div class="strip"><figure class="dsk"><figcaption><b>1</b>Panier</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-0-desktop.jpg" alt="Tunnel C · Accompagné, écran Panier, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>2</b>Identification</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-1-desktop.jpg" alt="Tunnel C · Accompagné, écran Identification, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>3</b>Livraison</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-2-desktop.jpg" alt="Tunnel C · Accompagné, écran Livraison, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>4</b>Paiement</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-3-desktop.jpg" alt="Tunnel C · Accompagné, écran Paiement, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption><b>5</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-4-desktop.jpg" alt="Tunnel C · Accompagné, écran Confirmation, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption><b>1</b>Panier</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-0-mobile.jpg" alt="Tunnel C · Accompagné, écran Panier, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>2</b>Identification</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-1-mobile.jpg" alt="Tunnel C · Accompagné, écran Identification, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>3</b>Livraison</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-2-mobile.jpg" alt="Tunnel C · Accompagné, écran Livraison, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>4</b>Paiement</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-3-mobile.jpg" alt="Tunnel C · Accompagné, écran Paiement, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption><b>5</b>Confirmation</figcaption><div class="fr" tabindex="0"><img src="img/tunnel-c-4-mobile.jpg" alt="Tunnel C · Accompagné, écran Confirmation, mobile" loading="lazy"></div></figure></div></div><p class="cap" style="margin-top:20px">Moyens de paiement (carte, PayPal, paiement express) et points de retrait montrés à titre d'exemple : à aligner sur les modules réellement installés.</p></div>
+</section>
+
+<style>.strip .dsk.wide{width:min(1000px,90vw)}.strip .dsk.wide .fr{height:auto;max-height:620px}</style>
+<section class="band alt" id="mini">
+  <div class="in">
+    <div class="sec-h"><h2>Mini panier : trois directions</h2><p>Aujourd'hui, un tiroir latéral avec les articles, le sous-total et deux boutons. Il affiche « Livraison offerte » en haut mais « Frais de livraison calculés à l'étape suivante » en bas, laisse un grand vide et ne propose ni suggestion ni code promo.</p></div>
+    <table class="cmp stack"><thead><tr><th></th><th class="rec">A · Tiroir enrichi<small>Évolution de l'actuel</small></th><th>B · Léger<small>Aperçu + confirmation</small></th><th>C · Tiroir large<small>Conseil</small></th></tr></thead><tbody><tr><th>Format</th><td class="rec" data-l="A">Tiroir actuel, enrichi</td><td data-l="B">Aperçu déroulant au survol + carte de confirmation à l'ajout</td><td data-l="C">Tiroir large en 2 colonnes</td></tr><tr><th>Contenu ajouté</th><td class="rec" data-l="A">Suggestions, code promo avec rappel PHS30, livraison « offerte » cohérente</td><td data-l="B">Carte « Ajouté au panier » qui se ferme seule, avec une suggestion</td><td data-l="C">Suggestions, rappel de fin de cure, aide de la diététicienne</td></tr><tr><th>Idéal pour</th><td class="rec" data-l="A">Corriger l'existant à moindre coût</td><td data-l="B">Ne jamais interrompre la navigation</td><td data-l="C">Augmenter le panier moyen et le réachat</td></tr></tbody></table>
+    <div class="tabs" role="tablist" data-tabs="mini"><button role="tab" aria-selected="true" aria-controls="mp-a" id="t-mp-a">A · Tiroir enrichi</button><button role="tab" aria-selected="false" aria-controls="mp-b" id="t-mp-b">B · Léger</button><button role="tab" aria-selected="false" aria-controls="mp-c" id="t-mp-c">C · Tiroir large</button></div>
+    <div class="pane" id="mp-a" role="tabpanel" aria-labelledby="t-mp-a"><div class="note"><p>Même tiroir qu'aujourd'hui, mais sans contradiction sur la livraison, avec des suggestions compactes et le code promo à portée.</p><a class="open" href="maquettes/mini-panier.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Tiroir enrichi</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-0-desktop.jpg" alt="Tiroir enrichi, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Tiroir enrichi</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-0-mobile.jpg" alt="Tiroir enrichi, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="mp-b" role="tabpanel" aria-labelledby="t-mp-b" hidden><div class="note"><p>Un aperçu qui ne masque pas la page, et une carte de confirmation discrète pour remplacer la popup d'ajout actuelle.</p><a class="open" href="maquettes/mini-panier.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Aperçu au survol</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-1-desktop.jpg" alt="Aperçu au survol, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption>Confirmation d'ajout</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-2-desktop.jpg" alt="Confirmation d'ajout, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Aperçu au survol</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-1-mobile.jpg" alt="Aperçu au survol, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption>Confirmation d'ajout</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-2-mobile.jpg" alt="Confirmation d'ajout, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="mp-c" role="tabpanel" aria-labelledby="t-mp-c" hidden><div class="note"><p>Une colonne pour le panier, une colonne beige pour compléter la routine et poser une question à la diététicienne. Sur mobile, la colonne de droite disparaît.</p><a class="open" href="maquettes/mini-panier.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Tiroir large</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-3-desktop.jpg" alt="Tiroir large, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Tiroir large</figcaption><div class="fr" tabindex="0"><img src="img/mini-panier-3-mobile.jpg" alt="Tiroir large, mobile" loading="lazy"></div></figure></div></div>
+  </div>
+</section>
+
+<section class="band" id="compte">
+  <div class="in">
+    <div class="sec-h"><h2>Compte client : trois directions</h2><p>Je n'ai pu voir que la page de connexion (je ne me connecte pas à un compte). Les propositions reprennent les rubriques standard de PrestaShop : informations, adresses, commandes, avoirs, bons de réduction, alertes, données personnelles. Le prénom et la commande sont des exemples.</p></div>
+    <table class="cmp stack"><thead><tr><th></th><th class="rec">A · Tableau de bord<small>Classique</small></th><th>B · Tuiles<small>Visuel</small></th><th>C · Mes cures<small>Fidélisation</small></th></tr></thead><tbody><tr><th>Connexion</th><td class="rec" data-l="A">Connexion et création côte à côte, avantages du compte listés</td><td data-l="B">Même écran de connexion</td><td data-l="C">Même écran de connexion</td></tr><tr><th>Tableau de bord</th><td class="rec" data-l="A">Menu latéral, dernière commande avec suivi et « Commander à nouveau », raccourcis</td><td data-l="B">Grandes tuiles avec compteurs, recommande en un clic en tête</td><td data-l="C">« Mes cures » : avancement, renouvellement, diagnostic et conseils</td></tr><tr><th>Idéal pour</th><td class="rec" data-l="A">Clarifier sans développement lourd</td><td data-l="B">Le plus simple à lire sur mobile</td><td data-l="C">Fidéliser (demande un développement spécifique)</td></tr></tbody></table>
+    <div class="tabs" role="tablist" data-tabs="compte"><button role="tab" aria-selected="true" aria-controls="cc-a" id="t-cc-a">A · Tableau de bord</button><button role="tab" aria-selected="false" aria-controls="cc-b" id="t-cc-b">B · Tuiles</button><button role="tab" aria-selected="false" aria-controls="cc-c" id="t-cc-c">C · Mes cures</button></div>
+    <div class="pane" id="cc-a" role="tabpanel" aria-labelledby="t-cc-a"><div class="note"><p>La connexion explique pourquoi créer un compte, et le tableau de bord met en avant la dernière commande et son suivi.</p><a class="open" href="maquettes/compte-client.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Connexion</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-0-desktop.jpg" alt="Connexion, desktop" loading="lazy"></div></figure><figure class="dsk"><figcaption>Tableau de bord</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-1-desktop.jpg" alt="Tableau de bord, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Connexion</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-0-mobile.jpg" alt="Connexion, mobile" loading="lazy"></div></figure><figure class="mob"><figcaption>Tableau de bord</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-1-mobile.jpg" alt="Tableau de bord, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="cc-b" role="tabpanel" aria-labelledby="t-cc-b" hidden><div class="note"><p>Les rubriques PrestaShop en grandes tuiles, avec la dernière commande à recommander en un clic.</p><a class="open" href="maquettes/compte-client.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Tuiles</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-2-desktop.jpg" alt="Tuiles, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Tuiles</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-2-mobile.jpg" alt="Tuiles, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="cc-c" role="tabpanel" aria-labelledby="t-cc-c" hidden><div class="note"><p>Un espace centré sur les cures en cours : avancement estimé, bouton « Renouveler », diagnostic et conseils.</p><a class="open" href="maquettes/compte-client.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk"><figcaption>Mes cures</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-3-desktop.jpg" alt="Mes cures, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Mes cures</figcaption><div class="fr" tabindex="0"><img src="img/compte-client-3-mobile.jpg" alt="Mes cures, mobile" loading="lazy"></div></figure></div></div>
+  </div>
+</section>
+
+<section class="band alt" id="footer">
+  <div class="in">
+    <div class="sec-h"><h2>Footer : trois directions</h2><p>Aujourd'hui : bandeau de réassurance, 4 colonnes, partenaires, Groupe Novi et newsletter « -10 % sur la 1re commande ». Mais beaucoup de vide (près de 870 px de haut), des icônes et un champ arrondis hors charte, et des titres de colonnes qui sont en fait des liens.</p></div>
+    <table class="cmp stack"><thead><tr><th></th><th class="rec">A · Classique ordonné<small>Proche de l'existant</small></th><th>B · Newsletter en avant<small>Acquisition</small></th><th>C · Éditorial<small>Image de marque</small></th></tr></thead><tbody><tr><th>Structure</th><td class="rec" data-l="A">Réassurance, 4 colonnes, partenaires et Groupe Novi sur une ligne, bandeau légal</td><td data-l="B">Newsletter -10 % en grand, colonnes sur fond sombre</td><td data-l="C">Grande phrase de marque + diagnostic, 5 colonnes</td></tr><tr><th>Mobile</th><td class="rec" data-l="A">Colonnes empilées</td><td data-l="B">Sections qui se déplient</td><td data-l="C">2 colonnes</td></tr><tr><th>Idéal pour</th><td class="rec" data-l="A">Remettre de l'ordre, rester proche</td><td data-l="B">Faire grossir la base newsletter</td><td data-l="C">Finir chaque page sur la marque</td></tr></tbody></table>
+    <div class="tabs" role="tablist" data-tabs="footer"><button role="tab" aria-selected="true" aria-controls="ft-a" id="t-ft-a">A · Classique ordonné</button><button role="tab" aria-selected="false" aria-controls="ft-b" id="t-ft-b">B · Newsletter en avant</button><button role="tab" aria-selected="false" aria-controls="ft-c" id="t-ft-c">C · Éditorial</button></div>
+    <div class="pane" id="ft-a" role="tabpanel" aria-labelledby="t-ft-a"><div class="note"><p>Les mêmes contenus, regroupés et alignés, coins droits, moyens de paiement en bas.</p><a class="open" href="maquettes/footer.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk wide"><figcaption>Footer A</figcaption><div class="fr" tabindex="0"><img src="img/footer-0-desktop.jpg" alt="Footer A, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Footer A</figcaption><div class="fr" tabindex="0"><img src="img/footer-0-mobile.jpg" alt="Footer A, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="ft-b" role="tabpanel" aria-labelledby="t-ft-b" hidden><div class="note"><p>La newsletter devient un bandeau vert sauge avec l'offre -10 %, et le reste du footer passe sur fond sombre.</p><a class="open" href="maquettes/footer.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk wide"><figcaption>Footer B</figcaption><div class="fr" tabindex="0"><img src="img/footer-1-desktop.jpg" alt="Footer B, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Footer B</figcaption><div class="fr" tabindex="0"><img src="img/footer-1-mobile.jpg" alt="Footer B, mobile" loading="lazy"></div></figure></div></div>
+    <div class="pane" id="ft-c" role="tabpanel" aria-labelledby="t-ft-c" hidden><div class="note"><p>Chaque page se termine sur la phrase de marque et le diagnostic, avec des colonnes aérées.</p><a class="open" href="maquettes/footer.html">Ouvrir la maquette cliquable</a></div><p class="lbl2">Desktop</p><div class="strip"><figure class="dsk wide"><figcaption>Footer C</figcaption><div class="fr" tabindex="0"><img src="img/footer-2-desktop.jpg" alt="Footer C, desktop" loading="lazy"></div></figure></div><p class="lbl2">Mobile</p><div class="strip"><figure class="mob"><figcaption>Footer C</figcaption><div class="fr" tabindex="0"><img src="img/footer-2-mobile.jpg" alt="Footer C, mobile" loading="lazy"></div></figure></div></div>
+    <p class="cap" style="margin-top:20px">Le 3e logo partenaire n'était pas lisible sur la capture : il est indiqué « Partenaire 3 ». Les moyens de paiement affichés sont des exemples.</p>
+  </div>
+</section>
+
+<style>
+.issues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.issue{padding:18px 0;border-top:1px solid var(--line)}
+.issue b{display:block;margin-bottom:4px}
+.issue span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.issues{grid-template-columns:1fr}}
+</style>
+<style>
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dec div{border:1px solid var(--line);padding:24px;background:var(--bg)}
+.dec b{display:block;font-size:18px;margin-bottom:8px}
+.dec p{color:var(--mute);font-size:15px}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.dec{grid-template-columns:1fr}}
+</style>
+<footer>Physiomins · maquettes de travail du 9 décembre 2026, réalisées dans la charte du site.</footer>
+
+<script>
+{
+  document.querySelectorAll('[data-tabs]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role=tab]')];
+    const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+    tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n)}})});
+    show(tabs[0]);
+  });
+}
+</script>
+</body>
+</html>
