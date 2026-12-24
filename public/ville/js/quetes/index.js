@@ -62,7 +62,7 @@ export async function creerQuetes(ctx) {
   }
   const touche = k => tactile ? '' : ` <kbd>${k}</kbd>`, base = { monde, ui, touche, progres, fin, son, esc, camera:cadrerObjet, reduit }, hors = () => new THREE.Group();
   const g = { parfum:hors(), teintes:hors(), commande:hors(), herbier:hors() };
-  jeux.parfum = creerAtelier({ ...base, donnees, groupe:g.parfum, guider:(o, nom) => { ctx.guider(o); dire('Suivez la flèche', `${esc(nom)} vous attend sur l’étagère.`); }, produit });
+  jeux.parfum = creerAtelier({ ...base, donnees, groupe:g.parfum, guider:(o, nom) => { ctx.guider(o); dire('Suivez le repère', `${esc(nom)} est encadré en rayon.`); }, produit });
   jeux.teintes = creerTeintes({ ...base, gamme:ctx.gamme, groupe:g.teintes });
   jeux.commande = creerCommande({ ...base, marque:zoneDe('physiomins').brand, groupe:g.commande, photo:ctx.photo, zone:() => ctx.zone() && ctx.zone().brand, dire });
   jeux.herbier = creerHerbier({ ...base, plantes:donnees.plantes, groupe:g.herbier });

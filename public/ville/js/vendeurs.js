@@ -3,6 +3,7 @@
 // Si l'IA est absente, lente ou au bout de son quota, la réponse tirée du catalogue s'affiche à sa place.
 import * as THREE from 'three';
 import { poseMarche, poseRepos, regarder, geste, humeur, PAS } from './vie.js';
+import { lieuDe } from './repere.js';
 import { construireFiches, prixDe, repondre } from './vendeur-savoir.js';
 
 const VITESSE = 1.55, PASG = .2, NX = 67, NZ = 57, X0 = -6.6, Z0 = -5.6;   // grille de marche, en mètres, dans le repère de la boutique
@@ -11,7 +12,7 @@ const TOUR = Math.PI * 2, ecart = (a) => ((a + Math.PI * 3) % TOUR) - Math.PI, a
 export function creerVendeurs(jeu) {
   const { zones, joueur, bloque, cible: { trouver, objets }, donnees, dire, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son } = jeu;
   const V = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3();
-  let ouvert = null, mene = null, envoi = null;
+  let ouvert = null, mene = null, envoi = null, montre = false;
 
   for (const z of zones) {
     const D = donnees.vendeurs[z.brand.id]; if (!D || !z.vendor) continue;
@@ -45,23 +46,26 @@ export function creerVendeurs(jeu) {
   /** Le visiteur aura la place en face du produit, le vendeur se met à côté. */
   const aCote = (px, pz) => (P) => {
     let f = -1, d = 9; for (let k = 0; k < P.length; k++) if (P[k] >= 0) { const e = Math.abs(Math.hypot(X(k) - px, Z(k) - pz) - .72); if (e < d) { d = e; f = k; } } if (f < 0 || d > 1.6) return -1;
-    let m = f, n = 9; for (let k = 0; k < P.length; k++) if (P[k] >= 0) { const e = Math.hypot(X(k) - X(f), Z(k) - Z(f)); if (e < .8 || e > 1.3) continue; const q = Math.hypot(X(k) - px, Z(k) - pz); if (q < n) { n = q; m = k; } } return m;
+    let m = f, n = 9; for (let k = 0; k < P.length; k++) if (P[k] >= 0) { const e = Math.hypot(X(k) - X(f), Z(k) - Z(f)); if (e < .95 || e > 1.45) continue; const q = Math.hypot(X(k) - px, Z(k) - pz); if (q < n) { n = q; m = k; } } return m;
   };
 
-  const c = new THREE.Vector3(), derriere = (v, P) => { local(v, P, c); return c.x < -1.8 && c.z < -3; };   // côté vendeur du comptoir : seulement si le produit n'est nulle part ailleurs
+  // côté vendeur du comptoir, ou vitrine (on ne la prend en main que de la rue) : seulement si le produit n'est nulle part ailleurs
+  const c = new THREE.Vector3(), malPlace = (v, P, o) => { local(v, P, c); return o.userData.rayon?.genre === 'vitrine' ? 100 : c.x < -1.8 && c.z < -3 ? 50 : 0; };
   function objetDe(v, ref) {   // l'exemplaire en rayon le plus proche du vendeur
     const p = trouver(v.z.brand, ref); if (!p) return null; let m = null, d = 1e9; v.p.root.getWorldPosition(b);
-    for (const o of objets()) { const u = o.userData; if (u.kind !== 'product' || u.brand !== v.z.brand || !(u.product === p || (p.gid ? u.product.gid === p.gid : u.product.name === p.name))) continue; const q = o.getWorldPosition(a), e = q.distanceTo(b) + (derriere(v, q) ? 50 : 0); if (e < d) { d = e; m = o; } }
+    for (const o of objets()) { const u = o.userData; if (u.kind !== 'product' || u.brand !== v.z.brand || !(u.product === p || (p.gid ? u.product.gid === p.gid : u.product.name === p.name))) continue; const q = o.getWorldPosition(a), e = q.distanceTo(b) + malPlace(v, q, o); if (e < d) { d = e; m = o; } }
     return m;
   }
+  /** Encadre le produit dans la boutique, avec son nom, son rayon et son prix. */
+  function viser(v, objet, ref) { const f = fiches(v).find((q) => q.ref === ref); guider(objet, f ? { nom: f.nom, prix: prixDe(f) } : {}); }
   function partir(v, etape) {
-    local(v, etape.objet.getWorldPosition(a), b); const C = route(v, aCote(b.x, b.z)); guider(etape.objet);
-    if (!C) { rentrer(v); guider(etape.objet); return false; }
+    local(v, etape.objet.getWorldPosition(a), b); const C = route(v, aCote(b.x, b.z)); 
+    if (!C) { rentrer(v); viser(v, etape.objet, etape.ref); return false; } viser(v, etape.objet, etape.ref);
     Object.assign(v, { etape, chemin: C, i: 1, etat: 'mene', dit: false, attente: 0, appel: 0 }); v.but = { x: b.x, z: b.z }; v.p.occupe = true; v.o.visible = true; mene = v; suivi(); return true;
   }
   function mener(v, refs) {
     const S = refs.map((ref) => ({ ref, objet: objetDe(v, ref) })).filter((e) => e.objet); if (!S.length) return false;
-    const f = fiches(v).find((q) => q.ref === S[0].ref); if (!f) return false; v.suite = []; S[0].nom = f.nom; S[0].phrase = `Voilà : ${f.nom}, ${prixDe(f)}.`; partir(v, S[0]); return true;
+    const f = fiches(v).find((q) => q.ref === S[0].ref); if (!f) return false; v.suite = []; S[0].nom = f.nom; S[0].lieu = lieuDe(S[0].objet); S[0].phrase = `C’est ici${S[0].lieu ? `, ${lieuDe(S[0].objet, true)}` : ''} : ${f.nom}, ${prixDe(f)}.`; partir(v, S[0]); return true;
   }
   function visiter(v) {   // un arrêt par rayon, du plus proche au plus proche
     const R = donnees.gamme[v.z.brand.id].rayons, G = [...R.etageres, R.ilot, R.caisses || R.table].filter(Boolean), S = [];
@@ -89,9 +93,9 @@ export function creerVendeurs(jeu) {
       else { const dx = but.x - r.x, dz = but.z - r.z, d = Math.hypot(dx, dz), pas = VITESSE * v.vit * dt; cap = Math.atan2(dx, dz); marche = true; if (d <= pas + .02) v.i++; if (d > .001) { r.x += dx / d * Math.min(d, pas); r.z += dz / d * Math.min(d, pas); } }
     }
     if (v.etat === 'montre') {
-      const ici = dj < 3.1; v.attente += dt; cap = v.dit && v.attente > 3.4 && ouvert !== v ? Math.atan2(b.x - r.x, b.z - r.z) : ouvert === v ? Math.atan2(b.x - r.x, b.z - r.z) : Math.atan2(v.but.x - r.x, v.but.z - r.z);
-      if (ici && !v.dit) { v.dit = true; v.attente = 0; humeur(p, 'joie', 2.5); bulle(p, v.etape.phrase); p.talk = 1.4; if (son.voix) dire(v.etape.phrase, v.timbre); }
-      if (v.dit && v.attente < 3.4) g = 'montre';
+      const ici = dj < 3.1; v.attente += dt; cap = v.dit && v.attente > 6 && ouvert !== v ? Math.atan2(b.x - r.x, b.z - r.z) : ouvert === v ? Math.atan2(b.x - r.x, b.z - r.z) : Math.atan2(v.but.x - r.x, v.but.z - r.z);
+      if (ici && !v.dit) { v.dit = true; v.attente = 0; suivi(); humeur(p, 'joie', 2.5); bulle(p, v.etape.phrase); p.talk = 1.4; if (son.voix) dire(v.etape.phrase, v.timbre); }
+      if (v.dit && v.attente < 6) g = 'montre';
       if (v.dit && ouvert !== v && v.suite.length && v.attente > 5) { partir(v, v.suite.shift()); return; }
       if (v.dit && v.etape.rang && !v.suite.length && !v.fini && v.attente > 5) { v.fini = true; bulle(p, 'Voilà pour le tour !'); }
       if (ouvert !== v && (!dedans || v.attente > (v.dit ? (v.etape.rang ? 9 : 25) : 45) || (v.dit && dj > 5))) { v.fini = false; rentrer(v); return; }
@@ -114,18 +118,22 @@ export function creerVendeurs(jeu) {
   boite.append(tete, fil, puces, form, el('p', 'vdNote', 'Réponses d’une IA ou du catalogue : elles peuvent être fausses, la fiche officielle fait foi. N’écrivez rien de personnel ; rien n’est conservé.'));
   const bande = el('button', 'hidden'); bande.id = 'vendeurSuivi'; bande.type = 'button'; bande.addEventListener('click', () => { if (mene) rentrer(mene); }); document.body.append(boite, bande);
 
-  function suivi() { bande.classList.toggle('hidden', !mene); if (!mene) return; const e = mene.etape; bande.replaceChildren(el('b', '', `Suivez ${mene.D.prenom}`), el('span', '', `${e.nom}${e.rang ? ` · ${e.rang}` : ''}`), el('small', '', jeu.tactile ? 'Toucher pour arrêter' : `Parlez-lui pour arrêter`)); bande.style.setProperty('--b', mene.z.brand.primary); }
+  function suivi() { bande.classList.toggle('hidden', !mene); if (!mene) return; const e = mene.etape; bande.replaceChildren(el('b', '', mene.dit ? 'C’est ici' : `Suivez ${mene.D.prenom}`), el('span', '', `${e.nom}${e.rang ? ` · ${e.rang}` : ''}`), ...(e.lieu ? [el('span', 'vdLieu', e.lieu)] : []), el('small', '', jeu.tactile ? 'Toucher pour arrêter' : `Parlez-lui pour arrêter`)); bande.style.setProperty('--b', mene.z.brand.primary); }
   function icone() { voix.textContent = son.voix ? 'Voix : oui' : 'Voix : non'; voix.setAttribute('aria-pressed', son.voix); }
   voix.addEventListener('click', () => { son.voix = !son.voix; try { localStorage.setItem('novi-vendeur-voix', son.voix ? '1' : '0'); } catch { /* stockage refusé */ } if (!son.voix && window.speechSynthesis) speechSynthesis.cancel(); icone(); });
 
+  /** Pendant la conversation, la carte active et son produit en rayon portent le même repère. */
+  function designer(v, carte, objet, ref) { if (ouvert !== v || !carte) return; fil.querySelectorAll('.vdCarte.ici').forEach((c) => c.classList.remove('ici')); carte.classList.add('ici'); montre = true; viser(v, objet, ref); }
   function ligne(v, qui, texte, { refs = [], source } = {}) {
     const m = el('div', 'vdMsg ' + qui); m.append(el('p', '', texte));
     for (const ref of refs) {
       const f = fiches(v).find((q) => q.ref === ref), objet = f && objetDe(v, ref); if (!f) continue;
-      const c = el('div', 'vdCarte'), t = el('div'); t.append(el('b', '', f.nom), el('small', '', `${f.type} · ${prixDe(f)}${f.stock ? '' : ' · épuisé en ligne'}`)); c.append(t);
+      const c = el('div', 'vdCarte'), t = el('div'); c.dataset.ref = ref; t.append(el('b', '', f.nom), el('small', '', `${f.type} · ${prixDe(f)}${f.stock ? '' : ' · épuisé en ligne'}`)); if (lieuDe(objet)) t.append(el('small', 'vdLieu', lieuDe(objet))); c.append(t);
+      if (objet) for (const e of ['pointerenter', 'focusin']) c.addEventListener(e, () => designer(v, c, objet, ref));
       if (objet) { const y = el('button', 'plein', 'M’y emmener'), o = el('button', '', 'Voir'); y.type = o.type = 'button'; y.setAttribute('aria-label', `M’emmener à ${f.nom}`); o.setAttribute('aria-label', `Prendre ${f.nom} en main`); y.addEventListener('click', () => { fermer(); mener(v, [ref]); }); o.addEventListener('click', () => { fermer(true); prendre(objet); }); c.append(y, o); }
       m.append(c);
     }
+    const p = m.querySelector('.vdCarte'), n = p && refs.find((r) => objetDe(v, r)); if (n && ouvert === v) designer(v, [...m.querySelectorAll('.vdCarte')].find((c) => c.dataset.ref === n), objetDe(v, n), n);
     if (source) m.append(el('small', 'vdSource', source)); v.fil.append(m); if (ouvert === v) fil.scrollTop = qui === 'lui' && refs.length ? m.offsetTop - fil.offsetTop - 10 : fil.scrollHeight; return m;
   }
   function parle(v, texte) { v.p.talk = Math.min(7, 1.2 + texte.length * .04); humeur(v.p, 'joie', 1.6); if (son.voix) { if (window.speechSynthesis) speechSynthesis.cancel(); dire(texte.replace(/ Un complément alimentaire ne remplace.*$/, '').replace(/[«»]/g, ''), v.timbre); } }
@@ -174,7 +182,7 @@ export function creerVendeurs(jeu) {
     proposer(v); boite.classList.remove('hidden'); document.body.classList.add('vdOuvert'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, v.D.accueil); return true;
   }
   /** `garder` : une autre fenêtre s'ouvre ou la souris est déjà reprise. */
-  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }
+  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (montre) { montre = false; if (mene) viser(mene, mene.etape.objet, mene.etape.ref); else guider(null); } if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }
 
   return {
     ouvrir, fermer, mener: (id, ref) => mener(V.get(id), [ref]), visiter: (id) => visiter(V.get(id)), envoyer, V, get ouvert() { return ouvert && ouvert.z.brand.id; },
