@@ -1,0 +1,22 @@
+/* Choix d'un article de coffret ou d'une teinte de palette, au-dessus de la barre de zoom (essais.js). */
+#insEssai { position:absolute; left:var(--cx, 50%); bottom:142px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; width:max-content; max-width:min(var(--cw, 90vw), 660px); z-index:2; }
+#insEssai.hidden { display:none; }
+.esArt { display:flex; gap:6px; max-width:100%; overflow-x:auto; padding:3px; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.35) transparent; }
+.esArt button { flex:none; display:flex; align-items:center; gap:8px; min-height:40px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:rgba(20,18,16,.72); color:#fff; font:600 13px/1.2 system-ui, sans-serif; cursor:pointer; white-space:nowrap; }
+.esArt button:hover { background:rgba(50,44,40,.86); }
+.esArt button[aria-pressed=true] { background:#fbf8f3; color:#1d1b19; border-color:#fbf8f3; }
+.esPts { display:flex; padding-left:5px; } .esPts i { width:15px; height:15px; margin-left:-5px; border-radius:50%; border:1.5px solid rgba(255,255,255,.85); }
+.esTeintes { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:7px; max-width:100%; padding:8px 12px; border-radius:22px; background:rgba(20,18,16,.72); border:1px solid rgba(255,255,255,.16); }
+.esTeintes button { width:32px; height:32px; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.75); background:var(--c); cursor:pointer; }
+.esTeintes .pail { background-image:radial-gradient(circle at 35% 30%, rgba(255,255,255,.75), rgba(255,255,255,0) 45%); }
+.esTeintes button[aria-pressed=true] { border-color:#fff; box-shadow:0 0 0 2.5px #1d1b19, 0 0 0 4.5px #fff; }
+@media (min-width:901px) { .esTeintes.serre { gap:5px; } .esTeintes.serre button { width:24px; height:24px; } }
+.esTeintes output { color:#fff; font:600 13px system-ui, sans-serif; margin-left:5px; min-width:76px; }
+#insEssai button:focus-visible { outline:2.5px solid #fff; outline-offset:2px; }
+@media (max-width:900px) {
+  #insEssai { left:50%; bottom:calc(48vh + 128px); max-width:calc(100vw - 20px); }
+  #insEssai.choisi:has(.esTeintes) .esArt { display:none; }
+  .esTeintes { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; } .esTeintes button { flex:none; width:36px; height:36px; } .esTeintes output { order:-1; flex:none; margin:0 4px 0 0; white-space:nowrap; }
+  #inspect #insActions { width:max-content; max-width:calc(100vw - 16px); }
+}
+@media (orientation:landscape) and (max-height:520px) { #insEssai { left:calc((100% - min(52vw, 420px) - 10px) / 2); bottom:112px; max-width:calc(100vw - min(52vw, 420px) - 30px); } }

@@ -370,6 +370,36 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#mirror")).toHaveCount(0);
   });
 
+  test("les produits d'un coffret et les teintes d'une palette s'essaient en main puis dans le miroir", async ({ page }) => {
+    await enterCity(page);
+    const prendre = (ref: string) => page.evaluate((r) => {
+      type Marque = { catalogue: Map<string, unknown> };
+      const g = (window as unknown as { __game: { BRANDS: Marque[]; openInspect: (t: unknown) => void } }).__game, brand = g.BRANDS.find((b) => b.catalogue.has(r))!;
+      g.openInspect({ userData: { product: brand.catalogue.get(r), brand } });
+    }, ref);
+    await prendre("8490"); // The Mirror Kiss Set
+    const barre = page.getByRole("group", { name: "Tester un produit du coffret" });
+    await barre.getByRole("button", { name: "N°3 Charming" }).click();
+    await expect(barre.getByRole("button", { name: "N°3 Charming" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#insName")).toHaveText("The Mirror Kiss Set");
+    await expect(page.getByRole("button", { name: /Refermer le bouchon/ })).toBeEnabled({ timeout: 30_000 });
+    await page.getByRole("button", { name: /Essayer sur moi/ }).click();
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("tab", { name: "Coffret" })).toHaveAttribute("aria-selected", "true");
+    await expect(miroir.getByRole("button", { name: "N°3 Charming" })).toHaveAttribute("aria-pressed", "true");
+    await miroir.getByRole("button", { name: "Ajouter le coffret au panier" }).click();
+    await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("The Mirror Kiss Set")))).toBe(true);
+    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await page.getByRole("button", { name: "‹ Coffret" }).click();
+    await expect(page.getByRole("button", { name: /Déballer/ })).toBeVisible();
+
+    await prendre("10472"); // palette de blush
+    await page.getByRole("group", { name: "Teintes de Blush" }).getByRole("button", { name: "Drama" }).click();
+    await page.getByRole("button", { name: /Essayer sur moi/ }).click();
+    await expect(miroir.getByRole("tab", { name: "Palette" })).toHaveAttribute("aria-selected", "true");
+    await expect(miroir.getByRole("button", { name: "Drama" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {
     // aucun vrai site n'est contacté : on ne vérifie que l'adresse demandée
     await context.route(/jozzbeauty\.com|lessenteursgourmandes\.fr|physiomins\.com|pureden\.fr/, (r) => r.fulfill({ contentType: "text/html", body: "site de la marque" }));

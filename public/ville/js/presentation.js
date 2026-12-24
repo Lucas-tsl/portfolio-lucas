@@ -58,7 +58,7 @@ export function creerPresentation(ins, { mat, changer, textureFrom }) {
     ins.obj.rotation.set(0, 0, 0); ins.obj.updateMatrixWorld(true); const e = emprise(); base = e.min.y; neuf = true; ins.oy = 0; zoom(0, true); foyer.set(0, 0, 0); socle.visible = true;
     g.traverse(o => { if (!o.isMesh) return; const M = o.material; o.castShadow = !M.transparent || M.opacity > .5 && M.opacity < 1; o.receiveShadow = !M.transparent; });
   }
-  function ajouterDemo(d, x, y0, zz, g) { demo = d; d.position.set(x + g.position.x, y0 + g.position.y, zz + g.position.z); d.traverse(o => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } }); socle.add(d); d.userData.k = 0; d.scale.setScalar(.001); }
+  function ajouterDemo(d, x, y0, zz, g) { if (demo) socle.remove(demo); demo = d; d.position.set(x + g.position.x, y0 + g.position.y, zz + g.position.z); d.traverse(o => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } }); socle.add(d); d.userData.k = 0; d.scale.setScalar(.001); }
   /** Les autres contenances du même parfum, à la même échelle, à côté du flacon choisi. hauteur : celle du plus grand ; la caméra
       garde ce cadre pour toutes, sinon elle s'approche des petits et les fait paraître aussi grands. L : [{ g, ml, r }], le flacon choisi en premier. */
   function comparer(hauteur, L, y0) {
@@ -81,13 +81,13 @@ export function creerPresentation(ins, { mat, changer, textureFrom }) {
     let bouge = false; if (rang) { const u = rang.userData, but = ins.isOpen || ins.ouvre ? 0 : 1, k = u.k; u.k += (but - k) * Math.min(1, dt * 9); if (Math.abs(but - u.k) < .004) u.k = but; bouge = u.k !== k; rang.visible = u.k > .02; rang.children.forEach(o => o.scale.setScalar(Math.max(.001, u.k))); }
     // les flacons voisins ne tournent pas avec celui qu'on tient : ils passeraient devant lui
     const tour = rang ? Math.atan2(Math.sin(ins.ry), Math.cos(ins.ry)) * (1 - rang.userData.k) : ins.ry; socle.rotation.set(ins.rx, tour, 0); socle.scale.copy(ins.obj.scale);
-    if (demo) { const k = ins.parts ? (ins.isOpen || ins.ouvre) : 1; demo.userData.k += ((k ? 1 : 0) - demo.userData.k) * Math.min(1, dt * 7); demo.scale.setScalar(Math.max(.001, demo.userData.k)); demo.visible = demo.userData.k > .02; }
+    if (demo) { const ouvert = ins.isOpen || ins.ouvre, k = !ins.parts || (ins.parts.type === 'compact' ? !ouvert : ouvert);   /* une palette est présentée ouverte */ demo.userData.k += ((k ? 1 : 0) - demo.userData.k) * Math.min(1, dt * 7); demo.scale.setScalar(Math.max(.001, demo.userData.k)); demo.visible = demo.userData.k > .02; }
     if (!ins.rz && (neuf || bouge || ins.busy || demo && demo.userData.k < .99 || vis.vif > 0)) {
       const e = emprise(), s = Math.max(.012, (e.max.y - e.min.y) * .10), c = emprise(base + s), T = { ...ovale(), cx:(c.min.x + c.max.x) / 2, cz:(c.min.z + c.max.z) / 2, ca:(c.max.x - c.min.x) * 1.32, cb:(c.max.z - c.min.z) * 1.5 + .006 }, k = neuf ? 1 : Math.min(1, dt * 9);
       for (const n in T) if (Number.isFinite(T[n])) vis[n] += (T[n] - vis[n]) * k; vis.vif = ins.busy || demo && demo.userData.k < .99 ? .6 : (vis.vif || .6) - dt; neuf = false;
     }
     plateau.position.set(vis.x, base - .0004, vis.z); plateau.scale.set(vis.a, .11, vis.b); contact.position.set(vis.cx, base + .0003, vis.cz); contact.scale.set(vis.ca, vis.cb, 1); contact.material.opacity = Math.max(0, 1 - Math.abs(ins.rz || 0) * 2);
-    z += (zBut - z) * Math.min(1, dt * 8); const e = ins.obj.scale.x, leve = ins.rz ? 0 : Math.max(0, ins.oy || 0), y0 = Math.min(vis.bas, base) * e, y1 = Math.max(vis.haut * e + leve, y0 + echelle), large = Math.max(echelle ? 1.24 : 0, (y1 - y0) / 1.18, vis.a * 2 * ins.obj.scale.x / 1.62), dist = LOIN * large * Math.pow(PRES / LOIN / large, z), q = Math.min(1, z * 1.7), cx = vis.x * ins.obj.scale.x * Math.cos(tour) * (1 - q); ins.obj.localToWorld(v.copy(foyer)); regard.set(v.x * q + cx, v.y * q + ((y0 + y1) / 2 - leve + ins.y0 - .12) * (1 - q), v.z * q * .8);
+    z += (zBut - z) * Math.min(1, dt * 8); const e = ins.obj.scale.x, leve = ins.rz ? 0 : Math.max(0, ins.oy || 0), y0 = Math.min(vis.bas, base) * e, y1 = Math.max(vis.haut * e + leve, y0 + echelle), large = Math.max(echelle ? 1.24 : 0, (y1 - y0) / 1.18, vis.a * 2 * ins.obj.scale.x / 1.62), loin = LOIN * large * (ins.recul || 1), dist = loin * Math.pow(PRES / loin, z), q = Math.min(1, z * 1.7), cx = vis.x * ins.obj.scale.x * Math.cos(tour) * (1 - q); ins.obj.localToWorld(v.copy(foyer)); regard.set(v.x * q + cx, v.y * q + ((y0 + y1) / 2 - leve + ins.y0 - .12) * (1 - q), v.z * q * .8);
     ins.camera.position.set(regard.x, regard.y, dist + regard.z); ins.camera.lookAt(regard); ins.zoom = z;
   }
   return { socle, poser, comparer, ajouterDemo, zoom, viser, etiquette, maj, emprise, get but() { return zBut; }, get base() { return base; } };
