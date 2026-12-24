@@ -796,6 +796,8 @@ import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
 import { arriveeDemandee } from './js/arrivee.js';
+import { creerLumiere } from './js/lumiere.js';
+import { creerFluidite } from './js/fluidite.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -1036,6 +1038,7 @@ scene.add(camera); // la caméra porte la main en vue subjective
 const pmrem = new THREE.PMREMGenerator(renderer);
 const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 scene.environment = envTex;   // reflets sur le verre, le métal, le bois verni
+const lumiere = creerLumiere({ renderer, pmrem });   // lumière Blender des boutiques (avant toute compilation de matière)
 
 const hemi = new THREE.HemisphereLight('#d6eaff', '#b4a088', .78);
 scene.add(hemi);
@@ -1187,7 +1190,7 @@ function fresnelMat(color, a0, a1, o = {}) {
   const k = color + a0 + a1 + JSON.stringify(o);
   if (!fresCache.has(k)) {
     const m = new THREE.MeshStandardMaterial({ color, roughness:.05, metalness:0, envMapIntensity:1, transparent:true, depthWrite:false, ...o });
-    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
+    m.onBeforeCompile = (s, r) => { lumiere.brancher(s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>',
       `float fr = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.6);
        diffuseColor.a = min(1., mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, fr) + max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b)) * .55);
        #include <opaque_fragment>`); };
@@ -1200,7 +1203,7 @@ function liquidMat(color, opacity, roughness = .25) {
   const k = color + opacity;
   if (!liqCache.has(k)) {
     const m = new THREE.MeshStandardMaterial({ color, roughness, envMapIntensity:.15, transparent:true, opacity, emissive:new THREE.Color(color).multiplyScalar(.1) });
-    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ab = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+    m.onBeforeCompile = (s, r) => { lumiere.brancher(s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ab = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
       outgoingLight *= mix(vec3(1.), diffuse * .55 + .12, ab); vec3 nn = normalize(normal);
       outgoingLight *= 1. + .55 * pow(max(0., 1. - abs(nn.x + .42) * 2.4), 2.) + .3 * pow(max(0., 1. - abs(nn.x - .62) * 4.), 2.);   // lumière concentrée par le verre
       diffuseColor.a = min(1., diffuseColor.a + ab * .45);
@@ -1836,8 +1839,25 @@ function bAdd(m, g, x = 0, y = 0, z = 0, { rx = 0, ry = 0, rz = 0, s = 1, sx = s
   let b = batchMap.get(key); if (!b) batchMap.set(key, b = { m, shadow, group, parts:[] });
   b.parts.push((g.index ? g.toNonIndexed() : g.clone()).applyMatrix4(_m4));
 }
+const GARDER = new URLSearchParams(location.search).has('garder');   // tools/ville/labo/extraire.mjs relit la géométrie
+function rendre() { this.array = new this.array.constructor(0); }   // une fois sur la carte graphique, le décor fusionné n'a plus besoin de sa copie (130 Mo)
+// Deux matières unies qui ne diffèrent que par la couleur n'en font qu'une : la couleur passe dans les sommets, et le nombre d'objets dessinés baisse d'autant
+const unies = new Map();
+function couleurAuxSommets(b) {
+  const m = b.m; if (m.type !== 'MeshStandardMaterial' || m.map || m.normalMap || m.alphaMap || m.roughnessMap || m.emissiveMap || m.transparent || m.vertexColors || m.userData.ro || m.emissive.getHex() || Object.hasOwn(m, 'onBeforeCompile')) return;
+  const k = [m.roughness.toFixed(2), m.metalness.toFixed(2), m.envMapIntensity, m.side, m.flatShading, m.polygonOffset, m.polygonOffsetFactor, m.depthWrite, m.alphaTest, m.fog, m.toneMapped].join();
+  if (!unies.has(k)) { const u = m.clone(); u.color.set('#ffffff'); u.vertexColors = true; unies.set(k, u); }
+  const { r, g, b:bl } = m.color;
+  b.parts.forEach(p => { const n = p.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n * 3; i += 3) { c[i] = r; c[i + 1] = g; c[i + 2] = bl; } p.setAttribute('color', new THREE.BufferAttribute(c, 3)); });
+  b.m = unies.get(k);
+}
 function flushBatches() {
+  const lots = new Map();
   batchMap.forEach(b => {
+    couleurAuxSommets(b); const k = b.m.uuid + b.shadow + b.group.uuid, l = lots.get(k);
+    if (l) for (const p of b.parts) l.parts.push(p); else lots.set(k, b);
+  });
+  lots.forEach(b => {
     let n = 0; b.parts.forEach(p => { n += p.attributes.position.count; });
     const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = b.m.vertexColors ? new Float32Array(n * 3).fill(1) : null;
     let o = 0;
@@ -1850,6 +1870,7 @@ function flushBatches() {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     g.computeBoundingSphere();
+    if (!GARDER) for (const k in g.attributes) g.attributes[k].onUpload(rendre);
     const mm = new THREE.Mesh(g, b.m); mm.renderOrder = b.m.userData.ro || 0; mm.castShadow = b.shadow; mm.receiveShadow = true; b.group.add(mm);
   });
   batchMap.clear();
@@ -3831,7 +3852,7 @@ function applyTime(n) {
 }
 function updateAmbience(dt) {
   worldT += dt;
-  applyTime(nightAmount());
+  applyTime(nightAmount()); lumiere.avancer(dt, player.pos, 1 - nightAmount(), sun.color);
   if (XMAS) twinkle(dt);
   updateSnow(dt, worldT);
   updateWalkers(dt);
@@ -3841,6 +3862,12 @@ function updateAmbience(dt) {
 }
 
 flushBatches();
+shopZones.forEach(({ group:groupe, brand }) => {   // lumière Blender : une boutique, un dossier dans lumiere/ (voir docs/ville/README.md)
+  const ombres = []; groupe.traverse(o => { const m = o.isMesh && o.material.map; if (m === wallTex || (m === blobTex && o.geometry.parameters.width > .9)) ombres.push(o); });
+  lumiere.placer({ id:brand.id, groupe, ombres, lampes:groupe.children.filter(o => o.isPointLight) });
+});
+const fluide = creerFluidite({ renderer, taille:reglerFinesse, baisser:baisserQualite });
+shopZones.forEach((z, i) => fluide.boutique(z.group, stockGroups[i]));
 scene.updateMatrixWorld(true);
 const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
 shopZones.forEach(z => { z.box = new THREE.Box3().setFromObject(z.floor); z.box.max.y = z.box.min.y + 6; });
@@ -4088,7 +4115,7 @@ function applyQuality() {
   const level = settings.quality === 'auto' ? qAuto : settings.quality;
   if (level === qApplied || !Q[level]) return;
   const q = Q[level], prev = qApplied && Q[qApplied]; qApplied = level;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, q.ratio)); renderer.setSize(innerWidth, innerHeight);
+  fluide.reessayer();
   camera.far = q.far; camera.updateProjectionMatrix();
   scene.fog.near = q.fog[0]; scene.fog.far = q.fog[1];
   snow.geometry.setDrawRange(0, q.snow);
@@ -4101,18 +4128,13 @@ function applyQuality() {
   }
   renderer.shadowMap.needsUpdate = true;
   plazaLights.forEach(l => { l.visible = q.lights; });
-  stockGroups.forEach(g => { g.visible = level !== 'low'; });   // qualité basse : seul l'exemplaire cliquable reste en rayon
   if (relight && prev) scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
   document.querySelectorAll('[data-s="quality"] option[value="auto"]').forEach(o => { o.textContent = `Auto (${Q_NAME[qAuto]})`; });
 }
-const qWatch = { t:0, n:0, grace:4 };
-function watchQuality(dt) {   // mode Auto : si le jeu rame pendant 4 s, on baisse d'un cran
-  if (settings.quality !== 'auto' || qAuto === 'low' || !started || document.hidden) { qWatch.t = qWatch.n = 0; return; }
-  if ((qWatch.grace -= dt) > 0) return;
-  qWatch.t += dt; qWatch.n++;
-  if (qWatch.t < 4) return;
-  const fps = qWatch.n / qWatch.t; qWatch.t = qWatch.n = 0;
-  if (fps < 30) { qAuto = qAuto === 'high' ? 'medium' : 'low'; applyQuality(); qWatch.grace = 3; toast('Qualité ajustée', `Affichage passé en qualité ${Q_NAME[qAuto].toLowerCase()} pour rester fluide.`, 3200); }
+function reglerFinesse(e) { renderer.setPixelRatio(Math.min(devicePixelRatio, Q[qApplied].ratio) * e); renderer.setSize(innerWidth, innerHeight); }
+function baisserQualite() {   // dernier recours du mode Auto, quand une image moins fine n'a pas suffi (js/fluidite.js)
+  if (settings.quality !== 'auto' || qAuto === 'low') return false;
+  qAuto = qAuto === 'high' ? 'medium' : 'low'; applyQuality(); toast('Qualité ajustée', `Affichage passé en qualité ${Q_NAME[qAuto].toLowerCase()} pour rester fluide.`, 3200); return true;
 }
 /* ---------- Lueur nocturne (qualité Haute) : guirlandes, lanternes et vitrines diffusent un halo doux ----------
    La scène est rendue dans une texture, on en extrait les zones très lumineuses, on les floute sur deux échelles
@@ -4235,7 +4257,7 @@ const $ = id => document.getElementById(id);
 function rootOf(o) { while (o && !o.userData.kind) o = o.parent; return o; }
 function pick(x = 0, y = 0) {
   ndc.set(x, y); ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObjects([...interactables, ...occluders], true);
+  const hits = ray.intersectObjects([...interactables.filter(fluide.visible), ...occluders], true);
   LOUPE.vise(hits.length ? hits[0].point : null);
   for (const h of hits) {
     const r = rootOf(h.object);
@@ -5937,8 +5959,9 @@ function frame() {
     }
     updateAmbience(dt); updateSkyLife(dt); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
-    renderMain();
-    watchQuality(dt);
+    fluide.alleger(camera.position); fluide.avancer();
+    if (loadState.compile) renderMain();
+    fluide.veiller(started && settings.quality === 'auto');
   }
   requestAnimationFrame(frame);
 }
@@ -5952,14 +5975,18 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { fluide, lumiere, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
   requestAnimationFrame(() => {
-    try { renderer.compile(scene, camera); } catch {}
-    loadState.compile = 1; loadState.build = 1; if (loadState.texTotal) loadState.tex = loadState.texTotal; setLoad('Prêt');
-    setTimeout(() => { $('loader').classList.add('hidden'); $('start').classList.remove('hidden'); }, 250);
+    // compilation en arrière-plan : la page reste vivante, et rien n'est dessiné tant que ce n'est pas prêt (15 s au plus)
+    let fait = false; const suite = () => {
+      if (fait) return; fait = true;
+      loadState.compile = 1; loadState.build = 1; if (loadState.texTotal) loadState.tex = loadState.texTotal; setLoad('Prêt'); fluide.preparer(scene);
+      setTimeout(() => { $('loader').classList.add('hidden'); $('start').classList.remove('hidden'); }, 250);
+    };
+    setTimeout(suite, 15000); try { renderer.compileAsync(scene, camera).then(suite, suite); } catch { suite(); }
   });
 }
 (function waitTextures(t0 = performance.now()) {

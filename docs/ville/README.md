@@ -20,6 +20,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
 | Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
+| Fluidité : détail des boutiques selon la distance, finesse de l'image, mémoire graphique | `public/ville/js/fluidite.js`, voir plus bas |
+| Lumière Blender des quatre boutiques | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
@@ -62,6 +64,38 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
 - **Rendre un produit fidèle à sa photo** : une ligne dans `maquillage.json` ou `contenants.json`, sous l'identifiant du produit. Les cotes sont en millimètres. Un produit absent de ces fichiers garde la forme générique de `buildCatalogue`. Dans une palette, chaque fard s'écrit `#rrggbb` suivi de son fini : `*` pailleté, `+` irisé, `~` marbré, rien pour un mat.
+
+## Lumière Blender
+
+Les quatre boutiques sont éclairées par une lumière calculée d'avance dans Blender Cycles (la version B du labo). Le jeu garde ses meubles, ses produits et ses personnages : `lumiere.js` ajoute quelques lignes au shader de toutes les `MeshStandardMaterial`, et chaque pixel situé dans une boutique lit la lumière de l'endroit où il se trouve.
+
+- `volume.webp` : la lumière dans l'air, tous les 16 cm, avec sa direction. Elle éclaire meubles, produits, personnages et objet tenu en main.
+- `carte.webp` : le sol, les murs et le toit, tous les 4 à 5 cm. Elle porte les ombres sous les meubles.
+- `reflets.webp` : panorama de la pièce pour les reflets.
+- `lumiere/mesures.json` : dimensions communes aux quatre boutiques, qui ont la même coque.
+- Lampes et jour sont deux relevés séparés, que le jeu additionne selon l'heure.
+- Les fichiers se chargent une fois la ville ouverte, la boutique la plus proche d'abord. Une boutique dont les fichiers manquent garde l'éclairage d'origine. `__game.lumiere.activer(false)` compare avec et sans.
+- Une matière qui a son propre `onBeforeCompile` doit appeler `lumiere.brancher(s, r)`, sinon elle garde l'ancien éclairage.
+
+Changer un produit de place ne demande rien. Après avoir déplacé un meuble, une étagère ou une lampe, refaire le calcul (environ 15 minutes par boutique sur 4 cœurs) :
+
+```
+export BOUTIQUE=jozz LABO=/tmp/bake/jozz            # ou senteurs, physiomins, pureden
+node tools/ville/labo/extraire.mjs
+cd tools/ville/labo && python preparer.py
+python eclairer.py --reflets                        # panorama
+python eclairer.py --volume                         # lumière (--essai --volume : brouillon en 3 minutes)
+python volume_ecrire.py $BOUTIQUE
+```
+
+## Fluidité
+
+- **Les rayons ne se vident jamais** dans la boutique où l'on est, quel que soit le réglage. L'intérieur d'une boutique à plus de 17 m n'est pas dessiné.
+- En qualité Auto, si le jeu passe sous 42 images par seconde, `fluidite.js` réduit d'abord la finesse de l'image, cran par cran, et la remonte ensuite. Les effets ne baissent qu'en dernier recours, car changer les ombres oblige à recompiler toutes les matières.
+- `flushBatches` réunit les matières unies qui ne diffèrent que par la couleur : celle-ci passe dans les sommets. Une matière dont la couleur change en cours de jeu ne doit donc pas passer par `bAdd`.
+- Le décor fusionné oublie sa géométrie une fois envoyée à la carte graphique. `?garder` la conserve pour `extraire.mjs`.
+- Dans une boutique éclairée par Blender, le shader ne calcule ni soleil, ni ombres, ni lampes. Les huit lampes des boutiques ne servent que si les fichiers de lumière manquent.
+- En quittant la page, le contexte graphique est libéré. S'il est perdu en cours de jeu, la page se recharge une fois.
 
 ## Labo de rendu
 
