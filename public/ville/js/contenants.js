@@ -195,6 +195,20 @@ export function creerContenants({ bouchons, faces, donnees, mesh, geo, mat, prof
     /** Construit le produit s'il est décrit dans contenants.json. Renvoie false sinon : l'appelant garde sa forme générique. */
     construire(g, p, fin) { const s = p.ref && produits[p.ref]; if (!s || !FORMES[s.type]) return false; FORMES[s.type](g, p, s, fin); return true; },
     /** Face d'un étui en carton. Renvoie false si l'étui n'est pas décrit. */
+    /** Base illuminatrice Glow + de Jozz (31 ml) : proportions et couleurs relevées sur ses deux photos, impression reprise de son étui. */
+    baseGlow(g, fin) {
+      const K = 1.95e-4, S = fin ? 72 : 20, C = (cle, P, m, y, o) => mesh(prof('glow+' + cle, K, P, S), m, 0, y * K, 0, o);
+      const lait = une('glow+', () => new THREE.MeshStandardMaterial({ roughness:.42, envMapIntensity:.55, map:textureFrom(8, 512, (x, W, H) => { const d = x.createLinearGradient(0, 0, 0, H); [[0, '#cdb2a6'], [.07, '#dcc4b3'], [.2, '#e6d0bf'], [.76, '#e6d1c2'], [.86, '#d8c4bf'], [.92, '#cbbdc4'], [1, '#c6bbc4']].forEach(q => d.addColorStop(...q)); x.fillStyle = d; x.fillRect(0, 0, W, H); }) }));   // le lait rosé, puis le verre épais du fond, lilas
+      const corps = une('glow+' + fin, () => { const G = prof('glow+corps', K, [[0, 1], [66, 1], [80, 4], [88, 12], [91.6, 26], [92.4, 44], [92.4, 262], [90.5, 272], [85, 279], [76, 282], [0, 282]], S).clone(), P = G.attributes.position, U = G.attributes.uv; for (let i = 0; i < P.count; i++) U.setY(i, P.getY(i) / (282 * K)); G.type = 'BufferGeometry'; return G; });
+      mesh(corps, lait, 0, 0, 0, g); if (fin) C('verre', [[0, 0], [66, 0], [81, 3], [90, 11], [93.6, 25], [94, 44], [94, 264], [92, 274], [86, 281], [78, 284], [0, 284]], fresnelMat('#cfc3d2', .05, .62, { roughness:.5 }), 0, g);
+      const r = (fin ? 94.5 : 96.5) * K, h = 217.6 * K, encre = une('glow+encre' + fin, () => { const m = new THREE.MeshStandardMaterial({ map:faces.texture(fin ? 900 : 130, fin ? 1149 : 166, 'glowplus', (x, W, H) => faces.peindre(x, W, H, 'glowplus'), fin), transparent:true, depthWrite:false, metalness:.45, roughness:.3, envMapIntensity:.9 }); m.userData.ro = 5; return m; });
+      if (faces.infos('glowplus')) mesh(new THREE.CylinderGeometry(r, r, h, fin ? 48 : 12, 1, true, -.9, 1.8), encre, 0, 142 * K, 0, g);
+      const q = G(); q.position.y = 284 * K; g.add(q); C('bague', [[0, 0], [84, 0], [85.8, 1.6], [85.8, 76], [84, 78.5], [0, 79]], mat('#ecdcae', { metalness:1, roughness:.13, envMapIntensity:1.05 }), 0, q);
+      const poire = [[34.5, 0], [34.3, 5], [32.6, 13], [29.6, 22], [27.6, 31], [27, 40], [27, 80]]; for (let i = 1; i <= 8; i++) { const a = i / 8 * PI / 2; poire.push([27 * Math.cos(a), 80 + 27 * Math.sin(a)]); }
+      const p = G(); p.position.y = 79 * K; q.add(p); C('poire', poire, mat('#f7f5f0', { roughness:.42 }), 0, p);
+      if (fin) { C('tube', [[0, -232], [5, -232], [7, -226], [9, -206], [13, -196], [13, 0]], fresnelMat('#ffffff', .16, .8), 0, q); C('goutte', [[0, -230], [4, -230], [5.6, -224], [7.6, -205], [11.4, -195], [11.4, -90], [0, -89]], mat('#e9d3c6', { roughness:.35 }), 0, q); }
+      g.userData.parts = { type:'cap', obj:q, lift:.062, aside:.055, twist:false, action:'drop', actionLabel:'Presser la pipette', emitObj:q, emit:new THREE.Vector3(0, -234 * K, 0), squeeze:p, liquid:'#ecd0c6' }; g.userData.pose = -.2;   // étiquette de face à l'ouverture de la fiche
+    },
     etui(x, W, H, p) { const s = p.ref && produits[p.ref]; if (!s || s.type) return false; if (faces.peindre(x, W, H, p.ref)) return true; if (s.infusion) infusion(x, W, H, s.infusion); else dessiner(x, W, H, W * .96, p, s); return true; },
     parfum,
     /** Mot de la marque imprimé sur le verre, pour les parfums à étiquette blanche. null pour les autres. */
