@@ -1,0 +1,127 @@
+{
+ "note": "Vendeurs IA des quatre boutiques : prénom, accueil, questions proposées, et faits sur les produits vedettes (*0, *1, *2), qui ne sont pas dans sites.json. Les faits des vedettes doivent rester ceux de BRANDS dans index.html : src/lib/ville-vendeur.test.ts le vérifie.",
+ "senteurs": {
+  "prenom": "Ambre",
+  "role": "Conseillère IA",
+  "accueil": "Bonjour, je suis Ambre, une intelligence artificielle. Dites-moi ce que vous aimez sentir, je cherche dans nos rayons et je vous y emmène.",
+  "questions": [
+   "Un parfum frais pour l’été",
+   "Un cadeau à moins de 40 €",
+   "Quelque chose de boisé, pas trop sucré",
+   "Faites-moi visiter"
+  ],
+  "vedettes": [
+   {
+    "nom": "Vanille Patchouli",
+    "type": "Eau de parfum",
+    "prix": 3900,
+    "desc": "Eau de parfum boisée et gourmande. Tête : orange, bergamote. Cœur : anis, miel. Fond : bois de santal, patchouli."
+   },
+   {
+    "nom": "Vanille Monoï",
+    "type": "Eau de parfum",
+    "prix": 3900,
+    "desc": "Eau de parfum solaire et florale. Tête : bergamote, petit grain. Cœur : ylang-ylang, notes solaires (avec jasmin et rose). Fond : musc, vanille."
+   },
+   {
+    "nom": "Vanille Noire",
+    "type": "Eau de parfum",
+    "prix": 3900,
+    "desc": "Eau de parfum gourmande et épicée. Tête : bergamote, baies roses. Cœur : muguet, ylang-ylang. Fond : bois de cèdre, vanille."
+   }
+  ]
+ },
+ "physiomins": {
+  "prenom": "Basile",
+  "role": "Conseiller IA",
+  "accueil": "Bonjour, je suis Basile, une intelligence artificielle. Je connais les rayons, les goûts et les prix, mais je ne donne aucun conseil de santé.",
+  "questions": [
+   "Un encas salé",
+   "Une barre au chocolat à moins de 10 €",
+   "Où sont les accessoires ?",
+   "Faites-moi visiter"
+  ],
+  "vedettes": [
+   {
+    "nom": "Huile Silhouette · Coffret Mon Duo Anti-Cellulite",
+    "type": "Coffret",
+    "prix": 3400,
+    "desc": ""
+   },
+   {
+    "nom": "Microbiote Équilibré",
+    "type": "Complément alimentaire",
+    "prix": 2300,
+    "desc": ""
+   },
+   {
+    "nom": "Modération",
+    "type": "Complément alimentaire",
+    "prix": 2200,
+    "desc": ""
+   }
+  ]
+ },
+ "jozz": {
+  "prenom": "Jade",
+  "role": "Conseillère IA",
+  "accueil": "Bonjour, je suis Jade, une intelligence artificielle. Un look, une teinte, un cadeau ? Décrivez-le et je vous montre où c’est rangé.",
+  "questions": [
+   "Un rouge à lèvres mat",
+   "Un cadeau à moins de 20 €",
+   "Une palette aux tons chauds",
+   "Faites-moi visiter"
+  ],
+  "vedettes": [
+   {
+    "nom": "Coffret Pinceaux Time To Shine",
+    "type": "Pinceaux",
+    "prix": 1895,
+    "desc": "Coffret de 5 pinceaux teint et yeux. Pochette dorée de rangement, compacte."
+   },
+   {
+    "nom": "Cracker 3 Wishes Trio Yeux",
+    "type": "Coffret de Noël",
+    "prix": 1195,
+    "desc": "Trio de fards à paupières compacts : champagne lumineux, bronze pailleté, brun mat."
+   },
+   {
+    "nom": "Coffret 5 Vernis The Nail Edit",
+    "type": "Coffret vernis",
+    "prix": 1395,
+    "desc": "Coffret de vernis aux teintes bordeaux, rouge profond, prune et cerise."
+   }
+  ]
+ },
+ "pureden": {
+  "prenom": "Florent",
+  "role": "Conseiller IA",
+  "accueil": "Bonjour, je suis Florent, une intelligence artificielle. Je vous aide à trouver un soin d’après ce que la marque en dit, sans avis médical.",
+  "questions": [
+   "Une crème pour peau sèche",
+   "De quoi me démaquiller",
+   "Une protection solaire",
+   "Faites-moi visiter"
+  ],
+  "vedettes": [
+   {
+    "nom": "Concentré Anti-rides Nuit",
+    "type": "Sérum",
+    "prix": 5600,
+    "desc": "Concentré de nuit en flacon pipette. 100 % d'origine naturelle, certifié bio (Cosmos Organic), vegan. Tous types de peau."
+   },
+   {
+    "nom": "Déodorant Fraîcheur Fabuleux",
+    "type": "Soin corps",
+    "prix": 1050,
+    "desc": "Déodorant roll-on. 100 % d'origine naturelle, vegan. Tous types de peau."
+   },
+   {
+    "nom": "SOS Peau Nette",
+    "type": "Soin visage",
+    "prix": 2000,
+    "desc": "Roll-on anti-imperfections. 100 % d'origine naturelle, certifié Cosmos Organic. Tous types de peau."
+   }
+  ]
+ }
+}
