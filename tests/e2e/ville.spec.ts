@@ -221,11 +221,17 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("657");
     await page.locator('#insFormats [data-ml="100"]').click();
     await expect(page.locator("#insAdd")).toContainText("39,00");
-    // un snack est présenté tout de suite à côté de son sachet
+    // une barre dont le vrai carton est connu sort toute seule de sa boîte
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("434");
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    // un aliment dont l'emballage n'est montré nulle part se présente seul : rien à ouvrir
     await page.locator("#insClose").click();
     await expect(page.locator("#inspect")).toBeHidden();
     await ouvrir("202");
-    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await expect(page.locator("#insName")).toContainText(/chips/i);
+    await expect(page.locator("#insActions button")).toHaveCount(0);
     await page.locator("#insClose").click();
     await expect(page.locator("#inspect")).toBeHidden();
     await ouvrir("657");
@@ -290,6 +296,30 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#quizWhy")).toContainText(/Une surprise dès 30\s€ d’achat/);
   });
 
+  test("le film d'une vitrine continue quand l'affichage ralentit", async ({ page }) => {
+    await enterCity(page);
+    const film = () => page.evaluate(() => {
+      type Jeu = { VITRINES: { lieux: { brand: { id: string }; film: HTMLVideoElement | null }[] }; fluide: { cran: number } };
+      const g = (window as unknown as { __game: Jeu }).__game, f = g.VITRINES.lieux.find((l) => l.brand.id === "jozz")!.film;
+      return { cran: g.fluide.cran, tourne: !!f && !f.paused && f.currentTime > 0 };
+    });
+    await page.evaluate(() => {   // devant la façade, côté place
+      const g = (window as unknown as { __game: { player: { pos: { x: number; z: number } }; BRANDS: { id: string; pos: [number, number] }[] } }).__game;
+      const [x, z] = g.BRANDS.find((b) => b.id === "jozz")!.pos, d = Math.hypot(x, z);
+      g.player.pos.x = x * (1 - 9 / d); g.player.pos.z = z * (1 - 9 / d);
+    });
+    await expect.poll(async () => (await film()).tourne, { timeout: 60_000 }).toBe(true);
+    await page.evaluate(() => {   // trente images par seconde simulées : le jeu réduit la finesse jusqu'au dernier cran
+      const { fluide } = (window as unknown as { __game: { fluide: { veiller: (actif: boolean) => void } } }).__game, vrai = performance.now.bind(performance);
+      let t = vrai(); performance.now = () => t;
+      for (let i = 0; i < 600; i++) { t += 30; fluide.veiller(true); }
+      performance.now = vrai;
+    });
+    expect((await film()).cran).toBe(3);
+    await page.waitForTimeout(3000);
+    expect((await film()).tourne).toBe(true);
+  });
+
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {
     const res = await request.post("/api/ville-stats", {
       headers: { Origin: "https://exemple-pirate.test", "Content-Type": "application/json" },
@@ -314,6 +344,25 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
     await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
     await expect(page.locator("#mirror")).toHaveCount(0);
+  });
+
+  test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {
+    // aucun vrai site n'est contacté : on ne vérifie que l'adresse demandée
+    await context.route(/jozzbeauty\.com|lessenteursgourmandes\.fr|physiomins\.com|pureden\.fr/, (r) => r.fulfill({ contentType: "text/html", body: "site de la marque" }));
+    await page.addInitScript(() => localStorage.setItem("novi-cart", JSON.stringify([{ b: "jozz", n: "Velvet Divine Lipstick · Flirty", q: 2 }, { b: "jozz", n: "Coffret Party Essentials", q: 1 }, { b: "senteurs", n: "Vanille Noire · 100 ml", q: 1 }, { b: "physiomins", n: "Velouté poulet", q: 3 }])));
+    await enterCity(page);
+    await page.evaluate(() => (window as unknown as { __game: { openCart: () => void } }).__game.openCart());
+    const jozz = page.getByRole("link", { name: /Acheter sur jozzbeauty\.com · 3 articles/ });
+    const adresse = new URL((await jozz.getAttribute("href"))!);
+    expect(adresse.origin + adresse.pathname).toBe("https://jozzbeauty.com/checkout-link/");
+    expect(adresse.searchParams.get("products")).toBe("11271:2,13440:1");
+    expect(new URL((await page.getByRole("link", { name: /Acheter sur lessenteursgourmandes\.fr/ }).getAttribute("href"))!).searchParams.get("products")).toBe("881:1");
+    const fiche = page.getByRole("link", { name: /Velouté poulet × 3/ });
+    expect(new URL((await fiche.getAttribute("href"))!).searchParams.get("quantity_wanted")).toBe("3");
+    const [onglet] = await Promise.all([context.waitForEvent("page"), fiche.click()]);
+    expect(onglet.url()).toContain("https://www.physiomins.com/");
+    await expect(fiche).toContainText("✓ ouverte");
+    expect(await page.evaluate(() => (window as unknown as { __game: { cart: unknown[] } }).__game.cart.length)).toBe(4);
   });
 
   test("la gamme Jozz est en rayon et une teinte prise en main s'essaie dans le miroir", async ({ page }) => {

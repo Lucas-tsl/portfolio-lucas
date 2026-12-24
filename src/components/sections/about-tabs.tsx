@@ -3,7 +3,7 @@
 import { urlMarque } from "@/data/marques-novi";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Mountain, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
 import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
@@ -36,6 +36,28 @@ const currentActivities: { icon: LucideIcon; title: string; description: string;
     description:
       "WordPress & WooCommerce, SEO et IA appliquée : des formations bénévoles pour indépendants, associations et TPE, à distance ou à Bordeaux.",
     href: "/formations",
+  },
+];
+
+const personalPhotos = [
+  {
+    src: "/images/about/slackline.webp",
+    alt: "Lucas en équilibre sur une slackline, devant un lac de montagne",
+    title: "Montagne et slackline",
+    desc: "Marcher, camper, puis tendre une sangle entre deux rochers.",
+    wide: true,
+  },
+  {
+    src: "/images/about/escalade.webp",
+    alt: "Lucas de dos, en train de grimper un bloc jaune en salle",
+    title: "Escalade",
+    desc: "Bloc en salle et en extérieur. Un bon exutoire après une semaine chargée.",
+  },
+  {
+    src: "/images/about/photo-vache.webp",
+    alt: "Vache rousse dans une prairie de montagne, photographiée derrière des herbes floues",
+    title: "Photographie",
+    desc: "Animaux, sommets et architecture, au fil des voyages.",
   },
 ];
 
@@ -275,7 +297,15 @@ export function AboutContent() {
         </p>
       </div>
 
-      <aside aria-label="En bref" className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <aside aria-label="En bref" className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        {/* eslint-disable-next-line @next/next/no-img-element -- WebP déjà redimensionnée, l'optimiseur ne convertit rien sur Workers */}
+        <img
+          src="/images/about/portrait.webp"
+          alt="Lucas Troteseil, de profil, souriant"
+          width={800}
+          height={800}
+          className="-mx-6 -mt-6 mb-6 aspect-square w-[calc(100%+3rem)] max-w-none object-cover sm:aspect-[2/1] sm:object-[50%_35%] lg:aspect-square"
+        />
         <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">En bref</p>
         <ul className="mt-4 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
           <li className="flex items-start gap-2.5">
@@ -422,10 +452,24 @@ export function AboutContent() {
         <h2 id="personal-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           En dehors du travail
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {personalPhotos.map(({ src, alt, title, desc, wide }) => (
+            <figure
+              key={src}
+              className={`flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 ${wide ? "lg:col-span-2" : ""}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- même raison que le portrait */}
+              <img src={src} alt={alt} loading="lazy" className="h-72 w-full object-cover object-[50%_85%] lg:h-80" />
+              <figcaption className="p-5">
+                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</p>
+                <p className="mt-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{desc}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {[
             { icon: Waves, title: "Surf", desc: "Dans l'océan dès que possible. La côte atlantique est juste là." },
-            { icon: Mountain, title: "Escalade", desc: "Bloc en salle et en extérieur. Un bon exutoire après une semaine chargée." },
             { icon: Languages, title: "Japonais", desc: "Apprentissage autodidacte en cours. Hiragana, katakana et premiers kanji." },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">

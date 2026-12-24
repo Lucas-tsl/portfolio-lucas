@@ -69,6 +69,8 @@ body.avecBarre :is(#plan, #quiz) { align-items:flex-end; padding:12px; backgroun
 .cartGroup { border:0; border-radius:var(--r2); border-top:5px solid var(--b); font-size:16px; } .cartGroup h4 { font:700 18px var(--ui); } .cartLine { font-size:16px; border-color:var(--pierre); } .cartLine small, .cartShip { font-size:14px; } .jauge { border-radius:0; background:var(--pierre); }
 .scanList { font:500 16px var(--ui); } .scanList div { border-color:var(--pierre); } .simNote { border-radius:var(--r2); background:var(--pierre); color:var(--encre) !important; font-size:14px !important; } .dlBtn { border-radius:var(--r2); font:700 16px var(--ui); } .receipt { filter:none; border-radius:0; }
 
+.achats { font-size:15px; } .achats > small { font-size:14px; } .achats .fiche { border-radius:var(--r2); background:var(--pierre); box-shadow:none; } .achats .fiche.vue { box-shadow:none; }
+
 /* ---------- Visiteurs : fermé, seuls passent les derniers messages ; ouvert, tout est dans le panneau ---------- */
 #visiteurs { position:fixed; left:14px; bottom:calc(var(--bas) + 12px); z-index:6; width:min(380px, 60vw); display:grid; gap:10px; pointer-events:none; font-family:var(--ui); }
 #visiteurs > header, #bSeul, #visiteurs #online, #visiteurs #micBar { display:none; }
@@ -155,7 +157,7 @@ body.avecBarre #insAdd { display:none; }   /* l'achat est le bouton principal de
 .buyBtn { border-radius:var(--r2); box-shadow:none; font:700 16px var(--ui); } .insCta .buyBtn { border-radius:var(--r2); font-size:16px; } .insCta .ghostBuy { color:var(--encre) !important; box-shadow:inset 0 0 0 2px var(--encre) !important; } .insCta #insLink { color:var(--encre); font-size:15px; }
 #inspect > #insPhoto { left:32px; top:84px; --l:clamp(200px, 27vw, 440px); width:min(var(--l), 100vh - var(--bas) - 270px); --bas:var(--h); max-height:calc(100% - 100px); } #insPhotoBox { border:0; border-radius:var(--r); } #insThumbs { gap:10px; } #insThumbs button { border:4px solid transparent; border-radius:var(--r); } #insThumbs button.on { border-color:var(--accent); } #insThumbs small { border-radius:var(--r2); font-size:13px; background:var(--encre); } #insThumbs [data-video] { background:var(--encre); } #insThumbs .on .vidLire { background:var(--papier); }
 #insClose { left:32px; top:24px; border:0; border-radius:var(--r2); min-height:44px; background:var(--papier); color:var(--encre); font:700 16px var(--ui); backdrop-filter:none; } #insClose:hover { background:var(--pierre); } #insClose kbd { background:var(--pierre); color:var(--encre); border:0; border-radius:var(--r2); font:700 13px var(--ui); }
-#insHint { top:36px !important; left:190px; right:calc(min(420px, 34vw) + 60px); color:var(--papier); font-size:14px; } #insHint kbd { border:0; border-radius:var(--r2); font:700 12px var(--ui); }
+#insHint { top:36px !important; left:212px; right:calc(min(420px, 34vw) + 60px); color:var(--papier); font-size:14px; } #insHint kbd { border:0; border-radius:var(--r2); font:700 12px var(--ui); }
 #insZoom { border:0; border-radius:var(--r); background:var(--encre); backdrop-filter:none; font:700 15px var(--ui); } #insZoom button { border-radius:var(--r2); font:700 18px/1 var(--ui); } #insZoom #zoomL { font-size:15px; } .abtn { border-radius:var(--r2); box-shadow:none; min-height:44px; background:var(--papier); font:700 16px var(--ui); } .abtn.primary { background:var(--papier); color:var(--encre); } .abtn.primary kbd, .abtn kbd { background:var(--pierre); border-radius:var(--r2); }
 .vidComptes a { font-size:15px; } #vidPied .vidNote { font-size:14px; } #insPhoto.vid #vidCadre { border-radius:var(--r); }
 
@@ -188,4 +190,4 @@ body.touch #qHud { top:8px; } body.touch #toast { top:8px; }
 @media (max-width:900px) and (min-height:521px) { #insSheet { right:10px; width:auto; } #plan .card { display:block; } #plan #minimap { display:block; width:200px; height:200px; margin:0 auto; } }
 @media (prefers-reduced-motion:reduce) { #bItems button.pop svg { animation:none; } }
 @media (max-width:860px) and (max-height:520px) { body.touch #vendeurSuivi small { display:none; } #insZoom :is(input, output) { display:none; } }
-@media (min-width:901px) and (max-width:1400px) { #insZoom input { display:none; } #insHint { left:212px; } }   /* la barre de zoom ne passe pas sur les vignettes */
+@media (min-width:901px) and (max-width:1400px) { #insZoom input { display:none; } }   /* la barre de zoom ne passe pas sur les vignettes */

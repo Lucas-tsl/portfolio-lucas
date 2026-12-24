@@ -36,6 +36,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Messages lus en haut des sites des marques | `src/lib/ville-bandeaux.ts`, route `/api/ville-bandeaux` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Barre du bas : lieu, panneaux, bouton d'action ; couleurs de toute l'interface | `public/ville/js/barre.js` et `public/ville/css/barre.css`, voir plus bas |
+| Du panier aux vrais sites des marques | `public/ville/js/achats.js`, voir plus bas |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
@@ -61,6 +62,7 @@ Une information n'est écrite qu'à un endroit.
 |---|---|---|
 | `public/ville/catalogue/gamme.json` | Produits, forme 3D, couleurs, rangement | `tools/ville/gamme.py` |
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
+| `public/ville/catalogue/achats.json` | Identifiants des produits, teintes et contenances sur les sites, produits épuisés | `scripts/catalogues.mjs` (seul : `--achats`) |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/maquillage.json` | Taille, fards, boîtier et décor du couvercle de chaque palette, mascara, gloss et crayon | À la main, d'après les photos des sites |
 | `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
@@ -98,7 +100,7 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du produit, découpée dans la photo du site de la marque. Sans face, le produit garde son dessin (`dessinEtiquette`, `coffrets.js`, `contenants.js`).
 
 - En rayon, le jeu lit `planche.webp` (toutes les vignettes, une seule image). En main, l'image nette `<clé>.webp` est chargée et remplace la vignette sur la même texture.
-- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe), `-bande` (fourreau), `-cap` (capuchon d'un tube), `-fards` (les fards d'une palette) ou `-photo` (photo du contenu).
+- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe), `-bande` (fourreau), `-cap` (capuchon d'un tube) ou `-fards` (les fards d'une palette).
 - La boîte prend les proportions de sa face (`ratio`). `fenetre` et `rond` découpent la vitre, `contour` donne la silhouette.
 - `-fards` range un fard par case. `cases` donne le rectangle de chaque fard sur la photo, dans l'ordre de `maquillage.json`, et `colonnes` la largeur de la grille. Le jeu rend à chaque case la forme de son godet.
 - `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
@@ -118,7 +120,9 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
-Emballages que les sites ne montrent pas : barres, sachets, repas et boissons Physiomins. Leur carton ou sachet reste neutre et porte la photo officielle du contenu (`-photo`). Le jour où la marque fournit la face réelle, ajouter la référence seule dans `faces.json` : elle passe avant `-photo`.
+Emballages que les marques ne montrent pas : la plupart des barres, sachets, repas et boissons Physiomins. Ne pas en inventer : l'aliment se présente seul, comme sur sa photo officielle (`seul`, `contenus.js`), sur un petit socle blanc en rayon et sans bouton d'ouverture dans la fiche. Le jour où la marque montre la face réelle, ajouter la référence dans `tools/ville/faces.json` : la boîte ou le sachet revient tout seul. C'est le cas des barres calisson (434) et nougat (433), relevées dans des vidéos de la marque. Le spéculoos (428) y apparaît aussi, mais des doigts cachent une partie du carton.
+
+Une face prise dans une vidéo se range dans `tools/ville/sources/` (`source` dans `faces.json`), sans personne reconnaissable. `blanc` donne la couleur que prend le blanc du carton dans la scène, partout ou à chaque coin, pour retrouver ses vraies couleurs.
 
 ## Vidéos des marques
 
@@ -155,12 +159,22 @@ Toute l'interface tient dans une barre : logo (retour au portfolio), lieu, Plan,
 - **Visiteurs** réunit la liste, le chat et le micro. Tab l'ouvre et libère la souris. Fermé, il ne laisse passer que les derniers messages.
 - Garder les fonds de la barre très légèrement transparents : sous un bloc opaque, Chrome sans carte graphique rogne le haut de l'image 3D.
 
+## Du panier aux vrais sites
+
+La caisse du jeu reste simulée. Sous chaque marque du panier, et sur le ticket, `achats.js` ajoute le chemin vers le vrai site. Un panier mélangé donne un accès par marque, car chaque site encaisse séparément.
+
+- **Jozz, Senteurs, Pur Eden** (WooCommerce) : un lien `/checkout-link/?products=id:quantité,…` ouvre la page de commande avec tous les articles, dans la bonne teinte ou contenance. Il **remplace** le panier déjà commencé sur ce site. Les articles épuisés sont ignorés par le site ; s'ils le sont tous, il affiche une erreur, d'où la liste `epuises`.
+- **Physiomins** (PrestaShop) : aucun lien ne remplit un panier de plusieurs produits, et `/panier?add=1` renvoie à l'accueil un visiteur qui n'a pas encore de cookie du site. Le jeu ouvre donc chaque fiche, quantité réglée par `?quantity_wanted=`.
+- Un produit sans identifiant ou sans choix connu ouvre sa fiche.
+- Nouvelle teinte ou nouveau produit : `node scripts/catalogues.mjs --achats`.
+- Pour vérifier un lien, s'arrêter à la page de commande : ne jamais la valider.
+
 ## Vitrines
 
 - **Changer les produits** : `vitrines.json`. Chaque emplacement a deux gradins, `[devant, derrière]`.
 - **Changer un film** : ses plans dans `ecrans.json`, puis `python3 tools/ville/ecrans.py jozz`. Seulement des vidéos ou des photos publiées par la marque sur son site. Une vidéo YouTube ne peut pas devenir une texture 3D. Pur Eden n'a pas de vidéo sur son site : son film est monté à partir de ses photos.
 - **Offres** : ne jamais les écrire dans `vitrines.json`. Le serveur relit le bandeau du haut de chaque site, au plus toutes les 30 minutes, et le jeu l'affiche avec « En ce moment sur… ». Une offre retirée du site, ou dont la date de fin est passée, disparaît. Si un site ne répond pas, seules restent les phrases permanentes. Si un site change de thème, corriger `SOURCES` (`ville-bandeaux.ts`).
-- Un seul film tourne à la fois, chargé en approchant de la boutique. Mouvement réduit, économie de données ou machine lente : image fixe.
+- Un seul film tourne à la fois, chargé en approchant de la boutique. Mouvement réduit ou économie de données : image fixe. Ne pas figer le film quand l'affichage ralentit : c'est devant la vitrine que la scène est la plus lourde, donc il se figeait sous les yeux du visiteur.
 - La lumière Blender n'atteint pas la devanture : `lumiere.js` y garantit un éclairage minimum, sinon les produits sont noirs la nuit.
 - Les écrans restent sous 80 % de luminosité le jour, 40 % la nuit (`DOUX`), et leur dos est uni : rien n'éblouit depuis l'intérieur.
 
