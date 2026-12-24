@@ -178,6 +178,24 @@ test.describe("La ville du Groupe Novi", () => {
     expect(href).toContain("utm_content=acheter");
   });
 
+  test("la base Glow + montre ses photos officielles, et sa pipette dépasse seule du bouchon", async ({ page }) => {
+    await enterCity(page);
+    const largeur = await page.evaluate(() => {
+      type V = { fromBufferAttribute: (a: unknown, i: number) => V; applyMatrix4: (m: unknown) => V; x: number; y: number; z: number; clone: () => V };
+      type O = { isMesh?: boolean; visible: boolean; position: V; matrixWorld: unknown; geometry: { attributes: { position: { count: number } } }; traverse: (f: (o: O) => void) => void; updateMatrixWorld: (b: boolean) => void; worldToLocal: (v: V) => V };
+      const g = (window as unknown as { __game: { BRANDS: { id: string; gamme: { gid: string }[] }[]; openInspectFor: (t: unknown) => void; ins: { obj: O; parts: { obj: O } } } }).__game;
+      const brand = g.BRANDS.find((b) => b.id === "jozz")!;
+      g.openInspectFor({ userData: { product: brand.gamme.find((p) => p.gid === "glow-plus"), brand } });
+      const points: V[] = [], v = g.ins.obj.position.clone();
+      g.ins.obj.updateMatrixWorld(true);
+      g.ins.parts.obj.traverse((o) => { if (o.isMesh && o.visible) for (let i = 0; i < o.geometry.attributes.position.count; i++) points.push(g.ins.parts.obj.worldToLocal(v.clone().fromBufferAttribute(o.geometry.attributes.position, i).applyMatrix4(o.matrixWorld))); });
+      const rayon = (l: V[]) => Math.max(...l.map((p) => Math.hypot(p.x, p.z)));
+      return rayon(points.filter((p) => p.y > 0.018)) / rayon(points);
+    });
+    expect(largeur).toBeLessThan(0.45);   // la poire, et rien d'aussi large que la bague autour d'elle
+    await expect(page.locator("#insImg")).toHaveAttribute("src", /essayage\/photos\/glow-plus-1\.webp/);
+  });
+
   test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant le clic", async ({ page }) => {
     const appels: string[] = [];
     await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<title>lecteur</title>" }); });
@@ -350,6 +368,36 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
     await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
     await expect(page.locator("#mirror")).toHaveCount(0);
+  });
+
+  test("les produits d'un coffret et les teintes d'une palette s'essaient en main puis dans le miroir", async ({ page }) => {
+    await enterCity(page);
+    const prendre = (ref: string) => page.evaluate((r) => {
+      type Marque = { catalogue: Map<string, unknown> };
+      const g = (window as unknown as { __game: { BRANDS: Marque[]; openInspect: (t: unknown) => void } }).__game, brand = g.BRANDS.find((b) => b.catalogue.has(r))!;
+      g.openInspect({ userData: { product: brand.catalogue.get(r), brand } });
+    }, ref);
+    await prendre("8490"); // The Mirror Kiss Set
+    const barre = page.getByRole("group", { name: "Tester un produit du coffret" });
+    await barre.getByRole("button", { name: "N°3 Charming" }).click();
+    await expect(barre.getByRole("button", { name: "N°3 Charming" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#insName")).toHaveText("The Mirror Kiss Set");
+    await expect(page.getByRole("button", { name: /Refermer le bouchon/ })).toBeEnabled({ timeout: 30_000 });
+    await page.getByRole("button", { name: /Essayer sur moi/ }).click();
+    const miroir = page.frameLocator("#mirror iframe");
+    await expect(miroir.getByRole("tab", { name: "Coffret" })).toHaveAttribute("aria-selected", "true");
+    await expect(miroir.getByRole("button", { name: "N°3 Charming" })).toHaveAttribute("aria-pressed", "true");
+    await miroir.getByRole("button", { name: "Ajouter le coffret au panier" }).click();
+    await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("The Mirror Kiss Set")))).toBe(true);
+    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await page.getByRole("button", { name: "‹ Coffret" }).click();
+    await expect(page.getByRole("button", { name: /Déballer/ })).toBeVisible();
+
+    await prendre("10472"); // palette de blush
+    await page.getByRole("group", { name: "Teintes de Blush" }).getByRole("button", { name: "Drama" }).click();
+    await page.getByRole("button", { name: /Essayer sur moi/ }).click();
+    await expect(miroir.getByRole("tab", { name: "Palette" })).toHaveAttribute("aria-selected", "true");
+    await expect(miroir.getByRole("button", { name: "Drama" })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {

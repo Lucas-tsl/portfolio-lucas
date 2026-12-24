@@ -2,6 +2,7 @@
 // 1. MediaPipe Face Mesh place 478 points sur le visage ; 2. on dessine des masques (paupière, creux, lèvres…) ;
 // 3. un shader WebGL2 teinte la peau en gardant ses ombres et sa texture.
 import { CONFORT, LUMIERES, lireFiltre, garderFiltre, vueFiltres } from './filtres.js';
+import { lireCoffret } from './coffret.js';
 import { OCCASIONS, NIVEAUX, version, prixDe, produitsDe, ajouts } from './versions.js';
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -14,6 +15,9 @@ const [cat, modeles, photos] = await Promise.all(['catalogue.json', 'looks.json'
 const CAT = cat.produits, MODELES = modeles.looks || [];
 CAT.forEach(p => { if (photos[p.id]) p.local = photos[p.id]; });
 const TRIO = CAT[0];
+// coffret ou palette de la boutique (coffret.js) : ses fards prennent place après ceux du trio dans etat.zones
+const COFFRET = lireCoffret(new URLSearchParams(location.search).get('essai')), FARDS_PORTABLES = [...TRIO.teintes];
+if (COFFRET) COFFRET.produits.filter(p => p.poses.includes('fards')).forEach(p => { p.debut = FARDS_PORTABLES.length; FARDS_PORTABLES.push(...p.teintes); });
 const FARDS = [
   { nom:'Lumière du jour', z:{ lid:0, creux:2, coin:0 }, f:{ lid:.8, creux:.45, coin:.6 } },
   { nom:'Éclat du soir', z:{ lid:1, creux:2, coin:0 }, f:{ lid:1, creux:.7, coin:.9 } },
@@ -282,7 +286,7 @@ function dessiner(lm) {
   if (M) {
     gl.uniform2f(u.px, W, H); gl.uniform1f(u.fw, M.fw); gl.uniform1f(u.forceG, etat.intensite); gl.uniform1f(u.lumiere, lumY); gl.uniform1f(u.lumLevres, lumL); gl.uniform1f(u.wl, M.wl); gl.uniform2f(u.prepa, etat.prepa.includes('perfectly-set') ? .85 : 0, etat.prepa.includes('glow-plus') ? 1 : 0); gl.uniform3f(u.peau, ...peau);
     const pail = [0, 0, 0, 0];
-    [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = TRIO.teintes[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
+    [['lid', 'eLid'], ['creux', 'eCreux'], ['coin', 'eCoin']].forEach(([z, e], i) => { const t = FARDS_PORTABLES[etat.zones[z]]; gl.uniform4f(u[z], ...lin(t ? t.hex : '#000000'), t ? etat.force[z] : 0); gl.uniform3f(u[e], ...lin((t && t.eclat) || '#ffffff')); pail[i] = t && t.paillete ? 1 : 0; });
     const li = etat.liner && teinte(etat.liner), le = etat.levres && teinte(etat.levres), co = etat.contour && teinte(etat.contour); pail[3] = li && li.paillete ? 1 : 0;
     gl.uniform4f(u.pail, ...pail); gl.uniform4f(u.liner, ...lin(li ? li.hex : '#000000'), li ? .86 : 0);
     const f = etat.levres ? FINIS[produit(etat.levres.id).fini] : [0, 0]; gl.uniform4f(u.levres, ...lin(le ? le.hex : '#000000'), le ? f[0] : 0); gl.uniform1f(u.gloss, f[1]); gl.uniform4f(u.contour, ...lin(co ? co.hex : '#000000'), co ? .6 : 0);
@@ -367,9 +371,9 @@ $('filtres').addEventListener('input', e => { const k = e.target.dataset.cran; i
 
 /* ---------- Interface ---------- */
 const court = p => p.nom.replace(/ ! Cream Stick$/, ''), joli = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
-const produit = id => CAT.find(p => p.id === id), teinte = s => produit(s.id).teintes[s.t];
+const produit = id => CAT.find(p => p.id === id) || COFFRET && COFFRET.produits.find(p => p.id === id), teinte = s => produit(s.id).teintes[s.t];
 const pastille = (t, on, attr) => `<button class="${t.paillete ? 'pail' : ''}" style="--c:${t.hex}" aria-pressed="${on}" aria-label="${esc(t.nom)}" title="${esc(t.nom)}" ${attr}></button>`;
-const ONGLETS = { looks:'Looks', yeux:'Yeux', levres:'Lèvres', teint:'Teint', gamme:'Gamme' };
+const ONGLETS = { ...(COFFRET && { coffret:COFFRET.palette ? 'Palette' : 'Coffret' }), looks:'Looks', yeux:'Yeux', levres:'Lèvres', teint:'Teint', gamme:'Gamme' };
 const ZONE_ONGLET = { fards:'yeux', liner:'yeux', levres:'levres', teint:'teint' };
 const couleurs = l => { const f = TRIO.teintes, P = [...new Set(Object.values(l.fards).filter(Boolean))].map(n => f[fard(n)]).filter(Boolean).map(t => t.hex); [l.trait, l.levres, l.blush, l.bronzer || l.enlumineur].forEach(c => { const s = choix(c); if (s) P.push(teinte(s).hex); }); return P; };
 const carteLook = l => `<button class="look" data-modele="${l.id}" aria-pressed="${etat.look === l.id}"><span class="bande" aria-hidden="true">${couleurs(l).map(h => `<i style="background:${h}"></i>`).join('')}</span><b>${esc(l.nom)}</b><span class="sous">${esc(l.style)}${l.n ? '' : ` · dès ${euro(prixDe(enVersion(l, 'light'), CAT))}`}</span></button>`;
@@ -377,7 +381,7 @@ function vueLooks() {
   const a = lookActif(), porte = Object.values(etat.zones).some(z => z !== null) || POSES.some(k => etat[k]);
   const M = MODELES.filter(l => !etat.occasion || l.occasions.includes(etat.occasion));
   return `<h2>Choisissez un look</h2><p class="sous">Pour quelle occasion ?</p><div class="occasions" role="group" aria-label="Occasion">${Object.entries({ '':'Toutes', ...OCCASIONS }).map(([k, n]) => `<button data-occasion="${k}" aria-pressed="${etat.occasion === k}">${n}</button>`).join('')}</div>${choixNiveau()}<div class="grille">${M.map(carteLook).join('')}</div>
-    ${mesLooks.length ? `<h3>Mes looks</h3><div class="grille">${mesLooks.map(carteLook).join('')}</div>` : ''}${a ? detailLook(a) : porte ? '<div class="fiche"><div class="btns"><button data-garder>Enregistrer ce look</button></div></div>' : ''}`;
+    ${mesLooks.length ? `<h3>Mes looks</h3><div class="grille">${mesLooks.map(carteLook).join('')}</div>` : ''}${a ? detailLook(a) : porte && !porteCoffret() ? '<div class="fiche"><div class="btns"><button data-garder>Enregistrer ce look</button></div></div>' : ''}`;
 }
 const TEXTE_NIVEAU = { light:'L’essentiel : joues, lèvres et un trait.', complet:'Le look tel qu’il a été composé.', full:'Tout le visage, préparé, sculpté et fixé.' };
 const choixNiveau = () => `<div class="niveaux" role="group" aria-label="Version du look">${Object.entries(NIVEAUX).map(([k, n]) => `<button data-niveau="${k}" aria-pressed="${etat.niveau === k}">${n}</button>`).join('')}</div><p class="sous">${TEXTE_NIVEAU[etat.niveau]}</p>`;
@@ -398,9 +402,19 @@ function vuesFards() {
   const actif = FARDS.findIndex(l => Object.keys(ZONES).every(z => l.z[z] === etat.zones[z]));
   return `<h2>Trio Yeux 3 Wishes</h2><p class="sous">Les trois fards du coffret, à combiner. ${euro(TRIO.prix)}</p>
     <div class="looks">${FARDS.map((l, i) => `<button data-look="${i}" aria-pressed="${i === actif}"><span class="mini">${['lid', 'creux', 'coin'].map(z => `<i style="background:${TRIO.teintes[l.z[z]].hex}"></i>`).join('')}</span>${l.nom}</button>`).join('')}</div>
-    ${Object.entries(ZONES).map(([z, n]) => `<h3>${n}</h3><div class="nuancier">${TRIO.teintes.map((t, i) => pastille(t, etat.zones[z] === i, `data-zone="${z}" data-t="${i}"`)).join('')}<button class="rien" data-zone="${z}" data-t="" aria-pressed="${etat.zones[z] === null}" aria-label="Aucun fard">–</button></div><p class="teinte">${etat.zones[z] === null ? 'Aucun fard' : esc(TRIO.teintes[etat.zones[z]].nom)}</p>`).join('')}
+    ${Object.entries(ZONES).map(([z, n]) => `<h3>${n}</h3><div class="nuancier">${TRIO.teintes.map((t, i) => pastille(t, etat.zones[z] === i, `data-zone="${z}" data-t="${i}"`)).join('')}<button class="rien" data-zone="${z}" data-t="" aria-pressed="${etat.zones[z] === null}" aria-label="Aucun fard">–</button></div><p class="teinte">${etat.zones[z] === null ? 'Aucun fard' : esc(FARDS_PORTABLES[etat.zones[z]].nom)}</p>`).join('')}
     <label class="reglage">Intensité des fards<input type="range" id="int" min=".2" max="1" step=".05" value="${etat.intensite}"></label>
     <div class="fiche"><div class="btns">${embarque ? '<button class="plein" data-panier>Ajouter au panier</button>' : ''}<button data-fiche="${TRIO.id}">Voir la fiche</button></div></div><h2>Liners et crayons</h2>${vuesNuanciers('liner')}`;
+}
+/* ---------- Coffret ou palette de la boutique ---------- */
+const NOMS_POSES = { fards:'Paupières', liner:'Ras des cils', levres:'Lèvres', blush:'Joues', enlumineur:'Haut des pommettes', bronzer:'Sous les pommettes' };
+const porteCoffret = () => !!COFFRET && (Object.values(etat.zones).some(z => z !== null && z >= TRIO.teintes.length) || POSES.some(k => etat[k] && etat[k].id.startsWith('coffret-')));   // ces teintes ne sont pas au catalogue : le look ne s'enregistre pas
+function porterCoffret(i, t) { const p = COFFRET.produits[i]; p.poses.forEach(z => { if (z === 'fards') { etat.zones.lid = p.debut + t; etat.force = { lid:.9, creux:.7, coin:.8 }; } else etat[z] = { id:p.id, t }; }); }
+function vueCoffret() {
+  return `<h2>${esc(COFFRET.nom)}</h2><p class="sous">${COFFRET.palette ? 'Touchez un fard pour le porter.' : 'Touchez une teinte du coffret pour la porter. Vous pouvez combiner plusieurs produits.'}</p>
+    ${COFFRET.produits.map(p => `<div class="ligne"><div class="tete"><b>${esc(p.nom)}</b></div>${p.poses.map(z => z === 'fards' ? Object.entries(ZONES).filter(([k]) => p.teintes.length > 1 || k === 'lid').map(([k, n]) => { const on = etat.zones[k], ici = on !== null && on >= p.debut && on < p.debut + p.teintes.length; return `<h3>${n}</h3><div class="nuancier">${p.teintes.map((t, i) => pastille(t, on === p.debut + i, `data-zone="${k}" data-t="${p.debut + i}"`)).join('')}<button class="rien" data-zone="${k}" data-t="" aria-pressed="${on === null}" aria-label="Aucun fard : ${n.toLowerCase()}">–</button></div><p class="teinte">${ici ? esc(FARDS_PORTABLES[on].nom) : ''}</p>`; }).join('')
+      : `${p.poses.length > 1 ? `<h3>${NOMS_POSES[z]}</h3>` : ''}<div class="nuancier">${p.teintes.map((t, i) => pastille(t, !!etat[z] && etat[z].id === p.id && etat[z].t === i, `data-pose="${z}" data-id="${p.id}" data-t="${i}"`)).join('')}</div><p class="teinte">${etat[z] && etat[z].id === p.id ? esc(teinte(etat[z]).nom) : ''}</p>`).join('')}</div>`).join('')}
+    ${embarque ? `<div class="fiche"><div class="btns"><button class="plein" data-paniercoffret>Ajouter ${COFFRET.palette ? 'la palette' : 'le coffret'} au panier</button></div></div>` : ''}`;
 }
 function vuesNuanciers(zone) {
   return CAT.filter(p => p.zone === zone).map(p => { const cle = ['contour', 'blush', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : zone, s = etat[cle];
@@ -420,9 +434,9 @@ function vueFiche(p) {
 }
 function afficher(haut) {
   $('onglets').innerHTML = Object.entries(ONGLETS).map(([k, n]) => `<button role="tab" data-onglet="${k}" aria-selected="${k === etat.onglet}">${n}</button>`).join('');
-  const y = $('contenu').scrollTop; $('contenu').innerHTML = { looks:vueLooks, yeux:vuesFards, levres:() => vuesNuanciers('levres'), teint:() => `<h2>Blush, bronzer, enlumineur</h2><p class="sous">Le blush se pose sur le rond des joues, le bronzer en dessous, l’enlumineur au-dessus.</p><label class="reglage">Intensité du teint<input type="range" id="intT" min=".2" max="1.4" step=".05" value="${etat.intTeint}"></label>${vuesNuanciers('teint')}<p class="sous">Fond de teint et anti-cernes ne s’essaient pas ici : la caméra ne lit pas assez bien votre carnation.</p>`, gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
+  const y = $('contenu').scrollTop; $('contenu').innerHTML = { coffret:vueCoffret, looks:vueLooks, yeux:vuesFards, levres:() => vuesNuanciers('levres'), teint:() => `<h2>Blush, bronzer, enlumineur</h2><p class="sous">Le blush se pose sur le rond des joues, le bronzer en dessous, l’enlumineur au-dessus.</p><label class="reglage">Intensité du teint<input type="range" id="intT" min=".2" max="1.4" step=".05" value="${etat.intTeint}"></label>${vuesNuanciers('teint')}<p class="sous">Fond de teint et anti-cernes ne s’essaient pas ici : la caméra ne lit pas assez bien votre carnation.</p>`, gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
   const n = (Object.values(etat.zones).some(z => z !== null) ? 1 : 0) + POSES.filter(k => etat[k]).length, la = lookActif();
-  $('look').innerHTML = `<span>${la ? esc(la.nom) : n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n && !la ? '<button data-garder>Enregistrer</button>' : ''}${n ? '<button data-vider>Tout retirer</button>' : ''}`;
+  $('look').innerHTML = `<span>${la ? esc(la.nom) : n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n && !la && !porteCoffret() ? '<button data-garder>Enregistrer</button>' : ''}${n ? '<button data-vider>Tout retirer</button>' : ''}`;
   rafraichir();
 }
 document.addEventListener('click', e => {
@@ -443,6 +457,7 @@ document.addEventListener('click', e => {
   else if ('retour' in d) { etat.fiche = null; haut = true; }
   else if (d.essai) { etat.onglet = ZONE_ONGLET[d.essai]; haut = true; }
   else if ('vider' in d) { etat.prepa = []; etat.sans = []; etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; }
+  else if ('paniercoffret' in d) { versJeu('paniercoffret'); b.textContent = 'Ajouté au panier'; b.disabled = true; return; }
   else if ('panier' in d) { versJeu('panier'); b.textContent = 'Ajouté au panier'; return; }
   else return;
   afficher(haut);
@@ -467,5 +482,6 @@ poserLook(enVersion(MODELES.find(l => etat.occasion ? l.occasions.includes(etat.
 // produit pris en main dans la boutique : le miroir s'ouvre sur cette seule teinte
 { const p = CAT.find(p => p.id === params.get('produit')), t = +params.get('t');
   if (p && p.zone && p.zone !== 'fards' && p.teintes[t]) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.prepa = []; etat.epaisseur = 1; etat[['contour', 'blush', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : p.zone] = { id:p.id, t }; etat.onglet = ZONE_ONGLET[p.zone]; } }
-majFiltre(false); afficher(true); versJeu('pret'); if (params.has('produit')) { const b = document.querySelector('[data-pose][aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
+if (COFFRET) { etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; etat.prepa = []; etat.sans = []; etat.epaisseur = 1; etat.onglet = 'coffret'; porterCoffret(...COFFRET.choix); }
+majFiltre(false); afficher(true); versJeu('pret'); if (params.has('produit') || COFFRET) { const b = document.querySelector('[data-pose][aria-pressed=true], [data-zone=lid]:not(.rien)[aria-pressed=true]'); if (b) b.scrollIntoView({ block:'center' }); }
 if (/^(localhost|127\.)/.test(location.hostname)) window.__essai = { etat, afficher, photo, dessiner, poserLook, MODELES };   // tests automatiques
