@@ -38,6 +38,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Barre du bas : lieu, panneaux, bouton d'action ; couleurs de toute l'interface | `public/ville/js/barre.js` et `public/ville/css/barre.css`, voir plus bas |
 | Du panier aux vrais sites des marques | `public/ville/js/achats.js`, voir plus bas |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
+| Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
@@ -142,6 +143,7 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 2. Pour une envie ou un conseil, le jeu interroge `/api/ville-vendeur`. Le modèle reçoit au plus neuf fiches et répond par des numéros de fiches et deux phrases.
 3. `controler()` jette la réponse si elle cite un chiffre, un ingrédient, un effet ou un produit absent des fiches retenues. Le jeu affiche alors sa réponse du catalogue, comme en cas de panne, de lenteur ou de quota atteint.
 
+- **Repère** : pendant la conversation et le trajet, `REPERE.viser(objet)` encadre le produit exact, avec son nom, son rayon et son prix. Hors de la vue, une pastille dit de quel côté se tourner. Le quiz et les quêtes s'en servent aussi. Le rayon vient de `userData.rayon`, posé par `enRayon()` dans `makeShop` : un nouveau présentoir doit passer par là.
 - **Santé** : aucun conseil. Chez Physiomins, le modèle ne voit jamais un complément alimentaire et ne rédige rien ; un complément n'apparaît que si le visiteur le nomme ou demande ce rayon. Ne pas assouplir `MEDICAL` et `BESOIN_SANTE` sans relire les tests.
 - **Coût** : l'offre gratuite de Workers AI donne 10 000 neurones par jour, pour tout le compte Cloudflare. Chaque appel est réservé dans la table D1 `ville_ia` avant de partir, et tout s'arrête à `VILLE_IA_PLAFOND` (`wrangler.jsonc`, 8 000 en production, 1 000 en préproduction). Mettre 0 coupe l'IA sans couper les vendeurs.
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.

@@ -295,6 +295,16 @@ export function AboutContent() {
           développe des projets internes et open-source, comme le hub d&apos;engagement{" "}
           <strong className="text-zinc-900 dark:text-zinc-100">Navi</strong> (WordPress &amp; PrestaShop).
         </p>
+        {/* Comble la hauteur laissée par la carte « En bref ». Sur mobile, le portrait suffit. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- même raison que le portrait */}
+        <img
+          src="/images/about/equilibre.webp"
+          alt="Lucas en équilibre sur une slackline, bras ouverts, face aux montagnes"
+          width={1400}
+          height={700}
+          loading="lazy"
+          className="hidden aspect-[12/5] w-full rounded-2xl object-cover object-[50%_15%] lg:mt-8 lg:block"
+        />
       </div>
 
       <aside aria-label="En bref" className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
