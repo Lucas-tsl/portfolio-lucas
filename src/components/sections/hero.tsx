@@ -11,13 +11,13 @@ export function HeroSection() {
     <section id="top" aria-label="Présentation" className="relative lg:overflow-hidden lg:bg-zinc-950">
       {/* Photo cadrée pour que la sangle verte sorte par le bas, au départ de la ligne des chiffres (voir LigneAccueil) */}
       <picture>
-        <source media="(max-width: 639px)" type="image/avif" srcSet="/images/accueil/equilibre-mobile.avif" />
-        <source media="(max-width: 639px)" type="image/webp" srcSet="/images/accueil/equilibre-mobile.webp" />
-        <source type="image/avif" srcSet="/images/accueil/equilibre-1200.avif 1200w, /images/accueil/equilibre-1920.avif 1920w" sizes="100vw" />
+        <source media="(max-width: 639px)" type="image/avif" srcSet="/images/accueil/equilibre-mobile-780.avif 780w, /images/accueil/equilibre-mobile-1290.avif 1290w" sizes="100vw" />
+        <source media="(max-width: 639px)" type="image/webp" srcSet="/images/accueil/equilibre-mobile-780.webp 780w, /images/accueil/equilibre-mobile-1290.webp 1290w" sizes="100vw" />
+        <source type="image/avif" srcSet="/images/accueil/equilibre-1200.avif 1200w, /images/accueil/equilibre-1920.avif 1920w, /images/accueil/equilibre-2880.avif 2880w, /images/accueil/equilibre-3840.avif 3840w" sizes="(min-width: 1921px) 1920px, 100vw" />
         <img
           src="/images/accueil/equilibre-1920.webp"
-          srcSet="/images/accueil/equilibre-1200.webp 1200w, /images/accueil/equilibre-1920.webp 1920w"
-          sizes="100vw"
+          srcSet="/images/accueil/equilibre-1200.webp 1200w, /images/accueil/equilibre-1920.webp 1920w, /images/accueil/equilibre-2880.webp 2880w"
+          sizes="(min-width: 1921px) 1920px, 100vw"
           alt="Lucas en équilibre sur une slackline verte, dans une vallée de montagne"
           width={1920}
           height={1066}

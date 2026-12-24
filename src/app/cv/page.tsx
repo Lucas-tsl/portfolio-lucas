@@ -98,10 +98,6 @@ export default function CvPage() {
           aria-label="CV de Lucas Troteseil"
           className={`${styles.sheet} shadow-xl ring-1 ring-zinc-200 print:shadow-none print:ring-0`}
         >
-          {/* La sangle verte porte le sceau ; plein bord, sous l'en-tête */}
-          <svg viewBox="0 0 210 6" className={styles.line} aria-hidden="true">
-            <path fill="none" stroke="#10b981" strokeWidth="1.2" strokeLinejoin="round" d="M-2 1.6 L14 4 L44 4 L212 3.4" />
-          </svg>
           <header className={styles.row}>
             <svg viewBox="0 0 130 130" className={styles.seal} aria-hidden="true">
               <path fill="#047857" d="M9 3 Q34 0.5 66 1 Q98 0 121 3.5 Q127.5 4 128 11 Q130.5 38 129.5 66 Q130 98 127 120 Q126.5 127 119 127.5 Q92 130 63 129 Q33 130.5 10 127.5 Q3.5 127 3 120 Q0 95 1 64 Q0 32 2.5 10 Q3 3.5 9 3 Z" />
@@ -122,6 +118,7 @@ export default function CvPage() {
               </p>
             </div>
           </header>
+          <div className={styles.line} aria-hidden="true" />
           <Row title="Expérience">
             <Entries items={cvExperience} />
           </Row>
