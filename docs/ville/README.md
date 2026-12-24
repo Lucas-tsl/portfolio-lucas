@@ -35,6 +35,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
+| Multijoueur : assemblage, puis connexion, visiteurs, gestes, personnage, feu d'artifice | `public/ville/js/multijoueur.js`, `connexion.js`, `visiteurs.js`, `gestes.js`, `apparence.js`, `feux.js`, `css/salon.css`, voir plus bas |
+| Salon multijoueur (serveur) | `src/salon/`, branché par `worker.ts`, voir plus bas |
 | Lien direct vers une boutique (`/ville?boutique=jozz`) | `public/ville/js/arrivee.js` |
 | Pages HTML des boutiques et produits (référencement) | `src/app/projects/ville-groupe-novi/boutiques/`, données dans `src/lib/ville-produits.ts`, textes dans `src/data/marques-novi.ts` |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
@@ -132,6 +134,21 @@ python volume_ecrire.py $BOUTIQUE
 - Dans une boutique éclairée par Blender, le shader ne calcule ni soleil, ni ombres, ni lampes. Les huit lampes des boutiques ne servent que si les fichiers de lumière manquent.
 - En quittant la page, le contexte graphique est libéré. S'il est perdu en cours de jeu, la page se recharge une fois.
 
+## Multijoueur
+
+Le navigateur ouvre un WebSocket sur `/ville/salon`. `worker.ts` le confie à `src/salon/entree.ts`, qui choisit un salon : un Durable Object `Salon` par salon, 24 visiteurs chacun. Les salons publics `place-1` à `place-4` se remplissent l'un après l'autre. `/ville?salon=code` ouvre un salon privé.
+
+- **Règles** : `regles.ts` valide et modère tout ce qui arrive. C'est là qu'on ajoute un gros mot, un nom réservé ou un geste (avec `GESTES` dans `js/gestes.js`). Les bornes de `TRAITS` sont les mêmes dans `js/apparence.js`.
+- **Vie privée** : rien n'est enregistré. Un message n'est envoyé qu'aux visiteurs à moins de 22 m. L'adresse IP n'est gardée que sous forme d'empreinte salée, 15 minutes au plus après une exclusion.
+- **Abus** : débit limité, trois fautes mettent en sourdine une minute, trois signalements d'adresses différentes excluent un quart d'heure, quatre connexions par adresse et par salon.
+- **Panne ou quota atteint** : le jeu essaie l'ancien serveur Render, puis reste jouable seul. Un salon privé ne bascule pas sur Render.
+- **Tout couper** : variable `VILLE_SALON` à `ferme` dans Cloudflare.
+- **Voix** : directe entre navigateurs voisins, après accord. Pour passer les réseaux fermés (4G, entreprise), renseigner les secrets `TURN_KEY_ID` et `TURN_KEY_API_TOKEN` (Cloudflare Realtime) : `npx wrangler secret put TURN_KEY_ID`.
+- **Coût** : offre gratuite. 20 messages reçus comptent pour une requête, les messages envoyés sont gratuits, et l'objet dort quand personne ne bouge. Un salon actif en continu utilise environ 83 % de la durée gratuite du jour ; au-delà, le multijoueur s'arrête jusqu'à minuit UTC, sans facture.
+- **Déploiement** : la migration `salon-v1` de `wrangler.jsonc` ne doit plus être modifiée une fois en ligne. Pour changer la classe, ajouter une migration.
+
+Dans `index.html`, il reste le chat et la voix ; les appels au module passent tous par `MULTI`. Un personnage de visiteur se fabrique un par un (`habiller`) pour ne pas faire sauter l'image.
+
 ## Labo de rendu
 
 `/ville/labo` compare la même boutique, extraite du jeu : **A** le rendu actuel, **B** Three.js avec une lumière calculée dans Blender Cycles, **C** Babylon.js 9 avec la même lumière. Rien n'est relié au jeu ni référencé. Les fichiers de `public/ville/labo/donnees/`, `captures/` et `mesures.json` sont produits par des scripts : ne pas les modifier à la main.
@@ -156,7 +173,9 @@ node mesurer.mjs                                    # mesures et captures
 ## Vérifier
 
 ```
-npx vitest run src/lib
+npx vitest run src/lib src/salon
+npm run cf:build && npx wrangler dev --port 8787      # le site et le salon, comme en ligne
+node tools/ville/salon.mjs                            # vérifie le salon avec de vraies connexions
 python3 tools/ville/voir.py boutiques
 python3 tools/ville/voir.py deballer 428,16294
 python3 tools/ville/voir.py loupe jozz fond

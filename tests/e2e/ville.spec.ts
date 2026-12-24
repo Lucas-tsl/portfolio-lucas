@@ -38,6 +38,36 @@ test.describe("La ville du Groupe Novi", () => {
     expect(errors).toEqual([]);
   });
 
+  test("les autres visiteurs apparaissent, saluent et montrent leur produit", async ({ page }) => {
+    const errors: string[] = [], recus: Record<string, unknown>[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    let envoyer: (m: unknown) => void = () => {};
+    // Faux salon : le vrai est vérifié par tools/ville/salon.mjs dans le moteur Cloudflare
+    await page.routeWebSocket(/\/ville\/salon/, (ws) => {
+      envoyer = (m) => ws.send(JSON.stringify(m));
+      ws.onMessage((brut) => {
+        if (brut === "ping") return;
+        const m = JSON.parse(String(brut)); recus.push(m);
+        if (m.t === "hello") envoyer({ t: "welcome", v: 2, id: "1", name: m.name, players: [{ id: "2", name: "Zoé", x: 0, z: 5, gy: 0, yaw: 3, seat: 0, a: [1, 2, 3, 4, 1, 2, 0], r: "senteurs/r657", voice: false, abs: false }] });
+      });
+    });
+    await enterCity(page);
+    type Visiteur = { x: number; av: unknown; tenu: unknown; geste: string | null };
+    const zoe = () => page.evaluate(() => { const p = (window as unknown as { __game: { net: { players: Map<string, Visiteur> } } }).__game.net.players.get("2"); return p ? { x: p.x, pret: !!p.av && !!p.tenu, geste: p.geste } : null; });
+    await expect.poll(async () => (await zoe())?.pret, { timeout: 30_000 }).toBe(true);
+    await expect(page.locator("#onlineCount")).toHaveText("2 en ligne");
+    envoyer({ t: "geste", id: "2", g: "danse" });
+    await expect.poll(async () => (await zoe())?.geste, { timeout: 15_000 }).toBe("danse");
+    envoyer({ t: "lot", s: 1000, p: [["2", 3, 5, 0, 0, 0]] });
+    await expect.poll(async () => (await zoe())?.x, { timeout: 15_000 }).toBeCloseTo(3);
+    await page.keyboard.press("g");
+    await page.keyboard.press("2");
+    await expect.poll(() => recus.some((m) => m.t === "geste" && m.g === "bravo"), { timeout: 15_000 }).toBe(true);
+    envoyer({ t: "leave", id: "2" });
+    await expect.poll(zoe, { timeout: 15_000 }).toBeNull();
+    expect(errors).toEqual([]);
+  });
+
   const etatLumiere = (page: Page) => () => page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.etat);
 
   test("la lumière Blender des quatre boutiques se charge", async ({ page }) => {

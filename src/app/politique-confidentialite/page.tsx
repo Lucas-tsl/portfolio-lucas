@@ -145,10 +145,20 @@ export default function PolitiqueConfidentialitePage() {
           </p>
           <p className="mt-3">
             Vos réglages et vos statistiques personnelles restent dans votre navigateur (stockage local) et ne sont
-            jamais envoyés ; votre pseudo y est aussi mémorisé pour la prochaine visite. Pour jouer à plusieurs, votre pseudo, votre position et vos messages passent en direct
-            par un serveur hébergé chez Render, qui ne les enregistre pas. Si vous activez le micro, la voix est échangée
-            directement entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de
-            l&apos;autre visiteur, sauf si la connexion passe par le relais de Cloudflare.
+            jamais envoyés ; votre pseudo et l&apos;apparence de votre personnage y sont aussi mémorisés pour la prochaine visite.
+          </p>
+          <p className="mt-3">
+            Pour jouer à plusieurs, votre pseudo, votre personnage, votre position, le produit que vous tenez, vos gestes
+            et vos messages passent en direct par un salon hébergé par Cloudflare, comme le site. Ils ne sont pas
+            enregistrés et disparaissent à votre départ. Vos messages ne sont transmis qu&apos;aux visiteurs à moins de
+            22 mètres dans la ville. Contre les abus, le salon garde pendant votre visite une empreinte illisible de votre
+            adresse IP ; si plusieurs visiteurs vous signalent, elle est conservée 15 minutes, puis effacée. Si ce salon est
+            en panne, le jeu utilise un serveur de secours hébergé chez Render, qui n&apos;enregistre rien non plus.
+          </p>
+          <p className="mt-3">
+            Si vous activez le micro, ou si vous acceptez d&apos;écouter les voix proches, la voix est échangée directement
+            entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de l&apos;autre
+            visiteur, sauf si la connexion passe par le relais de Cloudflare.
           </p>
           <p className="mt-3">
             Le miroir d&apos;essayage Jozz Beauty (page /essayage) n&apos;utilise la caméra que si vous l&apos;activez. Les

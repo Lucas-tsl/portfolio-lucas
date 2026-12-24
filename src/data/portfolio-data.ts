@@ -118,7 +118,6 @@ export const portfolioData = {
       githubUrl: "https://github.com/Lucas-tsl/novi-map",
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
-      wakeUrl: "https://ville-novi.onrender.com/ping",
       // Pour corriger le compteur : changer hours et asOf, et passer estimated à false si les heures sont comptées.
       // Estimation : commits de ce dépôt et de novi-map, séances coupées après 2 h sans commit, plus 1 h avant le premier commit de chacune.
       workTime: { hours: 25, estimated: true, asOf: "2026-12-23" },
@@ -149,7 +148,7 @@ export const portfolioData = {
       challenge:
         "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans reprendre de modèles 3D tout faits ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
       result:
-        "En ligne sur ce portfolio depuis décembre 2026 : vingt-quatre versions en un mois, une page HTML d'environ 6 000 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
+        "En ligne sur ce portfolio depuis décembre 2026 : vingt-quatre versions en un mois, une page HTML d'environ 6 000 lignes et ses modules, plus un salon temps réel (Cloudflare Durable Objects) pour le multijoueur, la modération et la voix.",
       timeline: [
         { date: "Version 1.0", label: "La ville", description: "La place, la fontaine, les quatre boutiques et leurs vrais produits en 3D, décor de Noël, musique et bruitages synthétisés." },
         { date: "Version 1.1", label: "Une ville vivante, à plusieurs", description: "Vendeurs qui parlent, terrasses, enfants et animaux, panneaux ; premier multijoueur avec chat et voix de proximité." },
