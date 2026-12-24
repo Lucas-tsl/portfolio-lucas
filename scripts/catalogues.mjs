@@ -2,6 +2,7 @@
 //   node scripts/catalogues.mjs                       les quatre marques
 //   node scripts/catalogues.mjs jozz pureden          seulement certaines (senteurs, physiomins, jozz, pureden)
 //   node scripts/catalogues.mjs --sans-photos         prix, descriptions et nouveautés, sans télécharger d'image
+//   node scripts/catalogues.mjs --photos              seulement les photos qui manquent encore au jeu, sans toucher aux prix
 //   node scripts/catalogues.mjs --achats              seulement achats.json, sans toucher aux prix ni aux rayons
 // Écrit :
 //   public/ville/catalogue/sites.json        prix du jour, descriptions, formats, stock ; lu par le jeu
@@ -105,6 +106,31 @@ async function prestashop({ base, liste }) {
   return [...vus.values()];
 }
 
+/* ---------- Photos du jeu ---------- */
+/** Range une photo légère dans le jeu et renvoie son adresse. */
+async function rangerPhoto(sharp, jeu, m, id, i, corps) {
+  const f = `photos/${m}/${id}-${i + 1}.webp`; await mkdir(path.join(jeu, "photos", m), { recursive: true });
+  await sharp(corps).resize(700, 700, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).webp({ quality: 80 }).toFile(path.join(jeu, f)); return `/ville/catalogue/${f}`;
+}
+/** Copie dans le jeu les photos encore lues sur les sites des marques (`photosSite` sans `photos`). S'arrête à trois refus du pare-feu. */
+export async function completerPhotos(marques, { jeu = dossierJeu } = {}) {
+  const sharp = (await import("sharp")).default, fichier = path.join(jeu, "sites.json"), sites = JSON.parse(await readFile(fichier, "utf8")); let echec = false;
+  for (const m of marques) {
+    let n = 0, refus = 0; process.stdout.write(`\n${SITES[m].nom}\n`);
+    for (const [id, p] of Object.entries(sites[m])) {
+      if (p.photos || !p.photosSite || refus >= 3) continue; const L = [];
+      for (const [i, u] of p.photosSite.entries()) {
+        try { L.push(await rangerPhoto(sharp, jeu, m, id, i, (await lire(u)).corps)); n++; refus = 0; }
+        catch (e) { echec = true; console.log(`  ✗ ${p.nom} : ${e.message}`); if (/répond 403/.test(e.message) && ++refus >= 3) break; }
+        await pause(400);
+      }
+      if (L.length === p.photosSite.length) p.photos = L;   // série incomplète : on garde celle du site, à reprendre plus tard
+    }
+    await writeFile(fichier, JSON.stringify(sites, null, 1) + "\n"); console.log(`  ✓ ${n} photos copiées dans le jeu`);
+  }
+  return { echec };
+}
+
 /* ---------- Programme ---------- */
 const nomDossier = (n) => n.replace(/[^\p{L}\p{N} +-]/gu, "").replace(/ +/g, " ").trim();
 // une ligne par produit : les différences restent lisibles dans Git
@@ -127,7 +153,7 @@ export async function recuperer(marques, { photos = true, achatsSeuls = false, s
       if (photos && refus < 3) for (const [i, u] of p.images.slice(0, 3).entries()) {
         try {
           const { corps } = await lire(u), ext = path.extname(new URL(u).pathname) || ".jpg", d = path.join(dest, nomDossier(p.nom)); await mkdir(d, { recursive: true }); await writeFile(path.join(d, `${i + 1}${ext}`), corps); nPhotos++; refus = 0;
-          if (dansJeu) { const f = `photos/${m}/${p.id}-${i + 1}.webp`; await mkdir(path.join(jeu, "photos", m), { recursive: true }); await sharp(corps).resize(700, 700, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).webp({ quality: 80 }).toFile(path.join(jeu, f)); locales.push(`/ville/catalogue/${f}`); }
+          if (dansJeu) locales.push(await rangerPhoto(sharp, jeu, m, p.id, i, corps));
         } catch (e) { raisons.set(e.message, (raisons.get(e.message) ?? 0) + 1); if (/répond 403/.test(e.message) && ++refus >= 3) break; }
         await pause(site.type === "woocommerce" ? 700 : 60);   // une image à la fois, sans presser le site
       }
@@ -149,6 +175,6 @@ export async function recuperer(marques, { photos = true, achatsSeuls = false, s
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), voulues = args.filter((a) => !a.startsWith("--")), inconnue = voulues.find((v) => !SITES[v]);
   if (inconnue) { console.error(`Marque inconnue : ${inconnue}. Choix : ${Object.keys(SITES).join(", ")}.`); process.exit(1); }
-  const { echec } = await recuperer(voulues.length ? voulues : Object.keys(SITES), { photos: !args.includes("--sans-photos") && !args.includes("--achats"), achatsSeuls: args.includes("--achats") });
+  const { echec } = args.includes("--photos") ? await completerPhotos(voulues.length ? voulues : Object.keys(SITES)) : await recuperer(voulues.length ? voulues : Object.keys(SITES), { photos: !args.includes("--sans-photos") && !args.includes("--achats"), achatsSeuls: args.includes("--achats") });
   console.log("\nTerminé. Relancez « npm run dev » ou rechargez la ville pour voir les changements."); if (echec) process.exitCode = 1;
 }

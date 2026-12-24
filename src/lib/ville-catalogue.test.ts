@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdtemp, mkdir, readFile, copyFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -49,6 +49,12 @@ describe("produits fidèles aux photos", () => {
       expect(y + h, cle).toBeLessThanOrEqual(planche.height!);
       expect(image.height! / image.width!, cle).toBeCloseTo(f.ratio, 2);
     }
+  });
+  it("les photos copiées des quatre sites sont bien dans le jeu", () => {
+    const sites: Record<string, Record<string, { photos?: string[] }>> = JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue/sites.json"), "utf8"));
+    for (const [marque, produits] of Object.entries(sites))
+      for (const [id, p] of Object.entries(produits))
+        for (const u of p.photos ?? []) expect(existsSync(path.join(process.cwd(), "public", u)), `${marque} ${id} ${u}`).toBe(true);
   });
   it("chaque produit de la gamme permanente Jozz a ses photos officielles", () => {
     const essayage = path.join(process.cwd(), "public/essayage"), json = (f: string) => JSON.parse(readFileSync(path.join(essayage, f), "utf8"));
