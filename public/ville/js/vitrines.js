@@ -22,7 +22,8 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
   const domaine = (l) => new URL(l.d.site).hostname.replace('www.', '');
 
   /* ---------- Messages ---------- */
-  const messages = (l) => [...l.direct.map(texte => ({ texte, direct:true })), ...l.d.messages.map(texte => ({ texte }))];
+  const insecables = (texte) => texte.replace(/ (?=[!?:;»%€]|\p{Extended_Pictographic})/gu, '\u00a0');   // pas de « ! » seul à la ligne
+  const messages = (l) => [...l.direct.map(texte => ({ texte:insecables(texte), direct:true })), ...l.d.messages.map(texte => ({ texte:insecables(texte) }))];
   function dessinerAffiche(l) {
     const { c:{ width:w, height:h }, x, t } = l.affiche, L = messages(l), m = L[l.tour % L.length], b = l.brand;
     x.fillStyle = b.accent; x.fillRect(0, 0, w, h); x.fillStyle = b.primary; x.fillRect(0, 0, w, h * .25);
@@ -100,7 +101,9 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
     try {
       const r = await fetch(`ecrans/${l.brand.id}.mp4`); if (!r.ok) throw new Error(`film : ${r.status}`);
       f.src = URL.createObjectURL(await r.blob());
-      f.addEventListener('playing', () => { l.texture = new THREE.VideoTexture(f); l.texture.colorSpace = THREE.SRGBColorSpace; l.mEcran.map = l.texture; }, { once:true });
+      const t = new THREE.VideoTexture(f); t.colorSpace = THREE.SRGBColorSpace;
+      const montrer = () => { l.mEcran.map = t; };      // seulement quand une image du film est arrivée : avant, l'écran serait noir
+      if (f.requestVideoFrameCallback) f.requestVideoFrameCallback(montrer); else f.addEventListener('timeupdate', montrer, { once:true });
       if (actif === l) await f.play();
     } catch (e) { if (e.name !== 'AbortError') console.warn(`Vitrine ${l.brand.id}, image fixe conservée :`, e.message); }
   }

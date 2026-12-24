@@ -236,7 +236,7 @@ test.describe("La ville du Groupe Novi", () => {
       jeu.interact(jeu.interactables.find((o) => o.userData.kind === "vitrine" && o.userData.brand.id === "jozz")!);
     });
     await expect(page.locator("#quizWhy")).toContainText("En ce moment sur jozzbeauty.com");
-    await expect(page.locator("#quizWhy")).toContainText("Une surprise dès 30 € d’achat");
+    await expect(page.locator("#quizWhy")).toContainText(/Une surprise dès 30\s€ d’achat/);
   });
 
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {

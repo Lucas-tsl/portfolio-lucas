@@ -65,6 +65,8 @@ if (lbReste) {
 #if defined( RE_IndirectDiffuse ) && defined( RE_IndirectSpecular )
 if (lbD > 0.) {
   vec3 lbL = lbDoux(lbLumiere(lbK, lbP, lbN));
+  if (lbP.z > 5.335 && abs(lbP.x) > 2.45 && abs(lbP.x) < 6.05 && lbP.y > .92 && lbP.y < 2.6)   // vitrines : les spots de la boutique n'y arrivent pas, sans cela les produits sont noirs la nuit
+    lbL += vec3(1.1, 1., .84) * max(0., .32 * (.55 + .45 * dot(lbN, vec3(0., .6, .8))) - dot(lbL, vec3(.3, .6, .1)));
   reflectedLight.directDiffuse *= 1. - lbD; reflectedLight.directSpecular *= 1. - lbD; irradiance *= 1. - lbD;
   iblIrradiance = mix(iblIrradiance, lbL * PI, lbD);
   #if defined( ENVMAP_TYPE_CUBE_UV )
