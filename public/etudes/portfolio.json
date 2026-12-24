@@ -1,0 +1,62 @@
+[
+  {
+    "brand": "Jozz Beauty",
+    "title": "Refonte du site : fiche produit, header, accueil, commande, compte et footer",
+    "summary": "Trois directions par élément clé du site Jozz Beauty (fiche produit, header, accueil, tunnel de commande, mini panier, compte client, footer), dans la charte de la marque, desktop et mobile.",
+    "date": "2026-12-24",
+    "tags": [
+      "e-commerce",
+      "WooCommerce",
+      "UX",
+      "UI",
+      "maquettes"
+    ],
+    "path": "jozz-beauty/2026-12-refonte-site/planche/index.html",
+    "cover": "jozz-beauty/2026-12-refonte-site/planche/img/fiche-produit-0-desktop.jpg"
+  },
+  {
+    "brand": "Les Senteurs Gourmandes",
+    "title": "Refonte du site : fiche produit, header, accueil, commande, compte et footer",
+    "summary": "Trois directions par élément clé du site Les Senteurs Gourmandes (fiche produit, header, accueil, tunnel de commande, mini panier, compte client, footer), dans la charte de la marque, desktop et mobile.",
+    "date": "2026-12-24",
+    "tags": [
+      "e-commerce",
+      "WooCommerce",
+      "UX",
+      "UI",
+      "maquettes"
+    ],
+    "path": "les-senteurs-gourmandes/2026-12-refonte-site/planche/index.html",
+    "cover": "les-senteurs-gourmandes/2026-12-refonte-site/planche/img/fiche-produit-0-desktop.jpg"
+  },
+  {
+    "brand": "Physiomins",
+    "title": "Refonte du site : fiche produit, header, accueil, commande, compte et footer",
+    "summary": "Trois directions par élément clé du site (fiche produit, modale d'avis, header, accueil, tunnel de commande, mini panier, compte client, footer), dans la charte actuelle, desktop et mobile.",
+    "date": "2026-12-09",
+    "tags": [
+      "e-commerce",
+      "PrestaShop",
+      "UX",
+      "UI",
+      "maquettes"
+    ],
+    "path": "physiomins/2026-12-refonte-site/planche/index.html",
+    "cover": "physiomins/2026-12-refonte-site/planche/img/fiche-a-desktop.jpg"
+  },
+  {
+    "brand": "Pur Eden",
+    "title": "Refonte du site : fiche produit, header, accueil, commande, compte et footer",
+    "summary": "Trois directions par élément clé du site Pur Eden (fiche produit, header, accueil, tunnel de commande, mini panier, compte client, footer), dans la charte de la marque, desktop et mobile.",
+    "date": "2026-12-24",
+    "tags": [
+      "e-commerce",
+      "WooCommerce",
+      "UX",
+      "UI",
+      "maquettes"
+    ],
+    "path": "pur-eden/2026-12-refonte-site/planche/index.html",
+    "cover": "pur-eden/2026-12-refonte-site/planche/img/fiche-produit-0-desktop.jpg"
+  }
+]

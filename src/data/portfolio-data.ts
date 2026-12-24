@@ -195,6 +195,52 @@ export const portfolioData = {
       ],
     },
     {
+      id: "etudes-ux-groupe-novi",
+      title: "Études d'amélioration UX/UI — les sites du Groupe Novi",
+      description:
+        "Des études de refonte pour les quatre sites e-commerce du Groupe Novi : Physiomins, Les Senteurs Gourmandes, Jozz Beauty et Pur Eden. Pour chaque site, un relevé de l'existant puis trois directions par élément clé (fiche produit, header, page d'accueil, tunnel de commande, mini panier, compte client, footer), en desktop et en mobile, dans la charte de chaque marque. Chaque étude est présentée sur une planche avec les captures et des maquettes cliquables, et versionnée dans un dépôt dédié.",
+      summary: "Quatre sites e-commerce, 7 éléments, 3 directions chacun : planches et maquettes cliquables en desktop et mobile.",
+      role: "Audit UX, design UI, maquettes HTML/CSS et outillage",
+      context: "pro",
+      status: "Actif",
+      year: "2026",
+      category: "Design UX/UI",
+      technologies: ["UX/UI", "HTML", "CSS", "JavaScript", "Python", "Playwright", "WooCommerce", "PrestaShop"],
+      githubUrl: "",
+      liveUrl: "/etudes/les-senteurs-gourmandes/2026-12-refonte-site/planche/index.html",
+      liveLabel: "Voir une planche",
+      resources: [
+        { label: "Physiomins · refonte du site", href: "/etudes/physiomins/2026-12-refonte-site/planche/index.html", description: "Fiche produit, modale d'avis, header, accueil, tunnel, mini panier, compte et footer", kind: "page" },
+        { label: "Les Senteurs Gourmandes · refonte du site", href: "/etudes/les-senteurs-gourmandes/2026-12-refonte-site/planche/index.html", description: "7 éléments, 3 directions chacun, desktop et mobile", kind: "page" },
+        { label: "Jozz Beauty · refonte du site", href: "/etudes/jozz-beauty/2026-12-refonte-site/planche/index.html", description: "7 éléments, 3 directions chacun, desktop et mobile", kind: "page" },
+        { label: "Pur Eden · refonte du site", href: "/etudes/pur-eden/2026-12-refonte-site/planche/index.html", description: "7 éléments, 3 directions chacun, desktop et mobile", kind: "page" },
+      ],
+      highlights: [
+        "Relevé de chaque site en ligne : charte, menus, produits, prix, panier, compte et footer, avec la liste des points à corriger",
+        "Trois directions par élément : une évolution de l'existant (recommandée), une version orientée conversion et une version éditoriale",
+        "Chaque marque garde sa charte : couleurs, typographies, ton, offres réelles (livraison offerte, cadeau, produit offert)",
+        "Une idée propre à chaque marque : « Trouver mon envie » pour les parfums, « Mon look » et « Mes teintes » pour le maquillage, « Ma routine » pour les soins",
+        "Maquettes HTML cliquables et captures desktop et mobile générées automatiquement (Playwright)",
+        "Un générateur commun : une nouvelle marque ou une nouvelle version se produit en trois commandes, sans réécrire les maquettes",
+      ],
+      challenge:
+        "Proposer des refontes concrètes pour quatre marques aux univers très différents (compléments alimentaires, parfums, maquillage, soins bio), à présenter aux cheffes de marque, sans perdre l'identité de chacune ni repartir de zéro à chaque fois.",
+      result:
+        "Quatre études de 25 écrans environ chacune, prêtes à présenter en réunion, versionnées dans un dépôt dédié et exportées ici sans les éléments internes.",
+      timeline: [
+        { date: "Décembre 2026", label: "Physiomins", description: "Modale d'avis, FAQ et carrousel retenus, puis toute la fiche, le header, l'accueil, le tunnel, le mini panier, le compte et le footer." },
+        { date: "Décembre 2026", label: "Le dépôt des études", description: "Une étude par marque, une copie par version, un site d'index protégé pour les réunions et un export pour ce portfolio." },
+        { date: "Décembre 2026", label: "Les Senteurs Gourmandes, Jozz Beauty et Pur Eden", description: "Les mêmes sept éléments, produits par un générateur commun à partir du relevé de chaque site." },
+      ],
+      images: [
+        { src: "/images/projects/etudes-ux/les-senteurs-gourmandes.webp", alt: "Maquette de fiche produit Les Senteurs Gourmandes : flacon Vanille Patchouli, formats 30 et 100 ml et bouton d'ajout au panier", width: 960, height: 600, caption: "Les Senteurs Gourmandes · fiche produit, direction A" },
+        { src: "/images/projects/etudes-ux/jozz-beauty.webp", alt: "Maquette de fiche produit Jozz Beauty : Coffret Essentiels Yeux Time To Shine sur fond crème et rouge", width: 960, height: 600, caption: "Jozz Beauty · fiche produit, direction A" },
+        { src: "/images/projects/etudes-ux/pur-eden.webp", alt: "Maquette de fiche produit Pur Eden : Soin Fondant Anti-rides et jauge de l'offre Soin Jeunesse offert", width: 960, height: 600, caption: "Pur Eden · fiche produit, direction A" },
+        { src: "/images/projects/etudes-ux/physiomins.webp", alt: "Maquette de fiche produit Physiomins : Cure Stop Grignotage, galerie et bloc d'achat", width: 960, height: 600, caption: "Physiomins · fiche produit, direction A" },
+      ],
+      related: [{ id: "ville-groupe-novi", label: "La ville du Groupe Novi" }],
+    },
+    {
       id: "woocommerce-stories",
       title: "Plugin WooCommerce Stories",
       description:

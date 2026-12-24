@@ -24,7 +24,7 @@ export const PROJECT_CONTEXT_STYLES: Record<ProjectContext, string> = {
 };
 
 /** Nature du projet (et non sa technologie : les technologies ont leur propre filtre) */
-export type ProjectCategory = "Extension" | "Site web" | "Application" | "Data & IA" | "Outil interne" | "Maison connectée" | "Rénovation";
+export type ProjectCategory = "Extension" | "Site web" | "Application" | "Data & IA" | "Outil interne" | "Design UX/UI" | "Maison connectée" | "Rénovation";
 
 /** Catégories dans l'ordre d'affichage du filtre de /projects */
 export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string; description: string }[] = [
@@ -33,6 +33,7 @@ export const PROJECT_CATEGORIES: { value: ProjectCategory; label: string; descri
   { value: "Application",   label: "Applications",                      description: "Web, mobile et API" },
   { value: "Data & IA",     label: "Data & IA",                         description: "Analyses, bases de données et modèles" },
   { value: "Outil interne", label: "Outils internes & automatisation",  description: "Automates et outils métier" },
+  { value: "Design UX/UI",  label: "Design UX/UI",                      description: "Audits, maquettes et refontes de sites" },
   { value: "Maison connectée", label: "Maison connectée",            description: "Domotique et salon piloté depuis le téléphone" },
   { value: "Rénovation",    label: "Rénovation",                        description: "Projets hors code" },
 ];

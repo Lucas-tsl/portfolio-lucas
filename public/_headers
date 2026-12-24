@@ -32,3 +32,9 @@
   Cache-Control: public, max-age=86400
 /ville/vendor/*
   Cache-Control: public, max-age=604800
+# Études d'amélioration UX/UI : planches et maquettes statiques (pages de présentation, pas les vraies boutiques).
+/etudes/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

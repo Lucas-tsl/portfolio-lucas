@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pur Eden · Footer</title><style>
+:root{--ink:#1F2A26;--txt:#333333;--mut:#6B6B6B;--bg:#FFFFFF;--surf:#F3F4F1;--surf2:#E7EEEA;--acc:#275C4D;--acct:#FFFFFF;--acc2:#AF475A;--line:#E3E5E1;--hl:#AF475A;--r:6px;--fd:ArminGrotesk, 'Work Sans', 'Helvetica Neue', Arial, sans-serif;--fb:'Work Sans', 'Helvetica Neue', Arial, sans-serif;--top:var(--acc)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html{overflow-x:clip}
+body{font-family:var(--fb);color:var(--txt);background:var(--bg);line-height:1.5;font-size:15px;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}ul{list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.d{font-family:var(--fd);color:var(--ink);font-weight:400;line-height:1.12;}
+h1.d{font-size:44px}h2.d{font-size:32px}h3.d{font-size:22px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--hl);font-weight:700;margin-bottom:10px;display:block}
+.muted{color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--acct);border-radius:var(--r);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:15px 24px;white-space:nowrap}
+.btn.alt{background:var(--acc2);color:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.light{background:#fff;color:var(--ink)}.btn.full{width:100%}.btn.sm{padding:10px 14px;font-size:11px}
+.lnk{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.ph{background:var(--surf2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.1em;text-align:center;padding:10px}
+.tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:var(--r);z-index:2}
+.tag.alt{background:var(--acc2)}
+.stars{color:#E0A526;letter-spacing:1px;font-size:13px}
+.pcard{position:relative;display:flex;flex-direction:column;gap:6px}
+.pcard .im{position:relative;aspect-ratio:1/1;background:var(--surf);border-radius:var(--r);overflow:hidden;margin-bottom:8px}
+.pcard .im img,.pcard .im .ph{width:100%;height:100%;object-fit:contain}
+.pcard .im img,.main img,.mini-p img,.it2 .im img,.mi .im img,.xs .im img,.spot .im img,.bundle img,.lo .its img,.rt img,.gal2 div:first-child img,.mega .mini-p img{mix-blend-mode:multiply}
+.pcard b{font-size:15px;color:var(--ink);font-weight:600}.pcard .s{font-size:12px;color:var(--mut)}.pcard .p{font-size:15px;font-weight:700;color:var(--ink)}
+.pcard .add{margin-top:6px}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sec{padding:64px 0}.sec.surf{background:var(--surf)}
+.sec-t{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.pbar{position:sticky;top:0;z-index:999;background:#1d1b19;color:#fff;display:flex;gap:6px;align-items:center;padding:8px 16px;font-size:12px;overflow-x:auto;font-family:Arial,sans-serif}
+.pbar b{margin-right:10px;white-space:nowrap;color:#e9c9a9}.pbar button{flex:none;padding:6px 12px;border:1px solid #4a433d;color:#d9d1ca}.pbar button.on{background:#fff;color:#000;border-color:#fff}
+.shot .pbar{display:none}.scr{display:none;position:relative}.scr.on{display:block}.scr.vh{height:100vh;overflow:hidden}
+.note{position:absolute;left:24px;bottom:24px;z-index:60;background:#fff;color:#222;padding:12px 16px;font-size:12px;max-width:380px;box-shadow:0 6px 24px rgba(0,0,0,.14);font-family:Arial,sans-serif;line-height:1.45}
+.ex{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px dashed var(--mut);padding:2px 6px;margin-left:6px;vertical-align:middle}
+/* topbar + header */
+.top{background:var(--top);color:#fff;font-size:12px;text-align:center;padding:8px 12px;font-weight:500}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink);white-space:nowrap}
+.logo b{font-family:var(--fd);font-weight:400}.logo small{font-size:8px;letter-spacing:.38em;margin-top:5px;color:var(--mut)}
+.logo.serif b{font-size:25px}.logo.jozz b{font-family:var(--fd);font-weight:700;font-size:36px;letter-spacing:-.02em;text-transform:lowercase}.logo.jozz small{margin-top:0;letter-spacing:.42em}
+.logo.sans b{font-family:var(--fb);font-weight:500;font-size:27px;letter-spacing:.03em}.logo.left{align-items:flex-start}
+.ico{width:20px;height:20px;flex:none}
+.icons{display:flex;gap:18px;align-items:center;justify-content:flex-end}
+.cartb{position:relative;display:inline-flex}.cartb i{position:absolute;top:-7px;right:-9px;background:var(--acc2);color:#fff;font-size:10px;font-style:normal;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.search{display:flex;align-items:center;gap:10px;background:var(--surf);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--mut);width:260px}
+.hA .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 32px;max-width:1240px;margin:0 auto}
+.hA nav{display:flex;justify-content:center;gap:34px;font-size:13px;font-weight:600;padding:12px 0 14px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.hA nav a.on{color:var(--hl);box-shadow:inset 0 -2px 0 var(--hl)}
+.hB{border-bottom:1px solid var(--line);background:var(--bg)}
+.hB .row{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;padding:14px 32px;max-width:1240px;margin:0 auto}
+.hB nav{display:flex;gap:26px;font-size:13px;font-weight:600;justify-content:center;white-space:nowrap}.hB nav a.on{color:var(--hl)}
+.hC .row{display:grid;grid-template-columns:auto auto 1fr auto;gap:28px;align-items:center;padding:16px 32px;max-width:1240px;margin:0 auto;border-bottom:1px solid var(--line)}
+.hC .need{display:inline-flex;align-items:center;gap:8px;background:var(--acc2);color:#fff;border-radius:var(--r);padding:11px 16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hC nav{display:flex;gap:24px;font-size:13px;font-weight:600;white-space:nowrap}
+.hC .search{width:100%;max-width:320px;justify-self:end}
+.mega{display:none;position:absolute;left:0;right:0;background:var(--bg);z-index:40;box-shadow:0 24px 40px rgba(0,0,0,.12);border-top:1px solid var(--line)}
+.open .mega{display:block}.mega .in{max-width:1240px;margin:0 auto;padding:32px;display:grid;gap:36px}
+.mega h6{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hl);margin-bottom:12px}.mega li{padding:5px 0;font-size:14px}
+.mega .vis{background:var(--surf);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}.mega .vis img{width:100%;aspect-ratio:4/3;object-fit:cover}.mega .vis div{padding:14px 16px;font-size:13px}
+.mini-p{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.mini-p img,.mini-p .ph{width:64px;height:64px;object-fit:contain;background:var(--surf);border-radius:var(--r)}
+.needgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.needt{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}.needt b{font-family:var(--fd);font-size:19px;color:var(--ink);font-weight:400}.needt span{font-size:12px;color:var(--mut)}
+.dim{position:absolute;left:0;right:0;bottom:0;background:rgba(20,20,20,.35);z-index:30;display:none}.open .dim{display:block}
+.mh{display:none}.msearch{display:none}
+.drawer{display:none}
+.tabbar{display:none}
+.fakehero{position:relative;height:520px;background:var(--surf);overflow:hidden}.fakehero img{width:100%;height:100%;object-fit:cover}
+.mfoot{border-top:1px solid var(--line);padding:22px 32px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:40px auto 0}
+@media (max-width:900px){
+ .wrap{padding:0 16px}h1.d{font-size:30px}h2.d{font-size:24px}
+ .hA,.hB,.hC{display:none}
+ .mh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+ .mh .logo.serif b{font-size:17px}.mh .logo.jozz b{font-size:26px}.mh .logo.sans b{font-size:20px}.mh .logo small{font-size:6px}
+ .mh .icons{gap:14px}
+ .msearch{display:flex;margin:10px 16px 0;width:auto}
+ .open .mega,.open .dim{display:none}
+ .open .drawer{display:block;position:absolute;left:0;right:0;z-index:50;background:var(--bg);min-height:760px;padding:8px 18px 30px}
+ .drawer .dl{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+ .drawer .sub{padding:6px 0 10px 12px;border-bottom:1px solid var(--line)}.drawer .sub div{padding:7px 0;font-size:14px;color:var(--txt)}
+ .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:70;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:8px 4px 14px}
+ .tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600}.tabbar div.on{color:var(--acc2)}
+ .rail{grid-template-columns:repeat(2,1fr);gap:14px}.needgrid{grid-template-columns:1fr 1fr}
+ .sec{padding:40px 0}.fakehero{height:300px}.note{display:none}
+}
+
+.endp{padding:60px 0;text-align:center;color:var(--mut);font-size:13px;background:repeating-linear-gradient(0deg,var(--surf) 0 40px,var(--bg) 40px 80px)}
+.soc{display:flex;gap:8px;margin-top:16px}.soc span{width:38px;height:38px;border:1px solid currentColor;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.nl{display:flex;margin-top:12px}.nl span{flex:1;padding:13px 14px;font-size:14px;border:1px solid var(--line);border-radius:var(--r) 0 0 var(--r);color:var(--mut);background:var(--bg)}.nl b{padding:13px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--acct);border-radius:0 var(--r) var(--r) 0;white-space:nowrap}
+.fA .rsb{background:var(--surf);padding:26px 0}.fA .rsb .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fA .main{padding:54px 0 36px}.fA .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.5fr;gap:36px}
+.fA h5,.fC h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:var(--ink)}.fA li,.fC li{padding:5px 0;font-size:13px}
+.fA .legal{border-top:1px solid var(--line);padding:16px 0;font-size:12px;color:var(--mut)}.fA .legal .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.fB .nlb{background:var(--acc2);color:#fff;padding:40px 0}.fB .nlb .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}.fB .nlb .d{color:#fff}
+.fB .nl span{border:0}.fB .nl b{background:var(--ink);color:#fff}
+.fB .main{background:var(--ink);color:#d9d4cf;padding:50px 0 24px}.fB .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}.fB h5{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}.fB h5 i{display:none;font-style:normal}.fB li{padding:5px 0;font-size:13px}
+.fB .logo b,.fB .logo small{color:#fff}.fB .bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px}
+.fB .pay span{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.fC{border-top:1px solid var(--line)}.fC .big{padding:64px 0 46px;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end;border-bottom:1px solid var(--line)}.fC .big h3{font-size:48px}
+.fC .cols{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;gap:32px;padding:40px 0}
+.fC .grp{background:var(--surf);padding:20px 0;font-size:12px}.fC .grp .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fA .rsb .wrap{grid-template-columns:1fr 1fr}.fA .grid{grid-template-columns:1fr;gap:24px}.fB .nlb .wrap{grid-template-columns:1fr;gap:18px}
+ .fB .grid{grid-template-columns:1fr;gap:0}.fB .grid>div{border-bottom:1px solid rgba(255,255,255,.15);padding:14px 0}.fB .grid>div:first-child{padding-bottom:20px}.fB h5{margin:0}.fB h5 i{display:inline}.fB .grid>div:not(:first-child):not(.op) ul{display:none}.fB .grid>div.op ul{margin-top:10px}
+ .fC .big{grid-template-columns:1fr;gap:18px;padding:40px 0 28px}.fC .big h3{font-size:30px}.fC .cols{grid-template-columns:1fr 1fr;gap:22px}.fC .cols>div:last-child{grid-column:1/-1}}
+
+.ob{display:flex;flex-direction:column;gap:8px;background:var(--surf);border-radius:var(--r);padding:12px 14px;font-size:13px}.ob span{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.ob .bar{height:4px;background:var(--line);display:block}.ob .bar i{display:block;height:100%;background:var(--acc2)}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);align-items:center}.qty b{width:30px;text-align:center;font-size:13px}.qty span{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}.ln.tot{font-size:17px;font-weight:700;color:var(--ink);border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.free{color:var(--acc2);font-weight:700;font-size:12px;text-transform:uppercase}
+.field{border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;font-size:14px;color:var(--mut);background:var(--bg)}
+.lbl{font-size:12px;font-weight:600;color:var(--ink);margin:12px 0 6px;display:block}
+.pay{display:flex;gap:6px;flex-wrap:wrap}.pay span{border:1px solid var(--line);font-size:10px;font-weight:700;padding:4px 7px;border-radius:3px;color:var(--ink);background:#fff}
+.acc-i{border-top:1px solid var(--line)}.acc-i:last-child{border-bottom:1px solid var(--line)}
+.acc-q{display:grid;grid-template-columns:52px 1fr 24px;align-items:center;width:100%;text-align:left;padding:20px 0}
+.acc-q em{font-style:normal;font-family:var(--fd);font-size:20px;color:var(--hl)}.acc-q b{font-size:17px;color:var(--ink);font-weight:600}.acc-q i{font-style:normal;font-size:20px;color:var(--mut)}
+.acc-a{display:none;padding:0 0 22px 52px;color:var(--txt);font-size:14px;max-width:720px}.op .acc-a{display:block}.op .acc-q i{transform:rotate(45deg)}
+.quote{background:var(--surf);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}.quote p{font-size:15px;color:var(--ink)}.quote span{font-size:12px;color:var(--mut)}
+@media(max-width:900px){.acc-q{grid-template-columns:38px 1fr 20px}.acc-a{padding-left:38px}}
+
+.pyrw{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}
+.pyr{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:14px}.pyr b{font-family:var(--fd);font-size:18px;color:var(--ink);font-weight:400}.pyr span{color:var(--txt)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px}.st em{font-style:normal;font-family:var(--fd);font-size:26px;color:var(--hl)}.st b{color:var(--ink);font-size:16px}.st span{font-size:13px;color:var(--txt)}
+.sig{background:var(--surf);border-radius:var(--r);padding:26px}.sig.big{padding:40px}
+.rs{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--mut)}.rs svg{color:var(--hl);width:24px;height:24px}.rs b{display:block;color:var(--ink);font-size:13px}
+@media(max-width:900px){.steps3{grid-template-columns:1fr}.pyr{flex-direction:column;gap:2px}.pyr{width:100% !important}}
+</style></head><body><nav class="pbar" id="pbar"></nav><section class="scr" data-s="0"><div class="endp">… fin du contenu de la page …</div><footer class="ft fA"><div class="rsb"><div class="wrap"><div class="rs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span><b>Origine naturelle</b>pour la grande majorité de nos produits</span></div><div class="rs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span><b>Fabrication française</b>principalement dans le Sud-Ouest</span></div><div class="rs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8-8"/></svg><span><b>Huiles essentielles bio</b>au cœur de chaque soin</span></div><div class="rs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1zM12 9c2-4 6-4 6-1s-6 1-6 1z"/></svg><span><b>En institut</b>soins Pur Eden près de chez vous</span></div></div></div><div class="main"><div class="wrap"><div class="grid"><div><div class="logo sans left"><b>PŮR EDEN</b><small>L'ART DE L'ÉVEIL DES SENS</small></div><p class="muted" style="margin-top:14px">Au cœur de l'approche Pur Eden, l'aromathérapie offre ses bienfaits à la peau et à l'esprit : des soins qui allient efficacité et sensorialité.</p><div class="soc"><span>ig</span><span>f</span></div></div><div><h5>La marque</h5><ul><li>Le blog</li><li>L'univers Pur Eden</li><li>Les soins en institut</li><li>Tous nos produits</li></ul></div><div><h5>Informations</h5><ul><li>Livraison & retour</li><li>CGV</li><li>Données et cookies</li><li>Mentions légales</li></ul></div><div><h5>Contact</h5><ul><li>Nous contacter</li><li>Où nous trouver</li><li>Référencer la marque</li><li>Affiliation</li></ul></div><div><h5>Rejoignez-nous</h5><p class="muted">Conseils aromathérapie, nouveautés et offres Pur Eden.</p><div class="nl"><span>Votre e-mail</span><b>OK</b></div></div></div></div></div><div class="legal"><div class="wrap"><span>© 2026 · Pur Eden est une marque du Groupe Novi · Mentions légales · CGV · Cookies · Accessibilité : à mettre en conformité</span><div class="pay"><span>CB</span><span>VISA</span><span>MC</span><span>PayPal</span></div></div></div></footer></section><section class="scr" data-s="1"><div class="endp">… fin du contenu de la page …</div><footer class="ft fB"><div class="nlb"><div class="wrap"><div><h3 class="d" style="font-size:28px">Rejoignez-nous</h3><p style="opacity:.92;margin-top:6px">Conseils aromathérapie, nouveautés et offres Pur Eden.</p></div><div><div class="nl"><span>Votre adresse e-mail</span><b>Je m'inscris</b></div><p style="font-size:11px;opacity:.85;margin-top:8px">Désinscription en un clic.</p></div></div></div><div class="main"><div class="wrap"><div class="grid"><div><div class="logo sans left"><b>PŮR EDEN</b><small>L'ART DE L'ÉVEIL DES SENS</small></div><p style="margin-top:12px;font-size:13px">Origine naturelle · Fabrication française</p><div class="soc"><span>ig</span><span>f</span></div></div><div class="op"><h5>La marque <i>−</i></h5><ul><li>Le blog</li><li>L'univers Pur Eden</li><li>Les soins en institut</li><li>Tous nos produits</li></ul></div><div class=""><h5>Informations <i>+</i></h5><ul><li>Livraison & retour</li><li>CGV</li><li>Données et cookies</li><li>Mentions légales</li></ul></div><div class=""><h5>Contact <i>+</i></h5><ul><li>Nous contacter</li><li>Où nous trouver</li><li>Référencer la marque</li><li>Affiliation</li></ul></div></div><div class="bottom"><span>© 2026 · Pur Eden est une marque du Groupe Novi</span><div class="pay"><span>CB</span><span>VISA</span><span>MC</span><span>PayPal</span></div></div><div class="bottom" style="border:0;margin-top:0"><span>Mentions légales · CGV · Cookies · Accessibilité : à mettre en conformité</span></div></div></div></footer></section><section class="scr" data-s="2"><div class="endp">… fin du contenu de la page …</div><footer class="ft fC"><div class="wrap"><div class="big"><h3 class="d">Des soins imprégnés de l'essence même de la nature.</h3><div><p class="muted" style="font-size:15px">Au cœur de l'approche Pur Eden, l'aromathérapie offre ses bienfaits à la peau et à l'esprit : des soins qui allient efficacité et sensorialité.</p><div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap"><a class="btn alt" href="#">Mes besoins</a><a class="btn ghost" href="#">Nous contacter</a></div></div></div><div class="cols"><div><h5>La marque</h5><ul><li>Le blog</li><li>L'univers Pur Eden</li><li>Les soins en institut</li><li>Tous nos produits</li></ul></div><div><h5>Informations</h5><ul><li>Livraison & retour</li><li>CGV</li><li>Données et cookies</li><li>Mentions légales</li></ul></div><div><h5>Contact</h5><ul><li>Nous contacter</li><li>Où nous trouver</li><li>Référencer la marque</li><li>Affiliation</li></ul></div><div><h5>Rejoignez-nous</h5><p class="muted">Conseils aromathérapie, nouveautés et offres Pur Eden.</p><div class="nl"><span>Votre e-mail</span><b>OK</b></div><div class="soc"><span>ig</span><span>f</span></div></div></div></div><div class="grp"><div class="wrap"><span><b style="color:var(--ink)">Pur Eden est une marque du Groupe Novi</b></span><span>Mentions légales · CGV · Cookies · Accessibilité : à mettre en conformité</span><div class="pay"><span>CB</span><span>VISA</span><span>MC</span><span>PayPal</span></div></div></div></footer></section><script>document.querySelectorAll('.fB .grid>div h5').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('op'))</script><script>
+if(location.search.includes('shot'))document.body.classList.add('shot');
+const N=["A · Classique ordonné", "B · Newsletter en avant", "C · Éditorial"];const P=document.getElementById('pbar');P.innerHTML='<b>Maquette :</b>'+N.map((n,i)=>`<button type="button" data-g="${i}">${n}</button>`).join('');
+const go=i=>{document.querySelectorAll('.scr').forEach((s,k)=>s.classList.toggle('on',k===i));P.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k===i));scrollTo(0,0)};
+P.querySelectorAll('button').forEach(x=>x.onclick=()=>go(+x.dataset.g));go(+new URLSearchParams(location.search).get('s')||0);
+document.querySelectorAll('.acc-q').forEach(q=>q.onclick=()=>q.parentElement.classList.toggle('op'));
+</script></body></html>
