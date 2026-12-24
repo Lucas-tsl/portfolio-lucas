@@ -14,7 +14,8 @@ export const MODELE = "@cf/google/gemma-4-26b-a4b-it";
 /** Neurones par million de jetons (developers.cloudflare.com/workers-ai/platform/pricing, décembre 2026) */
 const ENTREE = 9091, SORTIE = 27273;
 const JETONS_REPONSE = 220;
-const DELAI_MS = 8000;
+/** Réponse habituelle : 2 à 3 s. Au-delà de 5 s, le catalogue répond, plutôt que de faire attendre le visiteur. */
+const DELAI_MS = 5000;
 
 export const BOUTIQUES = ["senteurs", "physiomins", "jozz", "pureden"] as const;
 export type Boutique = (typeof BOUTIQUES)[number];
