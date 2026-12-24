@@ -45,6 +45,16 @@ export const noviRoles = [
 
 export const otherExperiences = [
   {
+    period: "Janv. 2024 — Mars 2024",
+    duration: "3 mois",
+    role: "Développeur Web",
+    company: "Simulegal",
+    location: "Paris",
+    type: "Stage",
+    description: "Design, intégration et référencement web, avec PHP, Elementor, Divi et Canva.",
+    tags: ["PHP", "Elementor", "Divi", "Canva", "SEO"],
+  },
+  {
     period: "Mai 2023 — Avr. 2024",
     duration: "1 an",
     role: "Développeur Web",
