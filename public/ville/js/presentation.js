@@ -1,6 +1,18 @@
 // Fiche produit : lumière de studio, plateau qui porte le produit (ombres vraies), zoom naturel vers le détail visé.
 import * as THREE from 'three';
 
+/** Rendu des couleurs de la fiche produit. Le réglage « cinéma » du jeu ternit les teintes vives ; celui-ci (Khronos PBR Neutral, fait pour
+    la vente en ligne) laisse la couleur de l'emballage telle qu'elle est et ne comprime que les reflets. */
+export const COULEURS_VRAIES = THREE.CustomToneMapping;
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `
+vec3 CustomToneMapping( vec3 color ) {
+  const float debut = .8 - .04, gris = .15; color *= toneMappingExposure;
+  float x = min( color.r, min( color.g, color.b ) ), o = x < .08 ? x - 6.25 * x * x : .04; color -= o;
+  float pic = max( color.r, max( color.g, color.b ) ); if ( pic < debut ) return color;
+  float d = 1. - debut, neuf = 1. - d * d / ( pic + d - debut ); color *= neuf / pic;
+  return mix( color, vec3( neuf ), 1. - 1. / ( gris * ( pic - neuf ) + 1. ) );
+}`);
+
 /** Éclairage de studio : boîtes à lumière étirées, dont le reflet dessine les arêtes du verre et des capots laqués. */
 export function studio(renderer) {
   const s = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer), panneau = (w, h, k, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color:new THREE.Color(c).multiplyScalar(k), side:THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };

@@ -6,8 +6,8 @@
 "nom":"Vanille Orientale",
 "prix":2000,
 "forme":"parfum",
-"c":"#c98b4a",
-"c2":"#9a5a2c",
+"c":"#e0a838",
+"c2":"#b57a2a",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=662"
 },
@@ -16,8 +16,8 @@
 "nom":"Vanille Chocolat",
 "prix":2000,
 "forme":"parfum",
-"c":"#b07440",
-"c2":"#4a2a1c",
+"c":"#d9c98a",
+"c2":"#5c4030",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=657"
 },
@@ -26,8 +26,8 @@
 "nom":"Vanille de la Réunion",
 "prix":2000,
 "forme":"parfum",
-"c":"#e0b04c",
-"c2":"#d08a1e",
+"c":"#e6a93c",
+"c2":"#6b4028",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=651"
 },
@@ -36,8 +36,8 @@
 "nom":"Tendre Madeleine",
 "prix":2000,
 "forme":"parfum",
-"c":"#dba860",
-"c2":"#d07f3a",
+"c":"#e6c48a",
+"c2":"#e07a35",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=674"
 },
@@ -57,7 +57,7 @@
 "prix":2000,
 "forme":"parfum",
 "c":"#eec0b4",
-"c2":"#e06a5a",
+"c2":"#ee6a70",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=47828"
 },
@@ -77,7 +77,7 @@
 "prix":2000,
 "forme":"parfum",
 "c":"#e8a07a",
-"c2":"#e0703a",
+"c2":"#ec5f2a",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=735"
 },
@@ -87,7 +87,7 @@
 "prix":3900,
 "forme":"parfum",
 "c":"#f0c8b8",
-"c2":"#f4b49c",
+"c2":"#f2a9a6",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=719"
 },
@@ -137,7 +137,7 @@
 "prix":2500,
 "forme":"parfum",
 "c":"#efc3c6",
-"c2":"#c8586c",
+"c2":"#e2505f",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=614"
 },
@@ -156,8 +156,8 @@
 "nom":"Black Oud",
 "prix":2000,
 "forme":"parfum",
-"c":"#d8c87a",
-"c2":"#6a1f28",
+"c":"#dccb86",
+"c2":"#6a2028",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=676"
 },
@@ -166,8 +166,8 @@
 "nom":"Incense Oud",
 "prix":2500,
 "forme":"parfum",
-"c":"#cfa46c",
-"c2":"#3b3a44",
+"c":"#dca85c",
+"c2":"#b5533a",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=632"
 },
@@ -176,8 +176,8 @@
 "nom":"Amber Oud",
 "prix":2000,
 "forme":"parfum",
-"c":"#d99a4a",
-"c2":"#7a4a1e",
+"c":"#d8bb62",
+"c2":"#d0782c",
 "type":"Eau de parfum",
 "url":"https://lessenteursgourmandes.fr/?p=629"
 },
