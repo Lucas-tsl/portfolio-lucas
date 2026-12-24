@@ -81,6 +81,6 @@ export function creerMeteo({ renderer, scene, camera, lumiere, settings, sun, he
     appliquer, qualite, avancer, spectacle, saison, manteau, chutes, ciel, noel, etat:e,
     note(t, m) { if (show >= 0) partition.push([t, (m % 12) / 12]); },
     /** nuit imposée par le spectacle, et part du jour qui entre dans les boutiques */
-    get nuit() { return nuit; }, get jour() { return 1 - .45 * e.couvert * e.couvert; }, get temps() { return temps; }, get sol() { return sol; }, set sol(v) { sol = v; }, get enSpectacle() { return show >= 0; },
+    get nuit() { return nuit; }, /** 0 dans la rue, 1 dans une boutique, avec un fondu sur le seuil */ get dedans() { return 1 - ouvert; }, get jour() { return 1 - .45 * e.couvert * e.couvert; }, get temps() { return temps; }, get sol() { return sol; }, set sol(v) { sol = v; }, get enSpectacle() { return show >= 0; },
   };
 }

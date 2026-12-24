@@ -13,6 +13,7 @@ const HAUT = 1024;                               // largeur du panorama : même 
 const vide = (T) => { const t = new T(new Uint8Array(4), 1, 1, ...(T === THREE.Data3DTexture ? [1] : [])); t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; };
 
 const PARS = /* glsl */`
+const float lbSeuil = .45;                 // au-dessus, un blanc commence à perdre son détail
 uniform float lbForce[4], lbPortee, lbRatio, lbEtages; uniform vec3 lbMin, lbMax, lbJour, lbLampes; uniform vec2 lbToit; uniform mat4 lbLocal[4]; uniform vec3 lbOu[4];
 uniform highp sampler3D lbVol0, lbVol1, lbVol2; uniform sampler2D lbCarte, lbEnv;
 vec3 lbLire(int b, vec4 c, vec2 uv) {     // une case de l'image des surfaces : lampes en haut, jour en bas ; quatre boutiques en carré
@@ -20,6 +21,10 @@ vec3 lbLire(int b, vec4 c, vec2 uv) {     // une case de l'image des surfaces : 
   float h = b > 1 ? .5 : 0.;
   vec3 j = texture2D(lbCarte, vec2(p.x / t.x, (p.y + 572.) / t.y * .5 + h)).rgb, a = texture2D(lbCarte, vec2(p.x / t.x, p.y / t.y * .5 + h)).rgb;
   return (a * a * lbLampes + j * j * lbJour) * lbPortee;
+}
+vec3 lbDoux(vec3 c) {                     // tout près d'une rampe, le relevé est très fort : on adoucit le haut sans toucher au reste, sinon étagères et étiquettes sont brûlées
+  float l = dot(c, vec3(.3, .6, .1)), d = max(0., l - lbSeuil);
+  return c * (min(l, lbSeuil) + d / (1. + d * 2.)) / max(l, .0001);
 }
 vec3 lbLumiere(int k, vec3 p, vec3 n) {
   float toit = lbToit.x - lbToit.y * abs(p.x);
@@ -59,7 +64,7 @@ if (lbReste) {
 }
 #if defined( RE_IndirectDiffuse ) && defined( RE_IndirectSpecular )
 if (lbD > 0.) {
-  vec3 lbL = lbLumiere(lbK, lbP, lbN);
+  vec3 lbL = lbDoux(lbLumiere(lbK, lbP, lbN));
   reflectedLight.directDiffuse *= 1. - lbD; reflectedLight.directSpecular *= 1. - lbD; irradiance *= 1. - lbD;
   iblIrradiance = mix(iblIrradiance, lbL * PI, lbD);
   #if defined( ENVMAP_TYPE_CUBE_UV )
