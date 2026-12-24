@@ -1,0 +1,28 @@
+{
+  "note": "Films des écrans de vitrine, montés par ecrans.py. Une adresse de vidéo ou de photo publiée par la marque sur son propre site, par plan. ralenti : la durée est multipliée d'autant ; de, duree : extrait en secondes ; cadre : pour une photo, centre du cadrage en % de la largeur.",
+  "senteurs": [
+    { "src": "https://lessenteursgourmandes.fr/wp-content/uploads/2024/07/FIGUE-SAUVAGE.mp4", "ralenti": 1.3 },
+    { "src": "https://lessenteursgourmandes.fr/wp-content/uploads/2026/03/Nos-brumes.mp4", "ralenti": 1.6 },
+    { "src": "https://lessenteursgourmandes.fr/wp-content/uploads/2026/01/Poire-Magnolia.mp4", "ralenti": 1.3 },
+    { "src": "https://lessenteursgourmandes.fr/wp-content/uploads/2025/01/coffret-fraicheur-pamplemousse-openning.mp4", "ralenti": 1.3 }
+  ],
+  "physiomins": [
+    { "src": "https://www.physiomins.com/modules/lstvideostory/views/uploads/story_1_1776761010_j8Anjxxq.mp4", "ralenti": 1.8 },
+    { "src": "https://www.physiomins.com/modules/lstvideostory/views/uploads/story_1_1781623915_J0oon170.mp4", "ralenti": 2.4 },
+    { "src": "https://www.physiomins.com/modules/lstvideostory/views/uploads/story_1_1781623767_1FyHzAkN.mp4", "ralenti": 2.4 },
+    { "src": "https://www.physiomins.com/modules/lstvideostory/views/uploads/story_1_1781623586_aohuxRfr.mp4", "ralenti": 2.4 }
+  ],
+  "jozz": [
+    { "src": "https://jozzbeauty.com/wp-content/uploads/2026/12/Kiss-Fever-–-Trio-Lip-Balm-Gloss-video.mp4", "duree": 4 },
+    { "src": "https://jozzbeauty.com/wp-content/uploads/2024/11/download-12.mp4", "ralenti": 1.5 },
+    { "src": "https://jozzbeauty.com/wp-content/uploads/2026/12/Notre-Base-Illuminatrice-Glow.mp4", "ralenti": 1.2 },
+    { "src": "https://jozzbeauty.com/wp-content/uploads/2026/01/download-10.mp4", "ralenti": 1.5 }
+  ],
+  "pureden": [
+    { "src": "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Fluide-Hydratant-Intense_Visuel_2.webp" },
+    { "src": "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Visuel_ingredient-lavande-bio-fleur.webp", "cadre": 76 },
+    { "src": "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Gamme-Aroma_Visuel_1.webp" },
+    { "src": "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Visuel_texture-gel-transparente-soin-bio.webp" },
+    { "src": "https://pureden.fr/wp-content/uploads/2026/02/PUR_EDEN_Huile-Seche-Fabuleuse-Corps-Cheveux_Visuel_2.webp" }
+  ]
+}

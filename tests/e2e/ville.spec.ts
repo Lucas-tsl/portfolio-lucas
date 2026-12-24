@@ -270,6 +270,21 @@ test.describe("La ville du Groupe Novi", () => {
     expect((await marque()).d).toBeLessThan(6);
   });
 
+  test("les vitrines reprennent les bandeaux des sites et ouvrent leurs messages", async ({ page }) => {
+    await page.route("**/api/ville-bandeaux", (route) => route.fulfill({ json: { jozz: ["Une surprise dès 30 € d’achat"], pureden: [] } }));
+    await enterCity(page);
+    type Vitrine = { userData: { kind: string; brand: { id: string } } };
+    type Jeu = { VITRINES: { lieux: { brand: { id: string }; direct: string[] }[] }; interactables: Vitrine[]; interact: (o: Vitrine) => void };
+    const direct = () => page.evaluate(() => Object.fromEntries((window as unknown as { __game: Jeu }).__game.VITRINES.lieux.map((l) => [l.brand.id, l.direct])));
+    await expect.poll(direct, { timeout: 30_000 }).toEqual({ senteurs: [], physiomins: [], jozz: ["Une surprise dès 30 € d’achat"], pureden: [] });
+    await page.evaluate(() => {
+      const jeu = (window as unknown as { __game: Jeu }).__game;
+      jeu.interact(jeu.interactables.find((o) => o.userData.kind === "vitrine" && o.userData.brand.id === "jozz")!);
+    });
+    await expect(page.locator("#quizWhy")).toContainText("En ce moment sur jozzbeauty.com");
+    await expect(page.locator("#quizWhy")).toContainText(/Une surprise dès 30\s€ d’achat/);
+  });
+
   test("l'API des statistiques refuse les envois d'un autre site", async ({ request }) => {
     const res = await request.post("/api/ville-stats", {
       headers: { Origin: "https://exemple-pirate.test", "Content-Type": "application/json" },
