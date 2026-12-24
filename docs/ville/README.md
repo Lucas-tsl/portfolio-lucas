@@ -21,6 +21,9 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Fluidité : détail des boutiques selon la distance, finesse de l'image, mémoire graphique | `public/ville/js/fluidite.js`, voir plus bas |
 | Lumière Blender des quatre boutiques | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
+| Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
+| Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
+| Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
@@ -41,6 +44,7 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
+| `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
@@ -59,6 +63,20 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
 - **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
+
+## Vendeurs IA
+
+Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille les produits du catalogue, emmène le visiteur devant le rayon et fait visiter la boutique.
+
+1. `repondre()` (dans le navigateur) traite d'abord les garde-fous, puis les questions de fait : prix, contenances, stock, comparaison, « où est… ». Ces réponses ne coûtent rien.
+2. Pour une envie ou un conseil, le jeu interroge `/api/ville-vendeur`. Le modèle reçoit au plus neuf fiches et répond par des numéros de fiches et deux phrases.
+3. `controler()` jette la réponse si elle cite un chiffre, un ingrédient, un effet ou un produit absent des fiches retenues. Le jeu affiche alors sa réponse du catalogue, comme en cas de panne, de lenteur ou de quota atteint.
+
+- **Santé** : aucun conseil. Chez Physiomins, le modèle ne voit jamais un complément alimentaire et ne rédige rien ; un complément n'apparaît que si le visiteur le nomme ou demande ce rayon. Ne pas assouplir `MEDICAL` et `BESOIN_SANTE` sans relire les tests.
+- **Coût** : l'offre gratuite de Workers AI donne 10 000 neurones par jour, pour tout le compte Cloudflare. Chaque appel est réservé dans la table D1 `ville_ia` avant de partir, et tout s'arrête à `VILLE_IA_PLAFOND` (`wrangler.jsonc`, 8 000 en production, 1 000 en préproduction). Mettre 0 coupe l'IA sans couper les vendeurs.
+- **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
+- **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
+- **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
 
 ## Lumière Blender
 

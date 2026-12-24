@@ -75,6 +75,50 @@ test.describe("La ville du Groupe Novi", () => {
     expect(errors).toEqual([]);
   });
 
+  type Vendeurs = { VENDEURS: { ouvrir: (b: unknown) => boolean; V: Map<string, { etat: string; z: { brand: unknown } }> }; player: { pos: { x: number; z: number } } };
+  const auComptoir = async (page: Page) => {
+    await page.evaluate(() => { const g = (window as unknown as { __game: Vendeurs }).__game; g.player.pos.x = -4; g.player.pos.z = -21.3; });
+    await page.waitForTimeout(1500); // le temps que le jeu reconnaisse la boutique
+    await page.evaluate(() => { const g = (window as unknown as { __game: Vendeurs }).__game; g.VENDEURS.ouvrir(g.VENDEURS.V.get("senteurs")!.z.brand); });
+    await expect(page.locator("#vendeur")).toBeVisible();
+  };
+
+  test("le vendeur répond sans IA et mène au produit", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await enterCity(page, "/ville?boutique=senteurs");
+    await auComptoir(page);
+    await expect(page.locator("#vendeur")).toContainText("intelligence artificielle");
+    // en local, Workers AI n'existe pas : la route le dit, et le jeu montre la réponse du catalogue
+    await page.locator("#vendeur input").fill("Un parfum frais pour l’été");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#vendeur .vdSource").last()).toContainText("Réponse du catalogue", { timeout: 20_000 });
+    await expect(page.locator("#vendeur .vdCarte").first()).toContainText("Fraîcheur Pamplemousse");
+    await page.locator("#vendeur .vdCarte button.plein").first().click();
+    await expect(page.locator("#vendeur")).toBeHidden();
+    await expect(page.locator("#vendeurSuivi")).toContainText("Suivez Ambre");
+    expect(errors).toEqual([]);
+  });
+
+  test("le vendeur affiche la réponse de l'IA, et n'envoie ni coordonnées ni question de santé", async ({ page }) => {
+    const recus: string[] = [];
+    await page.route("**/api/ville-vendeur", async (r) => {
+      recus.push((r.request().postDataJSON() as { message: string }).message);
+      await r.fulfill({ json: { mode: "ia", texte: "Black Oud mêle encens et santal.", refs: ["676"] } });
+    });
+    await enterCity(page, "/ville?boutique=senteurs");
+    await auComptoir(page);
+    for (const [message, attendu] of [["mon mail est lea@example.com", "n’a pas été envoyé"], ["je suis enceinte, quel parfum ?", "pas d’avis médical"], ["quelque chose de boisé", "Black Oud mêle encens et santal."]]) {
+      await page.locator("#vendeur input").fill(message);
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#vendeur .vdMsg.lui:not(.attente) p").last()).toContainText(attendu, { timeout: 20_000 });
+    }
+    expect(recus).toEqual(["quelque chose de boisé"]);
+    await expect(page.locator("#vendeur .vdSource").last()).toContainText("Écrit par l’IA");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#vendeur")).toBeHidden();
+  });
+
   test("le créateur ouvre le carnet du projet", async ({ page }) => {
     await enterCity(page);
     await page.evaluate(() => (window as unknown as { __game: Game }).__game.talkToDev());

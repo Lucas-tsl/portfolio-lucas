@@ -157,6 +157,15 @@ export default function PolitiqueConfidentialitePage() {
             n&apos;est gardée que si vous la téléchargez vous-même.
           </p>
           <p className="mt-3">
+            Au comptoir de chaque boutique, un vendeur virtuel répond à vos questions. C&apos;est une intelligence
+            artificielle, pas une personne. Votre message et vos trois dernières demandes sont envoyés au service Workers AI
+            de Cloudflare, le temps de préparer la réponse : le site ne les enregistre pas, et Cloudflare indique ne pas les
+            conserver ni s&apos;en servir pour entraîner des modèles. Votre adresse IP sert seulement, en mémoire, à limiter le
+            nombre de demandes ; seul un compteur d&apos;usage par jour est gardé. N&apos;écrivez rien de personnel : un
+            message qui contient un e-mail ou un numéro de téléphone n&apos;est pas envoyé. La lecture à voix haute utilise la voix
+            de votre navigateur et peut être coupée.
+          </p>
+          <p className="mt-3">
             Les liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée
             vous concernant) pour que chaque marque sache que la visite vient du jeu.
           </p>
