@@ -71,6 +71,18 @@ test.describe("Le plein cadre de la ville", () => {
     await presser(page, "#cAction");
     await expect(page.locator("#inspect")).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("#insAdd")).toContainText(/Ajouter au panier · \d+,\d\d/);
+    // Écran d'ordinateur portable : les trois boutons d'achat restent entiers, sous le texte qui défile
+    const taille = page.viewportSize()!;
+    for (const height of [778, 600]) {
+      await page.setViewportSize({ width: 1280, height });
+      const corps = (await page.locator("#insCorps").boundingBox())!;
+      for (const id of ["#insAdd", "#insBuy", "#insLink"]) {
+        const b = (await page.locator(id).boundingBox())!;
+        expect(b.y, id).toBeGreaterThanOrEqual(corps.y + corps.height - 1);
+        expect(b.y + b.height, id).toBeLessThanOrEqual(height);
+      }
+    }
+    await page.setViewportSize(taille);
     await page.keyboard.press("KeyT");
     await expect.poll(() => jeu(page, (g) => g.cart.reduce((n, l) => n + l.q, 0))).toBe(1);
     await expect(page.locator("#cPanier b")).toHaveText("1");

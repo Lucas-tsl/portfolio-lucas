@@ -27,13 +27,13 @@
 .vidComptes svg { width:20px; height:20px; flex:none; }
 
 /* Petit écran : la galerie entre dans la fiche, en une rangée qui défile */
-#insSheet > #insPhoto { position:static; display:flex; width:auto; flex:none; }
-#insSheet > #insPhoto.hidden, #insSheet > #insPhoto:not(.vid) #insPhotoBox, #insSheet > #insPhoto .photoBtn { display:none; }
-#insSheet > #insPhoto #insThumbs { display:flex; flex:none; overflow-x:auto; overflow-y:hidden; }
-#insSheet > #insPhoto #insThumbs button { flex:0 0 68px; height:68px; border-color:#ddd5ca; }
+#insCorps > #insPhoto { position:static; display:flex; width:auto; flex:none; }
+#insCorps > #insPhoto.hidden, #insCorps > #insPhoto:not(.vid) #insPhotoBox, #insCorps > #insPhoto .photoBtn { display:none; }
+#insCorps > #insPhoto #insThumbs { display:flex; flex:none; overflow-x:auto; overflow-y:hidden; }
+#insCorps > #insPhoto #insThumbs button { flex:0 0 68px; height:68px; border-color:#ddd5ca; }
 #insSheet #insThumbs button.on { border-color:var(--brand,#333); }
-#insSheet > #insPhoto.vid #vidCadre { width:min(100%, 244px, (100vh - 60px) * 9 / 16); }
-#insSheet > #insPhoto.vid.large #vidCadre { width:100%; }
+#insCorps > #insPhoto.vid #vidCadre { width:min(100%, 244px, (100vh - 60px) * 9 / 16); }
+#insCorps > #insPhoto.vid.large #vidCadre { width:100%; }
 #insSheet .vidTitre, #insSheet .vidComptes a { color:var(--ink); }
 #insSheet .vidNote { color:#6d655c; }
 #insSheet:has(> .vid) .insCta { position:static; }   /* les boutons d'achat ne recouvrent pas la vidéo */

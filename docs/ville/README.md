@@ -165,7 +165,7 @@ La 3D occupe tout l'écran. En haut, le nom du lieu, le panier s'il n'est pas vi
 - **Vendeur en sous-titres** : seule la dernière réplique s'affiche, « Relire » montre tout l'échange. S'il est loin, on s'avance jusqu'au comptoir, le regard se tourne vers lui et le champ se resserre (`loupe.serrer`).
 - **Touche T** : `action()` choisit selon la situation. Sur la place il ouvre le plan ; en boutique il parle au vendeur ; pendant la conversation il mène au rayon ; en suivant le vendeur il prend le produit ; produit en main il l'ajoute au panier. Il s'efface pendant un mini-jeu.
 - **Une seule carte** (`#minimap`), déplacée entre le menu, le plan et l'écran (réglage « Mini-carte à l'écran », éteint au départ).
-- **Fiche produit** : texte à gauche, objet au centre, photos à droite ; sur téléphone, objet à gauche et fiche à droite. `insLayout` centre l'objet entre les deux.
+- **Fiche produit** : tout défile dans `#insCorps`, sauf les boutons d'achat (`.insCta`) qui restent entiers dessous, quelle que soit la hauteur d'écran ; texte à gauche, objet au centre, photos à droite ; sur téléphone, objet à gauche et fiche à droite. `insLayout` centre l'objet entre les deux.
 - **Couleurs, police, arrondis** : les variables en tête de `plein-cadre.css`. Dans les panneaux, les mêmes variables sont inversées (texte clair) : écrire `var(--encre)` et non une couleur.
 
 ## Du panier aux vrais sites

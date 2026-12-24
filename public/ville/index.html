@@ -755,7 +755,7 @@
 <div id="rotate"><div><div class="ph"></div>Tournez votre téléphone<br><small style="font-weight:400;opacity:.8">La ville se visite en mode paysage.</small></div></div>
 
 <div id="inspect" class="hidden">
-  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir<span id="insTester"> · <kbd>Espace</kbd> tester</span></div>
+  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé<span class="insTouches"> · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir<span id="insTester"> · <kbd>Espace</kbd> tester</span></span></div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="vidCadre"></div>
@@ -764,6 +764,7 @@
     <div id="vidPied" class="hidden"></div>
   </aside>
   <section id="insSheet">
+  <div id="insCorps">
   <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insPrice"></div><div id="insBadges"></div></div>
   <div id="insShades" class="hidden" role="group" aria-label="Teintes"></div>
   <div id="insFormats" class="hidden" role="group" aria-label="Contenance"></div>
@@ -776,6 +777,7 @@
     <button class="ibtn" id="b-recyc" data-k="recyclage">Recyclage</button>
   </div>
   <div id="insPanel"><h3 id="insPTitle"></h3><div id="insPText"></div><div class="demo" id="insDemo"></div></div>
+  </div>
   <div class="insCta"><button id="insAdd" class="buyBtn" type="button">Ajouter au panier</button>
     <a id="insBuy" class="buyBtn ghostBuy" href="#" target="_blank" rel="noopener">Acheter directement sur le site ↗</a>
     <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche complète ↗</a></div>
@@ -5035,12 +5037,13 @@ function showInfo(k, count) {
   if (count) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
   $('insPTitle').textContent = `${PANEL_TITLES[k]} · ${p.name}`;
   $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
+  const corps = $('insCorps'); corps.scrollTop = count ? $('insBtns').offsetTop - corps.offsetTop : 0;   // un onglet choisi remonte avec son texte
   if (cmp) $('insPText').querySelectorAll('[data-voir]').forEach(b => b.addEventListener('click', () => { const q = productByName(brand, b.dataset.voir); if (!q || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); if (!$('b-comparer').classList.contains('hidden')) showInfo('comparer', false); }));
 }
 const petitEcran = matchMedia('(max-width:900px), (orientation:landscape) and (max-height:520px)');
 function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; sur petit écran, la galerie entre dans la fiche
   if (!ins.renderer) return;
-  const gal = $('insPhoto'), hote = petitEcran.matches ? $('insSheet') : $('inspect');
+  const gal = $('insPhoto'), hote = petitEcran.matches ? $('insCorps') : $('inspect');
   if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
   const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7,
     l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
