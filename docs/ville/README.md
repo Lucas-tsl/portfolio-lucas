@@ -25,6 +25,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
 | Labo de rendu : trois versions de la boutique Jozz à comparer | `public/ville/labo/` (`/ville/labo`), voir plus bas |
+| Quêtes et mini-jeux | `public/ville/js/quetes/`, voir plus bas |
 | Lien direct vers une boutique (`/ville?boutique=jozz`) | `public/ville/js/arrivee.js` |
 | Pages HTML des boutiques et produits (référencement) | `src/app/projects/ville-groupe-novi/boutiques/`, données dans `src/lib/ville-produits.ts`, textes dans `src/data/marques-novi.ts` |
 | Statistiques | `src/lib/ville-stats.ts`, page `/admin/ville` |
@@ -41,6 +42,7 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/sites.json` | Prix, stock, contenances, descriptions, photos | `scripts/catalogues.mjs` |
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
+| `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
@@ -92,6 +94,27 @@ python volume_ecrire.py $BOUTIQUE
 - Dans une boutique éclairée par Blender, le shader ne calcule ni soleil, ni ombres, ni lampes. Les huit lampes des boutiques ne servent que si les fichiers de lumière manquent.
 - En quittant la page, le contexte graphique est libéré. S'il est perdu en cours de jeu, la page se recharge une fois.
 
+## Quêtes et mini-jeux
+
+`index.html` crée les quêtes avec `creerQuetes(ctx)` et n'appelle ensuite que `maj`, `cadrer`, `interagir`, `carte` et `demarrer`. Tout le reste est dans `public/ville/js/quetes/` :
+
+| Fichier | Rôle |
+|---|---|
+| `index.js` | Place les objets dans la ville, lance les jeux, carnet (touche J), étoiles cachées |
+| `regles.js` | Calculs purs : score d'un parfum, mélange de pigments, étoiles, médailles, fantôme. Testé par `src/lib/ville-quetes.test.ts` |
+| `progres.js` | Sauvegarde sur l'appareil (`novi-quetes`), relue sans jamais lui faire confiance |
+| `interface.js`, `quetes.css` | Panneaux, carte d'objectif, bouton |
+| `monde.js` | Coffre, orgue à parfums, portes, particules |
+| `chasse.js` | Les quatre sceaux et le feu d'artifice |
+| `atelier.js`, `teintes.js`, `commande.js`, `herbier.js`, `course.js` | Un fichier par mini-jeu |
+
+- **Ajouter une énigme, un client, un ingrédient ou une plante** : une ligne dans `quetes.json`. Les tests vérifient que chaque référence existe dans le catalogue.
+- **Aucun cadeau ni remise** : les jeux ne font gagner que des points et des médailles. Ne pas promettre d'avantage au nom des marques sans l'accord de Lucas.
+- Les notes des parfums sont une approximation pour le jeu, et la fiche précise que la création n'est pas en vente.
+- Sans `quetes.json`, la ville reste jouable et le bouton n'apparaît pas.
+- Quand la souris est prise par le jeu, les boutons à l'écran ne se cliquent pas : chaque action a sa touche (J carnet, H indice, X arrêter).
+- Après avoir ajouté un obstacle, une étoile ou une porte : `python3 tools/ville/quetes.py acces`.
+
 ## Labo de rendu
 
 `/ville/labo` compare la même boutique, extraite du jeu : **A** le rendu actuel, **B** Three.js avec une lumière calculée dans Blender Cycles, **C** Babylon.js 9 avec la même lumière. Rien n'est relié au jeu ni référencé. Les fichiers de `public/ville/labo/donnees/`, `captures/` et `mesures.json` sont produits par des scripts : ne pas les modifier à la main.
@@ -122,8 +145,10 @@ python3 tools/ville/voir.py deballer 428,16294
 python3 tools/ville/voir.py loupe jozz fond
 python3 tools/ville/voir.py passants
 python3 tools/ville/portee.py
+python3 tools/ville/quetes.py acces
+python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
 npm run build
-npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-labo.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.

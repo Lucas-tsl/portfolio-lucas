@@ -16,10 +16,10 @@ def servir():
     threading.Thread(target=s.serve_forever, daemon=True).start(); return f"http://localhost:{s.server_port}"
 
 @asynccontextmanager
-async def page(chemin="/ville/index.html", taille=(1120, 630)):
+async def page(chemin="/ville/index.html", taille=(1120, 630), tactile=False):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROMIUM, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        pg = await b.new_page(viewport={"width": taille[0], "height": taille[1]}); pg.on("pageerror", lambda e: print("ERREUR", str(e)[:400]))
+        pg = await b.new_page(viewport={"width": taille[0], "height": taille[1]}, has_touch=tactile, is_mobile=tactile); pg.on("pageerror", lambda e: print("ERREUR", str(e)[:400]))
         await pg.goto(servir() + chemin)
         if "ville" in chemin:
             await pg.wait_for_function("window.__game && !document.getElementById('start').classList.contains('hidden')", timeout=120000)

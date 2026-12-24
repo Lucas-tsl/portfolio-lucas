@@ -561,6 +561,7 @@
       <span><kbd>Clic</kbd> <kbd>E</kbd></span><span>Prendre un produit, parler au vendeur</span>
       <span><kbd>Maj</kbd></span><span>Courir</span>
       <span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Écrire dans le chat (Tab libère aussi la souris)</span>
+      <span><kbd>J</kbd></span><span>Carnet de quêtes et mini-jeux</span>
       <span><kbd>V</kbd></span><span>Activer / couper le micro</span>
       <span><kbd>C</kbd></span><span>Vue à la 1re ou à la 3e personne</span>
       <span><kbd>Échap</kbd></span><span>Pause / reposer le produit</span>
@@ -711,7 +712,7 @@
 <div id="loupe" class="hidden" aria-hidden="true"></div>
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
-<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Clic droit, molette ou F : regarder de près · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · Échap : pause</div>
+<div id="help">ZQSD : se déplacer · Souris : regarder · Clic / E : interagir · Clic droit, molette ou F : regarder de près · Maj : courir · C : vue 1re / 3e personne · Entrée : chat · Tab : souris libre · V : micro · B : panier · J : quêtes · Échap : pause</div>
 <div id="badge" class="hidden">Prototype v2.12</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
@@ -796,6 +797,7 @@ import { creerConseil } from './js/conseil.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
 import { creerFluidite } from './js/fluidite.js';
+import { creerQuetes } from './js/quetes/index.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -3822,8 +3824,9 @@ const SKY = { day:new THREE.Color('#cfe3ee'), dusk:new THREE.Color('#e9a27d'), n
 const SUN = { day:new THREE.Color('#ffefd6'), dusk:new THREE.Color('#ff9a5a'), night:new THREE.Color('#8fa6ff') };
 const tmpC = new THREE.Color();
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-let worldT = 0;
-function nightAmount() {
+let worldT = 0, nuitForcee = 0;   // le feu d'artifice du coffre fait tomber la nuit quelques secondes
+const nightAmount = () => Math.max(nuitForcee, nuitReglee());
+function nuitReglee() {
   if (settings.time === 'day') return 0;
   if (settings.time === 'dusk') return .5;
   if (settings.time === 'night') return 1;
@@ -4265,15 +4268,16 @@ function setTarget(t) {
   if (t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = true;
     $('crosshair').classList.add('active');
-    const u = t.userData, label = u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
+    const u = t.userData, label = u.libelle ? u.libelle : u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
     $('prompt').textContent = isTouch ? label : `${label}  ·  Clic / E`;
-    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
+    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.court ? u.court : u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
   } else {
     hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden'); $('tAct').classList.remove('ready'); $('tActLbl').textContent = '';
   }
 }
 function interact(t = target) {
   if (!t || inspecting || picking) return;
+  if (quetes.interagir(t)) return;   // pupitres des mini-jeux, produit cherché par une énigme ou une commande
   const u = t.userData;
   if (u.kind === 'npc' || u.kind === 'dev') saluer(); else if (u.kind === 'info' || u.kind === 'trend') montrer();
   if (u.kind === 'seat') sitDown(t);
@@ -4656,6 +4660,7 @@ function drawMinimap() {
     mctx.fillRect(X(b.min.x), Z(b.min.z), (b.max.x - b.min.x) * k, (b.max.z - b.min.z) * k);
     mctx.fillStyle = '#fff'; mctx.fillText(zn.brand.short, X((b.min.x + b.max.x) / 2), Z((b.min.z + b.max.z) / 2));
   });
+  quetes.carte(mctx, X, Z);
   const px = X(player.pos.x), pz = Z(player.pos.z), a = Math.atan2(-Math.cos(player.yaw), -Math.sin(player.yaw));
   mctx.translate(px, pz); mctx.rotate(a);
   mctx.fillStyle = '#1d1b19'; mctx.strokeStyle = '#fff'; mctx.lineWidth = 3;
@@ -5256,7 +5261,7 @@ let picking = false; const vMain = new THREE.Vector3();
 function updateFpHand(dt) {
   if (!fpHand) return;
   const marche = !player.seat && [...keys].some(k => /^(Key[WASD]|Arrow)/.test(k)) || joy.active;
-  fpHand.visible(started && !inspecting && !mirror && settings.view !== 'tp' && (picking || LOUPE.k < .14));
+  fpHand.visible(started && !inspecting && !mirror && !quetes.plan && settings.view !== 'tp' && (picking || LOUPE.k < .14));
   fpHand.maj(dt, { bouge:marche ? 1 : 0, court:keys.has('ShiftLeft') || keys.has('ShiftRight') || touchRun, phase:player.bob, survol:!!target && target.userData.kind === 'product', yaw:player.yaw, pitch:player.pitch });
 }
 function viderMain() { if (fpHand) while (fpHand.tenue.children.length) fpHand.tenue.remove(fpHand.tenue.children[0]); }
@@ -5866,7 +5871,7 @@ if (isTouch) { $('keysDesktop').classList.add('hidden'); $('keysTouch').classLis
 $('go').addEventListener('click', () => {
   started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); $('badge').classList.remove('hidden');
   stats.sessions++; saveStats(); track('session', ''); initAudio();
-  buildMe();
+  buildMe(); quetes.demarrer();
   if (isTouch) {
     dragMode = true; joyEl.classList.remove('hidden'); $('touchUi').classList.remove('hidden'); document.body.classList.add('playing');
     const de = document.documentElement, fs = de.requestFullscreen || de.webkitRequestFullscreen;   // plein écran + paysage (Android ; iPhone : bandeau « tournez »)
@@ -5945,10 +5950,10 @@ function frame() {
       if (locked || isTouch) setTarget(pick(0, 0));
       else if (dragMode && !isTouch) setTarget(pick(pointerNDC.x, pointerNDC.y));
       updateSpeaking(dt); updateDev(dt);
-    } else {
+    } else if (!started || !quetes.cadrer(dt)) {
       flyBy();
     }
-    updateAmbience(dt); updateSkyLife(dt); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
+    quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     fluide.alleger(camera.position); fluide.avancer();
     if (loadState.compile) renderMain();
@@ -5965,9 +5970,23 @@ function flyBy() {
   FLY.getPointAt((u + .045) % 1, flyLook); flyLook.y = Math.max(1.2, flyLook.y - 3); flyLook.lerp(flyMid, .5);
   camera.lookAt(flyLook);
 }
+/* ---------- Quêtes et mini-jeux (js/quetes) : tout ce que le module a le droit de toucher ---------- */
+const quetes = await creerQuetes({
+  mesh, geo, mat, blob, scene, camera, player, settings, interactables, gamme:GAMME, brands:BRANDS, zones:shopZones, terrain:terrainH, esc, toast, tactile:isTouch, son:{ tone, noiseBurst },
+  zone:() => currentZone, libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !picking, detail:g => fluide.boutiques.find(b => b.groupe === g).detail,
+  photo:(b, p) => (p.images || [])[0] || '', personne:() => randomPerson(5), marcher:walkPose, cacherJoueur:() => { if (me.av) me.av.root.visible = false; },
+  solide:(x, z, w, d, h) => boxes.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, terrainH(x, z) + h, z + d / 2))),
+  nuit:v => { nuitForcee = v; },
+  guider:o => { guideTarget = o; guideArrow.visible = !!o; }, compter:(marque, cle) => { stats.panels[cle] = (stats.panels[cle] || 0) + 1; saveStats(); track('panel', marque, cle); },
+  // fige le jeu et rend la souris pendant un panneau, puis la reprend (clavier : après Échap, le navigateur attend un clic)
+  geler:(on, clavier) => {
+    if (on) { quizOpen = true; $('resumeHint').classList.add('hidden'); setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } return; }
+    quizOpen = false; closedAt = performance.now(); if (dragMode || isTouch) return; if (clavier) showResume(); else requestLock();
+  },
+});
 // crochet de test (sans effet en jeu)
-window.__game = { fluide, lumiere, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
-  start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
+window.__game = { quetes, fluide, lumiere, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+  start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
   requestAnimationFrame(() => {
