@@ -16,7 +16,7 @@ const DOUX = { jour:.8, nuit:.4 };                      // luminosité des écra
 export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garnir, trouver, buildProduct, sizeOf, solid, darker, wrapText, interactables, occluders, donnees }) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, econome = !!navigator.connection?.saveData;
   const lieux = [], v = new THREE.Vector3();
-  let actif = null, horloge = 0, relire = 0;
+  let actif = null, horloge = 0, relire = 0, reprise = 0;
 
   const toile = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c, x:c.getContext('2d'), t }; };
   const domaine = (l) => new URL(l.d.site).hostname.replace('www.', '');
@@ -110,8 +110,8 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
   const couper = (l) => l?.film?.pause();
   document.addEventListener('visibilitychange', () => { if (document.hidden) { couper(actif); actif = null; } });
 
-  /** lent : la machine peine, on fige les films ; nuit : 0 en plein jour, 1 la nuit */
-  function avancer(dt, camera, nuit, lent) {
+  /** nuit : 0 en plein jour, 1 la nuit */
+  function avancer(dt, camera, nuit) {
     if (!lieux.length) return;
     if ((relire -= dt) <= 0) { relire = RELIRE; lireBandeaux(); }
     let proche = null, mieux = PRES;
@@ -125,8 +125,9 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
       if (!calme) proche.bandeau.t.offset.x = (proche.bandeau.t.offset.x + dt * VITESSE / proche.bandeau.c.width) % 1;
       if ((horloge += dt) > AFFICHE) { horloge = 0; proche.tour++; dessinerAffiche(proche); }
     }
-    const film = calme || econome || lent || document.hidden ? null : proche;
+    const film = calme || econome || document.hidden ? null : proche;
     if (film !== actif) { couper(actif); actif = film; if (film) lancerFilm(film); }
+    else if (film?.film?.src && film.film.paused && (reprise -= dt) <= 0) { reprise = 1; lancerFilm(film); }   // le navigateur a mis le film en pause : on le relance
   }
 
   return { poser, avancer, messages:(brand) => { const l = lieux.find(q => q.brand === brand); return { site:l.d.site, domaine:domaine(l), liste:messages(l) }; }, lieux, get actif() { return actif; } };

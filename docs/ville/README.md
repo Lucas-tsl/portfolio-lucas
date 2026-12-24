@@ -160,7 +160,7 @@ La caisse du jeu reste simulée. Sous chaque marque du panier, et sur le ticket,
 - **Changer les produits** : `vitrines.json`. Chaque emplacement a deux gradins, `[devant, derrière]`.
 - **Changer un film** : ses plans dans `ecrans.json`, puis `python3 tools/ville/ecrans.py jozz`. Seulement des vidéos ou des photos publiées par la marque sur son site. Une vidéo YouTube ne peut pas devenir une texture 3D. Pur Eden n'a pas de vidéo sur son site : son film est monté à partir de ses photos.
 - **Offres** : ne jamais les écrire dans `vitrines.json`. Le serveur relit le bandeau du haut de chaque site, au plus toutes les 30 minutes, et le jeu l'affiche avec « En ce moment sur… ». Une offre retirée du site, ou dont la date de fin est passée, disparaît. Si un site ne répond pas, seules restent les phrases permanentes. Si un site change de thème, corriger `SOURCES` (`ville-bandeaux.ts`).
-- Un seul film tourne à la fois, chargé en approchant de la boutique. Mouvement réduit, économie de données ou machine lente : image fixe.
+- Un seul film tourne à la fois, chargé en approchant de la boutique. Mouvement réduit ou économie de données : image fixe. Ne pas figer le film quand l'affichage ralentit : c'est devant la vitrine que la scène est la plus lourde, donc il se figeait sous les yeux du visiteur.
 - La lumière Blender n'atteint pas la devanture : `lumiere.js` y garantit un éclairage minimum, sinon les produits sont noirs la nuit.
 - Les écrans restent sous 80 % de luminosité le jour, 40 % la nuit (`DOUX`), et leur dos est uni : rien n'éblouit depuis l'intérieur.
 

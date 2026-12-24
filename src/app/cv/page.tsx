@@ -1,17 +1,12 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
-import { Download, Mail, Globe, Linkedin, Github, MapPin, Car } from "lucide-react";
-import { profile, skillGroups } from "@/data/portfolio-data";
-import {
-  noviRoles,
-  otherExperiences,
-  education,
-  certifications,
-  languages,
-  strengths,
-  interests,
-} from "@/data/career-data";
+import localFont from "next/font/local";
+import { Download } from "lucide-react";
+import { profile } from "@/data/portfolio-data";
+import { cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvSkills } from "@/data/cv-data";
 import { PrintButton } from "@/components/cv/print-button";
 import { BASE_URL } from "@/lib/site";
+import styles from "./cv.module.css";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -25,51 +20,70 @@ export const metadata: Metadata = {
   },
 };
 
-/* Projets retenus pour le CV : courts, orientés résultat */
-const cvProjects = [
-  {
-    title: "Navi — Hub d'engagement e-commerce",
-    stack: "WordPress · PrestaShop · PHP · JS",
-    text: "Plugin et module regroupant cookies (Consent Mode V2), accessibilité, panier sticky et bulles vidéo derrière un seul bouton.",
-  },
-  {
-    title: "Kaizen Formations",
-    stack: "Next.js 16 · TypeScript · Tailwind",
-    text: "Site vitrine d'un organisme de formation : catalogue filtrable, pages détaillées, données structurées JSON-LD.",
-  },
-  {
-    title: "Automatisation interne Groupe NOVI",
-    stack: "Python · Pandas · Google Sheets",
-    text: "Bots de publication d'avis clients et monitoring du tunnel de commande pour fiabiliser des tâches répétitives.",
-  },
-];
+const zenKaku = localFont({
+  src: [
+    { path: "./fonts/zen-kaku-gothic-new-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/zen-kaku-gothic-new-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/zen-kaku-gothic-new-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-cv",
+});
+const delaGothic = localFont({
+  src: "./fonts/dela-gothic-one-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-cv-title",
+});
 
-/** Nombre de missions affichées par poste NOVI (pour tenir sur une page A4) */
-const missionsShown = [4, 3];
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
+function Row({ title, tight, children }: { title: string; tight?: boolean; children: React.ReactNode }) {
   return (
-    <h2 className="mb-2.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">
-      {children}
-      <span className="h-px flex-1 bg-zinc-200" aria-hidden="true" />
-    </h2>
+    <section className={tight ? `${styles.row} ${styles.tight}` : styles.row}>
+      <h2 className={styles.label}>{title}</h2>
+      <div>{children}</div>
+    </section>
   );
 }
 
-function SideTitle({ children }: { children: React.ReactNode }) {
+function Entries({ items }: { items: typeof cvExperience }) {
+  return items.map((e) => (
+    <div key={`${e.title}-${e.detail}`} className={styles.entry}>
+      <div className={styles.head}>
+        <h3>
+          {e.title}
+          <span>, {e.detail}</span>
+        </h3>
+        {e.period && <p className={styles.period}>{e.period}</p>}
+      </div>
+      {e.text && <p>{e.text}</p>}
+      {e.points && (
+        <ul className={styles.points}>
+          {e.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  ));
+}
+
+function Pairs({ items }: { items: typeof cvSkills }) {
   return (
-    <h2 className="mb-1.5 text-[9.5px] font-bold uppercase tracking-[0.2em] text-emerald-400">{children}</h2>
+    <dl className={styles.pairs}>
+      {items.map((i) => (
+        <Fragment key={i.label}>
+          <dt>{i.label}</dt>
+          <dd>{i.text}</dd>
+        </Fragment>
+      ))}
+    </dl>
   );
 }
 
 export default function CvPage() {
   const contactLines = [
-    { icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
-    { icon: Globe, label: BASE_URL.replace("https://", ""), href: BASE_URL },
-    { icon: Linkedin, label: "linkedin.com/in/lucas-tsl", href: profile.linkedin },
-    { icon: Github, label: "github.com/Lucas-tsl", href: profile.github },
-    { icon: MapPin, label: "Bordeaux · hybride ou à distance" },
-    { icon: Car, label: "Permis B" },
+    { label: profile.email, href: `mailto:${profile.email}` },
+    { label: BASE_URL.replace("https://", ""), href: BASE_URL },
+    { label: "linkedin.com/in/lucas-tsl", href: profile.linkedin },
+    { label: "github.com/Lucas-tsl", href: profile.github },
   ];
 
   return (
@@ -98,164 +112,46 @@ export default function CvPage() {
         <article
           id="cv-sheet"
           aria-label="CV de Lucas Troteseil"
-          className="mx-auto grid h-[297mm] w-[210mm] grid-cols-[64mm_1fr] overflow-hidden bg-white text-zinc-800 shadow-xl ring-1 ring-zinc-200 print:shadow-none print:ring-0"
+          className={`${styles.sheet} ${zenKaku.variable} ${delaGothic.variable} shadow-xl ring-1 ring-zinc-200 print:shadow-none print:ring-0`}
         >
-          {/* ── Colonne latérale ───────────────────────────── */}
-          <aside className="flex flex-col gap-4 bg-zinc-950 px-6 py-8 text-zinc-300">
+          <header className={styles.row}>
+            <svg viewBox="0 0 130 130" className={styles.seal} aria-hidden="true">
+              <path fill="#CF2F14" d="M9 3 Q34 0.5 66 1 Q98 0 121 3.5 Q127.5 4 128 11 Q130.5 38 129.5 66 Q130 98 127 120 Q126.5 127 119 127.5 Q92 130 63 129 Q33 130.5 10 127.5 Q3.5 127 3 120 Q0 95 1 64 Q0 32 2.5 10 Q3 3.5 9 3 Z" />
+              <path fill="#F6F7F6" d="M19 20 L32 18.5 L31.5 98.5 L111 98 L112 111 L18.5 111.5 Z M42.5 19 L111.5 18.5 L111 52.5 L98.5 51 L98.5 31.5 L83 31.5 L83.5 87 L70 88.5 L70.5 31.5 L55 32 L55 51.5 L42 52.5 Z" />
+            </svg>
             <div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500 text-lg font-extrabold text-zinc-950" aria-hidden="true">
-                LT
-              </div>
-              <p className="mt-3 text-[10.5px] leading-snug text-zinc-400">
-                Disponible dès maintenant pour des projets.
-                <span className="mt-1 block font-semibold text-emerald-400">
-                  Poste recherché à partir de septembre 2027.
-                </span>
+              <p className={styles.name}>{profile.name}</p>
+              <p className={styles.role}>Chef de projet Data / IA et développeur web</p>
+              <p className={styles.available}>
+                Disponible dès maintenant pour des projets. Je cherche un poste à partir de septembre 2027.
+              </p>
+              <p className={styles.contact}>
+                {contactLines.map(({ label, href }) => (
+                  <a key={label} href={href}>
+                    {label}
+                  </a>
+                ))}
               </p>
             </div>
-
-            <section>
-              <SideTitle>Contact</SideTitle>
-              <ul className="space-y-1.5 text-[10px]">
-                {contactLines.map(({ icon: Icon, label, href }) => (
-                  <li key={label} className="flex items-center gap-2">
-                    <Icon size={11} className="shrink-0 text-emerald-400" aria-hidden="true" />
-                    {href ? (
-                      <a href={href} className="break-all text-zinc-200 hover:text-white">{label}</a>
-                    ) : (
-                      <span>{label}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <SideTitle>Compétences</SideTitle>
-              <ul className="space-y-2">
-                {skillGroups.map((g) => (
-                  <li key={g.id}>
-                    <p className="text-[10px] font-semibold text-white">{g.name}</p>
-                    <p className="text-[9.5px] leading-snug text-zinc-400">{g.items.slice(0, 6).join(" · ")}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <SideTitle>Langues</SideTitle>
-              <ul className="space-y-1 text-[10px]">
-                {languages.map((l) => (
-                  <li key={l.label}>
-                    <span className="font-semibold text-white">{l.label}</span>
-                    <span className="text-zinc-400"> — {l.level}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <SideTitle>Atouts</SideTitle>
-              <p className="text-[10px] leading-relaxed">{strengths.join(" · ")}</p>
-            </section>
-
-            <section>
-              <SideTitle>Centres d&apos;intérêt</SideTitle>
-              <ul className="space-y-0.5 text-[10px]">
-                {interests.map((i) => (
-                  <li key={i.label}>
-                    <span className="font-semibold text-white">{i.label} :</span> {i.detail}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </aside>
-
-          {/* ── Colonne principale ─────────────────────────── */}
-          <div className="flex flex-col gap-5 px-8 pb-7 pt-8">
-            <header>
-              <p className="text-[10.25px] font-semibold uppercase tracking-[0.25em] text-amber-700">
-                Portfolio · {BASE_URL.replace("https://", "")}
-              </p>
-              <p className="mt-1 text-[30px] font-extrabold leading-none tracking-tight text-zinc-950">{profile.name}</p>
-              <p className="mt-1.5 text-[13px] font-semibold text-emerald-700">{profile.title}</p>
-              <p className="mt-2 text-[11.25px] leading-relaxed text-zinc-600">{profile.tagline}</p>
-            </header>
-
-            <section>
-              <SectionTitle>Expérience professionnelle</SectionTitle>
-              <div className="space-y-2.5">
-                <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[12.5px] font-bold text-zinc-950">Groupe NOVI · Bordeaux</p>
-                    <p className="shrink-0 text-[10.25px] font-medium text-zinc-500">Alternance depuis sept. 2024</p>
-                  </div>
-                  <div className="mt-1 space-y-2 border-l-2 border-emerald-500 pl-3">
-                    {noviRoles.map((r, idx) => (
-                      <div key={r.role}>
-                        <div className="flex items-baseline justify-between gap-2">
-                          <p className="text-[11.25px] font-semibold text-zinc-900">{r.role}</p>
-                          <p className="shrink-0 text-[10.25px] text-zinc-500">{r.period}</p>
-                        </div>
-                        <ul className="mt-0.5 list-disc space-y-0.5 pl-3.5 text-[10.25px] leading-snug text-zinc-600 marker:text-emerald-500">
-                          {r.missions.slice(0, missionsShown[idx] ?? 2).map((m) => (
-                            <li key={m}>{m}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {otherExperiences.map((e) => (
-                  <div key={e.company}>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-[11.25px] font-semibold text-zinc-900">
-                        {e.role} <span className="font-normal text-zinc-500">· {e.company}, {e.location} · {e.type}</span>
-                      </p>
-                      <p className="shrink-0 text-[10.25px] text-zinc-500">{e.period}</p>
-                    </div>
-                    <p className="text-[10.25px] leading-snug text-zinc-600">{e.description}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <SectionTitle>Formation</SectionTitle>
-              <ul className="space-y-2">
-                {education.map((ed) => (
-                  <li key={ed.degree} className="flex items-baseline justify-between gap-2">
-                    <p className="text-[11.25px] font-semibold text-zinc-900">
-                      {ed.degree} <span className="font-normal text-zinc-500">· {ed.school}</span>
-                    </p>
-                    <p className="shrink-0 text-[10.25px] text-zinc-500">{ed.period}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <SectionTitle>Projets sélectionnés</SectionTitle>
-              <ul className="space-y-2">
-                {cvProjects.map((p) => (
-                  <li key={p.title}>
-                    <p className="text-[11.25px] font-semibold text-zinc-900">
-                      {p.title} <span className="font-normal text-emerald-700">· {p.stack}</span>
-                    </p>
-                    <p className="text-[10.25px] leading-snug text-zinc-600">{p.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <SectionTitle>Certifications</SectionTitle>
-              <p className="text-[10.25px] leading-relaxed text-zinc-600">
-                {certifications.map((c) => `${c.label} (${c.issuer}, ${c.year})`).join(" · ")}
-              </p>
-            </section>
-          </div>
+          </header>
+          <Row title="Expérience">
+            <Entries items={cvExperience} />
+          </Row>
+          <Row title="Projets">
+            <Entries items={cvProjects} />
+          </Row>
+          <Row title="Formation" tight>
+            <Entries items={cvEducation} />
+          </Row>
+          <Row title="Compétences">
+            <Pairs items={cvSkills} />
+          </Row>
+          <Row title="Certifications">
+            <p>{cvCertifications}</p>
+          </Row>
+          <Row title="En plus">
+            <Pairs items={cvMore} />
+          </Row>
         </article>
       </div>
     </div>
