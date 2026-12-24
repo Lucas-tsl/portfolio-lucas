@@ -24,7 +24,7 @@ async function entrer(page: Page) {
   await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });
   await page.locator("#pseudo").fill("TestQuetes");
   await page.locator("#go").click();
-  await expect(page.locator("#qBtn")).toBeVisible();
+  await expect(page.locator('#pause [data-b="quetes"]')).not.toHaveClass(/hidden/);
   return erreurs;
 }
 const jeu = (page: Page, id: string) => page.evaluate((j) => window.__game.quetes.progres.etat.jeux[j], id);
@@ -158,7 +158,8 @@ test.describe("Quêtes de la ville", () => {
     await page.goto("/ville/index.html");
     await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });
     await page.locator("#go").click();
-    await expect(page.locator("#mapWrap")).toBeVisible();
+    await expect(page.locator("#cadre")).toBeVisible();
+    await expect(page.locator('#pause [data-b="quetes"]')).toHaveClass(/hidden/);
     expect(erreurs).toEqual([]);
   });
 });

@@ -509,6 +509,7 @@
 <link rel="stylesheet" href="js/videos.css">
 <link rel="stylesheet" href="js/essais.css">
 <link rel="stylesheet" href="css/salon.css">
+<link rel="stylesheet" href="css/plein-cadre.css">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three.module.min.js",
@@ -564,25 +565,22 @@
       <span><kbd>Souris</kbd></span><span>Regarder autour</span>
       <span><kbd>Clic</kbd> <kbd>E</kbd></span><span>Prendre un produit, parler au vendeur</span>
       <span><kbd>Maj</kbd></span><span>Courir</span>
-      <span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Écrire dans le chat (Tab libère aussi la souris)</span>
-      <span><kbd>J</kbd></span><span>Carnet de quêtes et mini-jeux</span>
-      <span><kbd>V</kbd></span><span>Activer / couper le micro</span>
-      <span><kbd>G</kbd></span><span>Saluer, applaudir, danser…</span>
-      <span><kbd>C</kbd></span><span>Vue à la 1re ou à la 3e personne</span>
-      <span><kbd>Échap</kbd></span><span>Pause / reposer le produit</span>
+      <span><kbd>Tab</kbd></span><span>Visiteurs, chat et micro</span>
+      <span><kbd>T</kbd></span><span>L’action proposée en bas de l’écran</span>
+      <span><kbd>Échap</kbd></span><span>Menu, ou reposer le produit</span>
     </div>
     <div class="keys hidden" id="keysTouch">
       <span><kbd>Joystick</kbd></span><span>Se déplacer (pouce gauche)</span>
       <span><kbd>Glisser</kbd></span><span>Regarder (pouce droit)</span>
-      <span><kbd>Toucher</kbd> <kbd>✋</kbd></span><span>Interagir avec ce que vise le point central</span>
-      <span><kbd>🎤</kbd> <kbd>💬</kbd> <kbd>👁</kbd></span><span>Micro, chat, vue 1re / 3e personne</span>
+      <span><kbd>Bouton rond</kbd></span><span>Interagir avec ce que vise le point central</span>
+      <span><kbd>Menu</kbd></span><span>Plan, panier, quêtes, visiteurs, paramètres</span>
     </div>
     <label class="pseudoRow"><span>Votre pseudo <small>(pas de nom ni prénom, juste un pseudo)</small></span>
       <input id="pseudo" maxlength="16" autocomplete="off" spellcheck="false" placeholder="ex. Flocon42">
       <small class="rules">Chat modéré : insultes filtrées, liens masqués, pas de données personnelles. Un visiteur vous gêne ? Masquez-le ou signalez-le depuis la liste « en ligne ».</small></label>
-    <button class="setOpen" id="setOpen" type="button">⚙ Paramètres <small>son, qualité, commandes, micro…</small></button>
+    <button class="setOpen" id="setOpen" type="button">Paramètres <small>son, qualité, commandes, micro…</small></button>
     <button class="btn" id="go">Entrer dans la ville</button>
-    <p class="note">Prototype v2.16 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
+    <p class="note">Prototype v2.17 · Les quatre marques avec leurs vrais produits, photos et logos.</p>
   </div>
 </div>
 
@@ -598,12 +596,12 @@
   <div class="codex" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
     <header class="cxHead">
       <div class="cxAvatar" aria-hidden="true">LT</div>
-      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.16</span></p></div>
+      <div><p class="cxKicker">Le carnet du créateur</p><h1 id="cxTitle">La ville du Groupe Novi</h1><p class="cxBy">par <b>Lucas Troteseil</b>, développeur web · <span class="ver">Prototype v2.17</span></p></div>
       <button class="cxClose" id="aboutClose" aria-label="Fermer">✕</button>
     </header>
     <nav class="cxTabs" role="tablist">
-      <button class="on" data-cx="jeu">🏘️ Le jeu</button><button data-cx="regles">🛡️ Règles</button><button data-cx="cmd">🎮 Commandes</button>
-      <button data-cx="dev">🛠️ Développement</button><button data-cx="tech">⚙️ Technique</button><button data-cx="credits">✨ Crédits</button>
+      <button class="on" data-cx="jeu">Le jeu</button><button data-cx="regles">Règles</button><button data-cx="cmd">Commandes</button>
+      <button data-cx="dev">Développement</button><button data-cx="tech">Technique</button><button data-cx="credits">Crédits</button>
     </nav>
     <div class="cxBody">
       <section data-cx="jeu">
@@ -639,12 +637,13 @@
             <dt><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Se déplacer</dd><dt><kbd>Maj</kbd></dt><dd>Courir</dd>
             <dt><kbd>Souris</kbd></dt><dd>Regarder</dd><dt><kbd>Clic</kbd> <kbd>E</kbd></dt><dd>Interagir</dd>
             <dt><kbd>C</kbd></dt><dd>Vue 1re / 3e personne</dd><dt><kbd>M</kbd></dt><dd>Plan de la ville</dd><dt><kbd>B</kbd></dt><dd>Panier</dd>
-            <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Libérer la souris</dd>
+            <dt><kbd>T</kbd></dt><dd>L’action proposée en bas de l’écran</dd>
+            <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Visiteurs, chat et micro</dd>
             <dt><kbd>V</kbd></dt><dd>Micro (ou appuyer pour parler)</dd><dt><kbd>Échap</kbd></dt><dd>Menu et paramètres</dd></dl></div>
           <div><h3>Téléphone (paysage)</h3><dl class="cxKeys">
             <dt>Joystick</dt><dd>Se déplacer, au bord pour courir</dd><dt>Glisser</dt><dd>Regarder</dd>
-            <dt>✋</dt><dd>Interagir avec ce que vise le point</dd><dt>🎤 💬</dt><dd>Micro et chat</dd>
-            <dt>👁</dt><dd>Changer de vue</dd><dt>⏸</dt><dd>Menu et paramètres</dd></dl></div>
+            <dt>Bouton rond</dt><dd>Prendre ou parler, selon ce que vise le point</dd><dt>Loupe</dt><dd>Regarder de près</dd>
+            <dt>Menu</dt><dd>Plan, panier, quêtes, visiteurs et micro, paramètres</dd></dl></div>
         </div>
       </section>
       <section data-cx="dev" hidden>
@@ -676,7 +675,8 @@
           <li><b>v2.13 · Comme sur la photo</b><span>Coffrets, étiquettes, tubes, palettes et tissus portent la vraie face du produit, prise sur les photos officielles, avec ses vraies couleurs et proportions. Les quatre boutiques sont éclairées par une lumière calculée dans Blender. Le jeu est plus fluide et les rayons restent toujours pleins.</span></li>
           <li><b>v2.14 · Noël et la météo</b><span>La neige se pose sur les toits et les pavés, et garde les traces de pas. Un sapin de 12 m, le traîneau du Père Noël et un spectacle où les guirlandes suivent la musique. Sept temps, du ciel clair à l’orage, et quatre saisons en plus de Noël.</span></li>
           <li><b>v2.15 · On se parle, on joue</b><span>Un vendeur IA au comptoir de chaque boutique : il conseille les produits du catalogue et mène jusqu’au rayon, où un cadre montre le produit. Un nouveau salon multijoueur, avec huit gestes, un personnage à choisir et des salons privés. Une chasse aux quatre sceaux, cinq mini-jeux et douze étoiles cachées.</span></li>
-          <li class="now"><b>v2.16 · Vitrines et tours de main</b><span>De vraies vitrines, avec des produits à prendre depuis la rue, un écran et un bandeau défilant. Deux mains, et un personnage plus naturel. Les vidéos des marques dans la fiche produit, des bouchons qui s’ouvrent sur un vrai goulot, et les parfums de 15, 30 et 100 ml côte à côte, à l’échelle. Chaque article d’un coffret et chaque teinte d’une palette se testent. Le panier ouvre les produits choisis sur les vrais sites.</span></li>
+          <li><b>v2.16 · Vitrines et tours de main</b><span>De vraies vitrines, avec des produits à prendre depuis la rue, un écran et un bandeau défilant. Deux mains, et un personnage plus naturel. Les vidéos des marques dans la fiche produit, des bouchons qui s’ouvrent sur un vrai goulot, et les parfums de 15, 30 et 100 ml côte à côte, à l’échelle. Chaque article d’un coffret et chaque teinte d’une palette se testent. Le panier ouvre les produits choisis sur les vrais sites.</span></li>
+          <li class="now"><b>v2.17 · Plein cadre</b><span>La ville occupe tout l’écran. Il ne reste que le nom du lieu, un menu unique et l’action du moment, avec la touche T. Le vendeur parle en sous-titres, face à vous. La carte, le panier, les quêtes et les visiteurs s’ouvrent depuis le menu, un seul à la fois. La fiche produit place l’objet au centre, entre le texte et les photos.</span></li>
         </ol>
       </section>
       <section data-cx="tech" hidden>
@@ -705,13 +705,13 @@
 <div id="pause" class="overlay hidden gameMenu">
   <nav class="gmSide">
     <p class="gmKicker">La ville du Groupe Novi</p>
-    <h1 id="gmTitle">Pause</h1>
-    <button class="gmBtn primary" id="resume">▶&nbsp; Reprendre</button>
-    <button class="gmBtn on" data-pane="gmSettings">⚙&nbsp; Paramètres</button>
-    <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">📊&nbsp; Statistiques</button>
-    <button class="gmBtn" id="aboutBtn2">📖&nbsp; À propos &amp; règles</button>
-    <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">↩&nbsp; Retour au portfolio<small>La page du projet sur lucas-troteseil.fr</small></a>
-    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.16</span></p>
+    <h1 id="gmTitle">Menu</h1>
+    <button class="gmBtn primary" id="resume">Reprendre</button>
+    <button class="gmBtn on" data-pane="gmSettings">Paramètres</button>
+    <button class="gmBtn" data-pane="gmStats" id="gmStatsBtn">Statistiques</button>
+    <button class="gmBtn" id="aboutBtn2">À propos et règles</button>
+    <a class="gmBtn out" id="gmPortfolio" href="https://lucas-troteseil.fr/projects/ville-groupe-novi">Retour au portfolio<small>lucas-troteseil.fr</small></a>
+    <p class="gmFoot">Échap : reprendre · <span class="ver">Prototype v2.17</span></p>
   </nav>
   <section class="gmPanel" id="gmSettings"><h2>Paramètres</h2><div class="settings" data-settings></div></section>
   <section class="gmPanel hidden" id="gmStats"><h2>Statistiques de visite</h2>
@@ -724,8 +724,8 @@
 <div id="loupe" class="hidden" aria-hidden="true"></div>
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
-<div id="help">ZQSD : se déplacer · Clic / E : interagir · F : regarder de près · Maj : courir · C : vue · Entrée : chat · Tab : souris libre · V : micro · B : panier · G : gestes · J : quêtes · Échap : pause</div>
-<div id="badge" class="hidden">Prototype v2.16</div>
+<div id="help"><b>ZQSD</b> pour marcher, <b>la souris</b> pour regarder, <b>un clic</b> pour prendre, <b>Échap</b> pour le menu</div>
+<div id="badge" class="hidden">Prototype v2.17</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
 <div id="plan" class="overlay hidden">
@@ -761,7 +761,7 @@
 <div id="rotate"><div><div class="ph"></div>Tournez votre téléphone<br><small style="font-weight:400;opacity:.8">La ville se visite en mode paysage.</small></div></div>
 
 <div id="inspect" class="hidden">
-  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir<span id="insTester"> · <kbd>Espace</kbd> tester</span></div>
+  <div id="insHint">Glisser : tourner · Molette ou double-clic : s’approcher du détail visé<span class="insTouches"> · <kbd>L</kbd> lire l’étiquette · <kbd>O</kbd> ouvrir<span id="insTester"> · <kbd>Espace</kbd> tester</span></span></div>
   <aside id="insPhoto">
     <div id="insPhotoBox"><img id="insImg" alt=""><span id="insPhotoEmpty">Photo du produit</span></div>
     <div id="vidCadre"></div>
@@ -770,6 +770,7 @@
     <div id="vidPied" class="hidden"></div>
   </aside>
   <section id="insSheet">
+  <div id="insCorps">
   <div id="insTitle"><small id="insBrand"></small><span id="insName"></span><div id="insPrice"></div><div id="insBadges"></div></div>
   <div id="insShades" class="hidden" role="group" aria-label="Teintes"></div>
   <div id="insFormats" class="hidden" role="group" aria-label="Contenance"></div>
@@ -782,6 +783,7 @@
     <button class="ibtn" id="b-recyc" data-k="recyclage">Recyclage</button>
   </div>
   <div id="insPanel"><h3 id="insPTitle"></h3><div id="insPText"></div><div class="demo" id="insDemo"></div></div>
+  </div>
   <div class="insCta"><button id="insAdd" class="buyBtn" type="button">Ajouter au panier</button>
     <a id="insBuy" class="buyBtn ghostBuy" href="#" target="_blank" rel="noopener">Acheter directement sur le site ↗</a>
     <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche complète ↗</a></div>
@@ -826,6 +828,7 @@ import { SAISONS, TEMPS, saisonDuJour, saisonValide, tempsValide } from './js/sa
 import { creerMultijoueur } from './js/multijoueur.js';
 import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
+import { creerPleinCadre } from './js/plein-cadre.js';
 import { creerRepere } from './js/repere.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
@@ -3970,7 +3973,7 @@ function setView(v) {
   toast(v === 'tp' ? 'Vue à la 3e personne' : 'Vue à la 1re personne', v === 'tp' ? 'Vous voyez votre personnage, comme les autres visiteurs le voient.' : 'Vous voyez la ville par les yeux de votre personnage.', 1800);
 }
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
-const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', ptt:false, chatSounds:true, voiceVol:1 };
+const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', carte:false, ptt:false, chatSounds:true, voiceVol:1 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
 const LOUPE = creerLoupe({ camera, settings, player, afficher:(k, x) => { const e = $('loupe'); e.classList.toggle('hidden', k < .06); e.textContent = '×' + x.toFixed(1).replace('.', ','); $('tZoom').classList.toggle('on', k > .1); } });
 // Anciennes versions : Noël et neige étaient des cases à cocher enregistrées, qui restaient sur Noël toute l'année
@@ -3992,7 +3995,7 @@ function renderSettings() {
     return `<label class="srow"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="range" min="${min}" max="${max}" step="${step}" data-s="${k}" value="${v}" style="--v:${pc}%"><output>${FMT[k](v)}</output></label>`; };
   const chk = (k, label, sub = '') => `<label class="scheck"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-s="${k}" ${settings[k] ? 'checked' : ''}></label>`;
   const sel = (k, label, opts) => `<label class="srow"><span>${label}</span><select data-s="${k}">${opts.map(([v, l]) => `<option value="${v}" ${settings[k] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
-  const tabs = [['ctl', '🎮 Commandes'], ['gfx', '🖥️ Affichage'], ['snd', '🔊 Audio'], ['voice', '🎤 Voix & chat']];
+  const tabs = [['ctl', 'Commandes'], ['gfx', 'Affichage'], ['snd', 'Audio'], ['voice', 'Voix & chat']];
   document.querySelectorAll('[data-settings]').forEach(box => {
     box.innerHTML = `<div class="stabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === setTab ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="spage" data-page="ctl" ${setTab === 'ctl' ? '' : 'hidden'}>
@@ -4002,12 +4005,13 @@ function renderSettings() {
         <h4>Touches</h4>
         <div class="skeys"><span><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Se déplacer · <kbd>Maj</kbd> courir</span>
           <span><kbd>E</kbd> / clic</span><span>Interagir</span><span><kbd>C</kbd></span><span>Vue 1re / 3e personne</span>
-          <span><kbd>M</kbd></span><span>Plan de la ville</span><span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Chat · libérer la souris</span>
+          <span><kbd>T</kbd></span><span>L’action proposée en bas de l’écran</span><span><kbd>M</kbd></span><span>Plan de la ville</span><span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Chat · visiteurs et micro</span>
           <span><kbd>V</kbd></span><span>Micro</span></div>
       </div>
       <div class="spage" data-page="gfx" ${setTab === 'gfx' ? '' : 'hidden'}>
         ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse · téléphones'], ['medium', 'Moyenne'], ['high', 'Haute']])}
         ${rng('fov', 'Champ de vision', 55, 95, 1)}
+        ${chk('carte', 'Mini-carte à l’écran', 'Toujours visible en haut à droite, en plus du plan (touche M)')}
         ${sel('time', 'Heure', [['auto', 'Cycle jour/nuit'], ['day', 'Jour'], ['dusk', 'Coucher de soleil'], ['night', 'Nuit']])}
         ${sel('theme', 'Saison', [['auto', `Auto · ${SAISONS[saisonDuJour()]}`], ...Object.entries(SAISONS)])}
         ${sel('meteo', 'Météo', [['auto', 'Auto · change toutes les 4 minutes'], ...Object.entries(TEMPS).map(([k, t]) => [k, t.nom])])}
@@ -4229,7 +4233,7 @@ function setTarget(t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = t.userData.kind !== 'remote';   // un visiteur bouge : pas de cadre autour de lui
     $('crosshair').classList.add('active');
     const u = t.userData, label = u.invite ? u.invite : u.libelle ? u.libelle : u.kind === 'spectacle' ? 'Lancer le spectacle de lumières' : u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? MULTI.invite(u) : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
-    $('prompt').textContent = isTouch ? label : `${label}  ·  Clic / E`;
+    $('prompt').textContent = label;
     $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.court ? u.court : u.kind === 'spectacle' ? 'Lancer' : u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? 'Saluer' : u.kind === 'npc' ? 'Parler' : u.kind === 'trend' ? 'Lire' : 'Prendre';
   } else {
     hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden'); $('tAct').classList.remove('ready'); $('tActLbl').textContent = '';
@@ -4266,7 +4270,6 @@ function checkZone() {
   if (z !== currentZone) {
     currentZone = z;
     if (z) {
-      toast(z.brand.name, `${z.brand.tagline} · Approchez-vous des étagères`);
       stats.shops[z.brand.name] = (stats.shops[z.brand.name] || 0) + 1; saveStats(); track('shop', z.brand.name);
       setChord(BRANDS.indexOf(z.brand)); greet(z);
     }
@@ -4335,8 +4338,8 @@ function renderStats() {
 }
 function openMenu(pane = 'gmSettings') {
   $('pause').classList.toggle('fromStart', !started);
-  $('gmTitle').textContent = started ? 'Pause' : 'Paramètres';
-  $('resume').innerHTML = started ? '▶&nbsp; Reprendre' : '←&nbsp; Retour';
+  $('gmTitle').textContent = started ? 'Menu' : 'Paramètres';
+  $('resume').innerHTML = started ? 'Reprendre' : 'Retour';
   showPane(pane); $('pause').classList.remove('hidden');
 }
 function showPane(id) {
@@ -4544,8 +4547,8 @@ function checkoutMode() {
   const free = co.sub >= SHIP.freeFrom;
   $('scanList').insertAdjacentHTML('beforeend', `<div class="sum"><span>Sous-total</span><b>${euro(co.sub)}</b></div>`);
   $('quizQ').textContent = 'Comment récupérer vos achats ?';
-  $('quizOpts').innerHTML = `<button data-m="shop">🛍️ Je repars avec mes achats<br><small>Retrait en boutique · gratuit</small></button>
-    <button data-m="ship">📦 Livraison à domicile<br><small>${free ? 'Offerte dès ' + euro(SHIP.freeFrom) : euro(SHIP.price) + ' · offerte dès ' + euro(SHIP.freeFrom)}</small></button>`;
+  $('quizOpts').innerHTML = `<button data-m="shop">Je repars avec mes achats<br><small>Retrait en boutique · gratuit</small></button>
+    <button data-m="ship">Livraison à domicile<br><small>${free ? 'Offerte dès ' + euro(SHIP.freeFrom) : euro(SHIP.price) + ' · offerte dès ' + euro(SHIP.freeFrom)}</small></button>`;
   $('quizOpts').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { co.mode = b.dataset.m; checkoutPay(); }));
 }
 function checkoutPay() {
@@ -4626,11 +4629,11 @@ function drawMinimap() {
   mctx.fillStyle = '#9cc27a'; mctx.fillRect(0, 0, S, S);
   mctx.fillStyle = '#e2d9c8'; mctx.fillRect(X(-17), Z(-17), 34 * k, 34 * k);
   mctx.fillStyle = '#6fb6d6'; mctx.beginPath(); mctx.arc(X(0), Z(0), 2.5 * k, 0, Math.PI * 2); mctx.fill();
-  mctx.font = '600 18px system-ui, sans-serif'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
+  mctx.font = '700 17px Geist, system-ui, sans-serif'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
   shopZones.forEach(zn => {
     const b = zn.box; mctx.fillStyle = zn.brand.primary;
     mctx.fillRect(X(b.min.x), Z(b.min.z), (b.max.x - b.min.x) * k, (b.max.z - b.min.z) * k);
-    mctx.fillStyle = '#fff'; mctx.fillText(zn.brand.short, X((b.min.x + b.max.x) / 2), Z((b.min.z + b.max.z) / 2));
+    mctx.fillStyle = '#09090b'; mctx.fillText(zn.brand.short, X((b.min.x + b.max.x) / 2), Z(b.max.z) + 13);
   });
   MULTI.points((x, z, c) => { mctx.fillStyle = c; mctx.strokeStyle = '#fff'; mctx.lineWidth = 2.5; mctx.beginPath(); mctx.arc(X(x), Z(z), 7, 0, Math.PI * 2); mctx.stroke(); mctx.fill(); });
   quetes.carte(mctx, X, Z);
@@ -4659,7 +4662,7 @@ function openPlan() {
     player.pos.copy(e.pos); player.yaw = e.yaw; player.pitch = -.05;
     closePlan(false);
   }));
-  $('plan').classList.remove('hidden'); $('resumeHint').classList.add('hidden');
+  drawMinimap(); $('plan').classList.remove('hidden'); $('resumeHint').classList.add('hidden');
   if (locked) { suppressPause = true; document.exitPointerLock(); }
 }
 function closePlan(viaKey) {
@@ -4668,7 +4671,6 @@ function closePlan(viaKey) {
   if (dragMode || isTouch) return;
   if (viaKey) showResume(); else requestLock();
 }
-mm.addEventListener('click', openPlan);
 
 /* =========================================================
    QUIZ « QUEL PARFUM POUR MOI ? » + FLÈCHE DE GUIDAGE
@@ -5041,17 +5043,18 @@ function showInfo(k, count) {
   if (count) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
   $('insPTitle').textContent = `${PANEL_TITLES[k]} · ${p.name}`;
   $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
+  const corps = $('insCorps'); corps.scrollTop = count ? $('insBtns').offsetTop - corps.offsetTop : 0;   // un onglet choisi remonte avec son texte
   if (cmp) $('insPText').querySelectorAll('[data-voir]').forEach(b => b.addEventListener('click', () => { const q = productByName(brand, b.dataset.voir); if (!q || ins.busy) return; endInspectStats(); resetInspectExtras(); openInspect({ userData:{ product:q, brand } }); if (!$('b-comparer').classList.contains('hidden')) showInfo('comparer', false); }));
 }
 const petitEcran = matchMedia('(max-width:900px), (orientation:landscape) and (max-height:520px)');
 function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; sur petit écran, la galerie entre dans la fiche
   if (!ins.renderer) return;
-  const gal = $('insPhoto'), hote = petitEcran.matches ? $('insSheet') : $('inspect');
+  const gal = $('insPhoto'), hote = petitEcran.matches ? $('insCorps') : $('inspect');
   if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
-  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7, g = petitEcran.matches ? 0 : gal.getBoundingClientRect().right,
+  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7,
     l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
-    cx = side ? Math.max(l / 2, Math.min((g + l) / 2, l - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
-  const he = ESSAIS.hauteur(); $('inspect').style.setProperty('--cx', cx + 'px'); $('inspect').style.setProperty('--cw', (side ? 2 * Math.min(cx - g, l - cx) - 16 : W - 20) + 'px');
+    [g, d] = petitEcran.matches ? [0, side ? l : W] : [l + r.width, gal.offsetWidth ? gal.offsetLeft : W - l], cx = (g + d) / 2;   // bords libres de part et d'autre du produit
+  const he = ESSAIS.hauteur(); $('inspect').style.setProperty('--cx', cx + 'px'); $('inspect').style.setProperty('--cw', (side ? d - g - 16 : W - 20) + 'px');
   ins.renderer.setSize(W, H); ins.camera.aspect = W / H;
   ins.camera.setViewOffset(W, H, W / 2 - cx, (side ? he * .75 : (H - r.top) / 2 - 10 + (he && he + 14)), W, H); ins.recul = !side && he ? 1.8 : 1;
   ins.camera.updateProjectionMatrix();
@@ -5442,7 +5445,7 @@ document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === renderer.domElement;
   if (locked && (inspecting || planOpen || quizOpen)) { suppressPause = true; document.exitPointerLock(); return; }   // la souris est rendue trop tard : une fiche s'est ouverte entre-temps
   const justClosed = performance.now() - closedAt < 600;
-  if (!locked && started && !inspecting && !planOpen && !quizOpen && !dragMode && !suppressPause && !justClosed) openMenu(document.querySelector('.gmBtn.on[data-pane]') ? document.querySelector('.gmBtn.on[data-pane]').dataset.pane : 'gmSettings');
+  if (!locked && started && !inspecting && !planOpen && !quizOpen && !dragMode && !suppressPause && !justClosed) openMenu('gmCarte');
   if (locked) { lockWorked = true; $('pause').classList.add('hidden'); $('resumeHint').classList.add('hidden'); }
   suppressPause = false;
 });
@@ -5803,17 +5806,17 @@ addEventListener('keyup', e => { if (e.code === 'KeyV' && settings.ptt) pttUp();
 addEventListener('blur', pttUp);
 /* Tab : libère la souris (sans ouvrir la pause) pour cliquer sur le chat ou le micro ; Tab ou Entrée après un message : retour au jeu */
 let freeByKey = false;
-function setFreeMouse(on) {
-  if (on === freeByKey || isTouch) return;
-  freeByKey = on;
+function setFreeMouse(on, suite = false) {   // `suite` : un autre panneau s'ouvre, on ne reprend pas la souris
+  if (isTouch) { CADRE.visiteurs(on); if (!on) $('chatIn').blur(); return; }
+  if (on === freeByKey) return;
+  freeByKey = on; CADRE.visiteurs(on);
   if (on) {
     dragMode = true; suppressPause = true; keys.clear();
     if (document.pointerLockElement) document.exitPointerLock();
     $('crosshair').classList.add('hidden'); $('chat').classList.add('recent');
     if (net.id) $('chatIn').focus();
-    toast('Souris libre', 'Écrivez dans le chat, cliquez sur le micro… Tab pour revenir au jeu.', 2600);
   } else {
-    dragMode = false; $('chatIn').blur(); $('crosshair').classList.remove('hidden'); requestLock();
+    dragMode = false; $('chatIn').blur(); $('crosshair').classList.remove('hidden'); if (!suite) requestLock();
   }
 }
 $('chatSend').addEventListener('click', () => { sendChat(); $('chatIn').focus(); });
@@ -5913,6 +5916,7 @@ let mapT = 0;
 function frame() {
   if (mirror) { clock.getDelta(); requestAnimationFrame(frame); return; }   // la ville se met en pause : toute la puissance va au miroir
   const dt = Math.min(clock.getDelta(), .05);
+  CADRE.maj(dt);
   if (inspecting) {
     if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy -= ins.vy * Math.min(1, dt * (PRESENTOIR.but > .15 ? 6 : 2)); }
     ins.obj.rotation.set(ins.rx, ins.ry, ins.rz || 0); ins.obj.updateMatrixWorld(true);
@@ -5962,8 +5966,17 @@ const quetes = await creerQuetes({
     quizOpen = false; closedAt = performance.now(); if (dragMode || isTouch) return; if (clavier) showResume(); else requestLock();
   },
 });
+/* ---------- Interface plein cadre (js/plein-cadre.js) : lieu, menu unique, sous-titres du vendeur, action du moment ---------- */
+const CADRE = creerPleinCadre({
+  $, tactile:isTouch, vendeurs:VENDEURS, quetes, joueur:player, loupe:LOUPE, reglages:settings, demarre:() => started, zone:() => currentZone, souris:setFreeMouse,
+  plan:() => planOpen, ouvrirPlan:openPlan, fermerPlan:closePlan, dessinerCarte:drawMinimap, lieux:() => planEntries().map(e => e.zone ? { x:e.zone.brand.pos[0], z:e.zone.brand.pos[1] } : { x:0, z:0 }),
+  fenetre:() => quizOpen && !$('quiz').classList.contains('hidden'), fermerFenetre:c => { if (!$('quiz').classList.contains('hidden')) closeQuiz(c); },
+  enMain:() => inspecting, reposer:closeInspect, prendre:o => { if (!quetes.interagir(o)) openInspect(o); }, achat:() => !!(ins.achat && priceCents(ins.achat)),
+  comptoir:z => z.group.localToWorld(new THREE.Vector3(-4, 0, -1.15)), photo:(id, ref) => { const p = trouver(brandById(id), ref); return p && (p.images || [])[0] || ''; },
+  articles:() => cartCount(), ouvrirPanier:openCart, visiteurs:() => net.id ? net.players.size + 1 : 0, ouvrirMenu:() => openMenu('gmCarte'), commandes:() => openAbout('cmd'),
+});
 // crochet de test (sans effet en jeu)
-window.__game = { ESSAIS, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { CADRE, ESSAIS, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

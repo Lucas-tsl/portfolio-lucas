@@ -65,7 +65,7 @@ La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'u
 
 ### Demander conseil à un vendeur IA
 
-Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon, où un cadre entoure le produit. Il peut aussi faire visiter la boutique.
+Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon, où un cadre entoure le produit. Il peut aussi faire visiter la boutique. La conversation s'affiche en sous-titres, comme dans un film : le regard se tourne vers le vendeur, et seule sa dernière réplique reste à l'écran.
 
 ![Ambre, la conseillère IA des Senteurs Gourmandes, derrière son comptoir : elle répond à « Je cherche un parfum à la vanille » avec des parfums du catalogue](/images/blog/ville-groupe-novi/vendeur.webp)
 
@@ -132,7 +132,7 @@ Les seules images externes viennent des marques : les photos des produits, leurs
 
 Au début, je redessinais les emballages par le code : une couleur, un nom, un logo. De loin, l'illusion tenait. Une fois le coffret en main, à côté de sa vraie photo, on voyait que ce n'était pas le même.
 
-Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 177 images sont passées par là : coffrets, étiquettes, tubes, couvercles et fards de palettes, tissus de trousses.
+Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 178 images sont passées par là : coffrets, étiquettes, tubes, couvercles et fards de palettes, tissus de trousses.
 
 Certaines photos résistent. Sur le flacon de la base Glow+, l'encre dorée se confond avec le verre : le texte est donc repris sur l'étui, où il est imprimé en noir, puis replacé zone par zone.
 
@@ -188,7 +188,17 @@ La voix passe en pair à pair (WebRTC). Elle ne s'entend que de près, et des on
 
 ### Le téléphone d'abord
 
-Sur mobile, la ville se joue en paysage, avec un joystick, des boutons d'action, le micro et le chat. La qualité graphique se règle seule selon l'appareil. C'est la partie qui m'a demandé le plus d'allers-retours : une scène fluide sur un ordinateur peut vite faire chauffer un téléphone d'entrée de gamme.
+Sur mobile, la ville se joue en paysage, avec un joystick et un bouton d'action. Le plan, le panier, le micro et le chat sont rangés dans le menu. La qualité graphique se règle seule selon l'appareil. C'est la partie qui m'a demandé le plus d'allers-retours : une scène fluide sur un ordinateur peut vite faire chauffer un téléphone d'entrée de gamme.
+
+### Une interface qui s'efface
+
+À force d'ajouter des fonctions, j'avais couvert l'écran : mini-carte, chat, liste des visiteurs, panier, carnet, rappel des touches. Chacune était utile, mais ensemble elles cachaient la ville.
+
+La version 2.17 repart de la scène, qui occupe maintenant tout l'écran. Il ne reste que trois choses par-dessus : le nom du lieu, un menu et l'action du moment. Ce dernier bouton change selon la situation : choisir une boutique depuis la place, parler au vendeur une fois entré, prendre le produit devant lequel il vous a mené. Une seule touche, T, suffit pour aller de la place au panier.
+
+Le reste est rangé dans le menu, et un seul panneau s'ouvre à la fois.
+
+![Le menu de la ville sur la scène assombrie : reprendre, plan, panier, quêtes, visiteurs et paramètres à gauche, le plan des quatre boutiques à droite](/images/blog/ville-groupe-novi/menu.webp)
 
 ## Une vitrine qui se mesure
 
@@ -196,7 +206,7 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 
 ## Ce que j'en retiens
 
-- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.16, sa vingt-septième version, et chacune était jouable.
+- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.17, sa vingt-huitième version, et chacune était jouable.
 - **La sécurité ne s'ajoute pas à la fin.** Dès qu'un chat ouvert aux inconnus existe, la modération devient le sujet principal, avant les graphismes.
 - **Une IA se cadre avant de se montrer.** Le plus long n'a pas été de la faire parler, mais de décider ce qu'elle n'a pas le droit de dire.
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.

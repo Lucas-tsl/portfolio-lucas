@@ -126,10 +126,15 @@ const IMAGES = {
   async contenances(nav) {
     const v = await ouvrir(nav); await fiche(v, "657"); await v.page.locator('#insFormats [data-ml="30"]').click(); await v.page.waitForTimeout(800); await v.avance(2); return v.page;
   },
+  async menu(nav) {
+    const v = await ouvrir(nav); await placer(v.page, { de: [.3, 11], vers: [0, 0], haut: 1.6 }); await v.avance(4);
+    await v.page.evaluate(() => __game.CADRE.basculer("menu")); await v.avance(1); return v.page;
+  },
   async "ticket-de-caisse"(nav) {
     const v = await ouvrir(nav, { taille: [900, 900], qualite: "low" });
     await v.page.evaluate(() => { const G = __game, b = G.BRANDS.find((q) => q.id === "senteurs"); for (const n of ["Vanille Patchouli", "Vanille Noire"]) G.addToCart(b.products.find((p) => p.name === n), b); G.openCheckout(b); });
-    await v.page.locator('#quizOpts [data-m="shop"]').click(); await v.page.locator("#payGo").click(); await v.page.locator("#quizOpts [data-achat]").first().waitFor();
+    await v.page.locator('#quizOpts [data-m="shop"]').click(); await v.page.locator("#payGo").click(); await v.page.locator("#quizOpts [data-achat]").first().waitFor(); await v.avance(1);
+    await v.page.addStyleTag({ content: "#chat, #help, #cadre { visibility: hidden !important }" }); await v.page.waitForTimeout(1500);
     return v.page.locator("#quiz .card");
   },
   /* ---------- Page projet ---------- */
@@ -139,16 +144,17 @@ const IMAGES = {
     await v.page.addStyleTag({ content: "#chat, #help, #badge, #toast { visibility: hidden !important }" }); return v.page;
   },
   async carnet(nav) {
-    const v = await ouvrir(nav, { taille: [1120, 700], entrer: false }); await v.avance(2); await v.page.locator("#aboutBtn").click(); await v.page.locator('.cxTabs [data-cx="dev"]').click();
-    await v.page.evaluate(() => { const c = document.querySelector("#about .cxBody"); c.scrollTop = c.scrollHeight; }); return v.page;
+    const v = await ouvrir(nav, { taille: [1120, 700] }); await v.avance(2); await v.page.evaluate(() => { document.getElementById("aboutBtn2").click(); document.querySelector('.cxTabs [data-cx="dev"]').click(); });
+    await v.page.evaluate(() => { const c = document.querySelector("#about .cxBody"); c.scrollTop = c.scrollHeight; }); await v.page.waitForTimeout(1500); return v.page;
   },
   async parametres(nav) {
-    const v = await ouvrir(nav, { taille: [1120, 700] }); await v.avance(2); await v.page.evaluate(() => document.getElementById("pause").classList.remove("hidden"));
+    const v = await ouvrir(nav, { taille: [1120, 700] }); await v.avance(2); await v.page.evaluate(() => { __game.CADRE.basculer("menu"); document.querySelector('.gmBtn[data-pane="gmSettings"]').click(); });
     await v.page.evaluate(() => [...document.querySelectorAll("#gmSettings button")].find((b) => b.textContent.includes("Affichage")).click()); return v.page;
   },
   async mobile(nav) {
     const v = await ouvrir(nav, { taille: [844, 410], tactile: true, visiteurs: [{ name: "Zoé", x: 1.4, z: 8.4, yaw: 2.6, a: [1, 2, 3, 4, 1, 2, 0] }] });
-    await placer(v.page, { de: [0, 12.5], vers: [0, 0], haut: 1.6 }); await v.page.waitForTimeout(1500); await v.avance(5); return v.page;
+    await placer(v.page, { de: [0, 12.5], vers: [0, 0], haut: 1.6 }); await v.page.waitForTimeout(1500); await v.avance(5);
+    await v.page.addStyleTag({ content: "#chat, #toast { visibility: hidden !important }" }); return v.page;
   },
   async partage(nav) {
     const v = await ouvrir(nav, { taille: [1200, 630] }); await sansInterface(v.page); await v.avance(6);
@@ -164,7 +170,7 @@ async function boutique(nav, b, taille) {
   await v.avance(1); await v.page.waitForFunction((id) => __game.lumiere.etat?.[id] !== undefined || true, b); await v.page.waitForTimeout(3500); await v.avance(3); return v.page;
 }
 
-const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "ticket-de-caisse"];
+const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "menu", "ticket-de-caisse"];
 async function enregistrer(nom, png) {
   if (ESSAI) { await mkdir(ESSAI, { recursive: true }); await sharp(png).jpeg({ quality: 85 }).toFile(path.join(ESSAI, nom + ".jpg")); return; }
   const base = path.join(RACINE, "public", ARTICLE.includes(nom) ? BLOG : PROJET);

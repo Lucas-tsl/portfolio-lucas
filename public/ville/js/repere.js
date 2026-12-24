@@ -53,7 +53,7 @@ export function creerRepere({ camera, joueur, libre }) {
       dernier = ''; centre.applyMatrix4(camera.matrixWorldInverse); const cote = Math.abs(centre.x) > Math.abs(centre.y) || centre.z > 0, sens = cote ? (centre.x < 0 ? 'gauche' : 'droite') : centre.y > 0 ? 'haut' : 'bas';
       if (bord.dataset.sens !== sens) bord.dataset.sens = sens;
       ecrire(ou, { gauche: centre.z > 0 ? 'Derrière vous, à gauche' : 'À votre gauche', droite: centre.z > 0 ? 'Derrière vous, à droite' : 'À votre droite', haut: 'Plus haut', bas: 'Plus bas' }[sens]);
-      const w = bord.offsetWidth, h = bord.offsetHeight, x = sens === 'gauche' ? 14 : sens === 'droite' ? L - w - 14 : (L - w) / 2, y = sens === 'haut' ? 14 : sens === 'bas' ? H - h - 120 : Math.min(H - h - 8, Math.max(300, H * .5 - h / 2));
+      const w = bord.offsetWidth, h = bord.offsetHeight, x = sens === 'gauche' ? 14 : sens === 'droite' ? L - w - 14 : (L - w) / 2, y = sens === 'haut' ? 14 : sens === 'bas' ? H - h - 120 : Math.max(90, Math.min(H - h - 8, H * .5 - h / 2));
       bord.style.transform = `translate(${Math.max(8, x).toFixed(0)}px,${Math.max(8, y).toFixed(0)}px)`;
     }
   }
