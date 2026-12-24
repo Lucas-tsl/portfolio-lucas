@@ -3812,11 +3812,11 @@ function applyTime(n) {
   sun.color.copy(lerp3(SUN, n)); sun.intensity = THREE.MathUtils.lerp(2.35, .15, n);
   hemi.intensity = THREE.MathUtils.lerp(.78, .25, n);
   updateSky(n);
-  lampMat.emissiveIntensity = .3 + 2.4 * n;
+  lampMat.emissiveIntensity = .3 + 1.1 * n;   // au-delà, la lanterne devient une tache blanche
   winMats.forEach(m => { m.emissiveIntensity = .25 + n; });
   signMats.forEach(m => { m.emissiveIntensity = .55 * n; });
   plazaLights.forEach(l => { l.intensity = 14 * smooth(.3, .8, n); });
-  haloMat.opacity = .85 * smooth(.25, .8, n);
+  haloMat.opacity = .5 * smooth(.25, .8, n);
   stars.visible = n > .6; stars.material.opacity = smooth(.6, 1, n);
 }
 function updateAmbience(dt) {
@@ -4106,13 +4106,13 @@ const bloom = (() => {
   const V = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
   const sm = (u, f, tm = false) => new THREE.ShaderMaterial({ uniforms:u, vertexShader:V, fragmentShader:f, depthTest:false, depthWrite:false, toneMapped:tm });
   const bright = sm({ t:{ value:null }, thr:{ value:.95 } }, `uniform sampler2D t; uniform float thr; varying vec2 vUv;
-    void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(thr, thr + .8, l), 1.); }`);
+    void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(thr, thr + .8, l) * min(1., 1.5 / max(l, .001)), 1.); }`);
   const blur = sm({ t:{ value:null }, d:{ value:new THREE.Vector2() } }, `uniform sampler2D t; uniform vec2 d; varying vec2 vUv;
     void main(){ vec2 o1 = d * 1.3846153846, o2 = d * 3.2307692308;
       vec3 c = texture2D(t, vUv).rgb * .2270270270 + (texture2D(t, vUv + o1).rgb + texture2D(t, vUv - o1).rgb) * .3162162162 + (texture2D(t, vUv + o2).rgb + texture2D(t, vUv - o2).rgb) * .0702702703;
       gl_FragColor = vec4(c, 1.); }`);
   const comp = sm({ tS:{ value:null }, tA:{ value:null }, tB:{ value:null }, k:{ value:0 } }, `uniform sampler2D tS, tA, tB; uniform float k; varying vec2 vUv;
-    void main(){ vec3 c = texture2D(tS, vUv).rgb + k * (texture2D(tA, vUv).rgb * .55 + texture2D(tB, vUv).rgb * 1.1);
+    void main(){ vec3 c = texture2D(tS, vUv).rgb + k * (texture2D(tA, vUv).rgb * .45 + texture2D(tB, vUv).rgb * .6);
       gl_FragColor = vec4(c, 1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -4133,8 +4133,9 @@ const bloom = (() => {
     blur.uniforms.t.value = a.texture; blur.uniforms.d.value.set(0, scale / a.height); pass(blur, b);
   }
   return {
-    render(k) {
-      fit();
+    /** dedans : 0 dans la rue, 1 dans une boutique. Là, le blanc des étagères ne doit pas baver : seules les ampoules gardent un halo, discret. */
+    render(k, dedans) {
+      fit(); bright.uniforms.thr.value = .95 + 1.05 * dedans; k *= 1 - .65 * dedans;
       renderer.setRenderTarget(main); renderer.render(scene, camera);
       bright.uniforms.t.value = main.texture; pass(bright, rt[0]);
       blurPair(rt[0], rt[1], rt[0], 1);            // halo serré (demi-résolution)
@@ -4147,7 +4148,7 @@ const bloom = (() => {
 })();
 function renderMain() {
   const q = qApplied && Q[qApplied], k = q && q.bloom ? smooth(.15, .85, nightAmount()) : 0;
-  if (k > .01) bloom.render(k); else renderer.render(scene, camera);
+  if (k > .01) bloom.render(k, meteo.dedans); else renderer.render(scene, camera);
 }
 
 /* ---------- Ciel vivant : nuages qui tournent lentement autour de la ville, fumée des cheminées ---------- */
