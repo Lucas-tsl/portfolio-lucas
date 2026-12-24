@@ -1247,7 +1247,7 @@ export const projects = portfolioData.projects;
 export const contactSubjects = portfolioData.contactSubjects;
 
 // Bloc « Compétences » de l'accueil : 3 groupes, chacun appuyé sur une preuve concrète plutôt qu'un pourcentage.
-// (Le détail complet par domaine reste dans skillGroups, utilisé par /about et /cv.)
+// (Le détail complet par domaine reste dans skillGroups, utilisé par /about.)
 export const homeSkills = [
   {
     id: "quotidien",

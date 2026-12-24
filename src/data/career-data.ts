@@ -1,6 +1,6 @@
 /**
- * Parcours professionnel et académique — source unique partagée par
- * la page À propos (about-tabs) et la page CV (/cv).
+ * Parcours professionnel et académique de la page À propos (about-tabs).
+ * La page CV (/cv) a ses propres textes, plus courts, dans cv-data.ts.
  */
 
 /** Date de début du contrat NOVI (1ère alternance) — sert au calcul de l'ancienneté totale */
@@ -44,6 +44,16 @@ export const noviRoles = [
 ];
 
 export const otherExperiences = [
+  {
+    period: "Janv. 2024 — Mars 2024",
+    duration: "3 mois",
+    role: "Développeur Web",
+    company: "Simulegal",
+    location: "Paris",
+    type: "Stage",
+    description: "Design, intégration et référencement web, avec PHP, Elementor, Divi et Canva.",
+    tags: ["PHP", "Elementor", "Divi", "Canva", "SEO"],
+  },
   {
     period: "Mai 2023 — Avr. 2024",
     duration: "1 an",
@@ -133,22 +143,4 @@ export const certifications = [
   { label: "Intégration IA en contexte métier", issuer: "Autoformation", year: "2025" },
   { label: "GitHub Copilot", issuer: "GitHub", year: "2025" },
   { label: "WCAG / Accessibilité web", issuer: "Autoformation", year: "2025" },
-];
-
-/** Langues — affichées sur le CV */
-export const languages = [
-  { label: "Français", level: "Langue maternelle" },
-  { label: "Anglais", level: "Intermédiaire (lecture technique courante)" },
-  { label: "Espagnol", level: "Notions" },
-  { label: "Japonais", level: "Débutant · autodidacte" },
-];
-
-/** Qualités mises en avant sur le CV */
-export const strengths = ["Autonomie", "Esprit d'équipe", "Prise de recul", "Résolution de problèmes"];
-
-/** Centres d'intérêt — affichés sur le CV */
-export const interests = [
-  { label: "Sport", detail: "Surf, escalade" },
-  { label: "Culture", detail: "Japon, nouvelles technologies, IA" },
-  { label: "Voyages", detail: "États-Unis, Espagne, Portugal" },
 ];

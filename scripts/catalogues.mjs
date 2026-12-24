@@ -2,8 +2,10 @@
 //   node scripts/catalogues.mjs                       les quatre marques
 //   node scripts/catalogues.mjs jozz pureden          seulement certaines (senteurs, physiomins, jozz, pureden)
 //   node scripts/catalogues.mjs --sans-photos         prix, descriptions et nouveautés, sans télécharger d'image
+//   node scripts/catalogues.mjs --achats              seulement achats.json, sans toucher aux prix ni aux rayons
 // Écrit :
 //   public/ville/catalogue/sites.json        prix du jour, descriptions, formats, stock ; lu par le jeu
+//   public/ville/catalogue/achats.json       identifiants pour ouvrir le panier du jeu sur les vrais sites
 //   public/ville/catalogue/photos/<marque>/  photos légères affichées dans les fiches
 //   ~/Downloads/Produits Novi/<marque>/      photos d'origine et produits.csv, à glisser dans le Drive
 // Le rangement et les formes 3D restent dans public/ville/catalogue/gamme.json. Un produit absent de ce fichier est
@@ -14,6 +16,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import { cleChoix } from "../public/ville/js/achats.js";
 
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dossierJeu = path.join(racine, "public/ville/catalogue");
@@ -24,6 +27,7 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export const SITES = {
   senteurs: { nom: "Les Senteurs Gourmandes", base: "https://lessenteursgourmandes.fr", type: "woocommerce" },
+  // PrestaShop n'a pas de lien qui remplit un panier : le jeu ouvre chaque fiche, avec la quantité dans l'adresse
   physiomins: { nom: "Physiomins", base: "https://www.physiomins.com", type: "prestashop", liste: "/2-nos-produits.html" },
   jozz: { nom: "Jozz Beauty", base: "https://jozzbeauty.com", type: "woocommerce" },
   pureden: { nom: "Pur Eden", base: "https://pureden.fr", type: "woocommerce" },
@@ -80,12 +84,13 @@ async function woocommerce({ base }) {
   const L = [];
   for (let p = 1; p < 20; p++) { const { donnees } = await json(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${p}`); if (!Array.isArray(donnees)) throw new Error("liste de produits absente"); L.push(...donnees); if (donnees.length < 100) break; await pause(400); }
   // prix et stock de chaque contenance (15, 30, 100 ml…) : une déclinaison par ligne, rattachée à son produit
-  const F = {};
-  try { for (let p = 1; p < 10; p++) { const { donnees } = await json(`${base}/wp-json/wc/store/v1/products?type=variation&per_page=100&page=${p}`); if (!Array.isArray(donnees)) break; for (const v of donnees) { const ml = /(\d+) ?ml/i.exec(v.variation ?? "")?.[1]; if (ml) (F[v.parent] ??= {})[ml] = [+v.prices.price, v.is_in_stock ? 1 : 0]; } if (donnees.length < 100) break; await pause(300); } }
+  const F = {}, choix = {}, manquants = {};   // choix : toutes les déclinaisons (contenance ou teinte) et leur identifiant, pour achats.json
+  try { for (let p = 1; p < 10; p++) { const { donnees } = await json(`${base}/wp-json/wc/store/v1/products?type=variation&per_page=100&page=${p}`); if (!Array.isArray(donnees)) break; for (const v of donnees) { (choix[v.parent] ??= {})[cleChoix(texte(v.variation ?? ""))] = v.id; if (v.is_in_stock === false) (manquants[v.parent] ??= []).push(v.id); const ml = /(\d+) ?ml/i.exec(v.variation ?? "")?.[1]; if (ml) (F[v.parent] ??= {})[ml] = [+v.prices.price, v.is_in_stock ? 1 : 0]; } if (donnees.length < 100) break; await pause(300); } }
   catch (e) { console.log(`  Prix par contenance indisponibles : ${e.message}`); }
   return L.filter((p) => !/QA MONITORING|NE PAS COMMANDER/i.test(p.name)).map((p) => ({
     id: String(p.id), nom: nomPropre(p.name), prix: +(p.prices?.price ?? 0), apartir: (p.variations ?? []).length > 1, url: p.permalink, stock: p.is_in_stock !== false,
     categories: (p.categories ?? []).map((c) => texte(c.name)).join(", "), formats: (p.variations ?? []).map((v) => v.attributes.map((a) => texte(a.value)).join(" ")).filter(Boolean).slice(0, 16).join(", "),
+    achat: { slug: new URL(p.permalink).pathname.split("/").filter(Boolean).pop() ?? "", ...((p.variations ?? []).length ? { choix: choix[p.id] ?? {} } : {}) }, epuises: manquants[p.id] ?? (p.is_in_stock === false && !(p.variations ?? []).length ? [p.id] : []),
     ...(F[p.id] ? { contenances: F[p.id] } : {}), desc: court(texte(p.short_description) || texte(p.description)), images: (p.images ?? []).map((i) => i.src),
     vignettes: (p.images ?? []).map((i) => i.thumbnail || i.src).filter((u) => u?.startsWith(`${base}/`)),   // affichées depuis le site si la copie est refusée
   }));
@@ -102,13 +107,19 @@ async function prestashop({ base, liste }) {
 
 /* ---------- Programme ---------- */
 const nomDossier = (n) => n.replace(/[^\p{L}\p{N} +-]/gu, "").replace(/ +/g, " ").trim();
-export async function recuperer(marques, { photos = true, sortie = path.join(homedir(), "Downloads", "Produits Novi"), sites = SITES, jeu = dossierJeu } = {}) {
+// une ligne par produit : les différences restent lisibles dans Git
+const enLignes = (achats) => JSON.stringify(achats, null, 1).replace(/\{\n {4}"slug"[^{}]*(\{[^{}]*\}\s*)?\}/g, (b) => b.replace(/\n\s*/g, "")).replace(/"epuises": \[[^\]]*\]/g, (b) => b.replace(/\n\s*/g, "")) + "\n";
+export async function recuperer(marques, { photos = true, achatsSeuls = false, sortie = path.join(homedir(), "Downloads", "Produits Novi"), sites = SITES, jeu = dossierJeu } = {}) {
+  const fAchats = path.join(jeu, "achats.json"), achats = JSON.parse(await readFile(fAchats, "utf8").catch(() => "{}"));
   const gamme = JSON.parse(await readFile(path.join(jeu, "gamme.json"), "utf8")), fichier = path.join(jeu, "sites.json");
   const resultat = JSON.parse(await readFile(fichier, "utf8").catch(() => "{}")), sharp = photos ? (await import("sharp")).default : null; let echec = false;
   for (const m of marques) {
     const site = sites[m]; process.stdout.write(`\n${site.nom}\n`); let produits;
     try { produits = await (site.type === "prestashop" ? prestashop : woocommerce)(site); if (!produits.length) throw new Error("aucun produit reçu"); }
     catch (e) { echec = true; console.log(`  ✗ ${e.message}. Le catalogue précédent est conservé.`); continue; }   // jamais de rayon vidé par une panne
+    const relies = achats[m]?.produits ?? {}, relier = (p) => (p.achat.choix && !Object.keys(p.achat.choix).length && relies[p.id]) || p.achat;   // déclinaisons illisibles aujourd'hui : on garde celles d'avant
+    achats[m] = site.type === "prestashop" ? { quantite: "quantity_wanted" } : { commande: `${site.base}/checkout-link/`, epuises: produits.flatMap((p) => p.epuises), produits: Object.fromEntries(produits.map((p) => [p.id, relier(p)])) };
+    await writeFile(fAchats, enLignes(achats)); if (achatsSeuls) { console.log(`  ✓ ${produits.length} produits reliés`); continue; }
     const connus = new Set(gamme[m].produits.map((p) => p.id)), deja = new Set(gamme[m].deja), dest = path.join(sortie, site.nom), S = {}, raisons = new Map(); let nPhotos = 0, refus = 0;
     await mkdir(dest, { recursive: true });
     for (const p of produits) {
@@ -138,6 +149,6 @@ export async function recuperer(marques, { photos = true, sortie = path.join(hom
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), voulues = args.filter((a) => !a.startsWith("--")), inconnue = voulues.find((v) => !SITES[v]);
   if (inconnue) { console.error(`Marque inconnue : ${inconnue}. Choix : ${Object.keys(SITES).join(", ")}.`); process.exit(1); }
-  const { echec } = await recuperer(voulues.length ? voulues : Object.keys(SITES), { photos: !args.includes("--sans-photos") });
+  const { echec } = await recuperer(voulues.length ? voulues : Object.keys(SITES), { photos: !args.includes("--sans-photos") && !args.includes("--achats"), achatsSeuls: args.includes("--achats") });
   console.log("\nTerminé. Relancez « npm run dev » ou rechargez la ville pour voir les changements."); if (echec) process.exitCode = 1;
 }
