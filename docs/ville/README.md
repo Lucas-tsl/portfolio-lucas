@@ -215,7 +215,7 @@ node mesurer.mjs                                    # mesures et captures
 
 ```
 npx vitest run src/lib src/salon
-npm run cf:build && npx wrangler dev --port 8787      # le site et le salon, comme en ligne
+npm run cf:build && npx wrangler dev --local --port 8787     # le site et le salon, comme en ligne
 node tools/ville/salon.mjs                            # vérifie le salon avec de vraies connexions
 python3 tools/ville/voir.py boutiques
 python3 tools/ville/voir.py deballer 428,16294
@@ -225,7 +225,7 @@ python3 tools/ville/portee.py
 python3 tools/ville/quetes.py acces
 python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
 npm run build
-npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-labo.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
