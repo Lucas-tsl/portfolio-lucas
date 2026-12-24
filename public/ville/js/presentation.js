@@ -1,5 +1,6 @@
 // Fiche produit : lumière de studio, plateau qui porte le produit (ombres vraies), zoom naturel vers le détail visé.
 import * as THREE from 'three';
+import { extremes } from './bouchons.js';
 
 /** Rendu des couleurs de la fiche produit. Le réglage « cinéma » du jeu ternit les teintes vives ; celui-ci (Khronos PBR Neutral, fait pour
     la vente en ligne) laisse la couleur de l'emballage telle qu'elle est et ne comprime que les reflets. */
@@ -35,13 +36,21 @@ export function creerPresentation(ins, { mat, changer }) {
   const tache = document.createElement('canvas'); tache.width = tache.height = 128; { const x = tache.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(40,26,14,.62)'); g.addColorStop(.55, 'rgba(40,26,14,.30)'); g.addColorStop(1, 'rgba(40,26,14,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
   const contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(tache), transparent:true, depthWrite:false })); contact.rotation.x = -Math.PI / 2; socle.add(contact);
   const cle = ins.scene.children.find(o => o.isDirectionalLight); cle.castShadow = true; cle.shadow.mapSize.set(1024, 1024); cle.shadow.bias = -.0006; cle.shadow.normalBias = .012; cle.shadow.radius = 5; Object.assign(cle.shadow.camera, { left:-1.7, right:1.7, top:1.7, bottom:-1.7, near:.5, far:11 }); cle.shadow.camera.updateProjectionMatrix();
-  const b = new THREE.Box3(), but = new THREE.Box3(), inv = new THREE.Matrix4(), m = new THREE.Matrix4(), vis = { x:0, z:0, a:0, b:0, cx:0, cz:0, ca:0, cb:0 }, foyer = new THREE.Vector3(), regard = new THREE.Vector3(), v = new THREE.Vector3(), rayon = new THREE.Raycaster();
+  const b = new THREE.Box3(), but = new THREE.Box3(), inv = new THREE.Matrix4(), m = new THREE.Matrix4(), vis = { x:0, z:0, a:0, b:0, cx:0, cz:0, ca:0, cb:0, bas:0, haut:0 }, foyer = new THREE.Vector3(), regard = new THREE.Vector3(), v = new THREE.Vector3(), rayon = new THREE.Raycaster();
   let base = 0, neuf = true, demo = null, z = 0, zBut = 0;
   /** Encombrement de ce qui est visible, dans le repère du produit. seuil : ne garder que ce qui touche le plateau. */
   function emprise(seuil) {
     but.makeEmpty(); inv.copy(ins.obj.matrixWorld).invert();
     const lire = o => { if (!o.visible) return; if (o.isMesh && o.material.visible !== false) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); b.copy(o.geometry.boundingBox).applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld)); if (seuil == null || b.min.y < seuil) but.union(b); } o.children.forEach(lire); };
     lire(ins.obj); return but;
+  }
+  /** Plus petit ovale qui contient tout ce qui est visible vu de dessus, bouchon posé à côté compris, avec une marge. */
+  function ovale() {
+    let bas = Infinity, haut = -Infinity; const L = []; inv.copy(ins.obj.matrixWorld).invert();
+    const lire = o => { if (!o.visible) return; if (o.isMesh && o.material.visible !== false) { m.multiplyMatrices(inv, o.matrixWorld); extremes(o.geometry).forEach(p => { v.copy(p).applyMatrix4(m); L.push(v.x, v.z); bas = Math.min(bas, v.y); haut = Math.max(haut, v.y); }); } o.children.forEach(lire); }; lire(ins.obj);
+    if (demo && demo.visible) { const { w, d, k } = demo.userData; [-1, 1].forEach(i => [-1, 1].forEach(j => L.push(demo.position.x + i * w / 2 * k, demo.position.z + j * d / 2 * k))); }
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (let i = 0; i < L.length; i += 2) { x0 = Math.min(x0, L[i]); x1 = Math.max(x1, L[i]); z0 = Math.min(z0, L[i + 1]); z1 = Math.max(z1, L[i + 1]); }
+    const x = (x0 + x1) / 2, z = (z0 + z1) / 2, a = Math.max((x1 - x0) / 2, .004), b = Math.max((z1 - z0) / 2, a * .36); let s = 1; for (let i = 0; i < L.length; i += 2) s = Math.max(s, Math.hypot((L[i] - x) / a, (L[i + 1] - z) / b)); return { x, z, a:a * s * 1.10 + .007, b:b * s * 1.10 + .007, bas, haut };
   }
   function poser(g) {   // nouveau produit sur le plateau
     if (demo) { socle.remove(demo); demo = null; }
@@ -59,12 +68,11 @@ export function creerPresentation(ins, { mat, changer }) {
     ins.obj.position.y = ins.y0 + (ins.oy || 0); ins.obj.updateMatrixWorld(true); socle.position.set(ins.obj.position.x, ins.y0, ins.obj.position.z); socle.rotation.set(ins.rx, ins.ry, 0); socle.scale.copy(ins.obj.scale);
     if (demo) { const k = ins.parts ? (ins.isOpen || ins.ouvre) : 1; demo.userData.k += ((k ? 1 : 0) - demo.userData.k) * Math.min(1, dt * 7); demo.scale.setScalar(Math.max(.001, demo.userData.k)); demo.visible = demo.userData.k > .02; }
     if (!ins.rz && (neuf || ins.busy || demo && demo.userData.k < .99 || vis.vif > 0)) {
-      const e = emprise(), s = Math.max(.012, (e.max.y - e.min.y) * .10); let x0 = e.min.x, x1 = e.max.x, z0 = e.min.z, z1 = e.max.z; if (demo && demo.visible) { const d = demo.userData; x0 = Math.min(x0, demo.position.x - d.w / 2 * d.k); x1 = Math.max(x1, demo.position.x + d.w / 2 * d.k); z1 = Math.max(z1, demo.position.z + d.d / 2 * d.k); z0 = Math.min(z0, demo.position.z - d.d / 2 * d.k); }
-      const c = emprise(base + s), k = neuf ? 1 : Math.min(1, dt * 9), T = { x:(x0 + x1) / 2, z:(z0 + z1) / 2, a:(x1 - x0) * .5 * 1.18 + .012, b:(z1 - z0) * .5 * 1.32 + .016, cx:(c.min.x + c.max.x) / 2, cz:(c.min.z + c.max.z) / 2, ca:(c.max.x - c.min.x) * 1.32, cb:(c.max.z - c.min.z) * 1.5 + .006 }; T.b = Math.max(T.b, T.a * .42);
+      const e = emprise(), s = Math.max(.012, (e.max.y - e.min.y) * .10), c = emprise(base + s), T = { ...ovale(), cx:(c.min.x + c.max.x) / 2, cz:(c.min.z + c.max.z) / 2, ca:(c.max.x - c.min.x) * 1.32, cb:(c.max.z - c.min.z) * 1.5 + .006 }, k = neuf ? 1 : Math.min(1, dt * 9);
       for (const n in T) if (Number.isFinite(T[n])) vis[n] += (T[n] - vis[n]) * k; vis.vif = ins.busy || demo && demo.userData.k < .99 ? .6 : (vis.vif || .6) - dt; neuf = false;
     }
     plateau.position.set(vis.x, base - .0004, vis.z); plateau.scale.set(vis.a, .11, vis.b); contact.position.set(vis.cx, base + .0003, vis.cz); contact.scale.set(vis.ca, vis.cb, 1); contact.material.opacity = Math.max(0, 1 - Math.abs(ins.rz || 0) * 2);
-    z += (zBut - z) * Math.min(1, dt * 8); const large = Math.max(1, vis.a * 2 * ins.obj.scale.x / 1.62), dist = LOIN * large * Math.pow(PRES / LOIN / large, z), q = Math.min(1, z * 1.7), cx = vis.x * ins.obj.scale.x * Math.cos(ins.ry) * (1 - q); ins.obj.localToWorld(v.copy(foyer)); regard.set(v.x * q + cx, v.y * q, v.z * q * .8);
+    z += (zBut - z) * Math.min(1, dt * 8); const e = ins.obj.scale.x, leve = ins.rz ? 0 : Math.max(0, ins.oy || 0), y0 = Math.min(vis.bas, base) * e, y1 = vis.haut * e + leve, large = Math.max((y1 - y0) / 1.18, vis.a * 2 * ins.obj.scale.x / 1.62), dist = LOIN * large * Math.pow(PRES / LOIN / large, z), q = Math.min(1, z * 1.7), cx = vis.x * ins.obj.scale.x * Math.cos(ins.ry) * (1 - q); ins.obj.localToWorld(v.copy(foyer)); regard.set(v.x * q + cx, v.y * q + ((y0 + y1) / 2 - leve) * (1 - q), v.z * q * .8);
     ins.camera.position.set(regard.x, regard.y, dist + regard.z); ins.camera.lookAt(regard); ins.zoom = z;
   }
   return { socle, poser, ajouterDemo, zoom, viser, etiquette, maj, emprise, get but() { return zBut; }, get base() { return base; } };

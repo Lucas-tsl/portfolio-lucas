@@ -787,10 +787,12 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerMain } from './js/main-joueur.js';
+import { creerMains } from './js/main-joueur.js';
+import { creerGestesMains } from './js/gestes-mains.js';
 import { creerContenus } from './js/contenus.js';
 import { creerCoffrets } from './js/coffrets.js';
 import { chargerFaces } from './js/faces.js';
+import { creerBouchons } from './js/bouchons.js';
 import { creerSoins } from './js/soins.js';
 import { COULEURS_VRAIES, creerPresentation, grainCarton, studio } from './js/presentation.js';
 import { creerLoupe } from './js/loupe.js';
@@ -1399,7 +1401,7 @@ function buildJozz(g, p, hq) {
     case 'inktint': { // eyeliner liquide : tube entièrement à la couleur de la teinte
       const K = 2.6e-4, m = mat(c, { roughness:.3, metalness:.12 }); mesh(prof('itb', K, [[0,0],[21,0],[24,3],[24,213],[0,213]], S), m, 0, 0, 0, g);
       wrapInk(g, 24.4 * K, 30 * K, 162 * K, .95, inkLines('inktint', 180, 560, '#ffffff', [['InkTint Liner', '700 $ ' + SERIF, 84, -34], ['COLORED LIQUID EYELINER', '600 $ ' + SANS, 34, 32]], true)); wrapInk(g, 24.5 * K, 176 * K, 198 * K, .85, logoInk('#ffffff'));
-      lid(215 * K, { lift:.055, aside:.035 }); mesh(prof('itc', K, [[23,0],[24,1],[24,226],[22,230],[0,231]], S), m, 0, 0, 0, cap);
+      lid(215 * K, { lift:.055, aside:.035 }); mesh(prof('itc', K, [[20,0],[23,0],[24,1],[24,226],[22,230],[0,231]], S), m, 0, 0, 0, cap);
       if (hq) { mesh(geo('cyl', 4 * K, 4 * K, 150 * K, 10), mat('#121212'), 0, -75 * K, 0, cap); const t = mesh(geo('cone', 4 * K, 34 * K, 10), mat(c, { roughness:.4 }), 0, -167 * K, 0, cap); t.rotation.x = Math.PI; }
       break; }
   }
@@ -1595,7 +1597,8 @@ function buildCatalogue(g, p, hq) {
 }
 
 let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ faces:FACES, mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
-let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ faces:FACES, donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
+let BOUCH = null; const bouch = () => BOUCH ||= creerBouchons({ mesh, mat });   // goulots, charnières et dessous des bouchons (js/bouchons.js)
+let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ bouchons:bouch(), faces:FACES, donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
 let MAQUI = null; const maqui = () => MAQUI ||= creerMaquillage({ faces:FACES, donnees:MAQUILLAGE, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS });
 let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ marqueSurVerre:p => conten().marqueSurVerre(p), mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
@@ -3953,7 +3956,7 @@ function placeCamera(sp, dt) {
       const gy = player.seat ? player.seat.hip.y - .5 : player.pos.y - 1.65;
       me.av.root.position.set(player.pos.x, gy, player.pos.z); me.av.root.rotation.y = player.yaw + Math.PI;
       me.av.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * .08; });
-      if (player.seat) sitPose(me.av, .5); else if (sp > .25) me.ph = MULTI.avancer(me.av, me.ph, sp, dt); else poseRepos(me.av, worldT);
+      if (player.seat) sitPose(me.av, .5); else me.ph = MULTI.avancer(me.av, me.ph, sp, dt, worldT);
     }
     MULTI.moi(dt, !!player.seat, tp);
   }
@@ -4915,7 +4918,7 @@ const PRESENTOIR = creerPresentation(ins, { mat, changer:k => { const e = $('zoo
 function formatDe(p, brand, ml) { const F = CONSEIL.formats(brand, p), c = priceCents(p); return F.find(f => f.ml === ml) || F.find(f => f.cents === c && f.stock) || F.find(f => f.stock) || F[0]; }
 // le bouchon retiré se pose sur le plateau, à droite du produit ; ceux qui portent une pipette ou un applicateur restent en l'air
 function rangerBouchon(g, box) {
-  const P = g.userData.parts; if (!P || P.type !== 'cap' || P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
+  const P = g.userData.parts; if (!P || P.type !== 'cap' || P.charniere) return; g.updateMatrixWorld(true); const creux = bouch().evider(P.obj, P.lift < 0 ? -1 : 1); if (creux && !P.sansGoulot) bouch().completer(g, P, creux); if (P.action === 'drop') return; g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(P.obj), o = g.position, bas = b.min.y - o.y - P.obj.position.y; if (bas < -.012) return;
   const corps = new THREE.Box3(), lire = q => { if (q === P.obj) return; if (q.isMesh) corps.expandByObject(q); else q.children.forEach(lire); }; lire(g); P.pose = new THREE.Vector3(corps.max.x - o.x + (b.max.x - b.min.x) / 2 + .010, box.min.y - bas, .012);
 }
 function monterObjet(p, brand) {   // construit le produit tenu en main ; les parfums gardent leur vraie taille les uns par rapport aux autres
@@ -5237,48 +5240,38 @@ function curl(h, k) {
   H.thumb.rotation.x = -k * .5;
 }
 
-// main en vue subjective
-// v2.9 : main sculptée (js/main-joueur.js). Elle tend le bras, referme les doigts sur le produit et le rapporte devant les yeux.
-const fpHand = await creerMain(camera).catch(e => { console.warn('Main détaillée indisponible', e); return null; });
+// mains en vue subjective
+// Deux mains sculptées (js/main-joueur.js) et leurs gestes (js/gestes-mains.js).
+const mains = await creerMains(camera).catch(e => { console.warn('Mains détaillées indisponibles', e); return null; });
+const gestesMains = mains && creerGestesMains(mains, { froid:() => meteo.sol > .3 && meteo.dedans < .5 });
 let picking = false; const vMain = new THREE.Vector3();
-function updateFpHand(dt) {
-  if (!fpHand) return;
+function updateMains(dt) {
+  if (!mains) return;
   const marche = !player.seat && [...keys].some(k => /^(Key[WASD]|Arrow)/.test(k)) || joy.active;
-  fpHand.visible(started && !inspecting && !mirror && !quetes.plan && settings.view !== 'tp' && (picking || LOUPE.k < .14));
-  fpHand.maj(dt, { bouge:marche ? 1 : 0, court:keys.has('ShiftLeft') || keys.has('ShiftRight') || touchRun, phase:player.bob, survol:!!target && target.userData.kind === 'product', yaw:player.yaw, pitch:player.pitch });
+  mains.visible(started && !inspecting && !mirror && !quetes.plan && settings.view !== 'tp' && (picking || LOUPE.k < .14));
+  mains.maj(dt, { bouge:marche ? 1 : 0, court:keys.has('ShiftLeft') || keys.has('ShiftRight') || touchRun || Math.hypot(joy.x, joy.y) > .93, phase:player.bob, survol:!!target && target.userData.kind === 'product', assis:!!player.seat, yaw:player.yaw, pitch:player.pitch }); gestesMains.maj();
 }
-function viderMain() { if (fpHand) while (fpHand.tenue.children.length) fpHand.tenue.remove(fpHand.tenue.children[0]); }
-// place une copie du produit dans la paume, droite, la main autour de son milieu
+function viderMain() { if (mains) while (mains.droite.tenue.children.length) mains.droite.tenue.remove(mains.droite.tenue.children[0]); }
+// place une copie du produit dans la paume droite, la main autour de son milieu ; une grande boîte est tenue par le côté
+function tailleEnMain(p, brand) { const sz = sizeOf(p, brand), k = Math.min(1, .15 / Math.max(sz.x, sz.y * .7, sz.z)); return { sz, k, large:sz.x * k > .1 ? sz.x * k : 0 }; }
 function dansLaMain(p, brand) {
-  viderMain(); const g = buildProduct(p, brand), sz = sizeOf(p, brand), m = Math.max(sz.x, sz.y * .7, sz.z), k = Math.min(1, .15 / m); g.scale.setScalar(k);
-  const q = new THREE.Group(); q.add(g); g.position.y = -sz.y * k * .5 + Math.max(0, sz.y * k * .5 - .05); q.position.set(.002, -.024 - Math.min(sz.z, .06) * k * .5, -.088); q.rotation.set(0, 0, Math.PI / 2); fpHand.tenue.add(q); return Math.min(sz.x, sz.z) * k;
+  viderMain(); const g = buildProduct(p, brand), { sz, k, large } = tailleEnMain(p, brand); g.scale.setScalar(k);
+  const q = new THREE.Group(); q.add(g); g.position.y = -sz.y * k * .5 + Math.max(0, sz.y * k * .5 - .05); q.position.set(.002, -.024 - (large ? large * .5 : Math.min(sz.z, .06) * k * .5), -.088); q.rotation.set(0, 0, Math.PI / 2); mains.droite.tenue.add(q); return Math.min(sz.x, sz.z) * k;
 }
 function pickUp(t) {
   if (picking) return; const { product:p, brand } = t.userData;
   const fin = () => { picking = false; viderMain(); openInspect(t); };
-  if (!fpHand || settings.view === 'tp') { fin(); return; }
+  if (!mains || settings.view === 'tp') { fin(); return; }
   LOUPE.lacher(); picking = true; t.getWorldPosition(vMain); vMain.y += Math.min(.06, sizeOf(p, brand).y * .5);
-  const but = fpHand.versCamera(vMain), pre = but.clone(); pre.x += .085; pre.y -= .03; pre.z += .12; but.x += .045; but.y -= .012; but.z += .075;
-  const pris = () => { const l = dansLaMain(p, brand); fpHand.pose(l < .03 ? 'pince' : 'prise', 15); footTap(); };
-  fpHand.geste([
-    { d:.24, p:pre, r:new THREE.Euler(.06, .42, -1.05), pose:'ouverte', vit:14, arc:.02 },
-    { d:.13, p:but, r:new THREE.Euler(.05, .34, -1.30), fini:pris },
-    { d:.10, p:but },
-    { d:.32, p:new THREE.Vector3(.085, -.055, -.40), r:new THREE.Euler(.10, .50, -1.36), arc:.02 },
-  ], fin);
+  const { large } = tailleEnMain(p, brand);
+  gestesMains.prendre(mains.versCamera(vMain), { large, fin, saisir() { const l = dansLaMain(p, brand); mains.droite.pose(large ? 'paume' : l < .03 ? 'pince' : 'prise', 15); footTap(); } });
 }
 function footTap() { tone(180, 120, .05, .03, 'sine'); }
 function reposer(p, brand) {   // geste inverse en quittant la fiche
-  if (!fpHand || settings.view === 'tp') return; dansLaMain(p, brand); fpHand.etat.vis = 1; fpHand.pose('prise', 20);
-  fpHand.geste([{ d:.01, p:new THREE.Vector3(.085, -.055, -.40), r:new THREE.Euler(.10, .50, -1.36) }, { d:.30, p:new THREE.Vector3(.06, -.04, -.54), r:new THREE.Euler(.05, .34, -1.30), arc:.02, fini:() => { viderMain(); fpHand.pose('ouverte', 13); } }, { d:.12, p:new THREE.Vector3(.09, -.09, -.46) }]);
+  if (!mains || settings.view === 'tp') return; dansLaMain(p, brand); gestesMains.reposer({ large:tailleEnMain(p, brand).large, vider:viderMain });
 }
-function saluer() {   // petit signe de la main
-  if (!fpHand || fpHand.occupe() || settings.view === 'tp') return; const P = d => new THREE.Vector3(.17 + d, -.06, -.46), R = z => new THREE.Euler(1.35, .1, z);
-  fpHand.geste([{ d:.28, p:P(0), r:R(-.05), pose:'salut', vit:11, arc:.02 }, ...[.22, -.24, .22, -.18].map(z => ({ d:.15, p:P(z * .06), r:R(z) })), { d:.1, p:P(0), r:R(0) }]);
-}
-function montrer() {   // index tendu vers un panneau ou un siège
-  if (!fpHand || fpHand.occupe() || settings.view === 'tp') return; fpHand.geste([{ d:.2, p:new THREE.Vector3(.12, -.12, -.48), r:new THREE.Euler(.16, .22, -.55), pose:'index', vit:14 }, { d:.22 }]);
-}
+const gesteMain = nom => { if (gestesMains && !picking && settings.view !== 'tp') gestesMains.jouer(nom); };
+const saluer = () => gesteMain('salut'), montrer = () => gesteMain('montre');   // signe de la main ; index tendu vers un panneau ou un siège
 
 // mains dans la vue d'inspection
 const leftHand = makeHand(false, true), rightHand = makeHand(false, false);
@@ -5369,7 +5362,10 @@ function toggleOpen(auto) {
   const grip = (dx = .15, dy = .07) => { o.getWorldPosition(v); return v.add(new THREE.Vector3(dx, dy, .06)).clone(); };
   const handTo = (d = .35) => [d, k => { rightHand.position.lerpVectors(R_REST, grip(), k); curl(rightHand, .25 + .45 * k); }];
   const handBack = () => [.35, k => { rightHand.position.lerpVectors(grip(), R_REST, k); curl(rightHand, .7 - .45 * k); }];
-  if (P.type === 'cap') {
+  if (P.charniere) {   // le couvercle bascule sur sa charnière et reste attaché ; un tube posé sur sa tête se soulève d'abord
+    const pose = k => { ins.oy = P.leve * k * ins.obj.scale.x; rightHand.position.copy(grip()); }, tourner = k => { o.rotation.x = P.charniere * k; rightHand.position.copy(grip()); };
+    steps.push(handTo()); if (opening) { if (P.leve) steps.push([.4, pose]); steps.push([.45, tourner, sfx.pop]); } else { steps.push([.45, k => tourner(1 - k), sfx.pop]); if (P.leve) steps.push([.4, k => pose(1 - k)]); } steps.push(handBack());
+  } else if (P.type === 'cap') {
     steps.push(handTo());
     const lift = k => { o.position.y = base.y + P.lift * k; if (P.lift < 0) ins.oy = -P.lift * k * ins.obj.scale.x; if (P.twist) o.rotation.y = k * Math.PI * 3; rightHand.position.copy(grip()); };
     const bas = P.lift < 0, side = k => { if (P.pose) { o.position.x = lerp(base.x, P.pose.x, k); o.position.z = lerp(base.z, P.pose.z, k); o.position.y = (bas ? base.y + P.lift : lerp(base.y + P.lift, P.pose.y, k * k)) + Math.sin(k * Math.PI) * (bas ? 0 : .012); rightHand.position.copy(grip()); return; } o.position.x = base.x + P.aside * k; o.position.y = base.y + P.lift * (1 - .3 * k); o.rotation.z = -.35 * k; rightHand.position.copy(grip()); };
@@ -5837,7 +5833,7 @@ $('pseudo').value = localStorage.getItem('novi-pseudo') || '';
 
 const MULTI = creerMultijoueur({ net, scene, renderer, camera, player, me, $, envoyer:netSend, recevoir:onNet, etat:netStatus, dire:chatSys, toast, tactile:isTouch, hash:hashStr, secours:wsUrl, liste:renderOnline, relais:voixRelais,
   person, sitPose, nameTex, blob, ondes:addWaves, interactables, xmasObjs, PEOPLE, SKINS, HAIRS, COATS, masque:isHidden, masquer:toggleHidden, retirer:removeRemote, refaire:() => { if (me.av) buildMe(); }, bloque:blocked, position:maPosition, vue:() => settings.view, ouvrirProduit:openInspect, fabriquer:(p, b) => lowPoly(buildProduct(p, b)), taille:sizeOf,
-  partagee:g => !!CORPS && Object.values(CORPS).includes(g), libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !VENDEURS.ouvert && $('pause').classList.contains('hidden') && $('about').classList.contains('hidden'), main:{ saluer, montrer },
+  partagee:g => !!CORPS && Object.values(CORPS).includes(g), libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror && !VENDEURS.ouvert && $('pause').classList.contains('hidden') && $('about').classList.contains('hidden'), main:{ geste:gesteMain, habiller:o => mains && mains.habiller(o) },
   notes:{ explosion:d => { const v = .5 / (1 + d * .06); noiseBurst(.5, 160, .6, v); setTimeout(() => noiseBurst(.7, 2600, .8, v * .22), 260); }, geste:(g, k) => { const v = .05 * k; if (g === 'bravo') for (let i = 0; i < 9; i++) setTimeout(() => noiseBurst(.05, 1500 + Math.random() * 700, 1.4, v * 5), i * 210 + Math.random() * 60); else if (g === 'danse') [523, 659, 784, 659, 880, 784].forEach((f, i) => setTimeout(() => tone(f, f * 1.01, .16, v, 'triangle'), i * 170)); else { tone(784, 790, .1, v); setTimeout(() => tone(1175, 1180, .16, v * .8), 80); } } } });
 
 // démarrage
@@ -5935,13 +5931,14 @@ function frame() {
       checkZone();
       updateAudio(dt);
       if ((mapT += dt) > .1) { mapT = 0; drawMinimap(); }
-      if (locked || isTouch) setTarget(pick(0, 0));
+      if (picking) setTarget(null);   // le bras est déjà parti : plus d'invite devant le produit
+      else if (locked || isTouch) setTarget(pick(0, 0));
       else if (dragMode && !isTouch) setTarget(pick(pointerNDC.x, pointerNDC.y));
       updateSpeaking(dt); updateDev(dt); VENDEURS.maj(dt, currentZone);
     } else if (!started || !quetes.cadrer(dt)) {
       flyBy();
     }
-    quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
+    quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); updateGuide(dt); runTweens(dt); updateFx(dt); updateMains(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     fluide.alleger(camera.position); fluide.avancer();
     if (loadState.compile) renderMain();
@@ -5973,7 +5970,7 @@ const quetes = await creerQuetes({
   },
 });
 // crochet de test (sans effet en jeu)
-window.__game = { quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

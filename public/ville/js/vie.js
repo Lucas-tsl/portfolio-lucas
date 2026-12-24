@@ -7,9 +7,9 @@ const mix = (a, b, k) => a + (b - a) * k, borne = (v, m) => Math.max(-m, Math.mi
 
 /** Démarche : appui, flexion du genou au passage, bassin qui roule, épaules opposées aux jambes, tête stable. */
 export function poseMarche(p, ph, amp = 1) {
-  const s = Math.sin(ph), c = Math.cos(ph), A = AMP * amp, st = p.style ||= { bras:.75 + Math.random() * .5, hanches:.7 + Math.random() * .7, dos:Math.random() * .04 };
+  const s = Math.sin(ph), c = Math.cos(ph), A = AMP * amp, st = p.style ||= { bras:.75 + Math.random() * .5, hanches:.7 + Math.random() * .7, dos:Math.random() * .04 }, course = Math.max(0, Math.min(1, (amp - 1.45) / .3));   // en courant, les coudes se plient
   p.legs.forEach((l, i) => { const k = i ? -1 : 1; l.rotation.x = k * s * A - .05 * amp; l.userData.knee.rotation.x = amp * (.07 + Math.max(0, -k * Math.cos(ph + .38)) * .92); });
-  p.arms.forEach((a, i) => { const k = i ? 1 : -1, x = k * Math.sin(ph - .18) * .40 * amp * st.bras; a.rotation.x = x - .03; if (a.userData.fore) a.userData.pli = .17 + amp * (.13 + .30 * Math.max(0, -x)); });
+  p.arms.forEach((a, i) => { const k = i ? 1 : -1, x = k * Math.sin(ph - .18) * .40 * amp * st.bras; a.rotation.x = x - .03; if (a.userData.fore) a.userData.pli = mix(.17 + amp * (.13 + .30 * Math.max(0, -x)), 1.42 + .28 * Math.max(-1, -x * 1.6), course); });
   p.body.position.y = amp * (.012 - .022 * Math.cos(ph * 2 + Math.PI)) - .01 * amp; p.body.position.x = -c * .012 * amp * st.hanches;
   p.body.rotation.set((.035 + st.dos) * amp, s * .075 * amp * st.hanches, c * .022 * amp * st.hanches);
   p.appui = -s * .075 * amp * st.hanches;                                                     // rotation que la tête annule
@@ -19,6 +19,17 @@ export function poseRepos(p, t, i = 0) {
   const u = t + i * 1.7, w = Math.sin(u * .31), k = Math.sign(w) * Math.min(1, Math.abs(w) * 2.4);
   p.body.position.y = Math.sin(u * 1.6) * .005 - .006; p.body.position.x = k * .022; p.body.rotation.set(Math.sin(u * 1.6) * .008, Math.sin(u * .23) * .10, -k * .020);
   p.legs.forEach((l, j) => { const lib = Math.max(0, (j ? -1 : 1) * -k); l.rotation.set(-.12 * lib, 0, k * .030); l.userData.knee.rotation.x = .02 + .25 * lib; }); p.appui = -p.body.rotation.y;
+}
+/** Bras au repos : ils pendent, coudes souples, et suivent la respiration ; jamais figés au milieu d'un pas. */
+export function poseBras(p, t, i = 0) {
+  const u = t + i * 1.7; p.arms.forEach((a, j) => { const s = j ? 1 : -1; a.rotation.x = -.035 + Math.sin(u * .8 + j * 1.9) * .022; a.rotation.z = s * (.085 + Math.sin(u * 1.6) * .008); a.userData.pli = .24 + Math.sin(u * .63 + j * 2.4) * .05; });
+}
+/** Passe d'une pose à l'autre sans à-coup : k = 0 donne la première, 1 la seconde. */
+export function fondre(p, k, poseA, poseB) {
+  const lire = () => [p.body.position.x, p.body.position.y, p.body.rotation.x, p.body.rotation.y, p.body.rotation.z, p.appui || 0, ...p.legs.flatMap(l => [l.rotation.x, l.rotation.z, l.userData.knee.rotation.x]), ...p.arms.flatMap(a => [a.rotation.x, a.rotation.z, a.userData.pli ?? .2])];
+  poseA(); const A = lire(); poseB(); const X = lire().map((b, i) => mix(A[i], b, k)); let n = 0;
+  p.body.position.x = X[n++]; p.body.position.y = X[n++]; p.body.rotation.set(X[n++], X[n++], X[n++]); p.appui = X[n++];
+  p.legs.forEach(l => { l.rotation.x = X[n++]; l.rotation.z = X[n++]; l.userData.knee.rotation.x = X[n++]; }); p.arms.forEach(a => { a.rotation.x = X[n++]; a.rotation.z = X[n++]; a.userData.pli = X[n++]; });
 }
 /** Regard : la tête suit une cible (monde) ou se promène ; les yeux partent un peu avant. */
 export function regarder(p, dt, cible, { baisse = 0, max = 1.05 } = {}) {

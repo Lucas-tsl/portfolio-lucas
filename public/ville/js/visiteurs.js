@@ -1,16 +1,20 @@
 // Les autres visiteurs : déplacement fluide, marche, regard, gestes et produit tenu en main.
 // Les positions arrivent dix fois par seconde : on les affiche avec 0,16 s de retard, en glissant de l'une à l'autre.
 import * as THREE from 'three';
-import { poseMarche, poseRepos, regarder, humeur } from './vie.js';
+import { poseMarche, poseRepos, poseBras, fondre, regarder, humeur } from './vie.js';
 import { jouer, creerEmoji, GESTES } from './gestes.js';
 
 const RETARD = 160, TELEPORT = 5, FOULEE = 1.8 / Math.PI, AMP = .42;
 const LOIN = 26, NETS = 8;                              // au-delà de LOIN, ou après les NETS plus proches : une pose sur trois
 const tour = (a) => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k;
 
-/** Marche ou course : la foulée s'allonge avec la vitesse, les pieds ne patinent pas. Renvoie la phase suivante. */
-export function avancer(p, ph, vitesse, dt) {
-  const amp = Math.min(1.75, .7 + vitesse * .19), pas = FOULEE * Math.sin(AMP * amp); ph += Math.min(17, vitesse / pas) * dt; poseMarche(p, ph, amp); return ph;
+/** Repos, marche ou course : la foulée s'allonge avec la vitesse, les pieds ne patinent pas, et l'arrêt se fait en douceur.
+ *  `t` : horloge du repos ; `i` : décalage propre à chacun. Renvoie la phase suivante. */
+export function avancer(p, ph, vitesse, dt, t, i = 0) {
+  const amp = Math.min(1.75, .7 + vitesse * .19), pas = FOULEE * Math.sin(AMP * amp), k = p.allure = mix(p.allure ?? 0, vitesse > .25 ? 1 : 0, 1 - Math.exp(-dt * 9));
+  ph += Math.min(17, vitesse / pas) * dt; if (vitesse > .25) p.amp = amp;
+  const repos = () => { poseRepos(p, t, i); poseBras(p, t, i); }, marche = () => poseMarche(p, ph, p.amp ?? amp);
+  if (k < .02) repos(); else if (k > .98) marche(); else fondre(p, k, repos, marche); return ph;
 }
 
 export function creerVisiteurs({ net, scene, person, apparence, sitPose, nameTex, blob, ondes, interactables, oublier, masque, joueur, produit, hash }) {
@@ -67,7 +71,7 @@ export function creerVisiteurs({ net, scene, person, apparence, sitPose, nameTex
 
   function animer(p, dt, d, J) {
     const A = p.av; if (p.seat) { A.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * .08; }); sitPose(A, .5); }
-    else { A.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * .08; }); if (p.vit > .3) p.ph = avancer(A, p.ph, p.vit, dt); else poseRepos(A, performance.now() / 1000, +p.id % 9); }
+    else { A.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * .08; }); p.ph = avancer(A, p.ph, p.vit, dt, performance.now() / 1000, +p.id % 9 || 0); }
     p.bras = mix(p.bras, p.tenu && !p.geste ? 1 : 0, 1 - Math.exp(-dt * 6));
     if (p.bras > .01) { const a = A.arms[1]; a.rotation.x = mix(a.rotation.x, -.46, p.bras); a.rotation.z = mix(a.rotation.z, .18, p.bras); a.userData.pli = mix(a.userData.pli ?? .2, 1.15, p.bras); }
     regarder(A, dt, p.tenu && !p.geste ? null : d < 5 ? v.set(J.x, J.y - .05, J.z) : null, { baisse:p.tenu ? .22 : p.abs ? .3 : 0 });
