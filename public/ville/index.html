@@ -508,7 +508,7 @@
 </style>
 <link rel="stylesheet" href="js/videos.css">
 <link rel="stylesheet" href="css/salon.css">
-<link rel="stylesheet" href="css/barre.css">
+<link rel="stylesheet" href="css/plein-cadre.css">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three.module.min.js",
@@ -564,15 +564,15 @@
       <span><kbd>Souris</kbd></span><span>Regarder autour</span>
       <span><kbd>Clic</kbd> <kbd>E</kbd></span><span>Prendre un produit, parler au vendeur</span>
       <span><kbd>Maj</kbd></span><span>Courir</span>
-      <span><kbd>Tab</kbd></span><span>Utiliser la barre du bas</span>
-      <span><kbd>T</kbd></span><span>L’action du bouton vert</span>
+      <span><kbd>Tab</kbd></span><span>Visiteurs, chat et micro</span>
+      <span><kbd>T</kbd></span><span>L’action proposée en bas de l’écran</span>
       <span><kbd>Échap</kbd></span><span>Menu, ou reposer le produit</span>
     </div>
     <div class="keys hidden" id="keysTouch">
       <span><kbd>Joystick</kbd></span><span>Se déplacer (pouce gauche)</span>
       <span><kbd>Glisser</kbd></span><span>Regarder (pouce droit)</span>
-      <span><kbd>Bouton carré</kbd></span><span>Interagir avec ce que vise le point central</span>
-      <span><kbd>Barre du bas</kbd></span><span>Plan, quêtes, visiteurs, panier, menu</span>
+      <span><kbd>Bouton rond</kbd></span><span>Interagir avec ce que vise le point central</span>
+      <span><kbd>Menu</kbd></span><span>Plan, panier, quêtes, visiteurs, paramètres</span>
     </div>
     <label class="pseudoRow"><span>Votre pseudo <small>(pas de nom ni prénom, juste un pseudo)</small></span>
       <input id="pseudo" maxlength="16" autocomplete="off" spellcheck="false" placeholder="ex. Flocon42">
@@ -634,13 +634,13 @@
             <dt><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Se déplacer</dd><dt><kbd>Maj</kbd></dt><dd>Courir</dd>
             <dt><kbd>Souris</kbd></dt><dd>Regarder</dd><dt><kbd>Clic</kbd> <kbd>E</kbd></dt><dd>Interagir</dd>
             <dt><kbd>C</kbd></dt><dd>Vue 1re / 3e personne</dd><dt><kbd>M</kbd></dt><dd>Plan de la ville</dd><dt><kbd>B</kbd></dt><dd>Panier</dd>
-            <dt><kbd>T</kbd></dt><dd>L’action du bouton vert</dd>
-            <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Libérer la souris</dd>
+            <dt><kbd>T</kbd></dt><dd>L’action proposée en bas de l’écran</dd>
+            <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Visiteurs, chat et micro</dd>
             <dt><kbd>V</kbd></dt><dd>Micro (ou appuyer pour parler)</dd><dt><kbd>Échap</kbd></dt><dd>Menu et paramètres</dd></dl></div>
           <div><h3>Téléphone (paysage)</h3><dl class="cxKeys">
             <dt>Joystick</dt><dd>Se déplacer, au bord pour courir</dd><dt>Glisser</dt><dd>Regarder</dd>
-            <dt>Bouton carré</dt><dd>Prendre ou parler, selon ce que vise le point</dd><dt>Loupe</dt><dd>Regarder de près</dd>
-            <dt>Barre du bas</dt><dd>Plan, quêtes, visiteurs et micro, panier, menu</dd></dl></div>
+            <dt>Bouton rond</dt><dd>Prendre ou parler, selon ce que vise le point</dd><dt>Loupe</dt><dd>Regarder de près</dd>
+            <dt>Menu</dt><dd>Plan, panier, quêtes, visiteurs et micro, paramètres</dd></dl></div>
         </div>
       </section>
       <section data-cx="dev" hidden>
@@ -717,7 +717,7 @@
 <div id="loupe" class="hidden" aria-hidden="true"></div>
 <div id="prompt" class="hidden"></div>
 <div id="toast"></div>
-<div id="help"><b>ZQSD</b> pour marcher, <b>la souris</b> pour regarder, <b>un clic</b> pour prendre, <b>Tab</b> pour utiliser la barre</div>
+<div id="help"><b>ZQSD</b> pour marcher, <b>la souris</b> pour regarder, <b>un clic</b> pour prendre, <b>Échap</b> pour le menu</div>
 <div id="badge" class="hidden">Prototype v2.13</div>
 <button id="bag" class="hidden" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b><span id="bagT">Panier</span><kbd>B</kbd></button>
 <div id="mapWrap" class="hidden"><canvas id="minimap" width="320" height="320"></canvas><span>Plan : touche M</span></div>
@@ -818,7 +818,7 @@ import { SAISONS, TEMPS, saisonDuJour, saisonValide, tempsValide } from './js/sa
 import { creerMultijoueur } from './js/multijoueur.js';
 import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
-import { creerBarre } from './js/barre.js';
+import { creerPleinCadre } from './js/plein-cadre.js';
 import { creerRepere } from './js/repere.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
@@ -3969,7 +3969,7 @@ function setView(v) {
   toast(v === 'tp' ? 'Vue à la 3e personne' : 'Vue à la 1re personne', v === 'tp' ? 'Vous voyez votre personnage, comme les autres visiteurs le voient.' : 'Vous voyez la ville par les yeux de votre personnage.', 1800);
 }
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
-const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', ptt:false, chatSounds:true, voiceVol:1 };
+const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', carte:false, ptt:false, chatSounds:true, voiceVol:1 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
 const LOUPE = creerLoupe({ camera, settings, player, afficher:(k, x) => { const e = $('loupe'); e.classList.toggle('hidden', k < .06); e.textContent = '×' + x.toFixed(1).replace('.', ','); $('tZoom').classList.toggle('on', k > .1); } });
 // Anciennes versions : Noël et neige étaient des cases à cocher enregistrées, qui restaient sur Noël toute l'année
@@ -4001,12 +4001,13 @@ function renderSettings() {
         <h4>Touches</h4>
         <div class="skeys"><span><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Se déplacer · <kbd>Maj</kbd> courir</span>
           <span><kbd>E</kbd> / clic</span><span>Interagir</span><span><kbd>C</kbd></span><span>Vue 1re / 3e personne</span>
-          <span><kbd>T</kbd></span><span>L’action du bouton vert</span><span><kbd>M</kbd></span><span>Plan de la ville</span><span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Chat · libérer la souris</span>
+          <span><kbd>T</kbd></span><span>L’action proposée en bas de l’écran</span><span><kbd>M</kbd></span><span>Plan de la ville</span><span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Chat · visiteurs et micro</span>
           <span><kbd>V</kbd></span><span>Micro</span></div>
       </div>
       <div class="spage" data-page="gfx" ${setTab === 'gfx' ? '' : 'hidden'}>
         ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse · téléphones'], ['medium', 'Moyenne'], ['high', 'Haute']])}
         ${rng('fov', 'Champ de vision', 55, 95, 1)}
+        ${chk('carte', 'Mini-carte à l’écran', 'Toujours visible en haut à droite, en plus du plan (touche M)')}
         ${sel('time', 'Heure', [['auto', 'Cycle jour/nuit'], ['day', 'Jour'], ['dusk', 'Coucher de soleil'], ['night', 'Nuit']])}
         ${sel('theme', 'Saison', [['auto', `Auto · ${SAISONS[saisonDuJour()]}`], ...Object.entries(SAISONS)])}
         ${sel('meteo', 'Météo', [['auto', 'Auto · change toutes les 4 minutes'], ...Object.entries(TEMPS).map(([k, t]) => [k, t.nom])])}
@@ -4265,7 +4266,6 @@ function checkZone() {
   if (z !== currentZone) {
     currentZone = z;
     if (z) {
-      toast(z.brand.name, `${z.brand.tagline} · Approchez-vous des étagères`);
       stats.shops[z.brand.name] = (stats.shops[z.brand.name] || 0) + 1; saveStats(); track('shop', z.brand.name);
       setChord(BRANDS.indexOf(z.brand)); greet(z);
     }
@@ -5046,12 +5046,12 @@ function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; 
   if (!ins.renderer) return;
   const gal = $('insPhoto'), hote = petitEcran.matches ? $('insSheet') : $('inspect');
   if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
-  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7, g = petitEcran.matches ? 0 : gal.getBoundingClientRect().right,
+  const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7,
     l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
-    cx = side ? Math.max(l / 2, Math.min((g + l) / 2, l - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
+    cx = petitEcran.matches ? side ? l / 2 : W / 2 : (r.width + $('insSheet').offsetLeft + gal.offsetLeft) / 2;
   $('inspect').style.setProperty('--cx', cx + 'px');
   ins.renderer.setSize(W, H); ins.camera.aspect = W / H;
-  ins.camera.setViewOffset(W, H, W / 2 - cx, side ? BARRE.haut / 2 : (H - r.top) / 2 - 10, W, H);
+  ins.camera.setViewOffset(W, H, W / 2 - cx, side ? 0 : (H - r.top) / 2 - 10, W, H);
   ins.camera.updateProjectionMatrix();
 }
 $('insClose').addEventListener('click', () => closeInspect(false));
@@ -5435,7 +5435,7 @@ document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === renderer.domElement;
   if (locked && (inspecting || planOpen || quizOpen)) { suppressPause = true; document.exitPointerLock(); return; }   // la souris est rendue trop tard : une fiche s'est ouverte entre-temps
   const justClosed = performance.now() - closedAt < 600;
-  if (!locked && started && !inspecting && !planOpen && !quizOpen && !dragMode && !suppressPause && !justClosed) openMenu(document.querySelector('.gmBtn.on[data-pane]') ? document.querySelector('.gmBtn.on[data-pane]').dataset.pane : 'gmSettings');
+  if (!locked && started && !inspecting && !planOpen && !quizOpen && !dragMode && !suppressPause && !justClosed) openMenu('gmCarte');
   if (locked) { lockWorked = true; $('pause').classList.add('hidden'); $('resumeHint').classList.add('hidden'); }
   suppressPause = false;
 });
@@ -5797,9 +5797,9 @@ addEventListener('blur', pttUp);
 /* Tab : libère la souris (sans ouvrir la pause) pour cliquer sur le chat ou le micro ; Tab ou Entrée après un message : retour au jeu */
 let freeByKey = false;
 function setFreeMouse(on, suite = false) {   // `suite` : un autre panneau s'ouvre, on ne reprend pas la souris
-  if (isTouch) { BARRE.visiteurs(on); if (!on) $('chatIn').blur(); return; }
+  if (isTouch) { CADRE.visiteurs(on); if (!on) $('chatIn').blur(); return; }
   if (on === freeByKey) return;
-  freeByKey = on; BARRE.visiteurs(on);
+  freeByKey = on; CADRE.visiteurs(on);
   if (on) {
     dragMode = true; suppressPause = true; keys.clear();
     if (document.pointerLockElement) document.exitPointerLock();
@@ -5907,7 +5907,7 @@ function frame() {
   if (mirror) { clock.getDelta(); requestAnimationFrame(frame); return; }   // la ville se met en pause : toute la puissance va au miroir
   const dt = Math.min(clock.getDelta(), .05);
   if (inspecting) {
-    BARRE.maj(dt);
+    CADRE.maj(dt);
     if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy -= ins.vy * Math.min(1, dt * (PRESENTOIR.but > .15 ? 6 : 2)); }
     ins.obj.rotation.set(ins.rx, ins.ry, ins.rz || 0); ins.obj.updateMatrixWorld(true);
     runTweens(dt); updateFx(dt);
@@ -5923,7 +5923,7 @@ function frame() {
       else if (locked || isTouch) setTarget(pick(0, 0));
       else if (dragMode && !isTouch) setTarget(pick(pointerNDC.x, pointerNDC.y));
       updateSpeaking(dt); updateDev(dt); VENDEURS.maj(dt, currentZone);
-    BARRE.maj(dt);
+    CADRE.maj(dt);
     } else if (!started || !quetes.cadrer(dt)) {
       flyBy();
     }
@@ -5957,17 +5957,17 @@ const quetes = await creerQuetes({
     quizOpen = false; closedAt = performance.now(); if (dragMode || isTouch) return; if (clavier) showResume(); else requestLock();
   },
 });
-/* ---------- Barre du bas (js/barre.js) : un seul endroit pour le lieu, les panneaux et l'action du moment ---------- */
-const BARRE = creerBarre({
-  $, tactile:isTouch, vendeurs:VENDEURS, quetes, demarre:() => started, zone:() => currentZone, souris:setFreeMouse,
-  plan:() => planOpen, ouvrirPlan:openPlan, fermerPlan:closePlan, lieux:() => planEntries().map(e => e.zone ? { x:e.zone.brand.pos[0], z:e.zone.brand.pos[1] } : { x:0, z:0 }),
+/* ---------- Interface plein cadre (js/plein-cadre.js) : lieu, menu unique, sous-titres du vendeur, action du moment ---------- */
+const CADRE = creerPleinCadre({
+  $, tactile:isTouch, vendeurs:VENDEURS, quetes, joueur:player, loupe:LOUPE, reglages:settings, demarre:() => started, zone:() => currentZone, souris:setFreeMouse,
+  plan:() => planOpen, ouvrirPlan:openPlan, fermerPlan:closePlan, dessinerCarte:drawMinimap, lieux:() => planEntries().map(e => e.zone ? { x:e.zone.brand.pos[0], z:e.zone.brand.pos[1] } : { x:0, z:0 }),
   fenetre:() => quizOpen && !$('quiz').classList.contains('hidden'), fermerFenetre:c => { if (!$('quiz').classList.contains('hidden')) closeQuiz(c); },
-  enMain:() => inspecting, reposer:closeInspect, prendre:o => { if (!quetes.interagir(o)) openInspect(o); },
-  achat:() => { const c = ins.achat && priceCents(ins.achat), b = brandByName(ins.brand); return c ? { prix:euro(c), deja:cart.some(l => l.b === b.id && l.n === ins.achat.name) } : null; },
-  articles:() => cartCount(), ouvrirPanier:openCart, visiteurs:() => net.id ? net.players.size + 1 : 0, ouvrirMenu:() => openMenu(), commandes:() => openAbout('cmd'),
+  enMain:() => inspecting, reposer:closeInspect, prendre:o => { if (!quetes.interagir(o)) openInspect(o); }, achat:() => !!(ins.achat && priceCents(ins.achat)),
+  comptoir:z => z.group.localToWorld(new THREE.Vector3(-4, 0, -1.15)), photo:(id, ref) => { const p = trouver(brandById(id), ref); return p && (p.images || [])[0] || ''; },
+  articles:() => cartCount(), ouvrirPanier:openCart, visiteurs:() => net.id ? net.players.size + 1 : 0, ouvrirMenu:() => openMenu('gmCarte'), commandes:() => openAbout('cmd'),
 });
 // crochet de test (sans effet en jeu)
-window.__game = { BARRE, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { CADRE, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
