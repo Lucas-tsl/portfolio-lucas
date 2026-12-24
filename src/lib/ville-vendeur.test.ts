@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import vendeurs from "../../public/ville/catalogue/vendeurs.json";
-import { controler, garde, nommes, repondre } from "../../public/ville/js/vendeur-savoir.js";
+import { chercher, controler, garde, nommes, repondre } from "../../public/ville/js/vendeur-savoir.js";
 import { BOUTIQUES, candidats, coutEstime, fichesDe, lireDemande, lireSortie, messages, plafondDuMoment, repondreIA, visiteurDe, type Boutique, type Demande, type Fiche } from "./ville-vendeur";
 
 // node:sqlite n'est pas encore décrit par la version de @types/node du projet
@@ -33,6 +33,23 @@ describe("fiches", () => {
     }
   });
 
+  it("les vedettes des Senteurs ont les contenances de leur fiche dans le jeu", () => {
+    const conseil = readFileSync(path.join(process.cwd(), "public/ville/js/conseil.js"), "utf8"), jeu = readFileSync(path.join(process.cwd(), "public/ville/index.html"), "utf8");
+    for (const v of vendeurs.senteurs.vedettes) {
+      const bloc = jeu.slice(jeu.indexOf(`{ name:'${v.nom}'`)), adresse = /\/produit\/([^/]+)/.exec(bloc)![1];
+      expect(conseil).toContain(`'${adresse}':'${v.id}'`);
+      const f = fichesDe("senteurs").find((q) => q.nom === v.nom)!;
+      expect(f.formats!.length).toBeGreaterThan(1);
+      const r = repondre({ boutique: "senteurs", fiches: fichesDe("senteurs"), message: `${v.nom}, il existe en quelles tailles ?` } as never);
+      for (const x of f.formats!) expect(r.texte).toContain(String(x.ml));
+    }
+  });
+
+  it("un rouge à lèvres demandé passe avant le porte-clés qui en porte le nom", () => {
+    const L = chercher(fichesDe("jozz") as never, "un rouge à lèvres", { limite: 3 }) as unknown as { f: { type: string } }[];
+    expect(L[0].f.type).toBe("Rouge à Lèvres");
+  });
+
   it("ne cite aucun effet des compléments ni des roll-on", () => {
     for (const b of BOUTIQUES) for (const f of fichesDe(b)) if (f.sensible && !f.ref.startsWith("*")) expect(f.faits).toBe("");
     for (const f of fichesDe("physiomins")) expect(f.faits).not.toMatch(/graisse|drain|toxine|sommeil|fatigue|immun|minceur|poids/i);
@@ -49,6 +66,7 @@ describe("réponses du catalogue", () => {
     ["senteurs", "Un parfum frais pour l’été", "Fraîcheur Pamplemousse"],
     ["physiomins", "Un encas salé", "Chips tortilla fromage"],
     ["jozz", "Un rouge à lèvres mat", "Velvet Divine Lipstick"],
+    ["jozz", "Un porte-clés", "Porte-Clés Rouge à Lèvres Nomad"],
     ["jozz", "Une palette aux tons chauds", "Sunset Sienna Palette"],
     ["pureden", "Une crème pour peau sèche", "Crème Riche Hydratante"],
     ["pureden", "De quoi me démaquiller", "Démaquillant Doux Bi-Phase"],
