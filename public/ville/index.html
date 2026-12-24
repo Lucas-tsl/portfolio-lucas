@@ -802,6 +802,7 @@ import { creerMaquillage } from './js/maquillage.js';
 import { creerContenants } from './js/contenants.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
+import { creerVitrines } from './js/vitrines.js';
 import { creerConseil } from './js/conseil.js';
 import { creerVideos } from './js/videos.js';
 import { arriveeDemandee } from './js/arrivee.js';
@@ -1410,7 +1411,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
+const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS, VITRINES_DONNEES] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json', 'catalogue/vitrines.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -3141,53 +3142,22 @@ function doorSfx(open) {
   noiseBurst(.65, open ? 900 : 700, .6, .05); tone(115, 105, .55, .012, 'sawtooth');
   if (open) { tone(1318, 1316, 1.1, .045); setTimeout(() => tone(988, 986, 1.3, .045), 190); }
 }
-/* ---------- Panneaux d'information en bois devant chaque boutique ---------- */
-const INFO = {
-  senteurs:{ q:'Les Senteurs Gourmandes, c’est quoi ?', lines:['Des parfums gourmands.', 'Best-sellers : Vanille Patchouli, Vanille Monoï et Vanille Noire.'] },
-  physiomins:{ q:'Physiomins, c’est quoi ?', lines:['Minceur & nutrition.', 'Suivi diététique, compléments alimentaires et soins.'] },
-  jozz:{ q:'Jozz Beauty, c’est quoi ?', lines:['Une marque de maquillage.', 'Rouges à lèvres, teint, yeux, et de jolis coffrets de Noël.'] },
-  pureden:{ q:'Pur Eden, c’est quoi ?', lines:['Des soins bio aux huiles essentielles.', 'Aromathérapie, fabriqués en France.'] },
-};
 function wrapText(x, text, maxW) { const words = text.split(' '), out = []; let l = ''; words.forEach(w => { const t = l ? l + ' ' + w : w; if (x.measureText(t).width > maxW && l) { out.push(l); l = w; } else l = t; }); if (l) out.push(l); return out; }
-function infoSign(s, brand) {
-  const g = new THREE.Group(); g.position.set(-3.45, 0, D / 2 + 2.1); g.rotation.y = .32; s.add(g);
-  const wood = mat('#6b4428', { roughness:.8 }), info = INFO[brand.id];
-  const tex = textureFrom(640, 420, (x, w, h) => {
-    x.fillStyle = '#7a4e2d'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 7; i++) { x.fillStyle = i % 2 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.04)'; x.fillRect(0, i * 60, w, 60); x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(0, i * 60 + 58, w, 2); }
-    x.fillStyle = '#f6eedd'; x.beginPath(); x.roundRect(26, 24, w - 52, h - 48, 16); x.fill();
-    x.fillStyle = brand.primary; x.fillRect(26, 24, w - 52, 14);
-    x.textAlign = 'center'; x.fillStyle = brand.primary; x.font = '700 44px Georgia, serif';
-    let y = 92; wrapText(x, info.q, w - 100).forEach(l => { x.fillText(l, w / 2, y); y += 50; });
-    x.fillStyle = '#3a2f26'; x.font = '500 28px system-ui, sans-serif'; y += 12;
-    info.lines.forEach(t => wrapText(x, t, w - 110).forEach(l => { x.fillText(l, w / 2, y); y += 36; }));
-    x.fillStyle = '#8a7a68'; x.font = '600 22px system-ui, sans-serif'; x.fillText('Cliquez pour en savoir plus', w / 2, h - 46);
-  });
-  [-1, 1].forEach(sd => { mesh(geo('box', .1, 2.0, .1), wood, sd * .78, 1.0, 0, g).castShadow = true; });
-  mesh(geo('box', 1.62, 1.08, .07), wood, 0, 1.38, 0, g).castShadow = true;
-  mesh(geo('plane', 1.5, .98), new THREE.MeshStandardMaterial({ map:tex, roughness:.75 }), 0, 1.38, .037, g);
-  const shingle = mat('#4a3122', { roughness:.85 });
-  [-1, 1].forEach(sd => { const r = mesh(geo('box', 1.0, .05, .4), shingle, sd * .44, 2.11, 0, g); r.rotation.z = -sd * .5; r.castShadow = true; });
-  const snow = new THREE.Group(); g.add(snow); xmasObjs.push(snow); snow.userData.xmas = true;
-  [-1, 1].forEach(sd => { const r = mesh(geo('box', .96, .04, .38), mat('#f6f9fc', { roughness:.9 }), sd * .43, 2.15, 0, snow); r.rotation.z = -sd * .5; });
-  mesh(geo('box', .14, .14, .14), lampMat, 0, 2.38, 0, g);
-  solid(g, 0, 0, 1.75, .3, 0, 2.2); blob(s, -3.45, D / 2 + 2.1, 1.9, .7, .32, .35, .107);
-  g.userData = { kind:'info', brand }; interactables.push(g);
-}
-function openInfo(brand) {
+function openVitrine(brand) {   // messages du site, puis ce que vend la boutique
   if (inspecting || planOpen || quizOpen) return;
-  quizOpen = true; const info = INFO[brand.id], site = new URL(brand.products[0].url).origin;
-  $('quizStep').textContent = 'Panneau d’information';
-  $('quizQ').innerHTML = `<span style="color:${brand.primary}">${esc(info.q)}</span>`;
-  $('quizWhy').innerHTML = `<b>${esc(brand.tagline)}</b><br>${info.lines.map(esc).join('<br>')}<br><br>${esc(brand.greet)}`;
+  const { site, domaine, liste } = VITRINES.messages(brand), direct = liste.filter(m => m.direct), bloc = (titre, L) => L.length ? `<b>${esc(titre)}</b><br>${L.map(m => esc(m.texte)).join('<br>')}` : '';
+  quizOpen = true;
+  $('quizStep').textContent = 'En vitrine';
+  $('quizQ').innerHTML = `<span style="color:${brand.primary}">${esc(brand.name)}</span>`;
+  $('quizWhy').innerHTML = [`<b>${esc(brand.tagline)}</b>`, bloc(`En ce moment sur ${domaine}`, direct), bloc('La marque', liste.filter(m => !m.direct))].filter(Boolean).join('<br><br>') + (direct.length ? '<br><br>Conditions de l’offre à vérifier sur le site.' : '');
   $('quizOpts').innerHTML = `<p class="note" style="margin:0 0 6px">Dans cette boutique :</p>` + brand.products.map(p => `<button disabled style="cursor:default">${esc(p.name)}</button>`).join('') +
     (brand.gamme && brand.gamme.length ? `<p class="note" style="margin:6px 0">Et la gamme permanente, ${brand.gamme.length} références : ${esc([...new Set(brand.gamme.map(p => p.base))].join(', '))}.</p>` : '') +
-    `<a class="buyBtn" style="--brand:${brand.primary}" href="${utm(site, 'panneau')}" target="_blank" rel="noopener">Voir le site ${esc(brand.name)}</a><button class="primary" id="infoClose" style="background:${brand.primary};border-color:${brand.primary}">Fermer</button>`;
+    `<a class="buyBtn" style="--brand:${brand.primary}" href="${utm(site, 'vitrine')}" target="_blank" rel="noopener">Voir le site ${esc(brand.name)}</a><button class="primary" id="infoClose" style="background:${brand.primary};border-color:${brand.primary}">Fermer</button>`;
   $('quizNote').textContent = `${brand.name} · Échap pour fermer`;
   $('infoClose').addEventListener('click', () => closeQuiz(false));
   $('quiz').classList.remove('hidden'); $('resumeHint').classList.add('hidden'); setTarget(null);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
-  track('panel', brand.name, 'info');
+  track('panel', brand.name, 'vitrine');
 }
 /* ---------- v2.1 : mise en rayon réaliste (échelle 1, facings, étiquettes prix) ---------- */
 const prodSize = new Map();
@@ -3371,6 +3341,7 @@ function caisses(s, x, z, ry, brand, [titre, ...L], stock) {   // trois marches 
   L.forEach((r, i) => { const lx = (i % 3 - 1) * .5, k = Math.floor(i / 3), lz = .455 - k * .32; garnir(s, { x:x + lx * Math.cos(ry) + lz * Math.sin(ry), y:.97 + k * .24, z:z - lx * Math.sin(ry) + lz * Math.cos(ry), ry, w:.44, max:2 }, r, brand, stock, titre); });
 }
 const amenager = creerDecors({ mesh, geo, mat, bAdd, garnir, gammeSlot, buildProduct, sizeOf, textureFrom, solid, blob, darker, enseigne, prof, dims:{ W, D, H } });
+const VITRINES = creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garnir, trouver, buildProduct, sizeOf, solid, darker, wrapText, interactables, occluders, donnees:VITRINES_DONNEES });
 function makeShop(brand) {
   const s = new THREE.Group();
   terrace(brand);
@@ -3403,7 +3374,6 @@ function makeShop(brand) {
   blob(s, -4, -2.6, 3.9, 1.6, 0, .5, .107);
   mesh(geo('box', 3.35, .06, 1.0), facadeM, -4, 1.08, -2.6, s);
   const vendorP = npc(s, -4, -3.8, brand), hostP = receptionExtras(s, brand);
-  infoSign(s, brand);
   // étagères
   const units = [
     shelfUnit(s, .6, -D/2 + .45, 0),
@@ -3443,6 +3413,7 @@ function makeShop(brand) {
   decorShop(s, brand);
   interiorDetails(s, brand);
   amenager(s, brand, stock);
+  VITRINES.poser(s, brand, stock);
   makeConvo(s, brand);
   addDoors(s);
   const stockG = new THREE.Group(); scene.add(stockG); stockGroups.push(stockG);
@@ -3829,6 +3800,7 @@ function applyTime(n) {
 function updateAmbience(dt) {
   worldT += dt;
   applyTime(nightAmount()); lumiere.avancer(dt, player.pos, (1 - nightAmount()) * meteo.jour, sun.color);
+  VITRINES.avancer(dt, camera, nightAmount(), fluide.cran > 2);
   updateWalkers(dt);
   waterAnims.forEach(f => f(dt));
   updateDoors(dt);
@@ -4245,9 +4217,9 @@ function setTarget(t) {
   if (t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = t.userData.kind !== 'remote';   // un visiteur bouge : pas de cadre autour de lui
     $('crosshair').classList.add('active');
-    const u = t.userData, label = u.invite ? u.invite : u.libelle ? u.libelle : u.kind === 'spectacle' ? 'Lancer le spectacle de lumières' : u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? MULTI.invite(u) : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
+    const u = t.userData, label = u.invite ? u.invite : u.libelle ? u.libelle : u.kind === 'spectacle' ? 'Lancer le spectacle de lumières' : u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? MULTI.invite(u) : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
     $('prompt').textContent = isTouch ? label : `${label}  ·  Clic / E`;
-    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.court ? u.court : u.kind === 'spectacle' ? 'Lancer' : u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? 'Saluer' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
+    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.court ? u.court : u.kind === 'spectacle' ? 'Lancer' : u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? 'Saluer' : u.kind === 'npc' ? 'Parler' : u.kind === 'trend' ? 'Lire' : 'Prendre';
   } else {
     hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden'); $('tAct').classList.remove('ready'); $('tActLbl').textContent = '';
   }
@@ -4256,10 +4228,10 @@ function interact(t = target) {
   if (!t || inspecting || picking) return;
   if (quetes.interagir(t)) return;   // pupitres des mini-jeux, produit cherché par une énigme ou une commande
   const u = t.userData;
-  if (u.kind === 'npc' || u.kind === 'dev') saluer(); else if (u.kind === 'info' || u.kind === 'trend') montrer();
+  if (u.kind === 'npc' || u.kind === 'dev') saluer(); else if (u.kind === 'trend') montrer();
   if (u.kind === 'seat') sitDown(t);
   else if (u.kind === 'mirror') openMirror();
-  else if (u.kind === 'info') openInfo(u.brand);
+  else if (u.kind === 'vitrine') openVitrine(u.brand);
   else if (u.kind === 'trend') openTrends();
   else if (u.kind === 'spectacle') meteo.spectacle();
   else if (u.kind === 'remote') MULTI.interagir(u);
@@ -5972,7 +5944,7 @@ const quetes = await creerQuetes({
   },
 });
 // crochet de test (sans effet en jeu)
-window.__game = { quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');

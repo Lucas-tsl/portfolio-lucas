@@ -1,0 +1,59 @@
+{
+  "note": "Vitrines des boutiques (js/vitrines.js). Références comme dans les rayons. affiche et ecran : produits exposés à gauche puis à droite du support, chacun en deux gradins [devant, derrière]. geant : factice agrandi ; autour : produits posés de chaque côté du factice. messages : phrases permanentes, lues sur le site de la marque ; jamais d'offre ni de prix ici, les offres en cours sont lues en direct par /api/ville-bandeaux.",
+  "senteurs": {
+    "site": "https://lessenteursgourmandes.fr",
+    "gauche": {
+      "affiche": [["662 657", "674 651"], ["57182 47828", "685"]],
+      "geant": "*0",
+      "autour": [["58218 58217", "50628 50627"], ["673 680", "48775"]]
+    },
+    "droite": {
+      "ecran": [["686 699", "735"], ["57182 738", "719"]],
+      "geant": "686",
+      "autour": [["746", "52579"], ["614 698", "58215 50625"]]
+    },
+    "messages": ["Des parfums fabriqués en France", "85 % d’ingrédients d’origine naturelle", "Des parfums macérés pendant 21 jours"]
+  },
+  "physiomins": {
+    "site": "https://www.physiomins.com",
+    "gauche": {
+      "affiche": [["420", "407 452"], ["345 346", "315"]],
+      "geant": "346",
+      "autour": [["388", "390 389"], ["434", "214 339"]]
+    },
+    "droite": {
+      "ecran": [["434", "433"], ["442", "428"]],
+      "geant": "420",
+      "autour": [["402", "191"], ["311 324", "443"]]
+    },
+    "messages": ["Nos clients nous font confiance depuis 1985", "Compléments alimentaires, cosmétiques et produits protéinés"]
+  },
+  "jozz": {
+    "site": "https://jozzbeauty.com",
+    "gauche": {
+      "affiche": [["2606", "13440"], ["2188", "13068"]],
+      "geant": "g:velvet-divine",
+      "autour": [["10496", "11925"], ["g:silky-shine", "13078"]]
+    },
+    "droite": {
+      "ecran": [["g:satin-silk", "13042"], ["g:cheeky-charm", "3013"]],
+      "geant": "g:mirror-kiss",
+      "autour": [["7957", "10472"], ["7515 4022", "13073"]]
+    },
+    "messages": ["Lèvres, teint, yeux : essayez les teintes au miroir de la boutique", "Maquillage, coffrets et accessoires"]
+  },
+  "pureden": {
+    "site": "https://pureden.fr",
+    "gauche": {
+      "affiche": [["13058", "15379"], ["13074 15372", "13070"]],
+      "geant": "13090",
+      "autour": [["15198 15195 15192", "13962"], ["13100", "16294"]]
+    },
+    "droite": {
+      "ecran": [["12943", "13090"], ["26295", "2291"]],
+      "geant": "2244",
+      "autour": [["15238", "15229"], ["13066", "13096 15326"]]
+    },
+    "messages": ["Des soins imprégnés de l’essence même de la nature", "L’aromathérapie au cœur des soins"]
+  }
+}
