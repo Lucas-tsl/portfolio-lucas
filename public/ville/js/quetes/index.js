@@ -28,7 +28,7 @@ export async function creerQuetes(ctx) {
   const reduit = matchMedia('(prefers-reduced-motion:reduce)').matches, pastilles = [];
 
   /* ---------- Caméra des jeux : un plan fixe, rejoint en douceur ---------- */
-  let plan = null; const mat4 = new THREE.Matrix4(), qf = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+  let plan = null; const mat4 = new THREE.Matrix4(), Y = new THREE.Vector3(0, 1, 0);
   function viser(oeil, cible, fov, brusque = false) { if (!oeil) { finPlan(); return; } if (!plan) { plan = { p:new THREE.Vector3(), q:new THREE.Quaternion() }; ctx.cacherJoueur(); } plan.p.copy(oeil); plan.q.setFromRotationMatrix(mat4.lookAt(oeil, cible, Y)); plan.fov = fov; plan.cote = false; plan.vif = brusque; }
   /** Repère de l'objet : l'œil et le point visé suivent la rotation de la boutique. cote : le panneau occupe la droite, on décale l'image. */
   function cadrerObjet(g, oeil, cible, fov, cote) { if (!g) { finPlan(); return; } g.updateWorldMatrix(true, false); viser(g.localToWorld(v.set(...oeil)).clone(), g.localToWorld(v.set(...cible)).clone(), fov); plan.cote = cote; }

@@ -23,7 +23,7 @@ export function creerAtelier({ donnees, monde, ui, progres, fin, groupe, camera:
 
   /* ---------- Gestes de la pipette : prélever, verser, laisser tomber la goutte ---------- */
   function verser(i) { gestes.push({ i, t:0 }); if (gestes.length > 3) gestes.splice(0, gestes.length - 3); }
-  const A = new THREE.Vector3(), B = new THREE.Vector3(), doux = k => k * k * (3 - 2 * k);
+  const A = new THREE.Vector3(), B = new THREE.Vector3();
   function maj(dt) {
     if (!P && !fini) return; becher.maj(dt); const q = gestes[0], haut = becher.haut + .05; B.set(0, haut, .15);
     if (!q) { pip.g.position.lerp(A.set(.075, haut + .02, .13), Math.min(1, dt * 6)); pip.goutte.visible = false; return; }
