@@ -14,7 +14,7 @@ export function creerFeux({ scene, renderer, camera, son }) {
         void main() { float t = T - cible.w; vec3 p; float a, s = 1.;
           if (t < 0.) { float k = clamp(1. + t / ${MONTEE.toFixed(2)} - grain * .10, 0., 1.); p = mix(vec3(cible.x * .15, 1.2, cible.z * .15), cible.xyz, 1. - pow(1. - k, 2.)); a = step(-${MONTEE.toFixed(2)}, t) * step(grain, .22) * (1. - grain * 4.); s = .7; }
           else { float r = 1. - exp(-2.3 * t); p = cible.xyz + position * r - vec3(0., .55 * t * t, 0.); a = 1. - smoothstep(1.1, 2.5, t + grain * .5); a *= .7 + .3 * sin(T * 34. + grain * 60.); s = 1.25 - .5 * min(1., t); }
-          vC = vec4(mix(teinte, vec3(1.), .55 * exp(-max(t, 0.) * 5.)), a); vec4 v = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * v; gl_PointSize = a < .01 ? 0. : clamp(s * 165. * px / max(1., -v.z), 1., 60.); }`,
+          vC = vec4(mix(teinte, vec3(1.), .55 * exp(-max(t, 0.) * 5.)), a); vec4 v = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * v; gl_PointSize = a < .01 ? 0. : clamp(s * 240. * px / max(1., -v.z), 1., 60.); }`,
       fragmentShader:'varying vec4 vC; void main() { float d = length(gl_PointCoord - .5) * 2.; float a = vC.a * (pow(max(0., 1. - d), 1.6) * .7 + smoothstep(.42, .2, d)); if (a < .01) discard; a = min(1., a); gl_FragColor = vec4(vC.rgb * a, a * .75);\n#include <colorspace_fragment>\n}' });
     pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 15; pts.visible = false; scene.add(pts); renderer.compile(pts, camera, scene);
   }
