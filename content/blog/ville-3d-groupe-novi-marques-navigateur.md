@@ -81,14 +81,14 @@ Les seules images externes viennent des marques : les photos des produits, leurs
 
 Au début, je redessinais les emballages par le code : une couleur, un nom, un logo. De loin, l'illusion tenait. Une fois le coffret en main, à côté de sa vraie photo, on voyait que ce n'était pas le même.
 
-Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 112 faces sont passées par là : coffrets, étiquettes, tubes, couvercles de palettes et tissus de trousses.
+Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 216 images sont passées par là : coffrets, étiquettes, tubes, couvercles et fards de palettes, tissus de trousses.
 
 Deux détails ont compté :
 
 - **La couleur.** Le rendu « cinéma » du jeu assombrit et désature un peu les teintes. C'est agréable sur la place, mais gênant pour un rouge à lèvres. La fiche produit utilise donc un rendu neutre, qui garde la couleur de la photo.
 - **Le poids.** En rayon, tous les produits se partagent une seule image de vignettes. La face nette ne se charge que lorsqu'on prend le produit.
 
-Quelques emballages restent simplifiés, comme les barres et les sachets : les sites ne les montrent pas de face.
+Quelques emballages restent simplifiés, comme les barres et les sachets : les sites ne les montrent pas de face. Ils portent la photo officielle de ce qu'ils contiennent.
 
 ### Une lumière calculée d'avance
 

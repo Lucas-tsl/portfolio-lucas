@@ -38,10 +38,10 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
     for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + .5, P.getY(i) / d + .5); return plat(g);
   }
   /** Matière d'un dessin : texture à part quand on tient le produit, planche commune en rayon. */
-  function impression(cle, w, h, fin, draw, o = {}, relief) {
+  function impression(cle, w, h, fin, draw, o = {}, relief, face) {   // face : clé de la vraie face que draw peint, s'il y en a une
     return une(`imp${cle}${fin}`, () => {
       if (!fin) { const L = w > h ? 170 : Math.round(170 * w / h); return atlasPart(L, L * h / w, (x, a, b) => draw(x, a, b)); }
-      const L = 1024 * Math.min(1, w / h) | 0, H = Math.round(L * h / w), m = new THREE.MeshStandardMaterial({ map:textureFrom(L, H, (x, a, b) => draw(x, a, b)), roughness:.5, envMapIntensity:.45, ...o });
+      const L = 1024 * Math.min(1, w / h) | 0, H = Math.round(L * h / w), m = new THREE.MeshStandardMaterial({ map:face ? faces.texture(L, H, face, (x, a, b) => draw(x, a, b)) : textureFrom(L, H, (x, a, b) => draw(x, a, b)), roughness:.5, envMapIntensity:.45, ...o });
       if (relief) { const t = textureFrom(L, H, (x, a, b) => draw(x, a, b, true)); t.colorSpace = THREE.NoColorSpace; m.bumpMap = t; m.bumpScale = 1.4; }
       return { m, u0:0, u1:1, v0:0, v1:1 };
     });
@@ -72,19 +72,26 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
     for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) { const q = s.forme ? Math.min(A, B) : 0; L.push([b + m[3] + c * (A + j) + (q ? (A - q) / 2 : 0), b + m[0] + r * (B + j + bas) + (q ? (B - q) / 2 : 0), q || A, q || B]); } return L;
   }
   /** Tout l'intérieur d'une palette sur un seul dessin. bump : même dessin en relief, pour l'objet tenu en main. */
-  function plateau(x, W, H, s, bump) {
+  function plateau(x, W, H, s, bump, vrais) {   // vrais : clé des fards photographiés
     const [w, d] = s.taille, k = W / w, F = teintes(s.fards), fond = bump ? '#808080' : s.plateau; x.fillStyle = fond; x.fillRect(0, 0, W, H);
     if (s.plateauMetal && !bump) { const g = x.createLinearGradient(0, 0, W, H); [[0, '#f0dca4'], [.3, '#cfae64'], [.5, '#f3e2b0'], [.75, '#c9a65a'], [1, '#e8d096']].forEach(([a, c]) => g.addColorStop(a, c)); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     if (s.bordOr && !bump) { const g = x.createLinearGradient(0, 0, W, H); [[0, '#e6cd8e'], [.4, '#c4a258'], [.6, '#ecd9a0'], [1, '#bf9c50']].forEach(([a, c]) => g.addColorStop(a, c)); x.fillStyle = g; x.fillRect(0, 0, W, H); const b = s.bord * k; x.fillStyle = s.plateau; x.fillRect(b, b, W - 2 * b, H - 2 * b); x.strokeStyle = 'rgba(0,0,0,.5)'; x.lineWidth = k * .5; x.strokeRect(b, b, W - 2 * b, H - 2 * b); }
-    if (s.rondUnique) { rondUnique(x, W, H, s, F, bump); return; }
+    if (s.rondUnique) { if (vrais) { const R = W / 2 - ((s.bord || 0) + 3) * k; x.save(); x.beginPath(); x.arc(W / 2, H / 2, R, 0, 7); x.clip(); if (bump) x.fillRect(0, 0, W, H); else faces.peindreCase(x, vrais, 0, W / 2 - R, H / 2 - R, 2 * R, 2 * R); x.restore(); } else rondUnique(x, W, H, s, F, bump); return; }
     if (s.croissants) {   // disques qui se recouvrent : il reste des croissants de chaque côté du fard central
       const R = H * .40, L = [[-3, 0], [-2, 1], [-1, 2], [3, 6], [2, 5], [1, 4], [0, 3]];
       L.forEach(([i, n]) => { const cx = W / 2 + i * W * .108, q = R * (i ? .98 : .86); fard(x, m => { x.beginPath(); x.arc(cx, H / 2, q + m, 0, 7); }, [cx - q, H / 2 - q, q * 2, q * 2], F[n], n, { cercle:bump ? 0 : darker(s.plateau, .82) }, bump); }); return;
     }
     cases(s, w, d).forEach((c, i) => {
-      const [X, Y, A, B] = c.map(v => v * k), rond = !!s.forme; fard(x, m => { x.beginPath(); if (rond) x.arc(X + A / 2, Y + B / 2, A / 2 + m, 0, 7); else x.roundRect(X - m, Y - m, A + 2 * m, B + 2 * m, Math.max(1, k * .8)); }, [X, Y, A, B], F[i % F.length], i, { relief:s.relief, cuit:s.forme === 'cuit', cercle:s.cercle }, bump);
+      const [X, Y, A, B] = c.map(v => v * k), rond = !!s.forme;
+      if (vrais) vraiFard(x, vrais, i, [X, Y, A, B], rond, bump ? 0 : s.cercle, k, bump);
+      else fard(x, m => { x.beginPath(); if (rond) x.arc(X + A / 2, Y + B / 2, A / 2 + m, 0, 7); else x.roundRect(X - m, Y - m, A + 2 * m, B + 2 * m, Math.max(1, k * .8)); }, [X, Y, A, B], F[i % F.length], i, { relief:s.relief, cuit:s.forme === 'cuit', cercle:s.cercle }, bump);
       if (s.noms && !bump) { x.fillStyle = s.encreNoms; x.font = `600 ${k * 2.9}px ${SERIF}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.noms[i], X + A / 2, Y + B + k * 3.4, A * 1.25); }
     });
+  }
+  function vraiFard(x, cle, i, [X, Y, A, B], rond, cercle, k, bump) {   // la photo du fard, dans un godet légèrement creusé
+    const tracer = m => { x.beginPath(); if (rond) x.arc(X + A / 2, Y + B / 2, A / 2 + m, 0, 7); else x.roundRect(X - m, Y - m, A + 2 * m, B + 2 * m, Math.max(1, k * .8)); };
+    x.save(); tracer(Math.max(1, A * .03)); x.fillStyle = bump ? '#303030' : cercle || 'rgba(0,0,0,.55)'; x.fill(); tracer(0); x.clip();
+    if (bump) { x.fillStyle = '#909090'; x.fillRect(X, Y, A, B); } else faces.peindreCase(x, cle, i, X, Y, A, B); x.restore();
   }
   function rondUnique(x, W, H, s, F, bump) {   // poudriers : un seul grand fard, sculpté
     const R = W / 2 - ((s.bord || 0) + 3) * W / s.taille[0], cx = W / 2, cy = H / 2, type = s.rondUnique, ton = i => bump ? ['#808080', '#b0b0b0', '#989898', '#707070', '#a4a4a4'][i % 5] : F[i % F.length].c;
@@ -129,7 +136,7 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
     const [w, d, ep] = s.taille.map(v => v * MM), r = s.rayon * MM, corps = matiere(s.boitier), el = Math.max(.0045, ep * .42), clair = s.couvercle === 'clair', dl = .0012, W = w + dl * 2, Dp = d + dl, rl = r > .01 ? r + dl : r;
     mesh(dalle(w, d, ep, r, fin), corps, 0, 0, 0, g);
     const poser = (o, gm, m, x, y, z, q) => mesh(uvPart(gm, o), m || o.m, x, y, z, q);
-    const T = impression('pl' + p.ref, w, d, fin, (x, a, b, bump) => plateau(x, a, b, s, bump), FARDS, true), marge = Math.min(.0016, r * .5 + .0008); poser(recadrer(T, w, d, marge), feuille(w - marge * 2, d - marge * 2, Math.max(0, r - marge), fin), null, 0, ep + .0002, 0, g);
+    const vrais = faces.infos(p.ref + '-fards') && p.ref + '-fards', T = impression('pl' + p.ref, w, d, fin, (x, a, b, bump) => plateau(x, a, b, s, bump, vrais), vrais ? { color:'#f0f0f0', envMapIntensity:.22, roughness:.62 } : FARDS, true, vrais), marge = Math.min(.0016, r * .5 + .0008); poser(recadrer(T, w, d, marge), feuille(w - marge * 2, d - marge * 2, Math.max(0, r - marge), fin), null, 0, ep + .0002, 0, g);
     if (fin && s.forme === 'cuit') domes(g, s, w, d, ep, T);
     if (s.languette) mesh(geo('box', +(w * .34).toFixed(4), +(ep * .5).toFixed(4), .0016), corps, 0, ep * .45, d / 2 + .0004, g);
     if (s.rabat) { const f = une('rabat' + w, () => { const q = new THREE.Shape(); q.moveTo(-w / 2, 0); q.lineTo(w / 2, 0); q.lineTo(w * .47, -d * .16); q.lineTo(w * .05, -d * .36); q.quadraticCurveTo(0, -d * .38, -w * .05, -d * .36); q.lineTo(-w * .47, -d * .16); return plat(new THREE.ExtrudeGeometry(q, { depth:.0016, bevelEnabled:false })); }); mesh(f, corps, 0, .0002, d / 2, g); }
@@ -177,10 +184,11 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
   function tube(g, p, fin) {
     const s = D.tubes[p.ref]; if (!s) return false; const S = fin ? 44 : 14, h = s.h * MM, r = s.r * MM, hc = h * s.capuchon, hb = h - hc, demi = fin ? PI : 1.35, noir = mat(s.corps, { roughness:.22, envMapIntensity:.9 }), W = r * 2 * demi;
     if (s.verre) { cyl(r * .72, r * .72, hb - .010, mat(s.corps, { roughness:.35, metalness:.35 }), .005, g, S); cyl(r, r, hb - .0006, fresnelMat('#ffffff', .10, .55), 0, g, S); } else cyl(r - .0002, r - .0002, hb - .0006, noir, 0, g, S);
-    const dessin = (x, a, b) => { if (!s.verre) { x.fillStyle = s.corps; x.fillRect(0, 0, a, b); } if (s.bague) { x.fillStyle = s.bague; x.fillRect(0, b * (s.couvre ? .14 : 0), a, b * (s.couvre ? .05 : .09)); } const u = a / (demi * 2) * 1.15; x.fillStyle = s.encre; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${u * .72}px ${SERIF}`; x.fillText('jozz', a / 2, b * (s.bague ? .27 : .12)); x.font = `600 ${u * .20}px ${SANS}`; x.fillText('BEAUTY', a / 2, b * (s.bague ? .27 : .12) + u * .5); textes(x, a, b, s.lignes, s.encre, .72, demi); };
+    const vrai = !s.verre && faces.infos(p.ref) && p.ref, vraiCap = faces.infos(p.ref + '-cap') && p.ref + '-cap', demiTour = a => a * PI / (demi * 2);
+    const dessin = (x, a, b) => { if (vrai) { faces.enrouler(x, a, b, vrai, demiTour(a), 'uni'); return; } if (!s.verre) { x.fillStyle = s.corps; x.fillRect(0, 0, a, b); } if (s.bague) { x.fillStyle = s.bague; x.fillRect(0, b * (s.couvre ? .14 : 0), a, b * (s.couvre ? .05 : .09)); } const u = a / (demi * 2) * 1.15; x.fillStyle = s.encre; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${u * .72}px ${SERIF}`; x.fillText('jozz', a / 2, b * (s.bague ? .27 : .12)); x.font = `600 ${u * .20}px ${SANS}`; x.fillText('BEAUTY', a / 2, b * (s.bague ? .27 : .12) + u * .5); textes(x, a, b, s.lignes, s.encre, .72, demi); };
     if (s.verre) { if (fin) { mesh(paillettes(r * .74, hb - .011, p.ref), mat('#ffffff', { roughness:.3, metalness:.6 }), 0, .0055, 0, g); mesh(geo('cyl', r + .0002, r + .0002, +hb.toFixed(5), S, 1, true, -demi, demi * 2), inkMat('mt' + p.ref, 512, Math.round(512 * hb / W), dessin), 0, hb / 2, 0, g); } }
-    else enrouler(g, impression('tb' + p.ref, W, hb, fin, dessin, { roughness:.24, envMapIntensity:.9 }), r, 0, hb - .0006, S, demi);
-    const c = G(); c.position.y = hb; g.add(c); if (s.couvre) { cyl(r + .0003, r + .0003, hc, matiere(s.couvre), 0, c, S); } else { cyl(r - .0002, r - .0002, hc, noir, 0, c, S); enrouler(c, impression('tc' + p.ref, W, hc, fin, (x, a, b) => { x.fillStyle = s.corps; x.fillRect(0, 0, a, b); HABIT[s.motif](x, a, b, s.encre, s.ton); }, { roughness:.24, envMapIntensity:.9 }), r, 0, hc, S, demi); }
+    else enrouler(g, impression('tb' + p.ref, W, hb, fin, dessin, { roughness:.24, envMapIntensity:vrai ? .5 : .9 }, false, vrai), r, 0, hb - .0006, S, demi);
+    const c = G(); c.position.y = hb; g.add(c); if (s.couvre) { cyl(r + .0003, r + .0003, hc, matiere(s.couvre), 0, c, S); } else { cyl(r - .0002, r - .0002, hc, noir, 0, c, S); enrouler(c, impression('tc' + p.ref, W, hc, fin, (x, a, b) => { if (vraiCap) { faces.enrouler(x, a, b, vraiCap, demiTour(a), 'plis'); return; } x.fillStyle = s.corps; x.fillRect(0, 0, a, b); HABIT[s.motif](x, a, b, s.encre, s.ton); }, { roughness:.24, envMapIntensity:vraiCap ? .5 : .9 }, false, vraiCap), r, 0, hc, S, demi); }
     if (fin) { cyl(r * .62, r * .62, .006, noir, hb - .001, g, 24); brosse(c, hb * .86, s.brosse, s.tige, S); g.userData.parts = { type:'cap', obj:c, lift:hb * .95, aside:.035, twist:true }; }
     return true;
   }
@@ -198,7 +206,7 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
     const s = D.crayons[p.ref]; if (!s) return false; const S = fin ? 28 : 10, demi = fin ? PI : 1.35; let y = 0; const ton = c => matiere(c === 'teinte' ? s.teinte : c);
     const empiler = L => L.forEach(([k, a, b, h, c]) => { a *= MM; b *= MM; h *= MM;
       if (k === 'brosse') { const m = mat(c, { roughness:.85 }); cyl(.0008, .0008, h, m, y, g, 6); const n = fin ? 11 : 4; for (let i = 0; i < n; i++) { const o = mesh(geo('cyl', +(a * .7).toFixed(5), +a.toFixed(5), +(h / n * .55).toFixed(5), 10), m, 0, y + (i + .5) * h / n, 0, g); o.rotation.z = (i % 2 - .5) * .35; } }
-      else { cyl(a, b, h, ton(c), y, g, S); if (k === 'texte') enrouler(g, impression('cr' + p.ref, a * 2 * demi, h, fin, (x, W, H) => { x.fillStyle = c; x.fillRect(0, 0, W, H); const u = W / (demi * 2); x.save(); x.translate(W / 2, H * .96); x.rotate(-PI / 2); x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = s.encre; x.font = `800 ${u * .9}px ${SERIF}`; x.fillText('jozz', 0, 0); x.font = `${s.script ? 'italic 500' : 600} ${u * (s.script ? 1.0 : .62)}px ${s.script ? SCRIPT : SANS}`; x.fillText(s.texte, H * .26, 0, H * .62); x.restore(); }, { roughness:.32 }), a + .0001, y, h, S, demi); }
+      else { cyl(a, b, h, ton(c), y, g, S); if (k === 'texte') enrouler(g, impression('cr' + p.ref, a * 2 * demi, h, fin, (x, W, H) => { if (faces.infos(p.ref)) { faces.enrouler(x, W, H, p.ref, W * PI / (demi * 2), 'uni'); return; } x.fillStyle = c; x.fillRect(0, 0, W, H); const u = W / (demi * 2); x.save(); x.translate(W / 2, H * .96); x.rotate(-PI / 2); x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = s.encre; x.font = `800 ${u * .9}px ${SERIF}`; x.fillText('jozz', 0, 0); x.font = `${s.script ? 'italic 500' : 600} ${u * (s.script ? 1.0 : .62)}px ${s.script ? SCRIPT : SANS}`; x.fillText(s.texte, H * .26, 0, H * .62); x.restore(); }, { roughness:.32 }, false, faces.infos(p.ref) && p.ref), a + .0001, y, h, S, demi); }
       y += h; });
     empiler(s.corps); if (s.capuchon) { const y0 = y; if (fin && s.pointe) empiler(s.pointe); const [r, h, c] = s.capuchon, q = G(); q.position.y = y0 + .0004; g.add(q); cyl(r * MM, r * MM * .97, h * MM, matiere(c), 0, q, S); if (fin) g.userData.parts = { type:'cap', obj:q, lift:h * MM, aside:.03, twist:false }; }
     return true;
