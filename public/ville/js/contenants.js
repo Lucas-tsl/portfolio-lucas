@@ -6,7 +6,7 @@ import * as THREE from 'three';
 const MM = .001, PI = Math.PI, DIDOT = 'Didot, "Bodoni 72", "Playfair Display", Georgia, "Times New Roman", serif';
 const BLANC = '#fbfaf8', NOIR = '#17171a', GRIS = '#55565a';
 
-export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS }) {
+export function creerContenants({ faces, donnees, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS }) {
   const { gammes = {}, produits = {}, etiquettesBlanches = {} } = donnees || {}, cache = new Map(), G = () => new THREE.Group();
   const une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const sombre = c => { const k = new THREE.Color(c); return k.r * .3 + k.g * .6 + k.b * .1 < .3; };
@@ -88,17 +88,17 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
   /** Matière d'une étiquette de w × h mm. ouvert : encre seule, le contenant se voit à travers (en main seulement). */
   function etiquette(p, s, w, h, V, fin, nu, teinte, ouvert) {
     return une(`${p.ref}|${fin}|${!!nu}`, () => {
-      const d = (k = 1) => (x, W, H) => { if (!ouvert || !fin) { x.fillStyle = teinte; x.fillRect(0, 0, W, H); } dessiner(x, W, H, W * V / w * k, p, s, nu); };
+      const vrai = faces.infos(p.ref), d = (k = 1) => (x, W, H) => { if (vrai) { if (!ouvert || !fin) { x.fillStyle = teinte; x.fillRect(0, 0, W, H); } if (nu) faces.dos(x, W, H, p.ref); else if (s.type === 'tube') faces.peindre(x, W, H, p.ref); else faces.enrouler(x, W, H, p.ref, W * V / w * PI / 1.76 * (s.type === 'roll' ? 1.76 / 1.9 : 1), s.physio || s.type === 'roll' ? 'uni' : ''); return; } if (!ouvert || !fin) { x.fillStyle = teinte; x.fillRect(0, 0, W, H); } dessiner(x, W, H, W * V / w * k, p, s, nu); };
       if (!fin) { const L = Math.min(180, 230 * w / h); return atlasPart(L, L * h / w, d()); }
-      const q = Math.min(2048 / w, 2048 / h, 1024 / V), W = Math.round(w * q), H = Math.round(h * q); return { m:ouvert ? inkMat('ct' + p.ref + !!nu, W, H, d()) : new THREE.MeshStandardMaterial({ map:textureFrom(W, H, d()), roughness:.45, envMapIntensity:.5 }), u0:0, u1:1, v0:0, v1:1 };
+      const q = Math.min(2048 / w, 2048 / h, 1024 / V), W = Math.round(w * q), H = Math.round(h * q); if (vrai) return { m:new THREE.MeshStandardMaterial({ map:faces.texture(W, H, p.ref, d()), roughness:.45, envMapIntensity:.5, ...(ouvert ? { transparent:true, depthWrite:false } : {}) }), u0:0, u1:1, v0:0, v1:1 }; return { m:ouvert ? inkMat('ct' + p.ref + !!nu, W, H, d()) : new THREE.MeshStandardMaterial({ map:textureFrom(W, H, d()), roughness:.45, envMapIntensity:.5 }), u0:0, u1:1, v0:0, v1:1 };
     });
   }
 
   /* ---------- tubes ---------- */
-  function peau(l, b, h, y, fin, dos) {   // moitié avant (ou arrière) d'un tube rond en bas, pincé en haut ; le dessin est projeté de face
-    return une(`peau${[l, b, h, y, fin, dos]}`, () => {
+  function peau(l, b, h, y, fin, dos, plein) {   // moitié avant (ou arrière) d'un tube rond en bas, pincé en haut ; le dessin est projeté de face
+    return une(`peau${[l, b, h, y, fin, dos, plein]}`, () => {
       const g = new THREE.CylinderGeometry(1, 1, 1, fin ? 32 : 8, fin ? 14 : 4, true, dos ? PI / 2 : -PI / 2, PI), P = g.attributes.position, U = g.attributes.uv;
-      for (let i = 0; i < P.count; i++) { const t = P.getY(i) + .5, a = Math.atan2(P.getX(i), P.getZ(i)), rx = (b + (l - b) * t) / 2, rz = Math.max(.0006, b / 2 * Math.pow(1 - Math.pow(t, 1.35), .8)); P.setXYZ(i, Math.sin(a) * rx, y + t * h, Math.cos(a) * rz); U.setXY(i, .5 + (dos ? -.5 : .5) * Math.sin(a) * rx * 2 / l, t); }
+      for (let i = 0; i < P.count; i++) { const t = P.getY(i) + .5, a = Math.atan2(P.getX(i), P.getZ(i)), rx = (b + (l - b) * t) / 2, rz = Math.max(.0006, b / 2 * Math.pow(1 - Math.pow(t, 1.35), .8)); P.setXYZ(i, Math.sin(a) * rx, y + t * h, Math.cos(a) * rz); U.setXY(i, .5 + (dos ? -.5 : .5) * Math.sin(a) * (plein ? 1 : rx * 2 / l), t); }
       g.computeVertexNormals(); g.type = 'BufferGeometry'; return g;
     });
   }
@@ -107,8 +107,8 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
     mesh(geo('cyl', r2, r, h, S), m, 0, y + h / 2, 0, q); if (!fin) return; const s = mat('#c9c8c6', { roughness:.6 }); mesh(geo('cyl', r * 1.002, r * 1.002, .0004, S, 1, true), s, 0, y + h * .62, 0, q); const o = mesh(geo('sph', r * .42, 20, 12), mat('#e9e8e6', { roughness:.4 }), 0, y + h * .60, r * .80, q); o.scale.set(1, .34, .52);
   }
   function tube(g, p, s, fin) {
-    const [l, b, H, c] = s.taille.map(v => v * MM), S = fin ? 48 : 14, h = H - c - .006, blanc = mat(BLANC, { roughness:.35 }), fond = s.fond || s.physio?.fond || '#fafaf9', L = s.taille[0], hm = h / MM;
-    const e = etiquette(p, s, L, hm, L * .86, fin, false, fond), dos = fin ? etiquette(p, s, L, hm, L * .86, fin, true, fond).m : mat(fond, { roughness:.45 }); mesh(e.u1 === 1 && !e.u0 ? peau(l, b, h, c, fin) : uvPart(peau(l, b, h, c, fin).clone(), e), e.m, 0, 0, 0, g); mesh(peau(l, b, h, c, fin, true), dos, 0, 0, 0, g);
+    const [l, b, H, c] = s.taille.map(v => v * MM), S = fin ? 48 : 14, h = H - c - .006, blanc = mat(BLANC, { roughness:.35 }), vrai = !!faces.infos(p.ref), fond = s.fond || s.physio?.fond || '#fafaf9', L = s.taille[0], hm = h / MM;
+    const e = etiquette(p, s, L, hm, L * .86, fin, false, fond), dos = fin ? etiquette(p, s, L, hm, L * .86, fin, true, fond).m : mat(fond, { roughness:.45 }); mesh(e.u1 === 1 && !e.u0 ? peau(l, b, h, c, fin, false, vrai) : uvPart(peau(l, b, h, c, fin, false, vrai).clone(), e), e.m, 0, 0, 0, g); mesh(peau(l, b, h, c, fin, true, vrai), dos, 0, 0, 0, g);
     const bord = s.physio ? BLANC : fond; mesh(geo('box', l * 1.005, .0066, .0016), fin ? cannele(bord) : mat(bord, { roughness:.5 }), 0, c + h + .003, 0, g); if (s.lisere) mesh(geo('cyl', b * .505 + .0004, b * .5 + .0003, .0045, S, 1, true), blanc, 0, c + .0022, 0, g);
     const q = G(); g.add(q); g.userData.parts = { type:'cap', obj:q, lift:-.03, aside:.05, twist:false }; const r = b / 2, t = s.capuchon;
     if (t === 'metal') { const v = fresnelMat('#ffffff', .12, .6); mesh(geo('cyl', r * .92, r * .92, c * .28, S), mat('#eceded', { roughness:.25 }), 0, c * .86, 0, q); mesh(geo('cyl', r * .94, r * .94, c, S), v, 0, c / 2, 0, q); if (fin) { mesh(geo('cyl', r * .92, r * .92, .0012, S), mat('#dfe1e3', { roughness:.3 }), 0, c * .72, 0, q); } const m = mesh(geo('sph', r * .52, fin ? 24 : 10, 12), mat('#c9ccd0', { metalness:1, roughness:.12 }), 0, c * .40, 0, q); m.scale.set(1, 1.7, .6); m.rotation.z = .35; }
@@ -118,8 +118,8 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
   }
 
   /* ---------- flacons et pots ---------- */
-  function profil(r, h, e, col, fin) {   // fond arrondi, paroi droite, épaule en quart d'ellipse
-    const P = [[0, 0], [r * .90, 0], [r * .98, r * .035], [r, r * .11]], n = fin ? 10 : 4; for (let i = 0; i <= n; i++) { const a = i / n * PI / 2; P.push([col + (r - col) * Math.cos(a), h - e + e * Math.sin(a)]); } P.push([col, h + 1.5], [0, h + 1.5]); return P;
+  function profil(r, h, e, col, fin, galbe) {   // fond arrondi, paroi droite, épaule en quart d'ellipse, ou en pente douce (galbe)
+    const P = [[0, 0], [r * .90, 0], [r * .98, r * .035], [r, r * .11]], n = fin ? 10 : 4; for (let i = 0; i <= n; i++) { const a = i / n * PI / 2; P.push(galbe ? [col + (r - col) * (.1 + .1 * Math.cos(PI * i / n) + .8 * Math.cos(a)), h - e + e * i / n] : [col + (r - col) * Math.cos(a), h - e + e * Math.sin(a)]); } P.push([col, h + 1.5], [0, h + 1.5]); return P;
   }
   const gommes = () => une('gommes', () => new THREE.MeshStandardMaterial({ map:textureFrom(512, 512, (x, W, H) => { x.fillStyle = '#270a10'; x.fillRect(0, 0, W, H); let n = 5; const r = () => (n = (n * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 150; i++) { const X = r() * W, Y = r() * H, q = 26 + r() * 10, g = x.createRadialGradient(X - q * .3, Y - q * .4, 2, X, Y, q); g.addColorStop(0, '#7e2a36'); g.addColorStop(.6, '#4e141e'); g.addColorStop(1, '#270a10'); x.fillStyle = g; x.beginPath(); x.arc(X, Y, q, 0, 7); x.fill(); } }), roughness:.4, envMapIntensity:.35 }));
   function bouchon(g, s, h, S, fin, p) {
@@ -139,7 +139,7 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
   }
   const autour = (r, h, demi, fin) => { const q = fin ? r + .00025 : r * 1.018; return new THREE.CylinderGeometry(q, q, h, fin ? 72 : 10, 1, true, -demi, demi * 2); };   // en rayon, un peu plus large : les facettes du flacon ne percent pas l'étiquette
   function flacon(g, p, s, fin) {
-    const [R, H, E, C] = s.corps, r = R * MM, h = H * MM, S = fin ? 56 : 14, cle = `ct${s.corps}${fin}`, corps = (m, k = 1) => mesh(prof(cle, MM, profil(R, H, E, C, fin), S), m, 0, 0, 0, g).scale.set(k, k, k), c = s.couleur || '#ffffff';
+    const [R, H, E, C] = s.corps, r = R * MM, h = H * MM, S = fin ? 56 : 14, cle = `ct${s.corps}${fin}`, corps = (m, k = 1) => mesh(prof(cle, MM, profil(R, H, E, C, fin, s.matiere === 'ambre'), S), m, 0, 0, 0, g).scale.set(k, k, k), c = s.couleur || '#ffffff';
     if (s.matiere === 'ambre') corps(mat('#3a1a0c', { roughness:.1, envMapIntensity:1 })); else if (s.matiere === 'brun') corps(mat('#2a1416', { roughness:.12, envMapIntensity:.9 }));
     else if (s.matiere === 'gommes') { corps(fin ? gommes() : mat('#56161f', { roughness:.2, envMapIntensity:.9 })); if (fin) mesh(prof(cle + 'v', MM * 1.01, profil(R, H, E, C, fin), S), fresnelMat('#c89aa0', .04, .4), 0, 0, 0, g); }
     else if (s.matiere === 'plein') corps(mat(c, { roughness:.35 })); else if (s.matiere === 'givre') corps(mat(c, { roughness:.55, envMapIntensity:.7 }));
@@ -179,7 +179,7 @@ export function creerContenants({ donnees, mesh, geo, mat, prof, fresnelMat, liq
     /** Construit le produit s'il est décrit dans contenants.json. Renvoie false sinon : l'appelant garde sa forme générique. */
     construire(g, p, fin) { const s = p.ref && produits[p.ref]; if (!s || !FORMES[s.type]) return false; FORMES[s.type](g, p, s, fin); return true; },
     /** Face d'un étui en carton. Renvoie false si l'étui n'est pas décrit. */
-    etui(x, W, H, p) { const s = p.ref && produits[p.ref]; if (!s || s.type) return false; if (s.infusion) infusion(x, W, H, s.infusion); else dessiner(x, W, H, W * .96, p, s); return true; },
+    etui(x, W, H, p) { const s = p.ref && produits[p.ref]; if (!s || s.type) return false; if (faces.peindre(x, W, H, p.ref)) return true; if (s.infusion) infusion(x, W, H, s.infusion); else dessiner(x, W, H, W * .96, p, s); return true; },
     parfum,
     /** Mot de la marque imprimé sur le verre, pour les parfums à étiquette blanche. null pour les autres. */
     marqueSurVerre:p => etiquettesBlanches[p.ref] ? marqueParfum() : null,

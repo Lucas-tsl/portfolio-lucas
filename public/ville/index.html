@@ -785,8 +785,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { creerMain } from './js/main-joueur.js';
 import { creerContenus } from './js/contenus.js';
 import { creerCoffrets } from './js/coffrets.js';
+import { chargerFaces } from './js/faces.js';
 import { creerSoins } from './js/soins.js';
-import { creerPresentation, grainCarton, studio } from './js/presentation.js';
+import { COULEURS_VRAIES, creerPresentation, grainCarton, studio } from './js/presentation.js';
 import { creerLoupe } from './js/loupe.js';
 import { creerMaroquinerie } from './js/maroquinerie.js';
 import { creerGourmandises } from './js/gourmandises.js';
@@ -1395,7 +1396,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+const [FACES, GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS] = await Promise.all([chargerFaces(), ...['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})))]);
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -1411,10 +1412,15 @@ const imprimes = new Map(); let GRAIN = null;
 function imprime(p, w, h, hq, vu = 1) {   // dessin de l'étiquette : fin quand on tient le produit, dans la planche commune en rayon
   const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}${p.trou ? '|t' : ''}`; if (imprimes.has(k)) return imprimes.get(k);
   const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
-  const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
+  const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:FACES.infos(p.ref) ? FACES.texture(W, Math.round(H), p.ref, d) : textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
 }
 const face = (g, p, hq, w, h, x, y, z) => { const o = imprime(p, w, h, hq); return mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m, x, y, z, g); };
 const tour = (g, p, hq, r, y0, y1, half) => { const o = imprime(p, r * half * 2, y1 - y0, hq, Math.min(1, .98 / half)); return mesh(uvPart(new THREE.CylinderGeometry(r, r, y1 - y0, hq ? 40 : 12, 1, true, -half, half * 2), o), o.m, 0, (y0 + y1) / 2, 0, g); };
+const encres = new Map();
+function encrePochon(c) {   // le motif imprimé des pochons, à la couleur du modèle
+  if (!encres.has(c)) { const m = new THREE.MeshStandardMaterial({ transparent:true, depthWrite:false, roughness:.8, envMapIntensity:.4, map:FACES.texture(512, 524, '746', (x, w, h) => { FACES.peindre(x, w, h, '746'); x.globalCompositeOperation = 'source-in'; x.fillStyle = c; x.fillRect(0, 0, w, h); }) }); m.userData.ro = 3; encres.set(c, m); }
+  return encres.get(c);
+}
 const petales = (x, W, H, cols, n, seed = 1) => { for (let i = 0; i < n; i++) { const r = k => { const v = Math.sin((i + 1) * 12.9898 * (k + 1) + seed * 7.1) * 43758.5453; return v - Math.floor(v); }; x.save(); x.translate(r(0) * W, r(1) * H); x.rotate(r(2) * 6.3); x.fillStyle = cols[i % cols.length]; const s = (.10 + r(3) * .14) * Math.max(W, H * .6); for (let k = 0; k < 4; k++) { x.rotate(1.1); x.beginPath(); x.ellipse(s * .55, 0, s * .5, s * .17, 0, 0, 7); x.fill(); } x.restore(); } };
 function dessinEtiquette(x, W, H, p, vu = 1) {
   if (cofs().dessiner(x, W, H, p, p.trou)) return; if (p.forme === 'cure') { cofs().dessinCure(x, W, H, p); return; }
@@ -1423,6 +1429,8 @@ function dessinEtiquette(x, W, H, p, vu = 1) {
   if (p.marque === 'senteurs') {
     const tuile = (y0, h, k, dos) => { x.fillStyle = dos; x.fillRect(W * (.5 - k), H * y0, W * 2 * k, H * h); x.fillStyle = '#fff'; x.fillRect(W * (.5 - k * .72), H * (y0 + h * .1), W * 1.44 * k, H * h * .34); };
     if (p.forme === 'coffret') { fond(c); const uni = clair(c) && !/^#(e|d)/.test(c); petales(x, W, H, uni ? [c2, '#e4cf96'] : [c2, '#f5c84a', '#ffffff', '#f0907c'], uni ? 14 : 26, +p.ref); x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(W * .2, H * .36, W * .6, H * .3); ecrire('Les Senteurs Gourmandes', .44, 5.4, '#3a2a22', SERIF, 700, .56, 1); ecrire(p.name.replace('Coffret ', ''), .57, 5, '#7a5a40', SANS, 500, .56, 1); return; }
+    if (p.forme === 'brume' && FACES.infos(p.ref)) {   // la photo couvre le demi-tour avant
+      FACES.enrouler(x, W, H, p.ref, W * vu * Math.PI / 1.96, 'plis'); return; }
     if (p.forme === 'brume') { fond('#fdf6ee'); petales(x, W, H, [c, c2, '#f7d9c4'], 34, +p.ref); tuile(.32, .38, .42 * vu, c); ecrire('LES SENTEURS GOURMANDES', .42, 7, '#2a2220', SANS, 700, .62, 2); ecrire(p.name.toUpperCase(), .59, 12, clair(c) ? '#3a2420' : '#fff', SANS, 700, .76, 2); return; }
     if (p.forme === 'parfum' || p.ml) { conten().parfum(x, W, H, p); return; }
     fond(c2); tuile(-.02, 1, .5, c2); ecrire('LES SENTEURS GOURMANDES', .25, 8.5, '#2a2220', SANS, 700, .66, 2); ecrire(p.name.toUpperCase(), .64, 14, clair(c2) ? '#2c1c18' : '#fff', SANS, 700, .9, 2); ecrire(p.sorte.toUpperCase(), .88, 6, clair(c2) ? '#2c1c18' : '#fff', SANS, 500); return;
@@ -1484,13 +1492,14 @@ function aCote(g, p, w, h) {   // sachet ou pochon : le contenu se pose à côt�
 let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), coffrets:cofs(), mesh, geo, mat, prof, coussin, inkLines, fresnelMat, textureFrom, darker });
 let SOINS = null; const soins = () => SOINS ||= creerSoins({ teintes:p => maqui().teintes(p), mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS });
 let COFS = null; function cofs() {   // coffrets et cures (js/coffrets.js), habillage et contenu relevés sur les sites
-  if (!COFS) COFS = creerCoffrets({ donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SCRIPT, SERIF, SANS });
+  if (!COFS) COFS = creerCoffrets({ faces:FACES, uvPart, donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SCRIPT, SERIF, SANS });
   return COFS;
 }
 function coffret(g, p, hq) {
   const C = cofs(), s = C.infos(p), brand = BRANDS.find(b => b.id === p.marque), feuille = (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0);
-  if (!['boite', 'cube', 'cracker'].includes(s.forme)) { const v = C.volume(g, p, brand, hq, feuille); if (hq) aCote(g, p, v.w, v.h); return; }
-  const { w, h, d } = C.plan(p, brand), cote = C.coteMat(s, hq), r = s.ruban && C.ruban(s.ruban, s.coulRuban, w, d);
+  if (!['boite', 'cube', 'cracker'].includes(s.forme)) { const v = C.volume(g, p, brand, hq, feuille, (w, h) => imprime(p, w, h, hq)); if (hq) aCote(g, p, v.w, v.h); return; }
+  const { w, h, d } = C.plan(p, brand), cote = C.coteMat(s, hq), r = s.ruban && s.ruban !== 'cote' && C.ruban(s.ruban, s.coulRuban, w, d);
+  if (s.ruban === 'cote') { const n = C.grandNoeud(s.coulRuban, h * .19, .011, h * .22); n.position.set(w / 2 + .002, h * .48, d / 2 + .003); n.rotation.z = -.25; g.add(n); }   // calendriers fermés par un ruban sur la tranche
   if (hq) { emballer(g, p, w, h, d, cote, { vitre:!!(s.fenetre || s.rond), ruban:r }); return; }
   mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (r) { r.position.y = h; g.add(r); }
 }
@@ -1521,8 +1530,8 @@ function buildCatalogue(g, p, hq) {
   if (cofs().infos(p)?.forme) { coffret(g, p, hq); return; }
   if (maqui().construire(g, p, hq) || conten().construire(g, p, hq)) return;
   switch (p.forme) {
-    case 'brume': { const r = .0195, h = .125; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, .008, .104, 2.6);
-      cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(.0185, .044, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
+    case 'brume': { const r = .0205, h = .126; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, FACES.infos(p.ref) ? .002 : .008, FACES.infos(p.ref) ? .1245 : .104, hq ? Math.PI : 2.6);
+      cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(r, .046, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
     case 'mini': flaconLSG(g, p, hq, 15); break;
     case 'flaconbrun': flacon(.021, .098, liquidMat(c, .9)); tour(g, p, hq, .0214, .02, .072, 2.2); cyl(.0125, .03, noir, .097); break;
     case 'pilulier': { const r = .0285; flacon(r, .072, mat('#241013', { roughness:.12, envMapIntensity:.9 })); tour(g, p, hq, r + .0004, .008, .062, 3.0); const cap = lid(.071, { twist:true, action:'pill', actionLabel:'Faire tomber une gélule', tilt:true, emit:new THREE.Vector3(0, .078, 0), liquid:'#efe2c8' }); cyl(.0285, .02, noir, 0, cap); break; }
@@ -1530,7 +1539,8 @@ function buildCatalogue(g, p, hq) {
     case 'bocal': flacon(.034, .07, liquidMat(c, .97)); tour(g, p, hq, .0344, .014, .054, 2.4); cyl(.034, .016, mat('#efe6d6', { roughness:.4 }), .069); break;
     case 'sirop': case 'siropG': { const k = p.forme === 'siropG' ? 1.36 : 1, r = .0255 * k, h = .086 * k; mesh(prof('sy' + k, 1, [[0,0],[r*.92,0],[r,r*.1],[r,h*.68],[r*.86,h*.82],[r*.46,h*.93],[r*.44,h],[0,h]], S), mat('#3a170c', { roughness:.1, envMapIntensity:1 }), 0, 0, 0, g); tour(g, p, hq, r + .0004, h * .08, h * .64, 2.8); const cap = lid(h, { twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, h, 0), liquid:'#b8452a' }); cyl(r * .52, .02 * k, noir, 0, cap); break; }
     case 'etui': case 'etuiV': case 'barre': case 'boiteG': case 'coffret': case 'coffretG': {
-      const [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(conten().fond(p) || c, .94), { roughness:.55 });
+      const F = FACES.infos(p.ref); let [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(conten().fond(p) || c, .94), { roughness:.55 });
+      if (F && p.forme === 'etui') h = w * F.ratio; else if (F && p.forme === 'etuiV') w = d = h / F.ratio;   // proportions de la photo
       if (hq && emballer(g, p, w, h, d, cote)) break;
       mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (hq) face(g, p, hq, w - .001, h - .001, 0, h / 2, -d / 2 - .0004).rotation.y = Math.PI; break; }
     case 'cure': cofs().cure(g, p, BRANDS.find(b => b.id === p.marque), hq, (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0)); break;   // les vrais produits de la cure, sur un socle à son nom
@@ -1546,8 +1556,8 @@ function buildCatalogue(g, p, hq) {
     case 'eau': { const r = .021; flacon(r, .098, fresnelMat('#ffffff', .06, .6)); cyl(r * .9, .084, liquidMat(c, .5), .008); tour(g, p, hq, r + .0004, .02, .07, 1.0); cyl(.008, .012, mat('#d8d8d8', { metalness:.9, roughness:.2 }), .098); const cap = lid(.1, { action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, .108, .008) }); mesh(geo('sph', .015, S, 10), fresnelMat('#ffffff', .15, .7), 0, .013, 0, cap); break; }
     case 'rollon': { const r = .0078; flacon(r, .078, liquidMat('#7a3410', .92)); tour(g, p, hq, r + .0003, .006, .064, 2.8); const ball = mesh(geo('sph', .0055, 14, 10), mat('#dfe2e6', { metalness:.9, roughness:.12 }), 0, .079, 0, g), cap = lid(.076, { action:'roll', actionLabel:'Faire rouler la bille', ball, aside:.03 }); cyl(.0082, .02, noir, 0, cap); break; }
     case 'sachet': { const F = maroq().sachet(g, p, hq), o = imprime({ ...p, name:p.name.replace(/ allégée? en sucres| au lait/, '') }, .104, .108, hq); mesh(uvPart(F.etiquette, o), o.m, 0, 0, 0, g); if (hq) aCote(g, p, .13, .172); break; }
-    case 'pochon': { maroq().pochon(g, p, hq);
-      const m = inkMat('pochon' + c2, 256, 256, (x, w, h) => { x.translate(w * .14, h * .14); x.scale(.72, .72); petales(x, w, h, [c2], 15, 4); }); mesh(geo('plane', .080, .080), m, 0, .056, .0345, g); if (hq) aCote(g, p, .13, .15); break; }
+    case 'pochon': {
+      const m = FACES.infos('746') ? encrePochon(c2) : inkMat('pochon' + c2, 256, 256, (x, w, h) => { x.translate(w * .14, h * .14); x.scale(.72, .72); petales(x, w, h, [c2], 15, 4); }); maroq().pochon(g, p, hq, m); if (hq) aCote(g, p, .13, .15); break; }
     case 'brosse': soins().brosse(g, p, hq); break;
     case 'roller': soins().roller(g, p, hq); break;
     case 'gourde': cyl(.031, .165, mat(c, { roughness:.95 }), .006); cyl(.0305, .02, fresnelMat('#ffffff', .15, .7), .171, g, .021); { const cap = lid(.19, { twist:true }); cyl(.019, .026, mat('#c9ccd0', { metalness:.95, roughness:.2 }), 0, cap); } mesh(new THREE.TorusGeometry(.02, .0025, 6, 18), mat(c, { roughness:.9 }), .032, .19, 0, g); face(g, { ...p, name:'Gourde', sorte:'verre', color:'#1c1c1e' }, hq, .03, .05, 0, .09, .0315); break;
@@ -1570,9 +1580,9 @@ function buildCatalogue(g, p, hq) {
   }
 }
 
-let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
-let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
-let MAQUI = null; const maqui = () => MAQUI ||= creerMaquillage({ donnees:MAQUILLAGE, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS });
+let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ faces:FACES, mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
+let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ faces:FACES, donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
+let MAQUI = null; const maqui = () => MAQUI ||= creerMaquillage({ faces:FACES, donnees:MAQUILLAGE, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS });
 let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ marqueSurVerre:p => conten().marqueSurVerre(p), mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
@@ -4959,9 +4969,9 @@ function openInspect(t) {
     ins.renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
     ins.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     ins.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    ins.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    ins.renderer.toneMapping = COULEURS_VRAIES;
     $('inspect').prepend(ins.renderer.domElement);
-    ins.scene.environment = studio(ins.renderer); ins.renderer.shadowMap.enabled = true; ins.renderer.shadowMap.type = THREE.PCFSoftShadowMap; ins.renderer.toneMappingExposure = .75;
+    ins.scene.environment = studio(ins.renderer); ins.renderer.shadowMap.enabled = true; ins.renderer.shadowMap.type = THREE.PCFSoftShadowMap; ins.renderer.toneMappingExposure = .95;
     bindInspectDrag(ins.renderer.domElement);
   }
   ins.renderer.setSize(innerWidth, innerHeight);

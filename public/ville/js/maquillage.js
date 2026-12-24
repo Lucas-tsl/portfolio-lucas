@@ -8,7 +8,7 @@ const METAUX = { or:'#f2d694', cuivre:'#e0aa88', rose:'#e6b4ac' };
 const FARDS = { color:'#d6d6d6', envMapIntensity:.22, roughness:.62 };   // la poudre renvoie peu de lumière
 const alea = n => { let s = n * 7919 + 17; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 
-export function creerMaquillage({ donnees, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS }) {
+export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS }) {
   const D = { palettes:{}, tubes:{}, gloss:{}, crayons:{}, ...donnees }, cache = new Map(), G = () => new THREE.Group();
   const une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const POLICES = { script:['italic 500', SCRIPT], serif:['700', SERIF], logo:['800', SERIF], sans:['500', SANS] };
@@ -137,7 +137,7 @@ export function creerMaquillage({ donnees, mesh, geo, mat, fresnelMat, atlasPart
     const h = G(), dos = matiere(s.couvercle); h.position.set(0, ep + .0006, -d / 2); g.add(h); const c = G(); c.position.set(0, 0, d / 2); h.add(c); const bf = s.fenetre && s.fenetre * MM;
     mesh(dalle(W, Dp, el, rl, fin, bf || (clair ? .003 : 0)), dos, 0, 0, 0, c); if (clair || bf) mesh(feuille(W - .005, Dp - .005, Math.max(0, rl - .003), fin), fresnelMat('#ffffff', .10, .5, { side:THREE.DoubleSide }), 0, el * .8, 0, c);
     if (fin) { const metal = estMetal(s.couvercle) && ['metal', 'lignes'].includes(s.decor.motif), ajoure = clair || !!bf, e = .0012, A = W - e * 2, B = Dp - e * 2, R = Math.max(0, rl - e), dess = (x, a, b) => decor(x, a, b, s.decor);
-      const m = ajoure ? inkMat('maq' + p.ref, 768, Math.round(768 * B / A), dess) : impression('dc' + p.ref, A, B, true, dess, metal ? { metalness:.86, roughness:.26, envMapIntensity:1 } : { roughness:.36 }).m; mesh(feuille(A, B, R, true), m, 0, el + .0002, 0, c); }
+      const m = !ajoure && faces.matiere(p.ref, true, { roughness:.4 }) || (ajoure ? inkMat('maq' + p.ref, 768, Math.round(768 * B / A), dess) : impression('dc' + p.ref, A, B, true, dess, metal ? { metalness:.86, roughness:.26, envMapIntensity:1 } : { roughness:.36 }).m); mesh(feuille(A, B, R, true), m, 0, el + .0002, 0, c); }
     // intérieur du couvercle : cadre et miroir, ou seconde rangée de fards
     if (!clair && !bf) {
       const dedans = q => { const o = G(); o.rotation.x = PI; o.position.y = -.0002; c.add(o); o.add(q); return q; };   // face tournée vers le plateau

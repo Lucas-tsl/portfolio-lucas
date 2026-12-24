@@ -1,0 +1,193 @@
+"""Vraies faces avant des produits : découpées et redressées dans les photos officielles.
+
+    python3 tools/ville/faces.py [--photos DOSSIER] [ref ...]
+
+Lit les coins relevés dans tools/ville/faces.json et écrit public/ville/catalogue/faces/ :
+une image par produit, la planche des vignettes pour les rayons et l'index faces.json.
+Les photos déjà copiées dans public/ville sont lues sur place, les autres viennent du site de la marque
+(adresses de sites.json) et restent dans DOSSIER.
+"""
+import argparse, io, json, sys, urllib.request
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+RACINE = Path(__file__).resolve().parents[2]
+VILLE = RACINE / 'public/ville'
+SORTIE = VILLE / 'catalogue/faces'
+VIGNETTE, LARGEUR = 176, 1024          # petit côté maximal en rayon, largeur de la planche
+
+
+def photo(marque, ref, n, cache):
+    """La n-ième photo du produit (à partir de 0), sur fond blanc."""
+    f = cache / f'{marque}-{ref}-{n}'
+    if not f.exists():
+        produit = json.loads((VILLE / 'catalogue/sites.json').read_text())[marque][ref]
+        adresse = (produit.get('photosSite') or produit['photos'])[n]
+        if adresse.startswith('/'):
+            f = RACINE / 'public' / adresse.lstrip('/')
+        else:
+            cache.mkdir(parents=True, exist_ok=True)
+            demande = urllib.request.Request(adresse, headers={'User-Agent': 'Mozilla/5.0'})
+            f.write_bytes(urllib.request.urlopen(demande, timeout=30).read())
+    im = Image.open(io.BytesIO(f.read_bytes())).convert('RGBA')
+    fond = Image.new('RGBA', im.size, 'white')
+    fond.alpha_composite(im)
+    return fond.convert('RGB')
+
+
+def redresser(im, coins, w, h):
+    """Quadrilatère de la photo (haut gauche, haut droite, bas droite, bas gauche, en %) vers un rectangle w × h."""
+    src = [(x / 100 * im.width, y / 100 * im.height) for x, y in coins]
+    dst = [(0, 0), (w, 0), (w, h), (0, h)]
+    a, b = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        a += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        b += [u, v]
+    return im.transform((w, h), Image.PERSPECTIVE, np.linalg.solve(np.array(a), np.array(b)), Image.BICUBIC)
+
+
+def retoucher(im, r):
+    """Cache ce qui passait devant la face : copie d'une zone voisine, retournée si besoin, aux bords fondus."""
+    w, h = im.size
+    x0, y0, x1, y1 = [round(v * k) for v, k in zip(r['zone'], (w, h, w, h))]
+    if 'couleur' in r:
+        bout = Image.new('RGB', (x1 - x0, y1 - y0), r['couleur'])
+    else:
+        a, b = round(r['de'][0] * w), round(r['de'][1] * h)
+        bout = im.crop((a, b, a + x1 - x0, b + y1 - y0))
+    if r.get('miroir'):
+        bout = bout.transpose(Image.FLIP_LEFT_RIGHT)
+    fondu = r.get('fondu', .012) * w
+    m = Image.new('L', im.size, 0)
+    m.paste(255, (x0 + (round(fondu) if x0 > 0 else 0), y0 + (round(fondu) if y0 > 0 else 0),
+                  x1 - (round(fondu) if x1 < w else 0), y1 - (round(fondu) if y1 < h else 0)))
+    m = m.filter(ImageFilter.GaussianBlur(fondu / 2))
+    neuf = im.copy()
+    neuf.paste(bout, (x0, y0))
+    return Image.composite(neuf, im, m)
+
+
+def derouler(im):
+    """Étiquette photographiée sur un cylindre : on retrouve le demi-tour à plat."""
+    a = np.asarray(im)
+    w = a.shape[1]
+    t = (np.arange(w) + .5) / w * np.pi - np.pi / 2
+    x = np.clip((np.sin(t) + 1) / 2 * w - .5, 0, w - 1)
+    g = np.floor(x).astype(int)
+    d = np.minimum(g + 1, w - 1)
+    k = (x - g)[None, :, None]
+    return Image.fromarray((a[:, g] * (1 - k) + a[:, d] * k).round().astype('uint8'))
+
+
+def eclairer(im, zone):
+    """Ôte l'ombre portée par la courbure : chaque colonne retrouve la lumière du milieu. zone : hauteurs (0 à 1) de fond uni."""
+    a = np.asarray(im.convert('RGB')).astype(float)
+    h, w = a.shape[:2]
+    fond = np.percentile(a[int(zone[0] * h):max(int(zone[1] * h), int(zone[0] * h) + 2)], 70, axis=0).mean(1)
+    k = max(3, w // 10) | 1
+    fond = np.convolve(np.pad(fond, k // 2, 'edge'), np.ones(k) / k, 'valid')
+    clair = np.percentile(fond[w // 5:-w // 5], 75)
+    return Image.fromarray(np.clip(a * np.clip(clair / fond, .85, 1.6)[None, :, None], 0, 255).round().astype('uint8'))
+
+
+def voiler(im):
+    """Flacon transparent : le blanc du fond s'efface, l'encre et la couleur du liquide restent."""
+    a = np.asarray(im.convert('RGB')).astype(float)
+    blanc = np.percentile(a, 90)
+    a = np.minimum(a / blanc, 1)
+    o = np.clip((1 - a.min(2)) * 1.08 - .04, 0, 1)
+    c = np.clip((a - (1 - o[..., None])) / np.maximum(o[..., None], .02), 0, 1)
+    return Image.fromarray((np.dstack([c, o]) * 255).round().astype('uint8'), 'RGBA')
+
+
+def encrer(im, couleur):
+    """Garde l'encre imprimée sur un tissu, et rend le tissu transparent."""
+    a = np.asarray(im).astype(float)
+    ecart = a.max(2) - a.min(2)
+    alpha = np.clip((ecart - 62) / 60, 0, 1) * 255
+    teinte = np.zeros_like(a) + [int(couleur[i:i + 2], 16) for i in (1, 3, 5)]
+    return Image.fromarray(np.dstack([teinte, alpha]).round().astype('uint8'), 'RGBA')
+
+
+def contour(im, n=96):
+    """Silhouette du produit sur fond blanc, en proportions de l'image."""
+    m = np.asarray(im.convert('L')) < 205
+    h, w = m.shape
+    points = []
+    for a in np.arange(n) / n * 2 * np.pi:
+        r = np.arange(0, 1, .002)
+        x, y = .5 + np.cos(a) * r * .71, .5 + np.sin(a) * r * .71
+        dedans = (x >= 0) & (x < 1) & (y >= 0) & (y < 1)
+        x, y = x[dedans], y[dedans]
+        plein = np.nonzero(m[(y * h).astype(int), (x * w).astype(int)])[0]
+        points.append([round(float(x[plein[-1]]), 3), round(float(y[plein[-1]]), 3)])
+    return points
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--photos', default='/tmp/photos-faces')
+    p.add_argument('refs', nargs='*')
+    o = p.parse_args()
+    liste = json.loads((Path(__file__).parent / 'faces.json').read_text())
+    SORTIE.mkdir(parents=True, exist_ok=True)
+    index, vignettes = {}, []
+    for cle, s in liste.items():
+        marque, ref = s['marque'], cle.split('-')[0]
+        sortie = SORTIE / f'{cle}.webp'
+        if not o.refs or ref in o.refs or not sortie.exists():
+            im = photo(marque, ref, s.get('photo', 0), Path(o.photos))
+            c = np.array(s['coins'], float) * [[im.width / 100, im.height / 100]]
+            w = max(np.hypot(*(c[1] - c[0])), np.hypot(*(c[2] - c[3])))
+            h = max(np.hypot(*(c[3] - c[0])), np.hypot(*(c[2] - c[1])))
+            ratio = s.get('ratio') or h / w
+            w = min(900, round(max(w, h / ratio) * s.get('k', 1.5)))
+            face = redresser(im, s['coins'], w, round(w * ratio))
+            for r in s.get('retouches', []):
+                face = retoucher(face, r)
+            if s.get('lisse'):
+                face = eclairer(face, s['lisse'])
+            if s.get('cylindre'):
+                face = derouler(face)
+            if s.get('tourne'):
+                face = face.rotate(s['tourne'], expand=True)
+            face = face.filter(ImageFilter.UnsharpMask(1.6, 70, 2))
+            if s.get('encre'):
+                face = encrer(face, s['encre'])
+            if s.get('voile'):
+                face = voiler(face)
+            face.save(sortie, quality=84, method=6)
+        face = Image.open(sortie)
+        v = face.copy()
+        t = s.get('vignette', VIGNETTE)
+        v.thumbnail((t, t * 1.3), Image.LANCZOS)
+        vignettes.append((cle, v))
+        bord = np.concatenate([np.asarray(face.convert('RGB'))[:, :4].reshape(-1, 3), np.asarray(face.convert('RGB'))[:, -4:].reshape(-1, 3)])
+        if s.get('lisse') or ref.startswith('151'):   # étiquette unie : sa couleur se lit dans la bande vide
+            z = s.get('lisse') or [.1, .9]
+            a = np.asarray(face.convert('RGB'))
+            bord = a[int(z[0] * len(a)):int(z[1] * len(a)) + 2, a.shape[1] // 8:-a.shape[1] // 8].reshape(-1, 3)
+        index[cle] = {'ratio': round(face.height / face.width, 4), 'bord': '#%02x%02x%02x' % tuple(np.median(bord, 0).astype(int)),
+                      **{k: s[k] for k in ('fenetre', 'rond', 'cote', 'pans') if k in s}}
+        if s.get('contour'):
+            index[cle]['contour'] = s['contour'] if isinstance(s['contour'], list) else contour(face)
+    vignettes.sort(key=lambda t: -t[1].height)
+    x = y = rang = 0
+    for cle, v in vignettes:
+        if x + v.width > LARGEUR:
+            x, y, rang = 0, y + rang + 2, 0
+        index[cle]['vignette'] = [x, y, v.width, v.height]
+        x, rang = x + v.width + 2, max(rang, v.height)
+    planche = Image.new('RGBA', (LARGEUR, y + rang))
+    for cle, v in vignettes:
+        planche.paste(v.convert('RGBA'), tuple(index[cle]['vignette'][:2]))
+    planche.save(SORTIE / 'planche.webp', quality=86, method=6)
+    lignes = ',\n'.join(f'  {json.dumps(c)}: {json.dumps(v)}' for c, v in index.items())
+    (SORTIE / 'faces.json').write_text('{\n' + lignes + '\n}\n')
+    print(len(index), 'faces,', round(sum(f.stat().st_size for f in SORTIE.glob('*.webp')) / 1024), 'Ko, planche', planche.size)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

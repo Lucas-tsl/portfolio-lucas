@@ -10,6 +10,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Main du joueur | `public/ville/js/main-joueur.js`, modèle `modeles/main.glb` |
 | Démarche, regard, gestes et arrêts des passants | `public/ville/js/vie.js` |
 | Contenu des paquets (déballage, présentoirs) | `public/ville/js/contenus.js` |
+| Vraies faces des produits, prises sur les photos officielles | `public/ville/js/faces.js`, images `public/ville/catalogue/faces/`, voir plus bas |
 | Coffrets et cures : habillage des boîtes, calage, objets de maquillage | `public/ville/js/coffrets.js` |
 | Maquillage Jozz : palettes, poudriers, mascaras, gloss, crayons | `public/ville/js/maquillage.js` |
 | Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
@@ -44,6 +45,8 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/coffrets.json` | Boîte (couleur, motif, fenêtre, ruban) et contenu de chaque coffret, cure et étui | À la main, d'après les photos des sites |
 | `public/ville/catalogue/maquillage.json` | Taille, fards, boîtier et décor du couvercle de chaque palette, mascara, gloss et crayon | À la main, d'après les photos des sites |
 | `public/ville/catalogue/contenants.json` | Forme, cotes, bouchon et textes de l'étiquette de chaque tube, flacon, pot et étui | À la main, d'après les photos des sites |
+| `tools/ville/faces.json` | Où se trouve chaque face sur sa photo officielle (coins en %) | À la main |
+| `public/ville/catalogue/faces/` | Faces redressées, planche des vignettes et son index | `tools/ville/faces.py` |
 | `public/ville/catalogue/conseils.json` | Familles, contenu des coffrets, accords | À la main |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
@@ -63,7 +66,22 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 - **Ajouter une barre ou une gaufrette** : une ligne dans `BARRES` ou `GAUFRES` (`gourmandises.js`), couleurs relevées sur la photo du site.
 - **Ajouter une trousse** : une ligne dans `TRAITS` (`maroquinerie.js`) : tissu, couleur, zip, place de l'étiquette.
 - **Contenu ou boîte d'un coffret, produits d'une cure** : une ligne dans `coffrets.json`. `items` liste les objets (`["vernis", "#c4101e", "#17171a"]`), `cure` les identifiants. Les types d'objets sont dans `OBJETS` (`coffrets.js`). La taille de la boîte se calcule toute seule.
-- **Rendre un produit fidèle à sa photo** : une ligne dans `maquillage.json` ou `contenants.json`, sous l'identifiant du produit. Les cotes sont en millimètres. Un produit absent de ces fichiers garde la forme générique de `buildCatalogue`. Dans une palette, chaque fard s'écrit `#rrggbb` suivi de son fini : `*` pailleté, `+` irisé, `~` marbré, rien pour un mat.
+- **Rendre un produit fidèle à sa photo** : une ligne dans `maquillage.json` ou `contenants.json`, sous l'identifiant du produit, et sa face dans `tools/ville/faces.json`. Les cotes sont en millimètres. Un produit absent de ces fichiers garde la forme générique de `buildCatalogue`. Dans une palette, chaque fard s'écrit `#rrggbb` suivi de son fini : `*` pailleté, `+` irisé, `~` marbré, rien pour un mat.
+
+## Vraies faces des produits
+
+Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du produit, découpée dans la photo du site de la marque. Sans face, le produit garde son dessin (`dessinEtiquette`, `coffrets.js`, `contenants.js`).
+
+- En rayon, le jeu lit `planche.webp` (toutes les vignettes, une seule image). En main, l'image nette `<clé>.webp` est chargée et remplace la vignette sur la même texture.
+- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe) ou `-bande` (fourreau).
+- La boîte prend les proportions de sa face (`ratio`). `fenetre` et `rond` découpent la vitre, `contour` donne la silhouette.
+- Au dos d'un flacon ou d'un tube, que les photos ne montrent pas, `faces.js` prolonge les couleurs sans répéter le texte.
+
+Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
+
+La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
+
+Emballages non montrés par les sites, donc laissés neutres : barres, sachets, repas et boissons Physiomins.
 
 ## Lumière Blender
 
