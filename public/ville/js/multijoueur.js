@@ -54,12 +54,14 @@ export function creerMultijoueur(X) {
   const bulle = document.createElement('div'); bulle.id = 'monGeste'; bulle.setAttribute('aria-hidden', 'true'); document.body.append(bulle);
   function faire(g) {
     nom = g; t = 0; if (me.av) { emoji ||= creerEmoji(me.av.root); emoji.lancer(g); if (GESTES[g].humeur) humeur(me.av, GESTES[g].humeur, GESTES[g].d); }
-    if (g === 'salut') X.main.saluer(); else if (g === 'montre') X.main.montrer();
+    X.main.geste(g);
     if (X.vue() !== 'tp') { bulle.textContent = GESTES[g].emoji; bulle.classList.remove('va'); void bulle.offsetWidth; bulle.classList.add('va'); }
     notes.geste(g, .8); dansSalon({ t:'geste', g });
   }
   const roue = creerRoue({ peutOuvrir:X.libre, choisir:faire, tactile });
-  function moi(dt, assis, visible) { if (emoji) emoji.maj(dt); if (nom) { t += dt; if (t > GESTES[nom].d) nom = null; else if (visible) jouer(me.av, nom, t, assis); } else me.av.body.position.z = 0; }
+  function moi(dt, assis, visible) {
+    if (visible) me.av.head.rotation.set(-player.pitch * .55, me.av.appui || 0, 0);   // la tête suit le regard ; les gestes s'y ajoutent, il faut donc repartir de zéro à chaque image
+    if (emoji) emoji.maj(dt); if (nom) { t += dt; if (t > GESTES[nom].d) nom = null; else if (visible) jouer(me.av, nom, t, assis); } else me.av.body.position.z = 0; }
 
   /* ---------- Rencontre d'un visiteur ---------- */
   const invite = (u) => { const q = visiteurs.produitDe(u.id); return q ? `${u.name} regarde « ${q.product.name} » : le voir aussi` : `Saluer ${u.name}`; };
@@ -86,7 +88,7 @@ export function creerMultijoueur(X) {
   return {
     entrer, message, moi, invite, interagir, regarde, faire, outils, visiteurs, feux, connexion, roue, avancer,
     reessayer:() => connexion.reessayer(),
-    personnage:() => { emoji = null; return X.person(apparence.options(mienne())); },
+    personnage:() => { emoji = null; const o = apparence.options(mienne()); X.main.habiller(o); return X.person(o); },
     ajouter:visiteurs.ajouter, retirer:visiteurs.retirer,
     maj(dt) { visiteurs.maj(dt); feux.maj(dt); if (net.players.size && !feux.pret && (this.attend = (this.attend || 0) + dt) > 4) { feux.pret = true; feux.preparer(); } },
     points(dessine) { net.players.forEach((p) => { if (!X.masque(p.name)) dessine(p.x, p.z, `hsl(${hash(p.name) % 360},75%,45%)`); }); },
