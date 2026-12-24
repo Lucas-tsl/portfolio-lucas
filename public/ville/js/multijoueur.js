@@ -82,7 +82,7 @@ export function creerMultijoueur(X) {
   }
   barre.addEventListener('click', (e) => { const o = e.target.closest('button')?.dataset.o; if (o === 'inviter') inviter(); else if (o === 'place') { connexion.changer(null); outils(); } else if (o === 'perso') apparence.ouvrir(mienne()); else if (o === 'geste') roue.ouvrir(); });
   outils();
-  { const b = document.createElement('button'); b.type = 'button'; b.className = 'setOpen'; b.id = 'persoOpen'; b.innerHTML = '🧥 Mon personnage <small>tenue, couleurs, coiffure…</small>'; b.addEventListener('click', () => apparence.ouvrir(mienne())); $('setOpen').before(b); }
+  { const b = document.createElement('button'); b.type = 'button'; b.className = 'setOpen'; b.id = 'persoOpen'; b.innerHTML = 'Mon personnage <small>tenue, couleurs, coiffure…</small>'; b.addEventListener('click', () => apparence.ouvrir(mienne())); $('setOpen').before(b); }
   if (connexion.code) { const p = document.createElement('p'); p.className = 'note'; p.id = 'salonInvite'; p.textContent = 'Vous êtes invité dans un salon privé : vous y retrouverez vos amis.'; $('go').before(p); }
 
   return {

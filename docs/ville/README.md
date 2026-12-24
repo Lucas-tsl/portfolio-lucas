@@ -35,6 +35,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vitrines : produits, factices géants, écran, affiche, bandeau défilant | `public/ville/js/vitrines.js`, voir plus bas |
 | Messages lus en haut des sites des marques | `src/lib/ville-bandeaux.ts`, route `/api/ville-bandeaux` |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
+| Barre du bas : lieu, panneaux, bouton d'action ; couleurs de toute l'interface | `public/ville/js/barre.js` et `public/ville/css/barre.css`, voir plus bas |
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
@@ -142,6 +143,17 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Barre du bas
+
+Toute l'interface tient dans une barre : logo (retour au portfolio), lieu, Plan, Quêtes, Visiteurs, Panier, Menu, et un seul bouton de couleur. `barre.js` n'a pas d'état propre : il relit celui du jeu et appelle les fonctions existantes, reçues dans `creerBarre(ctx)`.
+
+- **Un seul panneau ouvert à la fois**, posé 12 px au-dessus de la barre. `toutFermer()` ferme les autres.
+- **Bouton d'action** (touche T) : `action()` choisit selon la situation. Sur la place il ouvre le plan ; en boutique il parle au vendeur ; pendant la conversation il mène au rayon ; en suivant le vendeur il prend le produit ; produit en main il l'ajoute au panier. Il s'efface pendant un mini-jeu.
+- **Couleurs, police, arrondis** : les variables en tête de `barre.css`, reprises du portfolio. Ne pas écrire de couleur ailleurs.
+- **Hauteur** : `--bas` sur le `body` (72 px, 56 px sur téléphone, 0 avant l'entrée). Tout élément posé en bas de l'écran s'écrit `bottom:calc(var(--bas) + 12px)`.
+- **Visiteurs** réunit la liste, le chat et le micro. Tab l'ouvre et libère la souris. Fermé, il ne laisse passer que les derniers messages.
+- Garder les fonds de la barre très légèrement transparents : sous un bloc opaque, Chrome sans carte graphique rogne le haut de l'image 3D.
 
 ## Vitrines
 
@@ -265,14 +277,14 @@ python3 tools/ville/portee.py
 python3 tools/ville/quetes.py acces
 python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
 npm run build
-npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-barre.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
 
 ## Quand plusieurs modules se partagent l'écran
 
-- **Touches déjà prises** : E, F, C, M, B, V, G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
+- **Touches déjà prises** : E, F, C, M, B, V, T (bouton d'action de la barre), G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
 - Pendant une conversation avec un vendeur, `body.vdOuvert` est posé : le carnet et la roue ne s'ouvrent pas, l'énigme passe à gauche du dialogue.
 - Un nouvel élément d'interface s'ajoute à la liste de `quetes.css` (`.qpanneau`, `.qcine`), pour disparaître pendant les jeux et la cinématique.
 - `tests/e2e/ville-ensemble.spec.ts` vérifie ces croisements.
