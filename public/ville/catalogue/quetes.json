@@ -1,0 +1,105 @@
+{
+  "enigmes": {
+    "senteurs": [
+      { "ref": "673", "texte": "On me boit debout au comptoir, on me porte ici dans le cou. Ma fève n’est pas celle du café : elle vient en second dans mon nom.", "indice": "Un parfum gourmand : café, cacao et une fève." },
+      { "ref": "674", "texte": "Un écrivain m’a trempée dans son thé et toute son enfance est revenue. Je sens l’amande, la cannelle et la vanille.", "indice": "Un petit gâteau en forme de coquillage, version tendre." },
+      { "ref": "698", "texte": "Je m’infuse sans eau ni tasse. Menthe et bergamote m’accompagnent, et mon nom ne connaît pas de demi-mesure.", "indice": "Une boisson chaude, suivie du mot « absolu »." },
+      { "ref": "686", "texte": "Je mûris au soleil du Midi et personne n’a su m’apprivoiser. Une orange, du musc et du santal me tiennent compagnie.", "indice": "Le fruit du figuier, en liberté." },
+      { "ref": "735", "texte": "Plus petite que l’orange, je m’épluche sans couteau. Un brin de basilic, et me voilà ensorcelante.", "indice": "Un agrume d’hiver qui envoûte." },
+      { "ref": "57182", "texte": "Un fruit du verger et une grande fleur de printemps partagent mon étiquette. L’un se croque, l’autre s’admire.", "indice": "Poire d’un côté, arbre à fleurs de l’autre." },
+      { "ref": "614", "texte": "J’ai des épines dans les jardins et aucune sur l’étagère. On me dit plus que belle.", "indice": "La reine des fleurs, avec un adjectif flatteur." }
+    ],
+    "physiomins": [
+      { "ref": "174", "texte": "Je croustille au réveil. La framboise et ses cousines m’ont prêté leur couleur.", "indice": "Au rayon des repas : un muesli aux fruits rouges." },
+      { "ref": "140", "texte": "Une cuillère, et l’on part à Bangkok sans prendre l’avion.", "indice": "Une soupe venue de Thaïlande, au rayon des repas." },
+      { "ref": "201", "texte": "Je craque sous la dent et je pique la langue. Les Anglais m’adorent avec le poisson.", "indice": "Des chips : l’une des deux saveurs est du vinaigre." },
+      { "ref": "199", "texte": "On me tourne autour d’une fourchette, et ma sauce vient d’une ville d’Italie.", "indice": "Des pâtes longues, à la bolognaise." },
+      { "ref": "190", "texte": "Je fume dans la tasse des enfants les jours de neige. Ici, je cache des protéines.", "indice": "Une boisson au cacao, au rayon des repas." },
+      { "ref": "339", "texte": "Je suis transparente et je voyage dans les sacs. On me remplit, on me vide, on me garde.", "indice": "Pour boire partout, en verre, parmi les accessoires." },
+      { "ref": "447", "texte": "J’ai des poils et pourtant je ne coiffe personne. On me passe sur la peau, toujours en remontant.", "indice": "Une brosse, parmi les accessoires." }
+    ],
+    "jozz": [
+      { "ref": "g:mirror-kiss", "texte": "Mon nom dit que je reflète, et que j’embrasse. Je suis une huile, mais jamais en cuisine.", "indice": "Au rayon des lèvres : « miroir » et « baiser », en anglais." },
+      { "ref": "11927", "texte": "J’ai le pelage d’un grand félin et deux étages pour ranger les fards.", "indice": "Un vanity à motif léopard, parmi les trousses et les sacs." },
+      { "ref": "364", "texte": "Tressé comme un panier, je vais aussi bien au marché qu’à la plage.", "indice": "Un grand sac, parmi les trousses et les sacs." },
+      { "ref": "13014", "texte": "Tout le monde compte les jours avant la fête. Moi, je commence quand elle est finie.", "indice": "Un calendrier, mais pas celui de l’Avent." },
+      { "ref": "10596", "texte": "Je m’occupe du bout de tes doigts : limer, couper, soigner.", "indice": "Un set, sur la table des idées cadeaux." },
+      { "ref": "11929", "texte": "Je tiens tes clés d’une main et ton rouge de l’autre. Je ne reste jamais longtemps au même endroit.", "indice": "Un porte-clés au nom de voyageur, sur la table des idées cadeaux." },
+      { "ref": "3208", "texte": "Un conte de Hans Christian Andersen m’a donné son titre. Mes couleurs se posent sur les paupières.", "indice": "Une palette qui porte, en anglais, le nom de la Reine des neiges." }
+    ],
+    "pureden": [
+      { "ref": "15182", "texte": "Une bille au bout, et le soir pour moment préféré. Je te souhaite une belle nuit, c’est écrit sur moi.", "indice": "Un roll-on d’aromathérapie, pour l’heure du coucher." },
+      { "ref": "13100", "texte": "Elles applaudissent, elles écrivent, elles saluent. Je ne m’occupe que d’elles, et l’on me dit fabuleuse.", "indice": "Une crème pour les mains." },
+      { "ref": "14850", "texte": "Citron, bergamote, romarin, patchouli : je suis une eau qui ne se boit pas, et je réveille.", "indice": "Une eau « énergisante »." },
+      { "ref": "15385", "texte": "Un noyau d’abricot réduit en poudre se cache dans ma crème. Je frotte, mais avec douceur.", "indice": "Un gommage, pour le corps." },
+      { "ref": "15666", "texte": "Deux couches qui ne se mélangent que si l’on me secoue. Le maquillage des yeux ne me résiste pas.", "indice": "Un démaquillant en deux phases." },
+      { "ref": "13096", "texte": "Je suis une huile, et pourtant je suis sèche. Le corps et les cheveux se partagent mon flacon.", "indice": "Une huile sèche, au rayon du corps." },
+      { "ref": "2291", "texte": "On dirait de l’eau, mais j’efface le maquillage et la journée avec.", "indice": "Une eau micellaire." }
+    ]
+  },
+  "ingredients": [
+    { "id": "bergamote", "nom": "Bergamote", "de": "de bergamote", "etage": "tete", "c": "#cfd85a", "profil": { "agrumes": 0.9, "vert": 0.2, "floral": 0.1 } },
+    { "id": "citron", "nom": "Citron", "de": "de citron", "etage": "tete", "c": "#f3df45", "profil": { "agrumes": 1 } },
+    { "id": "orange", "nom": "Orange", "de": "d’orange", "etage": "tete", "c": "#f29a35", "profil": { "agrumes": 0.8, "fruite": 0.35 } },
+    { "id": "pamplemousse", "nom": "Pamplemousse", "de": "de pamplemousse", "etage": "tete", "c": "#f0806a", "profil": { "agrumes": 0.85, "fruite": 0.25, "vert": 0.1 } },
+    { "id": "menthe", "nom": "Menthe", "de": "de menthe", "etage": "tete", "c": "#6fc09a", "profil": { "vert": 1 } },
+    { "id": "the", "nom": "Thé", "de": "de thé", "etage": "tete", "c": "#b8a04a", "profil": { "vert": 0.8, "boise": 0.2 } },
+    { "id": "poire", "nom": "Poire", "de": "de poire", "etage": "tete", "c": "#d9d27a", "profil": { "fruite": 1, "floral": 0.1 } },
+    { "id": "baies", "nom": "Baies roses", "de": "de baies roses", "etage": "tete", "c": "#e0637a", "profil": { "epice": 0.8, "fruite": 0.25 } },
+    { "id": "rose", "nom": "Rose", "de": "de rose", "etage": "coeur", "c": "#e88aa4", "profil": { "floral": 1 } },
+    { "id": "jasmin", "nom": "Jasmin", "de": "de jasmin", "etage": "coeur", "c": "#f3ecc4", "profil": { "floral": 0.9, "ambre": 0.15 } },
+    { "id": "ylang", "nom": "Ylang-ylang", "de": "d’ylang-ylang", "etage": "coeur", "c": "#eccb52", "profil": { "floral": 0.8, "ambre": 0.2, "gourmand": 0.15 } },
+    { "id": "muguet", "nom": "Muguet", "de": "de muguet", "etage": "coeur", "c": "#dfeed6", "profil": { "floral": 0.8, "vert": 0.4 } },
+    { "id": "figue", "nom": "Figue", "de": "de figue", "etage": "coeur", "c": "#8a5a86", "profil": { "fruite": 0.8, "vert": 0.35 } },
+    { "id": "lavande", "nom": "Lavande", "de": "de lavande", "etage": "coeur", "c": "#9a86d0", "profil": { "vert": 0.7, "floral": 0.4 } },
+    { "id": "cannelle", "nom": "Cannelle", "de": "de cannelle", "etage": "coeur", "c": "#a8582c", "profil": { "epice": 0.9, "gourmand": 0.3 } },
+    { "id": "coco", "nom": "Lait de coco", "de": "de coco", "etage": "coeur", "c": "#f4ece0", "profil": { "gourmand": 0.6, "fruite": 0.5 } },
+    { "id": "vanille", "nom": "Vanille", "de": "de vanille", "etage": "fond", "c": "#e2b560", "profil": { "gourmand": 1, "ambre": 0.2 } },
+    { "id": "tonka", "nom": "Fève tonka", "de": "de tonka", "etage": "fond", "c": "#8a4f33", "profil": { "gourmand": 0.8, "epice": 0.2, "boise": 0.1 } },
+    { "id": "cafe", "nom": "Café", "de": "de café", "etage": "fond", "c": "#4a2a1a", "profil": { "gourmand": 0.8, "epice": 0.3, "boise": 0.2 } },
+    { "id": "santal", "nom": "Santal", "de": "de santal", "etage": "fond", "c": "#c48a5a", "profil": { "boise": 0.85, "ambre": 0.2 } },
+    { "id": "cedre", "nom": "Cèdre", "de": "de cèdre", "etage": "fond", "c": "#a9683e", "profil": { "boise": 1 } },
+    { "id": "patchouli", "nom": "Patchouli", "de": "de patchouli", "etage": "fond", "c": "#6d5a34", "profil": { "boise": 0.7, "ambre": 0.4 } },
+    { "id": "musc", "nom": "Musc blanc", "de": "de musc", "etage": "fond", "c": "#efe6e2", "profil": { "ambre": 0.9, "floral": 0.15 } },
+    { "id": "oud", "nom": "Oud", "de": "d’oud", "etage": "fond", "c": "#3d2418", "profil": { "boise": 0.7, "ambre": 0.6, "epice": 0.2 } }
+  ],
+  "commandes": [
+    { "id": "plage", "qui": "Inès, de retour de vacances", "texte": "« Je voudrais retrouver la plage : des fleurs au soleil, quelque chose de doux, sans que ça sente le gâteau. »", "cible": { "floral": 1, "agrumes": 0.6, "gourmand": 0.55, "fruite": 0.35, "ambre": 0.35 }, "veut": "ylang" },
+    { "id": "cheminee", "qui": "Marcel, lecteur du soir", "texte": "« Une couverture, un bon livre, le bois qui craque. Et une tasse fumante à côté, bien sûr. »", "cible": { "gourmand": 1, "boise": 0.75, "epice": 0.75 }, "veut": "cafe" },
+    { "id": "foret", "qui": "Awa, qui court tous les matins", "texte": "« L’air frais sous les arbres juste après la pluie. Rien de sucré, s’il vous plaît. »", "cible": { "vert": 1, "boise": 0.9, "agrumes": 0.3, "floral": 0.2 }, "evite": "vanille" },
+    { "id": "mariage", "qui": "Camille, futur marié", "texte": "« Un bouquet blanc, propre et léger, qui tienne jusqu’à la dernière danse. »", "cible": { "floral": 1, "ambre": 0.6, "vert": 0.35, "agrumes": 0.25 }, "veut": "muguet" },
+    { "id": "marche", "qui": "Rosa, maraîchère", "texte": "« L’étal du dimanche : des fruits mûrs, des agrumes qu’on épluche, un peu de feuillage. »", "cible": { "fruite": 1, "agrumes": 0.7, "vert": 0.45, "boise": 0.3 }, "veut": "figue" },
+    { "id": "noel", "qui": "Théo, neuf ans", "texte": "« Je veux que ça sente la cuisine de mamie à Noël ! Avec de la cannelle ! Et une orange ! »", "cible": { "gourmand": 1, "epice": 0.7, "agrumes": 0.55, "fruite": 0.2 }, "veut": "cannelle" },
+    { "id": "theatre", "qui": "Salomé, comédienne", "texte": "« J’entre en scène, je ne dis rien, et tout le monde se retourne. Sombre, profond, une rose au milieu. »", "cible": { "boise": 1, "ambre": 0.75, "floral": 0.7, "epice": 0.45 }, "veut": "rose" },
+    { "id": "reveil", "qui": "Hugo, qui rate tous ses réveils", "texte": "« Quelque chose qui réveille ! Frais, qui pique un peu, comme un verre de citronnade. »", "cible": { "agrumes": 1, "vert": 0.6, "boise": 0.3 }, "veut": "menthe" }
+  ],
+  "parfums": [
+    { "nom": "Vanille Monoï", "notes": ["bergamote", "ylang", "ylang", "musc", "vanille"] },
+    { "nom": "Vanille Noire", "notes": ["bergamote", "baies", "muguet", "ylang", "cedre", "vanille"] },
+    { "nom": "Vanille Patchouli", "notes": ["orange", "bergamote", "santal", "patchouli", "vanille"] },
+    { "ref": "673", "nom": "Café Tonka", "notes": ["cafe", "cafe", "tonka", "cedre"] },
+    { "ref": "674", "nom": "Tendre Madeleine", "notes": ["orange", "cannelle", "vanille", "vanille"] },
+    { "ref": "698", "nom": "Thé Absolu", "notes": ["the", "the", "bergamote", "menthe", "musc"] },
+    { "ref": "686", "nom": "Figue Sauvage", "notes": ["figue", "figue", "orange", "musc", "santal"] },
+    { "ref": "680", "nom": "Rose Oud", "notes": ["rose", "rose", "oud", "vanille", "santal"] },
+    { "ref": "629", "nom": "Amber Oud", "notes": ["bergamote", "rose", "oud", "oud"] },
+    { "ref": "685", "nom": "Musc Blanc", "notes": ["muguet", "rose", "musc", "musc"] },
+    { "ref": "57182", "nom": "Poire Magnolia", "notes": ["bergamote", "poire", "poire", "rose", "jasmin", "santal", "musc"] },
+    { "ref": "47828", "nom": "Fraîcheur Pamplemousse", "notes": ["bergamote", "pamplemousse", "pamplemousse", "lavande", "rose", "patchouli", "santal"] },
+    { "ref": "719", "nom": "Douceur d’agrumes", "notes": ["orange", "citron", "pamplemousse", "musc", "vanille"] },
+    { "ref": "51342", "nom": "Bois des Eaux", "notes": ["bergamote", "the", "lavande", "cedre", "cedre"] },
+    { "ref": "651", "nom": "Vanille de la Réunion", "notes": ["orange", "jasmin", "vanille", "vanille", "vanille"] }
+  ],
+  "plantes": [
+    { "id": "lavande", "nom": "Lavande", "ref": "*0", "fait": "Son huile essentielle entre dans le Concentré Anti-rides Nuit." },
+    { "id": "citron", "nom": "Citron", "ref": "14850", "fait": "Il ouvre L’Eau Énergisante, avec la bergamote." },
+    { "id": "romarin", "nom": "Romarin", "ref": "14850", "fait": "Il donne à L’Eau Énergisante son accent vert." },
+    { "id": "camomille", "nom": "Camomille", "ref": "13109", "fait": "Un extrait de camomille matricaire bio est dans le Lait Nettoyant Essentiel." },
+    { "id": "aloe", "nom": "Aloe vera", "ref": "13105", "fait": "Le Gel Nettoyant Essentiel est riche en aloe vera bio." },
+    { "id": "coco", "nom": "Noix de coco", "ref": "13096", "fait": "Son huile bio entre dans l’Huile Sèche Corps et Cheveux." },
+    { "id": "abricot", "nom": "Abricot", "ref": "15385", "fait": "La poudre de son noyau fait les grains du Gommage Corps Fabuleux." },
+    { "id": "noisette", "nom": "Noisette", "ref": "15379", "fait": "Son huile nourrit la texture du Soin Fondant Anti-rides." },
+    { "id": "cypres", "nom": "Cyprès", "ref": "15379", "fait": "C’est l’une des huiles essentielles bio du Soin Fondant Anti-rides." },
+    { "id": "rose", "nom": "Rose", "ref": "14850", "fait": "Son eau florale bio est dans L’Eau Énergisante." }
+  ]
+}

@@ -145,16 +145,35 @@ export default function PolitiqueConfidentialitePage() {
           </p>
           <p className="mt-3">
             Vos réglages et vos statistiques personnelles restent dans votre navigateur (stockage local) et ne sont
-            jamais envoyés ; votre pseudo y est aussi mémorisé pour la prochaine visite. Pour jouer à plusieurs, votre pseudo, votre position et vos messages passent en direct
-            par un serveur hébergé chez Render, qui ne les enregistre pas. Si vous activez le micro, la voix est échangée
-            directement entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de
-            l&apos;autre visiteur, sauf si la connexion passe par le relais de Cloudflare.
+            jamais envoyés ; votre pseudo et l&apos;apparence de votre personnage y sont aussi mémorisés pour la prochaine visite.
+          </p>
+          <p className="mt-3">
+            Pour jouer à plusieurs, votre pseudo, votre personnage, votre position, le produit que vous tenez, vos gestes
+            et vos messages passent en direct par un salon hébergé par Cloudflare, comme le site. Ils ne sont pas
+            enregistrés et disparaissent à votre départ. Vos messages ne sont transmis qu&apos;aux visiteurs à moins de
+            22 mètres dans la ville. Contre les abus, le salon garde pendant votre visite une empreinte illisible de votre
+            adresse IP ; si plusieurs visiteurs vous signalent, elle est conservée 15 minutes, puis effacée. Si ce salon est
+            en panne, le jeu utilise un serveur de secours hébergé chez Render, qui n&apos;enregistre rien non plus.
+          </p>
+          <p className="mt-3">
+            Si vous activez le micro, ou si vous acceptez d&apos;écouter les voix proches, la voix est échangée directement
+            entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de l&apos;autre
+            visiteur, sauf si la connexion passe par le relais de Cloudflare.
           </p>
           <p className="mt-3">
             Le miroir d&apos;essayage Jozz Beauty (page /essayage) n&apos;utilise la caméra que si vous l&apos;activez. Les
             points du visage sont calculés dans votre navigateur, uniquement pour placer le maquillage : ni l&apos;image, ni
             ces points ne sont envoyés ou enregistrés, et la caméra se coupe quand vous fermez le miroir. Une photo
             n&apos;est gardée que si vous la téléchargez vous-même.
+          </p>
+          <p className="mt-3">
+            Au comptoir de chaque boutique, un vendeur virtuel répond à vos questions. C&apos;est une intelligence
+            artificielle, pas une personne. Votre message et vos trois dernières demandes sont envoyés au service Workers AI
+            de Cloudflare, le temps de préparer la réponse : le site ne les enregistre pas, et Cloudflare indique ne pas les
+            conserver ni s&apos;en servir pour entraîner des modèles. Votre adresse IP sert seulement, en mémoire, à limiter le
+            nombre de demandes ; seul un compteur d&apos;usage par jour est gardé. N&apos;écrivez rien de personnel : un
+            message qui contient un e-mail ou un numéro de téléphone n&apos;est pas envoyé. La lecture à voix haute utilise la voix
+            de votre navigateur et peut être coupée.
           </p>
           <p className="mt-3">
             Les liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée

@@ -20,7 +20,8 @@ void main() {
     float az = atan(d.x, -d.z), v = 0.; vec3 t = vec3(0.);
     for (int i = 0; i < 3; i++) {
       float k = float(i), base = .16 + k * .09 + .07 * sin(az * (2. + k) + uT * .05 + k * 2.) + .03 * sin(az * 7. - uT * .09 + k);
-      float y = d.y - base, plis = .45 + .55 * br(vec2(az * (14. + k * 5.) + sin(uT * .11 + k) * 2., uT * .25 + k * 9.));
+      float y = d.y - base; if (y < -.015 || y > .9 || (uFin < .5 && i == 2)) continue;   // hors du rideau : rien à calculer
+      float plis = .45 + .55 * br(vec2(az * (14. + k * 5.) + sin(uT * .11 + k) * 2., uT * .25 + k * 9.));
       float r = smoothstep(-.015, .02, y) * exp(-max(y, 0.) * (7. - k)) * plis * smoothstep(.15, .6, br(vec2(az * 1.3 + k * 4., uT * .03)));
       t += mix(vec3(.10, .95, .45), vec3(.55, .18, .85), smoothstep(.02, .26, y)) * r;
     }
@@ -30,8 +31,8 @@ void main() {
   if (uArc > .01) { float g = acos(clamp(dot(d, uVersArc), -1., 1.)), b = (g - .66) / .06; if (b > 0. && b < 1.) c += clamp(vec3(1.3 - abs(b * 4. - 3.3), 1.05 - abs(b * 4. - 2.1), .9 - abs(b * 4. - .9)) + vec3(.5, 0., .45) * smoothstep(.3, .0, b), 0., 1.) * sin(b * 3.1416) * uArc * .26 * smoothstep(0., .12, d.y); }
   // nuages : plus le temps est couvert, plus la nappe se referme
   vec2 p = d.xz / (max(d.y, 0.) + .16) * .9 + vec2(uT * .012, uT * .005);
-  float n = nappe(p), k = smoothstep(1. - uCouvert * 1.02, 1.32 - uCouvert * 1.02, n + uCouvert * .22) * mix(smoothstep(.0, .2, d.y), 1., smoothstep(.6, .95, uCouvert)) * .97;
-  vec3 g = uGris * (.72 + .5 * smoothstep(.3, .8, nappe(p + .22))) + vec3(.65, .7, 1.) * uEclair * (.25 + n);
+  float n = 0., k = 0.; if (uCouvert > .02) { n = nappe(p); k = smoothstep(1. - uCouvert * 1.02, 1.32 - uCouvert * 1.02, n + uCouvert * .22) * mix(smoothstep(.0, .2, d.y), 1., smoothstep(.6, .95, uCouvert)) * .97; }
+  vec3 g = vec3(0.); if (k > 0.) g = uGris * (.72 + .5 * smoothstep(.3, .8, nappe(p + .22))) + vec3(.65, .7, 1.) * uEclair * (.25 + n);
   gl_FragColor = vec4(c * (1. - k) + g * k, 1. - (1. - a) * (1. - k));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
