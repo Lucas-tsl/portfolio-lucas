@@ -5,6 +5,11 @@ import { test, expect, type Page } from "@playwright/test";
 // alors afficher la pastille d'état et rester jouable seul.
 
 type Game = {
+  fluide: { boutiques: { pres: boolean; detail: { visible: boolean }; stock: { visible: boolean; children: unknown[] } }[] };
+  player: { pos: { x: number; z: number } };
+  settings: { quality: string };
+  applySettings: () => void;
+  lumiere: { etat: string; lieux: { id: string; pret: boolean }[] };
   talkToDev: () => void;
   openInspectFor: (target: unknown) => void;
   shelves: { userData: { product: { name: string } } }[];
@@ -30,6 +35,43 @@ test.describe("La ville du Groupe Novi", () => {
     // Pas de serveur de chat en local : la pastille de connexion doit apparaître
     await expect(page.locator("#netStatus")).toBeVisible({ timeout: 10_000 });
     await expect(page.locator("#netStatusTxt")).toContainText(/salon|serveur/i);
+    expect(errors).toEqual([]);
+  });
+
+  const etatLumiere = (page: Page) => () => page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.etat);
+
+  test("la lumière Blender des quatre boutiques se charge", async ({ page }) => {
+    await enterCity(page);
+    await expect.poll(etatLumiere(page), { timeout: 45_000 }).toBe("pret");
+    const pretes = await page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.lieux.filter((l) => l.pret).map((l) => l.id).sort());
+    expect(pretes).toEqual(["jozz", "physiomins", "pureden", "senteurs"]);
+  });
+
+  test("la ville tient sans la lumière Blender", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route("**/ville/lumiere/**", (r) => r.abort());
+    await enterCity(page);
+    await expect.poll(etatLumiere(page), { timeout: 45_000 }).toBe("echec");
+    expect(errors).toEqual([]);
+  });
+
+  test("les rayons restent pleins en qualité basse, en sortant puis en revenant, et après un retour arrière", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const rayons = () => page.evaluate(() => (window as unknown as { __game: Game }).__game.fluide.boutiques.map((b) => b.detail.visible && b.stock.visible && b.stock.children.length > 10));
+    const aller = (x: number, z: number) => page.evaluate(([x, z]) => { const p = (window as unknown as { __game: Game }).__game.player.pos; p.x = x; p.z = z; }, [x, z]);
+    await enterCity(page);
+    await page.evaluate(() => { const g = (window as unknown as { __game: Game }).__game; g.settings.quality = "low"; g.applySettings(); });
+    for (let i = 0; i < 2; i++) {
+      await aller(0, 17); // chez Jozz
+      await expect.poll(rayons, { timeout: 20_000 }).toEqual([false, false, true, false]);
+      await aller(0, 0); // au milieu de la place : aucune boutique n'est assez proche
+      await expect.poll(rayons, { timeout: 20_000 }).toEqual([false, false, false, false]);
+    }
+    await page.goto("/mentions-legales");
+    await page.goBack();
+    await expect(page.locator("#start")).toBeVisible({ timeout: 120_000 });
     expect(errors).toEqual([]);
   });
 
