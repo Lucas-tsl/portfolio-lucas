@@ -7,7 +7,7 @@ une image par produit, la planche des vignettes pour les rayons et l'index faces
 Les photos déjà copiées dans public/ville sont lues sur place, les autres viennent du site de la marque
 (adresses de sites.json) et restent dans DOSSIER.
 """
-import argparse, io, json, sys, urllib.request
+import argparse, io, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -19,18 +19,38 @@ SORTIE = VILLE / 'catalogue/faces'
 VIGNETTE, LARGEUR = 176, 1024          # petit côté maximal en rayon, largeur de la planche
 
 
-def photo(marque, ref, n, cache):
-    """La n-ième photo du produit (à partir de 0), sur fond blanc."""
+def telecharger(adresse):
+    demande = urllib.request.Request(urllib.parse.quote(adresse, safe=':/?=&%'), headers={'User-Agent': 'Mozilla/5.0'})
+    return urllib.request.urlopen(demande, timeout=40).read()
+
+
+def plus_grande(adresse):
+    """Le site affiche une copie réduite (…-600x600.png). L'original est à côté : on le prend s'il a le même cadrage."""
+    octets = telecharger(adresse)
+    grande = re.sub(r'-\d+x\d+(\.\w+)$', r'\1', adresse)
+    if grande != adresse:
+        try:
+            original = telecharger(grande)
+            (l, h), (a, b) = (Image.open(io.BytesIO(o)).size for o in (octets, original))
+            if a > l and abs(a / b - l / h) < .004:
+                return original
+        except OSError:
+            pass   # original retiré du site
+    return octets
+
+
+def photo(marque, ref, n, cache, adresse=None):
+    """La n-ième photo du produit (à partir de 0), sur fond blanc. adresse : produit hors catalogue synchronisé."""
     f = cache / f'{marque}-{ref}-{n}'
     if not f.exists():
-        produit = json.loads((VILLE / 'catalogue/sites.json').read_text())[marque][ref]
-        adresse = (produit.get('photosSite') or produit['photos'])[n]
+        if not adresse:
+            produit = json.loads((VILLE / 'catalogue/sites.json').read_text())[marque][ref]
+            adresse = (produit.get('photosSite') or produit['photos'])[n]
         if adresse.startswith('/'):
             f = RACINE / 'public' / adresse.lstrip('/')
         else:
             cache.mkdir(parents=True, exist_ok=True)
-            demande = urllib.request.Request(adresse, headers={'User-Agent': 'Mozilla/5.0'})
-            f.write_bytes(urllib.request.urlopen(demande, timeout=30).read())
+            f.write_bytes(plus_grande(adresse))
     im = Image.open(io.BytesIO(f.read_bytes())).convert('RGBA')
     fond = Image.new('RGBA', im.size, 'white')
     fond.alpha_composite(im)
@@ -111,6 +131,15 @@ def encrer(im, couleur):
     return Image.fromarray(np.dstack([teinte, alpha]).round().astype('uint8'), 'RGBA')
 
 
+def assembler(im, cases, colonnes, cote=200):
+    """Une vignette carrée par fard, rangées dans l'ordre de maquillage.json. Le jeu rend à chacune la forme de son godet."""
+    grille = Image.new('RGB', (colonnes * cote, -(-len(cases) // colonnes) * cote))
+    for i, (x0, y0, x1, y1) in enumerate(cases):
+        zone = im.crop([round(v / 100 * t) for v, t in zip((x0, y0, x1, y1), im.size * 2)])
+        grille.paste(zone.resize((cote, cote), Image.LANCZOS), (i % colonnes * cote, i // colonnes * cote))
+    return grille
+
+
 def contour(im, n=96):
     """Silhouette du produit sur fond blanc, en proportions de l'image."""
     m = np.asarray(im.convert('L')) < 205
@@ -138,12 +167,16 @@ def main():
         marque, ref = s['marque'], cle.split('-')[0]
         sortie = SORTIE / f'{cle}.webp'
         if not o.refs or ref in o.refs or not sortie.exists():
-            im = photo(marque, ref, s.get('photo', 0), Path(o.photos))
+            im = photo(marque, ref, s.get('photo', 0), Path(o.photos), s.get('adresse'))
+            if s.get('cases'):
+                face = assembler(im, s['cases'], s['colonnes'], 200 if len(s['cases']) > 1 else 640)
+                face.save(sortie, quality=84, method=6)
+        if not s.get('cases') and (not o.refs or ref in o.refs or not sortie.exists()):
             c = np.array(s['coins'], float) * [[im.width / 100, im.height / 100]]
             w = max(np.hypot(*(c[1] - c[0])), np.hypot(*(c[2] - c[3])))
             h = max(np.hypot(*(c[3] - c[0])), np.hypot(*(c[2] - c[1])))
             ratio = s.get('ratio') or h / w
-            w = min(900, round(max(w, h / ratio) * s.get('k', 1.5)))
+            w = min(900, round(max(w, h / ratio) * (s.get('k', 1.5) if im.width < 1100 else 1)))
             face = redresser(im, s['coins'], w, round(w * ratio))
             for r in s.get('retouches', []):
                 face = retoucher(face, r)
@@ -170,7 +203,8 @@ def main():
             a = np.asarray(face.convert('RGB'))
             bord = a[int(z[0] * len(a)):int(z[1] * len(a)) + 2, a.shape[1] // 8:-a.shape[1] // 8].reshape(-1, 3)
         index[cle] = {'ratio': round(face.height / face.width, 4), 'bord': '#%02x%02x%02x' % tuple(np.median(bord, 0).astype(int)),
-                      **{k: s[k] for k in ('fenetre', 'rond', 'cote', 'pans') if k in s}}
+                      **{k: s[k] for k in ('fenetre', 'rond', 'cote', 'pans', 'colonnes') if k in s},
+                      **({'cases': len(s['cases'])} if s.get('cases') else {})}
         if s.get('contour'):
             index[cle]['contour'] = s['contour'] if isinstance(s['contour'], list) else contour(face)
     vignettes.sort(key=lambda t: -t[1].height)
