@@ -298,12 +298,12 @@ export function AboutContent() {
         {/* Comble la hauteur laissée par la carte « En bref ». Sur mobile, le portrait suffit. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- même raison que le portrait */}
         <img
-          src="/images/about/equilibre.webp"
-          alt="Lucas en équilibre sur une slackline, bras ouverts, face aux montagnes"
-          width={1400}
-          height={700}
+          src="/images/about/randonnee.webp"
+          alt="Lucas en randonnée sur un sentier de montagne, au-dessus d'une vallée"
+          width={1536}
+          height={640}
           loading="lazy"
-          className="hidden aspect-[12/5] w-full rounded-2xl object-cover object-[50%_15%] lg:mt-8 lg:block"
+          className="hidden aspect-[12/5] w-full rounded-2xl object-cover lg:mt-8 lg:block"
         />
       </div>
 
