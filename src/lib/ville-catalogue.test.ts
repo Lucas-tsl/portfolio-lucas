@@ -26,6 +26,33 @@ describe("catalogue des boutiques", () => {
   });
 });
 
+describe("produits fidèles aux photos", () => {
+  const lire = (nom: string) => JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue", nom), "utf8"));
+  const ids = new Set(Object.values(gamme).flatMap((m) => m.produits.map((p) => p.id)));
+  for (const site of Object.values(lire("sites.json"))) for (const id of Object.keys(site as object)) ids.add(id); // les produits vedettes n'y sont que là
+  it("chaque description correspond à un produit du catalogue", () => {
+    const { palettes, tubes, gloss, crayons } = lire("maquillage.json"), { produits, etiquettesBlanches } = lire("contenants.json");
+    for (const groupe of [palettes, tubes, gloss, crayons, produits, etiquettesBlanches]) for (const id of Object.keys(groupe)) expect(ids.has(id), id).toBe(true);
+  });
+  it("chaque vraie face a son image, sa place dans la planche et un produit", async () => {
+    const faces = lire("faces/faces.json") as Record<string, { ratio: number; vignette: number[]; fenetre?: number[]; contour?: number[][] }>;
+    const dossier = path.join(process.cwd(), "public/ville/catalogue/faces"), planche = await sharp(path.join(dossier, "planche.webp")).metadata();
+    const sources = JSON.parse(readFileSync(path.join(process.cwd(), "tools/ville/faces.json"), "utf8"));
+    expect(Object.keys(faces)).toEqual(Object.keys(sources)); // un ajout dans la source impose de relancer faces.py
+    for (const [cle, f] of Object.entries(faces)) {
+      expect(ids.has(cle.split("-")[0]), cle).toBe(true);
+      const [x, y, l, h] = f.vignette, image = await sharp(path.join(dossier, `${cle}.webp`)).metadata();
+      expect(x + l, cle).toBeLessThanOrEqual(planche.width!);
+      expect(y + h, cle).toBeLessThanOrEqual(planche.height!);
+      expect(image.height! / image.width!, cle).toBeCloseTo(f.ratio, 2);
+    }
+  });
+  it("toutes les palettes et tous les poudriers Jozz sont décrits, avec des teintes valides", () => {
+    const { palettes } = lire("maquillage.json");
+    for (const p of gamme.jozz.produits) if (/^(palette|poudrier)$/.test(p.forme)) expect(palettes[p.id]?.fards, p.nom).toMatch(/^#[\da-f]{6}[*+~]?(,#[\da-f]{6}[*+~]?)*$/i);
+  });
+});
+
 describe("coffrets et cures", () => {
   type Coffret = { forme?: string; fond?: string; items?: unknown[][]; cure?: string[] };
   const coffrets: Record<string, Coffret> = JSON.parse(readFileSync(path.join(process.cwd(), "public/ville/catalogue/coffrets.json"), "utf8"));

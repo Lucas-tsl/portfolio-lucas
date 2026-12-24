@@ -12,13 +12,17 @@ const MODELES = {
 };
 // réglages par référence : tissu, couleur du zip, étiquette [x, y] en proportions
 const TRAITS = {
-  13440:{ motif:'velours', c:'#571024', bande:'#d9b978' }, 10607:{ motif:'etoiles', c:'#520e20', et:[-.05, .62] }, 13073:{ motif:'sequins', c:'#bb8a72', et:[.30, .42], h:.09, w:.2 }, 13078:{ motif:'sequins', c:'#bb8a72', et:[0, .70] },
-  11925:{ motif:'leopard', c:'#a8705c', passe:'#e0703a' }, 11928:{ motif:'leopard', c:'#a8705c', bas:'raphia', passe:'#b5653a' }, 11927:{ motif:'leopard', c:'#a8705c', passe:'#8a5a48' }, 11930:{ motif:'leopard', c:'#a8705c', zip:'#1d1a1a', bande:'#7a4436' },
-  8545:{ motif:'estiva', c:'#fbf6ef', matelasse:true, zip:'#ef6fa6' }, 8556:{ motif:'estiva', c:'#fbf6ef', bande:'#ee4f98', zip:'#ef6fa6' },
+  13440:{ motif:'velours', c:'#7c2a42', bande:'#d9b978', h:.135 }, 10607:{ motif:'etoiles', c:'#6e1628', et:[-.02, .64], h:.142 }, 13073:{ motif:'sequins', c:'#d9a68e', et:[.44, .40], h:.10, w:.2 }, 13078:{ motif:'sequins', c:'#d9a68e', et:[-.02, .72], h:.166 },
+  11925:{ motif:'leopard', c:'#a8705c', passe:'#a8604c', h:.125 }, 11928:{ motif:'leopard', c:'#a8705c', bas:'raphia', passe:'#b5653a' }, 11927:{ motif:'leopard', c:'#a8705c', passe:'#8a5a48' }, 11930:{ motif:'leopard', c:'#a8705c', zip:'#1d1a1a', bande:'#7a4436' },
+  8545:{ motif:'estiva', h:.138, et:[0, .59], c:'#fbf6ef', matelasse:true, zip:'#ef6fa6' }, 8556:{ motif:'estiva', c:'#fbf6ef', bande:'#ee4f98', zip:'#ef6fa6' },
 };
 const PINCEAUX = { 11930:{ manche:'#4a2224', virole:'#6a4038', poil:['#4a2a22', '#e6c0a0'], L:[1, .92, .86, .8] }, 8556:{ manche:'#f6d9d6', virole:'#d9b45c', poil:['#b06a5a', '#e8b8a4'], L:[1, .96, .94, .9, .88, .84] } };
 
-export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }) {
+// vraie étoffe, prise sur la photo : [face, largeur réelle du morceau en mètres, réglages de matière]
+const SEQUINS = { roughness:.38, metalness:.30, envMapIntensity:.9 }, VELOURS = { roughness:.8, envMapIntensity:.35 }, TOILE = { roughness:.88, envMapIntensity:.5 }, LEOPARD = ['11925-tissu', .158, TOILE];
+const ETOFFES = { 11925:LEOPARD, 11928:LEOPARD, 11929:LEOPARD, 11930:LEOPARD, 11927:['11927-tissu', .197, TOILE], 13078:['13078-tissu', .213, SEQUINS], 13073:['13073-tissu', .118, SEQUINS], 10607:['10607-tissu', .194, VELOURS], 13440:['13440-tissu', .029, VELOURS], 8545:['8545-tissu', .174, TOILE], 8556:['8556-tissu', .059, TOILE] };
+
+export function creerMaroquinerie({ faces, mesh, geo, mat, prof, textureFrom, logoInk }) {
   const mats = new Map(), or = () => mat('#d8b46a', { metalness:.9, roughness:.24 });
   function tissu(motif, c, hq) {
     const k = motif + c + (hq ? 1 : 0); if (mats.has(k)) return mats.get(k); const N = hq ? 1024 : 256;
@@ -34,6 +38,16 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
     t.wrapS = t.wrapT = THREE.RepeatWrapping; const vel = motif === 'velours' || motif === 'etoiles', seq = motif === 'sequins', o = { map:t, roughness:seq ? .3 : vel ? .7 : .88, metalness:seq ? .55 : 0, envMapIntensity:seq ? 1.1 : .6 }; if (hq && !vel) Object.assign(o, { bumpMap:t, bumpScale:motif === 'raphia' ? 1.6 : seq ? .9 : .25 });
     const m = hq && vel ? new THREE.MeshPhysicalMaterial({ ...o, sheen:1, sheenRoughness:.42, sheenColor:new THREE.Color('#a03050') }) : new THREE.MeshStandardMaterial(o); mats.set(k, m); return m;
   }
+  /** Tissu d'un produit : sa vraie étoffe si la photo la montre, sinon le motif dessiné. */
+  function caler(o) {   // le milieu du morceau d'étoffe, vu à l'endroit, tombe au milieu de la face avant
+    const P = o.geometry.attributes.position, U = o.geometry.attributes.uv, t = o.material.map; let a = 0, b = 0, e = 9, f = 9; if (!t?.userData.face) return;
+    for (let i = 0; i < P.count; i++) { if (P.getZ(i) < .005 || Math.abs(U.getY(i)) > 1e-6) continue; const x = P.getX(i); if (Math.abs(x) < e) { e = Math.abs(x); a = i; } if (Math.abs(x - .03) < f) { f = Math.abs(x - .03); b = i; } }
+    const envers = U.getX(b) < U.getX(a); t.offset.set((envers ? 1.5 : .5) - t.repeat.x * U.getX(a), .5);
+  }
+  function etoffe(ref, motif, c, hq) {
+    const E = ETOFFES[ref], f = E && faces.infos(E[0]); if (!f) return tissu(motif, c, hq);
+    const m = faces.matiere(E[0], hq, { miroir:true, pour:ref, ...E[2] }), k = TUILE / E[1]; m.map.repeat.set(k, k / f.ratio); m.map.userData.face = 1; return m;
+  }
   /** Volume souple. front(x, v) donne un point de la face avant, pt(a, v) un point du tour. */
   function forme({ w, h, d, n, profil, pli = .0011, graine = 1, ventre = .10, sag = .022, matelasse, fronce = 0 }) {
     const C = new THREE.CatmullRomCurve3(profil.map(p => V(...p)), false, 'catmullrom', .35), K = V(0, 0, 0);
@@ -47,7 +61,8 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
   function nappe(f, nu, nv, { boucle = false, u0 = 0, u1 = 1, v0 = 0, v1 = 1, ep = 0, uv = 1 } = {}) {   // surface à partir d'une fonction (u, v) → point
     const P = [], U = [], I = [], L = nu + 1; for (let j = 0; j <= nv; j++) { let s = 0, av = null; for (let i = 0; i <= nu; i++) { const q = f(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv); if (av) s += q.distanceTo(av); av = q; P.push(q.x, q.y, q.z); U.push(s, 0); } }
     for (let i = 0; i <= nu; i++) { let s = 0; for (let j = 0; j <= nv; j++) { const k = j * L + i; if (j) s += Math.hypot(P[k * 3] - P[(k - L) * 3], P[k * 3 + 1] - P[(k - L) * 3 + 1], P[k * 3 + 2] - P[(k - L) * 3 + 2]); U[k * 2 + 1] = uv ? s / TUILE : j / nv; } }
-    const jm = Math.floor(nv / 2) * L, mi = Array.from({ length:L }, (_, i) => U[(jm + i) * 2]); for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) U[(j * L + i) * 2] = uv ? mi[i] / TUILE : i / nu;
+    const jm = Math.floor(nv / 2) * L; if (uv) for (let i = 0; i <= nu; i++) { const m = U[(jm + i) * 2 + 1]; for (let j = 0; j <= nv; j++) U[(j * L + i) * 2 + 1] -= m; }   // compté depuis le milieu : le fond, plus long dans les angles, ne penche plus le motif
+    const mi = Array.from({ length:L }, (_, i) => U[(jm + i) * 2]); for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) U[(j * L + i) * 2] = uv ? mi[i] / TUILE : i / nu;
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * L + i; I.push(a, a + 1, a + L, a + 1, a + L + 1, a + L); }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); G.setIndex(I); G.computeVertexNormals(); const M = G.attributes.normal;
     if (boucle) for (let j = 0; j <= nv; j++) { const a = j * L, b = a + nu, q = V(M.getX(a) + M.getX(b), M.getY(a) + M.getY(b), M.getZ(a) + M.getZ(b)).normalize(); M.setXYZ(a, q.x, q.y, q.z); M.setXYZ(b, q.x, q.y, q.z); }
@@ -62,7 +77,7 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
     const r = mat(c, { roughness:.9, side:THREE.DoubleSide }); mesh(bande(.0125, .0008), r, 0, 0, 0, g); const dm = dents(metal); dm.side = THREE.DoubleSide; mesh(bande(.0046, .0014), dm, 0, 0, 0, g);
   }
   function etiquette(g, F, x, y, hq, taille = 1) {   // écusson crème cousu, posé sur la courbure
-    const v = F.vDe(y), p = F.front(x, v), a = F.front(x + .06, v), b = F.front(x, Math.min(.98, v + .04)), n = a.sub(p).cross(b.sub(p)).normalize(); if (n.z < 0) n.negate(); const q = new THREE.Group(); q.position.copy(p).addScaledVector(n, .0016); q.quaternion.setFromUnitVectors(V(0, 0, 1), n); q.scale.setScalar(taille); g.add(q);
+    const v = F.vDe(y), p = F.front(x, v), a = F.front(x + .06, v), b = F.front(x, Math.min(.98, v + .04)), n = a.sub(p).cross(b.sub(p)).normalize(); if (n.z < 0) n.negate(); const q = new THREE.Group(); q.position.copy(p).addScaledVector(n, .0026); q.quaternion.setFromUnitVectors(V(0, 0, 1), n); q.scale.setScalar(taille); g.add(q);
     mesh(geo('box', .043, .031, .0013), mat('#f6ecd9', { roughness:.85 }), 0, 0, 0, q); mesh(geo('plane', .030, .0153), logoInk('#a8833f'), 0, .0005, .0009, q); if (hq) { const s = mat('#d9c7a2', { roughness:.9 }); [[0, .0142, .0405, .0004], [0, -.0142, .0405, .0004], [.0202, 0, .0004, .0285], [-.0202, 0, .0004, .0285]].forEach(([X, Y, w, h]) => mesh(geo('box', w, h, .0003), s, X, Y, .0007, q)); }
   }
   function breloque(g, p, hq) {   // tirette et pastille dorée qui pend au bout du zip
@@ -70,10 +85,10 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
     const m = mesh(geo('cyl', .0092, .0092, .0014, hq ? 32 : 12), o, p.x - .005, p.y - .0205, p.z + .001, g); m.rotation.set(Math.PI / 2 - .12, 0, .18);
   }
   function sac(g, p, hq) {
-    const T = TRAITS[p.ref] || { motif:'velours', c:p.color }, M = MODELES[p.forme], F = forme({ ...M, w:T.w || M.w, h:T.h || M.h, graine:+p.ref % 17, matelasse:T.matelasse, pli:p.forme === 'vanity' ? .0007 : p.forme === 'trousseP' ? .0006 : .0013 }), m = tissu(T.motif, T.c, hq), { w, h, d } = F;
+    const T = TRAITS[p.ref] || { motif:'velours', c:p.color }, M = MODELES[p.forme], F = forme({ ...M, w:T.w || M.w, h:T.h || M.h, graine:+p.ref % 17, matelasse:T.matelasse, pli:p.forme === 'vanity' ? .0007 : p.forme === 'trousseP' ? .0006 : .0013 }), m = etoffe(p.ref, T.motif, T.c, hq), { w, h, d } = F;
     const passe = mat(T.passe || new THREE.Color(T.c).multiplyScalar(.72).getStyle(), { roughness:.8 });
     if (T.bas) { const v0 = F.vDe(.30); mesh(tour(F, hq, { v1:v0 }), tissu(T.bas, '#e6d3a8', hq), 0, 0, 0, g); mesh(tour(F, hq, { v0 }), m, 0, 0, 0, g); [-.004, .004].forEach(e => fil(Array.from({ length:41 }, (_, i) => { const q = F.pt(i / 40 * Math.PI * 2, v0); return V(q.x * 1.008, q.y + e, q.z * 1.014); }).slice(0, 40), .0016, passe, g, hq, true)); }
-    else mesh(tour(F, hq), m, 0, 0, 0, g);
+    else caler(mesh(tour(F, hq), m, 0, 0, 0, g));
     if (hq && p.forme !== 'trousseP') [.79, Math.PI - .79, Math.PI + .79, -.79].forEach(a => fil(Array.from({ length:18 }, (_, i) => { const q = F.pt(a, .16 + i / 17 * .74); return V(q.x * 1.004, q.y, q.z * 1.004); }), .0011, T.passe ? passe : m, g, hq));   // coutures des angles
     const chemin = []; const pas = hq ? 10 : 4;
     if (p.forme === 'vanity') { const v = F.vDe(.80), N = hq ? 72 : 28; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + .55 + i / N * (Math.PI * 2 - 1.1), q = F.pt(a, v), e = F.pt(a + .03, v).sub(F.pt(a - .03, v)); chemin.push([q, V(e.z, 0, -e.x).normalize().multiplyScalar(Math.sign(e.z * q.x - e.x * q.z) || 1)]); }
@@ -82,7 +97,9 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
     else { const cote = s => Array.from({ length:pas }, (_, i) => { const v = .70 + .285 * i / (pas - 1), q = F.pt(s > 0 ? 0 : Math.PI, v); return [q, V(s * (1 - i / pas), .25 + i / pas, 0).normalize()]; }), N = hq ? 26 : 8, haut = Array.from({ length:N + 1 }, (_, i) => { const x = -1 + 2 * i / N, a = F.front(x * .97, 1); return [V(a.x, a.y, 0), V(0, 1, 0)]; });
       chemin.push(...(p.forme === 'trousseP' ? [] : cote(-1)), ...haut, ...(p.forme === 'trousseP' ? [] : cote(1).reverse())); zip(g, chemin, T.zip || new THREE.Color(T.c).multiplyScalar(.8).getStyle(), hq); const q = haut[0][0]; breloque(g, p.forme === 'trousseP' ? V(q.x - .004, q.y, .004) : V(-w / 2 - .006, h * .86, .006), hq);
       if (hq && p.forme !== 'trousseP') [-1, 1].forEach(s => { const c = F.pt(s > 0 ? 0 : Math.PI, .68); fil([V(c.x, c.y + .006, 0), V(c.x + s * .007, c.y + .003, 0), V(c.x + s * .006, c.y - .006, 0), V(c.x - s * .001, c.y - .009, 0)], .0026, T.passe ? passe : m, g, hq); }); }
-    if (T.bande) { const B = nappe((u, v) => F.front(u, v), 14, hq ? 40 : 12, { u0:-.2, u1:.2, v0:.13, v1:.985, ep:.0014, uv:0 }); mesh(B, mat(T.bande, { roughness:.45, metalness:T.bande === '#d9b978' ? .55 : 0, side:THREE.DoubleSide }), 0, 0, 0, g); const v = F.vDe(.66), q = F.front(0, v); mesh(geo('plane', .030, .0153), logoInk(T.bande === '#d9b978' ? '#5a1626' : '#ffffff'), 0, q.y, q.z + .0030, g); }
+    const fourreau = T.bande && faces.matiere(p.ref + '-bande', hq, { roughness:.42, side:THREE.DoubleSide });
+    if (fourreau) mesh(nappe((u, v) => F.front(u, v), 14, hq ? 40 : 12, { u0:-.36, u1:.36, v0:.06, v1:.992, ep:.0016, uv:0 }), fourreau, 0, 0, 0, g);
+    else if (T.bande) { const B = nappe((u, v) => F.front(u, v), 14, hq ? 40 : 12, { u0:-.2, u1:.2, v0:.13, v1:.985, ep:.0014, uv:0 }); mesh(B, mat(T.bande, { roughness:.45, metalness:T.bande === '#d9b978' ? .55 : 0, side:THREE.DoubleSide }), 0, 0, 0, g); const v = F.vDe(.66), q = F.front(0, v); mesh(geo('plane', .030, .0153), logoInk(T.bande === '#d9b978' ? '#5a1626' : '#ffffff'), 0, q.y, q.z + .0030, g); }
     else etiquette(g, F, ...(T.et || [0, .64]), hq);
     return F;
   }
@@ -99,14 +116,14 @@ export function creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }
     const P = nappe((u, v) => F.front(u, v), 12, 12, { u0:-.24, u1:.24, v0:F.vDe(.70), v1:.995, ep:.0022, uv:0 }); mesh(P, mat('#a75a2a', { roughness:.55, side:THREE.DoubleSide }), 0, 0, 0, g); const R = nappe((u, v) => F.front(u * (1 - (1 - v) * 1.2), v), 12, 6, { u0:-.24, u1:.24, v0:F.vDe(.86), v1:.998, ep:.0045, uv:0 }); mesh(R, mat('#97501f', { roughness:.5, side:THREE.DoubleSide }), 0, 0, 0, g); const q = F.front(0, F.vDe(.885)); mesh(geo('sph', .0052, 16, 10), or(), 0, q.y, q.z + .006, g).scale.z = .5;
   }
   function porteCles(g, p, hq) {   // étui à rouge à lèvres en cuir léopard, cœur miroir, mousqueton
-    const m = tissu('leopard', '#a8705c', hq), noir = mat('#241a1a', { roughness:.6 }), o = or(), F = forme({ w:.036, h:.086, d:.026, n:7, pli:.0002, ventre:.03, sag:0, profil:[[0, 0, 0], [0, .9, .88], [.02, .99, .98], [.5, 1, 1], [.97, .99, .97], [1, .9, .86], [1, 0, 0]] }); mesh(tour(F, hq), m, 0, 0, 0, g);
+    const m = etoffe(p.ref, 'leopard', '#a8705c', hq), noir = mat('#241a1a', { roughness:.6 }), o = or(), F = forme({ w:.036, h:.086, d:.026, n:7, pli:.0002, ventre:.03, sag:0, profil:[[0, 0, 0], [0, .9, .88], [.02, .99, .98], [.5, 1, 1], [.97, .99, .97], [1, .9, .86], [1, 0, 0]] }); mesh(tour(F, hq), m, 0, 0, 0, g);
     mesh(geo('box', .034, .040, .0022), m, 0, .068, .0148, g); mesh(geo('box', .0345, .0012, .0026), noir, 0, .048, .0148, g); [-.0168, .0168].forEach(x => mesh(geo('box', .0010, .040, .0026), noir, x, .068, .0148, g)); const b = mesh(geo('cyl', .0062, .0066, .0022, 28), o, 0, .056, .0168, g); b.rotation.x = Math.PI / 2;
     const a = mesh(new THREE.TorusGeometry(.012, .0011, 8, 36), o, -.021, .092, .008, g); a.rotation.y = .5; [0, 1, 2].forEach(i => { const l = mesh(new THREE.TorusGeometry(.0040, .0010, 6, 18), o, -.023, .076 - i * .0062, .012, g); l.rotation.y = i % 2 ? 1.4 : .2; });
     const S = k => { const s = new THREE.Shape(); s.moveTo(0, -.017 * k); s.bezierCurveTo(-.026 * k, .002 * k, -.016 * k, .021 * k, 0, .009 * k); s.bezierCurveTo(.016 * k, .021 * k, .026 * k, .002 * k, 0, -.017 * k); return s; }, G = new THREE.ExtrudeGeometry(S(1), { depth:.0028, bevelEnabled:true, bevelSize:.0008, bevelThickness:.0008, bevelSegments:3, curveSegments:18 }); { const U = G.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) / TUILE, U.getY(i) / TUILE); } mesh(G, m, -.026, .036, .013, g); mesh(new THREE.ShapeGeometry(S(.58), 18), mat('#e8edf0', { metalness:1, roughness:.05 }), -.026, .037, .0168, g);
   }
   function pochon(g, p, hq, face) {   // coton froncé par un cordon
-    const m = tissu('lin', p.color, hq), F = forme({ w:.13, h:.165, d:.062, n:2.5, pli:.0022, graine:3, ventre:.06, sag:0, fronce:.10, profil:[[0, 0, 0], [0, .6, .6], [.01, .92, .9], [.12, 1, 1], [.45, .98, .95], [.66, .72, .72], [.74, .40, .55], [.80, .46, .60], [1, .72, .82]] }), M = m.clone(); M.side = THREE.DoubleSide; mesh(tour(F, hq), hq ? M : m, 0, 0, 0, g);
-    const c = mat(p.c2, { roughness:.85 }), y = .74 * .165, L = Array.from({ length:28 }, (_, i) => { const a = i / 28 * Math.PI * 2; return V(Math.cos(a) * .029, y + Math.sin(a * 3) * .0008, Math.sin(a) * .0195); }); fil(L, .0019, c, g, hq, true); [-1, 1].forEach(s => { fil([V(s * .004, y, .020), V(s * .012, y - .012, .030), V(s * .015, y - .034, .036), V(s * .018, y - .052, .037)], .0017, c, g, hq); mesh(geo('sph', .0033, 12, 8), c, s * .018, y - .053, .037, g); }); return F;
+    const m = tissu('lin', p.color, hq), F = forme({ w:.13, h:.165, d:.040, n:3.2, pli:.0022, graine:3, ventre:.10, sag:0, fronce:.12, profil:[[0, .97, .02], [.02, .99, .22], [.10, 1, .70], [.35, 1, 1], [.62, .96, .88], [.78, .84, .62], [.85, .76, .46], [.90, .80, .50], [1, .86, .56]] }), M = m.clone(); M.side = THREE.DoubleSide; mesh(tour(F, hq), hq ? M : m, 0, 0, 0, g);
+    const c = mat('#efe7d6', { roughness:.95 }), y = .855 * .165, L = Array.from({ length:28 }, (_, i) => { const a = i / 28 * Math.PI * 2; return V(Math.cos(a) * .051, y + Math.sin(a * 3) * .0008, Math.sin(a) * .0115); }); fil(L, .0026, c, g, hq, true); [-1, 1].forEach(s => { fil([V(s * .050, y, .002), V(s * .060, y - .010, .010), V(s * .064, y - .034, .012), V(s * .061, y - .058, .014)], .0024, c, g, hq); mesh(geo('sph', .0046, 12, 8), c, s * .061, y - .060, .014, g); }); if (face) mesh(nappe((u, v) => F.front(u, v), hq ? 26 : 8, hq ? 26 : 8, { u0:-.74, u1:.74, v0:F.vDe(.05), v1:F.vDe(.70), ep:.0007, uv:0 }), face, 0, 0, 0, g); return F;
   }
   function sachet(g, p, hq) {   // sachet souple soudé en haut et en bas
     const m = mat('#f1ebdf', { roughness:.42, envMapIntensity:.7 }), F = forme({ w:.13, h:.165, d:.052, n:3, pli:.0012, graine:+p.ref % 13, ventre:.06, sag:0, profil:[[0, .985, .02], [.035, .99, .06], [.12, 1, .66], [.4, .975, 1], [.7, .98, .86], [.9, .995, .34], [.965, 1, .06], [1, 1, .02]] }); F.etiquette = nappe((u, v) => F.front(u, v), hq ? 20 : 6, hq ? 24 : 8, { u0:-.80, u1:.80, v0:.20, v1:.77, ep:.0007, uv:0 }); mesh(tour(F, hq), m, 0, 0, 0, g);

@@ -2,7 +2,7 @@
 // Et les accessoires Physiomins (roller et brosse) refaits d'après les photos du site.
 import * as THREE from 'three';
 
-export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS }) {
+export function creerSoins({ teintes = () => null, mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS }) {
   const G = () => new THREE.Group(), PI = Math.PI, cache = new Map(), une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const INOX = () => mat('#d2d5d9', { metalness:1, roughness:.16 }), PORC = () => mat('#fbfaf6', { roughness:.16, envMapIntensity:.8 });
   const plaque = (g, w, d) => { mesh(coussin(w, .0034, d, .30, 26), PORC(), 0, 0, 0, g); return .0034; };   // petite plaque de porcelaine
@@ -51,8 +51,8 @@ export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidM
     if (f === 'pilulier') return GOMMES[n] ? gelules(GOMMES[n], '', true) : gelules(p.color, '#f3ecdc');
     if (f === 'pot') return dose(POUDRE[n] || '#e8d8b4');
     if (f === 'sirop' || f === 'siropG' || p.type === 'syrup') return cuillere(/Booster/.test(n) ? '#7a1f06' : '#4a1406');
-    if (f === 'palette') return traits(p.c2.split(';')[0].split(',').slice(0, 3), true);
-    if (f === 'poudrier') return traits([p.color], true);
+    if (f === 'palette') return traits((teintes(p) || p.c2.split(';')[0].split(',')).slice(0, 3), true);
+    if (f === 'poudrier') return traits((teintes(p) || [p.color]).slice(0, 2), true);
     if (f === 'gloss' || f === 'stick') return traits([p.color]);
     if (f === 'crayon') return trait(p.color, .0014);
     if (f === 'mascara') return /sourcils/i.test(n) ? traits(['#8a6a48']) : trait('#17151a', .0012);
@@ -69,11 +69,11 @@ export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidM
   /* ---------- accessoires ---------- */
   const veine = (c, V) => une('vei' + c + V, () => { const t = textureFrom(256, 512, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { x.strokeStyle = `rgba(120,76,36,${.05 + Math.random() * .12})`; x.lineWidth = 1 + Math.random() * 2; const X = Math.random() * w; x.beginPath(); x.moveTo(X, 0); x.bezierCurveTo(X + 14, h * .3, X - 14, h * .6, X + 6, h); x.stroke(); } if (V) { x.save(); x.translate(w * .5, h * .5); x.rotate(-PI / 2); x.fillStyle = 'rgba(70,40,18,.85)'; x.font = `700 ${V}px ${SERIF}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PHYSIOMINS', 0, 0); x.restore(); } }); return new THREE.MeshStandardMaterial({ map:t, roughness:.58, envMapIntensity:.5 }); });
   function roller(g, p, hq) {   // manche plat en hêtre, en Y, et trois rouleaux blancs à picots sur un axe
-    const K = une('yhe', () => { const s = new THREE.Shape(), h = .118; s.moveTo(-.0125, .004); s.quadraticCurveTo(-.0125, 0, 0, 0); s.quadraticCurveTo(.0125, 0, .0125, .004); s.lineTo(.0105, .066); s.bezierCurveTo(.0115, .078, .040, .074, .0425, .092); s.lineTo(.0425, h); s.quadraticCurveTo(.039, h + .006, .0355, h); s.lineTo(.0350, .098); s.bezierCurveTo(.032, .086, .012, .088, 0, .088); s.bezierCurveTo(-.012, .088, -.032, .086, -.035, .098); s.lineTo(-.0355, h); s.quadraticCurveTo(-.039, h + .006, -.0425, h); s.lineTo(-.0425, .092); s.bezierCurveTo(-.040, .074, -.0115, .078, -.0105, .066); s.lineTo(-.0125, .004);
-      const k = new THREE.ExtrudeGeometry(s, { depth:.010, bevelEnabled:true, bevelSize:.0016, bevelThickness:.0016, bevelSegments:hq ? 3 : 1, curveSegments:hq ? 14 : 5 }), U = k.attributes.uv, P = k.attributes.position; for (let i = 0; i < U.count; i++) U.setXY(i, P.getX(i) / .09 + .5, P.getY(i) / .125); k.translate(0, .0016, -.005); return k; });
-    mesh(K, veine('#e6c795'), 0, 0, 0, g); if (hq) mesh(geo('plane', .0095, .058), une('gra', () => new THREE.MeshStandardMaterial({ transparent:true, roughness:.7, map:textureFrom(96, 560, (x, w, h) => { x.translate(w / 2, h / 2); x.rotate(-PI / 2); x.fillStyle = 'rgba(74,42,18,.9)'; x.font = `700 62px ${SERIF}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PHYSIOMINS', 0, 0, h * .94); }) })), 0, .037, .0068, g);
-    const ax = mesh(geo('cyl', .0018, .0018, .080, 12), INOX(), 0, .113, 0, g); ax.rotation.z = PI / 2; const b = mat('#f7f7f4', { roughness:.28, envMapIntensity:.7 }), n = hq ? 14 : 7, rg = hq ? 4 : 2, pic = geo('sph', .0021, hq ? 10 : 5, hq ? 8 : 4), M = new THREE.InstancedMesh(pic, b, 3 * n * rg), T = new THREE.Object3D(); let i = 0;
-    [-.0225, 0, .0225].forEach(x => { mesh(geo('cyl', .0128, .0128, .0205, hq ? 36 : 12), b, x, .113, 0, g).rotation.z = PI / 2; for (let r = 0; r < rg; r++) for (let k = 0; k < n; k++) { const a = (k + r % 2 * .5) / n * PI * 2; T.position.set(x + (r - (rg - 1) / 2) * .0051 * (4 / rg) * .9, .113 + Math.sin(a) * .0133, Math.cos(a) * .0133); if (hq) { T.scale.setScalar(1); T.updateMatrix(); M.setMatrixAt(i++, T.matrix); } else mesh(pic, b, T.position.x, T.position.y, T.position.z, g); } }); if (hq) { M.computeBoundingBox(); g.add(M); }
+    const K = une('yhe' + !!hq, () => { const s = new THREE.Shape(), h = .118; s.moveTo(-.0125, .013); s.bezierCurveTo(-.0125, -.0043, .0125, -.0043, .0125, .013); s.bezierCurveTo(.0125, .028, .0086, .036, .0088, .050); s.bezierCurveTo(.0092, .072, .0365, .076, .0375, .104); s.lineTo(.0378, h); s.quadraticCurveTo(.0344, h + .006, .0310, h); s.lineTo(.0306, .106); s.bezierCurveTo(.029, .088, .013, .082, 0, .082); s.bezierCurveTo(-.013, .082, -.029, .088, -.0306, .106); s.lineTo(-.0310, h); s.quadraticCurveTo(-.0344, h + .006, -.0378, h); s.lineTo(-.0375, .104); s.bezierCurveTo(-.0365, .076, -.0092, .072, -.0088, .050); s.bezierCurveTo(-.0086, .036, -.0125, .028, -.0125, .013);
+      const k = new THREE.ExtrudeGeometry(s, { depth:.010, bevelEnabled:true, bevelSize:.0016, bevelThickness:.0016, bevelSegments:hq ? 3 : 1, curveSegments:hq ? 18 : 6 }), U = k.attributes.uv, P = k.attributes.position; for (let i = 0; i < U.count; i++) U.setXY(i, P.getX(i) / .09 + .5, P.getY(i) / .125); k.translate(0, .0016, -.005); return k; });
+    mesh(K, veine('#e3b78f'), 0, 0, 0, g); if (hq) mesh(geo('plane', .0085, .048), une('gra', () => new THREE.MeshStandardMaterial({ transparent:true, roughness:.7, map:textureFrom(96, 560, (x, w, h) => { x.translate(w / 2, h / 2); x.rotate(-PI / 2); x.fillStyle = 'rgba(74,42,18,.9)'; x.font = `700 62px ${SERIF}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PHYSIOMINS', 0, 0, h * .94); }) })), 0, .032, .0068, g);
+    const ax = mesh(geo('cyl', .0018, .0018, .070, 12), INOX(), 0, .113, 0, g); ax.rotation.z = PI / 2; const b = mat('#f7f7f4', { roughness:.28, envMapIntensity:.7 }), n = hq ? 14 : 7, rg = hq ? 4 : 2, pic = geo('sph', .0021, hq ? 10 : 5, hq ? 8 : 4), M = new THREE.InstancedMesh(pic, b, 3 * n * rg), T = new THREE.Object3D(); let i = 0;
+    [-.0196, 0, .0196].forEach(x => { mesh(geo('cyl', .0128, .0128, .0178, hq ? 36 : 12), b, x, .113, 0, g).rotation.z = PI / 2; for (let r = 0; r < rg; r++) for (let k = 0; k < n; k++) { const a = (k + r % 2 * .5) / n * PI * 2; T.position.set(x + (r - (rg - 1) / 2) * .0051 * (4 / rg) * .8, .113 + Math.sin(a) * .0133, Math.cos(a) * .0133); if (hq) { T.scale.setScalar(1); T.updateMatrix(); M.setMatrixAt(i++, T.matrix); } else mesh(pic, b, T.position.x, T.position.y, T.position.z, g); } }); if (hq) { M.computeBoundingBox(); g.add(M); }
   }
   function brosse(g, p, hq) {   // brosse ovale en bois clair, poils crème, sangle de coton
     const S = hq ? 44 : 16; mesh(coussin(.066, .128, .022, .92, S), veine('#e2c08c'), 0, 0, 0, g); mesh(coussin(.060, .120, .004, .95, S), mat('#d8b27a', { roughness:.8 }), 0, .004, .0095, g);
@@ -81,5 +81,13 @@ export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidM
     else mesh(coussin(.053, .110, .016, .9, S), m, 0, .009, .017, g);
     const sg = mat('#f3ecdc', { roughness:.95, side:THREE.DoubleSide }), s = mesh(une('san' + S, () => { const k = new THREE.CylinderGeometry(.036, .036, .030, hq ? 30 : 10, 1, true, PI / 2, PI); k.rotateX(0); return k; }), sg, 0, .064, -.004, g); s.scale.z = .62; [-1, 1].forEach(q => { mesh(geo('cyl', .0032, .0032, .0024, 14), mat('#c9a45c', { metalness:.8, roughness:.3 }), q * .0335, .064, -.002, g).rotation.z = PI / 2; });
   }
-  return { echantillon, roller, brosse };
+  function gomme(g, p, hq, logo) {   // Gomme Jozzie : coque dorée en feuille, deux coins pointus et deux coins ronds, dessus bombé
+    const w = .064, h = .082, e = .026, forme = k => { const f = new THREE.Shape(), a = w / 2 * k, b = h / 2 * k; f.moveTo(-a * .80, -b * .97); f.bezierCurveTo(-a * .2, -b * 1.04, a * .55, -b * .98, a * .80, -b * .35); f.bezierCurveTo(a * 1.0, b * .10, a * 1.0, b * .50, a * .98, b * .84); f.quadraticCurveTo(a * .97, b * .99, a * .72, b); f.bezierCurveTo(-a * .1, b * 1.04, -a * .62, b * .90, -a * .84, b * .35); f.bezierCurveTo(-a * .98, 0, -a * 1.0, -b * .5, -a * .99, -b * .80); f.quadraticCurveTo(-a * .98, -b * .95, -a * .80, -b * .97); return f; };
+    const N = hq ? 40 : 14, C = hq ? 9 : 4, bord = forme(1).getSpacedPoints(N).slice(0, N), P = [], U = [], I = [];   // anneaux de plus en plus petits et hauts : un galet lisse
+    for (let j = 0; j <= C; j++) { const t = j / C, q = Math.cos(t * Math.PI / 2 * .985), z = e * Math.pow(Math.sin(t * Math.PI / 2), .8); bord.forEach(v => { P.push(v.x * q, v.y * q + h / 2, z); U.push(v.x / w + .5, v.y / h + .5); }); }
+    for (let j = 0; j < C; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N; I.push(a, b, a + N, b, b + N, a + N); }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); G.setIndex(I); G.computeVertexNormals(); mesh(G, mat('#d9ae7c', { metalness:.95, roughness:.16, envMapIntensity:1.1 }), 0, 0, 0, g);
+    const dos = new THREE.ShapeGeometry(forme(1), hq ? 16 : 5); dos.rotateY(Math.PI); dos.type = 'BufferGeometry'; const o = mesh(dos, mat('#c9a072', { roughness:.5 }), 0, h / 2, 0, g); o.scale.x = -1; o.material.side = THREE.DoubleSide; mesh(geo('plane', .024, .01224), logo, 0, h * .47, e + .0006, g);
+  }
+  return { echantillon, roller, brosse, gomme };
 }
