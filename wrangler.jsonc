@@ -3,7 +3,8 @@
   // Doit correspondre exactement au nom du Worker créé dans Cloudflare
   "name": "portfolio-lucas",
   "account_id": "6ebe1bb93965e4d80c26e3094e4f326b",
-  "main": ".open-next/worker.js",
+  // worker.ts : le site (.open-next/worker.js, produit par cf:build) + le salon multijoueur de la ville
+  "main": "worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -26,11 +27,21 @@
       "database_id": "2aa03cd1-7479-4f52-b495-1e67ef25a16e"
     }
   ],
+  // Salon multijoueur de la ville (src/salon/) : inclus dans l'offre gratuite, rien n'est facturé au-delà, il s'arrête jusqu'au lendemain.
+  // Variable facultative VILLE_SALON = "ferme" : coupe le multijoueur. Secrets facultatifs TURN_KEY_ID et TURN_KEY_API_TOKEN : relais de la voix.
+  "durable_objects": {
+    "bindings": [{ "name": "SALON", "class_name": "Salon" }]
+  },
+  "migrations": [{ "tag": "salon-v1", "new_sqlite_classes": ["Salon"] }],
   // Site servi uniquement par les domaines personnalisés (lucas-troteseil.fr, www) :
   // pas de copie du site (ni de /admin) sur une adresse *.workers.dev
   // Préproduction (wrangler preview) : base D1 séparée et vide, pour ne jamais toucher aux vrais messages.
   // Le binding WORKER_SELF_REFERENCE n'est pas repris (limite des Previews) : inutile ici, le cache passe par les assets statiques.
+  // Le salon y est aussi : chaque aperçu a ses propres visiteurs, séparés de la production.
   "previews": {
+    "durable_objects": {
+      "bindings": [{ "name": "SALON", "class_name": "Salon" }]
+    },
     "d1_databases": [
       {
         "binding": "DB",
