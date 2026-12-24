@@ -153,6 +153,15 @@ def voiler(im):
     return Image.fromarray((np.dstack([c, o]) * 255).round().astype('uint8'), 'RGBA')
 
 
+def blanchir(im, coins):
+    """Ôte la lumière d'une scène filmée. coins : couleur prise par le blanc du carton, partout ou à chaque coin."""
+    c = np.array(coins * 4 if len(coins) == 1 else coins, float)
+    a = np.asarray(im.convert('RGB'), float)
+    x, y = np.linspace(0, 1, a.shape[1])[None, :, None], np.linspace(0, 1, a.shape[0])[:, None, None]
+    blanc = (c[0] * (1 - x) + c[1] * x) * (1 - y) + (c[3] * (1 - x) + c[2] * x) * y
+    return Image.fromarray(np.clip(a / blanc * 240, 0, 255).astype('uint8'))
+
+
 def encrer(im, couleur):
     """Garde l'encre imprimée sur un tissu, et rend le tissu transparent."""
     a = np.asarray(im).astype(float)
@@ -198,7 +207,10 @@ def main():
         marque, ref = s['marque'], cle.split('-')[0]
         sortie = SORTIE / f'{cle}.webp'
         if not o.refs or ref in o.refs or not sortie.exists():
-            im = photo(marque, ref, s.get('photo', 0), Path(o.photos), s.get('adresse'))
+            if s.get('source'):   # image d'une vidéo de la marque, gardée dans le dépôt
+                im = Image.open(Path(__file__).parent / 'sources' / s['source']).convert('RGB')
+            else:
+                im = photo(marque, ref, s.get('photo', 0), Path(o.photos), s.get('adresse'))
             if s.get('cases'):
                 face = assembler(im, s['cases'], s['colonnes'], 200 if len(s['cases']) > 1 else 640)
                 face.save(sortie, quality=84, method=6)
@@ -212,6 +224,8 @@ def main():
             cote = coins[[3, 2]] - coins[[0, 1]]   # les arcs débordent des quatre coins : on relève la zone un peu plus grande
             coins = np.concatenate([coins[:2] - cote * max(0, -haut), coins[[2, 3]] + cote[::-1] * max(0, bas)])
             face = redresser(im, coins.tolist(), w, round(w * ratio))
+            if s.get('blanc'):
+                face = blanchir(face, s['blanc'])
             if s.get('arc'):
                 face = cintrer(face, haut, bas)
             for r in s.get('retouches', []):

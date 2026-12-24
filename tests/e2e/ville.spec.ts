@@ -221,11 +221,17 @@ test.describe("La ville du Groupe Novi", () => {
     await ouvrir("657");
     await page.locator('#insFormats [data-ml="100"]').click();
     await expect(page.locator("#insAdd")).toContainText("39,00");
-    // un snack est présenté tout de suite à côté de son sachet
+    // une barre dont le vrai carton est connu sort toute seule de sa boîte
+    await page.locator("#insClose").click();
+    await expect(page.locator("#inspect")).toBeHidden();
+    await ouvrir("434");
+    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    // un aliment dont l'emballage n'est montré nulle part se présente seul : rien à ouvrir
     await page.locator("#insClose").click();
     await expect(page.locator("#inspect")).toBeHidden();
     await ouvrir("202");
-    await expect(page.locator("#insActions button").first()).toContainText("Remballer", { timeout: 20_000 });
+    await expect(page.locator("#insName")).toContainText(/chips/i);
+    await expect(page.locator("#insActions button")).toHaveCount(0);
     await page.locator("#insClose").click();
     await expect(page.locator("#inspect")).toBeHidden();
     await ouvrir("657");

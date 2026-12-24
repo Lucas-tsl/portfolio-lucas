@@ -99,7 +99,7 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du produit, découpée dans la photo du site de la marque. Sans face, le produit garde son dessin (`dessinEtiquette`, `coffrets.js`, `contenants.js`).
 
 - En rayon, le jeu lit `planche.webp` (toutes les vignettes, une seule image). En main, l'image nette `<clé>.webp` est chargée et remplace la vignette sur la même texture.
-- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe), `-bande` (fourreau), `-cap` (capuchon d'un tube), `-fards` (les fards d'une palette) ou `-photo` (photo du contenu).
+- La clé est la référence du produit, suivie au besoin de `-cote` (tranche de la boîte), `-tissu` (étoffe), `-bande` (fourreau), `-cap` (capuchon d'un tube) ou `-fards` (les fards d'une palette).
 - La boîte prend les proportions de sa face (`ratio`). `fenetre` et `rond` découpent la vitre, `contour` donne la silhouette.
 - `-fards` range un fard par case. `cases` donne le rectangle de chaque fard sur la photo, dans l'ordre de `maquillage.json`, et `colonnes` la largeur de la grille. Le jeu rend à chaque case la forme de son godet.
 - `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
@@ -119,7 +119,9 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
-Emballages que les sites ne montrent pas : barres, sachets, repas et boissons Physiomins. Leur carton ou sachet reste neutre et porte la photo officielle du contenu (`-photo`). Le jour où la marque fournit la face réelle, ajouter la référence seule dans `faces.json` : elle passe avant `-photo`.
+Emballages que les marques ne montrent pas : la plupart des barres, sachets, repas et boissons Physiomins. Ne pas en inventer : l'aliment se présente seul, comme sur sa photo officielle (`seul`, `contenus.js`), sur un petit socle blanc en rayon et sans bouton d'ouverture dans la fiche. Le jour où la marque montre la face réelle, ajouter la référence dans `tools/ville/faces.json` : la boîte ou le sachet revient tout seul. C'est le cas des barres calisson (434) et nougat (433), relevées dans des vidéos de la marque. Le spéculoos (428) y apparaît aussi, mais des doigts cachent une partie du carton.
+
+Une face prise dans une vidéo se range dans `tools/ville/sources/` (`source` dans `faces.json`), sans personne reconnaissable. `blanc` donne la couleur que prend le blanc du carton dans la scène, partout ou à chaque coin, pour retrouver ses vraies couleurs.
 
 ## Vidéos des marques
 

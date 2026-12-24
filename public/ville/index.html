@@ -1431,7 +1431,7 @@ function uvPart(G, o) { const U = G.attributes.uv; for (let i = 0; i < U.count; 
 const imprimes = new Map(); let GRAIN = null;
 function imprime(p, w, h, hq, vu = 1) {   // dessin de l'étiquette : fin quand on tient le produit, dans la planche commune en rayon
   const k = `${p.ref}|${(w / h).toFixed(2)}|${hq}|${vu.toFixed(2)}${p.trou ? '|t' : ''}`; if (imprimes.has(k)) return imprimes.get(k);
-  const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), vraie = [p.ref, p.ref + '-photo'].find(FACES.infos), d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
+  const grand = /^co|cure|cracker|pyramide/.test(p.forme), W = hq ? 1024 : grand ? 220 : w > h ? 176 : 128, H = Math.min(hq ? 1440 : 230, W * h / w), vraie = FACES.infos(p.ref) && p.ref, d = (x, a, b) => dessinEtiquette(x, a, b, p, vu);   // vu : part de l'étiquette visible de face, où doit tenir le texte
   const carton = hq && (/^(etui|co|cracker|boiteG|barre)/.test(p.forme)), o = hq ? { m:new THREE.MeshStandardMaterial({ map:vraie ? FACES.texture(W, Math.round(H), vraie, d) : textureFrom(W, Math.round(H), d), roughness:carton ? .58 : .5, envMapIntensity:.45, ...(carton ? { bumpMap:GRAIN ||= grainCarton(textureFrom), bumpScale:.7 } : {}) }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(W, H, d); imprimes.set(k, o); return o;
 }
 const face = (g, p, hq, w, h, x, y, z) => { const o = imprime(p, w, h, hq); return mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m, x, y, z, g); };
@@ -1458,9 +1458,9 @@ function dessinEtiquette(x, W, H, p, vu = 1) {
   if (p.marque === 'physiomins') {
     if (conten().etui(x, W, H, p)) return;
     fond(c); const enc = clair(c) ? '#2c2420' : '#fff';
-    if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // l'emballage réel n'est pas visible sur le site : carton neutre, avec la photo officielle de ce qu'il contient
+    if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // la vraie face quand on l'a ; sinon carton neutre, pour un article nouveau que l'on ne sait pas encore modeler
+      if (FACES.infos(p.ref)) { FACES.peindre(x, W, H, p.ref); return; }
       fond('#f6f2ea');
-      if (FACES.infos(p.ref + '-photo')) { const y = p.forme === 'boiteG' ? .425 : .41; x.fillStyle = c; x.fillRect(0, H * (y - .018), W, H * .02); x.save(); x.translate(0, H * y); FACES.peindre(x, W, H * (1 - y), p.ref + '-photo'); x.restore(); const barre = p.forme === 'barre'; ecrire('PHYSIOMINS', barre ? .075 : .10, barre ? 6.4 : 8, '#2c2420', SERIF, 700); ecrire(p.name, barre ? .25 : .265, barre ? 7.6 : 9.6, darker(c, clair(c) ? .38 : 1), SANS, 700, .94, 2); return; }
       x.fillStyle = c; x.beginPath(); x.moveTo(0, H * .60); x.bezierCurveTo(W * .3, H * .5, W * .7, H * .72, W, H * .58); x.lineTo(W, H); x.lineTo(0, H); x.fill();
       if (p.forme === 'barre') { x.save(); x.translate(W / 2, H * .80); x.rotate(-.06); x.fillStyle = darker(c, .82); x.beginPath(); x.roundRect(-W * .3, -H * .1, W * .6, H * .2, 5 * u); x.fill(); x.fillStyle = c2; x.beginPath(); x.roundRect(W * .2, -H * .1, W * .1, H * .2, 4 * u); x.fill(); x.restore(); }
       ecrire('PHYSIOMINS', .13, 9, '#2c2420', SERIF, 700); ecrire(p.name, .37, 11, darker(c, clair(c) ? .5 : 1), SANS, 700, .86, 2); return; }
@@ -1511,7 +1511,7 @@ function aCote(g, p, w, h) {   // sachet ou pochon : le contenu se pose à côt�
   const pos = L.map(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x, q = { o, dep:new THREE.Vector3(0, h * .3, 0), fin:new THREE.Vector3(x + l / 2 - (b.min.x + b.max.x) / 2, -b.min.y, .01), k0:.3 }; x += l + .012; int.add(o); o.position.copy(q.dep); o.scale.setScalar(.3); return q; }), tot = x - .012;
   g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.65 / Math.max(w + tot + .03, h)) }; devant(g.userData.parts, p);
 }
-let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), coffrets:cofs(), mesh, geo, mat, prof, coussin, inkLines, fresnelMat, textureFrom, darker });
+let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), coffrets:cofs(), faces:FACES, mesh, geo, mat, prof, fresnelMat });
 let SOINS = null; const soins = () => SOINS ||= creerSoins({ teintes:p => maqui().teintes(p), mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS });
 let COFS = null; function cofs() {   // coffrets et cures (js/coffrets.js), habillage et contenu relevés sur les sites
   if (!COFS) COFS = creerCoffrets({ faces:FACES, uvPart, donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SCRIPT, SERIF, SANS });
@@ -1550,6 +1550,7 @@ function buildCatalogue(g, p, hq) {
   const cyl = (r, h, m, y, q = g, r2 = r) => mesh(geo('cyl', r2, r, h, S), m, 0, y + h / 2, 0, q);
   const flacon = (r, h, m, k = 'f') => mesh(prof(`${k}${r}${h}`, 1, [[0,0],[r*.9,0],[r,r*.08],[r,h*.93],[r*.9,h*.98],[r*.55,h],[0,h]], S), m, 0, 0, 0, g);
   if (cofs().infos(p)?.forme) { coffret(g, p, hq); return; }
+  if (contenus().seul(g, p, hq)) return;
   if (maqui().construire(g, p, hq) || conten().construire(g, p, hq)) return;
   switch (p.forme) {
     case 'brume': { const r = .0205, h = .126; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, FACES.infos(p.ref) ? .002 : .008, FACES.infos(p.ref) ? .1245 : .104, hq ? Math.PI : 2.6);
@@ -1562,7 +1563,7 @@ function buildCatalogue(g, p, hq) {
     case 'sirop': case 'siropG': { const k = p.forme === 'siropG' ? 1.36 : 1, r = .0255 * k, h = .086 * k; mesh(prof('sy' + k, 1, [[0,0],[r*.92,0],[r,r*.1],[r,h*.68],[r*.86,h*.82],[r*.46,h*.93],[r*.44,h],[0,h]], S), mat('#3a170c', { roughness:.1, envMapIntensity:1 }), 0, 0, 0, g); tour(g, p, hq, r + .0004, h * .08, h * .64, 2.8); const cap = lid(h, { twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, h, 0), liquid:'#b8452a' }); cyl(r * .52, .02 * k, noir, 0, cap); break; }
     case 'etui': case 'etuiV': case 'barre': case 'boiteG': case 'coffret': case 'coffretG': {
       const F = FACES.infos(p.ref); let [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(conten().fond(p) || c, .94), { roughness:.55 });
-      if (F && p.forme === 'etui') h = w * F.ratio; else if (F && p.forme === 'etuiV') w = d = h / F.ratio;   // proportions de la photo
+      if (F && p.forme === 'barre') { w = .125; d = .045; } if (F && (p.forme === 'etui' || p.forme === 'barre')) h = w * F.ratio; else if (F && p.forme === 'etuiV') w = d = h / F.ratio;   // proportions de la photo
       if (hq && emballer(g, p, w, h, d, cote)) break;
       mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (hq) face(g, p, hq, w - .001, h - .001, 0, h / 2, -d / 2 - .0004).rotation.y = Math.PI; break; }
     case 'cure': cofs().cure(g, p, BRANDS.find(b => b.id === p.marque), hq, (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0)); break;   // les vrais produits de la cure, sur un socle à son nom
@@ -3285,7 +3286,7 @@ function panneau(brand, titre, sous, w, h) {   // panneau imprimé (fond de rayo
 // petit présentoir : le produit sorti de son paquet (barre croquée, gélules, flacon du coffret…)
 const demos = new Map();
 function demoDe(p, brand) {
-  if (p.type !== 'cat' || !['barre', 'etui', 'etuiV', 'boiteG', 'sachet', 'coffret', 'coffretG', 'cracker', 'pochon'].includes(p.forme)) return null;
+  if (p.type !== 'cat' || contenus().sansPaquet(p) || !['barre', 'etui', 'etuiV', 'boiteG', 'sachet', 'coffret', 'coffretG', 'cracker', 'pochon'].includes(p.forme)) return null;
   if (!demos.has(p.ref)) { const max = p.forme.startsWith('coffret') || p.forme === 'cracker' ? 2 : p.forme === 'pochon' ? 4 : 1, L = contenus().contenu(p, brand).slice(0, max), x = []; let w = 0; L.forEach(o => { const b = new THREE.Box3().setFromObject(o), l = b.max.x - b.min.x; x.push(w + l / 2 - (b.min.x + b.max.x) / 2); w += l + .006; }); w -= .006; demos.set(p.ref, L.length ? { w, d:Math.min(.13, Math.max(.066, ...L.map(o => { const b = new THREE.Box3().setFromObject(o); return b.max.z - b.min.z; }))), dz:L.map(o => { const b = new THREE.Box3().setFromObject(o); return -(b.max.z + b.min.z) / 2; }), x:x.map(v => v - w / 2), g:() => contenus().contenu(p, brand).slice(0, max) } : null); }
   return demos.get(p.ref);
 }
