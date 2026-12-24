@@ -171,7 +171,6 @@
   "4036": {"marque": "jozz", "photo": 0, "coins": [[47.6, 14.8], [52.3, 14.8], [52.3, 87.2], [47.6, 87.2]], "cylindre": 1, "vignette": 30},
   "10520": {"marque": "jozz", "photo": 0, "coins": [[44, 30.2], [48.1, 30.2], [48.1, 70.6], [44, 70.6]], "cylindre": 1, "vignette": 30},
   "10512": {"marque": "jozz", "photo": 0, "coins": [[44, 30.2], [48.1, 30.2], [48.1, 70.6], [44, 70.6]], "cylindre": 1, "vignette": 30},
-  "450": {"marque": "physiomins", "photo": 0, "coins": [[29.8, 35.9], [69.9, 35.9], [69.9, 73], [29.8, 73]], "cylindre": 1, "lisse": [0.18, 0.3], "k": 2, "retouches": [{"zone": [0.83, 0.72, 1, 1], "de": [0.66, 0.44]}, {"zone": [0.55, 0.8, 1, 1], "de": [0.3, 0.8]}]},
   "402": {"marque": "physiomins", "photo": 0, "coins": [[34.4, 43.6], [65.2, 43.6], [64.6, 65.6], [35, 65.6]], "cylindre": 1, "k": 2},
   "416": {"marque": "physiomins", "photo": 0, "coins": [[16.8, 5.6], [83.2, 5.6], [83.2, 94.3], [16.8, 94.3]], "k": 1.4, "adresse": "https://www.physiomins.com/276710-large_default/soin-physiomins-coffret-mon-duo-anti-cellulite-huile-corps-et-roller-massant-mixte-phs0u00865.jpg"},
   "451-photo": {"marque": "physiomins", "photo": 0, "coins": [[1, 28], [99, 28], [99, 64.5], [1, 64.5]], "k": 1.2, "vignette": 120},
