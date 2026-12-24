@@ -2,12 +2,10 @@
 // Les contenus Jozz et Senteurs suivent les descriptions du site ; ceux des snacks Physiomins sont représentés d'après les photos du site.
 import * as THREE from 'three';
 
-export function creerContenus({ servir, pinceaux, coffrets, mesh, geo, mat, prof, coussin, darker, inkLines, fresnelMat, textureFrom }) {
+const SOCLE = .016;   // hauteur du présentoir d'un aliment en rayon
+
+export function creerContenus({ servir, pinceaux, coffrets, faces, mesh, geo, mat, prof, fresnelMat }) {
   const G = () => new THREE.Group();
-  function emballee(p) {   // sachet individuel, soudures crantées aux deux bouts
-    const g = G(), m = mat(p.color, { roughness:.28, metalness:.35, envMapIntensity:.8 }); mesh(coussin(.112, .022, .038, .62, 22), m, 0, 0, 0, g); [-1, 1].forEach(s => { mesh(geo('box', .014, .0016, .038), m, s * .061, .011, 0, g); for (let i = 0; i < 4; i++) mesh(geo('box', .0012, .0024, .038), mat(darker(p.color, .8), { roughness:.4, metalness:.3 }), s * (.057 + i * .0032), .011, 0, g); });
-    const e = mesh(geo('plane', .076, .022), inkLines('emb' + p.ref, 380, 110, new THREE.Color(p.color).getHSL({}).l > .5 ? '#3a241a' : '#fff6e8', [['PHYSIOMINS', '700 $ Georgia, serif', 24, -26], [p.name, '700 $ Geist, system-ui, sans-serif', 30, 16]]), 0, .0226, 0, g); e.rotation.x = -Math.PI / 2; return g;
-  }
   function gelules(p) {   // plaquette de gélules et deux gélules posées
     const g = G(), alu = mat('#d5d8dc', { metalness:.85, roughness:.3 }), a = mat(p.color, { roughness:.35 }), b = mat('#f4efe4', { roughness:.35 }), q = G(); q.rotation.x = -.30; q.position.set(0, .004, 0); g.add(q); mesh(geo('box', .078, .0012, .05), alu, 0, .012, 0, q);
     for (let i = 0; i < 10; i++) { const x = (i % 5 - 2) * .0145, z = i < 5 ? -.012 : .012; mesh(geo('cap', .0045, .009, 4, 10), i % 2 ? a : b, x, .0165, z, q).rotation.x = Math.PI / 2; }
@@ -20,7 +18,7 @@ export function creerContenus({ servir, pinceaux, coffrets, mesh, geo, mat, prof
   function contenu(p, brand, hq = false) {
     const L = [], f = p.forme, K = coffrets.infos(p), fin = hq === 'fin';
     if (K && K.items) return fin && ['boite', 'cracker'].includes(K.forme) ? [coffrets.calage(p, brand)] : coffrets.objets(p, brand, fin);   // coffret : son vrai calage, garni
-    const plat = servir(p, hq); if (plat) { L.push(plat); if (f === 'barre' && !/gaufrette|biscuit/i.test(p.name)) L.push(emballee(p)); }
+    const plat = servir(p, hq); if (plat) L.push(plat);
     else if (f === 'etui' || f === 'etuiV') L.push(p.sorte === 'Infusion' ? infusion(p) : gelules(p));
     else if (f === 'trousseP') L.push(...pinceaux(p));
     return L;
@@ -32,5 +30,15 @@ export function creerContenus({ servir, pinceaux, coffrets, mesh, geo, mat, prof
     const cotes = [-1, 1].map(s => { const c = G(); c.position.set(s * w / 2, h - .0012, 0); g.add(c); mesh(geo('box', d * .5, e, d * .86), blanc, -s * d * .25, 0, 0, c); return c; });
     return { g, couvercle:r, ouvrir(t) { r.rotation.x = -2.15 * t; l.rotation.x = Math.PI / 2 * (1 - t * .75); cotes.forEach((c, i) => { c.rotation.z = (i ? -1 : 1) * 2.0 * Math.max(0, t * 1.5 - .5); }); } };
   }
-  return { contenu, boite };
+  const sansPaquet = p => ['barre', 'sachet', 'boiteG'].includes(p.forme) && !faces.infos(p.ref);
+  /** Aliment dont aucune photo ni vidéo de la marque ne montre l'emballage : il se présente seul, comme sur le site. false si le produit a une vraie face. */
+  function seul(g, p, hq) {
+    if (!sansPaquet(p)) return false;
+    const plat = servir(p, hq); if (!plat) return false;
+    if (!hq) plat.scale.setScalar(Math.min(1.45, Math.max(1, .13 / new THREE.Box3().setFromObject(plat).getSize(new THREE.Vector3()).x)));   // une barre seule doit se voir de l'allée
+    const b = new THREE.Box3().setFromObject(plat), w = b.max.x - b.min.x, d = b.max.z - b.min.z; plat.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.add(plat);
+    if (!hq) { plat.position.y += SOCLE; mesh(geo('box', +(w + .006).toFixed(3), SOCLE, +(d + .006).toFixed(3)), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, SOCLE / 2, 0, g); }   // en rayon, un petit socle blanc
+    return true;
+  }
+  return { contenu, boite, seul, sansPaquet };
 }
