@@ -20,6 +20,8 @@
 #vendeur .vdCarte > div { flex:1; min-width:0; }
 #vendeur .vdCarte b, #vendeur .vdCarte small { display:block; }
 #vendeur .vdCarte small, #vendeur .vdSource { color:#6a635b; font-size:12px; }
+#vendeur .vdLieu { font-weight:600; color:var(--ink, #1d1b19) !important; }
+#vendeur .vdCarte.ici { box-shadow:inset 4px 0 #f2c14e; padding-left:10px; }
 #vendeur .vdSource { display:block; margin-top:7px; }
 #vendeur .vdCarte button, #vendeur .vdPuces button { border:1px solid #d9cebe; background:#fff; color:inherit; border-radius:999px; padding:8px 11px; white-space:nowrap; }
 #vendeur .vdCarte button.plein, #vendeur .vdOk { background:var(--ink, #1d1b19); border:1px solid var(--ink, #1d1b19); color:#fff; }

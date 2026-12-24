@@ -124,9 +124,15 @@ test.describe("La ville du Groupe Novi", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("#vendeur .vdSource").last()).toContainText("Réponse du catalogue", { timeout: 20_000 });
     await expect(page.locator("#vendeur .vdCarte").first()).toContainText("Fraîcheur Pamplemousse");
+    // pendant la conversation, le jeu dit déjà où est le produit : cadre s'il est en vue, pastille au bord sinon
+    const repere = page.locator("#repCarte:visible, #repBord:visible");
+    await expect(page.locator("#vendeur .vdCarte.ici")).toContainText("Fraîcheur Pamplemousse");
+    await expect(page.locator("#vendeur .vdCarte.ici .vdLieu")).toHaveText(/Table «\s*Nouveautés\s*»/);
+    await expect(repere).toContainText("Fraîcheur Pamplemousse", { timeout: 20_000 });
     await page.locator("#vendeur .vdCarte button.plein").first().click();
     await expect(page.locator("#vendeur")).toBeHidden();
     await expect(page.locator("#vendeurSuivi")).toContainText("Suivez Ambre");
+    await expect(repere).toContainText("Fraîcheur Pamplemousse");
     expect(errors).toEqual([]);
   });
 
