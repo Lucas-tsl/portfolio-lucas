@@ -38,6 +38,36 @@ test.describe("La ville du Groupe Novi", () => {
     expect(errors).toEqual([]);
   });
 
+  test("les autres visiteurs apparaissent, saluent et montrent leur produit", async ({ page }) => {
+    const errors: string[] = [], recus: Record<string, unknown>[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    let envoyer: (m: unknown) => void = () => {};
+    // Faux salon : le vrai est vérifié par tools/ville/salon.mjs dans le moteur Cloudflare
+    await page.routeWebSocket(/\/ville\/salon/, (ws) => {
+      envoyer = (m) => ws.send(JSON.stringify(m));
+      ws.onMessage((brut) => {
+        if (brut === "ping") return;
+        const m = JSON.parse(String(brut)); recus.push(m);
+        if (m.t === "hello") envoyer({ t: "welcome", v: 2, id: "1", name: m.name, players: [{ id: "2", name: "Zoé", x: 0, z: 5, gy: 0, yaw: 3, seat: 0, a: [1, 2, 3, 4, 1, 2, 0], r: "senteurs/r657", voice: false, abs: false }] });
+      });
+    });
+    await enterCity(page);
+    type Visiteur = { x: number; av: unknown; tenu: unknown; geste: string | null };
+    const zoe = () => page.evaluate(() => { const p = (window as unknown as { __game: { net: { players: Map<string, Visiteur> } } }).__game.net.players.get("2"); return p ? { x: p.x, pret: !!p.av && !!p.tenu, geste: p.geste } : null; });
+    await expect.poll(async () => (await zoe())?.pret, { timeout: 30_000 }).toBe(true);
+    await expect(page.locator("#onlineCount")).toHaveText("2 en ligne");
+    envoyer({ t: "geste", id: "2", g: "danse" });
+    await expect.poll(async () => (await zoe())?.geste, { timeout: 15_000 }).toBe("danse");
+    envoyer({ t: "lot", s: 1000, p: [["2", 3, 5, 0, 0, 0]] });
+    await expect.poll(async () => (await zoe())?.x, { timeout: 15_000 }).toBeCloseTo(3);
+    await page.keyboard.press("g");
+    await page.keyboard.press("2");
+    await expect.poll(() => recus.some((m) => m.t === "geste" && m.g === "bravo"), { timeout: 15_000 }).toBe(true);
+    envoyer({ t: "leave", id: "2" });
+    await expect.poll(zoe, { timeout: 15_000 }).toBeNull();
+    expect(errors).toEqual([]);
+  });
+
   const etatLumiere = (page: Page) => () => page.evaluate(() => (window as unknown as { __game: Game }).__game.lumiere.etat);
 
   test("la lumière Blender des quatre boutiques se charge", async ({ page }) => {
@@ -73,6 +103,50 @@ test.describe("La ville du Groupe Novi", () => {
     await page.goBack();
     await expect(page.locator("#start")).toBeVisible({ timeout: 120_000 });
     expect(errors).toEqual([]);
+  });
+
+  type Vendeurs = { VENDEURS: { ouvrir: (b: unknown) => boolean; V: Map<string, { etat: string; z: { brand: unknown } }> }; player: { pos: { x: number; z: number } } };
+  const auComptoir = async (page: Page) => {
+    await page.evaluate(() => { const g = (window as unknown as { __game: Vendeurs }).__game; g.player.pos.x = -4; g.player.pos.z = -21.3; });
+    await page.waitForTimeout(1500); // le temps que le jeu reconnaisse la boutique
+    await page.evaluate(() => { const g = (window as unknown as { __game: Vendeurs }).__game; g.VENDEURS.ouvrir(g.VENDEURS.V.get("senteurs")!.z.brand); });
+    await expect(page.locator("#vendeur")).toBeVisible();
+  };
+
+  test("le vendeur répond sans IA et mène au produit", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await enterCity(page, "/ville?boutique=senteurs");
+    await auComptoir(page);
+    await expect(page.locator("#vendeur")).toContainText("intelligence artificielle");
+    // en local, Workers AI n'existe pas : la route le dit, et le jeu montre la réponse du catalogue
+    await page.locator("#vendeur input").fill("Un parfum frais pour l’été");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#vendeur .vdSource").last()).toContainText("Réponse du catalogue", { timeout: 20_000 });
+    await expect(page.locator("#vendeur .vdCarte").first()).toContainText("Fraîcheur Pamplemousse");
+    await page.locator("#vendeur .vdCarte button.plein").first().click();
+    await expect(page.locator("#vendeur")).toBeHidden();
+    await expect(page.locator("#vendeurSuivi")).toContainText("Suivez Ambre");
+    expect(errors).toEqual([]);
+  });
+
+  test("le vendeur affiche la réponse de l'IA, et n'envoie ni coordonnées ni question de santé", async ({ page }) => {
+    const recus: string[] = [];
+    await page.route("**/api/ville-vendeur", async (r) => {
+      recus.push((r.request().postDataJSON() as { message: string }).message);
+      await r.fulfill({ json: { mode: "ia", texte: "Black Oud mêle encens et santal.", refs: ["676"] } });
+    });
+    await enterCity(page, "/ville?boutique=senteurs");
+    await auComptoir(page);
+    for (const [message, attendu] of [["mon mail est lea@example.com", "n’a pas été envoyé"], ["je suis enceinte, quel parfum ?", "pas d’avis médical"], ["quelque chose de boisé", "Black Oud mêle encens et santal."]]) {
+      await page.locator("#vendeur input").fill(message);
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#vendeur .vdMsg.lui:not(.attente) p").last()).toContainText(attendu, { timeout: 20_000 });
+    }
+    expect(recus).toEqual(["quelque chose de boisé"]);
+    await expect(page.locator("#vendeur .vdSource").last()).toContainText("Écrit par l’IA");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#vendeur")).toBeHidden();
   });
 
   test("le créateur ouvre le carnet du projet", async ({ page }) => {

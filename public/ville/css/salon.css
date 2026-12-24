@@ -1,0 +1,52 @@
+/* Multijoueur de la ville : roue de gestes, personnage, outils du salon. Même verre sombre que le reste de l'interface. */
+#roue { position:fixed; left:50%; top:50%; z-index:9; width:0; height:0; --r:118px; }
+#roue::before { content:''; position:absolute; inset:-176px; border-radius:50%; background:radial-gradient(circle, rgba(14,17,30,.18) 0 26%, rgba(14,17,30,.74) 27% 100%); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); }
+#roue button { position:absolute; left:calc(var(--x) * var(--r)); top:calc(var(--y) * var(--r)); width:64px; height:64px; margin:-32px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.08); color:#fff; cursor:pointer; transition:background .12s, transform .12s; }
+#roue button span { font-size:30px; line-height:1; }
+#roue button.on { background:var(--gold); transform:scale(1.14); }
+#roue button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+#roue kbd { position:absolute; right:0; bottom:0; font:600 10px ui-monospace, monospace; padding:1px 5px; border-radius:5px; background:rgba(14,17,30,.9); color:#fff; }
+#roue p { position:absolute; width:130px; margin:0; transform:translate(-50%, -50%); text-align:center; color:#fff; font:600 14px/1.25 var(--ui); text-shadow:0 1px 4px rgba(0,0,0,.6); }
+body.touch #roue { --r:98px; } body.touch #roue::before { inset:-146px; } body.touch #roue kbd { display:none; } body.touch #roue p { width:104px; }
+#tGeste { right:calc(env(safe-area-inset-right) + 196px); bottom:calc(env(safe-area-inset-bottom) + 66px); }
+
+#monGeste { position:fixed; left:50%; bottom:20%; z-index:7; font-size:64px; opacity:0; pointer-events:none; transform:translateX(-50%); }
+#monGeste.va { animation:monGeste 1.5s ease-out; }
+@keyframes monGeste { 0% { opacity:0; transform:translate(-50%, 30px) scale(.5); } 18% { opacity:1; transform:translate(-50%, 0) scale(1.1); } 70% { opacity:1; } 100% { opacity:0; transform:translate(-50%, -60px) scale(1); } }
+
+#online li { flex-wrap:wrap; }
+#online li > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:170px; }
+#online li .actes { display:flex; gap:5px; flex-basis:100%; padding:1px 0 5px 16px; }
+#online li .actes[hidden] { display:none; }
+#online li button.plus { padding:0 9px 3px; font-size:14px; line-height:1.3; }
+#online li .abs { opacity:.6; }
+#online ul { max-height:26vh; }
+#salonOutils { display:none; flex-wrap:wrap; gap:5px; margin-top:6px; width:240px; }
+#online.open #salonOutils { display:flex; }
+#online #salonOutils button { padding:6px 11px; }
+#online #salonOutils button::before { display:none; }
+#online #salonOutils button:hover { background:rgba(50,46,42,.85); }
+#salonOutils p { margin:0; padding:6px 11px; border-radius:12px; background:rgba(242,193,78,.94); color:#1d1b19; font:500 12px/1.35 var(--ui); }
+#salonOutils kbd { font:600 10px ui-monospace, monospace; padding:1px 5px; border-radius:4px; background:rgba(255,255,255,.18); }
+#salonOutils.secours [data-o="inviter"] { display:none; }   /* l'ancien serveur n'a pas de salons privés */
+body.touch #online button { min-height:32px; }
+
+dialog#perso { width:min(780px, 94vw); max-height:92vh; padding:0; border:0; border-radius:20px; overflow:hidden; color:#1d1b19; background:#fbf8f3; box-shadow:0 30px 80px rgba(0,0,0,.45); font-family:var(--ui); }
+dialog#perso[open] { display:grid; grid-template-columns:minmax(180px, 260px) 1fr; }
+dialog#perso::backdrop { background:rgba(8,12,26,.55); backdrop-filter:blur(4px); }
+.persoVue { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; background:radial-gradient(circle at 50% 38%, #fff6df, #e4d3b4 78%); }
+.persoVue canvas { width:100%; max-height:calc(92vh - 90px); object-fit:contain; }
+#perso form { padding:20px 24px; max-height:92vh; overflow:auto; }
+#perso h2 { margin:0 0 10px; font-size:21px; }
+#perso fieldset { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; padding:0; border:0; }
+#perso legend { padding:0; margin-bottom:5px; font-size:13px; font-weight:600; color:#5d544a; }
+#perso label { cursor:pointer; position:relative; }
+#perso input { position:absolute; opacity:0; inset:0; margin:0; width:100%; height:100%; cursor:pointer; }
+#perso .choix span { display:block; padding:7px 12px; border-radius:999px; border:1px solid #cfc5b6; font-size:13px; }
+#perso .choix input:checked + span { background:#1d1b19; border-color:#1d1b19; color:#fff; }
+#perso .pastille span { display:block; width:32px; height:32px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.22); }
+#perso .pastille input:checked + span { box-shadow:inset 0 0 0 1px rgba(0,0,0,.22), 0 0 0 3px #fbf8f3, 0 0 0 6px #1d1b19; }
+#perso input:focus-visible + span { outline:3px solid #2f6fd6; outline-offset:4px; }
+#perso .persoFin { display:flex; align-items:center; gap:14px; position:sticky; bottom:-20px; margin:0 -24px -20px; padding:12px 24px 16px; background:linear-gradient(rgba(251,248,243,0), #fbf8f3 30%); }
+#salonInvite { padding:9px 12px; border-radius:10px; background:#fdf0cf; }
+@media (prefers-reduced-motion:reduce) { #monGeste.va { animation-duration:.01s; } #roue button { transition:none; } }

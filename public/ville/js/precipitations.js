@@ -7,7 +7,7 @@ const BOITE = new THREE.Vector3(32, 16, 32);
 const FORMES = { neige:0, petales:1, feuilles:2, lucioles:3 };
 const CHUTE = { neige:-1.1, petales:-.55, feuilles:-.9, lucioles:0 };
 const TETE = /* glsl */`
-attribute vec4 graine; uniform vec3 uDecal, uBoite, uAxe, uTon; uniform float uGros, uDensite, uTemps, uNuit, uOndule; uniform int uForme;
+attribute vec4 graine; uniform vec3 uDecal, uBoite, uAxe, uTon; uniform float uGros, uTemps, uNuit, uOndule; uniform int uForme;
 varying vec2 vQ; varying float vA; varying vec3 vC;
 ${GLSL_HAUTEUR}
 vec3 autour(vec3 p) { vec3 c = cameraPosition + vec3(0., 4., 0.) - uBoite * .5; return mod(p - c, uBoite) + c; }
@@ -19,9 +19,9 @@ export function creerPrecipitations({ scene, haut }) {
   const nuage = (n, vertex, fragment, plus = {}) => {
     const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1), s = new Float32Array(n * 4); for (let i = 0; i < s.length; i++) s[i] = Math.random();
     g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('graine', new THREE.InstancedBufferAttribute(s, 4)); g.instanceCount = n;
-    const u = { amHaut:haut, uDecal:{ value:new THREE.Vector3() }, uBoite:{ value:BOITE }, uAxe:{ value:new THREE.Vector3(0, -1, 0) }, uTon:{ value:new THREE.Color() }, uDensite:{ value:0 }, uTemps:{ value:0 }, uNuit:{ value:0 }, uOndule:{ value:.35 }, uGros:{ value:1 }, uForme:{ value:0 }, ...plus };
+    const u = { amHaut:haut, uDecal:{ value:new THREE.Vector3() }, uBoite:{ value:BOITE }, uAxe:{ value:new THREE.Vector3(0, -1, 0) }, uTon:{ value:new THREE.Color() }, uTemps:{ value:0 }, uNuit:{ value:0 }, uOndule:{ value:.35 }, uGros:{ value:1 }, uForme:{ value:0 }, ...plus };
     const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, uniforms:u, vertexShader:TETE + vertex, fragmentShader:'varying vec2 vQ; varying float vA; varying vec3 vC; uniform int uForme;\nvoid main(){' + fragment + PIED }));
-    o.frustumCulled = false; o.renderOrder = -1; o.visible = false; o.max = n; scene.add(o); return o;
+    o.frustumCulled = false; o.renderOrder = -1; o.visible = false; o.max = n; o.densite = 0; scene.add(o); return o;
   };
 
   const flocons = nuage(7000, /* glsl */`
@@ -32,7 +32,7 @@ export function creerPrecipitations({ scene, haut }) {
     if (uForme == 3) p.y += sin(t * .7 + a) * .6;
     p = autour(p); if (uForme == 3) p.y = .3 + graine.y * 2.6 + sin(t * .7 + a) * .3;
     vec4 mv = viewMatrix * vec4(p, 1.); float loin = -mv.z;
-    float ici = step(fract(graine.w * 97.31), uDensite) * step(amHauteur(p.xz) + .02, p.y) * step(.35, loin);
+    float ici = step(amHauteur(p.xz) + .02, p.y) * step(.35, loin);
     vA = smoothstep(16., 11., length(p.xz - cameraPosition.xz)) * smoothstep(.35, 1.3, loin);
     vC = uTon + lampes(p);
     if (uForme == 0) { float s = max(mix(.034, .085, graine.x * graine.x), loin * .0062) * uGros; mv.xy += position.xy * s; vA *= .95; }
@@ -53,7 +53,7 @@ export function creerPrecipitations({ scene, haut }) {
   const pluie = nuage(5200, /* glsl */`
   void main() {
     vQ = position.xy * 2.; vec3 p = autour(graine.xyz * uBoite + uDecal * (floor(graine.w * 3.) * .25 + .75)), vue = cameraPosition - p; float loin = length(vue);
-    float ici = step(fract(graine.w * 97.31), uDensite) * step(amHauteur(p.xz) + .1, p.y) * step(.6, loin);
+    float ici = step(amHauteur(p.xz) + .1, p.y) * step(.6, loin);
     vA = smoothstep(16., 10., length(vue.xz)) * smoothstep(.6, 2., loin) * .62; vC = uTon + lampes(p);
     p += normalize(cross(uAxe, vue)) * position.x * max(.012, loin * .0021) + uAxe * position.y * .8;
     gl_Position = ici > .5 ? projectionMatrix * viewMatrix * vec4(p, 1.) : vec4(2., 2., 2., 0.);
@@ -63,27 +63,28 @@ export function creerPrecipitations({ scene, haut }) {
   void main() {
     vQ = position.xy * 2.; float t = uTemps * 2.4 + graine.w * 9., k = floor(t), f = fract(t); vec2 h = fract(graine.xz + vec2(k * .7548, k * .5698));
     vec3 p = vec3(h.x * 26., 0., h.y * 26.); vec2 c = cameraPosition.xz - 13.; p.xz = mod(p.xz - c, 26.) + c; p.y = max(amHauteur(p.xz), 0.) + .025;
-    float ici = step(graine.y, uDensite); vA = (1. - f) * .55 * smoothstep(13., 8., length(p.xz - cameraPosition.xz)); vC = uTon + lampes(p);
+    float ici = 1.; vA = (1. - f) * .55 * smoothstep(13., 8., length(p.xz - cameraPosition.xz)); vC = uTon + lampes(p);
     p.xz += position.xy * (.05 + .2 * f);
     gl_Position = ici > .5 ? projectionMatrix * viewMatrix * vec4(p, 1.) : vec4(2., 2., 2., 0.);
   }`, 'float r = length(vQ); gl_FragColor = vec4(vC, vA * smoothstep(.6, .8, r) * (1. - smoothstep(.85, 1., r)));');
 
   const avancer = (o, dt, vx, vy, vz) => { const d = o.material.uniforms.uDecal.value; d.set((d.x + vx * dt) % (BOITE.x * 4), (d.y + vy * dt) % (BOITE.y * 4), (d.z + vz * dt) % (BOITE.z * 4)); };
   let forme = 'neige', part = 1, T = 0;
+  const compter = (o) => { o.geometry.instanceCount = Math.round(o.max * part * o.densite); o.visible = o.geometry.instanceCount > 0; };   // seules les images visibles sont envoyées à la carte graphique
   return {
     objets:[flocons, pluie, eclats],
-    qualite(p) { part = p; for (const o of [flocons, pluie, eclats]) o.geometry.instanceCount = Math.round(o.max * p); },
+    qualite(p) { part = p; },
     /** voulu : [forme, densité] ; e : état du ciel lissé par meteo.js ; ton : lumière ambiante */
     maj(dt, voulu, e, nuit, ton) {
       T = (T + dt) % 3600; const F = flocons.material.uniforms;
-      if (voulu[0] !== forme && F.uDensite.value < .004) forme = voulu[0];                    // on laisse retomber les flocons avant de lâcher les feuilles
-      F.uDensite.value += ((voulu[0] === forme ? voulu[1] : 0) - F.uDensite.value) * Math.min(1, dt * .9); F.uForme.value = FORMES[forme];
-      F.uGros.value = 1 + Math.min(.6, e.vent * .08); F.uOndule.value = .35 + Math.min(.5, e.vent * .08); pluie.material.uniforms.uDensite.value = e.pluie; eclats.material.uniforms.uDensite.value = e.pluie * .9;
-      flocons.visible = F.uDensite.value > .003; pluie.visible = eclats.visible = e.pluie > .01;
+      if (voulu[0] !== forme && flocons.densite < .004) forme = voulu[0];                    // on laisse retomber les flocons avant de lâcher les feuilles
+      flocons.densite += ((voulu[0] === forme ? voulu[1] : 0) - flocons.densite) * Math.min(1, dt * .9); F.uForme.value = FORMES[forme];
+      F.uGros.value = 1 + Math.min(.6, e.vent * .08); F.uOndule.value = .35 + Math.min(.5, e.vent * .08); pluie.densite = e.pluie > .01 ? e.pluie : 0; eclats.densite = pluie.densite * .9;
+      if (flocons.densite < .003 && !voulu[1]) flocons.densite = 0; [flocons, pluie, eclats].forEach(compter);
       const v = forme === 'lucioles' ? 0 : e.vent; avancer(flocons, dt, v, CHUTE[forme] * (1 + e.vent * .12), v * .45); avancer(pluie, dt, e.vent * 1.3, -13, e.vent * .6);
       pluie.material.uniforms.uAxe.value.set(e.vent * 1.3, -13, e.vent * .6).normalize();
       for (const o of [flocons, pluie, eclats]) { const u = o.material.uniforms; u.uTemps.value = T; u.uNuit.value = nuit; u.uTon.value.copy(ton); }
     },
-    get densite() { return flocons.material.uniforms.uDensite.value; }, get forme() { return forme; },
+    get densite() { return flocons.densite; }, get forme() { return forme; },
   };
 }

@@ -22,16 +22,16 @@ const CALCUL = /* glsl */`
 #include <normal_fragment_maps>
 #ifdef AMBIANCE
 {
-  vec3 amP = (- vViewPosition) * mat3(viewMatrix) + cameraPosition;
   #ifdef USE_COLOR
   if (diffuseColor.g > diffuseColor.r * 1.4 && diffuseColor.g > diffuseColor.b * 1.5) {      // du vert : pelouse claire, feuillage, ou sapin (plus sombre, il ne change pas)
-    float amR = diffuseColor.r / diffuseColor.g;
+    vec3 amP = (- vViewPosition) * mat3(viewMatrix) + cameraPosition; float amR = diffuseColor.r / diffuseColor.g;
     if (amR > .46) diffuseColor.rgb *= amHerbe;
     else if (amR > .285) { float amV = amHash(floor(amP.xz / 3.) + 7.); diffuseColor.rgb = mix(diffuseColor.rgb, mix(amFeuA, amFeuB, amV) * (.5 + diffuseColor.g * 1.6), amFeuK * smoothstep(.9, 1.6, amP.y)); }
   }
   #endif
-  if (amDecor > .5 && (amNeige > 0. || amMouille > 0.) && vViewPosition.z > .9) {
-    vec3 amG = nonPerturbedNormal * mat3(viewMatrix);
+  // murs, plafonds et dessous : la neige n'y tient jamais, on s'arrête avant tout calcul
+  if (amDecor > .5 && (amMouille > 0. || (amNeige > 0. && dot(nonPerturbedNormal, viewMatrix[1].xyz) > 1.02 - amNeige * .95)) && vViewPosition.z > .9) {
+    vec3 amP = (- vViewPosition) * mat3(viewMatrix) + cameraPosition, amG = nonPerturbedNormal * mat3(viewMatrix);
     float amAir = smoothstep(-.3, -.04, amP.y - amHauteur(amP.xz + amG.xz * .08));            // 1 à l'air libre, 0 sous un toit
     if (amAir > 0.) {
       float amB = amBruit(amP.xz * 1.7), amC = amFin > .5 ? amBruit(amP.xz * 7.3) : .5;

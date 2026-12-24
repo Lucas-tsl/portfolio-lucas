@@ -3,6 +3,9 @@
 // Runtime types generated with workerd@1.20261117.1 2026-11-01 global_fetch_strictly_public,nodejs_compat
 interface __BaseEnv_CloudflareEnv {
 	DB: D1Database;
+	AI: Ai;
+	VILLE_IA_DEBIT: RateLimit;
+	VILLE_IA_PLAFOND: string;
 	ASSETS: Fetcher;
 	WORKER_SELF_REFERENCE: Service<typeof import("./.open-next/worker").default>;
 }
