@@ -607,7 +607,7 @@
           <div><b>4 boutiques</b><span>Les Senteurs Gourmandes, Physiomins, Jozz et Pur Eden, avec leurs vrais produits.</span></div>
           <div><b>Produits en main</b><span>Prenez un produit, faites-le tourner, ouvrez-le, testez-le, lisez sa fiche.</span></div>
           <div><b>Multijoueur</b><span>Croisez les autres visiteurs, écrivez-leur ou parlez-leur au micro.</span></div>
-          <div><b>Vie de la ville</b><span>Vendeurs qui saluent, enfants, animaux, cycle jour/nuit, neige, Noël en décembre et décor d’hiver ensuite.</span></div>
+          <div><b>Vie de la ville</b><span>Vendeurs qui saluent, enfants, animaux, cycle jour/nuit, météo qui change, quatre saisons et grand spectacle de Noël en décembre.</span></div>
         </div>
         <p class="note">Astuce : approchez-vous de moi sur la place pour rouvrir ce carnet à tout moment.</p>
       </section>
@@ -800,6 +800,9 @@ import { creerConseil } from './js/conseil.js';
 import { arriveeDemandee } from './js/arrivee.js';
 import { creerLumiere } from './js/lumiere.js';
 import { creerFluidite } from './js/fluidite.js';
+import { creerMeteo } from './js/meteo.js';
+import { brancherGuirlande, SAPIN } from './js/noel.js';
+import { SAISONS, TEMPS, saisonDuJour, saisonValide, tempsValide } from './js/saisons.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
 
@@ -2184,10 +2187,10 @@ function terraceH(x, z) {
 }
 function terrainH(x, z) { const t = terraceH(x, z); return t === null ? baseH(x, z) : t; }
 const groundGeo = new THREE.PlaneGeometry(220, 220, 140, 140); groundGeo.rotateX(-Math.PI / 2);
-{ const pa = groundGeo.attributes.position, cols = [], cA = new THREE.Color('#9cc27a'), cB = new THREE.Color('#7fae63'), cS = new THREE.Color('#eef3f6'), c = new THREE.Color();
+{ const pa = groundGeo.attributes.position, cols = [], cA = new THREE.Color('#9cc27a'), cB = new THREE.Color('#7fae63'), c = new THREE.Color();
   for (let i = 0; i < pa.count; i++) {
     const x = pa.getX(i), z = pa.getZ(i), h = baseH(x, z); pa.setY(i, h);
-    c.copy(cA).lerp(cB, .5 + .5 * Math.sin(x * .4) * Math.cos(z * .37)).lerp(cS, sstep(3.5, 7.5, h) * .85); cols.push(c.r, c.g, c.b);
+    c.copy(cA).lerp(cB, .5 + .5 * Math.sin(x * .4) * Math.cos(z * .37)); cols.push(c.r, c.g, c.b);
   }
   groundGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); groundGeo.computeVertexNormals(); }
 const groundGrain = textureFrom(256, 256, (x, w, h) => { const d = x.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const k = 214 + Math.random() * 41 | 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = k; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); }, [70, 70]);
@@ -3460,23 +3463,10 @@ const stars = (() => {
   pts.visible = false; scene.add(pts); return pts;
 })();
 
-// Noël : sapin, guirlandes lumineuses
-const treePos = new THREE.Vector3(-14, 0, 14);
-{
-  const t = new THREE.Group(); t.position.copy(treePos); xmasGroup.add(t);
-  mesh(geo('cyl', .25, .3, .9, 10), mat('#6b4a2f'), 0, .45, 0, t);
-  const green = mat('#2e6b3c', { roughness:.85 });
-  [[1.9, 1.7, 1.4], [1.5, 1.5, 2.4], [1.1, 1.3, 3.3], [.7, 1.1, 4.1]].forEach(([r, h, y]) => { const c = mesh(geo('cone', r, h, 18), green, 0, y, 0, t); c.castShadow = true; });
-  mesh(new THREE.OctahedronGeometry(.32), mat('#ffd76a', { emissive:'#ffc93a', emissiveIntensity:2.5, metalness:.6 }), 0, 4.85, 0, t);
-  const cols = ['#d6283a', '#ffd76a', '#ffffff', '#3a7bd5'];
-  for (let i = 0; i < 28; i++) {
-    const y = .9 + Math.random() * 3.3, r = (1 - (y - .6) / 4.2) * 1.75 + .05, a = Math.random() * Math.PI * 2;
-    mesh(geo('sph', .09, 10, 8), mat(cols[i % 4], { metalness:.6, roughness:.2, emissive:cols[i % 4], emissiveIntensity:.35 }), Math.cos(a) * r, y, Math.sin(a) * r, t);
-  }
-  for (let i = 0; i < 90; i++) { const k = i / 90, y = .75 + k * 3.7, r = (1.95 - k * 1.65), a = k * Math.PI * 14; bulbPts.push(new THREE.Vector3(treePos.x + Math.cos(a) * r, y, treePos.z + Math.sin(a) * r)); }
-  gifts(treePos.x, treePos.z + 1.4, 7, 2);
-  blob(t, 0, 0, 4.4, 4.4, 0, .35);
-}
+// Noël : le grand sapin est dans js/noel.js ; ici, ses cadeaux et son obstacle
+const treePos = SAPIN;
+for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + .3; gifts(treePos.x + Math.cos(a) * 1.35, treePos.z + Math.sin(a) * 1.35, 4, k + 2); }
+blob(xmasGroup, treePos.x, treePos.z, 7.5, 7.5, 0, .4);
 const treeBox = new THREE.Box3(new THREE.Vector3(treePos.x - 1.6, 0, treePos.z - 1.6), new THREE.Vector3(treePos.x + 1.6, 5, treePos.z + 1.6));
 xmasBoxes.push(treeBox);
 // second grand sapin décoré, cadeaux et bonhomme de neige
@@ -3537,19 +3527,11 @@ const starM = mat('#ffe08a', { emissive:'#ffc93a', emissiveIntensity:1.8, metaln
 lampTops.forEach((p, k) => bAdd(starM, starGeo(), p.x, 3.95, p.z, { group:xmasGroup, s:.7, ry:k * .7, shadow:false }));
 const bulbs = (() => {
   const pts = bulbPts;
-  const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.05, 0), new THREE.MeshBasicMaterial({ toneMapped:false }), pts.length); // forme simple : 20 triangles par ampoule
+  const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.05, 0), brancherGuirlande(new THREE.MeshBasicMaterial({ toneMapped:false })), pts.length); // forme simple : 20 triangles par ampoule
   const m = new THREE.Matrix4(), base = ['#ff3b3b', '#ffd23f', '#3ddc84', '#ffffff', '#4aa3ff'].map(c => new THREE.Color(c));
   pts.forEach((pt, i) => { m.makeTranslation(pt.x, pt.y, pt.z); im.setMatrixAt(i, m); im.setColorAt(i, base[i % 5]); });
-  im.userData.base = base; xmasGroup.add(im); return im;
+  xmasGroup.add(im); return im;
 })();
-let twinkleT = 0;
-function twinkle(dt) {
-  if ((twinkleT += dt) < .25) return; twinkleT = 0;
-  const c = new THREE.Color(), base = bulbs.userData.base;
-  for (let i = 0; i < bulbs.count; i++) { c.copy(base[i % 5]).multiplyScalar(Math.random() < .15 ? .25 : 1); bulbs.setColorAt(i, c); }
-  bulbs.instanceColor.needsUpdate = true;
-}
-
 /* ---------- Décor « hiver » (hors Noël) : fanions aux couleurs des marques au-dessus de la place,
    guirlandes guinguette à grosses ampoules chaudes entre les lampadaires ---------- */
 function sagPts(a, b, sag, step) {
@@ -3591,31 +3573,6 @@ function applySeasonText() {
   const jozz = BRANDS.find(b => b.id === 'jozz');
   if (jozz) jozz.greet = XMAS ? 'Bienvenue chez Jozz Beauty ! Toute la gamme est en rayon, teinte par teinte : lèvres, teint, yeux et coffrets de Noël. Prenez un produit en main, puis essayez-le dans le miroir !'
                               : 'Bienvenue chez Jozz Beauty ! Nos coffrets sont sur les étagères : pinceaux, fards et vernis. Ouvrez-les !';
-}
-
-// neige autour du joueur
-const snow = (() => {
-  const n = 1400, pos = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) pos.set([(Math.random() - .5) * 60, Math.random() * 22, (Math.random() - .5) * 60], i * 3);
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
-  const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size:.12, map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false }));
-  pts.frustumCulled = false; scene.add(pts); return pts;
-})();
-function updateSnow(dt, t) {
-  snow.visible = SNOW && !currentZone;
-  if (!snow.visible) return;
-  const a = snow.geometry.attributes.position, arr = a.array, cx = camera.position.x, cz = camera.position.z;
-  for (let i = 0; i < arr.length; i += 3) {
-    arr[i + 1] -= (.8 + (i % 7) * .05) * dt;
-    arr[i] += Math.sin(t * .7 + i) * .25 * dt;
-    if (arr[i + 1] < 0) arr[i + 1] += 22;
-    if (arr[i] - cx > 30) arr[i] -= 60; else if (arr[i] - cx < -30) arr[i] += 60;
-    if (arr[i + 2] - cz > 30) arr[i + 2] -= 60; else if (arr[i + 2] - cz < -30) arr[i + 2] += 60;
-  }
-  a.needsUpdate = true;
 }
 
 // passants : marchent autour de la fontaine en balançant bras et jambes
@@ -3841,12 +3798,13 @@ const SUN = { day:new THREE.Color('#ffefd6'), dusk:new THREE.Color('#ff9a5a'), n
 const tmpC = new THREE.Color();
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let worldT = 0;
-function nightAmount() {
+function nightAmount() { return Math.max(heureNuit(), meteo.nuit); }   // le spectacle de Noël fait tomber la nuit
+function heureNuit() {
   if (settings.time === 'day') return 0;
   if (settings.time === 'dusk') return .5;
   if (settings.time === 'night') return 1;
-  const ph = (worldT / 300) % 1;   // un cycle complet toutes les 5 minutes
-  return smooth(.45, .6, ph) - smooth(.85, 1, ph);
+  const ph = (worldT / 300 + (XMAS ? .3 : 0)) % 1;   // un cycle complet toutes les 5 minutes ; à Noël, la nuit tombe vite et dure plus longtemps
+  return XMAS ? smooth(.36, .5, ph) - smooth(.9, 1, ph) : smooth(.45, .6, ph) - smooth(.85, 1, ph);
 }
 const lerp3 = (o, n) => n < .5 ? tmpC.copy(o.day).lerp(o.dusk, n * 2) : tmpC.copy(o.dusk).lerp(o.night, (n - .5) * 2);
 function applyTime(n) {
@@ -3863,9 +3821,7 @@ function applyTime(n) {
 }
 function updateAmbience(dt) {
   worldT += dt;
-  applyTime(nightAmount()); lumiere.avancer(dt, player.pos, 1 - nightAmount(), sun.color);
-  if (XMAS) twinkle(dt);
-  updateSnow(dt, worldT);
+  applyTime(nightAmount()); lumiere.avancer(dt, player.pos, (1 - nightAmount()) * meteo.jour, sun.color);
   updateWalkers(dt);
   waterAnims.forEach(f => f(dt));
   updateDoors(dt);
@@ -4023,27 +3979,21 @@ function setView(v) {
   toast(v === 'tp' ? 'Vue à la 3e personne' : 'Vue à la 1re personne', v === 'tp' ? 'Vous voyez votre personnage, comme les autres visiteurs le voient.' : 'Vous voyez la ville par les yeux de votre personnage.', 1800);
 }
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
-const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', snow:'auto', quality:'auto', view:'fp', ptt:false, chatSounds:true, voiceVol:1 };
+const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', ptt:false, chatSounds:true, voiceVol:1 };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
 const LOUPE = creerLoupe({ camera, settings, player, afficher:(k, x) => { const e = $('loupe'); e.classList.toggle('hidden', k < .06); e.textContent = '×' + x.toFixed(1).replace('.', ','); $('tZoom').classList.toggle('on', k > .1); } });
 // Anciennes versions : Noël et neige étaient des cases à cocher enregistrées, qui restaient sur Noël toute l'année
-delete settings.xmas;
-if (!['auto', 'on', 'off'].includes(settings.snow)) settings.snow = 'auto';
-if (!['auto', 'noel', 'hiver'].includes(settings.theme)) settings.theme = 'auto';
-/* ---------- Saisons : Noël du 1er décembre au 6 janvier (Épiphanie), hiver le reste du temps ;
-   neige de décembre à février. ?saison=noel|hiver dans l'adresse force le décor (tests, captures). */
-const SEASON_URL = new URLSearchParams(location.search).get('saison');
-function isNoelSeason(d = new Date()) { return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); }
-function isSnowSeason(d = new Date()) { return d.getMonth() === 11 || d.getMonth() <= 1; }
-let XMAS = false, SNOW = false;
-function updateSeason() {
-  const theme = SEASON_URL === 'noel' || SEASON_URL === 'hiver' ? SEASON_URL : settings.theme;
-  XMAS = theme === 'noel' || (theme === 'auto' && isNoelSeason());
-  SNOW = settings.snow === 'on' || (settings.snow === 'auto' && isSnowSeason());
-}
+if (settings.snow === 'off') settings.meteo = 'soleil'; else if (settings.snow === 'on') settings.meteo = 'neige';
+delete settings.xmas; delete settings.snow;
+settings.theme = saisonValide(settings.theme); settings.meteo = tempsValide(settings.meteo);
+/* ---------- Saisons et temps qu'il fait : js/saisons.js et js/meteo.js. ?saison=noel|hiver|printemps|ete|automne et
+   ?meteo=soleil|nuages|neige|tempete|pluie|orage|brouillard forcent le décor (tests, captures). */
+const SEASON_URL = saisonValide(new URLSearchParams(location.search).get('saison'));
+let XMAS = false;
+function updateSeason() { XMAS = (SEASON_URL !== 'auto' ? SEASON_URL : settings.theme !== 'auto' ? settings.theme : saisonDuJour()) === 'noel'; }
 updateSeason();
 function saveSettings() { try { localStorage.setItem('novi-settings', JSON.stringify(settings)); } catch {} }
-function applySettings() { updateSeason(); applyQuality(); camera.fov = settings.fov; camera.updateProjectionMatrix(); xmasGroup.visible = XMAS; xmasObjs.forEach(o => { o.visible = XMAS; }); winterGroup.visible = !XMAS; applySeasonText(); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); if (AU.voice) AU.voice.gain.value = settings.volume * settings.voiceVol; }
+function applySettings() { updateSeason(); applyQuality(); meteo.appliquer(); camera.fov = settings.fov; camera.updateProjectionMatrix(); xmasGroup.visible = XMAS; xmasObjs.forEach(o => { o.visible = XMAS; }); winterGroup.visible = !XMAS; applySeasonText(); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); if (AU.voice) AU.voice.gain.value = settings.volume * settings.voiceVol; }
 const FMT = { sens:v => v.toFixed(1) + '×', fov:v => v + '°', volume:v => Math.round(v * 100) + ' %', voiceVol:v => Math.round(v * 100) + ' %' };
 let setTab = 'ctl';
 function renderSettings() {
@@ -4068,8 +4018,8 @@ function renderSettings() {
         ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse · téléphones'], ['medium', 'Moyenne'], ['high', 'Haute']])}
         ${rng('fov', 'Champ de vision', 55, 95, 1)}
         ${sel('time', 'Heure', [['auto', 'Cycle jour/nuit'], ['day', 'Jour'], ['dusk', 'Coucher de soleil'], ['night', 'Nuit']])}
-        ${sel('theme', 'Décor', [['auto', 'Auto · Noël jusqu’au 6 janvier'], ['noel', 'Noël'], ['hiver', 'Hiver']])}
-        ${sel('snow', 'Neige', [['auto', 'Auto · décembre à février'], ['on', 'Oui'], ['off', 'Non']])}
+        ${sel('theme', 'Saison', [['auto', `Auto · ${SAISONS[saisonDuJour()]}`], ...Object.entries(SAISONS)])}
+        ${sel('meteo', 'Météo', [['auto', 'Auto · change toutes les 4 minutes'], ...Object.entries(TEMPS).map(([k, t]) => [k, t.nom])])}
       </div>
       <div class="spage" data-page="snd" ${setTab === 'snd' ? '' : 'hidden'}>
         ${rng('volume', 'Volume général', 0, 1, .05)}
@@ -4116,9 +4066,9 @@ const AU = { ctx:null, outdoor:1 };
    Auto choisit selon l'appareil, puis baisse d'un cran si le jeu rame (moins de 30 images/s). */
 const Q_NAME = { low:'Basse', medium:'Moyenne', high:'Haute' };
 const Q = {
-  low:    { ratio:1,    shadow:0,    far:85,  fog:[28, 78],  snow:450,  lights:false, bloom:false },
-  medium: { ratio:1.35, shadow:1536, far:140, fog:[40, 100], snow:900,  lights:true,  bloom:false },
-  high:   { ratio:1.75, shadow:3072, far:200, fog:[45, 110], snow:1400, lights:true,  bloom:true },
+  low:    { ratio:1,    shadow:0,    far:85,  fog:[28, 78],  lights:false, bloom:false },
+  medium: { ratio:1.35, shadow:1536, far:140, fog:[40, 100], lights:true,  bloom:false },
+  high:   { ratio:1.75, shadow:3072, far:200, fog:[45, 110], lights:true,  bloom:true },
 };
 let qAuto = isTouch || Math.min(innerWidth, innerHeight) < 600 ? 'low' : (navigator.hardwareConcurrency || 4) <= 4 ? 'medium' : 'high';
 let qApplied = null;
@@ -4129,7 +4079,7 @@ function applyQuality() {
   fluide.reessayer();
   camera.far = q.far; camera.updateProjectionMatrix();
   scene.fog.near = q.fog[0]; scene.fog.far = q.fog[1];
-  snow.geometry.setDrawRange(0, q.snow);
+  meteo.qualite(level);
   // ombres et lampes de la place : changer leur nombre oblige à recompiler les matériaux
   const relight = !prev || !!prev.shadow !== !!q.shadow || prev.lights !== q.lights;
   renderer.shadowMap.enabled = !!q.shadow; sun.castShadow = !!q.shadow;
@@ -4246,6 +4196,9 @@ function updateSkyLife(dt) {
   smoke.pts.material.uniforms.col.value.copy(smokeDay).lerp(smokeNight, n);
   clouds.children[0].material.emissive.copy(cloudDay).lerp(cloudNight, n);
 }
+const meteo = creerMeteo({ renderer, scene, camera, lumiere, settings, sun, hemi, etoiles:stars, nuages:clouds, textureHalo:haloTex, groupeNoel:xmasGroup, hauteurSol:terrainH, AU, annoncer:toast,
+  joueur:() => player.pos, passants:walkers, brume:() => Q[qApplied].fog, dehors:(x, z) => !shopZones.some(b => x > b.box.min.x && x < b.box.max.x && z > b.box.min.z && z < b.box.max.z) });
+interactables.push(meteo.noel.boite); xsolid(meteo.noel.boite.position, .22);
 renderSettings(); applySettings();
 
 function look(dx, dy, k = .0022) {
@@ -4283,9 +4236,9 @@ function setTarget(t) {
   if (t) {
     hoverBox.setFromObject(t).expandByScalar(.02); hoverHelper.visible = true;
     $('crosshair').classList.add('active');
-    const u = t.userData, label = u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
+    const u = t.userData, label = u.kind === 'spectacle' ? 'Lancer le spectacle de lumières' : u.kind === 'dev' ? 'Parler à Lucas Troteseil, créateur du jeu' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer le maquillage dans le miroir' : u.kind === 'info' ? `${u.brand.short}, c’est quoi ? Lire le panneau` : u.kind === 'trend' ? 'Tendances : voir les produits les plus regardés' : u.kind === 'remote' ? `${u.name}` : u.kind === 'npc' ? (u.role === 'host' ? 'Parler à l’hôte d’accueil' : u.role === 'advisor' ? 'Parler à la conseillère' : u.brand.id === 'senteurs' ? 'Quel parfum pour moi ? Parler à la conseillère' : 'Parler au conseiller') : `Prendre « ${u.product.name} »`;
     $('prompt').textContent = isTouch ? label : `${label}  ·  Clic / E`;
-    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
+    $('prompt').classList.remove('hidden'); $('tAct').classList.add('ready'); $('tActLbl').textContent = u.kind === 'spectacle' ? 'Lancer' : u.kind === 'dev' ? 'Parler' : u.kind === 'seat' ? 'S’asseoir' : u.kind === 'mirror' ? 'Essayer' : u.kind === 'remote' ? '' : u.kind === 'npc' ? 'Parler' : u.kind === 'info' || u.kind === 'trend' ? 'Lire' : 'Prendre';
   } else {
     hoverHelper.visible = false; $('crosshair').classList.remove('active'); $('prompt').classList.add('hidden'); $('tAct').classList.remove('ready'); $('tActLbl').textContent = '';
   }
@@ -4299,6 +4252,7 @@ function interact(t = target) {
   else if (u.kind === 'info') openInfo(u.brand);
   else if (u.kind === 'trend') openTrends();
   else if (u.kind === 'remote') return;
+  else if (u.kind === 'spectacle') meteo.spectacle();
   else if (u.kind === 'dev') talkToDev();
   else if (u.kind === 'npc' && u.role === 'advisor') { const c = convos.find(c => c.A.root === t); say(c.A, c.i >= 0 ? 'Je termine avec madame et je suis à vous !' : 'Bonjour ! Le conseiller au comptoir peut aussi vous aider.', 1.08); }
   else if (u.kind === 'npc' && u.role === 'host') { const z = shopZones.find(z => z.host && z.host.root === t); say(z.host, 'Bienvenue ! Est-ce que je peux vous aider ?', 1.15); z.host.wave = 2.2;
@@ -4889,6 +4843,7 @@ function musicTick() {
     const [m, b] = S.mel[MUS.mi++];
     if (currentZone) pianoNote(MUS.mt, m, .07, Math.max(.9, b * beat * 1.5));
     else { bellNote(MUS.mt, m, .085, Math.max(1.0, b * beat * 1.6)); bellNote(MUS.mt, m + 12, .018, .7, 2.0); }   // + harmonique brillante
+    meteo.note(MUS.mt, m);
     MUS.mt += b * beat;
   }
   while (MUS.ci < S.ch.length && MUS.ct < now + .4) {
@@ -5968,7 +5923,7 @@ function frame() {
     } else {
       flyBy();
     }
-    updateAmbience(dt); updateSkyLife(dt); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
+    updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); updateGuide(dt); runTweens(dt); updateFx(dt); updateFpHand(dt);
     spinning.forEach(h => h.rotation.y += dt * .6);
     fluide.alleger(camera.position); fluide.avancer();
     if (loadState.compile) renderMain();
@@ -5986,7 +5941,7 @@ function flyBy() {
   camera.lookAt(flyLook);
 }
 // crochet de test (sans effet en jeu)
-window.__game = { fluide, lumiere, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateFpHand, rendre:() => renderMain(), saluer, montrer, annuler:() => { fpHand.etat.geste = null; viderMain(); picking = false; }, fpHand, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); } };
 function finishLoading() {
   setLoad('Préparation des matériaux…');
