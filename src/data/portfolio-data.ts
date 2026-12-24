@@ -137,7 +137,7 @@ export const portfolioData = {
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
         "Plus de 220 vrais produits en 3D : on les prend en main, on les ouvre, on les déballe, on les vaporise, avec une fiche qui compare les produits et les contenances, et un lien vers la boutique",
-        "Emballages fidèles : 112 faces de coffrets, étiquettes, tubes et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
+        "Emballages fidèles : 217 images de coffrets, étiquettes, tubes, fards et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
         "Lumière des quatre boutiques calculée d'avance dans Blender Cycles, puis lue par les shaders du jeu",
         "Miroir d'essayage du maquillage : 36 looks par occasion en version Light, Complet ou Full face, filtre de confort facultatif, aucune image envoyée hors du navigateur",
         "Catalogue synchronisé avec les quatre sites de vente (WooCommerce et PrestaShop) : prix, stock, contenances et nouveautés",
