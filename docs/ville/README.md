@@ -16,6 +16,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
 | Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
 | Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
+| Goulots, capsules à charnière et dessous de bouchons (fiche produit seulement) | `public/ville/js/bouchons.js` |
 | Regarder de près dans la boutique (clic droit, molette, F) | `public/ville/js/loupe.js` |
 | Trousses, sacs, pinceaux, sachets, pochons | `public/ville/js/maroquinerie.js` |
 | Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
@@ -86,7 +87,13 @@ Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du pr
 - `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
 - Au dos d'un flacon ou d'un tube, que les photos ne montrent pas, `faces.js` prolonge les couleurs sans répéter le texte.
 
-Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
+Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant), `arc` (flèche des bords haut et bas quand la photo est prise d'un peu haut, en part de la hauteur), `marges` (part gauche et droite au-delà desquelles la couleur unie remplace les textes de côté, illisibles une fois déroulés). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
+
+Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.json` efface les textes de la face et les récrit au même endroit (pâte à tartiner, 402). Ne recopier que ce qui se lit sur l'emballage.
+
+### Produit ouvert
+
+`rangerBouchon` creuse le dessous des bouchons pleins (`evider`) et ajoute un goulot fileté aux flacons au dessus plat (`completer`). Les tubes et flacons de `contenants.js` posent le leur (`goulot`, `charniere`). `contenu` donne la couleur visible dans l'ouverture. Les formes viennent des photos de tubes ouverts et des vidéos des marques ; là où rien ne montre le produit ouvert, elles sont estimées d'après le bouchon. `sansGoulot` dans `parts` évite l'ajout (shaker). Le plateau (`ovale`, `presentation.js`) s'adapte à tout ce qui est posé, bouchon compris.
 
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 

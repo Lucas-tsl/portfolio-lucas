@@ -89,6 +89,29 @@ def retoucher(im, r):
     return Image.composite(neuf, im, m)
 
 
+def cintrer(im, haut, bas):
+    """Un flacon vu d'un peu haut ou d'un peu bas : les bords de l'étiquette sont des arcs. haut, bas : leur flèche au milieu, en part de la hauteur."""
+    a = np.asarray(im).astype(float)
+    h, w = a.shape[:2]
+    k = np.sqrt(np.maximum(0, 1 - ((np.arange(w) + .5) / w * 2 - 1) ** 2))[None]
+    v = ((np.arange(h) + .5) / h)[:, None]
+    y = np.clip((v * (1 + bas * k - haut * k) + haut * k) * h / (1 + max(0, bas) + max(0, -haut)) + max(0, -haut) * h / (1 + max(0, bas) + max(0, -haut)) - .5, 0, h - 1)
+    g = np.floor(y).astype(int)
+    d, x = np.minimum(g + 1, h - 1), np.arange(w)[None]
+    t = (y - g)[..., None]
+    return Image.fromarray((a[g, x] * (1 - t) + a[d, x] * t).round().astype('uint8'))
+
+
+def effacer_bords(im, gauche, droite, zone):
+    """Ôte les textes des côtés, que la photo montre de biais et que le déroulage étire. La couleur de l'étiquette les remplace."""
+    a = np.asarray(im.convert('RGB'))
+    h, w = a.shape[:2]
+    fond = tuple(int(v) for v in np.median(a[int(zone[0] * h):int(zone[1] * h) + 2, w // 5:-w // 5].reshape(-1, 3), 0))
+    m = Image.new('L', im.size, 0)
+    m.paste(255, (round(gauche * w), 0, round(droite * w), h))
+    return Image.composite(im.convert('RGB'), Image.new('RGB', im.size, fond), m.filter(ImageFilter.GaussianBlur(w * .012)))
+
+
 def derouler(im):
     """Étiquette photographiée sur un cylindre : on retrouve le demi-tour à plat."""
     a = np.asarray(im)
@@ -101,10 +124,18 @@ def derouler(im):
     return Image.fromarray((a[:, g] * (1 - k) + a[:, d] * k).round().astype('uint8'))
 
 
-def eclairer(im, zone):
-    """Ôte l'ombre portée par la courbure : chaque colonne retrouve la lumière du milieu. zone : hauteurs (0 à 1) de fond uni."""
+def eclairer(im, zone, teinte=False):
+    """Ôte l'ombre portée par la courbure : chaque colonne retrouve la lumière du milieu. zone : hauteurs (0 à 1) de fond uni.
+    teinte : corrige aussi la couleur, que les reflets du verre décalent par bandes."""
     a = np.asarray(im.convert('RGB')).astype(float)
     h, w = a.shape[:2]
+    if teinte:
+        bande = a[int(zone[0] * h):max(int(zone[1] * h), int(zone[0] * h) + 2)]
+        fond = np.percentile(bande, 60, axis=0)
+        k = max(3, w // 24) | 1
+        fond = np.stack([np.convolve(np.pad(fond[:, i], k // 2, 'edge'), np.ones(k) / k, 'valid') for i in range(3)], 1)
+        cible = np.percentile(fond[w // 5:-w // 5], 72, axis=0)
+        return Image.fromarray(np.clip(a * np.clip(cible / fond, .6, 1.7)[None], 0, 255).round().astype('uint8'))
     fond = np.percentile(a[int(zone[0] * h):max(int(zone[1] * h), int(zone[0] * h) + 2)], 70, axis=0).mean(1)
     k = max(3, w // 10) | 1
     fond = np.convolve(np.pad(fond, k // 2, 'edge'), np.ones(k) / k, 'valid')
@@ -177,13 +208,20 @@ def main():
             h = max(np.hypot(*(c[3] - c[0])), np.hypot(*(c[2] - c[1])))
             ratio = s.get('ratio') or h / w
             w = min(900, round(max(w, h / ratio) * (s.get('k', 1.5) if im.width < 1100 else 1)))
-            face = redresser(im, s['coins'], w, round(w * ratio))
+            coins, (haut, bas) = np.array(s['coins'], float), s.get('arc', (0, 0))
+            cote = coins[[3, 2]] - coins[[0, 1]]   # les arcs débordent des quatre coins : on relève la zone un peu plus grande
+            coins = np.concatenate([coins[:2] - cote * max(0, -haut), coins[[2, 3]] + cote[::-1] * max(0, bas)])
+            face = redresser(im, coins.tolist(), w, round(w * ratio))
+            if s.get('arc'):
+                face = cintrer(face, haut, bas)
             for r in s.get('retouches', []):
                 face = retoucher(face, r)
             if s.get('lisse'):
-                face = eclairer(face, s['lisse'])
+                face = eclairer(face, s['lisse'], bool(s.get('marges')))
             if s.get('cylindre'):
                 face = derouler(face)
+            if s.get('marges'):
+                face = effacer_bords(face, *s['marges'], s['lisse'])
             if s.get('tourne'):
                 face = face.rotate(s['tourne'], expand=True)
             face = face.filter(ImageFilter.UnsharpMask(1.6, 70, 2))
