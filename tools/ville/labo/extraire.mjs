@@ -22,7 +22,7 @@ await new Promise((ok) => serveur.listen(0, ok));
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await nav.newPage({ viewport: { width: 1120, height: 630 } });
 await page.exposeFunction('ecrire', (nom, b64) => writeFileSync(join(SORTIE, nom), Buffer.from(b64, 'base64')));
-await page.goto(`http://localhost:${serveur.address().port}/ville/index.html`);
+await page.goto(`http://localhost:${serveur.address().port}/ville/index.html?garder`);
 await page.waitForFunction("window.__game && !document.getElementById('start').classList.contains('hidden')", null, { timeout: 150000 });
 await page.evaluate("__game.settings.quality='high';__game.applySettings()"); await page.waitForTimeout(500);
 await page.evaluate('window.requestAnimationFrame=()=>0');             // jeu figé : sans carte graphique, il occuperait tout le processeur

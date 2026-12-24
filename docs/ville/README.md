@@ -18,6 +18,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Snacks, repas et boissons servis hors du paquet | `public/ville/js/gourmandises.js` |
 | Flacons de parfum 15, 30 et 100 ml | `public/ville/js/flacons.js` |
 | Arrière-caisse, spots, colonnes, néons, coins signature | `public/ville/js/decors.js` |
+| Fluidité : détail des boutiques selon la distance, finesse de l'image, mémoire graphique | `public/ville/js/fluidite.js`, voir plus bas |
 | Lumière Blender des quatre boutiques | `public/ville/js/lumiere.js`, données `public/ville/lumiere/<boutique>/`, voir plus bas |
 | Contenances, comparaison, « va bien avec », coffrets | `public/ville/js/conseil.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
@@ -81,6 +82,15 @@ python eclairer.py --reflets                        # panorama
 python eclairer.py --volume                         # lumière (--essai --volume : brouillon en 3 minutes)
 python volume_ecrire.py $BOUTIQUE
 ```
+
+## Fluidité
+
+- **Les rayons ne se vident jamais** dans la boutique où l'on est, quel que soit le réglage. L'intérieur d'une boutique à plus de 17 m n'est pas dessiné.
+- En qualité Auto, si le jeu passe sous 42 images par seconde, `fluidite.js` réduit d'abord la finesse de l'image, cran par cran, et la remonte ensuite. Les effets ne baissent qu'en dernier recours, car changer les ombres oblige à recompiler toutes les matières.
+- `flushBatches` réunit les matières unies qui ne diffèrent que par la couleur : celle-ci passe dans les sommets. Une matière dont la couleur change en cours de jeu ne doit donc pas passer par `bAdd`.
+- Le décor fusionné oublie sa géométrie une fois envoyée à la carte graphique. `?garder` la conserve pour `extraire.mjs`.
+- Dans une boutique éclairée par Blender, le shader ne calcule ni soleil, ni ombres, ni lampes. Les huit lampes des boutiques ne servent que si les fichiers de lumière manquent.
+- En quittant la page, le contexte graphique est libéré. S'il est perdu en cours de jeu, la page se recharge une fois.
 
 ## Labo de rendu
 

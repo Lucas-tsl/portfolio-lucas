@@ -36,26 +36,39 @@ vec3 lbLumiere(int k, vec3 p, vec3 n) {
   return (a.rgb * a.rgb * max(.12, 1. + dot(dl, n)) * lbLampes + b.rgb * b.rgb * max(.12, 1. + dot(dj, n)) * lbJour) * lbPortee;
 }
 `;
-const CALCUL = /* glsl */`
-#include <lights_fragment_maps>
-#if defined( RE_IndirectDiffuse ) && defined( RE_IndirectSpecular )
+// Avant les lampes du jeu : où est ce pixel ? Dans une boutique éclairée, ni soleil, ni ombre, ni lampe à calculer : c'est le plus gros du travail.
+const AVANT = /* glsl */`
+int lbK = -1; float lbD = 0.; vec3 lbP, lbN; mat3 lbRot;
 vec3 lbM = (- vViewPosition) * mat3(viewMatrix) + cameraPosition;
-int lbK = -1; for (int i = 0; i < 4; i++) if (lbForce[i] > 0. && abs(lbM.x - lbOu[i].x) < 7.2 && abs(lbM.z - lbOu[i].z) < 7.2) lbK = i;
+for (int i = 0; i < 4; i++) if (lbForce[i] > 0. && abs(lbM.x - lbOu[i].x) < 7.2 && abs(lbM.z - lbOu[i].z) < 7.2) lbK = i;
 if (lbK >= 0) {
-  mat3 lbRot = mat3(lbLocal[lbK]); vec3 lbP = (lbLocal[lbK] * vec4(lbM, 1.)).xyz;
+  lbP = (lbLocal[lbK] * vec4(lbM, 1.)).xyz;
   if (abs(lbP.x) < 7. && abs(lbP.z) < 6.1 && lbP.y > .05 && lbP.y < lbToit.x - lbToit.y * abs(lbP.x) + .02) {
-    float lbD = lbForce[lbK] * (1. - smoothstep(5.95, 6.1, abs(lbP.z)));        // on passe à la lumière de la rue sur le seuil
-    vec3 lbN = lbRot * (normal * mat3(viewMatrix)), lbL = lbLumiere(lbK, lbP, lbN);
-    reflectedLight.directDiffuse *= 1. - lbD; reflectedLight.directSpecular *= 1. - lbD; irradiance *= 1. - lbD;
-    iblIrradiance = mix(iblIrradiance, lbL * PI, lbD);
-    #if defined( ENVMAP_TYPE_CUBE_UV )
-      vec3 lbR = normalize(mix(reflect(- geometryViewDir, normal), normal, material.roughness * material.roughness));
-      lbR = lbRot * (lbR * mat3(viewMatrix));                              // reflets de la pièce, recalés sur ses murs
-      vec3 lbA = (vec3(7., 5., 6.) - lbP) / lbR, lbB = (vec3(-7., 0., -6.) - lbP) / lbR, lbC = max(lbA, lbB);
-      vec3 lbS = textureCubeUV(lbEnv, normalize(lbP + lbR * max(min(min(lbC.x, lbC.y), lbC.z), 0.) - vec3(0., 2.5, 0.)), material.roughness).rgb;
-      radiance = mix(radiance, lbS * min(1., .2 + dot(lbL, vec3(.3, .6, .1)) * 2.4), lbD);
-    #endif
+    lbD = lbForce[lbK] * (1. - smoothstep(5.95, 6.1, abs(lbP.z)));          // on passe à la lumière de la rue sur le seuil
+    lbRot = mat3(lbLocal[lbK]); lbN = lbRot * (normal * mat3(viewMatrix));
   }
+}
+bool lbReste = lbD < .999;
+`;
+const LAMPES = AVANT + THREE.ShaderChunk.lights_fragment_begin
+  .replaceAll('RE_Direct( directLight,', 'if ( directLight.visible && lbReste ) RE_Direct( directLight,')   // une lampe éteinte ou trop loin ne coûte plus rien
+  .replaceAll('directLight.visible && receiveShadow', 'directLight.visible && receiveShadow && lbReste');
+const CALCUL = /* glsl */`
+if (lbReste) {
+#include <lights_fragment_maps>
+}
+#if defined( RE_IndirectDiffuse ) && defined( RE_IndirectSpecular )
+if (lbD > 0.) {
+  vec3 lbL = lbLumiere(lbK, lbP, lbN);
+  reflectedLight.directDiffuse *= 1. - lbD; reflectedLight.directSpecular *= 1. - lbD; irradiance *= 1. - lbD;
+  iblIrradiance = mix(iblIrradiance, lbL * PI, lbD);
+  #if defined( ENVMAP_TYPE_CUBE_UV )
+    vec3 lbR = normalize(mix(reflect(- geometryViewDir, normal), normal, material.roughness * material.roughness));
+    lbR = lbRot * (lbR * mat3(viewMatrix));                                // reflets de la pièce, recalés sur ses murs
+    vec3 lbA = (vec3(7., 5., 6.) - lbP) / lbR, lbB = (vec3(-7., 0., -6.) - lbP) / lbR, lbC = max(lbA, lbB);
+    vec3 lbS = textureCubeUV(lbEnv, normalize(lbP + lbR * max(min(min(lbC.x, lbC.y), lbC.z), 0.) - vec3(0., 2.5, 0.)), material.roughness).rgb;
+    radiance = mix(radiance, lbS * min(1., .2 + dot(lbL, vec3(.3, .6, .1)) * 2.4), lbD);
+  #endif
 }
 #endif
 `;
@@ -77,13 +90,13 @@ export function creerLumiere({ renderer, pmrem, dossier = './lumiere/' }) {
   const v3 = vide(THREE.Data3DTexture), v2 = vide(THREE.DataTexture), quatre = (f) => [0, 1, 2, 3].map(f);
   const U = { lbForce:[0, 0, 0, 0], lbPortee:4, lbRatio:1, lbEtages:1, lbMin:new THREE.Vector3(), lbMax:new THREE.Vector3(1, 1, 1), lbJour:new THREE.Color(1, 1, 1), lbLampes:new THREE.Color(1, 1, 1), lbToit:new THREE.Vector2(), lbLocal:quatre(() => new THREE.Matrix4()), lbOu:quatre(() => new THREE.Vector3()), lbVol0:v3, lbVol1:v3, lbVol2:v3, lbCarte:v2, lbEnv:v2 };
   for (const k in U) U[k] = { value:U[k] };
-  const lieux = []; let etat = 'attente', cible = 1, M = null, vol = null, carte = null, dernier = null;   // etat : attente, charge, pret, echec
+  const possible = !navigator.connection?.saveData, lieux = []; let etat = 'attente', cible = 1, M = null, vol = null, carte = null, dernier = null;   // etat : attente, charge, pret, echec
 
   // À appeler dans le onBeforeCompile d'une matière qui a déjà le sien ; les autres MeshStandardMaterial passent ici d'elles-mêmes.
   function brancher(s, r) {
     if (r !== renderer) return;                        // la fiche produit et le miroir ont leur propre éclairage
     Object.assign(s.uniforms, U);
-    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS).replace('#include <lights_fragment_maps>', CALCUL);
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS).replace('#include <lights_fragment_begin>', LAMPES).replace('#include <lights_fragment_maps>', CALCUL);
   }
   THREE.MeshStandardMaterial.prototype.onBeforeCompile = brancher;
 
@@ -121,6 +134,7 @@ export function creerLumiere({ renderer, pmrem, dossier = './lumiere/' }) {
       await Promise.all(reste.map(l => charger(l).catch(rate))); if (reste.some(l => l.pret)) envoyer();
       etat = lieux.some(l => l.pret) ? 'pret' : 'echec';
     } catch (e) { etat = 'echec'; rate(e); }
+    lieux.forEach(l => { if (!l.pret) l.lampes.forEach(o => { o.visible = true; }); });
   }
   const ecart = (l, pos) => { const m = l.groupe.matrixWorld.elements; return Math.hypot(pos.x - m[12], pos.z - m[14]); };
 
@@ -128,11 +142,11 @@ export function creerLumiere({ renderer, pmrem, dossier = './lumiere/' }) {
     brancher, lieux,
     get etat() { return etat; }, get forces() { return U.lbForce.value; },
     activer(oui) { cible = oui ? 1 : 0; },
-    /** ombres : les taches sombres peintes sous les meubles, inutiles quand la vraie ombre est là */
-    placer(l) { lieux.push({ ...l, i:lieux.length, pret:false }); },
+    /** ombres : taches sombres peintes sous les meubles, inutiles quand la vraie ombre est là ; lampes : celles du jeu, rallumées seulement si la lumière Blender manque */
+    placer(l) { lieux.push({ ...l, i:lieux.length, pret:false }); if (possible) l.lampes.forEach(o => { o.visible = false; }); },
     /** jour : part de lumière du jour, 0 la nuit à 1 en plein midi ; teinte : couleur du soleil à cette heure */
     avancer(dt, pos, jour, teinte) {
-      if (etat === 'attente' && cible && lieux.length && !navigator.connection?.saveData) toutCharger(pos);
+      if (etat === 'attente' && cible && lieux.length && possible) toutCharger(pos);
       const F = U.lbForce.value; let proche = null;
       for (const l of lieux) {
         if (!l.pret || U.lbCarte.value !== carte) continue;
