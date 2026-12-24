@@ -39,7 +39,7 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 
 ### S'arrêter devant une vitrine
 
-Chaque boutique a deux vitrines, de part et d'autre de la porte. On y trouve des produits posés sur des gradins, un modèle géant, un écran qui passe un film muet de la marque et un bandeau défilant. Ce bandeau reprend le message affiché en haut du vrai site : quand la marque retire une offre, elle disparaît aussi de la ville.
+Chaque boutique a deux vitrines, de part et d'autre de la porte. On y trouve des produits posés sur des gradins, un modèle géant, un écran qui passe un film muet de la marque et un bandeau défilant. Quand le vrai site affiche un message ou une offre, le bandeau le reprend : quand la marque retire une offre, elle disparaît aussi de la ville.
 
 ![Une vitrine des Senteurs Gourmandes vue de la rue : les parfums sur leurs gradins, l'écran de la marque et le bandeau défilant sous un store rayé](/images/blog/ville-groupe-novi/vitrine.webp)
 
@@ -110,7 +110,9 @@ Le panier suit le joueur dans toute la ville. Pour payer, on va au comptoir de l
 
 ![Ticket de caisse des Senteurs Gourmandes : Vanille Patchouli et Vanille Noire, 78 €, retrait en boutique offert, mention « paiement simulé »](/images/blog/ville-groupe-novi/ticket-de-caisse.webp)
 
-Le paiement est simulé, et la ville le dit à chaque étape : aucune carte n'est demandée et rien n'est débité. Le ticket renvoie vers la vraie boutique, avec un lien suivi qui permet de mesurer combien de visiteurs passent de la ville au site.
+Le paiement est simulé, et la ville le dit à chaque étape : aucune carte n'est demandée et rien n'est débité.
+
+Pour acheter vraiment, le panier et le ticket ouvrent les articles choisis sur le site de la marque. Chez Jozz Beauty, Les Senteurs Gourmandes et Pur Eden, un seul lien mène à la page de commande déjà remplie, dans la bonne teinte et la bonne contenance. Physiomins ne permet pas ce raccourci : le jeu liste les fiches à ouvrir, quantité déjà réglée, et coche celles qui l'ont été. Ces liens sont suivis, pour mesurer combien de visiteurs passent de la ville au site.
 
 ## Les choix techniques
 
@@ -130,14 +132,14 @@ Les seules images externes viennent des marques : les photos des produits, leurs
 
 Au début, je redessinais les emballages par le code : une couleur, un nom, un logo. De loin, l'illusion tenait. Une fois le coffret en main, à côté de sa vraie photo, on voyait que ce n'était pas le même.
 
-Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 216 images sont passées par là : coffrets, étiquettes, tubes, couvercles et fards de palettes, tissus de trousses.
+Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 176 images sont passées par là : coffrets, étiquettes, tubes, couvercles et fards de palettes, tissus de trousses.
 
 Deux détails ont compté :
 
 - **La couleur.** Le rendu « cinéma » du jeu assombrit et désature un peu les teintes. C'est agréable sur la place, mais gênant pour un rouge à lèvres. La fiche produit utilise donc un rendu neutre, qui garde la couleur de la photo.
 - **Le poids.** En rayon, tous les produits se partagent une seule image de vignettes. La face nette ne se charge que lorsqu'on prend le produit.
 
-Quelques emballages restent simplifiés, comme les barres et les sachets : les sites ne les montrent pas de face. Ils portent la photo officielle de ce qu'ils contiennent.
+Restait un cas gênant : les barres, les sachets et les repas de Physiomins, dont l'emballage n'apparaît presque nulle part. Plutôt que d'en inventer un, la ville montre l'aliment seul, comme sur sa photo officielle. Deux barres ont retrouvé leur vrai carton, relevé dans une vidéo de la marque.
 
 ### Une lumière calculée d'avance
 
@@ -149,7 +151,7 @@ Le reste du travail se voit moins. Si l'appareil peine, le jeu réduit d'abord l
 
 Au-delà de quelques dizaines de produits, tout saisir à la main n'a plus de sens. Un script lit les catalogues publics des quatre sites (trois sous WooCommerce, un sous PrestaShop) et récupère les prix, le stock, les contenances et les descriptions. Un produit retiré du site quitte les rayons, et une nouveauté arrive toute seule en boutique avec une forme 3D déduite de son nom.
 
-Il restait à vérifier que tout soit accessible : un test simule un visiteur debout devant chaque étagère et contrôle que chacun des 592 emplacements peut être visé et pris en main.
+Il restait à vérifier que tout soit accessible : un test simule un visiteur debout devant chaque étagère et contrôle que chacun des 676 emplacements peut être visé et pris en main.
 
 ### Un vendeur IA qui ne peut pas inventer
 

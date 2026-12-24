@@ -126,6 +126,12 @@ const IMAGES = {
   async contenances(nav) {
     const v = await ouvrir(nav); await fiche(v, "657"); await v.page.locator('#insFormats [data-ml="30"]').click(); await v.page.waitForTimeout(800); await v.avance(2); return v.page;
   },
+  async "ticket-de-caisse"(nav) {
+    const v = await ouvrir(nav, { taille: [900, 900], qualite: "low" });
+    await v.page.evaluate(() => { const G = __game, b = G.BRANDS.find((q) => q.id === "senteurs"); for (const n of ["Vanille Patchouli", "Vanille Noire"]) G.addToCart(b.products.find((p) => p.name === n), b); G.openCheckout(b); });
+    await v.page.locator('#quizOpts [data-m="shop"]').click(); await v.page.locator("#payGo").click(); await v.page.locator("#quizOpts [data-achat]").first().waitFor();
+    return v.page.locator("#quiz .card");
+  },
   /* ---------- Page projet ---------- */
   async place(nav) {
     const v = await ouvrir(nav, { taille: [1120, 700] }); await placer(v.page, { de: [.3, 9.6], vers: [0, 0], haut: 1.6 });
@@ -158,7 +164,7 @@ async function boutique(nav, b, taille) {
   await v.avance(1); await v.page.waitForFunction((id) => __game.lumiere.etat?.[id] !== undefined || true, b); await v.page.waitForTimeout(3500); await v.avance(3); return v.page;
 }
 
-const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances"];
+const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "ticket-de-caisse"];
 async function enregistrer(nom, png) {
   if (ESSAI) { await mkdir(ESSAI, { recursive: true }); await sharp(png).jpeg({ quality: 85 }).toFile(path.join(ESSAI, nom + ".jpg")); return; }
   const base = path.join(RACINE, "public", ARTICLE.includes(nom) ? BLOG : PROJET);
@@ -167,7 +173,7 @@ async function enregistrer(nom, png) {
     if (nom === "partage") { const c = sharp(await sharp(png).extract({ left: 96, top: 0, width: 1008, height: 630 }).toBuffer()); await c.clone().webp({ quality: 82 }).toFile(path.join(base, "cover.webp")); await c.clone().avif({ quality: 60 }).toFile(path.join(base, "cover.avif")); }
     return;
   }
-  const l = ARTICLE.includes(nom) ? 1200 : 800, i = sharp(await sharp(png).resize({ width: l }).toBuffer());
+  const l = ARTICLE.includes(nom) ? 1200 : 800, i = sharp(await sharp(png).resize({ width: l, withoutEnlargement: true }).toBuffer());
   await i.clone().webp({ quality: 82 }).toFile(path.join(base, nom + ".webp")); await i.clone().avif({ quality: 60 }).toFile(path.join(base, nom + ".avif"));
   if (nom === "produit-fidele") {   // la page projet montre la même image, en plus petit
     const p = sharp(await sharp(png).resize({ width: 800 }).toBuffer()), vers = path.join(RACINE, "public", PROJET, "produit");
@@ -203,6 +209,6 @@ try {
   } else {
   const noms = demandes.length ? demandes : Object.keys(IMAGES), inconnus = noms.filter((n) => !IMAGES[n]);
   if (inconnus.length) throw new Error(`Image inconnue : ${inconnus.join(", ")}. Choix : ${Object.keys(IMAGES).join(", ")}`);
-  for (const nom of noms) { const t = Date.now(), page = await IMAGES[nom](nav); await enregistrer(nom, await page.screenshot()); await page.close(); console.log(`${nom}  ${((Date.now() - t) / 1000).toFixed(0)} s`); }
+  for (const nom of noms) { const t = Date.now(), vue = await IMAGES[nom](nav); await enregistrer(nom, await vue.screenshot()); await (vue.page?.() ?? vue).close(); console.log(`${nom}  ${((Date.now() - t) / 1000).toFixed(0)} s`); }
   }
 } finally { await nav.close(); }

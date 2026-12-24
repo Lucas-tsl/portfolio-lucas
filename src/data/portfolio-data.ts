@@ -153,11 +153,12 @@ export const portfolioData = {
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, cycle jour/nuit, quatre saisons et sept temps, et un spectacle de Noël où les guirlandes suivent la musique",
         "Plus de 220 vrais produits en 3D : on les prend en main, on les ouvre, on les déballe, on les vaporise, avec une fiche qui compare les produits et les contenances, et un lien vers la boutique",
+        "Du jeu à l'achat : le panier ouvre les articles choisis sur le vrai site de chaque marque, dans la bonne teinte et la bonne contenance",
         "Un vendeur IA dans chaque boutique : il conseille à partir du catalogue et mène au rayon ; chaque réponse de l'IA est contrôlée, sans conseil de santé",
         "Vitrines animées : produits à prendre depuis la rue, film de la marque et bandeau qui reprend le message en cours sur le vrai site",
         "Quêtes et mini-jeux : chasse aux quatre sceaux, atelier de parfum, mélange de teintes, commande minute, herbier et course contre son propre fantôme",
         "194 vidéos des marques dans les fiches produit, sans aucune requête vers YouTube avant le clic",
-        "Emballages fidèles : 216 images de coffrets, étiquettes, tubes, fards et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
+        "Emballages fidèles : 176 images de coffrets, étiquettes, tubes, fards et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
         "Lumière des quatre boutiques calculée d'avance dans Blender Cycles, puis lue par les shaders du jeu",
         "Miroir d'essayage du maquillage : 36 looks par occasion en version Light, Complet ou Full face, filtre de confort facultatif, aucune image envoyée hors du navigateur",
         "Catalogue synchronisé avec les quatre sites de vente (WooCommerce et PrestaShop) : prix, stock, contenances et nouveautés",
@@ -191,7 +192,7 @@ export const portfolioData = {
         { date: "Version 2.13", label: "Comme sur la photo", description: "Vraies faces des emballages prises sur les photos officielles, lumière des boutiques calculée dans Blender, jeu plus fluide et rayons toujours pleins." },
         { date: "Version 2.14", label: "Noël et la météo", description: "Neige qui se pose et garde les traces de pas, grand sapin, traîneau et spectacle de Noël ; sept temps et quatre saisons." },
         { date: "Version 2.15", label: "On se parle, on joue", description: "Vendeurs IA au comptoir, salon multijoueur sur Cloudflare avec gestes et salons privés, chasse aux quatre sceaux et cinq mini-jeux." },
-        { date: "Version 2.16", label: "Vitrines et tours de main", description: "Vitrines animées, personnage à deux mains, vidéos des marques dans les fiches, vrais goulots et contenances des parfums côte à côte." },
+        { date: "Version 2.16", label: "Vitrines et tours de main", description: "Vitrines animées, personnage à deux mains, vidéos des marques dans les fiches, vrais goulots, contenances des parfums côte à côte, et un panier qui ouvre les produits sur les vrais sites." },
       ],
       images: [
         { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur devant la fontaine, sous la neige et les guirlandes de Noël", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },
