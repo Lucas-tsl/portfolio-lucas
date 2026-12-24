@@ -1,0 +1,102 @@
+/* Quêtes et mini-jeux de la ville. Reprend les variables de index.html : --hud-*, --paper, --ink, --gold, --ui. */
+#qBtn { position:fixed; right:14px; top:256px; z-index:6; display:flex; align-items:center; gap:8px; padding:7px 14px 7px 11px; border-radius:999px; cursor:pointer; background:var(--hud-bg); color:var(--hud-ink); border:1px solid var(--hud-line); box-shadow:var(--hud-shadow); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font:600 13px var(--ui); }
+#qBtn svg, #q .qi svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#qBtn kbd { font:600 10.5px ui-monospace, monospace; padding:1px 5px; border:0; border-radius:5px; background:rgba(255,255,255,.12); color:var(--hud-dim); }
+#qBtn.neuf { box-shadow:0 0 0 2px var(--gold), var(--hud-shadow); }
+#qHud { position:fixed; z-index:6; right:14px; top:304px; width:236px; padding:12px 14px; border-radius:14px; background:var(--hud-bg); color:var(--hud-ink); border:1px solid var(--hud-line); box-shadow:var(--hud-shadow); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font:500 13.5px/1.42 var(--ui); }
+#qHud b { display:block; font-size:12px; font-weight:700; color:var(--gold); margin-bottom:3px; }
+#qHud .gros { display:block; font-size:28px; font-weight:700; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+#qHud p { margin:0; }
+#qHud .ligne { display:flex; gap:8px; align-items:center; margin-top:9px; }
+#qHud button { appearance:none; border:0; border-radius:8px; min-height:30px; padding:4px 11px; background:rgba(255,255,255,.15); color:#fff; font:600 12.5px var(--ui); cursor:pointer; }
+#qHud button:hover { background:rgba(255,255,255,.28); }
+#qHud kbd { font:600 10.5px ui-monospace, monospace; padding:1px 5px; min-width:0; border:0; border-radius:5px; background:rgba(255,255,255,.16); color:inherit; margin-left:3px; }
+#qHud .temp { flex:1; display:flex; align-items:center; gap:7px; font-weight:600; font-size:12.5px; }
+#qHud .temp i { width:9px; height:9px; border-radius:50%; background:var(--t, #8fb7d8); box-shadow:0 0 10px var(--t, #8fb7d8); flex:none; }
+#qHud .photo { float:right; width:58px; height:58px; margin:0 0 4px 10px; border-radius:9px; background:#fff; object-fit:contain; }
+#qHud.centre { right:auto; left:50%; top:16px; transform:translateX(-50%); width:auto; min-width:220px; max-width:340px; }
+#qHud.faux { animation:qFaux .3s; }
+@keyframes qFaux { 25% { margin-left:-9px; } 75% { margin-left:9px; } }
+body.qcentre #toast { top:138px; }
+#qCompte { position:fixed; inset:0; z-index:7; display:grid; place-items:center; pointer-events:none; font:700 120px/1 var(--ui); letter-spacing:-.05em; color:#fff; text-shadow:0 6px 40px rgba(0,0,0,.55); }
+#qCompte span { animation:qPop .8s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes qPop { from { transform:scale(1.7); opacity:0; } 30% { opacity:1; } to { transform:scale(1); opacity:1; } }
+
+/* Panneaux */
+#q { position:fixed; inset:0; z-index:20; display:flex; font-family:var(--ui); color:var(--ink); }
+#q.centre { align-items:center; justify-content:center; padding:20px; background:rgba(20,18,16,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+#q.cote { justify-content:flex-end; pointer-events:none; }
+#q .qp { pointer-events:auto; position:relative; display:flex; flex-direction:column; background:var(--paper); box-shadow:0 20px 60px rgba(0,0,0,.35); outline:none; }
+#q.centre .qp { width:min(100%, 760px); max-height:92vh; border-radius:18px; }
+#q.cote .qp { width:min(460px, 48vw); height:100%; border-radius:18px 0 0 18px; }
+#q header { display:flex; align-items:flex-start; gap:12px; padding:20px 22px 10px; }
+#q header h2 { flex:1; margin:0; font-size:23px; line-height:1.15; letter-spacing:-.025em; text-wrap:balance; }
+#q header p { margin:4px 0 0; font-size:14px; line-height:1.45; color:var(--muted); letter-spacing:0; font-weight:400; }
+#q .fermer { appearance:none; border:0; flex:none; width:40px; height:40px; margin:-6px -8px 0 0; border-radius:50%; background:transparent; color:var(--ink); font:400 24px/1 var(--ui); cursor:pointer; }
+#q .fermer:hover { background:#ece4d7; }
+#q .corps { flex:1; min-height:0; overflow:auto; padding:6px 22px 18px; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
+#q footer { display:flex; gap:10px; flex-wrap:wrap; padding:12px 22px 18px; border-top:1px solid #e9e1d4; }
+#q h3 { margin:20px 0 8px; font-size:16px; letter-spacing:-.01em; }
+#q h3:first-child { margin-top:4px; }
+#q p { font-size:14.5px; line-height:1.5; margin:0 0 10px; }
+#q .doux { color:var(--muted); }
+.qb { appearance:none; border:0; min-height:44px; padding:10px 18px; border-radius:12px; background:var(--ink); color:#fff; font:600 14.5px var(--ui); cursor:pointer; }
+.qb:hover { background:#000; } .qb:disabled { opacity:.4; cursor:default; }
+.qb.clair { background:#ece4d7; color:var(--ink); } .qb.clair:hover { background:#e0d6c5; }
+.qb.petit { min-height:36px; padding:6px 13px; font-size:13.5px; border-radius:10px; }
+#q button:focus-visible, #q input:focus-visible, #qBtn:focus-visible, #qHud button:focus-visible { outline:3px solid #2f6fdb; outline-offset:2px; }
+.qet { display:inline-flex; gap:2px; font-size:17px; line-height:1; color:#d9cfbe; letter-spacing:1px; } .qet b { color:#c98a12; font-weight:400; }
+
+/* Carnet */
+.qniv { display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:end; padding:14px 16px; border-radius:14px; background:#f1e9dc; }
+.qniv strong { font-size:19px; letter-spacing:-.02em; } .qniv span { font-size:13px; color:#5f584f; }
+.qniv .barre { grid-column:1 / -1; }
+.barre { height:8px; border-radius:99px; background:#ded3c1; overflow:hidden; } .barre i { display:block; height:100%; width:100%; background:#c98a12; transform-origin:left; transition:transform .4s cubic-bezier(.2,.8,.2,1); }
+.qjeux { display:grid; }
+.qjeu { display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:center; padding:13px 0; border-bottom:1px solid #e9e1d4; }
+.qjeu:last-child { border-bottom:0; }
+.qjeu .qpast { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--b); color:#fff; } .qjeu .qpast svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.qjeu strong { display:block; font-size:15.5px; letter-spacing:-.01em; } .qjeu small { display:block; font-size:13px; line-height:1.4; color:var(--muted); }
+.qjeu .fin { display:grid; justify-items:end; gap:6px; }
+.qsceaux { display:flex; gap:10px; margin:10px 0 12px; } .qsceaux i { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--ui); color:#a79c8b; border:2px dashed #cfc3b0; } .qsceaux i.on { background:var(--b); border:2px solid #d9a93c; color:#fff; }
+.qmed { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:4px 18px; } .qmed div { display:flex; gap:10px; align-items:center; padding:7px 0; font-size:13px; line-height:1.35; color:var(--muted); } .qmed strong { display:block; color:var(--ink); font-size:14px; }
+.qmed i { flex:none; width:30px; height:30px; border-radius:50%; background:#e5dccd; } .qmed .on i { background:radial-gradient(circle at 35% 30%, #ffe9a8, #d99a1c 70%); box-shadow:inset 0 0 0 2px #b57a0c; }
+.qparf { display:flex; gap:12px; overflow-x:auto; padding:4px 0 8px; } .qparf button { appearance:none; border:0; background:none; flex:none; width:92px; font:600 12.5px/1.3 var(--ui); color:var(--ink); text-align:center; cursor:pointer; padding:4px; border-radius:12px; } .qparf button:hover { background:#f1e9dc; } .qparf svg { width:52px; height:72px; display:block; margin:0 auto 6px; }
+
+/* Atelier de parfum */
+.qcom { appearance:none; width:100%; text-align:left; border:1px solid #e3d9ca; background:#fff; border-radius:14px; padding:12px 14px; margin-bottom:9px; font:400 14px/1.45 var(--ui); color:var(--ink); cursor:pointer; } .qcom:hover { border-color:#a85d3a; } .qcom strong { display:flex; justify-content:space-between; gap:10px; font-size:14.5px; margin-bottom:3px; }
+.qting { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; }
+.qing { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:9px; min-height:46px; border-radius:11px; background:#fff; border:1px solid #e9e1d4; padding:3px 4px 3px 10px; font-size:14px; font-weight:600; } .qing.on { border-color:#a85d3a; background:#fdf4ec; }
+.qing > i { width:14px; height:14px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); } .qing span { display:flex; align-items:center; } .qing b { min-width:18px; text-align:center; font-variant-numeric:tabular-nums; }
+.qing button { appearance:none; border:0; background:none; width:36px; height:38px; border-radius:9px; font:500 20px/1 var(--ui); color:var(--ink); cursor:pointer; touch-action:manipulation; } .qing button:hover { background:#f1e9dc; } .qing button:disabled { opacity:.25; cursor:default; }
+.qong { display:flex; gap:4px; padding:4px; border-radius:12px; background:#ece4d7; margin:0 0 10px; } .qong button { appearance:none; flex:1; border:0; background:none; min-height:38px; border-radius:9px; font:600 14px var(--ui); color:#5f584f; cursor:pointer; } .qong button[aria-selected=true] { background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); } .qong small { font-weight:500; color:var(--muted); margin-left:4px; }
+.qprof { display:grid; grid-template-columns:132px 1fr; gap:16px; align-items:center; margin:2px 0 12px; } .qprof svg { width:132px; height:132px; display:block; }
+.qpyr { display:grid; gap:7px; font-size:13px; } .qpyr div { display:grid; grid-template-columns:44px 1fr; align-items:center; gap:8px; } .qpyr .piste { position:relative; height:10px; border-radius:99px; background:#e5dccd; } .qpyr .piste i { position:absolute; inset:0; border-radius:99px; background:#a85d3a; transform-origin:left; transition:transform .25s; } .qpyr .piste u { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); }
+.qres { text-align:center; } .qres .qet { font-size:44px; letter-spacing:4px; } .qres .grand { font-size:34px; font-weight:700; letter-spacing:-.03em; margin:4px 0 2px; }
+#q input[type=text] { width:100%; min-height:46px; font:600 17px var(--ui); padding:9px 13px; border-radius:11px; border:1px solid #cfc5b6; background:#fff; color:var(--ink); user-select:text; -webkit-user-select:text; }
+#q label { display:block; font-size:13.5px; font-weight:600; margin:0 0 5px; }
+
+/* Mélange de teintes */
+.qnuan { display:grid; grid-template-columns:1fr 1fr; height:96px; border-radius:14px; overflow:hidden; margin-bottom:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.1); } .qnuan div { display:flex; align-items:flex-end; padding:9px 11px; font-size:12.5px; font-weight:600; }
+#q .qpig { display:grid; margin:0; grid-template-columns:22px 58px 1fr 22px; align-items:center; gap:10px; min-height:42px; font-size:14px; font-weight:600; } .qpig i { width:22px; height:22px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.2); } .qpig input { width:100%; height:30px; accent-color:#8c2234; touch-action:none; } .qpig output { text-align:right; font-variant-numeric:tabular-nums; }
+
+/* Herbier */
+.qcartes { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; perspective:900px; } .qcarte { appearance:none; border:0; padding:0; background:none; aspect-ratio:3 / 4; max-height:24vh; width:100%; cursor:pointer; position:relative; transform-style:preserve-3d; transition:transform .38s cubic-bezier(.3,.8,.3,1); }
+.qcarte.vue { transform:rotateY(180deg); } .qcarte span { position:absolute; inset:0; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; backface-visibility:hidden; -webkit-backface-visibility:hidden; font:600 13px var(--ui); color:var(--ink); }
+.qcarte .dos { background:#5f7d50; box-shadow:inset 0 0 0 5px #5f7d50, inset 0 0 0 6px #a9c093; } .qcarte .dos svg { width:38%; opacity:.75; } .qcarte .face { transform:rotateY(180deg); background:#fffdf6; box-shadow:inset 0 0 0 1px #ddd2bd; } .qcarte .face svg { width:78%; flex:1; min-height:0; } .qcarte .face em { font-style:normal; padding-bottom:6px; } .qcarte.ok .face { background:#eef5e4; box-shadow:inset 0 0 0 2px #7c9b63; }
+@media (min-width:900px) { #q.centre .qp:has(.qcartes) { width:min(100%, 1020px); } .qcartes { grid-template-columns:repeat(8, 1fr); } }
+.qherb { grid-template-columns:1fr; } .qfait { min-height:44px; margin-top:12px !important; }
+
+body.touch #qBtn { right:auto; left:calc(env(safe-area-inset-left) + 14px); top:calc(env(safe-area-inset-top) + 66px); width:44px; height:44px; padding:0; justify-content:center; } body.touch #qBtn span, body.touch #qBtn kbd { display:none; }
+body.touch #qHud { right:auto; left:50%; top:calc(env(safe-area-inset-top) + 8px); transform:translateX(-50%); width:min(330px, 40vw); padding:9px 12px; font-size:12.5px; } body.touch #qHud .gros { font-size:22px; } body.touch #qHud button { min-height:36px; }
+body.touch.qhud #toast { top:calc(env(safe-area-inset-top) + 112px); }
+body.touch #qHud.enigme:not(:empty) { width:min(400px, 46vw); } body.touch #qHud.enigme .ligne { margin-top:6px; }
+/* Pendant un panneau, seuls restent la scène et le panneau */
+body:is(.qpanneau, .qcine) :is(#netStatus, #qBtn, #qHud, #crosshair, #help, #mapWrap, #bag, #prompt, #touchUi, #joy) { visibility:hidden; }
+@media (orientation:landscape) and (max-height:520px) {
+  #q.centre { padding:8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)); } #q.centre .qp { max-height:calc(100vh - 16px); width:min(100%, 820px); } #q.cote .qp { width:54vw; padding-right:env(safe-area-inset-right); }
+  body.touch #qHud .ligne { margin-top:4px; } .qting { gap:5px; } .qing { min-width:0; gap:6px; padding:2px 2px 2px 8px; font-size:12.5px; } .qing > i { width:10px; height:10px; } .qing button { width:32px; } #q header { padding:12px 16px 6px; } #q header h2 { font-size:18px; } #q header p { font-size:12.5px; } #q .corps { padding:4px 16px 10px; } #q footer { padding:8px 16px 10px; } .qnuan { height:54px; margin-bottom:6px; } .qpig { min-height:34px; }
+  .qcartes { grid-template-columns:repeat(8, 1fr); gap:7px; } .qcarte { max-height:none; } .qcarte span { font-size:10.5px; border-radius:9px; } .qprof { grid-template-columns:96px 1fr; } .qprof svg { width:96px; height:96px; }
+}
+@media (max-width:560px) { #q.cote .qp { width:100%; height:62%; align-self:flex-end; border-radius:18px 18px 0 0; } .qjeu { grid-template-columns:auto 1fr; } .qjeu .fin { grid-column:2; justify-items:start; grid-auto-flow:column; align-items:center; } }
+@media (prefers-reduced-motion:reduce) { .qcarte, .barre i, .qpyr .piste i { transition:none; } #qCompte span, #qHud.faux { animation:none; } }
