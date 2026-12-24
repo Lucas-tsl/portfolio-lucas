@@ -27,7 +27,7 @@ export function creerVideos({ donnees, son = () => {} }) {
     arreter(); cadre = boite; let e;
     if (v.source === 'site') { e = document.createElement('video'); Object.assign(e, { src:v.fichier, autoplay:true, loop:true, muted:true, playsInline:true, controls:true }); e.onerror = () => { boite.textContent = 'Cette vidéo ne répond pas. Essayez-en une autre.'; }; }
     else { e = document.createElement('iframe'); e.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; e.allowFullscreen = true; e.referrerPolicy = 'strict-origin-when-cross-origin'; e.src = lecteur(v); son(false); }
-    e.title = v.titre; boite.replaceChildren(e);
+    e.title = v.titre; boite.replaceChildren(e); boite.scrollIntoView({ block:'nearest' });
   }
   /** Remplit l'onglet « Vidéos » de la fiche. */
   function afficher(racine, brand, p) {
