@@ -2163,7 +2163,7 @@ function sitPose(p, seat = .46) {
 /* =========================================================
    VILLE
    ========================================================= */
-const colliders = [], occluders = [], interactables = [], spinning = [], shopZones = [];
+const colliders = [], occluders = [], interactables = [], shopZones = [];
 const xmasGroup = new THREE.Group(); scene.add(xmasGroup);
 const winterGroup = new THREE.Group(); scene.add(winterGroup);   // décor « hiver », hors période de Noël
 const clientsFixes = [], doors = [], winMats = [], xmasObjs = [], lampHalos = [], vendors = [], shopWalkers = [], waterAnims = [];
@@ -3399,11 +3399,11 @@ function makeShop(brand) {
     const R = brand.rayons; ilot(s, 1.1, -.7, brand, R.ilot, stock); colonne(s, 3.75, -.15, brand, R.tour, stock); niches(s, -W / 2 + .36, -.3, Math.PI / 2, brand, R.niches, stock);
     if (R.caisses) caisses(s, -2.3, .7, 0, brand, R.caisses, stock); else tableRonde(s, -2.3, .9, brand, R.table, stock);
   }
-  // podium : plateau tournant avec le produit vedette à taille réelle et un chevalet de marque
+  // podium : le produit vedette à taille réelle, face à la porte, et un chevalet de marque
   const pod = mesh(geo('cyl', .45, .5, .95, 28), mat('#ffffff', { roughness:.4 }), 2.2, .475, 2.6, s); pod.castShadow = true; colliders.push(pod);
   blob(s, 2.2, 2.6, 1.5, 1.5, 0, .45, .107);
   mesh(geo('cyl', .47, .47, .04, 28), facadeM, 2.2, .97, 2.6, s);
-  const turn = new THREE.Group(); turn.position.set(2.2, .99, 2.6); s.add(turn); spinning.push(turn);
+  const turn = new THREE.Group(); turn.position.set(2.2, .99, 2.6); turn.rotation.y = -.4; s.add(turn);
   mesh(geo('cyl', .16, .17, .03, 32), mat('#f4f4f2', { roughness:.15, metalness:.1 }), 0, .015, 0, turn);
   mesh(geo('box', .14, .06, .14), mat('#ffffff', { transparent:true, opacity:.35, roughness:.03, envMapIntensity:1.4, depthWrite:false }), 0, .06, 0, turn); // socle acrylique
   const hero = buildProduct(products[0], brand); hero.position.y = .09; turn.add(hero);
@@ -3801,7 +3801,7 @@ function applyTime(n) {
 function updateAmbience(dt) {
   worldT += dt;
   applyTime(nightAmount()); lumiere.avancer(dt, player.pos, (1 - nightAmount()) * meteo.jour, sun.color);
-  VITRINES.avancer(dt, camera, nightAmount(), fluide.cran > 2);
+  VITRINES.avancer(dt, camera, nightAmount());
   updateWalkers(dt);
   waterAnims.forEach(f => f(dt));
   updateDoors(dt);
@@ -5895,7 +5895,7 @@ function frame() {
   if (mirror) { clock.getDelta(); requestAnimationFrame(frame); return; }   // la ville se met en pause : toute la puissance va au miroir
   const dt = Math.min(clock.getDelta(), .05);
   if (inspecting) {
-    if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy += ((PRESENTOIR.but > .15 ? 0 : .35) - ins.vy) * Math.min(1, dt * (PRESENTOIR.but > .15 ? 6 : 2)); }
+    if (!ins.dragging && !ins.hold) { ins.ry += ins.vy * dt; ins.vy -= ins.vy * Math.min(1, dt * (PRESENTOIR.but > .15 ? 6 : 2)); }
     ins.obj.rotation.set(ins.rx, ins.ry, ins.rz || 0); ins.obj.updateMatrixWorld(true);
     runTweens(dt); updateFx(dt);
     PRESENTOIR.maj(dt);
@@ -5914,7 +5914,6 @@ function frame() {
       flyBy();
     }
     quetes.maj(dt); updateAmbience(dt); updateSkyLife(dt); meteo.avancer(dt, nightAmount(), started); updateGuide(dt); runTweens(dt); updateFx(dt); updateMains(dt);
-    spinning.forEach(h => h.rotation.y += dt * .6);
     fluide.alleger(camera.position); fluide.avancer();
     if (loadState.compile) renderMain();
     fluide.veiller(started && settings.quality === 'auto');

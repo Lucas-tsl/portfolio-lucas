@@ -1,0 +1,25 @@
+/* Feuille A4 du CV, identité Sceau : toujours en clair, y compris en thème sombre */
+.sheet {
+  width: 210mm; height: 297mm; margin-inline: auto; padding: 11mm 16mm 10mm 14mm;
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  background: #fff; color: #1b1a24;
+  font: 400 8.9pt/1.37 var(--font-cv), sans-serif;
+}
+.row { display: grid; grid-template-columns: 30mm 1fr; column-gap: 7mm; }
+.seal { display: block; width: 30mm; height: 30mm; }
+.name { font: 400 27pt/1.05 var(--font-cv-title), sans-serif; letter-spacing: -0.01em; }
+.role { margin-top: 1.2mm; font-size: 12pt; font-weight: 700; }
+.available { margin-top: 1mm; }
+.contact { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0 5mm; font-weight: 500; }
+.contact a:hover { text-decoration: underline; }
+.label { color: #cf2f14; font-size: 9.6pt; line-height: 1.28; font-weight: 700; text-align: right; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.head h3 { font-size: 9.4pt; line-height: 1.3; font-weight: 700; }
+.head h3 span { font-weight: 400; }
+.period { white-space: nowrap; font-size: 8.6pt; }
+.entry + .entry { margin-top: 1.45mm; }
+.tight .entry + .entry { margin-top: 0.5mm; }
+.points li { position: relative; padding-left: 3.4mm; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 1.3mm; height: 1.3mm; background: currentColor; }
+.pairs { display: grid; grid-template-columns: 24mm 1fr; row-gap: 0.5mm; }
+.pairs dt { font-weight: 700; }
