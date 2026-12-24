@@ -72,7 +72,7 @@
     "228":{"physio":{"fond":"#d3a2b2","encre":"#5f8069","nom":["ÉNERGIE"],"claim":["Lutte contre","la fatigue passagère"],"actif":["Vitamine C"],"jours":15,"bas":""}},
     "219":{"infusion":{"titre":"THÉ","nom":"DRAINANT","encre":"#9fcdea","plantes":["Thé vert · Hibiscus","Reine des prés · Vigne rouge"],"arome":["Arômes naturels","de cassis et framboise"],"bouquet":"hibiscus"}},
     "218":{"infusion":{"titre":"TISANE","nom":"DIGESTION","encre":"#e6a3bb","plantes":["Menthe poivrée · Mélisse","Fenouil · Réglisse"],"arome":["Saveurs naturelles de réglisse","et de menthe poivrée"],"bouquet":"menthe"}},
-    "733":{"type":"flacon","corps":[24,96,22,11.5],"bouchon":["lisseNoir",12.6,26],"matiere":"verre","couleur":"#c0141c","plein":0.95,"imprime":[11,66],"demi":1.15,"gel":1}
+    "733":{"type":"gel"}
   },
   "etiquettesBlanches":{"662":"#b57a2a","719":"#f2a9a6","698":"#5fae4a"}
 }

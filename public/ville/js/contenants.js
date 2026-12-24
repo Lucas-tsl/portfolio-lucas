@@ -83,7 +83,7 @@ export function creerContenants({ bouchons, faces, donnees, mesh, geo, mat, prof
     texte(x, 'GEL DOUCHE 2EN1', X, H * .39, 12.5 * u, { encre:'#1c1a19', poids:700, max:78 * u }); texte(x, 'nomade & rechargeable', X, H * .50, 7.4 * u, { encre:'#1c1a19', style:'italic', poids:600, police:'Georgia, serif', max:70 * u }); x.fillStyle = '#1c1a19'; x.fillRect(X - 38 * u, H * .555, 76 * u, .7 * u); texte(x, '2in1 SHOWER GEL', X, H * .64, 5.6 * u, { encre:'#4a4644' }); texte(x, 'TRAVEL SIZE & REFILLABLE', X, H * .69, 4.6 * u, { encre:'#8a8482', poids:400 }); texte(x, '97 % D’INGRÉDIENTS D’ORIGINE NATURELLE', X, H * .87, 4.4 * u, { encre:'#1c1a19', poids:700, max:70 * u });
   }
   function dessiner(x, W, H, V, p, s, nu) {   // fond compris, sauf s'il est transparent
-    const e = s.eden || s.solaire || s.physio; if (s.roll) return rollon(x, W, H, V, s.roll); if (s.gel) return gelDouche(x, W, H, V); const fond = s.fond || e?.fond; if (fond) { x.fillStyle = fond; x.fillRect(0, 0, W, H); }
+    const e = s.eden || s.solaire || s.physio; if (s.roll) return rollon(x, W, H, V, s.roll); const fond = s.fond || e?.fond; if (fond) { x.fillStyle = fond; x.fillRect(0, 0, W, H); }
     if (s.eden) etiquetteEden(x, W, H, V, s.eden, nu); else if (s.solaire) etiquetteSolaire(x, W, H, V, s.solaire, nu); else if (s.physio) etiquettePhysio(x, W, H, V, s.physio, nu, +p.ref);
   }
   /** Remet au net les textes d'une photo trop petite : ils sont effacés, puis écrits au même endroit. Places en part de la face. */
@@ -160,8 +160,28 @@ export function creerContenants({ bouchons, faces, donnees, mesh, geo, mat, prof
     else if (s.matiere === 'gommes') { corps(fin ? gommes() : mat('#56161f', { roughness:.2, envMapIntensity:.9 })); if (fin) mesh(prof(cle + 'v', MM * 1.01, profil(R, H, E, C, fin), S), fresnelMat('#c89aa0', .04, .4), 0, 0, 0, g); }
     else if (s.matiere === 'plein') corps(mat(c, { roughness:.35 })); else if (s.matiere === 'givre') corps(mat(c, { roughness:.55, envMapIntensity:.7 }));
     else { const jus = (a, b, k, o) => mesh(geo('cyl', +(r * .955).toFixed(5), +(r * .955).toFixed(5), +((b - a) * h).toFixed(5), S), liquidMat(k, o), 0, (a + b) / 2 * h, 0, g); if (s.phase) { jus(.03, s.phase[1], s.phase[0], .85); jus(s.phase[1], s.plein, c, .30); } else jus(.03, s.plein, c, new THREE.Color(c).getHSL({}).s > .5 ? .92 : .45); corps(fresnelMat('#ffffff', .05, .5)); }
-    const [a, b] = s.imprime, demi = s.demi || (fin ? PI : 1.5), w = R * 2 * demi, V = R * 1.76, ouvert = s.eden?.ouvert, o = etiquette(p, s, w, b - a, V, fin, false, s.phase ? melange(c, s.phase[0], .35) : c, ouvert), y = [a, b].map(v => v * MM);
+    const [a, b] = s.imprime, demi = fin ? PI : 1.5, w = R * 2 * demi, V = R * 1.76, ouvert = s.eden?.ouvert, o = etiquette(p, s, w, b - a, V, fin, false, s.phase ? melange(c, s.phase[0], .35) : c, ouvert), y = [a, b].map(v => v * MM);
     const m = mesh(uvPart(autour(r, y[1] - y[0], demi, fin), o), o.m, 0, (y[0] + y[1]) / 2, 0, g); m.renderOrder = ouvert && fin ? 3 : 0; bouchon(g, s, h, S, fin, p);
+  }
+  /** Gel douche 2en1 des Senteurs Gourmandes (240 ml) : silhouette et couleurs relevées sur sa photo, en pixels ; l'échelle vient de la contenance.
+      Le plastique rouge laisse passer la lumière : clair à l'épaule, profond au pied, et l'envers de l'étiquette se devine à travers le gel. */
+  function gel(g, p, s, fin) {
+    const K = 1.696e-4, S = fin ? 72 : 18, R = 163, H = 664, C = (cle, P, m, y, o) => mesh(prof('gel' + cle, K, P, S), m, 0, y * K, 0, o), epaule = [[163, 520], [162, 540], [159.5, 556], [155, 572], [149, 588], [141, 604], [130, 622], [117, 639], [101, 655], [86, 664]].filter((_, i) => fin || i % 3 === 0);
+    const corps = [[0, 6], [96, 6], [104, 0], [122, 0], [138, 3], [152, 11], [160, 25], [163, 46], ...epaule, [84, 666], [0, 666]], lumiere = une('gel lumiere', () => textureFrom(8, 512, (x, W, h) => { const d = x.createLinearGradient(0, h, 0, 0); [[0, '#3a0207'], [.04, '#5c0309'], [.10, '#7c070d'], [.30, '#8e0c10'], [.62, '#b9161a'], [.72, '#dd2f27'], [.80, '#ee4a38'], [.88, '#e33a30'], [.94, '#bd141d'], [.985, '#6d060d'], [1, '#4a0409']].forEach(q => d.addColorStop(...q)); x.fillStyle = d; x.fillRect(0, 0, W, h); }));
+    const matiere = une('gel matiere' + fin, () => { const a = liquidMat('#ffffff', fin ? .76 : 1), m = new THREE.MeshStandardMaterial({ map:lumiere, emissiveMap:lumiere, emissive:'#ffffff', emissiveIntensity:.26, roughness:.16, envMapIntensity:.4, transparent:fin, opacity:a.opacity }); m.onBeforeCompile = (q, r) => { a.onBeforeCompile(q, r); q.fragmentShader = q.fragmentShader.replace('diffuse * .55 + .12', 'vec3(.40, .07, .09)'); }; m.customProgramCacheKey = () => 'gel';   // plus de matière à traverser sur les côtés : le rouge y fonce
+      m.userData.ro = 1; return m; });
+    const G0 = une('gel corps' + fin, () => { const q = prof('gelcorps', K, corps, S).clone(), P = q.attributes.position, U = q.attributes.uv; for (let i = 0; i < P.count; i++) U.setY(i, P.getY(i) / (H * K)); q.type = 'BufferGeometry'; return q; }); mesh(G0, matiere, 0, 0, 0, g);
+    if (fin) C('peau', corps.map(([r, y]) => [r && r + 1.2, y]), fresnelMat('#ffb9a8', .02, .42), 0, g);
+    // étiquette : la face devant, puis un volet blanc qui file vers la droite ; le côté gauche reste nu, comme sur la photo
+    const [y0, y1] = [106, 475], demi = .888, tour = 3.55, r = (fin ? 164.6 : 167) * K, h = (y1 - y0) * K, part = 2 * demi / tour, dessin = (x, W, h) => { x.fillStyle = '#f5f4f1'; x.fillRect(0, 0, W, h); const l = W * part; if (!faces.peindre(x, l, h, p.ref)) gelDouche(x, l, h, l * .95); };
+    const o = une('gel etiquette' + fin, () => fin ? { m:new THREE.MeshStandardMaterial({ map:faces.texture(1808, 1148, p.ref, dessin), roughness:.5, envMapIntensity:.35 }), u0:0, u1:1, v0:0, v1:1 } : atlasPart(220, 140, dessin));
+    mesh(uvPart(new THREE.CylinderGeometry(r, r, h, fin ? 64 : 14, 1, true, -demi, tour), o), o.m, 0, (y0 + y1) / 2 * K, 0, g);
+    if (fin) mesh(new THREE.CylinderGeometry(162 * K, 162 * K, h, 48, 1, true, -demi, tour), une('gel envers', () => new THREE.MeshStandardMaterial({ color:'#f0a79c', roughness:.8, side:THREE.BackSide, envMapIntensity:.2 })), 0, (y0 + y1) / 2 * K, 0, g);
+    // bouchon noir brillant, à peine conique, à l'arête bien arrondie
+    const noir = mat('#0b0a0b', { roughness:.2, envMapIntensity:.55 }), q = G(), arete = []; for (let i = 0; i <= (fin ? 10 : 3); i++) { const a = i / (fin ? 10 : 3) * PI / 2; arete.push([58 + 24.5 * Math.cos(a), 151 + 24.5 * Math.sin(a)]); }
+    q.position.y = (H + .8) * K; g.add(q); C('bouchon', [[0, 0], [83, 0], [84.4, 1.6], [84.4, 40], ...arete, [30, 177.4], [0, 178]], noir, 0, q);
+    if (fin) bouchons.goulot(g, H * K, { r:66 * K, h:.0125, trou:.62, m:mat('#8f0d13', { roughness:.18, envMapIntensity:.7 }), contenu:'#5a0408' });
+    g.userData.parts = { type:'cap', obj:q, lift:.045, aside:.05, twist:true }; g.userData.pose = -.12;
   }
   function eau(g, p, s, fin) {   // L'Eau Énergisante : verre épais, courbes blanches et dorées, bouchon boule
     const [R, H] = s.corps, r = R * MM, h = H * MM, S = fin ? 56 : 14, metal = mat('#d4d6d9', { metalness:.95, roughness:.18 }), cyl = (a, b, y, m, q = g) => mesh(geo('cyl', +a.toFixed(5), +a.toFixed(5), +b.toFixed(5), S), m, 0, y + b / 2, 0, q);
@@ -190,7 +210,7 @@ export function creerContenants({ bouchons, faces, donnees, mesh, geo, mat, prof
     g.userData.parts = { type:'cap', obj:q, lift:.045, aside:.06, twist:true, sansGoulot:true }; const o = mesh(geo('plane', .021, .082), vertical('shaker', 21, 82, '#1b1b1d'), 0, .062, .0372, g); o.rotation.x = .067;
   }
 
-  const FORMES = { tube, flacon, eau, roll, gourde, shaker };
+  const FORMES = { tube, flacon, gel, eau, roll, gourde, shaker };
   return {
     /** Construit le produit s'il est décrit dans contenants.json. Renvoie false sinon : l'appelant garde sa forme générique. */
     construire(g, p, fin) { const s = p.ref && produits[p.ref]; if (!s || !FORMES[s.type]) return false; FORMES[s.type](g, p, s, fin); return true; },

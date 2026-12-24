@@ -14,7 +14,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vraies faces des produits, prises sur les photos officielles | `public/ville/js/faces.js`, images `public/ville/catalogue/faces/`, voir plus bas |
 | Coffrets et cures : habillage des boîtes, calage, objets de maquillage | `public/ville/js/coffrets.js` |
 | Maquillage Jozz : palettes, poudriers, mascaras, gloss, crayons | `public/ville/js/maquillage.js` |
-| Tubes, flacons, pots et étuis Pûr Eden et Physiomins, étiquettes des parfums | `public/ville/js/contenants.js` |
+| Tubes, flacons, pots et étuis Pûr Eden et Physiomins, gel douche et étiquettes des parfums des Senteurs Gourmandes | `public/ville/js/contenants.js` |
 | Échantillons (crème, teinte, gélules, sirop, poudre), roller et brosse | `public/ville/js/soins.js` |
 | Essai des coffrets et palettes : article sorti sur le plateau, teintes, échantillon ; liste des articles (sans 3D, testée) | `public/ville/js/essais.js`, `essais.css` ; `articles.js` |
 | Fiche produit : lumière, plateau, ombres, zoom | `public/ville/js/presentation.js` |
@@ -110,7 +110,7 @@ Emballages, étiquettes, tubes, couvercles et tissus portent la vraie face du pr
 - `faces.py` prend la photo originale du site (jusqu'à 3000 px) quand elle existe, pas la copie réduite à 600 px. `adresse` donne la photo d'un produit absent de `sites.json`.
 - Au dos d'un flacon ou d'un tube, que les photos ne montrent pas, `faces.js` prolonge les couleurs sans répéter le texte.
 
-Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant), `arc` (flèche des bords haut et bas quand la photo est prise d'un peu haut, en part de la hauteur), `marges` (part gauche et droite au-delà desquelles la couleur unie remplace les textes de côté, illisibles une fois déroulés). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
+Pour ajouter ou corriger une face : relever ses quatre coins sur la photo, en pourcentage (haut gauche, haut droit, bas droit, bas gauche), dans `tools/ville/faces.json`, puis `python3 tools/ville/faces.py 13014` (sans référence : toutes). Options utiles : `cylindre` (étiquette courbe, remise à plat), `lisse` (bande unie qui sert à ôter l'ombre des bords), `voile` (flacon transparent), `encre` (motif sur tissu), `retouches` (cacher un objet posé devant), `arc` (flèche des bords haut et bas quand la photo est prise d'un peu haut, en part de la hauteur), `marges` (part gauche et droite au-delà desquelles la couleur unie remplace les textes de côté, illisibles une fois déroulés), `demi` (avec `cylindre`, demi-angle couvert par la face quand elle ne fait pas un demi-tour), `aplats` (étiquette aux couleurs franches prise de loin : fonds unis et lettres remises au net). Les coins d'une étiquette de flacon doivent couvrir la même hauteur que `imprime` dans `contenants.json`.
 
 Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.json` efface les textes de la face et les récrit au même endroit (pâte à tartiner, 402). Ne recopier que ce qui se lit sur l'emballage.
 
