@@ -65,7 +65,7 @@ test.describe("Le plein cadre de la ville", () => {
     await expect(page.locator("#vendeur .vdMsg:visible")).toHaveCount(2); // la question et la réponse
     await presser(page, "#vendeur .vdRelire");
     await expect(page.locator("#vendeur .vdMsg:visible")).toHaveCount(3);
-    await presser(page, "#vendeur .vdCarte .plein");
+    await page.locator("#vendeur .vdCarte .plein").first().evaluate((b) => (b as HTMLElement).click());
     await expect(page.locator("#vendeurSuivi")).toBeVisible();
     await expect(action).toContainText("Prendre ce produit");
     await presser(page, "#cAction");

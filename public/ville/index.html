@@ -4539,8 +4539,8 @@ function checkoutMode() {
   const free = co.sub >= SHIP.freeFrom;
   $('scanList').insertAdjacentHTML('beforeend', `<div class="sum"><span>Sous-total</span><b>${euro(co.sub)}</b></div>`);
   $('quizQ').textContent = 'Comment récupérer vos achats ?';
-  $('quizOpts').innerHTML = `<button data-m="shop">🛍️ Je repars avec mes achats<br><small>Retrait en boutique · gratuit</small></button>
-    <button data-m="ship">📦 Livraison à domicile<br><small>${free ? 'Offerte dès ' + euro(SHIP.freeFrom) : euro(SHIP.price) + ' · offerte dès ' + euro(SHIP.freeFrom)}</small></button>`;
+  $('quizOpts').innerHTML = `<button data-m="shop">Je repars avec mes achats<br><small>Retrait en boutique · gratuit</small></button>
+    <button data-m="ship">Livraison à domicile<br><small>${free ? 'Offerte dès ' + euro(SHIP.freeFrom) : euro(SHIP.price) + ' · offerte dès ' + euro(SHIP.freeFrom)}</small></button>`;
   $('quizOpts').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { co.mode = b.dataset.m; checkoutPay(); }));
 }
 function checkoutPay() {
