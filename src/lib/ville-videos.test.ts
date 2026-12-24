@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { creerVideos, lecteur, minutes, refVideo } from "../../public/ville/js/videos.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET } from "../app/api/ville-vignette/[id]/route";
+import { creerVideos, lecteur, minutes, refVideo, vignette } from "../../public/ville/js/videos.js";
 
 const lire = (f: string) => JSON.parse(readFileSync(path.join(process.cwd(), f), "utf8"));
 type Video = { id: string; marque: string; source: string; titre: string; duree: number; format: string; produits: string[]; fichier?: string };
@@ -10,6 +11,20 @@ const sites = lire("public/ville/catalogue/sites.json"), jozz: { id: string }[] 
 const marques = ["senteurs", "physiomins", "jozz", "pureden"];
 
 describe("vidéos des fiches produit", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("le relais des vignettes ne sert que les vidéos du catalogue", async () => {
+    const appel = vi.fn(async () => new Response("img", { headers: { "content-type": "image/jpeg" } }));
+    vi.stubGlobal("fetch", appel);
+    const lireVignette = (id: string) => GET(new Request("http://localhost" + vignette({ id })), { params: Promise.resolve({ id }) });
+    expect((await lireVignette("kSoUBuS2PgY")).status).toBe(200);
+    expect(appel).toHaveBeenCalledWith("https://i.ytimg.com/vi/kSoUBuS2PgY/frame0.jpg", expect.anything());
+    expect((await lireVignette("dQw4w9WgXcQ")).status).toBe(404);
+    expect(appel).toHaveBeenCalledTimes(1);
+    appel.mockResolvedValueOnce(new Response(null, { status: 500 }));
+    expect((await lireVignette("kSoUBuS2PgY")).status).toBe(502);
+  });
+
   it("chaque vidéo est complète, unique et rattachée à des produits qui existent", () => {
     expect(new Set(donnees.videos.map((v) => v.id)).size).toBe(donnees.videos.length);
     for (const v of donnees.videos) {
@@ -36,7 +51,7 @@ describe("vidéos des fiches produit", () => {
   });
 
   it("montre d'abord la vidéo qui ne parle que du produit, et les extraits en dernier", async () => {
-    const V = creerVideos({ donnees }), marque = { id: "senteurs", products: [{ name: "Vanille Patchouli" }] };
+    const V = creerVideos({ donnees, galerie: { addEventListener() {} }, cadre: null, vignettes: null, pied: null }), marque = { id: "senteurs", products: [{ name: "Vanille Patchouli" }] };
     await V.pret;
     const L: Video[] = V.pour(marque, { ref: "699", name: "Prune Jasmin" });
     expect(L[0].produits).toEqual(["699"]);

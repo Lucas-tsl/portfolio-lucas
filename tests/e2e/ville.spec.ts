@@ -180,20 +180,22 @@ test.describe("La ville du Groupe Novi", () => {
       const g = (window as unknown as { __game: { shelves: { userData: { product: { ref?: string } } }[]; openInspectFor: (t: unknown) => void } }).__game;
       g.openInspectFor(g.shelves.find((o) => o.userData.product.ref === "699"));
     });
-    await page.locator("#b-videos").click();
-    await expect(page.locator(".vidTitre")).toHaveText("Découvrir Prune Jasmin");
+    const videos = page.locator("#insThumbs [data-video]"), cadre = page.locator("#vidCadre iframe, #vidCadre video");
+    await expect(videos).toHaveCount(4);
+    await expect(videos.first()).toHaveAttribute("title", "Découvrir Prune Jasmin");
     expect(appels).toEqual([]);
-    await page.locator(".vidAffiche").click();
-    await expect(page.locator(".vidCadre iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/kSoUBuS2PgY\?/);
+    await videos.first().click();
+    await expect(page.locator(".vidTitre")).toHaveText("Découvrir Prune Jasmin");
+    await expect(cadre).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/kSoUBuS2PgY\?/);
     await expect.poll(() => appels.length).toBeGreaterThan(0);
-    // changer d'onglet ou reposer le produit coupe la vidéo
-    await page.locator("#b-specs").click();
-    await expect(page.locator(".vidCadre")).toHaveCount(0);
-    await page.locator("#b-videos").click();
-    await page.locator(".vidListe button").nth(1).click();
-    await expect(page.locator(".vidCadre iframe")).toHaveCount(1);
+    // revenir à une photo ou reposer le produit coupe la vidéo
+    await page.locator("#insThumbs [data-src]").first().click();
+    await expect(cadre).toHaveCount(0);
+    await expect(page.locator("#insPhotoBox")).toBeVisible();
+    await videos.nth(1).click();
+    await expect(cadre).toHaveCount(1);
     await page.locator("#insClose").click();
-    await expect(page.locator(".vidCadre iframe")).toHaveCount(0);
+    await expect(cadre).toHaveCount(0);
   });
 
   test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {
