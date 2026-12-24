@@ -340,6 +340,25 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#mirror")).toHaveCount(0);
   });
 
+  test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {
+    // aucun vrai site n'est contacté : on ne vérifie que l'adresse demandée
+    await context.route(/jozzbeauty\.com|lessenteursgourmandes\.fr|physiomins\.com|pureden\.fr/, (r) => r.fulfill({ contentType: "text/html", body: "site de la marque" }));
+    await page.addInitScript(() => localStorage.setItem("novi-cart", JSON.stringify([{ b: "jozz", n: "Velvet Divine Lipstick · Flirty", q: 2 }, { b: "jozz", n: "Coffret Party Essentials", q: 1 }, { b: "senteurs", n: "Vanille Noire · 100 ml", q: 1 }, { b: "physiomins", n: "Velouté poulet", q: 3 }])));
+    await enterCity(page);
+    await page.evaluate(() => (window as unknown as { __game: { openCart: () => void } }).__game.openCart());
+    const jozz = page.getByRole("link", { name: /Acheter sur jozzbeauty\.com · 3 articles/ });
+    const adresse = new URL((await jozz.getAttribute("href"))!);
+    expect(adresse.origin + adresse.pathname).toBe("https://jozzbeauty.com/checkout-link/");
+    expect(adresse.searchParams.get("products")).toBe("11271:2,13440:1");
+    expect(new URL((await page.getByRole("link", { name: /Acheter sur lessenteursgourmandes\.fr/ }).getAttribute("href"))!).searchParams.get("products")).toBe("881:1");
+    const fiche = page.getByRole("link", { name: /Velouté poulet × 3/ });
+    expect(new URL((await fiche.getAttribute("href"))!).searchParams.get("quantity_wanted")).toBe("3");
+    const [onglet] = await Promise.all([context.waitForEvent("page"), fiche.click()]);
+    expect(onglet.url()).toContain("https://www.physiomins.com/");
+    await expect(fiche).toContainText("✓ ouverte");
+    expect(await page.evaluate(() => (window as unknown as { __game: { cart: unknown[] } }).__game.cart.length)).toBe(4);
+  });
+
   test("la gamme Jozz est en rayon et une teinte prise en main s'essaie dans le miroir", async ({ page }) => {
     await enterCity(page);
     const rayon = await page.evaluate(() => {
