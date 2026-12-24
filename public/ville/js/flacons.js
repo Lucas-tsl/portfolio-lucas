@@ -9,7 +9,7 @@ export const TAILLES = {
 };
 export const HAUTEUR_100 = TAILLES[100].H + TAILLES[100].ch + .0008;   // référence : les trois contenances gardent leur vraie proportion en main
 
-export function creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }) {
+export function creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom, marqueSurVerre = () => null }) {
   const tubes = new Map(), etiquettes = new Map();
   function plongeur(ml, T, y1, hq) {   // part du centre de la pompe et descend en courbe jusqu'au coin du fond
     const k = ml + '|' + hq; if (tubes.has(k)) return tubes.get(k);
@@ -47,6 +47,9 @@ export function creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, wood
     const [e0, e1, a] = T.et;
     if (ml === 15) { const o = etiquette15(p, hq), G = new THREE.CylinderGeometry(R + .0002, R + .0002, e1 - e0, hq ? 24 : 6, 1, true, -a, a * 2); mesh(uvPart(G, o), o.m, 0, (e0 + e1) / 2, 0, g); if (hq) mesh(new THREE.CylinderGeometry(R + .0002, R + .0002, .0050, 24, 1, true, -.68, 1.36), marqueMat(), 0, .0299, 0, g); }
     else if (p.label) { const K = 1.124e-4; band(g, K, R / K, e0 / K, e1 / K, labelMat(p.label), S, a); }
+    else if (marqueSurVerre(p)) {   // petite étiquette blanche, marque imprimée au-dessus sur le verre
+      const l = e1 - e0, y0 = e0 + l * .02, y1 = e0 + l * .67, G = new THREE.CylinderGeometry(R + .0002, R + .0002, l * .26, hq ? 24 : 6, 1, true, -.70, 1.40); tour(g, p, hq, R + .00015, y0, y1, a * .80); mesh(G, marqueSurVerre(p), 0, e0 + l * .86, 0, g);
+    }
     else tour(g, p, hq, R + .00015, e0, e1, a);
   };
 }

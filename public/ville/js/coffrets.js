@@ -2,7 +2,7 @@
 // La liste (couleurs, motifs, fenêtres, rubans, contenu) est dans catalogue/coffrets.json ; ici, comment chaque chose se dessine.
 import * as THREE from 'three';
 
-export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SERIF, SANS }) {
+export function creerCoffrets({ faces, uvPart, donnees, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SCRIPT, SERIF, SANS }) {
   const G = () => new THREE.Group(), PI = Math.PI, OR = () => mat('#dfbd78', { metalness:1, roughness:.2 }), NOIR = '#17171a', cache = new Map();
   const une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const alea = s => { let n = s * 9301 + 49297; return () => { n = (n * 9301 + 49297) % 233280; return n / 233280; }; };
@@ -24,7 +24,7 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
     else if (s.motif === 'petales') { const C = [o, '#f7a83a', '#f7d9b0', '#7fc0c8', '#f07848', '#ffffff']; for (let i = 0; i < 26; i++) { x.save(); x.translate(r() * W, r() * H); x.rotate(r() * 6.3); x.fillStyle = C[i % 6]; const t = U * (.09 + r() * .11); for (let k = 0; k < 4; k++) { x.rotate(1.1); x.beginPath(); x.ellipse(t * .55, 0, t * .5, t * .18, 0, 0, 7); x.fill(); } x.restore(); } }
     else if (s.motif === 'hortensia') { const C = ['#8fc4ea', '#2f74b8', '#b8def4', '#4a8ecb', '#dcecf8']; for (let i = 0; i < 120; i++) fleur(x, r() * W, r() * H, U * (.05 + r() * .035), C[i % 5], '#f4f8d8', 4); }
     else if (s.motif === 'feuilles') { x.strokeStyle = o; x.lineWidth = U * .004; x.globalAlpha = .75; for (let i = 0; i < 9; i++) tige(x, r() * W, r() * H + U * .1, U * (.28 + r() * .2), r() * 1.6 - .8); x.globalAlpha = 1; }
-    else if (s.motif === 'cuir') { for (let i = 0; i < 2600; i++) { x.fillStyle = i % 2 ? 'rgba(255,200,210,.05)' : 'rgba(0,0,0,.12)'; x.beginPath(); x.arc(r() * W, r() * H, U * .005, 0, 7); x.fill(); } }
+    else if (s.motif === 'cuir') { const n = clair(c) ? 'rgba(90,60,10,.05)' : 'rgba(0,0,0,.12)'; for (let i = 0; i < 2600; i++) { x.fillStyle = i % 2 ? 'rgba(255,200,210,.05)' : n; x.beginPath(); x.arc(r() * W, r() * H, U * .005, 0, 7); x.fill(); } }
     else if (s.motif === 'cases') { x.fillStyle = o; for (let i = 0; i < 300; i++) { x.globalAlpha = .3 + r() * .6; x.beginPath(); x.arc(r() * W, r() * H, U * .003, 0, 7); x.fill(); } x.globalAlpha = 1; x.strokeStyle = o; x.lineWidth = U * .004; x.textAlign = 'center'; x.textBaseline = 'middle';
       const L = 6, R = 4, m = U * .03, a = (W - m) / L, b = (H * .80 - m) / R; for (let i = 0; i < 24; i++) { const X = m / 2 + i % L * a, Y = H * .19 + Math.floor(i / L) * b; x.strokeRect(X + a * .06, Y + b * .07, a * .88, b * .86); x.font = `700 ${U * .062}px ${SERIF}`; x.fillText(String((i * 7) % 24 + 1), X + a / 2, Y + b / 2); } }
   }
@@ -93,6 +93,7 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
   const bx = new THREE.Box3(), tailles = new Map();
   const objet = ([t, ...a], brand, fin, p) => OBJETS[t] ? OBJETS[t](a, fin ? 36 : 10, fin, brand, p) : null;
   const infos = p => donnees[p.ref];
+  for (const ref in donnees) { const f = faces.infos(ref); if (f && donnees[ref].forme) { delete donnees[ref].fenetre; delete donnees[ref].rond; Object.assign(donnees[ref], { ref, face:f }, f.fenetre && { fenetre:f.fenetre }, f.rond && { rond:f.rond }); } }   // la photo fait foi : sa fenêtre remplace celle du dessin
   /** Les objets du paquet, un par un. */
   const objets = (p, brand, fin) => (infos(p).items || []).map(i => objet(i, brand, fin, p)).filter(Boolean);
 
@@ -104,7 +105,9 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
     if (!s.colonne) { const tot = T.reduce((a, t) => a + t.w + E, 0) / n; let l = [], c = 0; T.forEach(t => { if (l.length && R.length < n - 1 && c + t.w / 2 > tot) { R.push(l); l = []; c = 0; } l.push(t); c += t.w + E; }); R.push(l); }
     const LW = R.map(l => l.reduce((a, t) => a + t.w + E, -E)), LH = R.map(l => Math.max(...l.map(t => t.h))), mn = s.min || [0, 0, 0], f = s.fenetre, cw = Math.max(...LW), ch = LH.reduce((a, b) => a + b + E, -E);
     // avec une fenêtre, le calage se place derrière elle ; sans fenêtre, il est centré
-    const w = Math.max(mn[0], cw + M * 2, f ? (cw + .010) / (f[2] - f[0]) : 0, s.rond ? cw + M * 2 : 0), h = Math.max(mn[1], ch + M * 2, f ? (ch + .008) / (f[3] - f[1]) : 0, s.rond ? ch * 1.42 : 0), d = Math.max(mn[2], Math.max(...T.map(t => t.d)) * .75 + .020), cy = f ? h * (1 - (f[1] + f[3]) / 2) : s.rond ? h * (1 - s.rond[1]) : h / 2;
+    const O = s.face && s.rond; let w = Math.max(mn[0], cw + M * 2, f ? (cw + .010) / (f[2] - f[0]) : 0, O ? cw / (O[2] * 1.7) : 0), h = Math.max(mn[1], ch + M * 2, f ? (ch + .008) / (f[3] - f[1]) : 0, O ? ch / (O[3] * 1.7) : s.rond ? ch * 1.42 : 0);
+    if (s.face && s.forme !== 'pochette') { const q = s.face.ratio; if (h < w * q) h = w * q; else w = h / q; }   // mêmes proportions que sur la photo
+    const d = Math.max(mn[2], Math.max(...T.map(t => t.d)) * .75 + .020), cy = f ? h * (1 - (f[1] + f[3]) / 2) : s.rond ? h * (1 - s.rond[1]) : h / 2;
     let y = cy + ch / 2; const places = []; R.forEach((l, k) => { let x = -LW[k] / 2; y -= LH[k]; l.forEach(t => { places.push({ ...t, x:x + t.w / 2, y:y + (LH[k] - t.h) / 2 }); x += t.w + E; }); y -= E; });
     const o = { w, h, d, places }; tailles.set(p.ref, o); return o;
   }
@@ -120,10 +123,20 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
 
   /* ---------- la face imprimée ---------- */
   function ecrire(x, t, X, Y, max, taille, c, police, poids = 700) { x.fillStyle = c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${poids} ${taille}px ${police}`; const l = x.measureText(t).width; if (l > max) { x.font = `${poids} ${taille * max / l}px ${police}`; } x.fillText(t, X, Y); }
+  /** Vraie face, prise sur la photo. trou : la fenêtre est découpée et laisse voir le contenu en volume. */
+  function vraieFace(x, W, H, { ref, fond, fenetre:f, rond:r, face }, trou) {
+    const h = Math.min(H, Math.round(W * face.ratio)); if (H > h * 1.3) {   // seul le haut est visible sur la photo : le décor des côtés se poursuit en miroir
+      x.fillStyle = fond; x.fillRect(0, 0, W, H); [0, .74].forEach(a => { x.save(); x.translate(a * W, 2 * h - 1); x.scale(1, -1); faces.peindre(x, W * .26, h, ref, [a, 0, a + .26, 1]); x.restore(); }); faces.peindre(x, W, h, ref); return true; }
+    faces.peindre(x, W, H, ref); if (!trou || !f && !r) return true; x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath();
+    if (r) x.ellipse(r[0] * W, r[1] * H, r[2] * W, r[3] * H, 0, 0, 7);
+    else if (face.pans) { const [a, b, c, d] = [f[0] * W, f[1] * H, f[2] * W, f[3] * H], q = face.pans * (c - a); [[a + q, b], [c - q, b], [c, b + q], [c, d - q], [c - q, d], [a + q, d], [a, d - q], [a, b + q]].forEach(v => x.lineTo(...v)); }
+    else x.roundRect(f[0] * W, f[1] * H, (f[2] - f[0]) * W, (f[3] - f[1]) * H, Math.min(W, H) * .02);
+    x.fill(); x.restore(); return true;
+  }
   /** Dessine la face d'un coffret. trou : la fenêtre est découpée (on voit le vrai contenu derrière) ; sinon elle est peinte. Renvoie false si ce produit n'est pas un coffret connu. */
   function dessiner(x, W, H, p, trou) {
-    const s = infos(p); if (!s || !s.forme) return false;
-    const U = Math.min(W, H), E = s.motif === 'metal' || s.motif === 'paillettes' || clair(s.fond) ? s.or : '#f6dfa6', marque = s.marque; motif(x, W, H, s.forme === 'levres' ? { ...s, motif:'uni' } : s, +p.ref % 97 + 3);
+    const s = infos(p); if (!s || !s.forme) return false; if (s.face) return vraieFace(x, W, H, s, trou);
+    const U = Math.min(W, H), E = s.motif === 'metal' || s.motif === 'paillettes' || clair(s.fond) ? s.or : '#f6dfa6', marque = s.marque; motif(x, W, H, s, +p.ref % 97 + 3); if (s.noeudPeint) noeudPeint(x, W, H, s.or);
     if (s.bande) { x.fillStyle = s.bande; x.fillRect(0, 0, W, H * .3); }
     const f = s.fenetre, r = s.rond;
     if (f || r) {
@@ -136,37 +149,82 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
     if (marque === 'pureden') { x.fillStyle = 'rgba(255,255,255,.94)'; x.fillRect(W * .13, H * .27, W * .74, H * .46); ecrire(x, 'PÛR EDEN', W / 2, H * .42, W * .5, U * .13, '#2f6f9f', SANS, 400); ecrire(x, s.titre, W / 2, H * .58, W * .64, U * .062, '#3a4a55', SANS, 600); return true; }
     if (marque === 'physio') { const c = clair(s.fond) && s.fond !== '#8fc0e2' ? '#3a3f3a' : '#fff'; ecrire(x, 'PHYSIOMINS', W / 2, H * (s.logo || .42), W * .7, U * .12, c, SERIF); ecrire(x, s.titre, W / 2, H * (s.sous || .58), W * .7, U * .07, c, SANS, 600); return true; }
     if (s.motif === 'cases') { ecrire(x, 'jozz', W * .24, H * .09, W * .3, U * .13, s.or, SERIF, 800); ecrire(x, s.titre, W * .66, H * .095, W * .56, U * .07, s.or, SANS, 600); return true; }
-    if (!f && !r && ['etoiles', 'estiva', 'rayures', 'paillettes'].includes(s.motif)) { x.fillStyle = s.motif === 'paillettes' ? '#f4e2b4' : s.fond; x.beginPath(); x.roundRect(W * .1, H * .24, W * .8, H * .50, U * .04); x.fill(); x.strokeStyle = s.or; x.lineWidth = U * .008; x.stroke(); }
+    if (!f && !r && !s.nu && ['etoiles', 'estiva', 'rayures', 'paillettes'].includes(s.motif)) { x.fillStyle = s.motif === 'paillettes' ? '#f4e2b4' : s.fond; x.beginPath(); x.roundRect(W * .1, H * .24, W * .8, H * .50, U * .04); x.fill(); x.strokeStyle = s.or; x.lineWidth = U * .008; x.stroke(); }
     if (f && ['etoiles', 'estiva', 'poudre'].includes(s.motif) && !s.bande) { x.fillStyle = s.fond; x.globalAlpha = .88; const b = (s.sous < .5 ? s.sous + .07 : s.logo + .11); x.fillRect(W * .2, H * .015, W * .6, H * (b - .015)); if (s.sous > .5) x.fillRect(W * .16, H * (s.sous - .06), W * .68, H * .12); x.globalAlpha = 1; }
-    if (s.titre) { ecrire(x, 'jozz', W / 2, H * (s.logo || .40), W * .6, U * (f || r ? .15 : .26), E, SERIF, 800); if (!f && !r) ecrire(x, 'BEAUTY', W / 2, H * .525, W * .4, U * .05, E, SANS, 600); ecrire(x, s.titre, W / 2, H * (s.sous || .64), W * .72, U * (f || r ? .072 : .085), E, SANS, 600); }
+    if (s.titre) { const k = f || r ? .15 : s.corps || .26, y = s.logo || .40, e = s.encre || E; ecrire(x, 'jozz', W / 2, H * y, W * .6, U * k, e, SERIF, 800); if (!f && !r) ecrire(x, 'BEAUTY', W / 2, H * y + U * k * .5, W * .4, U * k * .2, e, SANS, 600); ecrire(x, s.titre, W * (s.noeudPeint ? .64 : .5), H * (s.sous || .64), W * (s.noeudPeint ? .40 : .72), U * (f || r ? .072 : .085) * (s.script ? 1.7 : 1), s.encre || E, s.script ? SCRIPT : SANS, 600); }
     return true;
   }
 
+  function noeudPeint(x, W, H, c) {   // ruban et nœud dorés imprimés sur la boîte
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#f6e2b0'); g.addColorStop(.5, c); g.addColorStop(1, '#f3dca4'); x.fillStyle = g; x.strokeStyle = 'rgba(90,40,20,.45)'; x.lineWidth = H * .004; const X = W * .30, Y = H * .52, u = H / 100, forme = (...P) => { x.beginPath(); x.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 4) x.quadraticCurveTo(P[i], P[i + 1], P[i + 2], P[i + 3]); x.closePath(); x.fill(); x.stroke(); };
+    forme(X - 3 * u, 0, X - 5 * u, Y / 2, X - 3 * u, Y, X, Y, X + 4 * u, Y, X + 3 * u, Y / 2, X + 5 * u, 0); forme(0, H * .88, W * .5, H * .80, W, H * .90, W, H * .95, W, H * .97, W * .5, H * .88, 0, H * .96);
+    [-1, 1].forEach(d => { forme(X, Y, X + d * 22 * u, Y - 26 * u, X + d * 26 * u, Y - 8 * u, X + d * 22 * u, Y + 4 * u, X, Y); forme(X, Y, X + d * 8 * u, Y + 14 * u, X + d * 17 * u, Y + 34 * u, X + d * 10 * u, Y + 34 * u, X + d * 7 * u, Y + 36 * u, X + d * 2 * u, Y + 16 * u, X, Y); }); x.beginPath(); x.ellipse(X, Y, 4.5 * u, 4 * u, 0, 0, 7); x.fill(); x.stroke();
+  }
+
   /* ---------- rubans et volumes ---------- */
+  const bande = (cle, pts, l) => une('bande' + cle, () => {   // ruban plat qui suit une courbe
+    const c = new THREE.CatmullRomCurve3(pts.map(v => new THREE.Vector3(...v))), N = 18, P = [], U = [], I = []; for (let i = 0; i <= N; i++) { const q = c.getPoint(i / N); [-1, 1].forEach(s => { P.push(q.x, q.y + s * l * .34, q.z + s * l * .36); U.push(i / N, s); }); if (i < N) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+    const k = new THREE.BufferGeometry(); k.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); k.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); k.setIndex(I); k.computeVertexNormals(); return k;
+  });
+  /** Gros nœud en ruban de satin, vu de face. e : largeur d'une boucle ; tombe : longueur des pans. */
+  function grandNoeud(c, e, l, tombe) {
+    const g = G(), m = mat(c, { roughness:.34, envMapIntensity:.9, side:THREE.DoubleSide }), k = [e, l, tombe].join();
+    [-1, 1].forEach(s => { mesh(bande('b' + s + k, [[0, 0, 0], [s * e * .5, e * .34, 0], [s * e, e * .30, 0], [s * e * 1.02, e * .04, 0], [s * e * .5, -e * .02, 0], [0, 0, 0]], l), m, 0, 0, 0, g); const t = mesh(bande('t' + s + k, [[0, 0, 0], [s * e * .35, -tombe * .3, .003], [s * e * .42, -tombe * .7, 0], [s * e * .62, -tombe, .002]], l), m, 0, 0, l * .3, g); t.rotation.y = s * .9; }); const o = mesh(geo('sph', l * .42, 12, 8), m, 0, 0, 0, g); o.scale.set(.9, .8, 1.25); return g;
+  }
+  /** Face découpée à une forme quelconque, avec le dessin du coffret étalé dessus. */
+  function faceForme(p, forme, w, h, y0, fin) {
+    const k = new THREE.ShapeGeometry(forme, fin ? 20 : 6), P = k.attributes.position, U = k.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / w + .5, (P.getY(i) - y0) / h); k.type = 'BufferGeometry';
+    return new THREE.Mesh(k, une('ff' + p.ref + fin, () => new THREE.MeshStandardMaterial({ map:textureFrom(fin ? 1024 : 256, Math.round((fin ? 1024 : 256) * h / w), (x, W, H) => dessiner(x, W, H, p)), roughness:.5, envMapIntensity:.55 })));
+  }
   function ruban(type, c, w, d) {   // posé sur le dessus, à y = 0
     const g = G(), m = mat(c, { roughness:.32, envMapIntensity:.9, side:THREE.DoubleSide }), k = Math.max(.6, Math.min(1.25, w / .11));
     if (type === 'plat') { const o = mesh(geo('box', +w.toFixed(4), .0012, .013), m, 0, .0008, 0, g); o.receiveShadow = true; }
     const boucle = (x, y, s, r, t) => { const o = mesh(geo('tor', r, .0042, 5, 26), m, x, y, 0, g); o.scale.set(1, .62, t); o.rotation.z = s; return o; };
-    if (type === 'boucle') { const o = boucle(0, .018 * k, PI / 2, .021 * k, .85); o.scale.y = .55; mesh(geo('box', .010 * k, .004, .008), m, 0, .002, 0, g); }
+    if (type === 'boucle') mesh(bande('bcl', [[0, 0, 0], [-.004, .016, 0], [-.012, .038, .002], [-.006, .052, .002], [.007, .050, 0], [.011, .036, -.002], [.004, .016, -.001], [0, 0, 0]], .0075), m, 0, 0, 0, g).scale.setScalar(k * 1.1);
     if (type === 'noeud' || type === 'plat') { [-1, 1].forEach(s => { boucle(s * .0175 * k, .011 * k, s * .42, .0155 * k, 1.5); const q = mesh(geo('box', .0085 * k, .030 * k, .001), m, s * .013 * k, .001, .011 * k, g); q.rotation.set(-1.25, 0, s * .55); }); mesh(geo('sph', .0052 * k, 10, 8), m, 0, .009 * k, .001, g); }
     return g;
   }
   const centrer = t => { t.wrapS = THREE.RepeatWrapping; t.offset.x = -.3; return t; };   // coussin() décale l'image de face de 0,3
   /** Volume d'une boîte particulière. face(w,h) renvoie une feuille imprimée. Renvoie { w, h } ; les boîtes droites passent par l'emballage ouvrable. */
-  function volume(g, p, brand, fin, face) {
+  function pan(o, bas, haut, h, recul, sens = 0, penche = recul) {   // face inclinée, triangle ou trapèze, posée sur l'arête du bas
+    const n = haut < .001 ? 1 : 8, k = haut < .001 ? new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-bas / 2, 0, 0, bas / 2, 0, 0, 0, h, 0], 3)).setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, .5, 1], 2)) : new THREE.PlaneGeometry(1, h, n, n).translate(0, h / 2, 0);
+    if (n > 1) { const P = k.attributes.position; for (let i = 0; i < P.count; i++) P.setX(i, P.getX(i) * (bas + (haut - bas) * P.getY(i) / h)); } k.computeVertexNormals(); if (!k.index) k.setIndex([0, 1, 2]);
+    const q = new THREE.Mesh(uvPart(k, o), o.m), g = G(); q.position.z = recul + .0008; q.rotation.x = -Math.asin(Math.min(1, penche / h)); g.rotation.y = sens; g.add(q); return g;
+  }
+  const entiere = m => ({ m, u0:0, u1:1, v0:0, v1:1 });
+  function volume(g, p, brand, fin, face, partie) {
     const s = infos(p), S = fin ? 40 : 12, m = coteMat(s, fin), mn = s.min || [.124, .108, .05]; let [w, h, d] = mn;
-    if (s.forme === 'pyramide' || s.forme === 'trapeze') { const t = s.forme === 'trapeze' ? .55 : .06; if (s.forme === 'trapeze') { w = .15; h = .10; d = .06; } else { w = .10; h = .105; d = .10; }
+    if (s.forme === 'tente') {   // long prisme posé, pincé en haut par un ruban
+      const K = une('tente' + mn, () => { const k = new THREE.BoxGeometry(w, h, d).toNonIndexed(), P = k.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) > 0) { P.setX(i, P.getX(i) * (s.face ? .92 : .80)); P.setZ(i, P.getZ(i) * .03); } k.computeVertexNormals(); k.type = 'BufferGeometry'; return k; }); mesh(K, m, 0, h / 2, 0, g);
+      const pente = Math.atan(d * .485 / h), L = Math.hypot(h, d * .485); if (s.face) [0, PI].forEach(a => g.add(pan(partie(w, L), w, w * .92, L, d / 2, a, d * .485))); else { const e = face(w * .80, L * .92); e.rotation.x = -pente; e.position.set(0, h * .47, d / 2 - d * .485 * .47 + .0008); g.add(e); } const b = grandNoeud(s.coulRuban, w * .20, .011, h * .42); b.position.set(w * .02, h * .97, .006); g.add(b); }
+    else if (s.forme === 'noue') {   // cube au col noué, coiffé d'un carré évasé
+      mesh(geo('box', w, w, w), m, 0, w / 2, 0, g); const tr = (a, b, H, y) => { mesh(une('nq' + [a, b, H], () => { const k = new THREE.CylinderGeometry(a * .7071, b * .7071, H, 4).rotateY(PI / 4); k.type = 'BufferGeometry'; return k; }), m, 0, y + H / 2, 0, g); }; const c = +(w * .30).toFixed(4); tr(w * .52, w, c, w); tr(w * .98, w * .52, +(c * .55).toFixed(4), w + c); tr(w, w * .98, .002, w + c * 1.55);
+      const e = face(w - .001, w - .001); e.position.set(0, w / 2, w / 2 + .0005); g.add(e); const b = grandNoeud(s.coulRuban, w * .50, .012, w * .62); b.position.set(0, w + c, w * .30); g.add(b); h = w + c * 1.55; d = w; }
+    else if (s.forme === 'rabat') {   // pochette rigide à rabat arrondi
+      mesh(coussin(w, h, d, .30, S + 4), m, 0, 0, 0, g); const q = une('rab' + mn, () => { const f = new THREE.Shape(); f.moveTo(-w * .492, h * .985); f.lineTo(w * .492, h * .985); f.lineTo(w * .492, h * .74); f.bezierCurveTo(w * .40, h * .50, w * .20, h * .40, 0, h * .40); f.bezierCurveTo(-w * .20, h * .40, -w * .40, h * .50, -w * .492, h * .74); return f; });
+      mesh(une('rabg' + mn + fin, () => { const k = new THREE.ExtrudeGeometry(q, { depth:.0022, bevelEnabled:fin, bevelSize:.0006, bevelThickness:.0006, bevelSegments:2, curveSegments:fin ? 24 : 8 }), U = k.attributes.uv, P = k.attributes.position; for (let i = 0; i < U.count; i++) U.setXY(i, P.getX(i) / w + .5, P.getY(i) / h); return k; }), m, 0, 0, d / 2 + .0004, g); const o = mesh(geo('plane', w * .22, w * .22 * .51), logoInk(s.encre), 0, h * .62, d / 2 + .0036, g); o.renderOrder = 3; }
+    else if (s.face?.contour) {   // silhouette relevée sur la photo : lèvres, berlingot
+      h = w * s.face.ratio; const q = new THREE.Shape(s.face.contour.map(([X, Y]) => new THREE.Vector2((X - .5) * w, (1 - Y) * h))); mesh(une('sil' + p.ref, () => new THREE.ExtrudeGeometry(q, { depth:d - .001, bevelEnabled:false })), mat(s.fond, { roughness:.5 }), 0, 0, -d / 2, g); [0, PI].forEach(a => { const e = faceForme(p, q, w, h, 0, fin); e.rotation.y = a; e.position.z = a ? -d / 2 - .0004 : d / 2; g.add(e); }); }
+    else if (s.forme === 'pyramide' && s.face) {
+      w = d = .10; h = .132; const L = Math.hypot(h, w / 2), c = entiere(faces.matiere(p.ref + '-cote', fin)); [0, 1, 2, 3].forEach(i => g.add(pan(i % 2 ? c : partie(1, 1), w, 0, L, w / 2, i * PI / 2))); mesh(geo('box', w, .001, w), mat(s.fond), 0, .0005, 0, g); const b = grandNoeud(s.coulRuban, .036, .011, .046); b.position.set(0, h * .90, .012); g.add(b); }
+    else if (s.forme === 'hexagone' && s.face) {   // tonneau à six pans, col resserré par un ruban, collerette évasée
+      const r = w / 2, H = w * s.face.ratio, o = partie(w, H), k = new THREE.CylinderGeometry(r, r, H, 6, 1, true).rotateY(PI / 6), P = k.attributes.position, U = k.attributes.uv; for (let i = 0; i < P.count; i++) U.setX(i, P.getX(i) / w + .5);
+      mesh(uvPart(k, o), o.m, 0, H / 2, 0, g); const c = mat('#6c1c34', { roughness:.5 }), bout = (a, b, l, y) => { mesh(geo('cyl', +a.toFixed(4), +b.toFixed(4), +l.toFixed(4), 6), c, 0, y + l / 2, 0, g).rotation.y = PI / 6; }; bout(r, r, .001, 0); bout(r * .55, r, r * .22, H); bout(r * .92, r * .55, r * .62, H + r * .22); const b = grandNoeud(s.coulRuban, r * .95, .014, r * .5); b.position.set(0, H + r * .24, r * .60); g.add(b); h = H + r * .84; d = w; }
+    else if (s.forme === 'oreiller') {   // boîte berlingot : bord haut creusé, bas resserré
+      const q = new THREE.Shape(); q.moveTo(-w * .5, h); q.quadraticCurveTo(0, h * .74, w * .5, h); q.quadraticCurveTo(w * .39, h * .5, w * .40, 0); q.quadraticCurveTo(0, h * .05, -w * .40, 0); q.quadraticCurveTo(-w * .39, h * .5, -w * .5, h); mesh(une('ore' + mn + fin, () => new THREE.ExtrudeGeometry(q, { depth:d - .001, bevelEnabled:false, curveSegments:fin ? 20 : 6 })), mat(s.fond, { roughness:.5 }), 0, 0, -d / 2, g); const e = faceForme(p, q, w, h, 0, fin); e.position.z = d / 2; g.add(e); }
+    else if (s.forme === 'pyramide' || s.forme === 'trapeze') { const t = s.forme === 'trapeze' ? .55 : .06; if (s.forme === 'trapeze') { w = .15; h = .10; d = .06; } else { w = .10; h = .105; d = .10; }
       const K = une(`tr${w}${h}${t}`, () => { const k = new THREE.BoxGeometry(w, h, d).toNonIndexed(), P = k.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) > 0) { P.setX(i, P.getX(i) * t); P.setZ(i, P.getZ(i) * t); } k.computeVertexNormals(); k.type = 'BufferGeometry'; return k; }); mesh(K, m, 0, h / 2, 0, g);
       const a = Math.atan((d - d * t) / 2 / h), L = s.forme === 'trapeze' ? .062 : .050, e = face(L, L * .8); e.rotation.x = -a; const y = s.forme === 'trapeze' ? h * .46 : h * .30; e.position.set(0, y, d / 2 - (d - d * t) / 2 * y / h + .0010); g.add(e); const r = ruban(s.ruban, s.coulRuban, .1); r.position.y = h - .002; g.add(r); }
     else if (s.forme === 'hexagone') { const r = w / 2; mesh(geo('cyl', r, r, +(h * .72).toFixed(4), 6), m, 0, h * .5, 0, g).rotation.y = PI / 6; [[.14, 0], [-.14, 1]].forEach(([q, b]) => { const o = mesh(geo('cyl', b ? r * .42 : r * .98, b ? r * .98 : r * .42, +(h * .12).toFixed(4), 6), m, 0, b ? h * .92 : h * .08, 0, g); o.rotation.y = PI / 6; }); const e = face(r * .98, h * .60); e.position.set(0, h * .5, r * .866 + .0006); g.add(e); const b = ruban('noeud', s.coulRuban, .1); b.position.y = h * .975; g.add(b); }
-    else if (s.forme === 'levres') { const K = une('lev', () => { const q = new THREE.Shape(); q.moveTo(-1, .06); q.bezierCurveTo(-.7, .55, -.42, .98, -.24, .95); q.quadraticCurveTo(-.08, .92, 0, .74); q.quadraticCurveTo(.08, .92, .24, .95); q.bezierCurveTo(.42, .98, .7, .55, 1, .06); q.bezierCurveTo(.62, -.62, .30, -.92, 0, -.92); q.bezierCurveTo(-.30, -.92, -.62, -.62, -1, .06); const k = new THREE.ExtrudeGeometry(q, { depth:.5, bevelEnabled:true, bevelSize:.03, bevelThickness:.05, bevelSegments:3, curveSegments:14 }); k.scale(.097, .063, .072); k.translate(0, .060, -.018); return k; });
-      mesh(K, mat(s.fond, { roughness:.58, envMapIntensity:.45 }), 0, 0, 0, g); const e = face(.092, .050); e.position.set(0, .062, .0590); g.add(e); h = .125; }
+    else if (s.forme === 'levres') { const q = new THREE.Shape(); q.moveTo(-1, .06); q.bezierCurveTo(-.7, .55, -.42, .98, -.24, .95); q.quadraticCurveTo(-.08, .92, 0, .74); q.quadraticCurveTo(.08, .92, .24, .95); q.bezierCurveTo(.42, .98, .7, .55, 1, .06); q.bezierCurveTo(.62, -.62, .30, -.92, 0, -.92); q.bezierCurveTo(-.30, -.92, -.62, -.62, -1, .06); const K = une('lev', () => { const k = new THREE.ExtrudeGeometry(q, { depth:.5, bevelEnabled:true, bevelSize:.03, bevelThickness:.05, bevelSegments:3, curveSegments:14 }); k.scale(.097, .063, .072); k.translate(0, .060, -.018); return k; });
+      mesh(K, mat(s.fond, { roughness:.58, envMapIntensity:.45 }), 0, 0, 0, g); const e = faceForme(p, q, 2, 1.87, -.92, fin); e.scale.set(.0985, .0645, 1); e.position.set(0, .060, .0232); g.add(e); h = .125; }
+    else if (s.forme === 'pochette' && s.face) { const m = mat(s.fond, { roughness:.42, envMapIntensity:.7 }); mesh(coussin(w, h, d, .10, S + 4), m, 0, 0, 0, g); mesh(geo('box', w * 1.01, .004, .004), mat('#e4e4e2', { roughness:.4 }), 0, h * .955, 0, g); [0, PI].forEach(a => { const e = face(w * .97, h * .93); e.rotation.y = a; e.position.set(0, h * .48, (d / 2 + .0006) * (a ? -1 : 1)); g.add(e); }); }   // pochette plate à glissière
     else if (s.forme === 'coussin' || s.forme === 'pochette') { mesh(coussin(w, h, d, s.forme === 'coussin' ? .55 : .42, S + 4), une('fcs' + p.ref + fin, () => new THREE.MeshStandardMaterial({ roughness:.6, map:centrer(textureFrom(fin ? 1024 : 256, (fin ? 1024 : 256) * h / w | 0, (x, W, H) => dessiner(x, W, H, p))) })), 0, 0, 0, g);
       if (s.forme === 'pochette') { if (s.motif === 'cuir') { mesh(geo('box', .010, h * .46, .0012), OR(), 0, h * .72, d / 2 + .0006, g); mesh(geo('sph', .0065, 14, 10), OR(), 0, h * .5, d / 2, g).scale.z = .5; } else { mesh(geo('box', w * .93, .004, .0035), mat('#fdfcf9', { roughness:.6 }), 0, h - .006, 0, g); mesh(geo('box', .006, .016, .002), mat('#c9ccd0', { metalness:.9, roughness:.3 }), w * .40, h - .016, d * .18, g); } }
       if (s.ruban) { const b = ruban(s.ruban, s.coulRuban, .12); b.rotation.x = PI / 2; b.position.set(0, h * .16, d / 2 - .004); b.scale.setScalar(.9); g.add(b); } }
     return { w, h, d };
   }
-  const coteMat = (s, fin) => s.motif && (fin || METAL[s.motif]) ? motifMat(s.motif === 'cases' ? 'poudre' : s.motif, s.fond, s.motif === 'rayures' ? s.ray : s.or) : mat(s.fond, { roughness:.55 });
+  const coteMat = (s, fin) => s.face ? faces.matiere(s.ref + '-cote', fin) || s.face.cote && faces.matiere(s.ref, fin, { zone:s.face.cote }) || mat(s.face.bord, { roughness:.5, metalness:METAL[s.motif]?.metalness ? .35 : 0 }) : s.motif && (fin || METAL[s.motif]) ? motifMat(s.motif === 'cases' ? 'poudre' : s.motif, s.fond, s.motif === 'rayures' ? s.ray : s.or) : mat(s.fond, { roughness:.55 });
 
   /* ---------- cures : les vrais produits, sur un socle à leur nom ---------- */
   function cure(g, p, brand, fin, face) {
@@ -176,5 +234,5 @@ export function creerCoffrets({ donnees, mesh, geo, mat, prof, coussin, textureF
   }
   function dessinCure(x, W, H, p) { x.fillStyle = p.color; x.fillRect(0, 0, W, H); ecrire(x, p.name.toUpperCase(), W / 2, H * .5, W * .9, H * .50, clair(p.color) ? '#2f3a34' : '#ffffff', SANS, 700); }
 
-  return { infos, objets, plan, calage, dessiner, volume, ruban, coteMat, cure, dessinCure, motifMat, fard, OBJETS };
+  return { infos, objets, plan, calage, dessiner, volume, ruban, grandNoeud, coteMat, cure, dessinCure, motifMat, fard, OBJETS };
 }

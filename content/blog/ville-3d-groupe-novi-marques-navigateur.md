@@ -6,7 +6,7 @@ description: "Une ville 3D jouable dans le navigateur pour les quatre marques du
 category: "Projet / 3D"
 tags: ["threejs", "webgl", "jeu-video", "e-commerce", "webrtc", "essayage-virtuel", "groupe-novi"]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-24"
 status: "Publié"
 ---
 
@@ -33,13 +33,15 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 - **Un parcours d'achat complet**, de la mise au panier jusqu'au ticket de caisse.
 - **Les saisons** : la ville est en tenue de Noël jusqu'au 6 janvier, puis passe à un décor d'hiver aux couleurs des marques.
 
-![L'intérieur de la boutique Jozz Beauty : la caisse, les étagères de maquillage, une table ronde, une enseigne néon et un rouge à lèvres géant](/images/blog/ville-groupe-novi/boutique-jozz.webp)
+![L'intérieur de la boutique Jozz Beauty éclairée par la lumière calculée dans Blender : la caisse, les étagères de maquillage, une table ronde et un rouge à lèvres géant](/images/blog/ville-groupe-novi/boutique-jozz.webp)
 
 ### Prendre, ouvrir, comparer
 
 Un produit ne se regarde pas seulement : il s'utilise. On ouvre le bouchon d'un parfum et on le vaporise, et le jet part dans le sens où l'on tient le flacon. Un coffret se déballe : sa boîte s'ouvre et son calage passe devant, avec les vrais produits, relevés sur les photos des sites. Une cure montre les compléments qui la composent, et une crème sort de son tube en noisette. Les parfums existent en 15, 30 et 100 ml, modélisés d'après les photos du site : choisir une contenance change le flacon que l'on a en main.
 
-Pour lire une étiquette, on se penche vers le rayon d'un clic droit ou à la molette. Une fois le produit en main, un zoom s'approche du détail visé.
+Pour lire une étiquette, on se penche vers le rayon d'un clic droit ou à la molette. Une fois le produit en main, un zoom s'approche du détail visé. L'emballage est celui de la vraie boutique : même face, mêmes couleurs, mêmes proportions.
+
+![Le Calendrier de l'après de Jozz Beauty pris en main : la boîte rouge à motifs dorés et son ruban en 3D, à côté de la photo officielle qui a servi de modèle](/images/blog/ville-groupe-novi/produit-fidele.webp)
 
 La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'une même famille du moins cher au plus cher, avec ce qui les distingue vraiment. Quand un coffret revient moins cher que ses produits achetés séparément, elle donne les deux prix.
 
@@ -65,7 +67,7 @@ Le paiement est simulé, et la ville le dit à chaque étape : aucune carte n'es
 
 ### Tout est construit par le code
 
-La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 5 900 lignes et quelques modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun fichier son :
+La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 6 000 lignes et quelques modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun fichier son :
 
 - les bâtiments, les meubles, les produits, les animaux, la neige et la fumée des cheminées sont assemblés à partir de formes simples ;
 - les personnages et la main du joueur sont sculptés par un script Python, qui les exporte avec leur squelette ; la démarche, les regards et les gestes sont calculés dans le jeu ;
@@ -73,7 +75,26 @@ La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'envi
 - le ciel qui passe du jour à la nuit, la lueur des guirlandes le soir et la fumée des cheminées sont écrits en GLSL, le langage des cartes graphiques ;
 - la musique et les bruitages sont synthétisés par la Web Audio API : chaque note est un oscillateur. Les chants de Noël, comme les comptines de l'hiver, sont joués note par note.
 
-Les seules images externes sont les photos des produits, leurs logos et une partie des étiquettes, posées comme textures sur les flacons et les boîtes. C'est ce qui permet de reconnaître les vrais produits.
+Les seules images externes viennent des marques : les photos des produits, leurs logos et leurs emballages.
+
+### Des emballages pris sur les photos
+
+Au début, je redessinais les emballages par le code : une couleur, un nom, un logo. De loin, l'illusion tenait. Une fois le coffret en main, à côté de sa vraie photo, on voyait que ce n'était pas le même.
+
+Depuis la version 2.13, le vrai emballage est découpé dans la photo officielle. Je relève les quatre coins de la face avant, puis un script Python la redresse, comme un document que l'on scanne avec son téléphone. Il ôte les ombres et les reflets du studio, et remet à plat les étiquettes enroulées autour d'un flacon. Le modèle 3D prend ensuite les proportions de cette face. 112 faces sont passées par là : coffrets, étiquettes, tubes, couvercles de palettes et tissus de trousses.
+
+Deux détails ont compté :
+
+- **La couleur.** Le rendu « cinéma » du jeu assombrit et désature un peu les teintes. C'est agréable sur la place, mais gênant pour un rouge à lèvres. La fiche produit utilise donc un rendu neutre, qui garde la couleur de la photo.
+- **Le poids.** En rayon, tous les produits se partagent une seule image de vignettes. La face nette ne se charge que lorsqu'on prend le produit.
+
+Quelques emballages restent simplifiés, comme les barres et les sachets : les sites ne les montrent pas de face.
+
+### Une lumière calculée d'avance
+
+Une lumière réaliste, qui rebondit sur les murs et passe sous les meubles, est trop lourde à calculer en direct sur un téléphone. Celle des quatre boutiques est donc calculée une fois pour toutes dans [Blender](https://www.blender.org/), puis enregistrée dans quelques images. Le jeu n'a plus qu'à la lire, à l'endroit où se trouve chaque objet.
+
+Le reste du travail se voit moins. Si l'appareil peine, le jeu réduit d'abord la finesse de l'image, jamais le contenu des rayons, qui restent pleins dans la boutique où l'on se trouve.
 
 ### Un catalogue qui se met à jour
 
@@ -109,7 +130,7 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 
 ## Ce que j'en retiens
 
-- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.12, sa vingt-troisième version, et chacune était jouable.
+- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.13, sa vingt-quatrième version, et chacune était jouable.
 - **La sécurité ne s'ajoute pas à la fin.** Dès qu'un chat ouvert aux inconnus existe, la modération devient le sujet principal, avant les graphismes.
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.
 - **Le navigateur est une vraie plateforme de jeu.** Pas d'installation ni de boutique d'applications : un lien suffit pour qu'un client entre dans la ville.

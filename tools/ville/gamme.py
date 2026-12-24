@@ -2,24 +2,24 @@ import json,re
 # id|nom|centimes|forme|couleur|couleur2|type   (relevé sur les sites le 23/12/2026)
 D={}
 D['senteurs']='''
-662|Vanille Orientale|2000|parfum|#c98b4a|#9a5a2c|Eau de parfum
-657|Vanille Chocolat|2000|parfum|#b07440|#4a2a1c|Eau de parfum
-651|Vanille de la Réunion|2000|parfum|#e0b04c|#d08a1e|Eau de parfum
-674|Tendre Madeleine|2000|parfum|#dba860|#d07f3a|Eau de parfum
+662|Vanille Orientale|2000|parfum|#e0a838|#b57a2a|Eau de parfum
+657|Vanille Chocolat|2000|parfum|#d9c98a|#5c4030|Eau de parfum
+651|Vanille de la Réunion|2000|parfum|#e6a93c|#6b4028|Eau de parfum
+674|Tendre Madeleine|2000|parfum|#e6c48a|#e07a35|Eau de parfum
 57182|Poire Magnolia|2500|parfum|#dcd89a|#a9c23f|Eau de parfum
-47828|Fraîcheur Pamplemousse|2000|parfum|#eec0b4|#e06a5a|Eau de parfum
+47828|Fraîcheur Pamplemousse|2000|parfum|#eec0b4|#ee6a70|Eau de parfum
 738|Bois de Néroli|2000|parfum|#cfe3dc|#6fbfae|Eau de parfum
-735|Mandarine Envoûtante|2000|parfum|#e8a07a|#e0703a|Eau de parfum
-719|Douceur d'agrumes|3900|parfum|#f0c8b8|#f4b49c|Eau de parfum
+735|Mandarine Envoûtante|2000|parfum|#e8a07a|#ec5f2a|Eau de parfum
+719|Douceur d'agrumes|3900|parfum|#f0c8b8|#f2a9a6|Eau de parfum
 699|Prune Jasmin|2000|parfum|#cdbcd8|#8a2f4c|Eau de parfum
 698|Thé Absolu|2000|parfum|#b8cfc4|#5fae4a|Eau de parfum
 686|Figue Sauvage|2500|parfum|#d3c4dc|#5b2f5c|Eau de parfum
 685|Musc Blanc|2500|parfum|#efd2bd|#d99c78|Eau de parfum
-614|Rose Sublime|2500|parfum|#efc3c6|#c8586c|Eau de parfum
+614|Rose Sublime|2500|parfum|#efc3c6|#e2505f|Eau de parfum
 51342|Bois des Eaux|2000|parfum|#c4d6e4|#24549a|Eau de parfum
-676|Black Oud|2000|parfum|#d8c87a|#6a1f28|Eau de parfum
-632|Incense Oud|2500|parfum|#cfa46c|#3b3a44|Eau de parfum
-629|Amber Oud|2000|parfum|#d99a4a|#7a4a1e|Eau de parfum
+676|Black Oud|2000|parfum|#dccb86|#6a2028|Eau de parfum
+632|Incense Oud|2500|parfum|#dca85c|#b5533a|Eau de parfum
+629|Amber Oud|2000|parfum|#d8bb62|#d0782c|Eau de parfum
 680|Rose Oud|2000|mini|#e6bfae|#c8586c|Eau de parfum
 673|Café Tonka|1300|mini|#d9b070|#5a3a24|Eau de parfum
 58218|Vanille Nuage|1800|brume|#a8543c|#f0c860|Brume parfumée

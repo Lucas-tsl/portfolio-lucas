@@ -107,14 +107,14 @@ export const portfolioData = {
       id: "ville-groupe-novi",
       title: "La ville du Groupe Novi — visite 3D multijoueur",
       description:
-        "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Un miroir permet d'essayer le maquillage Jozz Beauty sur soi. Tout est construit par le code, sans modèle 3D tout fait ni fichier son importé.",
+        "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Les emballages reprennent les photos officielles des marques, et un miroir permet d'essayer le maquillage Jozz Beauty sur soi. Tout est construit par le code, sans modèle 3D tout fait ni fichier son importé.",
       summary: "Une ville de Noël en 3D dans le navigateur : les boutiques du Groupe Novi, leurs vrais produits et les autres visiteurs.",
       role: "Conception, développement 3D, son et design",
       context: "perso",
       status: "En production",
       year: "2026",
       category: "Application",
-      technologies: ["Three.js", "JavaScript", "GLSL", "Web Audio", "WebRTC", "WebSocket", "Node.js", "Cloudflare"],
+      technologies: ["Three.js", "JavaScript", "GLSL", "Blender", "Web Audio", "WebRTC", "WebSocket", "Node.js", "Cloudflare"],
       githubUrl: "https://github.com/Lucas-tsl/novi-map",
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
@@ -137,6 +137,8 @@ export const portfolioData = {
       highlights: [
         "Une place, une fontaine et quatre boutiques entièrement construites par le code : bâtiments, personnages, animaux, décor de Noël, cycle jour/nuit, neige, nuages et fumée des cheminées",
         "Plus de 220 vrais produits en 3D : on les prend en main, on les ouvre, on les déballe, on les vaporise, avec une fiche qui compare les produits et les contenances, et un lien vers la boutique",
+        "Emballages fidèles : 112 faces de coffrets, étiquettes, tubes et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
+        "Lumière des quatre boutiques calculée d'avance dans Blender Cycles, puis lue par les shaders du jeu",
         "Miroir d'essayage du maquillage : 36 looks par occasion en version Light, Complet ou Full face, filtre de confort facultatif, aucune image envoyée hors du navigateur",
         "Catalogue synchronisé avec les quatre sites de vente (WooCommerce et PrestaShop) : prix, stock, contenances et nouveautés",
         "Multijoueur en temps réel : pseudo seulement, chat écrit de proximité modéré (insultes, liens, répétitions), voix de proximité pair à pair avec relais TURN",
@@ -147,7 +149,7 @@ export const portfolioData = {
       challenge:
         "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans reprendre de modèles 3D tout faits ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
       result:
-        "En ligne sur ce portfolio depuis décembre 2026 : vingt-trois versions en un mois, une page HTML d'environ 5 900 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
+        "En ligne sur ce portfolio depuis décembre 2026 : vingt-quatre versions en un mois, une page HTML d'environ 6 000 lignes et ses modules, plus un petit serveur Node.js (Render) pour le multijoueur, la modération et la voix.",
       timeline: [
         { date: "Version 1.0", label: "La ville", description: "La place, la fontaine, les quatre boutiques et leurs vrais produits en 3D, décor de Noël, musique et bruitages synthétisés." },
         { date: "Version 1.1", label: "Une ville vivante, à plusieurs", description: "Vendeurs qui parlent, terrasses, enfants et animaux, panneaux ; premier multijoueur avec chat et voix de proximité." },
@@ -166,10 +168,11 @@ export const portfolioData = {
         { date: "Version 2.10", label: "À la bonne taille", description: "Parfums en 15, 30 et 100 ml d'après les vrais flacons, et filtre de confort facultatif dans le miroir." },
         { date: "Version 2.11", label: "Hors du paquet", description: "Trousses et sacs refaits d'après les photos ; barres, plats et boissons servis à côté de leur emballage." },
         { date: "Version 2.12", label: "Regarder de près", description: "Zoom naturel en boutique et sur la fiche, rayons rehaussés, coffrets et cures avec leur vraie boîte et leurs vrais produits." },
+        { date: "Version 2.13", label: "Comme sur la photo", description: "Vraies faces des emballages prises sur les photos officielles, lumière des boutiques calculée dans Blender, jeu plus fluide et rayons toujours pleins." },
       ],
       images: [
-        { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur de dos, la fontaine, les guirlandes de Noël et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },
-        { src: "/images/projects/ville-groupe-novi/produit.webp", alt: "Un parfum Vanille Patchouli en 3D à gauche, sa fiche à droite : prix, badges, notes olfactives en tableau et bouton Acheter sur le site", width: 800, height: 500, caption: "Un produit en main et sa fiche" },
+        { src: "/images/projects/ville-groupe-novi/place.webp", alt: "La place de la ville en vue à la 3e personne : le personnage du joueur devant la fontaine, les guirlandes de Noël, le panneau Tendances et Lucas Troteseil, le créateur, qui salue", width: 800, height: 500, caption: "La place, en vue à la 3e personne" },
+        { src: "/images/projects/ville-groupe-novi/produit.webp", alt: "Le coffret Calendrier de l'après de Jozz Beauty en 3D à gauche, à côté de sa photo officielle, et sa fiche à droite : prix, caractéristiques et boutons d'achat", width: 800, height: 463, caption: "Un produit en main et sa fiche" },
         { src: "/images/projects/ville-groupe-novi/carnet.webp", alt: "Le carnet du créateur : onglets Le jeu, Règles, Commandes, Développement, Technique, Crédits, et la frise des versions", width: 800, height: 500, caption: "Le carnet du projet, ouvert par le créateur" },
         { src: "/images/projects/ville-groupe-novi/parametres.webp", alt: "Menu pause façon jeu vidéo : boutons Reprendre, Paramètres, Statistiques, À propos, et panneau de paramètres à onglets à droite", width: 800, height: 500, caption: "Le menu pause et ses paramètres" },
         { src: "/images/projects/ville-groupe-novi/mobile.webp", alt: "Le jeu sur téléphone en paysage : joystick à gauche, boutons action, micro, chat et vue à droite", width: 800, height: 389, caption: "Sur téléphone, en paysage" },
