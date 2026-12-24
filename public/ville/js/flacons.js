@@ -2,10 +2,11 @@
 // Dimensions en mètres : R rayon, H hauteur du verre, fond épaisseur du verre massif, cr/ch rayon et hauteur du bouchon, et étiquette [bas, haut, demi-angle].
 import * as THREE from 'three';
 
+// Les proportions de chaque flacon viennent des photos ; leur échelle vient du volume : le verre contient le même rapport de millilitres que l'étiquette.
 export const TAILLES = {
   100:{ R:.02405, H:.0809, fond:.0126, cr:.01214, ch:.0279, et:[.0261, .0686, .754], pompe:1 },
-  30:{ R:.0140, H:.0755, fond:.0096, cr:.0093, ch:.0214, et:[.0287, .0589, .80], pompe:.78 },
-  15:{ R:.0118, H:.0642, fond:.0078, cr:.0118, ch:.0277, et:[.0337, .0628, .40], pompe:.74 },
+  30:{ R:0.01361, H:0.07339, fond:0.00933, cr:0.00904, ch:0.0208, et:[0.0279, 0.05725, 0.8], pompe:0.75816 },
+  15:{ R:0.01079, H:0.05868, fond:0.00713, cr:0.01079, ch:0.02532, et:[0.0308, 0.0574, 0.4], pompe:0.67636 },
 };
 export const HAUTEUR_100 = TAILLES[100].H + TAILLES[100].ch + .0008;   // référence : les trois contenances gardent leur vraie proportion en main
 
@@ -45,7 +46,7 @@ export function creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, wood
     const cap = new THREE.Group(), c = T.cr, h = T.ch; cap.position.y = H + .0009; g.add(cap); mesh(prof(n + 'c', 1, [[0, 0], [c * .972, 0], [c, .0004], [c, h - .0008], [c * .972, h - .0002], [c * .917, h], [0, h]], S), woodMat(), 0, 0, 0, cap);
     g.userData.parts = { type:'cap', obj:cap, lift:.012 + h, aside:.012 + R * 1.35, twist:false, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, yb, .0060 * k) };
     const [e0, e1, a] = T.et;
-    if (ml === 15) { const o = etiquette15(p, hq), G = new THREE.CylinderGeometry(R + .0002, R + .0002, e1 - e0, hq ? 24 : 6, 1, true, -a, a * 2); mesh(uvPart(G, o), o.m, 0, (e0 + e1) / 2, 0, g); if (hq) mesh(new THREE.CylinderGeometry(R + .0002, R + .0002, .0050, 24, 1, true, -.68, 1.36), marqueMat(), 0, .0299, 0, g); }
+    if (ml === 15) { const o = etiquette15(p, hq), G = new THREE.CylinderGeometry(R + .0002, R + .0002, e1 - e0, hq ? 24 : 6, 1, true, -a, a * 2); mesh(uvPart(G, o), o.m, 0, (e0 + e1) / 2, 0, g); if (hq) mesh(new THREE.CylinderGeometry(R + .0002, R + .0002, .0046, 24, 1, true, -.68, 1.36), marqueMat(), 0, .0273, 0, g); }
     else if (p.label) { const K = 1.124e-4; band(g, K, R / K, e0 / K, e1 / K, labelMat(p.label), S, a); }
     else if (marqueSurVerre(p)) {   // petite étiquette blanche, marque imprimée au-dessus sur le verre
       const l = e1 - e0, y0 = e0 + l * .02, y1 = e0 + l * .67, G = new THREE.CylinderGeometry(R + .0002, R + .0002, l * .26, hq ? 24 : 6, 1, true, -.70, 1.40); tour(g, p, hq, R + .00015, y0, y1, a * .80); mesh(G, marqueSurVerre(p), 0, e0 + l * .86, 0, g);
