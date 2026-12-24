@@ -119,8 +119,9 @@ export const portfolioData = {
       liveUrl: "https://lucas-troteseil.fr/ville",
       liveLabel: "Jouer",
       // Pour corriger le compteur : changer hours et asOf, et passer estimated à false si les heures sont comptées.
-      // Estimation : commits de ce dépôt et de novi-map, séances coupées après 2 h sans commit, plus 1 h avant le premier commit de chacune.
-      workTime: { hours: 25, estimated: true, asOf: "2026-12-23" },
+      // Estimation : commits, push et PR de la ville (et de novi-map au début), séances coupées après 2 h sans activité, plus 1 h avant la première trace de chacune.
+      // Les travaux menés en parallèle ne comptent qu'une fois ; la nuit du 24, où Claude a continué seul, n'est pas comptée (avec elle : 36 h).
+      workTime: { hours: 33, estimated: true, asOf: "2026-12-24" },
       featured: {
         pitch:
           "Une petite ville en 3D qui s'ouvre dans le navigateur, sans rien installer. On s'y promène, on entre dans les boutiques des quatre marques du Groupe Novi et on y croise d'autres visiteurs.",
@@ -158,7 +159,7 @@ export const portfolioData = {
         "Vitrines animées : produits à prendre depuis la rue, film de la marque et bandeau qui reprend le message en cours sur le vrai site",
         "Quêtes et mini-jeux : chasse aux quatre sceaux, atelier de parfum, mélange de teintes, commande minute, herbier et course contre son propre fantôme",
         "194 vidéos des marques dans les fiches produit, sans aucune requête vers YouTube avant le clic",
-        "Emballages fidèles : 176 images de coffrets, étiquettes, tubes, fards et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
+        "Emballages fidèles : 177 images de coffrets, étiquettes, tubes, fards et tissus découpées dans les photos officielles, redressées et posées sur les modèles 3D",
         "Lumière des quatre boutiques calculée d'avance dans Blender Cycles, puis lue par les shaders du jeu",
         "Miroir d'essayage du maquillage : 36 looks par occasion en version Light, Complet ou Full face, filtre de confort facultatif, aucune image envoyée hors du navigateur",
         "Catalogue synchronisé avec les quatre sites de vente (WooCommerce et PrestaShop) : prix, stock, contenances et nouveautés",
