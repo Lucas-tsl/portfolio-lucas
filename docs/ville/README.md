@@ -77,7 +77,7 @@ Une information n'est écrite qu'à un endroit.
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
-`sites.json` l'emporte sur les prix de `gamme.json`. Les sites sont lus par le script, à lancer depuis un poste qui y accède : `node scripts/catalogues.mjs` (`--sans-photos` pour les prix seuls).
+`sites.json` l'emporte sur les prix de `gamme.json`. Les sites sont lus par le script, à lancer depuis un poste qui y accède : `node scripts/catalogues.mjs` (`--sans-photos` pour les prix seuls). Les photos de la gamme permanente Jozz viennent de `catalogue.json` (essayage) : `node scripts/photos-jozz.mjs`.
 
 Références dans les rayons et les conseils : `657` pour un identifiant du catalogue, `g:satin-silk` pour la gamme permanente Jozz, `*0` pour un produit vedette.
 
@@ -111,7 +111,7 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 
 ### Produit ouvert
 
-`rangerBouchon` creuse le dessous des bouchons pleins (`evider`) et ajoute un goulot fileté aux flacons au dessus plat (`completer`). Les tubes et flacons de `contenants.js` posent le leur (`goulot`, `charniere`). `contenu` donne la couleur visible dans l'ouverture. Les formes viennent des photos de tubes ouverts et des vidéos des marques ; là où rien ne montre le produit ouvert, elles sont estimées d'après le bouchon. `sansGoulot` dans `parts` évite l'ajout (shaker). Le plateau (`ovale`, `presentation.js`) s'adapte à tout ce qui est posé, bouchon compris.
+`rangerBouchon` creuse le dessous des bouchons pleins (`evider`) et ajoute un goulot fileté aux flacons au dessus plat (`completer`). Les tubes et flacons de `contenants.js` posent le leur (`goulot`, `charniere`). `contenu` donne la couleur visible dans l'ouverture. Les formes viennent des photos de tubes ouverts et des vidéos des marques ; là où rien ne montre le produit ouvert, elles sont estimées d'après le bouchon. `sansGoulot` dans `parts` évite l'ajout (shaker). Le creux s'arrête sous la partie large du bouchon (`sommet`) : sans cette limite, il dépasse autour d'une poire de pipette ou d'un dôme. Le plateau (`ovale`, `presentation.js`) s'adapte à tout ce qui est posé, bouchon compris.
 
 ### Contenances des parfums
 
@@ -120,6 +120,8 @@ Quand la photo est trop petite pour rester lisible, `reecrit` dans `contenants.j
 La fiche produit utilise un rendu des couleurs neutre (`COULEURS_VRAIES`, `presentation.js`), pour que l'emballage garde la teinte de la photo. Le reste du jeu garde le rendu « cinéma ».
 
 Emballages que les marques ne montrent pas : la plupart des barres, sachets, repas et boissons Physiomins. Ne pas en inventer : l'aliment se présente seul, comme sur sa photo officielle (`seul`, `contenus.js`), sur un petit socle blanc en rayon et sans bouton d'ouverture dans la fiche. Le jour où la marque montre la face réelle, ajouter la référence dans `tools/ville/faces.json` : la boîte ou le sachet revient tout seul. C'est le cas des barres calisson (434) et nougat (433), relevées dans des vidéos de la marque. Le spéculoos (428) y apparaît aussi, mais des doigts cachent une partie du carton.
+
+Quand l'encre dorée d'un flacon se détache mal du verre, `blocs` la reprend sur l'étui, où elle est noire, et la replace zone par zone (Glow +, `glowplus`).
 
 Une face prise dans une vidéo se range dans `tools/ville/sources/` (`source` dans `faces.json`), sans personne reconnaissable. `blanc` donne la couleur que prend le blanc du carton dans la scène, partout ou à chaque coin, pour retrouver ses vraies couleurs.
 
