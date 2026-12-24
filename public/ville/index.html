@@ -5061,7 +5061,8 @@ function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; 
   const gal = $('insPhoto'), hote = petitEcran.matches ? $('insSheet') : $('inspect');
   if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
   const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7, g = petitEcran.matches ? 0 : gal.getBoundingClientRect().right,
-    cx = side ? Math.max(r.left / 2, Math.min((g + r.left) / 2, r.left - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
+    l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
+    cx = side ? Math.max(l / 2, Math.min((g + l) / 2, l - 255)) : W / 2;   // 255 : demi-largeur de la barre de zoom
   $('inspect').style.setProperty('--cx', cx + 'px');
   ins.renderer.setSize(W, H); ins.camera.aspect = W / H;
   ins.camera.setViewOffset(W, H, W / 2 - cx, side ? 0 : (H - r.top) / 2 - 10, W, H);
