@@ -196,6 +196,24 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(page.locator("#insImg")).toHaveAttribute("src", /essayage\/photos\/glow-plus-1\.webp/);
   });
 
+  test("le gel douche garde la silhouette de sa photo : rien ne dépasse à l'épaule", async ({ page }) => {
+    await enterCity(page);
+    const { epaule, flanc } = await page.evaluate(() => {
+      type V = { fromBufferAttribute: (a: unknown, i: number) => V; applyMatrix4: (m: unknown) => V; x: number; y: number; z: number; clone: () => V };
+      type O = { isMesh?: boolean; visible: boolean; position: V; matrixWorld: unknown; children: O[]; geometry: { attributes: { position: { count: number } } }; traverse: (f: (o: O) => void) => void; updateMatrixWorld: (b: boolean) => void; worldToLocal: (v: V) => V };
+      const g = (window as unknown as { __game: { trouver?: unknown; BRANDS: { id: string; catalogue: Map<string, { ref: string }> }[]; openInspectFor: (t: unknown) => void; ins: { obj: O; parts: { obj: O } } } }).__game;
+      const brand = g.BRANDS.find((b) => b.id === "senteurs")!, product = [...brand.catalogue.values()].find((p) => p.ref === "733");
+      g.openInspectFor({ userData: { product, brand } });
+      const points: V[] = [], v = g.ins.obj.position.clone(), corps = g.ins.obj.children[0], cap = new Set<O>();
+      g.ins.parts.obj.traverse((o) => cap.add(o));
+      g.ins.obj.updateMatrixWorld(true);
+      corps.traverse((o) => { if (o.isMesh && !cap.has(o)) for (let i = 0; i < o.geometry.attributes.position.count; i++) points.push(corps.worldToLocal(v.clone().fromBufferAttribute(o.geometry.attributes.position, i).applyMatrix4(o.matrixWorld))); });
+      const rayon = (bas: number, haut: number) => Math.max(...points.filter((p) => p.y > bas && p.y < haut).map((p) => Math.hypot(p.x, p.z)));
+      return { epaule: rayon(0.103, 0.1125), flanc: rayon(0.01, 0.08) };
+    });
+    expect(flanc).toBeGreaterThan(0.027);
+    expect(epaule).toBeLessThan(flanc * 0.86);   // l'épaule se resserre sous le bouchon ; un cylindre de liquide y dépassait
+  });
   test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant le clic", async ({ page }) => {
     const appels: string[] = [];
     await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<title>lecteur</title>" }); });
