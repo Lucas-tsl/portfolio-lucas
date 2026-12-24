@@ -135,7 +135,7 @@ export function creerVendeurs(jeu) {
     puces.replaceChildren(...Q.map(([t, f]) => { const c = el('button', '', t); c.type = 'button'; c.addEventListener('click', f); return c; }));
   }
   async function demanderIA(v, message, avant) {
-    envoi = new AbortController(); const stop = setTimeout(() => envoi && envoi.abort(), 9500);
+    envoi = new AbortController(); const stop = setTimeout(() => envoi && envoi.abort(), 6500);
     try { const r = await fetch('/api/ville-vendeur', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: envoi.signal, body: JSON.stringify({ boutique: v.z.brand.id, message, avant, dernieres: v.dernieres }) }); return r.ok ? await r.json() : { mode: 'catalogue', raison: 'indisponible' }; }
     catch { return { mode: 'catalogue', raison: 'indisponible' }; } finally { clearTimeout(stop); envoi = null; }
   }
