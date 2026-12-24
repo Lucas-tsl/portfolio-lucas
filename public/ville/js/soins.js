@@ -2,7 +2,7 @@
 // Et les accessoires Physiomins (roller et brosse) refaits d'après les photos du site.
 import * as THREE from 'three';
 
-export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS }) {
+export function creerSoins({ teintes = () => null, mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS }) {
   const G = () => new THREE.Group(), PI = Math.PI, cache = new Map(), une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   const INOX = () => mat('#d2d5d9', { metalness:1, roughness:.16 }), PORC = () => mat('#fbfaf6', { roughness:.16, envMapIntensity:.8 });
   const plaque = (g, w, d) => { mesh(coussin(w, .0034, d, .30, 26), PORC(), 0, 0, 0, g); return .0034; };   // petite plaque de porcelaine
@@ -51,8 +51,8 @@ export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidM
     if (f === 'pilulier') return GOMMES[n] ? gelules(GOMMES[n], '', true) : gelules(p.color, '#f3ecdc');
     if (f === 'pot') return dose(POUDRE[n] || '#e8d8b4');
     if (f === 'sirop' || f === 'siropG' || p.type === 'syrup') return cuillere(/Booster/.test(n) ? '#7a1f06' : '#4a1406');
-    if (f === 'palette') return traits(p.c2.split(';')[0].split(',').slice(0, 3), true);
-    if (f === 'poudrier') return traits([p.color], true);
+    if (f === 'palette') return traits((teintes(p) || p.c2.split(';')[0].split(',')).slice(0, 3), true);
+    if (f === 'poudrier') return traits((teintes(p) || [p.color]).slice(0, 2), true);
     if (f === 'gloss' || f === 'stick') return traits([p.color]);
     if (f === 'crayon') return trait(p.color, .0014);
     if (f === 'mascara') return /sourcils/i.test(n) ? traits(['#8a6a48']) : trait('#17151a', .0012);
@@ -81,5 +81,13 @@ export function creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidM
     else mesh(coussin(.053, .110, .016, .9, S), m, 0, .009, .017, g);
     const sg = mat('#f3ecdc', { roughness:.95, side:THREE.DoubleSide }), s = mesh(une('san' + S, () => { const k = new THREE.CylinderGeometry(.036, .036, .030, hq ? 30 : 10, 1, true, PI / 2, PI); k.rotateX(0); return k; }), sg, 0, .064, -.004, g); s.scale.z = .62; [-1, 1].forEach(q => { mesh(geo('cyl', .0032, .0032, .0024, 14), mat('#c9a45c', { metalness:.8, roughness:.3 }), q * .0335, .064, -.002, g).rotation.z = PI / 2; });
   }
-  return { echantillon, roller, brosse };
+  function gomme(g, p, hq, logo) {   // Gomme Jozzie : coque dorée en feuille, deux coins pointus et deux coins ronds, dessus bombé
+    const w = .064, h = .082, e = .026, forme = k => { const f = new THREE.Shape(), a = w / 2 * k, b = h / 2 * k; f.moveTo(-a * .80, -b * .97); f.bezierCurveTo(-a * .2, -b * 1.04, a * .55, -b * .98, a * .80, -b * .35); f.bezierCurveTo(a * 1.0, b * .10, a * 1.0, b * .50, a * .98, b * .84); f.quadraticCurveTo(a * .97, b * .99, a * .72, b); f.bezierCurveTo(-a * .1, b * 1.04, -a * .62, b * .90, -a * .84, b * .35); f.bezierCurveTo(-a * .98, 0, -a * 1.0, -b * .5, -a * .99, -b * .80); f.quadraticCurveTo(-a * .98, -b * .95, -a * .80, -b * .97); return f; };
+    const N = hq ? 40 : 14, C = hq ? 9 : 4, bord = forme(1).getSpacedPoints(N).slice(0, N), P = [], U = [], I = [];   // anneaux de plus en plus petits et hauts : un galet lisse
+    for (let j = 0; j <= C; j++) { const t = j / C, q = Math.cos(t * Math.PI / 2 * .985), z = e * Math.pow(Math.sin(t * Math.PI / 2), .8); bord.forEach(v => { P.push(v.x * q, v.y * q + h / 2, z); U.push(v.x / w + .5, v.y / h + .5); }); }
+    for (let j = 0; j < C; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N; I.push(a, b, a + N, b, b + N, a + N); }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); G.setIndex(I); G.computeVertexNormals(); mesh(G, mat('#d9ae7c', { metalness:.95, roughness:.16, envMapIntensity:1.1 }), 0, 0, 0, g);
+    const dos = new THREE.ShapeGeometry(forme(1), hq ? 16 : 5); dos.rotateY(Math.PI); dos.type = 'BufferGeometry'; const o = mesh(dos, mat('#c9a072', { roughness:.5 }), 0, h / 2, 0, g); o.scale.x = -1; o.material.side = THREE.DoubleSide; mesh(geo('plane', .024, .01224), logo, 0, h * .47, e + .0006, g);
+  }
+  return { echantillon, roller, brosse, gomme };
 }

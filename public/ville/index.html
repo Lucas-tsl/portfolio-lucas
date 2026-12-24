@@ -790,6 +790,8 @@ import { creerPresentation, grainCarton, studio } from './js/presentation.js';
 import { creerLoupe } from './js/loupe.js';
 import { creerMaroquinerie } from './js/maroquinerie.js';
 import { creerGourmandises } from './js/gourmandises.js';
+import { creerMaquillage } from './js/maquillage.js';
+import { creerContenants } from './js/contenants.js';
 import { creerFlacons, HAUTEUR_100 } from './js/flacons.js';
 import { creerDecors } from './js/decors.js';
 import { creerConseil } from './js/conseil.js';
@@ -1390,7 +1392,7 @@ function buildJozz(g, p, hq) {
 /* ---------- v2.8 : catalogue complet des quatre marques ----------
    /ville/catalogue/gamme.json : produits choisis, forme 3D, couleurs et rangement (relevés sur les sites le 23/12/2026).
    /ville/catalogue/sites.json : écrit par scripts/catalogues.mjs (prix du jour, descriptions, photos). Vide tant que le script n'a pas tourné. */
-const [GAMMES, SITES, CONSEILS, COFFRETS] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+const [GAMMES, SITES, CONSEILS, COFFRETS, MAQUILLAGE, CONTENANTS] = await Promise.all(['catalogue/gamme.json', 'catalogue/sites.json', 'catalogue/conseils.json', 'catalogue/coffrets.json', 'catalogue/maquillage.json', 'catalogue/contenants.json'].map(u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
 const enEuros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 // planche d'images commune : étiquettes, cartons et prix partagent quelques grandes textures, donc très peu d'appels de dessin
 const ATLAS = [];
@@ -1419,9 +1421,11 @@ function dessinEtiquette(x, W, H, p, vu = 1) {
     const tuile = (y0, h, k, dos) => { x.fillStyle = dos; x.fillRect(W * (.5 - k), H * y0, W * 2 * k, H * h); x.fillStyle = '#fff'; x.fillRect(W * (.5 - k * .72), H * (y0 + h * .1), W * 1.44 * k, H * h * .34); };
     if (p.forme === 'coffret') { fond(c); const uni = clair(c) && !/^#(e|d)/.test(c); petales(x, W, H, uni ? [c2, '#e4cf96'] : [c2, '#f5c84a', '#ffffff', '#f0907c'], uni ? 14 : 26, +p.ref); x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(W * .2, H * .36, W * .6, H * .3); ecrire('Les Senteurs Gourmandes', .44, 5.4, '#3a2a22', SERIF, 700, .56, 1); ecrire(p.name.replace('Coffret ', ''), .57, 5, '#7a5a40', SANS, 500, .56, 1); return; }
     if (p.forme === 'brume') { fond('#fdf6ee'); petales(x, W, H, [c, c2, '#f7d9c4'], 34, +p.ref); tuile(.32, .38, .42 * vu, c); ecrire('LES SENTEURS GOURMANDES', .42, 7, '#2a2220', SANS, 700, .62, 2); ecrire(p.name.toUpperCase(), .59, 12, clair(c) ? '#3a2420' : '#fff', SANS, 700, .76, 2); return; }
+    if (p.forme === 'parfum' || p.ml) { conten().parfum(x, W, H, p); return; }
     fond(c2); tuile(-.02, 1, .5, c2); ecrire('LES SENTEURS GOURMANDES', .25, 8.5, '#2a2220', SANS, 700, .66, 2); ecrire(p.name.toUpperCase(), .64, 14, clair(c2) ? '#2c1c18' : '#fff', SANS, 700, .9, 2); ecrire(p.sorte.toUpperCase(), .88, 6, clair(c2) ? '#2c1c18' : '#fff', SANS, 500); return;
   }
   if (p.marque === 'physiomins') {
+    if (conten().etui(x, W, H, p)) return;
     fond(c); const enc = clair(c) ? '#2c2420' : '#fff';
     if (['barre', 'sachet', 'boiteG', 'bocal'].includes(p.forme)) {   // l'emballage réel n'est pas visible sur le site : carton neutre, à la couleur du goût
       fond('#f6f2ea'); x.fillStyle = c; x.beginPath(); x.moveTo(0, H * .60); x.bezierCurveTo(W * .3, H * .5, W * .7, H * .72, W, H * .58); x.lineTo(W, H); x.lineTo(0, H); x.fill();
@@ -1475,9 +1479,9 @@ function aCote(g, p, w, h) {   // sachet ou pochon : le contenu se pose à côt�
   g.userData.parts = { type:'boite', obj:int, boite:{ g:sac, ouvrir() {} }, pos, w, h, d:.06, tot, zoom:Math.min(1, Math.max(w, h) * 1.65 / Math.max(w + tot + .03, h)) }; devant(g.userData.parts, p);
 }
 let CONTENUS = null; const contenus = () => CONTENUS ||= creerContenus({ servir:(...a) => servirPlat(...a), pinceaux:p => maroq().pinceaux(p), coffrets:cofs(), mesh, geo, mat, prof, coussin, inkLines, fresnelMat, textureFrom, darker });
-let SOINS = null; const soins = () => SOINS ||= creerSoins({ mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS });
+let SOINS = null; const soins = () => SOINS ||= creerSoins({ teintes:p => maqui().teintes(p), mesh, geo, mat, prof, coussin, textureFrom, liquidMat, fresnelMat, darker, SERIF, SANS });
 let COFS = null; function cofs() {   // coffrets et cures (js/coffrets.js), habillage et contenu relevés sur les sites
-  if (!COFS) COFS = creerCoffrets({ donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SERIF, SANS });
+  if (!COFS) COFS = creerCoffrets({ donnees:COFFRETS || {}, mesh, geo, mat, prof, coussin, textureFrom, fresnelMat, liquidMat, panMat, bulletGeo, tubeGeo, logoInk, buildProduct, trouver, darker, SCRIPT, SERIF, SANS });
   return COFS;
 }
 function coffret(g, p, hq) {
@@ -1512,6 +1516,7 @@ function buildCatalogue(g, p, hq) {
   const cyl = (r, h, m, y, q = g, r2 = r) => mesh(geo('cyl', r2, r, h, S), m, 0, y + h / 2, 0, q);
   const flacon = (r, h, m, k = 'f') => mesh(prof(`${k}${r}${h}`, 1, [[0,0],[r*.9,0],[r,r*.08],[r,h*.93],[r*.9,h*.98],[r*.55,h],[0,h]], S), m, 0, 0, 0, g);
   if (cofs().infos(p)?.forme) { coffret(g, p, hq); return; }
+  if (maqui().construire(g, p, hq) || conten().construire(g, p, hq)) return;
   switch (p.forme) {
     case 'brume': { const r = .0195, h = .125; flacon(r * .95, h * .98, liquidMat(new THREE.Color(c2).lerp(new THREE.Color('#fff'), .6).getStyle(), .5)); flacon(r, h, fresnelMat('#ffffff', .06, .55), 'v'); tour(g, p, hq, r + .0004, .008, .104, 2.6);
       cyl(.0105, .016, mat('#c9ccd0', { metalness:.9, roughness:.2 }), h); cyl(.0075, .013, mat('#d8dade', { metalness:.9, roughness:.2 }), h + .016); const cap = lid(h - .002, { lift:.06, action:'spray', actionLabel:'Vaporiser', emit:new THREE.Vector3(0, h + .024, .01) }); cyl(.0185, .044, fresnelMat('#ffffff', .1, .6), 0, cap); break; }
@@ -1522,7 +1527,7 @@ function buildCatalogue(g, p, hq) {
     case 'bocal': flacon(.034, .07, liquidMat(c, .97)); tour(g, p, hq, .0344, .014, .054, 2.4); cyl(.034, .016, mat('#efe6d6', { roughness:.4 }), .069); break;
     case 'sirop': case 'siropG': { const k = p.forme === 'siropG' ? 1.36 : 1, r = .0255 * k, h = .086 * k; mesh(prof('sy' + k, 1, [[0,0],[r*.92,0],[r,r*.1],[r,h*.68],[r*.86,h*.82],[r*.46,h*.93],[r*.44,h],[0,h]], S), mat('#3a170c', { roughness:.1, envMapIntensity:1 }), 0, 0, 0, g); tour(g, p, hq, r + .0004, h * .08, h * .64, 2.8); const cap = lid(h, { twist:true, action:'pour', actionLabel:'Verser une dose', tilt:true, emit:new THREE.Vector3(0, h, 0), liquid:'#b8452a' }); cyl(r * .52, .02 * k, noir, 0, cap); break; }
     case 'etui': case 'etuiV': case 'barre': case 'boiteG': case 'coffret': case 'coffretG': {
-      const [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(c, .92), { roughness:.55 });
+      const [w, h, d] = { etui:[.118, .08, .046], etuiV:[.062, .118, .05], barre:[.15, .092, .055], boiteG:[.115, .145, .05], coffret:[.17, .125, .045], coffretG:[.25, .2, .055] }[p.forme], cote = mat(['barre', 'boiteG'].includes(p.forme) ? '#efe9de' : darker(conten().fond(p) || c, .94), { roughness:.55 });
       if (hq && emballer(g, p, w, h, d, cote)) break;
       mesh(geo('box', w, h, d), cote, 0, h / 2, 0, g); face(g, p, hq, w - .001, h - .001, 0, h / 2, d / 2 + .0004); if (hq) face(g, p, hq, w - .001, h - .001, 0, h / 2, -d / 2 - .0004).rotation.y = Math.PI; break; }
     case 'cure': cofs().cure(g, p, BRANDS.find(b => b.id === p.marque), hq, (w, h) => face(new THREE.Group(), p, hq, w, h, 0, 0, 0)); break;   // les vrais produits de la cure, sur un socle à son nom
@@ -1548,7 +1553,7 @@ function buildCatalogue(g, p, hq) {
     case 'trousse': case 'trousseG': case 'trousseP': case 'vanity': { const F = maroq().sac(g, p, hq); if (hq && contenus().contenu(p, BRANDS.find(b => b.id === p.marque)).length) aCote(g, p, F.w, F.h); break; }
     case 'cabas': maroq().cabas(g, p, hq); break;
     case 'portecles': maroq().porteCles(g, p, hq); break;
-    case 'galet': mesh(coussin(.062, .088, .028, .8, S + 8), jSatin(), 0, 0, 0, g); mesh(geo('plane', .036, .0184), logoInk('#1a1210'), 0, .045, .0146, g); break;
+    case 'galet': soins().gomme(g, p, hq, logoInk('#1a1210')); break;
     case 'cracker': { const a = .08; if (hq && emballer(g, p, a, a, a, mat(darker(c, .95), { roughness:.5 }))) break; mesh(geo('box', a, a, a), mat(darker(c, .95), { roughness:.5 }), 0, a / 2, 0, g); face(g, p, hq, a - .001, a - .001, 0, a / 2, a / 2 + .0004); [0, Math.PI / 2].forEach(r => { const b = mesh(geo('box', a + .001, .001, .012), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .0006, 0, g); b.rotation.y = r; }); mesh(new THREE.TorusGeometry(.024, .003, 6, 20), mat(c2, { roughness:.4, metalness:.3 }), 0, a + .022, 0, g).scale.x = .55; break; }
     case 'pyramide': { const m = mesh(geo('cyl', .004, .062, .1, 4), C({ roughness:.45, metalness:.2 }), 0, .05, 0, g); m.rotation.y = Math.PI / 4; const e = face(g, p, hq, .044, .034, 0, .032, .0325); e.rotation.x = -.41; [-1, 1].forEach(d => { const b = mesh(new THREE.TorusGeometry(.013, .0035, 6, 16), mat(c2, { roughness:.4 }), d * .013, .108, 0, g); b.scale.y = .6; b.rotation.z = d * .4; }); break; }
     case 'poudrier': { const r = .036, or2 = mat(c2, { metalness:.7, roughness:.25 }); mesh(geo('cyl', r, r, .011, S + 14), or2, 0, .0055, 0, g); mesh(geo('cyl', r * .84, r * .84, .001, S + 14), panMat(c), 0, .0115, 0, g); const h = new THREE.Group(); h.position.set(0, .012, -r * .92); h.rotation.x = -.38; g.add(h); const l = mesh(geo('cyl', r, r, .006, S + 14), or2, 0, r, 0, h); l.rotation.x = Math.PI / 2; const v = mesh(geo('cyl', r * .84, r * .84, .001, S + 14), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, r, .0032, h); v.rotation.x = Math.PI / 2; break; }
@@ -1563,7 +1568,9 @@ function buildCatalogue(g, p, hq) {
 }
 
 let MAROQ = null, PLATS = null; const maroq = () => MAROQ ||= creerMaroquinerie({ mesh, geo, mat, prof, textureFrom, logoInk }), servirPlat = (...a) => (PLATS ||= creerGourmandises({ mesh, geo, mat, prof, textureFrom, fresnelMat, darker }))(...a);
-let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
+let CONTEN = null; const conten = () => CONTEN ||= creerContenants({ donnees:CONTENANTS, mesh, geo, mat, prof, fresnelMat, liquidMat, ribbedCyl, atlasPart, uvPart, textureFrom, inkMat, darker, SANS });   // tubes, flacons, pots et étuis (js/contenants.js)
+let MAQUI = null; const maqui = () => MAQUI ||= creerMaquillage({ donnees:MAQUILLAGE, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS });
+let FLACONS = null; const flaconLSG = (...a) => (FLACONS ||= creerFlacons({ marqueSurVerre:p => conten().marqueSurVerre(p), mesh, mat, geo, prof, fresnelMat, liquidMat, woodMat, labelMat, band, tour, atlasPart, uvPart, textureFrom }))(...a);
 function buildProduct(p, brand, hq = false) {
   const SEG = hq ? 80 : 32;
   const glass = hq ? PHYS_GLASS() : GLASS();
@@ -5298,7 +5305,7 @@ function resetInspectExtras() {
   ins.scene.children.filter(o => o.userData.fx).forEach(o => ins.scene.remove(o));
   ins.parts = null; ins.hold = false; ins.rz = 0; ins.oy = 0; ins.ouvre = false; PRESENTOIR.zoom(0, true);
 }
-const ACTION_LABELS = { cap:['Ouvrir le bouchon', 'Refermer le bouchon'], hinge:['Ouvrir la boîte', 'Refermer la boîte'], reveal:['Sortir le contenu', 'Tout ranger'], boite:['Déballer', 'Remballer'] };
+const ACTION_LABELS = { cap:['Ouvrir le bouchon', 'Refermer le bouchon'], hinge:['Ouvrir la boîte', 'Refermer la boîte'], reveal:['Sortir le contenu', 'Tout ranger'], boite:['Déballer', 'Remballer'], compact:['Refermer', 'Rouvrir'] };
 function renderActions() {
   const box = $('insActions'); box.innerHTML = '';
   const P = ins.parts; if (!P) return;
@@ -5370,6 +5377,8 @@ function toggleOpen(auto) {
     const piv = ins.obj, s1 = P.s1 ||= piv.scale.x, dx = (P.tot + .03) / 2, sort = t => { const n = P.pos.length; P.pos.forEach((q, i) => { const u = Math.min(1, Math.max(0, t * (1 + (n - 1) * .22) - i * .22)), a = Math.min(1, u * 2), b = Math.max(0, u * 2 - 1), e = b * b * (3 - 2 * b); q.o.position.lerpVectors(q.dep, q.fin, e); q.o.position.y += P.h * 1.04 * Math.sin(a * Math.PI / 2) * (1 - e); q.o.scale.setScalar(q.k0 + ((q.k1 || 1) - q.k0) * e); q.o.position.x += (P.w / 2 + .03) * e; if (q.incl) q.o.rotation.x = q.incl * e; });
       P.boite.g.position.x = -dx * t; o.position.x = -dx * t; piv.scale.setScalar(s1 * (1 + (P.zoom - 1) * t)); };
     if (opening) steps.push([.45, k => P.boite.ouvrir(k), () => { o.visible = true; sfx.box(); }], [.75 + P.pos.length * .13, sort]); else steps.push([.6 + P.pos.length * .1, k => sort(1 - k), () => { o.visible = !!P.vitre; }], [.4, k => P.boite.ouvrir(1 - k), sfx.box]);
+  } else if (P.type === 'compact') {   // palette ou poudrier : présenté ouvert ; on le referme en se penchant pour voir le décor du couvercle
+    const rx1 = opening ? 1.0 : .25; steps.push(handTo(), [.7, k => { const t = opening ? k : 1 - k; P.tourner(t); ins.rx = lerp(.1, rx1, k); rightHand.position.copy(grip(.2, .05)); }, sfx.box], handBack());
   } else if (P.type === 'hinge') {
     steps.push(handTo());
     steps.push([.6, k => { const t = opening ? k : 1 - k; o.rotation.x = -2.5 * t; if (P.content) P.content.position.y = .075 * .45 + P.rise * t; if (P.fan) P.fan(t); rightHand.position.copy(grip(.2, .05)); }, sfx.box]);
