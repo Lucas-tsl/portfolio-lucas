@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-// Geist auto-hébergée via le paquet officiel (même police que Google Fonts, sans requête externe au build)
-import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { MotionProvider } from "@/components/providers/motion-provider";
@@ -15,7 +13,13 @@ import { BackToTop } from "@/components/shared/back-to-top";
 import "./globals.css";
 import { BASE_URL } from "@/lib/site";
 
-const geistSans = GeistSans;
+// Geist, réduite aux caractères latins (30 Ko au lieu de 70) : elle est préchargée sur chaque page et passait
+// devant la photo de l'accueil sur mobile. Autres alphabets : police du système.
+const geistSans = localFont({
+  src: "../fonts/geist-latin.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+});
 // Police à chasse fixe : même fichier que geist/font/mono, mais sans préchargement.
 // Elle ne sert qu'aux blocs de code, à la palette de recherche et à l'admin : la précharger
 // sur chaque page concurrençait le CSS au premier affichage (68 Ko en priorité haute).
