@@ -28,15 +28,16 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Fil d'Ariane" className="mb-10">
-        <ol className="flex flex-wrap items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">
+        {/* Toujours sur une ligne : le titre de la page, répété juste en dessous, est coupé en premier si la place manque */}
+        <ol className="flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">
           {items.map((item, i) => {
             const isLast = i === items.length - 1;
             return (
-              <li key={i} className="flex items-center gap-1">
+              <li key={i} className={`flex items-center gap-1 ${isLast ? "min-w-20 flex-1 basis-0" : i < 2 ? "shrink-0" : "min-w-0"}`}>
                 {i > 0 && <ChevronRight size={13} aria-hidden="true" className="shrink-0" />}
                 {isLast || !item.href ? (
                   <span
-                    className={isLast ? "font-medium text-zinc-600 dark:text-zinc-400" : undefined}
+                    className={isLast ? "truncate font-medium text-zinc-600 dark:text-zinc-400" : "truncate"}
                     aria-current={isLast ? "page" : undefined}
                   >
                     {item.label}
@@ -44,7 +45,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 ) : (
                   <Link
                     href={item.href}
-                    className="transition hover:text-zinc-700 dark:hover:text-zinc-300"
+                    className="truncate transition hover:text-zinc-700 dark:hover:text-zinc-300"
                   >
                     {item.label}
                   </Link>
