@@ -4,25 +4,36 @@ import { readContentDirectory } from "@/lib/content";
 import { projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
+import competences from "../../content/site/competences.json";
+import cv from "../../content/site/cv.json";
+import faq from "../../content/site/faq.json";
+import formations from "../../content/site/formations.json";
+import outils from "../../content/site/outils.json";
+import parcours from "../../content/site/parcours.json";
+import profil from "../../content/site/profil.json";
+import projets from "../../content/site/projets.json";
 import { BASE_URL } from "@/lib/site";
 
 // Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
 // À mettre à jour quand le contenu visible d'une page change vraiment (pas pour un correctif technique) :
+// Les contenus publiés depuis /admin/contenus portent leur propre date (« maj ») : la plus récente des deux est gardée.
 // Google ignore les lastmod qui changent à chaque visite, mais exploite ceux qui sont fiables.
+const recente = (...dates: string[]) => dates.sort().at(-1)!;
+
 const PAGE_UPDATED = {
-  home: "2026-12-24",
-  about: "2026-12-24",
-  projects: "2026-12-23", // liste des projets ET pages détail
-  formations: "2026-12-02",
+  home: recente("2026-12-24", profil.maj, projets.maj, competences.maj, faq.maj),
+  about: recente("2026-12-24", profil.maj, parcours.maj, competences.maj),
+  projects: recente("2026-12-23", projets.maj), // liste des projets ET pages détail
+  formations: recente("2026-12-02", formations.maj),
   saito: "2026-12-21", // page /saito ET pages /saito/[slug] (documentation)
-  outils: "2026-12-23",
-  cv: "2026-12-24",
+  outils: recente("2026-12-23", outils.maj),
+  cv: recente("2026-12-24", cv.maj),
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-25",
   confidentialite: "2026-12-25",
   ville: "2026-12-24", // jeu /ville ET pages des boutiques et produits
   forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
-} as const;
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogDir = path.join(process.cwd(), "content/blog");

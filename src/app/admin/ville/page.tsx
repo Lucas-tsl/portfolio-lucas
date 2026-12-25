@@ -3,8 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
 import { REPORT_PERIODS, report, type VilleReport } from "@/lib/ville-stats";
-import { logout } from "../actions";
-import { AdminNav } from "../admin-nav";
+import { AdminShell } from "../admin-shell";
 
 // Statistiques anonymes du mini-jeu (/ville) : page privée, rendue à chaque requête, jamais indexée
 export const dynamic = "force-dynamic";
@@ -196,28 +195,15 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
   const maxProduct = Math.max(1, ...(data?.products.map((p) => p.views) ?? []));
 
   return (
-    <main id="main" className="mx-auto w-full max-w-4xl px-6 py-12">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Espace privé</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Ville 3D</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <a href="/ville/index.html" className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
-            Ouvrir le jeu →
-          </a>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              Se déconnecter
-            </button>
-          </form>
-        </div>
-      </header>
-      <AdminNav current="/admin/ville" />
-
+    <AdminShell
+      current="/admin/ville"
+      titre="Ville 3D"
+      actions={
+        <a href="/ville/index.html" className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+          Ouvrir le jeu →
+        </a>
+      }
+    >
       <nav aria-label="Période" className="mt-8 flex flex-wrap gap-2">
         {REPORT_PERIODS.map((p) => (
           <Link
@@ -362,6 +348,6 @@ export default async function VilleAdminPage({ searchParams }: { searchParams: P
       <p className="mt-10 text-xs text-zinc-500 dark:text-zinc-400">
         Compteurs anonymes par jour : ni pseudo, ni adresse IP, ni identifiant. Conservés 90 jours (politique de confidentialité).
       </p>
-    </main>
+    </AdminShell>
   );
 }

@@ -312,6 +312,10 @@ body {
   outline: 1px dashed rgba(5, 150, 105, 0.4) !important;
 }
 
+/* Espace privé (/admin) : son propre menu remplace le menu et le pied de page publics */
+#a11y-main:has([data-admin]) > header,
+#a11y-main:has([data-admin]) > footer { display: none; }
+
 /* ── Page CV : impression / export PDF sur une page A4, sans le décor du site ── */
 @media print {
   @page { size: A4; margin: 0; }

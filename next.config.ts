@@ -85,6 +85,8 @@ const essayageHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Début du build : /admin/contenus compare cette date à celle des modifications pour dire si elles sont en ligne
+  env: { DATE_BUILD: new Date().toISOString() },
   // CSS (une seule feuille, ~18 Ko compressés) intégrée au HTML : plus de requête CSS qui bloque le premier affichage.
   // Effet secondaire : les faux positifs Tailwind v4 (@property…) apparaissent aussi dans le validateur HTML W3C.
   experimental: { inlineCss: true },
