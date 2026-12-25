@@ -349,6 +349,7 @@ Les visiteurs des images sont des personnages de démonstration, posés par le s
 - Un geste ajoute sa rotation à la tête du personnage. Il faut donc remettre la tête à zéro à chaque image avant `jouer()`, sinon elle tourne sans fin.
 - La boutique est tournée : les positions de `decors.js` sont locales, porte vers +z, mur du fond à z = −6.
 - Un `next-server` resté ouvert sert l'ancienne version et fausse les tests.
+- Adresse officielle du jeu : `/ville/`, avec la barre finale (canonique, sitemap, liens). Cloudflare redirige `/ville` vers elle ; une canonique sans la barre pointerait vers une redirection et Google n’indexerait pas la page.
 - La politique de sécurité de `/ville` et `/essayage` interdit tout script externe. Pour les images, seuls les sites des marques sont autorisés, et seulement dans `/ville`.
 - Le filtre de confort s'applique avant le maquillage et reste actif sur « Avant » : la comparaison ne montre que les produits. Garder la mention « ce n'est pas l'effet des produits ».
 - Ne jamais publier de capture du miroir montrant une vraie personne.

@@ -40,7 +40,7 @@ export default function BoutiquesPage() {
         isPartOf: { "@id": `${BASE_URL}/#website` }, author: { "@type": "Person", "@id": `${BASE_URL}/#person`, name: "Lucas Troteseil", url: BASE_URL },
         primaryImageOfPage: `${BASE_URL}${IMAGE.url}`,
         about: boutiques.map((b) => ({ "@type": "Brand", name: b.nom, url: b.url, description: b.resume })),
-        mainEntity: { "@type": "VideoGame", "@id": `${BASE_URL}/ville#jeu`, name: "La ville du Groupe Novi", url: `${BASE_URL}/ville` },
+        mainEntity: { "@type": "VideoGame", "@id": `${BASE_URL}/ville#jeu`, name: "La ville du Groupe Novi", url: `${BASE_URL}/ville/` },
       },
       { "@type": "FAQPage", mainEntity: QUESTIONS.map(({ q, r }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) },
     ],
@@ -59,7 +59,7 @@ export default function BoutiquesPage() {
       </p>
       <div className="mt-6 flex flex-wrap gap-3 text-sm">
         {/* page statique hors de Next.js : lien classique */}
-        <a href="/ville" className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">Visiter la ville en 3D <ArrowRight size={14} aria-hidden="true" /></a>
+        <a href="/ville/" className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">Visiter la ville en 3D <ArrowRight size={14} aria-hidden="true" /></a>
         <Link href="/blog/ville-3d-groupe-novi-marques-navigateur" className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">Lire comment elle a été faite</Link>
       </div>
       <nav aria-label="Marques" className="mt-8">

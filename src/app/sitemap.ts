@@ -74,8 +74,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // La ville (page statique du jeu) et sa version texte : boutiques et produits
+  // Barre finale obligatoire : Cloudflare sert public/ville/index.html à /ville/ et y redirige /ville (307)
   const villeRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/ville`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/ville/`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/projects/ville-groupe-novi/boutiques`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly", priority: 0.8 },
     ...MARQUES_NOVI.map((m) => ({ url: `${BASE_URL}${pageMarque(m)}`, lastModified: new Date(PAGE_UPDATED.ville), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
