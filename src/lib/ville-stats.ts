@@ -3,6 +3,7 @@
 // Base Cloudflare D1 partagée (binding `DB`), table créée au premier usage.
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { purgerStatsVille } from "./conservation";
 
 export const VILLE_BRANDS = [
   "Les Senteurs Gourmandes",
@@ -17,8 +18,7 @@ type Kind = (typeof KINDS)[number];
 
 export type VilleEvent = { kind: Kind; brand: string; item: string; ms: number };
 
-/** Jours conservés en base ; l'affichage porte sur les 30 derniers. */
-const RETENTION_DAYS = 90;
+/** Résumé affiché dans le jeu ; la durée de conservation est dans conservation.ts. */
 const WINDOW_DAYS = 30;
 const MAX_EVENTS = 50;
 const MAX_MS = 10 * 60 * 1000; // une inspection de plus de 10 min est ramenée à 10 min
@@ -103,10 +103,6 @@ export async function recordEvents(events: VilleEvent[]): Promise<void> {
       )
       .bind(day, e.kind, e.brand, e.item, e.count, e.ms)
   );
-  // Purge des jours trop anciens, de temps en temps
-  if (Math.random() < 0.02) {
-    statements.push(database.prepare(`DELETE FROM ville_stats WHERE day < ?1`).bind(daysAgo(RETENTION_DAYS)));
-  }
   await database.batch(statements);
 }
 
@@ -211,6 +207,7 @@ export function buildReport(rows: VilleRow[], days: number, today = new Date()):
 
 export async function report(days: number): Promise<VilleReport> {
   const database = await db();
+  await purgerStatsVille(database);
   const { results } = await database
     .prepare(
       `SELECT day, kind, brand, item, SUM(count) AS count, SUM(ms) AS ms FROM ville_stats

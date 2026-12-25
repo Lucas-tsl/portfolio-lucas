@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { limiteDemandes, limiteIp, purgerTout } from "./conservation";
+import { limiteDemandes, limiteIp, limiteStatsVille, purgerTout } from "./conservation";
 
 type Ligne = Record<string, unknown>;
 type Sqlite = { exec: (sql: string) => void; prepare: (sql: string) => { run: (...v: string[]) => unknown; all: () => Ligne[] } };
@@ -33,13 +33,16 @@ beforeEach(() => {
     INSERT INTO forum_posts VALUES (1, 'a', '2025-12-24T00:00:00.000Z'), (2, 'b', '2025-12-26T00:00:00.000Z');
     INSERT INTO forum_reports VALUES (1, 'a', '2025-12-24T00:00:00.000Z'), (2, 'b', '2025-12-26T00:00:00.000Z');
     INSERT INTO forum_ip_bans VALUES ('a', '2025-12-24T00:00:00.000Z'), ('b', '2025-12-26T00:00:00.000Z');
+    CREATE TABLE ville_stats (day TEXT);
+    INSERT INTO ville_stats VALUES ('2026-09-25'), ('2026-09-26'), ('2026-12-25');
   `);
 });
 
 describe("conservation des données", () => {
-  it("calcule les limites annoncées : 3 ans et un an", () => {
+  it("calcule les limites annoncées : 3 ans, un an et 90 jours", () => {
     expect(limiteDemandes(MAINTENANT)).toBe("2023-12-25T03:00:00.000Z");
     expect(limiteIp(MAINTENANT)).toBe("2025-12-25T03:00:00.000Z");
+    expect(limiteStatsVille(MAINTENANT)).toBe("2026-09-26");
   });
 
   it("efface ce qui est arrivé à terme et garde le reste", async () => {
@@ -50,6 +53,7 @@ describe("conservation des données", () => {
     expect(lire("SELECT id, ip FROM forum_posts")).toEqual([{ id: 1, ip: null }, { id: 2, ip: "b" }]);
     expect(lire("SELECT ip FROM forum_reports")).toEqual([{ ip: "b" }]);
     expect(lire("SELECT ip FROM forum_ip_bans")).toEqual([{ ip: "b" }]);
+    expect(lire("SELECT day FROM ville_stats")).toEqual([{ day: "2026-09-26" }, { day: "2026-12-25" }]);
   });
 
   it("nettoie le forum même si la table des demandes manque", async () => {
