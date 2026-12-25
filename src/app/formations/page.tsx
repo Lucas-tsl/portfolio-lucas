@@ -1,3 +1,4 @@
+import { LignePage } from "@/components/ui/ligne-page";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check, ChevronDown, Clock, LayoutTemplate, Search, Sparkles, Users } from "lucide-react";
@@ -191,10 +192,7 @@ export default function FormationsPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Formations" }]} />
 
       <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-          Formations
-        </p>
-        <h1 className="titre leading-tight mt-3 text-3xl text-zinc-900 dark:text-zinc-100 md:text-4xl">
+        <h1 className="titre leading-tight text-3xl text-zinc-900 dark:text-zinc-100 md:text-4xl">
           Des formations concrètes pour gagner en autonomie sur le web et l&apos;IA
         </h1>
         <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
@@ -203,8 +201,9 @@ export default function FormationsPage() {
           présentiel à Bordeaux.
         </p>
       </header>
+      <LignePage className="mt-8" />
 
-      <section aria-label="Catalogue des formations" className="mt-12 grid gap-6 lg:grid-cols-3">
+      <section aria-label="Catalogue des formations" className="mt-10 grid gap-6 lg:grid-cols-3">
         {FORMATIONS.map((formation) => (
           <FormationCard key={formation.id} formation={formation} />
         ))}
@@ -212,13 +211,10 @@ export default function FormationsPage() {
 
       <section
         aria-labelledby="trainer-heading"
-        className="mt-20 grid gap-8 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10 lg:grid-cols-[1.4fr_1fr]"
+        className="mt-20 grid gap-8 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12"
       >
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-            Votre formateur
-          </p>
-          <h2 id="trainer-heading" className="titre titre-section mt-3 text-zinc-900 dark:text-zinc-100">
+          <h2 id="trainer-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
             Quelqu&apos;un qui pratique ce qu&apos;il enseigne
           </h2>
           <div className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
@@ -243,7 +239,10 @@ export default function FormationsPage() {
             </Link>
           </div>
         </div>
-        <ul className="space-y-3 self-center">
+        <div className="self-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/about/portrait.webp" alt="Portrait de Lucas Troteseil" width={800} height={800} loading="lazy" className="mb-6 aspect-square w-full max-w-sm rounded-2xl object-cover" />
+        <ul className="space-y-3">
           {TRAINER.highlights.map((highlight) => (
             <li
               key={highlight}
@@ -254,6 +253,7 @@ export default function FormationsPage() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="formats-heading" className="mt-20">

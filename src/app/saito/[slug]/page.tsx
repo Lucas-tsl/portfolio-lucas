@@ -391,7 +391,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
       {/* Autres extensions */}
       <section className="mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800" aria-labelledby="others-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="others-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 id="others-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
             Autres extensions Saito
           </h2>
           <Link href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400">

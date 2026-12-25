@@ -7,6 +7,8 @@ category: "Projet / 3D"
 tags: ["threejs", "webgl", "jeu-video", "e-commerce", "webrtc", "essayage-virtuel", "groupe-novi"]
 publishedAt: "2026-12-23"
 updatedAt: "2026-12-24"
+cover: "/images/projects/ville-groupe-novi/panorama-soir"
+coverAlt: "La ville en 3D de nuit : boutiques éclairées, guirlandes et fontaine sous une aurore boréale verte"
 status: "Publié"
 ---
 
