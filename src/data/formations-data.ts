@@ -26,3 +26,4 @@ export const FORMATION_FORMATS = formations.formats;
 export const TRAINER = formations.formateur;
 export const FORMATION_STEPS = formations.etapes;
 export const FORMATION_FAQ = formations.questions;
+export const FORMATIONS_PAGE = formations.page;

@@ -1,0 +1,129 @@
+{
+  "maj": "2026-12-25",
+  "mentions": {
+    "titre": "Mentions légales",
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Éditeur du site",
+        "texte": "**Lucas Troteseil**\nChef de projet Data / IA & Développeur Web\nBordeaux, France\nEmail : [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr)\nDirecteur de la publication : Lucas Troteseil\n\nCe site est un portfolio personnel. Les formations qui y sont présentées sont proposées gratuitement, à titre bénévole : aucune activité commerciale n'est exercée sur ce site."
+      },
+      {
+        "titre": "Hébergeur",
+        "texte": "**Cloudflare, Inc.**\n101 Townsend Street\nSan Francisco, CA 94107 — États-Unis\nTéléphone : +1 888 993 5273\n[cloudflare.com](https://www.cloudflare.com)"
+      },
+      {
+        "titre": "Propriété intellectuelle",
+        "texte": "Les contenus créés pour ce site (textes, images, code source, structure) sont la propriété de Lucas Troteseil. Toute reproduction, représentation, modification ou exploitation, totale ou partielle, sans autorisation préalable et écrite est strictement interdite.\n\nDans la ville du Groupe Novi (/ville) et le miroir d'essayage (/essayage), les noms, logos, photos, vidéos et produits des marques Les Senteurs Gourmandes, Physiomins, Jozz Beauty et Pur Eden appartiennent à leurs propriétaires respectifs. Les autres marques et logos cités sur le site restent la propriété de leurs titulaires."
+      },
+      {
+        "titre": "La ville du Groupe Novi",
+        "texte": "La ville est un projet personnel de démonstration, pas un site officiel du Groupe Novi. Le panier et la caisse sont simulés, rien n'y est vendu ni débité. Les achats se font sur le site de chaque marque, à ses conditions ; les prix et les produits affichés dans le jeu sont donnés à titre indicatif. Les vendeurs des boutiques sont des intelligences artificielles : leurs réponses peuvent contenir des erreurs et ne remplacent pas l'avis d'un professionnel de santé."
+      },
+      {
+        "titre": "Liens hypertextes",
+        "texte": "Ce site contient des liens vers des sites tiers (GitHub, LinkedIn, WordPress.org, YouTube, Instagram, boutiques des marques du Groupe Novi). Lucas Troteseil n'est pas responsable du contenu de ces sites et ne saurait être tenu pour responsable des dommages résultant de leur utilisation."
+      },
+      {
+        "titre": "Données personnelles",
+        "texte": "Les données traitées par le site (formulaire de contact, forum, ville et miroir d'essayage) le sont conformément à la [politique de confidentialité](/politique-confidentialite)."
+      },
+      {
+        "titre": "Droit applicable",
+        "texte": "Le présent site est soumis au droit français. En cas de litige, les tribunaux français seront seuls compétents."
+      }
+    ]
+  },
+  "confidentialite": {
+    "titre": "Politique de confidentialité",
+    "intro": "Dernière mise à jour : 25 décembre 2026",
+    "sections": [
+      {
+        "titre": "Responsable du traitement",
+        "texte": "**Lucas Troteseil**\nEmail : [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr)"
+      },
+      {
+        "titre": "Données collectées",
+        "texte": "Le formulaire de contact enregistre uniquement ce que vous y saisissez :\n\n- **Nom** — pour personnaliser la réponse\n- **Adresse email** — pour répondre à la demande\n- **Message** — contenu de la demande\n\nLe forum, la ville du Groupe Novi et le miroir d'essayage sont décrits plus bas.\n\nAucune donnée n'est collectée à des fins de prospection, de profilage ou de revente."
+      },
+      {
+        "titre": "Finalité et base légale",
+        "texte": "Les données du formulaire de contact servent exclusivement à répondre à votre demande, sur la base de l'intérêt légitime (article 6.1.f du RGPD)."
+      },
+      {
+        "titre": "Destinataires",
+        "texte": "Les données transmises via le formulaire sont acheminées par le service **Resend** (Resend, Inc. — États-Unis), utilisé comme prestataire d'envoi d'emails, et conservées dans une base de données hébergée par **Cloudflare** (Cloudflare, Inc. — stockage principal en Europe de l'Ouest), accessible uniquement par Lucas Troteseil afin d'assurer le suivi des demandes. Elles ne sont communiquées à aucun autre tiers.\n\nResend et Cloudflare sont des sociétés américaines : des données peuvent être traitées aux États-Unis. Ces transferts sont encadrés par le Data Privacy Framework entre l'Union européenne et les États-Unis, auquel les deux sociétés déclarent adhérer, et par les clauses contractuelles types de la Commission européenne ([Resend](https://resend.com/legal/dpa), [Cloudflare](https://www.cloudflare.com/fr-fr/privacypolicy/))."
+      },
+      {
+        "titre": "Durée de conservation",
+        "texte": "Les données du formulaire de contact sont conservées pendant une durée maximale de **3 ans** à compter de la dernière interaction, puis supprimées automatiquement de la base de suivi. Une copie de sauvegarde, gardée huit semaines au plus sur un ordinateur du propriétaire du site, permet de les récupérer après une panne. Les durées propres au forum et à la ville sont indiquées dans leurs sections."
+      },
+      {
+        "titre": "Vos droits",
+        "texte": "Conformément au RGPD, vous disposez des droits suivants sur vos données :\n\n- Droit d'**accès**\n- Droit de **rectification**\n- Droit à l'**effacement** (droit à l'oubli)\n- Droit à la **limitation** du traitement\n- Droit d'**opposition**\n\nPour exercer ces droits, contactez : [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr)\n\nVous pouvez également introduire une réclamation auprès de la [CNIL](https://www.cnil.fr) (Commission Nationale de l'Informatique et des Libertés)."
+      },
+      {
+        "titre": "Cookies et stockage local",
+        "texte": "Ce site n'utilise aucun cookie de traçage, de mesure d'audience ou de ciblage publicitaire. Le seul cookie que le site dépose chez ses visiteurs est celui du forum (« forum_auteur », voir plus bas), si vous y publiez un message. L'espace d'administration, réservé au propriétaire du site, utilise en plus des cookies techniques de connexion qui ne sont jamais déposés chez les visiteurs.\n\nVos préférences (thème clair ou sombre, options d'accessibilité), les chiffres saisis dans le simulateur logement (jamais envoyés, effaçables depuis la page) et, dans la ville, vos réglages, votre panier et vos looks sont gardés dans le stockage local de votre navigateur. Vous pouvez les effacer à tout moment dans les réglages du navigateur. Ces usages sont nécessaires aux fonctions que vous utilisez et ne demandent pas de consentement : c'est pourquoi il n'y a pas de bandeau. Seules les vidéos YouTube de la ville demandent votre accord, au moment de les lancer.\n\nLa fréquentation des pages du site, hors ville et miroir d'essayage, est mesurée avec Cloudflare Web Analytics. Un petit script envoie à Cloudflare la page vue, la page d'où vous venez et les temps de chargement. Selon [Cloudflare](https://developers.cloudflare.com/speed/observatory/rum-beacon/), il n'enregistre ni ne lit rien dans votre navigateur (ni cookie, ni stockage local), et votre adresse IP, reçue comme pour toute connexion, est écartée sans être conservée. Ces mesures servent seulement à des statistiques globales, sans suivi d'un site à l'autre.\n\nLe site tient aussi ses propres compteurs anonymes sur ces pages : pages vues, nombre de visites, site d'où vient la visite (son nom de domaine seulement), pays, type d'appareil (téléphone, tablette ou ordinateur) et clics vers d'autres sites, l'adresse e-mail ou le CV. Ce sont des totaux par jour, séparés les uns des autres, sans cookie, sans adresse IP enregistrée ni identifiant : ils ne permettent pas de retrouver un visiteur. Ils servent seulement à savoir quelles pages sont utiles, ne sont transmis à personne et sont effacés après 13 mois. Rien n'est compté si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).\n\nLe formulaire de contact est protégé contre les robots par Cloudflare Turnstile. Ce service analyse des signaux techniques du navigateur (sans cookie publicitaire ni suivi entre sites) dans le seul but de distinguer un visiteur humain d'un programme automatisé."
+      },
+      {
+        "titre": "Le forum",
+        "texte": "Le forum (/blog/forum) ne demande ni compte ni adresse e-mail. Pour chaque message, sont enregistrés dans la base Cloudflare du site : le pseudo choisi, le texte, la date et l'adresse IP. Le pseudo et le texte sont publiés ; l'adresse IP ne l'est jamais. Elle sert à limiter le spam et à exclure un auteur qui ne respecte pas la charte, et elle est conservée un an, comme l'impose aux hébergeurs de contenus le décret n° 2021-1362 pris pour l'application de la LCEN, puis effacée. Base légale : l'intérêt légitime (faire vivre un espace d'échange protégé des abus) et cette obligation légale.\n\nUn cookie technique, « forum_auteur » (identifiant aléatoire, valable un an, seule son empreinte est stockée), reconnaît votre navigateur d'un message à l'autre pour publier directement vos messages une fois le premier approuvé. Il est strictement nécessaire au service demandé et ne sert à aucun suivi. Votre pseudo est aussi mémorisé dans votre navigateur (stockage local) pour ne pas avoir à le retaper. Les envois sont protégés par Cloudflare Turnstile, comme le formulaire de contact.\n\nLes messages restent publiés tant que la discussion existe. Pour faire supprimer vos messages, écrivez à contact@lucas-troteseil.fr en indiquant leur adresse. Règles complètes : charte du forum (/blog/forum/charte)."
+      },
+      {
+        "titre": "Le mini-jeu « La ville du Groupe Novi »",
+        "texte": "Le jeu (page /ville) compte de façon anonyme ce qui s'y passe : nombre de visites, boutiques visitées, produits pris en main et temps passé, panneaux consultés, fonctions utilisées (vendeur, vidéos, quêtes, miroir d'essayage et looks essayés, jamais une image), ajouts au panier, passages en caisse et commandes fictives, clics vers les sites des marques. Ces mesures servent seulement à savoir ce qui est utilisé et à améliorer le jeu. Ce ne sont que des totaux par jour, sans cookie, sans adresse IP enregistrée, sans pseudo ni identifiant : il est impossible d'y retrouver un visiteur. Ces totaux sont conservés 90 jours dans la base Cloudflare du site, puis effacés automatiquement.\n\nVos réglages et vos statistiques personnelles restent dans votre navigateur (stockage local) et ne sont jamais envoyés ; votre pseudo et l'apparence de votre personnage y sont aussi mémorisés pour la prochaine visite.\n\nPour jouer à plusieurs, votre pseudo, votre personnage, votre position, le produit que vous tenez, vos gestes et vos messages passent en direct par un salon hébergé par Cloudflare, comme le site. Ils ne sont pas enregistrés et disparaissent à votre départ. Vos messages ne sont transmis qu'aux visiteurs à moins de 22 mètres dans la ville. Contre les abus, le salon garde pendant votre visite une empreinte illisible de votre adresse IP ; si plusieurs visiteurs vous signalent, elle est conservée 15 minutes, puis effacée. Si ce salon est en panne, le jeu utilise un serveur de secours hébergé chez Render, qui n'enregistre rien non plus.\n\nSi vous activez le micro, ou si vous acceptez d'écouter les voix proches, la voix est échangée directement entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de l'autre visiteur, sauf si la connexion passe par le relais de Cloudflare. Quand ce relais n'est pas disponible, votre navigateur interroge un serveur de Google (STUN) pour établir la liaison : Google reçoit alors votre adresse IP, jamais votre voix.\n\n{#essayage} Le miroir d'essayage Jozz Beauty (page /essayage) n'utilise la caméra que si vous l'activez. Les points du visage sont calculés dans votre navigateur, uniquement pour placer le maquillage : ni l'image, ni ces points ne sont envoyés ou enregistrés, et la caméra se coupe quand vous fermez le miroir. Une photo n'est gardée que si vous la téléchargez vous-même. Il en va de même si vous choisissez une photo au lieu de la caméra. Les looks que vous enregistrez (des teintes, jamais une image) restent dans votre navigateur.\n\nLes fiches produit proposent des vidéos des marques. Les vignettes des vidéos YouTube passent par notre serveur : YouTube ne reçoit rien tant que vous ne lancez pas une vidéo. Elle est alors lue par YouTube, dans son mode de confidentialité avancée (youtube-nocookie.com) : YouTube (Google) reçoit votre adresse IP et peut lire ou enregistrer des informations dans votre navigateur. Votre accord est demandé avant la première vidéo, et vous pouvez le retirer sous les vidéos de chaque fiche. Voir les [règles de Google](https://policies.google.com/privacy?hl=fr).\n\nD'autres extraits sont hébergés sur le site de la marque. Leur aperçu s'affiche dès l'ouverture de la fiche produit : le site de la marque reçoit alors votre adresse IP, comme si vous le visitiez.\n\nAu comptoir de chaque boutique, un vendeur virtuel répond à vos questions. C'est une intelligence artificielle, pas une personne. Votre message et vos trois dernières demandes sont envoyés au service Workers AI de Cloudflare, le temps de préparer la réponse : le site ne les enregistre pas, et Cloudflare indique ne pas les conserver ni s'en servir pour entraîner des modèles. Votre adresse IP sert seulement, en mémoire, à limiter le nombre de demandes ; seul un compteur d'usage par jour est gardé. N'écrivez rien de personnel : un message qui contient un e-mail ou un numéro de téléphone n'est pas envoyé. La lecture à voix haute utilise la voix de votre navigateur et peut être coupée.\n\nLes liens vers les boutiques des marques portent des paramètres « utm » (source du clic, sans aucune donnée vous concernant) pour que chaque marque sache que la visite vient du jeu."
+      }
+    ]
+  },
+  "accessibilite": {
+    "titre": "Déclaration d'accessibilité",
+    "intro": "Établie le 15 juin 2026 — Mise à jour le 25 décembre 2026",
+    "sections": [
+      {
+        "titre": "Introduction",
+        "texte": "Lucas Troteseil s'engage à rendre son site internet accessible, conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005.\n\nLa présente déclaration d'accessibilité s'applique au site **lucas-troteseil.fr**. Elle a été établie le 15 juin 2026 sur la base d'une évaluation interne réalisée le 15 juin 2026 selon le Référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1.2."
+      },
+      {
+        "titre": "État de conformité",
+        "texte": "Le site **lucas-troteseil.fr** est **partiellement conforme** au RGAA. Cette conformité partielle s'explique par l'existence de non-conformités résiduelles et de contenus en cours d'amélioration."
+      },
+      {
+        "titre": "Contenus conformes",
+        "texte": "- Présence de titres de page et d'une structure sémantique HTML sur toutes les pages.\n- Navigation clavier disponible sur les menus, liens et actions principales.\n- Panneau de réglages (taille du texte, contraste élevé, police dyslexie, animations réduites, lecture vocale…) accessible depuis l'icône Accessibilité du menu, ou dans le menu sur mobile.\n- Libellés explicites sur les liens de navigation et boutons d'action.\n- Structuration des contenus favorisant la compréhension et l'orientation.\n- Gestion du mode sombre / clair sans dépendance aux seules couleurs.\n- Attributs `alt` présents sur les éléments visuels significatifs."
+      },
+      {
+        "titre": "Contenus non conformes",
+        "texte": "- Certains contrastes de couleurs peuvent être insuffisants selon les contextes d'affichage.\n- Des composants interactifs (filtres, formulaires) nécessitent une harmonisation ARIA complémentaire.\n- Les animations (Framer Motion) ne sont pas encore systématiquement désactivées via `prefers-reduced-motion`.\n- L'absence d'un lien d'évitement vers le contenu principal."
+      },
+      {
+        "titre": "Stratégie d'amélioration",
+        "texte": "- Audit régulier des pages prioritaires (Accueil, Blog, Contact, À propos).\n- Correction progressive des contrastes, labels et associations de champs.\n- Intégration de `prefers-reduced-motion` sur toutes les animations.\n- Ajout d'un lien d'évitement vers le contenu principal.\n- Vérification clavier avant chaque mise en production.\n- Mise à jour de la présente déclaration à chaque évolution significative."
+      },
+      {
+        "titre": "Retour d'information et contact",
+        "texte": "Si vous ne parvenez pas à accéder à un contenu ou à un service, vous pouvez me contacter pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.\n\n**Email :** [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr)\n\n[Accéder au formulaire de contact →](/#contact)"
+      },
+      {
+        "titre": "Environnement de test",
+        "texte": "- Système d'exploitation : macOS.\n- Site testé en environnement de production : lucas-troteseil.fr.\n- Évaluation basée sur un parcours utilisateur représentatif (navigation, formulaire, pages légales, blog)."
+      },
+      {
+        "titre": "Technologies utilisées",
+        "texte": "- **Framework :** Next.js 16.5 (React 19)\n- **Langage :** TypeScript\n- **Styles :** Tailwind CSS v4\n- **Animations :** Framer Motion\n- **Gestion des thèmes :** next-themes\n- **Déploiement :** Cloudflare Workers"
+      },
+      {
+        "titre": "Technologies d'assistance et navigateurs",
+        "texte": "- Lecteur d'écran : VoiceOver (macOS).\n- Navigation clavier seule (tabulation, focus visible, activation des contrôles).\n- Navigateurs : Safari, Chrome, Firefox, Edge."
+      },
+      {
+        "titre": "Outils de vérification",
+        "texte": "- Colour Contrast Analyser\n- WCAG Contrast Checker\n- Validateur HTML du W3C\n- HeadingsMap\n- Outils de développement navigateurs (inspection ARIA, ordre de tabulation)"
+      },
+      {
+        "titre": "Voies de recours",
+        "texte": "Si vous constatez un défaut d'accessibilité qui vous empêche d'accéder à un contenu ou à une fonctionnalité, et que vous n'obtenez pas de réponse satisfaisante, vous pouvez saisir le **Défenseur des droits**.\n\n- Formulaire en ligne : [formulaire.defenseurdesdroits.fr](https://formulaire.defenseurdesdroits.fr/)\n- Délégué territorial : [defenseurdesdroits.fr/saisir/delegues](https://www.defenseurdesdroits.fr/saisir/delegues)\n- Courrier postal (sans affranchissement) :\n  Défenseur des droits — Libre réponse 71120 — 75342 Paris CEDEX 07"
+      }
+    ]
+  }
+}

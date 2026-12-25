@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CalendarClock, GraduationCap, HelpCircle } from "lucide-react";
-import { MASTER_ITEMS, type MasterCategory, type MasterItem } from "@/data/master-m2-data";
+import { MASTER_ITEMS, MASTER_PAGE as page, type MasterCategory, type MasterItem } from "@/data/master-m2-data";
 import { modif } from "@/lib/contenus/reperes";
 
 type Priority = "Urgent" | "À préparer" | "Plus tard" | "Facultatif" | "À clarifier" | "Passé";
@@ -186,30 +186,30 @@ export function MasterDashboard() {
         <strong className="text-zinc-900 dark:text-zinc-100">{unknown.length}</strong> n&apos;ont pas encore de date.
       </p>
 
-      <section aria-label="Chiffres clés" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Prochaine échéance" value={next ? String(next.jours) : "—"} unit="j" sub={next?.titre ?? "Plus rien à venir"} />
+      <section {...modif("master", "page", "cartes")} aria-label="Chiffres clés" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label={page.cartes.prochaine} value={next ? String(next.jours) : "—"} unit="j" sub={next?.titre ?? "Plus rien à venir"} />
         <StatCard
-          label="Épreuves de janvier"
+          label={page.cartes.janvier}
           value={certif === null ? "—" : String(Math.max(0, certif))}
           unit="j"
-          sub="Études de cas BC1, BC2 et jeux de rôle BC1, BC4 (25 au 27/01)"
+          sub={page.cartes.janvierTexte}
         />
         <StatCard
-          label="Rendu final"
+          label={page.cartes.rendu}
           value={rendu === null ? "—" : String(Math.max(0, rendu))}
           unit="j"
-          sub="Thèse, ZIP et support, le 22/08/2027 à 23h59"
+          sub={page.cartes.renduTexte}
         />
-        <StatCard label="Sans date" value={String(unknown.length)} sub="À demander à l'école ou à l'intervenant" />
+        <StatCard label={page.cartes.sansDate} value={String(unknown.length)} sub={page.cartes.sansDateTexte} />
       </section>
 
-      <section aria-labelledby="frise-heading" className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <section {...modif("master", "page", "frise")} aria-labelledby="frise-heading" className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="frise-heading" className="flex items-center gap-2 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             <CalendarClock size={20} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Frise de l&apos;année
+            {page.frise.titre}
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Pointillés : aujourd&apos;hui. Plus le point est gros, plus l&apos;enjeu est fort.</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">{page.frise.aide}</p>
         </div>
         <div className="mt-6">
           <Timeline items={ranked} today={today} />
@@ -217,12 +217,12 @@ export function MasterDashboard() {
       </section>
 
       <section aria-labelledby="priorites-heading">
-        <h2 id="priorites-heading" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 {...modif("master", "page", "venir")} id="priorites-heading" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
           <GraduationCap size={22} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          À venir, par ordre de priorité
+          {page.venir.titre}
         </h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Urgent : moins de 3 semaines, ou épreuve certifiante à moins de 2 mois. Ensuite, l&apos;échéance la plus proche passe devant, puis l&apos;enjeu.
+        <p {...modif("master", "page", "venir", "aide")} className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          {page.venir.aide}
         </p>
         <ol className="mt-6 space-y-3">
           {upcoming.map((item) => (
@@ -277,9 +277,9 @@ export function MasterDashboard() {
 
       {unknown.length > 0 && (
         <section aria-labelledby="clarifier-heading">
-          <h2 id="clarifier-heading" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 {...modif("master", "page", "clarifier")} id="clarifier-heading" className="flex items-center gap-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             <HelpCircle size={22} className="text-amber-500" aria-hidden="true" />
-            Sans date : à clarifier
+            {page.clarifier}
           </h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {unknown.map((item) => (
@@ -295,8 +295,8 @@ export function MasterDashboard() {
 
       {past.length > 0 && (
         <section aria-labelledby="passe-heading">
-          <h2 id="passe-heading" className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Déjà passé
+          <h2 {...modif("master", "page", "passe")} id="passe-heading" className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            {page.passe}
           </h2>
           <ul className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800">
             {past.map((item) => (

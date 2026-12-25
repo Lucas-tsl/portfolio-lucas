@@ -16,3 +16,4 @@ export const cvEducation: CvEntry[] = cv.etudes;
 export const cvSkills: CvPair[] = cv.competences;
 export const cvCertifications = cv.certifications;
 export const cvMore: CvPair[] = cv.plus;
+export const cvRubriques = cv.rubriques;

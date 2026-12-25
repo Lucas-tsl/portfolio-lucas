@@ -1,10 +1,15 @@
 import path from "node:path";
-import Link from "next/link";
+
 import { ALaUne } from "@/components/sections/a-la-une";
 import { BlogBrowser } from "@/components/sections/blog-browser";
 import { LignePage } from "@/components/ui/ligne-page";
 import { readContentDirectory } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
+import { Riche } from "@/components/ui/texte-riche";
+import { BLOG } from "@/data/blog-data";
+import { modif, modifArticle } from "@/lib/contenus/reperes";
+
+const { page } = BLOG;
 
 export const metadata = {
   title: "Blog",
@@ -52,24 +57,21 @@ export default function BlogPage() {
   return (
     <main id="main" className="mx-auto w-full container-site px-6 py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }} />
-      <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">
-        Articles et retours d&apos;expérience
-      </h1>
-      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-        Un espace pour publier des articles de fond : plugin WordPress, SEO, IA,
-        productivité, et idées utiles pour l&apos;équipe ou les visiteurs du portfolio.
-      </p>
-      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-        Une question ?{" "}
-        <Link href="/blog/forum" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400">
-          Posez-la sur le forum
-        </Link>
-        , un pseudo suffit.
-      </p>
+      <div {...modif("blog", "page")}>
+        <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">
+          {page.titre}
+        </h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {page.intro}
+        </p>
+        <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <Riche texte={page.forum} styles={{ lien: "font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400" }} />
+        </p>
+      </div>
 
       {une && (
         <div className="mt-10">
-          <ALaUne href={`/blog/${une.slug}`} image={une.cover} alt={une.coverAlt} titre={une.title} texte={une.summary} action="Lire l'article" />
+          <ALaUne href={`/blog/${une.slug}`} image={une.cover} alt={une.coverAlt} titre={une.title} texte={une.summary} action={page.bouton} repere={modifArticle(une.slug)} />
         </div>
       )}
       <LignePage className="mt-8" />

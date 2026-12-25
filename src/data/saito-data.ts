@@ -4,7 +4,7 @@ import saito from "../../content/site/saito.json";
 /**
  * Gamme Saito : extensions WordPress (et module PrestaShop) de Lucas.
  * Textes : content/site/saito.json, modifiables dans /admin/contenus.
- * Une entrée = une page /saito/[slug] ; la documentation détaillée est dans content/docs/saito/[slug].md.
+ * Une entrée = une page /saito/[slug] ; la documentation détaillée est dans content/site/saito-docs.json.
  * Versions : celles publiées (WordPress.org, sinon « Stable tag » du readme.txt du dépôt). À mettre à jour à chaque release.
  */
 
@@ -13,12 +13,10 @@ export type WooCommerceNeed = "requis" | "optionnel" | "non";
 
 export type SaitoGroup = "engagement" | "catalogue" | "contenu" | "performance";
 
-export const SAITO_GROUPS: { value: SaitoGroup; label: string; description: string }[] = [
-  { value: "engagement", label: "Engagement & conversion",   description: "Retenir le visiteur et l'aider à commander" },
-  { value: "catalogue",  label: "Fiches produit",            description: "Mieux présenter et expliquer les produits" },
-  { value: "contenu",    label: "Contenu, SEO & conformité", description: "Être trouvé localement et rester transparent" },
-  { value: "performance", label: "Performance",              description: "Des pages servies plus vite" },
-];
+type Famille = { label: string; description: string };
+export const SAITO_GROUPS = Object.entries(saito.familles as Record<SaitoGroup, Famille>).map(([value, f]) => ({ value: value as SaitoGroup, ...f }));
+export const SAITO_PAGE = saito.page;
+export const SAITO_FICHE = saito.fiche;
 
 /** Licence par défaut des extensions WordPress */
 export const GPL2 = { label: "GPL v2 ou plus", url: "https://www.gnu.org/licenses/gpl-2.0.html" };

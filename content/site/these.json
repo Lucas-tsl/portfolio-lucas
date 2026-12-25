@@ -524,5 +524,67 @@
         "Jeu de rôle client BC5 : changement d'environnement, objections, réclamations (30 min)"
       ]
     }
-  ]
+  ],
+  "cles": [
+    {
+      "titre": "Cadrage",
+      "date": "2026-12-31",
+      "texte": "Partie 1 : entreprise, marché, problématique"
+    },
+    {
+      "titre": "Épreuves de janvier",
+      "date": "2027-01-25",
+      "texte": "Études de cas BC1, BC2 et jeux de rôle (25 au 27/01)"
+    },
+    {
+      "titre": "Rendu final",
+      "date": "2027-08-22",
+      "texte": "Thèse, ZIP et support, à 23h59"
+    },
+    {
+      "titre": "Soutenance",
+      "date": "2027-09-03",
+      "texte": "90 min, jeu de rôle BC5 inclus"
+    }
+  ],
+  "methode": [
+    {
+      "titre": "Méthode",
+      "texte": "Scrum allégé : sprints de 2 à 3 semaines calés sur le rythme de l'alternance, avec un backlog unique."
+    },
+    {
+      "titre": "Outils",
+      "texte": "GitHub Projects (Kanban : À faire, En cours, Fait), dépôt Git pour le code, ce tableau de bord pour le suivi."
+    },
+    {
+      "titre": "Rituels",
+      "texte": "Point hebdomadaire avec le tuteur NOVI, revue en fin de sprint (démo + mise à jour de cette page), rétrospective courte."
+    },
+    {
+      "titre": "Rédaction",
+      "texte": "Une partie de thèse rédigée à la fin de chaque phase, pour ne pas tout écrire en été."
+    }
+  ],
+  "page": {
+    "etiquette": "Thèse professionnelle · RNCP 37137 · 2026-2027",
+    "ongletSujet": "Sujet et problématique",
+    "ongletGestion": "Gestion du projet",
+    "problematique": "Problématique",
+    "contexte": "Contexte",
+    "questions": "Questions de recherche",
+    "objectifs": "Objectifs et critères de réussite",
+    "solution": "Solution envisagée",
+    "solutionNote": "Hypothèse de départ, à confirmer par l'audit des données et la comparaison des scénarios.",
+    "gestion": "Voir la gestion du projet : planning, avancement et livrables →",
+    "annee": "Les échéances de toute l'année sont sur le [tableau de bord du Mastère 2](/master).",
+    "avancement": "Avancement",
+    "methode": "Comment on procède",
+    "echeances": "Échéances",
+    "echeancesNote": "Les jalons de thèse (décembre, mars, mai) n'ont pas de date précise dans le guide : la fin du mois sert de repère.",
+    "planning": "Planning par phase",
+    "livrables": "Ce qu'il faut rendre à la fin",
+    "livrablesNote": "D'après le guide des évaluations certificatives (V2 du 30/09/2026). Nommage : NOM_PRENOM_PROJET.pdf et NOM_PRENOM_PREZ.pdf.",
+    "plan": "Plan du dossier de thèse",
+    "risques": "Risques identifiés"
+  }
 }

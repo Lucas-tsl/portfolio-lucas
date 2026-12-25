@@ -140,5 +140,15 @@
       "label": "Mobilité",
       "text": "Bordeaux, hybride ou à distance, permis B"
     }
-  ]
+  ],
+  "rubriques": {
+    "titre": "Mon CV",
+    "bouton": "Télécharger le PDF",
+    "experience": "Expérience",
+    "projets": "Projets",
+    "etudes": "Formation",
+    "competences": "Compétences",
+    "certifications": "Certifications",
+    "plus": "En plus"
+  }
 }

@@ -4,6 +4,7 @@ import { m as motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -67,31 +68,32 @@ export function HeroSection() {
             initial={{ y: 12 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.45, ease, delay: 0.3 }}
+            {...modif("accueil", "boutons")}
             className="mt-8 flex flex-wrap gap-3"
           >
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-emerald-500/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
-              Me contacter
+              {ACCUEIL.boutons.contact}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Voir mon GitHub (nouvel onglet)"
+              aria-label={`${ACCUEIL.boutons.github} (nouvel onglet)`}
               className="inline-flex items-center rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-100 dark:hover:bg-zinc-900 lg:border-white/55 lg:text-white lg:hover:bg-white/15 lg:dark:border-white/55 lg:dark:hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
-              Voir mon GitHub
+              {ACCUEIL.boutons.github}
             </a>
             <a
               href="/cv"
-              aria-label="Voir et télécharger mon CV"
+              aria-label={`${ACCUEIL.boutons.cv} : voir et télécharger`}
               className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-100 dark:hover:bg-zinc-900 lg:border-white/55 lg:text-white lg:hover:bg-white/15 lg:dark:border-white/55 lg:dark:hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
               <Download size={15} aria-hidden="true" />
-              Mon CV
+              {ACCUEIL.boutons.cv}
             </a>
           </motion.div>
         </div>

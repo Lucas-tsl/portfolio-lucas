@@ -28,16 +28,8 @@ export interface Tool {
 
 export const TOOLS_UPDATED = outils.maj;
 
-export const TOOL_CATEGORIES: { value: ToolCategory; label: string; description: string }[] = [
-  { value: "dev", label: "Développement", description: "Écrire, tester et livrer le code." },
-  { value: "ia", label: "Intelligence artificielle", description: "Aller plus vite, sans déléguer la validation." },
-  { value: "navigateur", label: "Extensions navigateur", description: "Ce qui est installé dans mon Chrome, pro et perso confondus." },
-  { value: "seo", label: "SEO, publicité & mesure", description: "Être trouvé, faire venir, puis mesurer ce qui marche." },
-  { value: "qualite", label: "Qualité & accessibilité", description: "Vérifier avec les outils de référence avant de livrer." },
-  { value: "ecommerce", label: "WordPress & e-commerce", description: "Les plateformes sur lesquelles je construis." },
-  { value: "plugins", label: "Extensions WordPress & modules PrestaShop", description: "Ce que j'installe sur les boutiques de marques que je gère." },
-  { value: "infra", label: "Hébergement & services", description: "Mettre en ligne, envoyer, protéger." },
-  { value: "orga", label: "Organisation, design & contenu", description: "Préparer, documenter, créer et diffuser." },
-];
+type Famille = { label: string; description: string };
+export const TOOL_CATEGORIES = Object.entries(outils.familles as Record<ToolCategory, Famille>).map(([value, f]) => ({ value: value as ToolCategory, ...f }));
+export const OUTILS_PAGE = outils.page;
 
 export const tools = outils.outils as Tool[];

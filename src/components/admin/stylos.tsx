@@ -22,7 +22,9 @@ const reduit = (texte: string) => {
 function cadre(el: Element): { r: DOMRect; carte: boolean } {
   const style = getComputedStyle(el);
   const carte = parseFloat(style.borderTopWidth) > 0 || parseFloat(style.borderLeftWidth) > 0 || style.backgroundColor !== "rgba(0, 0, 0, 0)" || el.tagName === "TR";
-  if (carte) return { r: el.getBoundingClientRect(), carte };
+  // Poste, étape : un bloc avec son petit titre se comporte comme une carte, même sans cadre (sauf dans le CV, où il cacherait les dates)
+  const bloc = !el.closest("#cv-sheet") && !el.matches("h3") && !!el.querySelector("h3") && !el.querySelector("h1,h2");
+  if (carte || bloc) return { r: el.getBoundingClientRect(), carte: true };
   const mots = document.createRange();
   mots.selectNodeContents(el);
   const r = mots.getBoundingClientRect();
@@ -42,11 +44,17 @@ function relever(origine: DOMRect): Stylo[] {
     if (largeur <= 760 && el.closest("#cv-sheet")) continue;
     const { r, carte } = cadre(el);
     const [x, y] = [r.left - origine.left, r.top - origine.top];
+    // Partie entière sans cadre : le stylo se range à côté de son titre, l'entourage montre tout ce qu'il modifie
+    const titre = carte ? null : el.querySelector("h1,h2");
+    const t = titre ? cadre(titre).r : r;
     // À cheval sur le coin d'une carte ; juste après un texte, ou au-dessus de sa fin quand il prend toute la largeur
-    const apres = !carte && r.right + MARGE + TAILLE <= largeur - MARGE;
-    const gauche = Math.min(apres ? r.right + MARGE : r.right - TAILLE / 2, largeur - MARGE - TAILLE);
-    const ligne = Math.min(r.height, parseFloat(getComputedStyle(el).lineHeight) || TAILLE);
-    const haut = apres ? y + (ligne - TAILLE) / 2 : y - (carte ? TAILLE / 2 : TAILLE - 4);
+    // Titres du CV : alignés contre le contenu, leur stylo passe devant
+    const devant = el.matches("#cv-sheet h2");
+    const apres = !carte && t.right + MARGE + TAILLE <= largeur - MARGE;
+    const gauche = devant ? t.left - MARGE - TAILLE : Math.min(apres ? t.right + MARGE : t.right - TAILLE / 2, largeur - MARGE - TAILLE);
+    const ligne = Math.min(t.height, parseFloat(getComputedStyle(titre ?? el).lineHeight) || TAILLE);
+    const y1 = t.top - origine.top;
+    const haut = apres ? y1 + (ligne - TAILLE) / 2 : y1 - (carte ? TAILLE / 2 : TAILLE - 4);
     stylos.push({
       repere, rang, x, y, l: r.width, h: r.height,
       nom: reduit(el.querySelector("h1,h2,h3")?.textContent ?? el.textContent ?? ""),

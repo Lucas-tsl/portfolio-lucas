@@ -1,0 +1,36 @@
+{
+  "maj": "2026-12-25",
+  "liste": {
+    "titre": "Projets",
+    "intro": "Réalisations open-source, projets client et explorations personnelles. Chaque projet répond à un besoin concret — performance, automatisation ou expérience utilisateur."
+  },
+  "une": {
+    "titre": "La ville du Groupe Novi",
+    "texte": "Quatre boutiques à visiter en 3D dans le navigateur, avec plus de 220 vrais produits à prendre en main.",
+    "bouton": "Voir le projet",
+    "alt": "La place de Noël de la ville en 3D : les boutiques Jozz et Pur Eden, le grand sapin et la fontaine sous la neige"
+  },
+  "fiche": {
+    "enLigne": "Voir en ligne",
+    "annonce": "Voir l'annonce",
+    "code": "Code source",
+    "heures": "Heures de travail sur le projet",
+    "captures": "Captures d'écran",
+    "photos": "Photos",
+    "defi": "Le défi",
+    "resultat": "Le résultat",
+    "points": "Points clés",
+    "etapes": "Déroulé du projet",
+    "stack": "Stack technique",
+    "metiers": "Compétences mobilisées",
+    "documentation": "Documentation",
+    "articles": "Articles liés",
+    "article": "Article lié",
+    "lies": "Projet lié",
+    "autres": "Autres projets"
+  },
+  "saito": {
+    "titre": "{nom} fait partie de la gamme Saito",
+    "texte": "Documentation, captures, essai en ligne et téléchargement."
+  }
+}

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { projects } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
 
 // Projets mis en avant sur l'accueil : leur version courte est dans le champ `featured` de portfolio-data.ts
 const FEATURED_PROJECT_IDS = ["kaizen-formations", "ville-groupe-novi"];
@@ -31,16 +32,17 @@ export function ProjectsSection() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
+        {...modif("accueil", "projets")}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease }}
       >
         <h2 id="projects-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          Projets phares
+          {ACCUEIL.projets.titre}
         </h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Deux réalisations en production, de l&apos;idée à la mise en ligne
+          {ACCUEIL.projets.intro}
         </p>
       </motion.div>
 
@@ -163,10 +165,11 @@ export function ProjectsSection() {
 
       <div className="mt-8 flex justify-center">
         <Link
+          {...modif("accueil", "projets", "bouton")}
           href="/projects"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400"
         >
-          Voir tous les projets
+          {ACCUEIL.projets.bouton}
           <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>

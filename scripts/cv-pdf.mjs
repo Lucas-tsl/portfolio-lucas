@@ -146,12 +146,12 @@ const paires = (liste) => (y, dessin) => {
 const blocs = [
   entete,
   trait,
-  rubrique("Expérience", entrees(cv.experience)),
-  rubrique("Projets", entrees(cv.projets)),
-  rubrique("Formation", entrees(cv.etudes, 0.5)),
-  rubrique("Compétences", paires(cv.competences)),
-  rubrique("Certifications", (y, dessin) => paragraphe(dessin ? "P" : null, [[cv.certifications, "normal"]], TEXTE, y, LARGE)),
-  rubrique("En plus", paires(cv.plus)),
+  rubrique(cv.rubriques.experience, entrees(cv.experience)),
+  rubrique(cv.rubriques.projets, entrees(cv.projets)),
+  rubrique(cv.rubriques.etudes, entrees(cv.etudes, 0.5)),
+  rubrique(cv.rubriques.competences, paires(cv.competences)),
+  rubrique(cv.rubriques.certifications, (y, dessin) => paragraphe(dessin ? "P" : null, [[cv.certifications, "normal"]], TEXTE, y, LARGE)),
+  rubrique(cv.rubriques.plus, paires(cv.plus)),
 ];
 
 const place = HAUTEUR - HAUT - BAS;

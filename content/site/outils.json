@@ -1015,5 +1015,57 @@
       "when": "Sur les boutiques PrestaShop qui expédient avec Colissimo.",
       "how": "Point relais, étiquettes et suivi depuis le back-office."
     }
-  ]
+  ],
+  "familles": {
+    "dev": {
+      "label": "Développement",
+      "description": "Écrire, tester et livrer le code."
+    },
+    "ia": {
+      "label": "Intelligence artificielle",
+      "description": "Aller plus vite, sans déléguer la validation."
+    },
+    "navigateur": {
+      "label": "Extensions navigateur",
+      "description": "Ce qui est installé dans mon Chrome, pro et perso confondus."
+    },
+    "seo": {
+      "label": "SEO, publicité & mesure",
+      "description": "Être trouvé, faire venir, puis mesurer ce qui marche."
+    },
+    "qualite": {
+      "label": "Qualité & accessibilité",
+      "description": "Vérifier avec les outils de référence avant de livrer."
+    },
+    "ecommerce": {
+      "label": "WordPress & e-commerce",
+      "description": "Les plateformes sur lesquelles je construis."
+    },
+    "plugins": {
+      "label": "Extensions WordPress & modules PrestaShop",
+      "description": "Ce que j'installe sur les boutiques de marques que je gère."
+    },
+    "infra": {
+      "label": "Hébergement & services",
+      "description": "Mettre en ligne, envoyer, protéger."
+    },
+    "orga": {
+      "label": "Organisation, design & contenu",
+      "description": "Préparer, documenter, créer et diffuser."
+    }
+  },
+  "page": {
+    "entete": {
+      "titre": "Boîte à outils",
+      "intro": "Les {nombre} outils, extensions et services que j'utilise vraiment pour développer, mesurer et livrer des sites e-commerce. Cliquez sur un logo pour voir quand je le sors et comment je m'en sers, avec le projet ou l'article qui le montre en situation.",
+      "mention": "Aucun lien affilié."
+    },
+    "annonce": "Nouveau : mon [simulateur logement](/outils/simulateur-logement) compare vos solutions avec l'APL et la prime d'activité estimées.",
+    "fin": {
+      "titre": "Envie d'apprendre à vous en servir ?",
+      "texte": "Search Console, PageSpeed Insights, WordPress ou l'IA au quotidien : plusieurs de ces outils sont au programme de mes formations gratuites.",
+      "formations": "Voir les formations",
+      "contact": "Me contacter"
+    }
+  }
 }

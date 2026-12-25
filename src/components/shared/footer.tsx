@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { Github, Linkedin, Star } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
+import { COMMUN } from "@/data/commun-data";
+import { modif } from "@/lib/contenus/reperes";
 
 const siteLinks = [
-  { href: "/saito", label: "Extensions Saito" },
-  { href: "/outils", label: "Boîte à outils" },
-  { href: "/formations", label: "Formations" },
-  { href: "/blog/forum", label: "Forum" },
+  { href: "/saito", label: COMMUN.pied.saito },
+  { href: "/outils", label: COMMUN.pied.outils },
+  { href: "/formations", label: COMMUN.pied.formations },
+  { href: "/blog/forum", label: COMMUN.pied.forum },
 ];
 
 const legalLinks = [
-  { href: "/mentions-legales", label: "Mentions légales" },
-  { href: "/politique-confidentialite", label: "Confidentialité" },
-  { href: "/accessibilite", label: "Accessibilité" },
+  { href: "/mentions-legales", label: COMMUN.pied.mentions },
+  { href: "/politique-confidentialite", label: COMMUN.pied.confidentialite },
+  { href: "/accessibilite", label: COMMUN.pied.accessibilite },
 ];
 
 export function Footer() {
@@ -20,7 +22,7 @@ export function Footer() {
     <footer className="border-t border-zinc-200 dark:border-zinc-800">
       <div className="mx-auto w-full container-site px-6 py-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-3">
+          <div {...modif("commun", "pied")} className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{profile.name}</p>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">{profile.title}</p>
             <nav aria-label="Pages du site" className="flex flex-wrap gap-x-4 gap-y-1">
@@ -39,13 +41,14 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-4">
             {profile.googleReview && (
               <a
+                {...modif("commun", "pied", "avis")}
                 href={profile.googleReview}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 <Star className="h-4 w-4" aria-hidden="true" />
-                Laisser un avis Google
+                {COMMUN.pied.avis}
               </a>
             )}
             <a
@@ -83,8 +86,8 @@ export function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col gap-3 border-t border-zinc-100 pt-6 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            © {new Date().getFullYear()} {profile.name}. Tous droits réservés.
+          <p {...modif("commun", "pied", "droits")} className="text-xs text-zinc-500 dark:text-zinc-400">
+            © {new Date().getFullYear()} {profile.name}. {COMMUN.pied.droits}
           </p>
           <nav className="flex flex-wrap gap-4" aria-label="Liens légaux">
             {legalLinks.map((link) => (

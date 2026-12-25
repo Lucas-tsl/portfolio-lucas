@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-24",
+  "maj": "2026-12-25",
   "debutNovi": "2024-09-01",
   "novi": [
     {
@@ -9,7 +9,7 @@
       "duration": "9 mois",
       "type": "Alternance",
       "current": true,
-      "description": "Je soutiens des marques comme Les Senteurs Gourmandes, Jozz Beauty, Physiomins et Pur Eden dans le développement, l'optimisation et le positionnement stratégique de leurs plateformes digitales.",
+      "description": "Je soutiens des marques comme [Les Senteurs Gourmandes](https://lessenteursgourmandes.fr), [Jozz Beauty](https://jozzbeauty.com), [Physiomins](https://www.physiomins.com) et [Pur Eden](https://pureden.fr) dans le développement, l'optimisation et le positionnement stratégique de leurs plateformes digitales.",
       "missions": [
         "SEO technique : structure, balisage, maillage, sitemap, robots.txt, optimisation de +400 fiches produits",
         "Core Web Vitals : lazy loading, compression JS/CSS, images — conformité WCAG/ARIA",

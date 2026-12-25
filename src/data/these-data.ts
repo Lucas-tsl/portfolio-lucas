@@ -46,3 +46,6 @@ export interface Livrable {
 
 /** Tout ce qu'il faut restituer à la fin, d'après le guide des évaluations certificatives (V2 30/09/2026). */
 export const THESE_LIVRABLES: Livrable[] = these.livrables;
+export const THESE_CLES = these.cles;
+export const THESE_METHODE = these.methode;
+export const THESE_PAGE = these.page;

@@ -4,6 +4,7 @@ import { m as motion } from "framer-motion";
 import { homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -18,16 +19,17 @@ export function SkillsSection() {
   return (
     <section aria-labelledby="skills-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
+        {...modif("accueil", "competences")}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease }}
       >
         <h2 id="skills-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          Compétences
+          {ACCUEIL.competences.titre}
         </h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Ce que je pratique tous les jours, ce que je développe et ce que j&apos;approfondis
+          {ACCUEIL.competences.intro}
         </p>
       </motion.div>
 

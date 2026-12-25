@@ -1,0 +1,113 @@
+{
+  "maj": "2026-12-25",
+  "page": {
+    "titre": "Les 4 boutiques du Groupe Novi et leurs produits en 3D",
+    "intro": "La [ville du Groupe Novi](/projects/ville-groupe-novi) est un jeu 3D où l'on visite quatre boutiques et prend leurs produits en main. Elle présente {total} produits : chaque boutique a sa page, avec la liste complète et le lien vers les fiches officielles.",
+    "note": "Je travaille en alternance pour le Groupe Novi. Les prix et la disponibilité sont à lire sur le site de chaque marque.",
+    "visiter": "Visiter la ville en 3D",
+    "article": "Lire comment elle a été faite",
+    "questions": "Questions fréquentes"
+  },
+  "questions": [
+    {
+      "question": "Quelles marques font partie du Groupe Novi ?",
+      "answer": "La ville présente quatre marques du Groupe Novi : Les Senteurs Gourmandes (parfums), Physiomins (compléments alimentaires et nutrition), Jozz Beauty (maquillage) et Pur Eden (soins du visage et du corps)."
+    },
+    {
+      "question": "Peut-on acheter dans la ville 3D ?",
+      "answer": "Non. Le passage en caisse est simulé et rien n'est débité. Chaque fiche produit renvoie vers le site officiel de la marque, où se fait l'achat."
+    },
+    {
+      "question": "Faut-il installer quelque chose pour visiter les boutiques ?",
+      "answer": "Non. La ville s'ouvre dans le navigateur, sur ordinateur comme sur téléphone, sans compte ni installation."
+    },
+    {
+      "question": "Peut-on essayer le maquillage Jozz Beauty en ligne ?",
+      "answer": "Oui. Le miroir d'essayage de la boutique Jozz Beauty pose les teintes sur le visage avec la caméra ou une photo. L'image reste dans le navigateur : elle n'est ni envoyée ni enregistrée."
+    }
+  ],
+  "fiche": {
+    "total": "Sa boutique dans la ville 3D présente {total} produits.",
+    "entrer": "Entrer dans la boutique en 3D",
+    "visite": "Ce qu'on y fait",
+    "choisir": "Ce qui distingue les produits",
+    "produits": "Les {total} produits présentés",
+    "produitsNote": "Chaque lien ouvre la fiche officielle, où se lisent le prix et la disponibilité. Je travaille en alternance pour le Groupe Novi.",
+    "questions": "Questions fréquentes",
+    "autres": "Les autres boutiques de la ville"
+  },
+  "marques": {
+    "senteurs": {
+      "titre": "Les Senteurs Gourmandes : la boutique de parfums en 3D",
+      "description": "Visitez en 3D la boutique Les Senteurs Gourmandes : eaux de parfum, brumes et coffrets, avec leurs contenances et le lien vers chaque fiche officielle.",
+      "domaine": "Parfums",
+      "resume": "Les Senteurs Gourmandes est la marque de parfums du Groupe Novi : eaux de parfum, brumes parfumées et coffrets.",
+      "dansLaVille": "On prend un flacon en main, on retire son bouchon et on le vaporise. Les eaux de parfum changent de taille selon la contenance choisie (15, 30 ou 100 ml), et le conseiller propose un quiz pour trouver son parfum.",
+      "rayons": "Les étagères suivent les familles de parfums : vanille et gourmands, fleurs et fruits, bois et oud. Les coffrets cadeaux sont au centre de la boutique, les petits formats sur la tour près de l'entrée.",
+      "questions": [
+        {
+          "question": "Quelles contenances existent pour les parfums Les Senteurs Gourmandes ?",
+          "answer": "Selon le parfum, l'eau de parfum existe en 15, 30 ou 100 ml. La liste ci-dessus donne les contenances de chaque parfum quand elles sont connues ; la disponibilité est à vérifier sur le site officiel."
+        },
+        {
+          "question": "Comment choisir son parfum dans la boutique 3D ?",
+          "answer": "Le conseiller de la boutique propose un quiz de quelques questions, puis indique un parfum. On peut aussi parcourir les étagères par famille : vanille et gourmands, fleurs et fruits, bois et oud."
+        }
+      ]
+    },
+    "physiomins": {
+      "titre": "Physiomins : la boutique nutrition et compléments en 3D",
+      "description": "Visitez en 3D la boutique Physiomins : compléments alimentaires, cures, barres et repas protéinés, avec le lien vers chaque fiche officielle.",
+      "domaine": "Compléments alimentaires et nutrition",
+      "resume": "Physiomins est la marque de nutrition du Groupe Novi : compléments alimentaires, cures, repas et snacks protéinés, soins du corps.",
+      "dansLaVille": "Les barres, boissons et plats sortent de leur paquet et sont servis à côté. Les cures montrent les produits qui les composent, et chaque complément se présente avec ses gélules, sa cuillère de sirop ou sa dose de poudre.",
+      "rayons": "Quatre rayons se partagent les murs : minceur, bien-être et beauté, snacks, repas. Les cures et les routines sont au centre, les barres protéinées dans des caisses en bois près de l'entrée.",
+      "questions": [
+        {
+          "question": "Que contiennent les cures Physiomins ?",
+          "answer": "Chaque cure réunit plusieurs produits de la marque. La liste ci-dessus indique lesquels, et la boutique 3D les montre côte à côte."
+        },
+        {
+          "question": "Les compléments alimentaires remplacent-ils une alimentation variée ?",
+          "answer": "Non. Un complément alimentaire ne remplace pas une alimentation variée et équilibrée ni un mode de vie sain. Pour la composition, la dose et les précautions, il faut lire la fiche officielle et demander conseil à un professionnel de santé en cas de doute."
+        }
+      ]
+    },
+    "jozz": {
+      "titre": "Jozz Beauty : la boutique de maquillage en 3D",
+      "description": "Visitez en 3D la boutique Jozz Beauty : lèvres, teint, yeux, palettes et coffrets, avec un miroir pour essayer les teintes sur son visage.",
+      "domaine": "Maquillage",
+      "resume": "Jozz Beauty est la marque de maquillage du Groupe Novi : lèvres, teint, yeux, ongles, coffrets et accessoires.",
+      "dansLaVille": "Les coffrets s'ouvrent sur leur calage et leurs produits. Un miroir d'essayage pose les teintes sur le visage en direct, avec 36 looks par occasion ; l'image de la caméra n'est ni envoyée ni enregistrée.",
+      "rayons": "Les lèvres, le teint et les yeux ont chacun leur étagère, à côté des coffrets de Noël. Les palettes sont présentées au centre de la boutique, les trousses et les sacs dans des niches.",
+      "questions": [
+        {
+          "question": "Peut-on essayer le maquillage Jozz Beauty en ligne ?",
+          "answer": "Oui. Le miroir d'essayage de la boutique pose les teintes sur le visage avec la caméra ou une photo. L'image reste dans le navigateur : elle n'est ni envoyée ni enregistrée."
+        },
+        {
+          "question": "Quelle différence entre Satin Silk et Velvet Divine ?",
+          "answer": "Les deux sont des rouges à lèvres Jozz Beauty. Satin Silk Lipwear a un fini satiné et une couleur modulable ; Velvet Divine Lipstick a un fini mat velouté et une couleur intense."
+        }
+      ]
+    },
+    "pureden": {
+      "titre": "Pur Eden : la boutique de soins visage et corps en 3D",
+      "description": "Visitez en 3D la boutique Pur Eden : soins du visage, nettoyants, corps, solaires et aromathérapie, avec le lien vers chaque fiche officielle.",
+      "domaine": "Soins du visage et du corps",
+      "resume": "Pur Eden est la marque de soins du Groupe Novi : soins du visage et du corps, produits solaires et aromathérapie.",
+      "dansLaVille": "On ouvre les tubes, on presse la pipette des sérums, on fait rouler la bille des roll-on. Le coffret Ma routine aroma-hydratante montre ses trois soins.",
+      "rayons": "On passe des soins du visage aux nettoyants, puis au corps, aux solaires et à l'aromathérapie. Les roll-on et les petits soins sont sur la tour, le coffret et les routines au centre.",
+      "questions": [
+        {
+          "question": "Quelle crème Pur Eden pour quel type de peau ?",
+          "answer": "D'après la marque, le Soin Matifiant Purifiant s'adresse aux peaux grasses ou à imperfections et la Crème Riche Hydratante aux peaux sèches. Le Fluide Hydratant Intense a une texture légère."
+        },
+        {
+          "question": "Que contient le coffret Ma routine aroma-hydratante ?",
+          "answer": "Il réunit trois soins Pur Eden, indiqués dans la liste ci-dessus. Dans la boutique 3D, le coffret s'ouvre et montre les trois."
+        }
+      ]
+    }
+  }
+}

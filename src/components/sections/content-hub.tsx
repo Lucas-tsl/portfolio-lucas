@@ -1,48 +1,36 @@
 import Link from "next/link";
+import { ACCUEIL } from "@/data/accueil-data";
+import { modif } from "@/lib/contenus/reperes";
 
-const spaces = [
-  {
-    title: "Blog",
-    href: "/blog",
-    description:
-      "Articles de fond, retours d'expérience et sujets utiles autour du web, du SEO et de l'IA.",
-    label: "Articles",
-  },
-  {
-    title: "Projets",
-    href: "/projects",
-    description:
-      "Tous mes projets en détail : contexte, rôle, technologies utilisées et résultats obtenus.",
-    label: "Études de cas",
-  },
-];
+const { espaces } = ACCUEIL;
 
 export function ContentHubSection() {
   return (
     <section className="mx-auto w-full container-site px-6 py-14">
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div {...modif("accueil", "espaces")} className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="titre titre-section text-zinc-900 dark:text-zinc-100">
-            Un portfolio qui vit au-delà de la vitrine
+            {espaces.titre}
           </h2>
         </div>
         <p className="max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          Un espace où suivre mes retours d&apos;expérience et la stack que j&apos;utilise.
+          {espaces.intro}
         </p>
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {spaces.map((space) => (
+        {espaces.cartes.map((space) => (
           <Link
-            key={space.title}
-            href={space.href}
+            key={space.titre}
+            {...modif("accueil", "espaces", ["cartes", space.titre])}
+            href={space.lien}
             className="group rounded-3xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{space.label}</p>
-            <h3 className="mt-3 text-xl font-bold text-zinc-950 dark:text-zinc-50">{space.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{space.description}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{space.etiquette}</p>
+            <h3 className="mt-3 text-xl font-bold text-zinc-950 dark:text-zinc-50">{space.titre}</h3>
+            <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{space.texte}</p>
             <span className="mt-6 inline-flex items-center text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Ouvrir l&apos;espace
+              {espaces.bouton}
               <span className="ml-2 transition group-hover:translate-x-1">→</span>
             </span>
           </Link>

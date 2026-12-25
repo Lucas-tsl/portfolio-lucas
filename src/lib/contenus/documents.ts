@@ -6,6 +6,11 @@ import { TOOL_CATEGORIES } from "@/data/tools-data";
 import { MASTER_CATEGORIES } from "@/data/master-m2-data";
 import { SAITO_GROUPS } from "@/data/saito-data";
 import type { Champ } from "./champs";
+import { QUESTIONS, choix, facultatif, jour, lien, lignes, long, photo, texte } from "./constructeurs";
+import {
+  ACCUEIL, APROPOS, BLOG, BOUTIQUES, COMMUN, DOCS_SAITO, FICHE_SAITO, LEGAL, PAGE_FORMATIONS, PAGE_MASTER, PAGE_OUTILS, PAGE_SAITO, PAGE_THESE, PAGES_PROJETS,
+  RUBRIQUES_CV, SIMULATEUR, familles,
+} from "./documents-pages";
 
 export type DocumentSite = {
   id: string;
@@ -16,24 +21,7 @@ export type DocumentSite = {
   champs: Champ[];
 };
 
-const texte = (nom: string, label: string, plus: Partial<Extract<Champ, { type: "texte" | "long" }>> = {}): Champ => ({ type: "texte", nom, label, requis: true, ...plus });
-const long = (nom: string, label: string, plus: Partial<Extract<Champ, { type: "texte" | "long" }>> = {}): Champ => ({ ...texte(nom, label, plus), type: "long" }) as Champ;
-const facultatif = { requis: false } as const;
-const lien = (nom: string, label: string, plus = {}): Champ => texte(nom, label, { format: "lien", ...plus });
-const lignes = (nom: string, label: string, plus: Partial<Extract<Champ, { type: "lignes" }>> = {}): Champ => ({ type: "lignes", nom, label, requis: true, aide: "Un élément par ligne.", ...plus });
-
-const QUESTIONS: Champ = {
-  type: "liste", nom: "questions", label: "Questions", element: "question", titre: "question", requis: true,
-  champs: [texte("question", "Question"), long("answer", "Réponse")],
-};
-
-const image = [
-  lien("src", "Fichier", { photo: true, aide: "Rempli tout seul quand on choisit une photo." }),
-  long("alt", "Description de l'image", { aide: "Lue par les lecteurs d'écran et par Google." }),
-  { type: "nombre", nom: "width", label: "Largeur (pixels)", requis: true },
-  { type: "nombre", nom: "height", label: "Hauteur (pixels)", requis: true },
-  texte("caption", "Légende", facultatif),
-] satisfies Champ[];
+const image: Champ[] = [...photo, texte("caption", "Légende", facultatif)];
 
 const clip = [
   lien("src", "Vidéo MP4"),
@@ -125,8 +113,6 @@ const titreTexte = (nom: string, label: string, element: string): Champ => ({
   type: "liste", nom, label, element, titre: "title", requis: true, champs: [texte("title", "Titre"), long("description", "Texte")],
 });
 
-const choix = (nom: string, label: string, valeurs: readonly string[]): Champ => ({ type: "choix", nom, label, requis: true, options: valeurs.map((v) => ({ value: v, label: v })) });
-const jour = (nom: string, label: string, plus = {}) => texte(nom, label, { format: "date", ...plus });
 const COMPETENCES = texte("competences", "Compétences du référentiel", { ...facultatif, aide: "Par exemple C1.1, C5.5." });
 
 const EXTENSION: Champ[] = [
@@ -186,6 +172,7 @@ const THESE: Champ[] = [
     champs: [jour("date", "Date"), texte("titre", "Titre"), choix("type", "Type", ["Jalon thèse", "Épreuve", "Rendu final", "Soutenance"]), choix("statut", "Statut", ["Confirmée", "Indicative"])],
   },
   { type: "liste", nom: "livrables", label: "Livrables", element: "livrable", titre: "nom", requis: true, champs: [texte("nom", "Nom"), texte("format", "Format"), texte("echeance", "Échéance"), lignes("contenu", "Contenu")] },
+  ...PAGE_THESE,
 ];
 
 const ECHEANCES_MASTER: Champ = {
@@ -297,6 +284,7 @@ export const DOCUMENTS: DocumentSite[] = [
       pairesCv("competences", "Compétences"),
       long("certifications", "Certifications"),
       pairesCv("plus", "En plus"),
+      RUBRIQUES_CV,
     ],
   },
   {
@@ -315,6 +303,7 @@ export const DOCUMENTS: DocumentSite[] = [
       { type: "objet", nom: "formateur", label: "Formateur", requis: true, champs: [lignes("paragraphs", "Paragraphes", { aide: "Un paragraphe par ligne." }), lignes("highlights", "Points forts")] },
       titreTexte("etapes", "Déroulement", "étape"),
       QUESTIONS,
+      PAGE_FORMATIONS,
     ],
   },
   { id: "faq", titre: "Questions fréquentes", description: "Questions et réponses de l'accueil", page: "/", champs: [QUESTIONS] },
@@ -330,11 +319,22 @@ export const DOCUMENTS: DocumentSite[] = [
           texte("logo", "Source du logo", { ...facultatif, aide: "Le logo d'un nouvel outil s'ajoute dans le code ; sans lui, ses initiales s'affichent." }),
         ],
       },
+      familles(TOOL_CATEGORIES),
+      PAGE_OUTILS,
     ],
   },
-  { id: "saito", titre: "Extensions Saito", description: "Textes, versions, liens et captures de chaque extension et module", page: "/saito", champs: [{ type: "liste", nom: "extensions", label: "Extensions", element: "extension", titre: "name", unique: "slug", requis: true, champs: EXTENSION }] },
+  { id: "saito", titre: "Extensions Saito", description: "Textes, versions, liens et captures de chaque extension et module", page: "/saito", champs: [{ type: "liste", nom: "extensions", label: "Extensions", element: "extension", titre: "name", unique: "slug", requis: true, champs: EXTENSION }, familles(SAITO_GROUPS), PAGE_SAITO, FICHE_SAITO] },
   { id: "these", titre: "Mémoire", description: "Sujet, phases et tâches, plan, risques, échéances et livrables", page: "/master/these", champs: THESE },
-  { id: "master", titre: "Mastère", description: "Échéances de l'année : épreuves, modules, rendus", page: "/master", champs: [ECHEANCES_MASTER] },
+  { id: "master", titre: "Mastère", description: "Échéances de l'année : épreuves, modules, rendus", page: "/master", champs: [ECHEANCES_MASTER, PAGE_MASTER] },
+  { id: "saito-docs", titre: "Documentation Saito", description: "Mode d'emploi affiché en bas de la page de chaque extension", page: "/saito", champs: DOCS_SAITO },
+  { id: "accueil", titre: "Textes de l'accueil", description: "Titres, introductions, boutons et encadrés de l'accueil", page: "/", champs: ACCUEIL },
+  { id: "apropos", titre: "Textes de la page À propos", description: "Introduction, en ce moment, photos et passions", page: "/about", champs: APROPOS },
+  { id: "pages-projets", titre: "Textes des pages Projets", description: "En-tête, projet à la une, titres communs aux fiches", page: "/projects", champs: PAGES_PROJETS },
+  { id: "blog", titre: "Textes du blog et du forum", description: "En-têtes, invitations et charte du forum", page: "/blog", champs: BLOG },
+  { id: "boutiques", titre: "Boutiques du Groupe Novi", description: "Présentation des quatre boutiques et questions, hors du jeu", page: "/projects/ville-groupe-novi/boutiques", champs: BOUTIQUES },
+  { id: "simulateur", titre: "Textes du simulateur logement", description: "En-tête et explication du calcul", page: "/outils/simulateur-logement", champs: SIMULATEUR },
+  { id: "commun", titre: "Menu et pied de page", description: "Noms des liens affichés sur toutes les pages", page: "/", champs: COMMUN },
+  { id: "legal", titre: "Pages légales", description: "Mentions légales, confidentialité et accessibilité", page: "/mentions-legales", champs: LEGAL },
 ];
 
 export const documentParId = (id: string) => DOCUMENTS.find((d) => d.id === id);

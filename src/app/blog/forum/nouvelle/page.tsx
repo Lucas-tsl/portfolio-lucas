@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { ForumForm } from "@/components/forum/forum-form";
 import { isForumCategory } from "@/lib/forum/config";
+import { BLOG } from "@/data/blog-data";
+import { modif } from "@/lib/contenus/reperes";
 
 export const metadata: Metadata = {
   title: "Nouvelle discussion · Forum",
@@ -28,11 +30,12 @@ export default async function NewThreadPage({ searchParams }: { searchParams: Se
         ]}
       />
       <div className="mx-auto max-w-3xl">
-        <h1 className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">Nouvelle discussion</h1>
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">
-          Décrivez votre question avec le plus de détails possible : version de WordPress ou de PrestaShop, extension concernée,
-          message d&apos;erreur exact. Votre premier message est relu avant publication, en général sous 24 heures.
-        </p>
+        <div {...modif("blog", "nouvelle")}>
+          <h1 className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{BLOG.nouvelle.titre}</h1>
+          <p className="mt-4 text-zinc-600 dark:text-zinc-400">
+            {BLOG.nouvelle.intro}
+          </p>
+        </div>
         {articleSlug && (
           <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">La discussion sera reliée à l&apos;article que vous lisiez.</p>
         )}

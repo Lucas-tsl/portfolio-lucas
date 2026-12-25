@@ -5,6 +5,7 @@ import { ArrowRight, Check, ChevronDown, Clock, LayoutTemplate, Search, Sparkles
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import {
   FORMATIONS,
+  FORMATIONS_PAGE as page,
   FORMATION_FAQ,
   FORMATION_FORMATS,
   FORMATION_STEPS,
@@ -13,6 +14,7 @@ import {
 } from "@/data/formations-data";
 import { BASE_URL } from "@/lib/site";
 import { modif } from "@/lib/contenus/reperes";
+import { Riche } from "@/components/ui/texte-riche";
 
 // Page 100 % statique et sans JavaScript : <details> natifs pour le programme et la FAQ
 
@@ -138,7 +140,7 @@ function FormationCard({ formation }: { formation: Formation }) {
       </dl>
 
       <h3 className="mt-6 text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-        Objectifs
+        {page.cartes.objectifs}
       </h3>
       <ul className="mt-3 space-y-2 text-sm">
         {formation.objectives.map((objective) => (
@@ -151,7 +153,7 @@ function FormationCard({ formation }: { formation: Formation }) {
 
       <details className="group mt-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-zinc-900 transition hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
-          Voir le programme
+          {page.cartes.programme}
           <ChevronDown size={16} className="transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="space-y-4 border-t border-zinc-200 px-4 py-4 dark:border-zinc-800">
@@ -168,7 +170,7 @@ function FormationCard({ formation }: { formation: Formation }) {
             </div>
           ))}
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium">Prérequis :</span> {formation.prerequisites}
+            <span className="font-medium">{page.cartes.prerequis}</span> {formation.prerequisites}
           </p>
         </div>
       </details>
@@ -178,7 +180,7 @@ function FormationCard({ formation }: { formation: Formation }) {
           href={quoteHref(formation)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
-          Demander cette formation
+          {page.cartes.bouton}
           <span className="sr-only"> pour la formation {formation.title}</span>
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
@@ -193,14 +195,12 @@ export default function FormationsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Formations" }]} />
 
-      <header className="max-w-3xl">
+      <header {...modif("formations", "page", "entete")} className="max-w-3xl">
         <h1 className="titre leading-tight text-3xl text-zinc-900 dark:text-zinc-100 md:text-4xl">
-          Des formations concrètes pour gagner en autonomie sur le web et l&apos;IA
+          {page.entete.titre}
         </h1>
         <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
-          Des formations gratuites pour les indépendants, associations, TPE et PME qui veulent maîtriser leur site, leur visibilité sur Google et les
-          outils d&apos;IA, sans jargon. Des sessions pratiques, adaptées à votre activité, à distance ou en
-          présentiel à Bordeaux.
+          {page.entete.intro}
         </p>
       </header>
       <LignePage className="mt-8" />
@@ -216,34 +216,34 @@ export default function FormationsPage() {
         className="mt-20 grid gap-8 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12"
       >
         <div>
-          <h2 id="trainer-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-            Quelqu&apos;un qui pratique ce qu&apos;il enseigne
+          <h2 {...modif("formations", "page", "formateur")} id="trainer-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+            {page.formateur.titre}
           </h2>
           <div {...modif("formations", "formateur", "paragraphs")} className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
             {TRAINER.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          <div {...modif("formations", "page", "formateur")} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
             <Link
               href="/#projects"
               className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
             >
-              Voir mes projets
+              {page.formateur.projets}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link
               href="/#about"
               className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
             >
-              Mon parcours
+              {page.formateur.parcours}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
         <div className="self-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/about/portrait.webp" alt="Portrait de Lucas Troteseil" width={800} height={800} loading="lazy" className="mb-6 aspect-square w-full max-w-sm rounded-2xl object-cover" />
+          <img {...modif("formations", "page", "formateur", "photo")} src={page.formateur.photo.src} alt={page.formateur.photo.alt} width={page.formateur.photo.width} height={page.formateur.photo.height} loading="lazy" className="mb-6 aspect-square w-full max-w-sm rounded-2xl object-cover" />
         <ul {...modif("formations", "formateur", "highlights")} className="space-y-3">
           {TRAINER.highlights.map((highlight) => (
             <li
@@ -259,8 +259,8 @@ export default function FormationsPage() {
       </section>
 
       <section aria-labelledby="formats-heading" className="mt-20">
-        <h2 id="formats-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          Des formats qui s&apos;adaptent à vous
+        <h2 {...modif("formations", "page", "formats")} id="formats-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+          {page.formats.titre}
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {FORMATION_FORMATS.map((format) => (
@@ -277,8 +277,8 @@ export default function FormationsPage() {
       </section>
 
       <section aria-labelledby="steps-heading" className="mt-20">
-        <h2 id="steps-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          Comment ça se passe
+        <h2 {...modif("formations", "page", "etapes")} id="steps-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+          {page.etapes.titre}
         </h2>
         <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FORMATION_STEPS.map((step, i) => (
@@ -302,17 +302,14 @@ export default function FormationsPage() {
       >
         <div>
           <h2
+            {...modif("formations", "page", "questions")}
             id="formations-faq-heading"
             className="titre titre-section text-zinc-900 dark:text-zinc-100"
           >
-            Questions fréquentes
+            {page.questions.titre}
           </h2>
-          <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-            Une autre question ?{" "}
-            <Link href={quoteHref()} className="font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400">
-              Écrivez-moi
-            </Link>
-            , je vous réponds rapidement.
+          <p {...modif("formations", "page", "questions", "intro")} className="mt-3 max-w-sm text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            <Riche texte={page.questions.intro} styles={{ lien: "font-medium text-emerald-700 underline-offset-4 hover:underline dark:text-emerald-400" }} />
           </p>
         </div>
         <div className="mt-4 lg:mt-0">
@@ -332,16 +329,16 @@ export default function FormationsPage() {
         </div>
       </section>
 
-      <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
-        <h2 className="titre titre-section text-white">Un projet de formation ?</h2>
+      <section {...modif("formations", "page", "fin")} className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
+        <h2 className="titre titre-section text-white">{page.fin.titre}</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-300">
-          Décrivez votre besoin en quelques lignes : je vous réponds avec une proposition de programme adaptée.
+          {page.fin.texte}
         </p>
         <Link
           href={quoteHref()}
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
         >
-          Me contacter
+          {page.fin.bouton}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </section>

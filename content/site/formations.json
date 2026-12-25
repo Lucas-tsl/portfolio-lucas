@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-02",
+  "maj": "2026-12-25",
   "formations": [
     {
       "title": "WordPress & WooCommerce : gérer votre site en autonomie",
@@ -195,5 +195,43 @@
       "question": "Comment se déroule une formation à distance ?",
       "answer": "En visio, avec partage d'écran. Vous pratiquez directement sur vos outils (votre site, vos documents), ce qui rend les acquis immédiatement utiles."
     }
-  ]
+  ],
+  "page": {
+    "entete": {
+      "titre": "Des formations concrètes pour gagner en autonomie sur le web et l'IA",
+      "intro": "Des formations gratuites pour les indépendants, associations, TPE et PME qui veulent maîtriser leur site, leur visibilité sur Google et les outils d'IA, sans jargon. Des sessions pratiques, adaptées à votre activité, à distance ou en présentiel à Bordeaux."
+    },
+    "cartes": {
+      "objectifs": "Objectifs",
+      "programme": "Voir le programme",
+      "prerequis": "Prérequis :",
+      "bouton": "Demander cette formation"
+    },
+    "formateur": {
+      "titre": "Quelqu'un qui pratique ce qu'il enseigne",
+      "photo": {
+        "src": "/images/about/portrait.webp",
+        "alt": "Portrait de Lucas Troteseil",
+        "width": 800,
+        "height": 800
+      },
+      "projets": "Voir mes projets",
+      "parcours": "Mon parcours"
+    },
+    "formats": {
+      "titre": "Des formats qui s'adaptent à vous"
+    },
+    "etapes": {
+      "titre": "Comment ça se passe"
+    },
+    "questions": {
+      "titre": "Questions fréquentes",
+      "intro": "Une autre question ? [Écrivez-moi](/?sujet=formation#contact), je vous réponds rapidement."
+    },
+    "fin": {
+      "titre": "Un projet de formation ?",
+      "texte": "Décrivez votre besoin en quelques lignes : je vous réponds avec une proposition de programme adaptée.",
+      "bouton": "Me contacter"
+    }
+  }
 }
