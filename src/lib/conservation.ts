@@ -28,6 +28,19 @@ export async function purgerStatsVille(base: D1Database, maintenant = new Date()
   await base.prepare(`DELETE FROM ville_stats WHERE day < ?1`).bind(limiteStatsVille(maintenant)).run();
 }
 
+/** Compteurs anonymes des pages du portfolio (portfolio-stats.ts) : 13 mois, pour comparer un mois à celui de l'année d'avant */
+export const PORTFOLIO_STATS_RETENTION_MONTHS = 13;
+
+export function limiteStatsPortfolio(maintenant = new Date()): string {
+  const limite = new Date(maintenant);
+  limite.setUTCMonth(limite.getUTCMonth() - PORTFOLIO_STATS_RETENTION_MONTHS);
+  return limite.toISOString().slice(0, 10);
+}
+
+export async function purgerStatsPortfolio(base: D1Database, maintenant = new Date()): Promise<void> {
+  await base.prepare(`DELETE FROM portfolio_stats WHERE day < ?1`).bind(limiteStatsPortfolio(maintenant)).run();
+}
+
 export async function purgerDemandes(base: D1Database, maintenant = new Date()): Promise<void> {
   await base.prepare(`DELETE FROM requests WHERE updated_at < ?1`).bind(limiteDemandes(maintenant)).run();
 }
@@ -44,7 +57,12 @@ export async function purgerIpForum(base: D1Database, maintenant = new Date()): 
 
 /** Les effacements sont indépendants : l'échec de l'un (table pas encore créée) n'empêche pas les autres. */
 export async function purgerTout(base: D1Database, maintenant = new Date()): Promise<void> {
-  const resultats = await Promise.allSettled([purgerDemandes(base, maintenant), purgerIpForum(base, maintenant), purgerStatsVille(base, maintenant)]);
+  const resultats = await Promise.allSettled([
+    purgerDemandes(base, maintenant),
+    purgerIpForum(base, maintenant),
+    purgerStatsVille(base, maintenant),
+    purgerStatsPortfolio(base, maintenant),
+  ]);
   for (const r of resultats) {
     if (r.status === "rejected") console.error("conservation : effacement impossible,", r.reason instanceof Error ? r.reason.message : r.reason);
   }

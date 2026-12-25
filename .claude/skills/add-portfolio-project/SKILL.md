@@ -63,7 +63,7 @@ Types live in `src/types/portfolio.types.ts`:
   relies on them to preserve each screenshot's natural aspect ratio
   instead of distorting or cropping it.
 - `ProjectVariant` is for one project shipped as multiple platform
-  builds (see `id: "navi"` in `src/data/portfolio-data.ts` — WordPress
+  builds (see `"id": "navi"` in `content/site/projets.json` — WordPress
   + PrestaShop as two variants of one card rather than two separate
   projects). Only use this when it's genuinely the same project, not
   for unrelated projects that happen to share a technology.
@@ -75,8 +75,9 @@ tone as existing entries: concrete, no marketing fluff, French.
 
 ## 4. Insert into the data file
 
-Add the new project object to the `projects` array inside
-`portfolioData` in `src/data/portfolio-data.ts`. Place it near
+Add the new project object to the project list in
+`content/site/projets.json` (JSON, two-space indent; `/admin/contenus`
+edits the same file) and set `maj` to today's date. Place it near
 thematically related projects (e.g. group internal Groupe NOVI tools
 together) rather than always appending at the end.
 

@@ -124,6 +124,15 @@ export default function PolitiqueConfidentialitePage() {
             globales, sans suivi d&apos;un site à l&apos;autre.
           </p>
           <p className="mt-3">
+            Le site tient aussi ses propres compteurs anonymes sur ces pages : pages vues, nombre de visites, site
+            d&apos;où vient la visite (son nom de domaine seulement), pays, type d&apos;appareil (téléphone, tablette ou
+            ordinateur) et clics vers d&apos;autres sites, l&apos;adresse e-mail ou le CV. Ce sont des totaux par jour,
+            séparés les uns des autres, sans cookie, sans adresse IP enregistrée ni identifiant : ils ne permettent pas de
+            retrouver un visiteur. Ils servent seulement à savoir quelles pages sont utiles, ne sont transmis à personne et
+            sont effacés après 13 mois. Rien n&apos;est compté si votre navigateur demande à ne pas être suivi (« Do Not
+            Track » ou « Global Privacy Control »).
+          </p>
+          <p className="mt-3">
             Le formulaire de contact est protégé contre les robots par Cloudflare Turnstile. Ce service analyse des
             signaux techniques du navigateur (sans cookie publicitaire ni suivi entre sites) dans le seul but de
             distinguer un visiteur humain d&apos;un programme automatisé.

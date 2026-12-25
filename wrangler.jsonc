@@ -4,6 +4,8 @@
   "name": "portfolio-lucas",
   "account_id": "6ebe1bb93965e4d80c26e3094e4f326b",
   // worker.ts : le site (.open-next/worker.js, produit par cf:build) + le salon multijoueur de la ville
+  // Sans ça, le script du thème plante (« __name is not defined ») sur les pages rendues par le Worker : /admin, /blog/forum
+  "keep_names": false,
   "main": "worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

@@ -6,7 +6,8 @@ import { existsSync, readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import * as si from "simple-icons";
-import { tools, toolSlug } from "../src/data/tools-data.ts";
+import { tools } from "../src/data/tools-data.ts";
+import { toolSlug } from "../src/lib/tool-slug.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public/images/tools");

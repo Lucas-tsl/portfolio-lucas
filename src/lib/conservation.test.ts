@@ -33,6 +33,8 @@ beforeEach(() => {
     INSERT INTO forum_posts VALUES (1, 'a', '2025-12-24T00:00:00.000Z'), (2, 'b', '2025-12-26T00:00:00.000Z');
     INSERT INTO forum_reports VALUES (1, 'a', '2025-12-24T00:00:00.000Z'), (2, 'b', '2025-12-26T00:00:00.000Z');
     INSERT INTO forum_ip_bans VALUES ('a', '2025-12-24T00:00:00.000Z'), ('b', '2025-12-26T00:00:00.000Z');
+    CREATE TABLE portfolio_stats (day TEXT);
+    INSERT INTO portfolio_stats VALUES ('2025-11-24'), ('2025-11-25');
     CREATE TABLE ville_stats (day TEXT);
     INSERT INTO ville_stats VALUES ('2026-09-25'), ('2026-09-26'), ('2026-12-25');
   `);
@@ -53,6 +55,7 @@ describe("conservation des données", () => {
     expect(lire("SELECT id, ip FROM forum_posts")).toEqual([{ id: 1, ip: null }, { id: 2, ip: "b" }]);
     expect(lire("SELECT ip FROM forum_reports")).toEqual([{ ip: "b" }]);
     expect(lire("SELECT ip FROM forum_ip_bans")).toEqual([{ ip: "b" }]);
+    expect(lire("SELECT day FROM portfolio_stats")).toEqual([{ day: "2025-11-25" }]);
     expect(lire("SELECT day FROM ville_stats")).toEqual([{ day: "2026-09-26" }, { day: "2026-12-25" }]);
   });
 

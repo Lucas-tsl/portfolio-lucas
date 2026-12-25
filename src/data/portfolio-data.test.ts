@@ -37,7 +37,7 @@ describe("boîte à outils (/outils)", async () => {
   it("chaque outil a un logo dans public/images/tools, sauf logo « none »", async () => {
     const { existsSync } = await import("node:fs");
     const logos = (await import("./tools-logos.json")).default as Record<string, string>;
-    const { toolSlug } = await import("./tools-data");
+    const { toolSlug } = await import("@/lib/tool-slug");
     for (const t of tools) {
       if (t.logo === "none") continue;
       const file = logos[toolSlug(t.name)];

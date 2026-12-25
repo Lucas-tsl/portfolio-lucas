@@ -5,8 +5,7 @@ import { isAdmin } from "@/lib/admin-auth";
 import { BASE_BANNED_WORDS } from "@/lib/forum/config";
 import { extraBannedWords, moderationQueue, purgeForumIps, type ModerationItem } from "@/lib/forum/db";
 import { renderForumMarkdown } from "@/lib/forum/markdown";
-import { logout } from "../actions";
-import { AdminNav } from "../admin-nav";
+import { AdminShell } from "../admin-shell";
 import { moderatePost, saveBannedWords } from "./actions";
 
 // Modération du forum : page privée, rendue à chaque requête, jamais indexée
@@ -102,28 +101,15 @@ export default async function ForumAdminPage() {
   }
 
   return (
-    <main id="main" className="mx-auto w-full max-w-4xl px-6 py-12">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Espace privé</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Forum</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <Link href="/blog/forum" className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
-            Voir le forum →
-          </Link>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              Se déconnecter
-            </button>
-          </form>
-        </div>
-      </header>
-      <AdminNav current="/admin/forum" />
-
+    <AdminShell
+      current="/admin/forum"
+      titre="Forum"
+      actions={
+        <Link href="/blog/forum" className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+          Voir le forum →
+        </Link>
+      }
+    >
       {!queue ? (
         <p role="alert" className="mt-8 text-sm text-red-700 dark:text-red-400">
           Lecture de la base impossible : voir les journaux du Worker.
@@ -195,6 +181,6 @@ export default async function ForumAdminPage() {
           <p className="mt-2 font-mono text-xs leading-6">{BASE_BANNED_WORDS.join(", ")}</p>
         </details>
       </section>
-    </main>
+    </AdminShell>
   );
 }

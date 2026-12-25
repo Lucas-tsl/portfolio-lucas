@@ -31,7 +31,9 @@ Pour chaque feature ou fix :
 
 - `src/app/` — pages App Router (Server Components par défaut)
 - `src/components/` — composants partagés et sections
-- `src/data/portfolio-data.ts` — toutes les données du portfolio
+- `content/site/*.json` : tous les textes du site (profil, projets, parcours, CV, formations, FAQ, outils), modifiables depuis `/admin/contenus`. `src/data/*-data.ts` ne fait que les lire et les typer : ne pas y écrire de texte
+- `src/lib/contenus/` : champs du formulaire admin, contrôles et publication (un enregistrement = un commit sur `main`, secret `GITHUB_CONTENU_TOKEN`). Un champ ajouté au JSON doit l'être aussi dans `champs`/`documents`
+- `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog, docs)
 - `content/blog/` et `content/docs/` — contenu Markdown
 - `src/lib/og-image.tsx` — template partagé pour les OG images

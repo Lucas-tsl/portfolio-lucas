@@ -37,5 +37,5 @@ export async function updateRequestStatus(formData: FormData): Promise<void> {
   }
 
   await setRequestStatus(ref, status);
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }

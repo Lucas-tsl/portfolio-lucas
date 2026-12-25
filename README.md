@@ -45,13 +45,14 @@ src/
 │   ├── sections/                 # Hero, Stats, About, Skills, Projects, Contact…
 │   └── ui/                       # TechIcon (simple-icons), TagList
 ├── data/
-│   └── portfolio-data.ts         # Source unique des données
+│   └── *-data.ts                 # Lit et type les textes de content/site
 ├── lib/
 │   ├── content.ts                # Parser Markdown frontmatter
 │   └── notion-renderer.ts        # Renderer blocs Notion → JSX
 └── content/
     ├── blog/                     # Articles .md
     ├── docs/                     # Documentation .md
+    ├── site/                     # Textes du site en JSON, modifiables depuis /admin/contenus
     └── CV_2026-06-16_Lucas_Troteseil.pdf
 ```
 
@@ -161,6 +162,8 @@ Le projet est déployé automatiquement sur **Cloudflare Workers** (via OpenNext
 - `node scripts/indexnow.mjs --all` : signale toutes les pages à la main
 
 Les variables d'environnement sont à configurer dans le dashboard Cloudflare (Workers → portfolio-lucas → Settings → Variables).
+
+Pour publier depuis `/admin/contenus`, ajouter le secret `GITHUB_CONTENU_TOKEN` : un jeton GitHub « fine-grained » limité à ce dépôt, avec la seule permission Contents en lecture et écriture.
 
 ---
 

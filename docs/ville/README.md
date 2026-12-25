@@ -321,7 +321,7 @@ Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six m
 ## Publier une version
 
 1. Dans `public/ville/index.html` : le numéro (`Prototype v…`, plusieurs endroits) et une ligne dans le carnet, qui porte `class="now"`.
-2. Dans `src/data/portfolio-data.ts` : la frise (`timeline`), le nombre de versions (`result`) et, si besoin, les points forts.
+2. Dans `content/site/projets.json` : la frise (`timeline`), le nombre de versions (`result`) et, si besoin, les points forts.
 3. L'article `content/blog/ville-3d-groupe-novi-marques-navigateur.md` : le numéro cité à la fin, `updatedAt`, et ce qui a changé pour le visiteur.
 4. Les images : `node tools/ville/images.mjs`, site lancé avec `npm run build && npm run start`. Essayer d'abord avec `ESSAI=/tmp/essai` pour regarder sans rien remplacer. Compter près d'une minute par image sans carte graphique. Le miroir se refait à la main.
 5. La vidéo d'aperçu, si la place a changé : `node tools/ville/images.mjs film noel` (ou `hiver`).

@@ -6,7 +6,8 @@
 // icônes en sprite). C'est un composant client pour que Next.js ne transmette que les données (props),
 // et non l'arbre HTML complet, dans sa charge utile RSC. L'interactivité est dans <ToolsController />.
 import Link from "next/link";
-import { toolSlug, type Tool, type ToolCategory } from "@/data/tools-data";
+import type { Tool, ToolCategory } from "@/data/tools-data";
+import { toolSlug } from "@/lib/tool-slug";
 import logos from "@/data/tools-logos.json";
 import { ToolsController } from "@/components/tools/tools-controller";
 
