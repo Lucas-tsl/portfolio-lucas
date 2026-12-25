@@ -27,7 +27,7 @@ export default async function ConnexionPage({ searchParams }: { searchParams: Pr
             type="submit"
             className="w-full rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
           >
-            Ouvrir l&apos;espace demandes
+            Ouvrir l&apos;espace privé
           </button>
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">Vous resterez connecté 7 jours sur cet appareil.</p>
         </form>

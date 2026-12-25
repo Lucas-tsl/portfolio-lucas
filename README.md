@@ -150,6 +150,10 @@ Les secrets se règlent dans Cloudflare : Workers, portfolio-lucas, Settings, Va
 | `ADMIN_SESSION_SECRET` | Connexion à l'administration, 32 caractères minimum |
 | `GITHUB_CONTENU_TOKEN` | Publication depuis l'administration : jeton « fine-grained » limité à ce dépôt, avec la seule permission Contents en lecture et écriture |
 
+**Connexion à l'administration.** Une clé d'accès (Touch ID, empreinte du téléphone, Windows Hello) s'ajoute dans `/admin/securite`. Dès la première clé, le lien par e-mail ne suffit plus : il faut aussi un code de secours. Si tout est perdu, vider la table `admin_cles` dans la console D1 de Cloudflare rétablit la connexion par e-mail seul.
+
+**Sauvegarde.** `tools/sauvegarde/sauvegarde.ps1` copie chaque lundi la base et le code sur un PC Windows. Les étapes sont en tête du fichier.
+
 </details>
 
 ## Me contacter
