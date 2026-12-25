@@ -21,6 +21,7 @@
       <p class="prive">Tout se passe dans votre navigateur. Aucune image n’est envoyée ni enregistrée. <a href="/politique-confidentialite#essayage" target="_blank" rel="noopener">En savoir plus</a></p>
       <p id="msg" role="alert"></p>
     </div>
+    <button id="fermer" hidden><span aria-hidden="true">←</span> Quitter l’essayage</button>
     <div id="etat" role="status" hidden></div>
     <div id="outils" hidden>
       <button id="bFiltre" aria-expanded="false" aria-controls="filtres">Filtre</button>
@@ -30,7 +31,7 @@
     </div>
   </section>
   <aside id="panneau">
-    <header><nav id="onglets" role="tablist"></nav><button id="fermer" aria-label="Fermer le miroir" hidden>×</button></header>
+    <header><nav id="onglets" role="tablist"></nav></header>
     <div id="contenu"></div>
     <div id="filtres" role="group" aria-label="Filtre de confort" hidden></div>
     <footer id="look"></footer>

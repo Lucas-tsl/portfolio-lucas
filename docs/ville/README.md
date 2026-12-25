@@ -330,6 +330,7 @@ Les visiteurs des images sont des personnages de démonstration, posés par le s
 
 ## Quand plusieurs modules se partagent l'écran
 
+- **Sortir du miroir** : « Quitter l’essayage » reste en haut à gauche du miroir, caméra allumée ou non. Échap et le bouton retour du téléphone font la même chose (`openMirror` ajoute une étape à l'historique). Retirer l'iframe coupe la caméra : `tests/e2e/ville-essayage.spec.ts` le vérifie.
 - **Touches déjà prises** : E, F, C, M, B, V, T (action du moment), G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
 - Pendant une conversation avec un vendeur, `body.vdOuvert` est posé : le carnet et la roue ne s'ouvrent pas, l'énigme passe à gauche du dialogue.
 - Un nouvel élément d'interface s'ajoute à la liste de `quetes.css` (`.qpanneau`, `.qcine`), pour disparaître pendant les jeux et la cinématique.

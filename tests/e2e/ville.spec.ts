@@ -392,7 +392,7 @@ test.describe("La ville du Groupe Novi", () => {
     expect(await page.evaluate(() => Object.values(localStorage).some((v) => v.includes("Flawless Fix")))).toBe(false);
     await miroir.getByRole("tab", { name: "Gamme" }).click();
     await expect(miroir.getByText("Velvet Divine Lipstick")).toBeVisible();
-    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await miroir.getByRole("button", { name: "Quitter l’essayage" }).click();
     await expect(page.locator("#mirror")).toHaveCount(0);
   });
 
@@ -415,7 +415,7 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(miroir.getByRole("button", { name: "N°3 Charming" })).toHaveAttribute("aria-pressed", "true");
     await miroir.getByRole("button", { name: "Ajouter le coffret au panier" }).click();
     await expect.poll(() => page.evaluate(() => Object.values(localStorage).some((v) => v.includes("The Mirror Kiss Set")))).toBe(true);
-    await miroir.getByRole("button", { name: "Fermer le miroir" }).click();
+    await miroir.getByRole("button", { name: "Quitter l’essayage" }).click();
     await page.getByRole("button", { name: "‹ Coffret" }).click();
     await expect(page.getByRole("button", { name: /Déballer/ })).toBeVisible();
 
