@@ -8,18 +8,36 @@ const ENTRE = 15.5, SORT = 17;                          // distance (m) au centr
 const ECHELLES = [1, .85, .72, .6];                    // finesse de l'image par rapport au réglage de qualité
 const BAS = 42, CRITIQUE = 30, HAUT = 57;              // images par seconde
 
+const _b = new THREE.Box3(), _d = new THREE.Vector3(), _c = new THREE.Vector3();
+/** Petit objet posé à l'intérieur d'une boutique : inutile de le dessiner de loin. inv : inverse de la place de la boutique. */
+export function estDetail(o, inv) {
+  if (_b.setFromObject(o).isEmpty()) return false;
+  _b.getSize(_d); _b.getCenter(_c).applyMatrix4(inv);
+  return Math.max(_d.x, _d.y, _d.z) < 1.1 && Math.abs(_c.x) < 6.8 && Math.abs(_c.z) < 5.7 && _c.y < 3;
+}
+
+/** Même forme avec moins de triangles : les sommets d'une même case de `pas` mètres n'en font plus qu'un. Les données des sommets sont partagées. */
+function silhouette(G, pas) {
+  const P = G.attributes.position, I = G.index, cases = new Map(), vers = new Uint32Array(P.count), L = [];
+  for (let i = 0; i < P.count; i++) {
+    const k = (Math.round(P.getX(i) / pas) + 512) * 1048576 + (Math.round(P.getY(i) / pas) + 512) * 1024 + Math.round(P.getZ(i) / pas) + 512, j = cases.get(k);
+    if (j === undefined) cases.set(k, i); vers[i] = j ?? i;
+  }
+  for (let i = 0; i < I.count; i += 3) { const a = vers[I.getX(i)], b = vers[I.getX(i + 1)], c = vers[I.getX(i + 2)]; if (a !== b && b !== c && a !== c) L.push(a, b, c); }
+  const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(L); g.boundingSphere = G.boundingSphere; return g;
+}
+
 export function creerFluidite({ renderer, taille, baisser }) {
   const boutiques = [];
 
   /* ---------- Détail des boutiques ---------- */
   function boutique(groupe, stock) {
-    const detail = new THREE.Group(), boite = new THREE.Box3(), dim = new THREE.Vector3(), c = new THREE.Vector3(), inv = groupe.matrixWorld.clone().invert(); detail.name = 'detail';
+    const detail = new THREE.Group(), inv = groupe.matrixWorld.clone().invert(); detail.name = 'detail';
     for (const o of [...groupe.children]) {
+      if (o.userData.detail !== undefined) { if (o.userData.detail) detail.add(o); continue; }   // meubles déjà réunis et triés (js/fusion.js)
       if (o.isLight || (o.userData.kind && o.userData.kind !== 'product')) continue;           // personnages, sièges et panneaux restent visibles de loin
       let invisible = true, skin = false; o.traverse((x) => { if (x.isMesh && x.material.visible !== false) invisible = false; if (x.isSkinnedMesh || x.userData.kind === 'npc') skin = true; });
-      if (invisible || skin || boite.setFromObject(o).isEmpty()) continue;
-      boite.getSize(dim); boite.getCenter(c).applyMatrix4(inv);
-      if (Math.max(dim.x, dim.y, dim.z) < 1.1 && Math.abs(c.x) < 6.8 && Math.abs(c.z) < 5.7 && c.y < 3) detail.add(o);
+      if (!invisible && !skin && estDetail(o, inv)) detail.add(o);
     }
     groupe.add(detail); detail.updateMatrixWorld(true);
     stock.matrixWorldAutoUpdate = false;               // facings fusionnés : ils ne bougent jamais
@@ -29,10 +47,26 @@ export function creerFluidite({ renderer, taille, baisser }) {
     for (const b of boutiques) {
       const m = b.groupe.matrixWorld.elements, d = Math.hypot(pos.x - m[12], pos.z - m[14]);
       if (d < ENTRE) b.pres = true; else if (d > SORT) b.pres = false;
-      b.detail.visible = b.stock.visible = b.pres;
+      b.detail.visible = b.stock.visible = b.detail.matrixWorldAutoUpdate = b.pres;
     }
   }
   const visible = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+
+  /* ---------- Personnages lointains : quatre à six fois moins de triangles, la différence fait moins d'un pixel ---------- */
+  const PAS = [.022, .048], gens = [];                 // taille des détails effacés, en mètres : de loin, de très loin
+  let tourGens = 0; const _p = new THREE.Vector3();
+  function personnage(m) { gens.push({ m, fin:m.geometry, legers:[], vu:false }); }
+  function simplifier(camera, scene) {                 // une partie de la liste à chaque image ; au plus une silhouette à calculer
+    const parMetre = innerHeight * renderer.getPixelRatio() * camera.projectionMatrix.elements[5] / 2; let fait = false;
+    for (let n = Math.min(gens.length, 24); n > 0; n--) {
+      const i = tourGens++ % gens.length, g = gens[i], r = g.m.parent; let haut = r; while (haut?.parent) haut = haut.parent;
+      if (haut !== scene) { if (g.vu) { g.legers.forEach((q) => q.dispose()); gens.splice(i, 1); if (!gens.length) return; } continue; } g.vu = true;   // figé dans le décor ou visiteur parti
+      const parPixel = Math.max(.1, _p.setFromMatrixPosition(r.matrixWorld).distanceTo(camera.position)) / parMetre, avant = g.legers.indexOf(g.m.geometry);
+      let k = PAS.length - 1; while (k >= 0 && PAS[k] > parPixel * (k <= avant ? 1.15 : 1)) k--;      // un peu de marge, pour ne pas hésiter à la limite
+      if (k >= 0 && !g.legers[k]) { if (fait) continue; g.legers[k] = silhouette(g.fin, PAS[k]); fait = true; }
+      g.m.geometry = k < 0 ? g.fin : g.legers[k];
+    }
+  }
 
   /* ---------- Finesse de l'image selon la vitesse ---------- */
   let cran = 0, plafond = 0, avant = 0, somme = 0, n = 0, bons = 0, repos = 4000;   // plafond : cran au-dessus duquel on a déjà ralenti
@@ -80,5 +114,5 @@ export function creerFluidite({ renderer, taille, baisser }) {
     if (!file.length) file = null;
   }
 
-  return { boutique, alleger, visible, veiller, reessayer, preparer, avancer, get cran() { return cran; }, boutiques };
+  return { boutique, alleger, personnage, simplifier, visible, veiller, reessayer, preparer, avancer, get cran() { return cran; }, boutiques };
 }

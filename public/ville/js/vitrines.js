@@ -110,8 +110,8 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
   const couper = (l) => l?.film?.pause();
   document.addEventListener('visibilitychange', () => { if (document.hidden) { couper(actif); actif = null; } });
 
-  /** nuit : 0 en plein jour, 1 la nuit */
-  function avancer(dt, camera, nuit) {
+  /** nuit : 0 en plein jour, 1 la nuit ; visite : faux pendant le chargement et l'accueil, où aucun film n'est téléchargé */
+  function avancer(dt, camera, nuit, visite) {
     if (!lieux.length) return;
     if ((relire -= dt) <= 0) { relire = RELIRE; lireBandeaux(); }
     let proche = null, mieux = PRES;
@@ -125,7 +125,7 @@ export function creerVitrines({ scene, mesh, geo, mat, bAdd, bake, lowPoly, garn
       if (!calme) proche.bandeau.t.offset.x = (proche.bandeau.t.offset.x + dt * VITESSE / proche.bandeau.c.width) % 1;
       if ((horloge += dt) > AFFICHE) { horloge = 0; proche.tour++; dessinerAffiche(proche); }
     }
-    const film = calme || econome || document.hidden ? null : proche;
+    const film = !visite || calme || econome || document.hidden ? null : proche;
     if (film !== actif) { couper(actif); actif = film; if (film) lancerFilm(film); }
     else if (film?.film?.src && film.film.paused && (reprise -= dt) <= 0) { reprise = 1; lancerFilm(film); }   // le navigateur a mis le film en pause : on le relance
   }
