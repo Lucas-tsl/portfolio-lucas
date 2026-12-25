@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BASE_BANNED_WORDS } from "./config";
 import { checkContent, decide, findBannedWord, findLinkHosts, slugify } from "./moderation";
 import { forumPlainText, renderForumMarkdown } from "./markdown";
 
@@ -20,12 +21,54 @@ describe("forum : liste noire de mots", () => {
     expect(findBannedWord("Erreur 500 sur la page panier")).toBeNull();
     // « xxx » réduit à « x » ne doit pas bloquer un « x » isolé
     expect(findBannedWord('<img src=x onerror="alert(2)"> et une grille 3 x 2')).toBeNull();
-    expect(findBannedWord("du contenu XXX")).toBe("xxx");
+    expect(findBannedWord("des vidéos XXX")).toBe("videos xxx");
+  });
+
+  it("trouve les pluriels et les contournements courants", () => {
+    const cas: [string, string][] = [
+      ["bande de connards", "connard"],
+      ["Espèce de connard!", "connard"],
+      ["connard!!!", "connard"],
+      ["@connard tu réponds ?", "connard"],
+      ["connnnaaard", "connard"],
+      ["v!agra et $alope", "salope"],
+      ["sale p*te", "pute"],
+      ["quels conn**ds", "connard"],
+      ["con\u200bnard", "connard"],
+      ["conn\u0430rd", "connard"], // « а » cyrillique
+      ["nique ta sœur", "nique ta soeur"],
+      ["Suicide-toi", "suicide toi"],
+      ["espèce de PD", "espece de pd"],
+      ["casinos en ligne", "casino"],
+    ];
+    for (const [texte, mot] of cas) expect(findBannedWord(texte), texte).toBe(mot);
+  });
+
+  it("laisse passer le vocabulaire normal d'un forum de développement web", () => {
+    const messages = [
+      "Les FDP sont offerts dès 50 € : comment régler les fdp par transporteur ?",
+      "import pandas as pd puis pd.DataFrame(data)",
+      "define('DB_PASSWORD', 'xxx'); et la clé sk_live_xxx",
+      "Livraison au Niger et au Nigeria, traduction en mongolien",
+      "Un cône de signalisation en 3D, une console et un conseil",
+      "SELECT * FROM ps_cart; prix*taux*quantite; rm -rf cache/*",
+      "Ce **module** est *vraiment* bien ! Merci @lucas",
+      "C'est de la merde ce cache, putain de bug",
+      "La disputé, l'amputé, le Scunthorpe problem et un specialist",
+      "Google Search Console, erreurs 404, 500 et 503, PHP 8.4",
+    ];
+    for (const m of messages) expect(findBannedWord(m), m).toBeNull();
+  });
+
+  it("n'a ni doublon ni mot de base illisible après normalisation", () => {
+    expect(new Set(BASE_BANNED_WORDS).size).toBe(BASE_BANNED_WORDS.length);
+    for (const mot of BASE_BANNED_WORDS) expect(findBannedWord(mot), mot).not.toBeNull();
   });
 
   it("prend en compte les mots ajoutés depuis l'administration", () => {
     expect(findBannedWord("super promo sur mon-shop", ["mon shop"])).toBe("mon shop");
     expect(findBannedWord("rien à signaler", ["mon shop"])).toBeNull();
+    expect(findBannedWord("les fdp sont chers", ["fdp"])).toBe("fdp");
   });
 });
 
