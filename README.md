@@ -1,176 +1,165 @@
-# Lucas Troteseil — Portfolio
+<h1>
+  <a href="https://lucas-troteseil.fr">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banniere-sombre.webp">
+      <img src="docs/readme/banniere-clair.webp" width="100%" alt="Lucas Troteseil, chef de projet Data / IA et développeur web, en équilibre sur une slackline verte. 29 projets déployés, 4 marques e-commerce, +40 % de trafic organique, 100/100 au score PageSpeed.">
+    </picture>
+  </a>
+</h1>
 
-> Portfolio de Lucas Troteseil — Chef de projet Data / IA & Développeur Web en alternance chez Groupe NOVI à Bordeaux.
+En alternance chez Groupe NOVI et en Master Data & IA à Nexa, je soutiens des marques e-commerce dans leur performance web : SEO technique, Core Web Vitals, automatisation et IA appliquée.
 
-**Live :** [lucas-troteseil.fr](https://lucas-troteseil.fr)
+Ce dépôt contient le code de mon portfolio, en ligne sur **[lucas-troteseil.fr](https://lucas-troteseil.fr)**.
 
----
+[Mes projets](https://lucas-troteseil.fr/projects) · [Mon parcours](https://lucas-troteseil.fr/about) · [Mon CV](https://lucas-troteseil.fr/cv) · [Me contacter](https://lucas-troteseil.fr/#contact)
 
-## Stack technique
+## La ville du Groupe Novi
 
-| Couche | Technologie |
+<p><a href="https://lucas-troteseil.fr/ville"><img src="public/images/projects/ville-groupe-novi/panorama-soir-2464.webp" width="100%" alt="La place de la ville en 3D, le soir : une fontaine, des boutiques décorées pour Noël et une aurore boréale"></a></p>
+
+Une ville en 3D dans le navigateur, sur ordinateur comme sur téléphone. On y visite les boutiques de quatre marques, on prend leurs vrais produits en main, on demande conseil à un vendeur IA et on croise les autres visiteurs.
+
+**[Jouer](https://lucas-troteseil.fr/ville)** · [Lire l'étude du projet](https://lucas-troteseil.fr/projects/ville-groupe-novi) · [Comprendre le code](docs/ville/README.md)
+
+## Dans le site
+
+| Page | Ce qu'on y trouve |
 |---|---|
-| Framework | Next.js 15 (App Router, SSG/ISR) |
-| Langage | TypeScript 5 (strict) |
-| Style | Tailwind CSS v4 |
-| Animations | Framer Motion 11 |
-| Dark mode | next-themes |
-| Email | Resend |
-| Validation | Zod |
-| Charts | Recharts |
-| Icônes tech | simple-icons |
-| Icônes UI | Lucide React |
-| Déploiement | Cloudflare Workers (OpenNext) |
-| Analytiques | Cloudflare Web Analytics |
+| [Projets](https://lucas-troteseil.fr/projects) | Mes réalisations, à filtrer, avec une page pour chacune |
+| [Saito](https://lucas-troteseil.fr/saito) | Mes extensions gratuites et open source pour WordPress et PrestaShop |
+| [Blog](https://lucas-troteseil.fr/blog) | Retours d'expérience sur le SEO, la performance et l'IA, et un forum |
+| [Formations](https://lucas-troteseil.fr/formations) | Les formations que je propose |
+| [Boîte à outils](https://lucas-troteseil.fr/outils) | Les outils que j'utilise, quand et comment |
+| [Miroir d'essayage](https://lucas-troteseil.fr/essayage) | Le maquillage Jozz Beauty essayé en direct, sans envoyer d'image |
 
----
+Un espace d'administration privé permet de modifier les textes, de rédiger les articles et de suivre des statistiques anonymes.
 
-## Architecture
+## Direction artistique
 
-```
+<p><img src="docs/readme/palette.webp" width="100%" alt="Les cinq couleurs du site dans leurs proportions : beaucoup de noir, du blanc, deux verts et une touche d'ambre"></p>
+
+Le vert du site est celui de ma slackline. La sangle sort de la photo d'accueil et devient le fil de chaque page.
+
+| Couleur | Code | Usage |
+|---|---|---|
+| Noir | `#09090B` | Le fond du thème sombre |
+| Blanc | `#FAFAFA` | Les textes sur fond noir |
+| Vert vif | `#10B981` | La ligne |
+| Vert | `#047857` | Les boutons et le sceau |
+| Ambre | `#FBBF24` | Un détail par page |
+
+- **La ligne** traverse la page d'un bord à l'autre et plie sous ce qui compte. Il n'y en a qu'une par page.
+- **Archivo**, en version large, sert aux titres et aux chiffres. **Geist** sert à tout le reste.
+- **Les photos** gardent leurs couleurs naturelles : un seul sujet et beaucoup d'air autour.
+
+## Technique
+
+| Rôle | Outils |
+|---|---|
+| Site | Next.js 15 (App Router), React 18, TypeScript strict |
+| Style et animations | Tailwind CSS v4, Framer Motion, next-themes |
+| Jeu 3D | Three.js, GLSL, lumière calculée dans Blender, Web Audio, WebRTC |
+| Hébergement | Cloudflare Workers avec OpenNext, D1, Durable Objects, Workers AI |
+| Formulaires et e-mails | Zod, Turnstile, Resend |
+| Tests | Vitest, Playwright, Storybook |
+
+### Organisation du code
+
+```text
+content/
+├── site/           Textes du site en JSON : profil, projets, parcours, CV…
+├── blog/           Articles en Markdown
+├── docs/           Documentation des extensions Saito
+└── images/         Photos envoyées depuis l'administration
+public/
+├── ville/          Le jeu 3D
+└── essayage/       Le miroir d'essayage
 src/
-├── app/
-│   ├── page.tsx                  # Accueil (Hero, Stats, About, Skills, Projects…)
-│   ├── about/                    # Parcours avec bottom nav Expérience / Formation
-│   ├── projects/                 # Browser projets avec filtres
-│   ├── technologies/             # Stack browser interactif
-│   ├── blog/[slug]/              # Blog (Markdown)
-│   ├── docs/[slug]/              # Docs Notion intégrées + Markdown
-│   ├── opengraph-image.tsx       # OG image dynamique (edge, emerald)
-│   └── api/
-│       ├── contact/              # Email Resend + validation Zod
-│       └── notion-image/         # Proxy images Notion (S3 + notionusercontent)
-├── components/
-│   ├── shared/                   # Navbar, Footer, CommandPalette
-│   ├── sections/                 # Hero, Stats, About, Skills, Projects, Contact…
-│   └── ui/                       # TechIcon (simple-icons), TagList
-├── data/
-│   └── *-data.ts                 # Lit et type les textes de content/site
-├── lib/
-│   ├── content.ts                # Parser Markdown frontmatter
-│   └── notion-renderer.ts        # Renderer blocs Notion → JSX
-└── content/
-    ├── blog/                     # Articles .md
-    ├── docs/                     # Documentation .md
-    ├── site/                     # Textes du site en JSON, modifiables depuis /admin/contenus
-    └── CV_2026-06-16_Lucas_Troteseil.pdf
+├── app/            Pages et routes d'API
+├── components/     Sections de page et composants partagés
+├── data/           Lecture et typage des textes de content/site
+├── lib/            Contenus, e-mails, forum, statistiques, tâches programmées
+└── salon/          Serveur du multijoueur
+tests/e2e/          Parcours testés dans un vrai navigateur
+worker.ts           Entrée Cloudflare : site, salon et tâches programmées
 ```
 
----
+### Lancer le site
 
-## Features
-
-- **Hero** : nom, titre, tagline, CTA "Me contacter" + "Voir mon GitHub" + téléchargement CV
-- **Stats banner** : 4 métriques animées (5 projets · 4 marques · +40 % trafic · 98/100 Lighthouse)
-- **Compétences** : cards par domaine + radar chart interactif (Recharts) avec barres colorées
-- **Projets** : filtres stack / année / statut avec selects natifs
-- **À propos** : bottom nav flottante Expérience ↔ Formation (apparaît au scroll)
-- **Docs Notion** : intégration via API Notion + proxy images S3/notionusercontent
-- **Blog & Documentation** : Markdown avec frontmatter, recherche, filtres, catégories
-- **Formulaire de contact** : validation Zod + envoi email Resend
-- **Open Graph** : image dynamique edge 1200×630, design emerald, stats row
-- **Twitter Card** : summary_large_image avec creator handle
-- **TechIcon** : 40+ icônes simple-icons avec abréviations et aria-labels
-- **Dark mode** natif avec détection système
-- **Accessibilité** : landmarks ARIA, skip link, navigation clavier, reduced-motion
-- **SEO** : sitemap dynamique, robots.txt, JSON-LD, Open Graph, canonical
-
----
-
-## Installation locale
-
-### Prérequis
-
-- Node.js 18+
-- npm ou pnpm
-
-### 1. Cloner le repo
+Il faut Node.js 22.12 ou plus récent.
 
 ```bash
 git clone https://github.com/Lucas-tsl/portfolio-lucas.git
 cd portfolio-lucas
-```
-
-### 2. Installer les dépendances
-
-```bash
 npm install
-```
-
-### 3. Variables d'environnement
-
-```bash
-cp .env.example .env.local
-```
-
-Renseigner dans `.env.local` :
-
-```env
-RESEND_API_KEY=re_xxxxxxxxxxxx
-CONTACT_EMAIL=ton@email.com
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NOTION_API_KEY=secret_xxxxxxxxxxxx        # optionnel, pour les docs Notion
-NOTION_DATABASE_ID=xxxxxxxxxxxx           # optionnel
-```
-
-### 4. Lancer en développement
-
-```bash
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000)
+Le site s'ouvre sur [localhost:3000](http://localhost:3000). Les pages publiques n'ont besoin d'aucun réglage. Pour essayer aussi les services Cloudflare (base de données, salon multijoueur), utiliser `npm run preview`.
 
-### 5. Build de production
+| Commande | Effet |
+|---|---|
+| `npm run build` | Build de production, à passer sans erreur avant tout merge |
+| `npm run lint` | Contrôle du code |
+| `npm test` | Tests unitaires et Storybook |
+| `npm run test:e2e` | Tests dans le navigateur, après un build |
+| `npm run preview` | Build Cloudflare et aperçu local du Worker |
+| `node scripts/readme-visuels.mjs` | Recrée la bannière et la palette de ce README |
 
-```bash
-npm run build
-npm run start
-```
+<details>
+<summary><strong>Écrire un article</strong></summary>
 
----
+<br>
 
-## Contenu Markdown
-
-Les articles de blog et les pages de documentation sont des fichiers `.md` dans `content/`.
-
-**Format frontmatter :**
+Un article est un fichier Markdown dans `content/blog/`. Il se rédige aussi depuis l'administration.
 
 ```md
 ---
-title: Titre de l'article
-summary: Description courte
-publishedAt: 2024-01-15
-category: Next.js
-tags: [react, typescript]
-readTime: 5
+title: "Titre de l'article"
+summary: "Résumé affiché sur le blog"
+description: "Description pour les moteurs de recherche"
+category: "SEO / Performance"
+tags: ["seo", "performance"]
+publishedAt: "2026-05-12"
+status: "Publié"
 ---
 
-Contenu en Markdown...
+Contenu en Markdown…
 ```
 
----
+</details>
 
-## Déploiement
+<details>
+<summary><strong>Mettre en ligne</strong></summary>
 
-Le projet est déployé automatiquement sur **Cloudflare Workers** (via OpenNext, Workers Builds) à chaque push sur `main`.
+<br>
 
-- `npm run cf:build` : build Cloudflare en local
-- `npm run preview` : build + aperçu local du Worker
-- `npm run deploy` : déploiement manuel
-- `npm run cf:deploy` : commande de déploiement de Workers Builds (Settings → Build → Deploy command). Met en ligne, puis signale à IndexNow (Bing…) les pages dont la date a changé dans `src/app/sitemap.ts` ou le frontmatter
-- `node scripts/indexnow.mjs --all` : signale toutes les pages à la main
+Chaque push sur `main` met le site en ligne avec Cloudflare Workers Builds. Les autres branches reçoivent une adresse de test.
 
-Les variables d'environnement sont à configurer dans le dashboard Cloudflare (Workers → portfolio-lucas → Settings → Variables).
+- `npm run cf:deploy` est la commande de déploiement de Workers Builds. Elle met en ligne, puis signale à IndexNow (Bing…) les pages dont la date a changé.
+- `npm run deploy` déploie à la main.
+- `node scripts/indexnow.mjs --all` signale toutes les pages à la main.
 
-Pour publier depuis `/admin/contenus`, ajouter le secret `GITHUB_CONTENU_TOKEN` : un jeton GitHub « fine-grained » limité à ce dépôt, avec la seule permission Contents en lecture et écriture.
+Les secrets se règlent dans Cloudflare : Workers, portfolio-lucas, Settings, Variables and Secrets.
 
----
+| Secret | Rôle |
+|---|---|
+| `RESEND_API_KEY` | Envoi des e-mails |
+| `CONTACT_EMAIL` | Adresse qui reçoit les demandes |
+| `TURNSTILE_SECRET_KEY` | Protection des formulaires contre les robots |
+| `ADMIN_SESSION_SECRET` | Connexion à l'administration, 32 caractères minimum |
+| `GITHUB_CONTENU_TOKEN` | Publication depuis l'administration : jeton « fine-grained » limité à ce dépôt, avec la seule permission Contents en lecture et écriture |
 
-## Contact
+</details>
 
-Lucas Troteseil — [lucas-troteseil.fr](https://lucas-troteseil.fr) — [LinkedIn](https://www.linkedin.com/in/lucas-tsl/) — [GitHub](https://github.com/Lucas-tsl)
+## Me contacter
 
----
+Je suis disponible pour des projets, et je cherche un poste à partir de septembre 2027, à la fin de mon Master.
 
-*Next.js 15 · TypeScript · Tailwind CSS v4 · Cloudflare Workers*
+[contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr) · [LinkedIn](https://www.linkedin.com/in/lucas-tsl/) · [WordPress.org](https://profiles.wordpress.org/lucastsl/)
+
+<br>
+
+<p><img src="public/signature/sceau.png" width="56" alt="Sceau LT de Lucas Troteseil"></p>
+
+*Je signe ce que je fabrique.*
