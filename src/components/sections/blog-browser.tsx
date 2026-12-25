@@ -13,7 +13,11 @@ type BlogItem = {
   publishedAt?: string;
 };
 
-export function BlogBrowser({ posts }: { posts: BlogItem[] }) {
+const dateFr = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+
+/** `une` : article déjà montré en grand au-dessus, retiré de la liste tant qu'on ne cherche rien */
+export function BlogBrowser({ posts, une }: { posts: BlogItem[]; une?: string }) {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
 
@@ -34,6 +38,7 @@ export function BlogBrowser({ posts }: { posts: BlogItem[] }) {
   const filteredPosts = useMemo(() => {
     const normalizedQuery = query.toLowerCase();
     return posts.filter((post) => {
+      if (post.slug === une && !normalizedQuery && activeFilter === "all") return false;
       const matchesQuery =
         !normalizedQuery ||
         [post.title, post.summary, post.category, ...(post.tags || [])].filter(Boolean).join(" ").toLowerCase().includes(normalizedQuery);
@@ -43,7 +48,7 @@ export function BlogBrowser({ posts }: { posts: BlogItem[] }) {
 
       return matchesQuery && matchesFilter;
     });
-  }, [activeFilter, posts, query]);
+  }, [activeFilter, posts, query, une]);
 
   return (
     <div className="mt-10 space-y-6">
@@ -77,13 +82,14 @@ export function BlogBrowser({ posts }: { posts: BlogItem[] }) {
             href={`/blog/${post.slug}`}
             className="group rounded-3xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{post.category}</p>
+            <p className="text-sm font-medium text-amber-700 dark:text-amber-300">{post.category}</p>
             <h2 className="mt-3 text-xl font-bold text-zinc-950 dark:text-zinc-50">{post.title}</h2>
             <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{post.summary}</p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300">
-              <span className="rounded-full bg-zinc-100 px-3 py-1 dark:bg-zinc-800">{post.status}</span>
-              <span className="rounded-full bg-zinc-100 px-3 py-1 dark:bg-zinc-800">{post.publishedAt}</span>
-            </div>
+            {post.publishedAt && (
+              <time dateTime={post.publishedAt} className="mt-5 block text-sm text-zinc-500 dark:text-zinc-400">
+                {dateFr(post.publishedAt)}
+              </time>
+            )}
             <span className="mt-6 inline-flex items-center text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Lire l&apos;article
               <span className="ml-2 transition group-hover:translate-x-1">→</span>

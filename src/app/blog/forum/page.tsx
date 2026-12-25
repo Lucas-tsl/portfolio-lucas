@@ -1,3 +1,4 @@
+import { LignePage } from "@/components/ui/ligne-page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquare, Plus } from "lucide-react";
@@ -74,7 +75,9 @@ export default async function ForumPage({ searchParams }: { searchParams: Search
         </Link>
       </div>
 
-      <nav aria-label="Catégories du forum" className="mt-10">
+      <LignePage className="mt-8" />
+
+      <nav aria-label="Catégories du forum" className="mt-8">
         <ul className="flex flex-wrap gap-2">
           <li>
             <Link href={href(1, undefined)} aria-current={!category ? "page" : undefined} className={chip(!category)}>

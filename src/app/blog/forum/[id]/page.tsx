@@ -145,7 +145,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Par
         )}
 
         <section aria-labelledby="repondre" className="mt-12 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-          <h2 id="repondre" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 id="repondre" className="titre text-xl text-zinc-900 dark:text-zinc-100">
             Répondre
           </h2>
           <div className="mt-6">

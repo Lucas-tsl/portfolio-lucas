@@ -78,7 +78,17 @@ const fiche = async (v, ref) => {
   await v.page.waitForTimeout(2500); await v.avance(2);
 };
 
+const PANORAMA = { width: 2464, height: 1056 };
 const IMAGES = {
+  /* ---------- Grandes images en tête des pages Projets et Blog, deux fois la largeur affichée pour les écrans Retina ---------- */
+  async "panorama-jour"(nav) {
+    const v = await ouvrir(nav); await v.page.setViewportSize(PANORAMA); await sansInterface(v.page); await v.avance(6);
+    await survol(v.page, [11.5, 6.2, -11.5], [-4, 3.2, 4], 46); return v.page;
+  },
+  async "panorama-soir"(nav) {
+    const v = await ouvrir(nav, { heure: "night" }); await v.page.setViewportSize({ width: 3016, height: 1292 }); await sansInterface(v.page); await v.avance(6);
+    await survol(v.page, [-9.5, 3.6, -10.5], [3, 3, 4], 50); return v.page;
+  },
   /* ---------- Article ---------- */
   async "place-marche"(nav) {
     const v = await ouvrir(nav); await sansInterface(v.page); await v.avance(6);
@@ -173,11 +183,17 @@ async function boutique(nav, b, taille) {
 
 const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "menu", "ticket-de-caisse"];
 async function enregistrer(nom, png) {
+  // De nuit, le raccord de l'aurore tombe dans le bord droit : la vue est prise plus large, puis recadrée
+  if (nom === "panorama-soir") png = await sharp(png).extract({ left: 0, top: 150, width: PANORAMA.width, height: PANORAMA.height }).png().toBuffer();
   if (ESSAI) { await mkdir(ESSAI, { recursive: true }); await sharp(png).jpeg({ quality: 85 }).toFile(path.join(ESSAI, nom + ".jpg")); return; }
   const base = path.join(RACINE, "public", ARTICLE.includes(nom) ? BLOG : PROJET);
   if (nom.startsWith("boutique-") && nom !== "boutique-jozz" || nom === "partage") {
     await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(base, nom + ".jpg"));
     if (nom === "partage") { const c = sharp(await sharp(png).extract({ left: 96, top: 0, width: 1008, height: 630 }).toBuffer()); await c.clone().webp({ quality: 82 }).toFile(path.join(base, "cover.webp")); await c.clone().avif({ quality: 60 }).toFile(path.join(base, "cover.avif")); }
+    return;
+  }
+  if (nom.startsWith("panorama")) {
+    for (const l of [2464, 1232]) { const i = sharp(await sharp(png).resize({ width: l }).toBuffer()); await i.clone().webp({ quality: 80 }).toFile(path.join(base, `${nom}-${l}.webp`)); await i.clone().avif({ quality: 58 }).toFile(path.join(base, `${nom}-${l}.avif`)); }
     return;
   }
   const l = ARTICLE.includes(nom) ? 1200 : 800, i = sharp(await sharp(png).resize({ width: l, withoutEnlargement: true }).toBuffer());

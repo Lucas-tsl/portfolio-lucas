@@ -49,12 +49,9 @@ export function FaqSection() {
       className="mx-auto w-full container-site px-6 py-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
     >
       <div className="text-center lg:text-left">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
-        FAQ
-      </p>
       <h2
         id="faq-heading"
-        className="titre titre-section mt-3 text-zinc-900 dark:text-zinc-100"
+        className="titre titre-section text-zinc-900 dark:text-zinc-100"
       >
         Questions fréquentes
       </h2>
