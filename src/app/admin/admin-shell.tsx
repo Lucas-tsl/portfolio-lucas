@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarChart3, Building2, ExternalLink, Inbox, LayoutDashboard, LogOut, MessagesSquare, PenLine, ShieldCheck } from "lucide-react";
+import { BarChart3, Building2, ExternalLink, Inbox, LayoutDashboard, LogOut, MessagesSquare, PenLine, ShieldCheck, Wrench } from "lucide-react";
 import { MemoireAdmin } from "@/components/admin/memoire-admin";
 import { logout } from "./actions";
 
@@ -10,6 +10,7 @@ const SECTIONS = [
   { href: "/admin/demandes", label: "Demandes", Icone: Inbox },
   { href: "/admin/forum", label: "Forum", Icone: MessagesSquare },
   { href: "/admin/ville", label: "Ville 3D", Icone: Building2 },
+  { href: "/admin/outils", label: "Mes outils", Icone: Wrench },
   { href: "/admin/securite", label: "Sécurité", Icone: ShieldCheck },
 ] as const;
 

@@ -14,6 +14,7 @@ export type Situation = {
   salaireConjoint: number;
   moisConjoint: number; // mois travaillés par le conjoint sur les 12 derniers
   depenses: number;
+  plancherRessources?: number; // ressources minimales retenues par la CAF pour une personne seule (forfait étudiant)
 };
 
 export type Logement = {
@@ -68,6 +69,7 @@ export function aideLogement(l: Logement, s: Situation): number {
   const annuel = s.salaire * 12;
   let ressources = (s.apprenti ? Math.max(0, annuel - EXONERATION_APPRENTI) : annuel) * 0.9;
   if (foyer === "couple") ressources += s.salaireConjoint * borner(s.moisConjoint, 0, 12) * 0.9;
+  else ressources = Math.max(ressources, s.plancherRessources ?? 0);
 
   const ratio = loyer / reference;
   const taux = TAUX_FAMILLE[foyer] + 0.0045 * borner(ratio - 0.45, 0, 0.3) + 0.0068 * Math.max(0, ratio - 0.75);
@@ -132,7 +134,7 @@ export const EXEMPLE: Etat = {
 };
 
 const MODES: Mode[] = ["seul", "couple", "coloc"];
-const montant = (v: unknown, defaut: number, max = 100000) =>
+export const montant = (v: unknown, defaut: number, max = 100000) =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max ? v : defaut;
 
 /** Reprend une sauvegarde du navigateur : tout champ absent ou invalide retrouve une valeur sûre */
