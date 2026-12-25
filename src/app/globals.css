@@ -161,7 +161,7 @@ body {
 .markdown-body pre code,
 .markdown-body pre code.hljs { background: none; padding: 0; }
 .markdown-body blockquote {
-  border-left: 4px solid #059669;
+  border-left: 4px solid #10b981;
   padding-left: 1em;
   color: #71717a;
   font-style: italic;
@@ -195,7 +195,7 @@ body {
 .notion-body ul.notion-list { list-style: disc; }
 .notion-body ol.notion-list { list-style: decimal; }
 
-.notion-quote { border-left: 4px solid #059669; padding-left: 1em; color: #71717a; font-style: italic; margin: 1.25em 0; }
+.notion-quote { border-left: 4px solid #10b981; padding-left: 1em; color: #71717a; font-style: italic; margin: 1.25em 0; }
 .dark .notion-quote { border-color: #6ee7b7; color: #a1a1aa; }
 
 .notion-code { background: #18181b; color: #d4d4d8; border-radius: 10px; padding: 1.25em 1.5em; overflow-x: auto; margin-bottom: 1em; font-size: 0.875rem; font-family: var(--font-geist-mono), monospace; }
