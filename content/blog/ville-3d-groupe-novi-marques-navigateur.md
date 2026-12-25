@@ -214,4 +214,4 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.
 - **Le navigateur est une vraie plateforme de jeu.** Pas d'installation ni de boutique d'applications : un lien suffit pour qu'un client entre dans la ville.
 
-L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville) : promenez-vous, demandez conseil à un vendeur, composez un parfum, essayez un look. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).
+L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville/) : promenez-vous, demandez conseil à un vendeur, composez un parfum, essayez un look. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).

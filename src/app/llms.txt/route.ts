@@ -43,7 +43,7 @@ export async function GET() {
     "",
     "## La ville du Groupe Novi (jeu 3D dans le navigateur)",
     "",
-    `- [Jouer](${BASE_URL}/ville): visite de quatre boutiques en 3D, gratuite, sans compte ni installation. Le paiement y est simulé.`,
+    `- [Jouer](${BASE_URL}/ville/): visite de quatre boutiques en 3D, gratuite, sans compte ni installation. Le paiement y est simulé.`,
     `- [Boutiques et produits](${BASE_URL}/projects/ville-groupe-novi/boutiques): les quatre boutiques et leurs gammes, en texte.`,
     ...boutiquesVille().map((b) => `- [Boutique ${b.nom}](${BASE_URL}${pageMarque(b)}): ${b.resume} ${b.total} produits présentés dans la ville. Site officiel : ${b.url}`),
     "",
