@@ -21,17 +21,19 @@
       <p class="prive">Tout se passe dans votre navigateur. Aucune image n’est envoyée ni enregistrée. <a href="/politique-confidentialite#essayage" target="_blank" rel="noopener">En savoir plus</a></p>
       <p id="msg" role="alert"></p>
     </div>
+    <button id="fermer" aria-label="Quitter l’essayage" hidden><span aria-hidden="true">←</span> Quitter</button>
     <div id="etat" role="status" hidden></div>
     <div id="outils" hidden>
-      <button id="bFiltre" aria-expanded="false" aria-controls="filtres">Filtre</button>
-      <button id="bAvant" title="Maintenir pour voir sans maquillage">Avant</button>
-      <button id="bShot">Prendre une photo</button>
-      <button id="bStop">Couper la caméra</button>
+      <button id="bFiltre" aria-expanded="false" aria-controls="filtres" aria-label="Filtre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="long">Filtre</span><span class="court">Filtre</span></button>
+      <button id="bAvant" title="Maintenir pour voir sans maquillage" aria-label="Avant"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 7h-4M12 12H4M12 17h-4"/></svg><span class="long">Avant</span><span class="court">Avant</span></button>
+      <button id="bShot" aria-label="Prendre une photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span class="long">Prendre une photo</span><span class="court">Photo</span></button>
+      <button id="bStop" aria-label="Couper la caméra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h12v9H3zM15 10.5l6-3v9l-6-3M4 3.5l16 17"/></svg><span class="long">Couper la caméra</span><span class="court">Couper</span></button>
     </div>
   </section>
   <aside id="panneau">
-    <header><nav id="onglets" role="tablist"></nav><button id="fermer" aria-label="Fermer le miroir" hidden>×</button></header>
+    <header><nav id="onglets" role="tablist"></nav></header>
     <div id="contenu"></div>
+    <div id="rapide"></div>
     <div id="filtres" role="group" aria-label="Filtre de confort" hidden></div>
     <footer id="look"></footer>
   </aside>
