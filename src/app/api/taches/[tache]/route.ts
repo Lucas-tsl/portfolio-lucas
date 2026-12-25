@@ -1,11 +1,12 @@
 // Tâches programmées, appelées par worker.ts seulement (voir src/lib/taches.ts).
 import { NextRequest, NextResponse } from "next/server";
+import { envoyerResume } from "@/lib/resume-hebdo";
 import { surveiller } from "@/lib/surveillance";
 import { TACHES, tacheSignee, type Tache } from "@/lib/taches";
 
 export const dynamic = "force-dynamic";
 
-const LANCER: Record<Tache, () => Promise<string>> = { surveillance: surveiller };
+const LANCER: Record<Tache, () => Promise<string>> = { surveillance: surveiller, resume: envoyerResume };
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ tache: string }> }) {
   const { tache } = await params;
