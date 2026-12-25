@@ -53,10 +53,11 @@ export function creerCoffrets({ faces, uvPart, donnees, mesh, geo, mat, prof, co
       mesh(geo('box', +w.toFixed(4), +h.toFixed(4), .008), base, 0, h / 2, 0, g); mesh(geo('box', +(w - .006).toFixed(4), +(h - .006).toFixed(4), .001), mat('#141112', { roughness:.5 }), 0, h / 2, .0042, g);
       L.forEach((c, i) => { const o = mesh(geo('box', a, b, .0012), fin ? fard(c, i) : panMat(c), (i % n - (n - 1) / 2) * (a + .004), h / 2 + ((rg - 1) / 2 - Math.floor(i / n)) * (b + .004), .0052, g); if (fin) mesh(geo('box', a + .0014, b + .0014, .0006), mat('#0c0a0b'), o.position.x, o.position.y, .0047, g); });
       if (couv === 'clair') { if (fin) { mesh(geo('box', +w.toFixed(4), +h.toFixed(4), .003), fresnelMat('#ffffff', .05, .5), 0, h / 2, .0085, g); logo(g, Math.min(w, h) * .26, .0085, .0101, '#ffffff'); } }
-      else { const q = G(); q.position.set(0, h, -.003); q.rotation.x = -.42; g.add(q); mesh(geo('box', +w.toFixed(4), +(h * .96).toFixed(4), .004), base, 0, h * .48, 0, q); mesh(geo('plane', +(w - .008).toFixed(4), +(h * .96 - .008).toFixed(4)), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, h * .48, .0022, q); if (couv === 'fermoir') mesh(geo('box', .012, .004, .0095), OR(), 0, .001, .001, g); }
+      else { const q = G(); g.userData.couvercle = q; q.position.set(0, h, -.003); q.rotation.x = -.42; g.add(q); mesh(geo('box', +w.toFixed(4), +(h * .96).toFixed(4), .004), base, 0, h * .48, 0, q); mesh(geo('plane', +(w - .008).toFixed(4), +(h * .96 - .008).toFixed(4)), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, h * .48, .0022, q); if (couv === 'fermoir') mesh(geo('box', .012, .004, .0095), OR(), 0, .001, .001, g); }
       return g; },
-    compact([c, b], S, fin) { const g = G(), r = .0285, m = b === '#e6c37a' ? OR() : mate(b); plat(g, r, .010, m, r, 0, S); plat(g, r * .83, .001, fin ? fard(c, 3) : panMat(c), r, .0053, S); const q = G(); q.position.set(0, r * 2 - .002, -.003); q.rotation.x = -.5; g.add(q); plat(q, r, .005, m, r * .97, 0, S); plat(q, r * .86, .001, mat('#dfe6ea', { metalness:1, roughness:.05 }), r * .97, .003, S); return g; },
-    poudre([c, b], S, fin) { const g = G(), r = .031; plat(g, r, .014, mate(b), r, 0, S); plat(g, r * .97, .003, OR(), r, .0075, S); plat(g, r * .82, .001, fin ? fard(c, 5) : panMat(c), r, .0092, S); return g; },
+    // boîtier rond, debout et face au visiteur dans son calage ; boitier() le construit à plat, comme on le tient
+    compact([c, b, type = 'plein', grave], S, fin) { const g = G(), q = boitier(c, b, type, grave, fin ? 64 : S, fin); q.userData.tourner(type === 'clair' ? 1 : -.60); q.rotation.x = PI / 2; q.position.y = .0285; g.add(q); return g; },
+    poudre([c, b], S, fin) { const g = G(), q = godet(c, b, fin ? 64 : S, fin); q.rotation.x = PI / 2; q.position.y = .031; g.add(q); return g; },
     pinceau([c], S) { const g = G(); cyl(g, .003, .07, mate(c), 0, S, .0045); cyl(g, .0046, .014, OR(), .07, S, .0056); mesh(prof('cpi', 1, [[0, 0], [.0055, 0], [.0085, .010], [.0072, .021], [0, .027]], S), mat('#5a3a30', { roughness:.95 }), 0, .083, 0, g); return g; },
     eponge([c], S) { const g = G(); mesh(prof('cep', 1, [[0, 0], [.010, .001], [.0165, .008], [.0175, .017], [.012, .032], [.004, .044], [0, .046]], S), mat(c, { roughness:.95 }), 0, 0, 0, g); return g; },
     barrette([c]) { const g = G(), m = mat(c, { metalness:.9, roughness:.25 }); mesh(geo('box', .046, .011, .004), m, 0, .02, 0, g); [-1, 1].forEach(s => { for (let i = 0; i < 5; i++) mesh(geo('cap', .0014, .012, 3, 6), m, (i - 2) * .009, .02 + s * .010, .001, g); }); return g; },
@@ -84,6 +85,50 @@ export function creerCoffrets({ faces, uvPart, donnees, mesh, geo, mat, prof, co
       for (let i = 0; i < n; i++) { const x = (i % L - (L - 1) / 2) * .0185, y = .049 + (Math.floor(i / L) - (n / L - 1) / 2) * (n === 15 ? .0178 : .022), m = mat(c, { roughness:.6 }); if (t === 'comprime') { mesh(geo('cyl', .0056, .0056, .0042, S), m, x, y, .0025, q).rotation.x = PI / 2; if (fin) mesh(geo('sph', .0074, 14, 10), fresnelMat('#ffffff', .05, .55), x, y, .001, q).scale.z = .78; } else { mesh(geo('cap', .0036, .0085, 4, 12), m, x, y, .0032, q).rotation.z = PI / 2; if (fin) mesh(geo('cap', .0050, .0092, 4, 12), fresnelMat('#ffffff', .05, .5), x, y, .0028, q).rotation.z = PI / 2; } } return g; },
     effervescent([c], S, fin, b, p) { const g = G(); cyl(g, .0148, .088, mat(p.color, { roughness:.4 }), 0, S); cyl(g, .0156, .015, mat('#fbfaf8', { roughness:.35 }), .088, S); [-1, 1].forEach((s, i) => { const o = mesh(geo('cyl', .0115, .0115, .0045, S), mat(c, { roughness:.9 }), .034, .0115 + i * .0002, .012 - i * .009, g); o.rotation.set(PI / 2 - .25, 0, i * .4); }); return g; },
   };
+  /* ---------- boîtiers ronds, à plat : la poudre regarde le ciel, la charnière est derrière ---------- */
+  const couche = (g, r, m, y, S) => mesh(une(`dis${r}${S}`, () => { const k = new THREE.CircleGeometry(r, S); k.rotateX(-PI / 2); k.type = 'BufferGeometry'; return k; }), m, 0, y, 0, g);
+  const poudreMat = (c, grave) => une('po' + c + grave, () => {   // poudre pressée : grain fin, et rayons en relief pour « soleil »
+    const T = 512, relief = textureFrom(T, T, x => { x.fillStyle = '#808080'; x.fillRect(0, 0, T, T);
+      if (grave === 'soleil') { x.translate(T / 2, T / 2); for (let k = 0; k < 40; k++) { x.save(); x.rotate(k * PI / 20); const l = T * (k % 2 ? .30 : .40), d = x.createLinearGradient(0, -T * .012, 0, T * .012); d.addColorStop(0, '#808080'); d.addColorStop(.5, '#dcdcdc'); d.addColorStop(1, '#808080'); x.fillStyle = d; x.beginPath(); x.moveTo(T * .05, 0); x.lineTo(l, -T * .012); x.arc(l, 0, T * .012, -PI / 2, PI / 2); x.closePath(); x.fill(); x.fillStyle = '#c4c4c4'; [.44, .47].forEach((q, i) => { x.beginPath(); x.arc(T * q, 0, T * (.009 - i * .002), 0, 7); x.fill(); }); x.restore(); } x.setTransform(1, 0, 0, 1, 0, 0); }
+      for (let k = 0; k < 16000; k++) { const v = Math.random() > .5 ? 255 : 0; x.fillStyle = `rgba(${v},${v},${v},.05)`; x.fillRect(Math.random() * T, Math.random() * T, 2, 2); } });
+    relief.colorSpace = THREE.NoColorSpace; return new THREE.MeshStandardMaterial({ color:c, bumpMap:relief, bumpScale:grave === 'soleil' ? 3 : 1.1, roughness:.6, metalness:.06, envMapIntensity:.55 }); });
+  const pastille = (g, c, grave, r, y, S, fin) => {   // un fard cuit est bombé, les autres sont plats
+    const m = fin ? poudreMat(c, grave) : panMat(c); if (grave !== 'cuit' || !fin) return couche(g, r, m, y, S);
+    return mesh(une('cuit' + r, () => { const k = new THREE.SphereGeometry(r, S, 10, 0, PI * 2, 0, PI / 2), P = k.attributes.position, U = k.attributes.uv; k.scale(1, .13, 1); for (let i = 0; i < P.count; i++) U.setXY(i, P.getX(i) / r / 2 + .5, .5 - P.getZ(i) / r / 2); k.computeVertexNormals(); k.type = 'BufferGeometry'; return k; }), m, 0, y - .0006, 0, g);
+  };
+  const imprimer = (g, w, y, c) => { const m = une('log' + c, () => { const k = logoInk(c).clone(); k.side = THREE.DoubleSide; k.userData.ro = 4; return k; }), o = mesh(geo('plane', w, w * .51), m, 0, y, 0, g); o.rotation.x = -PI / 2; return o; };
+  const bague = (key, r, ep, rp, S) => prof(key, MM, [[0, 0], [r - 1.4, 0], [r - .4, .4], [r, 1.4], [r, ep - 1.5], [r - .4, ep - .4], [r - 1.5, ep], [rp + .9, ep], [rp + .3, ep - .4], [rp, ep - 1.2], [0, ep - 1.2]], S), MM = .001;
+  /** Boîtier rond à charnière. type : 'plein' (couvercle opaque), 'clair' (transparent, logo doré) ou 'miroir' ; grave : relief de la poudre.
+      Le couvercle s'ouvre à la charnière : userData.tourner(1) le ferme, 0 le présente ouvert, une valeur négative l'ouvre à plat. */
+  function boitier(c, b, type, grave, S, fin) {
+    const g = G(), epais = type === 'miroir', r = 28.5, ep = epais ? 11 : 8.5, rp = r * (epais ? .68 : .73), el = epais ? 6 : type === 'clair' ? 5.5 : 4, m = mat(b, { roughness:.24, envMapIntensity:.7 }), y0 = (ep + .2) * MM;
+    mesh(bague('boi' + type, r, ep, rp, S), m, 0, 0, 0, g); pastille(g, c, grave, rp * MM * .985, (ep - .9) * MM, S, fin);
+    const h = G(), q = G(); h.position.set(0, y0, -(r - .6) * MM); q.position.z = (r - .6) * MM; h.add(q); g.add(h); const glace = type === 'clair'; let logoCouv = null;
+    mesh(prof('couv' + type, MM, glace ? [[r - 1.6, 0], [r, 0], [r, el - 1.2], [r - .5, el - .3], [r - 1.6, el], [0, el], [0, el - 1.1], [r - 2, el - 1.1], [r - 1.6, el - 1.6], [r - 1.6, 0]] : [[0, 1.3], [r - 3.2, 1.3], [r - 2.4, .9], [r - 2, 0], [r - .6, 0], [r, .6], [r, el - 1.8], [r - .6, el - .8], [r - 2, el - .1], [r * .6, el + .5], [0, el + .7]], S), glace ? fresnelMat('#ffffff', .09, .6) : m, 0, 0, 0, q);
+    if (type === 'miroir') { const o = couche(q, (r - 4) * MM, mat('#dfe6ea', { metalness:1, roughness:.05 }), 1.2 * MM, S); o.rotation.x = PI; }
+    if (fin && glace) { const o = mesh(geo('tor', rp * 1.02 * MM, .00022, 6, 72), OR(), 0, (el + .05) * MM, 0, q); o.rotation.x = PI / 2; logoCouv = imprimer(q, .030, (el + .1) * MM, '#ecd9a4'); }
+    if (fin && type === 'miroir') imprimer(q, .024, (el + .9) * MM, '#ffffff');
+    if (fin) {   // charnière derrière, languette et encoche devant
+      const l = glace ? fresnelMat('#ffffff', .22, .7) : m, axe = mesh(geo('cyl', .0013, .0013, .013, 14), m, 0, y0, -(r + .1) * MM, g); axe.rotation.z = PI / 2;
+      mesh(geo('box', .012, .0034, .0022), mat(darker(b, .90), { roughness:.35 }), 0, (ep - 2.4) * MM, (r - .75) * MM, g); mesh(geo('box', .0095, .0046, .0014), l, 0, .0006, (r + .1) * MM, q);
+    }
+    const OUVERT = -(PI / 2 + .32); g.userData.tourner = k => { h.rotation.x = OUVERT * (1 - k); if (logoCouv) logoCouv.visible = k > .5; };   // ouvert, on lirait le logo à l'envers à travers le plastique
+    g.userData.tourner(0); g.userData.parts = { type:'compact', obj:h, tourner:g.userData.tourner }; return g;
+  }
+  /** Godet empilable du trio 3 Wishes : bague de couleur et encoches devant. couvercle : le disque doré rosé, au logo noir, qui ferme la pile. */
+  function godet(c, b, S, fin, couvercle) {
+    const g = G(), r = 31, ep = 8, m = mat(b, { roughness:.35, envMapIntensity:.6 }); mesh(bague('god', r, ep, r * .73, S), m, 0, 0, 0, g); pastille(g, c, 'lisse', r * .72 * MM, (ep - .9) * MM, S, fin);
+    if (fin) [-1, 1].forEach(k => { const o = mesh(geo('box', .0062, .0026, .0020), mat(darker(b, .72), { roughness:.6 }), k * .0075, (ep - 1.6) * MM, (r - 1.25) * MM, g); o.rotation.y = k * .245; });
+    if (couvercle) { const q = G(); g.add(q); mesh(prof('god couv', MM, [[0, 0], [r - .8, 0], [r, .8], [r, 4], [r - .7, 5], [r - 2, 5.4], [0, 5.6]], S), mat('#d9b094', { roughness:.36, metalness:.35, envMapIntensity:.8 }), 0, 0, 0, q); imprimer(q, .030, 5.75 * MM, '#1a1210'); 
+      const tourner = k => { q.position.set((r * 2 + 7) * MM * (1 - k), (ep + .2) * MM * k + .022 * Math.sin(k * PI), .006 * (1 - k)); }; tourner(0); g.userData.parts = { type:'compact', obj:q, tourner }; }   // présenté ouvert, couvercle posé à droite
+    return g;
+  }
+  /** Ce qui se pose à plat quand on le sort du coffret : boîtiers ronds, palettes, savons. null pour ce qui tient debout. */
+  function aPlat([t, ...a], brand, p) {
+    const S = 72; if (t === 'compact') return boitier(a[0], a[1], a[2] || 'plein', a[3], S, true); if (t === 'poudre') return godet(a[0], a[1], S, true, a[2]); if (t !== 'palette' && t !== 'savon') return null;
+    const g = G(), o = OBJETS[t](a, S, true, brand, p), q = o.userData.couvercle; o.rotation.x = -PI / 2; g.add(o);
+    if (q) { const tourner = k => { q.rotation.x = 1.25 + (PI - 1.25) * k; q.position.z = -.001 + .0091 * k; }; tourner(0); g.userData.parts = { type:'compact', obj:q, tourner }; } return g;
+  }
   const stickMat = (p, c) => une('sti' + p.ref + c, () => new THREE.MeshStandardMaterial({ transparent:true, roughness:.5, map:textureFrom(64, 480, (x, w, h) => { x.translate(w / 2, h / 2); x.rotate(-PI / 2); x.fillStyle = c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 25px ${SERIF}`; x.fillText('PHYSIOMINS', -h * .22, 0, h * .46); x.font = `700 21px ${SANS}`; x.fillText(p.name.toUpperCase(), h * .25, 0, h * .44); }) }));
   const peluche = c => une('pel' + c, () => { const t = textureFrom(256, 256, (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { x.strokeStyle = i % 2 ? 'rgba(255,255,255,.35)' : 'rgba(150,120,90,.16)'; const X = Math.random() * w, Y = Math.random() * h; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + (Math.random() - .5) * 8, Y + (Math.random() - .5) * 8); x.stroke(); } }, [3, 1]); return new THREE.MeshStandardMaterial({ map:t, bumpMap:t, bumpScale:3, roughness:1 }); });
   const fard = (c, i = 0) => une('fa' + c + i % 4, () => {   // poudre pressée, avec un relief gravé
@@ -234,5 +279,5 @@ export function creerCoffrets({ faces, uvPart, donnees, mesh, geo, mat, prof, co
   }
   function dessinCure(x, W, H, p) { x.fillStyle = p.color; x.fillRect(0, 0, W, H); ecrire(x, p.name.toUpperCase(), W / 2, H * .5, W * .9, H * .50, clair(p.color) ? '#2f3a34' : '#ffffff', SANS, 700); }
 
-  return { infos, objets, plan, calage, dessiner, volume, ruban, grandNoeud, coteMat, cure, dessinCure, motifMat, fard, OBJETS };
+  return { infos, objets, plan, calage, aPlat, dessiner, volume, ruban, grandNoeud, coteMat, cure, dessinCure, motifMat, fard, OBJETS };
 }

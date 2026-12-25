@@ -20,7 +20,8 @@ export function creerEssais({ ins, hote, astuce, donnees, trouver, mesh, geo, ma
     vernis(q, c) { tige(q, .016, .0009, 0); mesh(geo('box', .0036, .012, .0016), mat(c, { roughness:.2 }), 0, -.0205, 0, q); },
   };
   function sortir(a) {   // le modèle du coffret, seul ; son capuchon devient une pièce qui s'enlève
-    const [t, ...args] = a.item, g = coffrets().OBJETS[t](args, 36, true, brand, p), y = JOINT[t] && JOINT[t](args);
+    const pose = coffrets().aPlat(a.item, brand, p); if (pose) { pose.userData.aPlat = true; return pose; }
+    const [t, ...args] = a.item, g = coffrets().OBJETS[t](args, 64, true, brand, p), y = JOINT[t] && JOINT[t](args);
     if (t === 'tube') return retourner(g);
     if (y) {
       const cap = new THREE.Group(), b = new THREE.Box3(); cap.position.y = y; [...g.children].forEach(o => { b.setFromObject(o); if (b.min.y > y - .0012) { o.position.y -= y; cap.add(o); } }); g.add(cap);
@@ -53,7 +54,8 @@ export function creerEssais({ ins, hote, astuce, donnees, trouver, mesh, geo, ma
   function choisir(i, t = 0) {
     const a = liste.articles[i]; if (!a || enGeste()) return false; const meme = choisi === a; choisi = a; teinte = t;
     if (liste.palette || meme) poserEchantillon(a, t);
-    else { vider(); monter(a.produit || p, brand, { seul:true, g:a.produit ? null : sortir(a), demo:echantillon(a, t) }); const o = ins.obj; if (ins.parts) setTimeout(() => { if (ins.obj === o && !ins.isOpen && !ins.busy) basculer(true); }, 450); }
+    else { vider(); const g = a.produit ? null : sortir(a); monter(a.produit || p, brand, { seul:true, g, demo:echantillon(a, t) }); if (g && g.userData.aPlat) { ins.rx = .62; ins.ry = -.3; }   // une poudre se regarde d'au-dessus
+      const o = ins.obj; if (ins.parts && ins.parts.type !== 'compact') setTimeout(() => { if (ins.obj === o && !ins.isOpen && !ins.busy) basculer(true); }, 450); }
     dessinerActions(); dessiner(); return true;
   }
   function rendre() { if (enGeste()) return; choisi = null; teinte = 0; vider(); monter(p, brand); dessinerActions(); dessiner(); const b = boite.querySelector('button'); if (b) b.focus({ preventScroll:true }); }

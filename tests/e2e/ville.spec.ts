@@ -426,6 +426,36 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(miroir.getByRole("button", { name: "Drama" })).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("un blush sorti d'un coffret est posé à plat, couvercle levé à l'arrière", async ({ page }) => {
+    await enterCity(page);
+    const tailles = () => page.evaluate(() => {
+      type Noeud = { visible: boolean; children: Noeud[]; geometry?: { attributes: { position: { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }; matrix: { elements: number[] }; updateMatrix(): void };
+      const piece = (window as unknown as { __game: { ins: { parts: { type: string; obj: Noeud } | null } } }).__game.ins.parts;
+      if (piece?.type !== "compact") return null;
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      type Point = [number, number, number];
+      const voir = (n: Noeud, vers: (q: Point) => Point) => {
+        n.updateMatrix();
+        const e = n.matrix.elements;
+        const ici = ([x, y, z]: Point) => vers([0, 1, 2].map((i) => e[i] * x + e[4 + i] * y + e[8 + i] * z + e[12 + i]) as Point);
+        const pos = n.geometry?.attributes.position;
+        for (let i = 0; pos && i < pos.count; i++) ici([pos.getX(i), pos.getY(i), pos.getZ(i)]).forEach((v, k) => { min[k] = Math.min(min[k], v); max[k] = Math.max(max[k], v); });
+        n.children.filter((c) => c.visible).forEach((c) => voir(c, ici));
+      };
+      voir(piece.obj, (q) => q);
+      return { largeur: max[0] - min[0], hauteur: max[1] - min[1] };
+    });
+    await page.evaluate(() => {
+      type Marque = { catalogue: Map<string, unknown> };
+      const g = (window as unknown as { __game: { BRANDS: Marque[]; openInspect: (t: unknown) => void } }).__game, brand = g.BRANDS.find((b) => b.catalogue.has("10582"))!;
+      g.openInspect({ userData: { product: brand.catalogue.get("10582"), brand } });
+    });
+    await page.getByRole("group", { name: "Tester un produit du coffret" }).getByRole("button", { name: "Blush poudre" }).click();
+    await expect.poll(async () => { const t = await tailles(); return t && t.hauteur / t.largeur; }).toBeGreaterThan(0.5); // couvercle levé
+    await page.getByRole("button", { name: /Refermer/ }).click();
+    await expect.poll(async () => { const t = await tailles(); return t && t.hauteur / t.largeur; }, { timeout: 30_000 }).toBeLessThan(0.4); // refermé : un disque couché
+  });
+
   test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {
     // aucun vrai site n'est contacté : on ne vérifie que l'adresse demandée
     await context.route(/jozzbeauty\.com|lessenteursgourmandes\.fr|physiomins\.com|pureden\.fr/, (r) => r.fulfill({ contentType: "text/html", body: "site de la marque" }));
