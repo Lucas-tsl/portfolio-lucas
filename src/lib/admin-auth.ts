@@ -1,5 +1,7 @@
 // Connexion à /admin par lien envoyé par email (sans mot de passe, sans service externe en plus).
 //
+// Dès qu'une clé d'accès est enregistrée (src/lib/admin-cles.ts), le lien ne suffit plus : il faut aussi la clé ou un code de secours.
+//
 // 1. « M'envoyer un lien » → jeton aléatoire (256 bits) envoyé à contactEmail() via Resend.
 //    L'adresse est fixée côté serveur : personne ne peut se faire envoyer le lien ailleurs.
 //    Seule l'empreinte SHA-256 du jeton est stockée (table admin_tokens), valable 15 min, usage unique.
@@ -22,17 +24,21 @@ const SESSION_COOKIE = "__Host-lt-admin"; // __Host- : HTTPS obligatoire, pas de
 const SESSION_DAYS = 7;
 const TOKEN_MINUTES = 15;
 const COOLDOWN_SECONDS = 120; // un lien toutes les 2 min au plus (évite d'inonder la boîte mail)
+const LIENS_PAR_JOUR = 10; // le quota d'e-mails du jour sert d'abord au formulaire de contact
+const ETAPE_COOKIE = "__Host-lt-etape"; // lien reçu par e-mail validé, deuxième facteur attendu
+const ETAPE_MINUTES = 10;
+const RECENT_MINUTES = 15;
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/; // 32 octets en base64url
 
 const encoder = new TextEncoder();
 
-function toBase64Url(bytes: Uint8Array): string {
+export function toBase64Url(bytes: Uint8Array): string {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromBase64Url(value: string): Uint8Array<ArrayBuffer> | null {
+export function fromBase64Url(value: string): Uint8Array<ArrayBuffer> | null {
   try {
     const binary = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
     return Uint8Array.from(binary, (c) => c.charCodeAt(0));
@@ -41,7 +47,7 @@ function fromBase64Url(value: string): Uint8Array<ArrayBuffer> | null {
   }
 }
 
-async function sha256(value: string): Promise<string> {
+export async function sha256(value: string): Promise<string> {
   return toBase64Url(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))));
 }
 
@@ -57,23 +63,51 @@ async function sessionKey(): Promise<CryptoKey | null> {
   ]);
 }
 
-/** Vrai si la requête porte un cookie de session valide et non expiré */
-export async function isAdmin(): Promise<boolean> {
-  const value = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!value) return false;
-
-  const [expires, signature, extra] = value.split(".");
-  if (extra !== undefined || !signature || !/^\d{1,12}$/.test(expires ?? "")) return false;
-  if (Number(expires) * 1000 < Date.now()) return false;
-
+/** Signature d'un texte avec le secret de l'admin, ou null si le secret manque */
+export async function signer(texte: string): Promise<string | null> {
   const key = await sessionKey();
-  const signatureBytes = fromBase64Url(signature);
-  if (!key || !signatureBytes) return false;
-  // crypto.subtle.verify compare en temps constant
-  return crypto.subtle.verify("HMAC", key, signatureBytes, encoder.encode(`admin.${expires}`));
+  return key && toBase64Url(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(texte))));
 }
 
-export type LinkResult = "envoye" | "attente" | "erreur";
+/** crypto.subtle.verify compare en temps constant */
+export async function signatureValable(texte: string, signature: string): Promise<boolean> {
+  const key = await sessionKey();
+  const octets = fromBase64Url(signature);
+  return Boolean(key && octets && (await crypto.subtle.verify("HMAC", key, octets, encoder.encode(texte))));
+}
+
+/** Fin de validité (en secondes) d'un cookie « expiration.signature », ou null s'il est absent, faux ou expiré */
+async function lireCookie(nom: string, usage: string): Promise<number | null> {
+  const [expires, signature, extra] = (await cookies()).get(nom)?.value.split(".") ?? [];
+  if (extra !== undefined || !signature || !/^\d{1,12}$/.test(expires ?? "")) return null;
+  if (Number(expires) * 1000 < Date.now()) return null;
+  return (await signatureValable(`${usage}.${expires}`, signature)) ? Number(expires) : null;
+}
+
+async function poserCookie(nom: string, usage: string, secondes: number): Promise<boolean> {
+  const expires = Math.floor(Date.now() / 1000) + secondes;
+  const signature = await signer(`${usage}.${expires}`);
+  if (!signature) return false;
+  (await cookies()).set(nom, `${expires}.${signature}`, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: secondes });
+  return true;
+}
+
+/** Vrai si la requête porte un cookie de session valide et non expiré */
+export async function isAdmin(): Promise<boolean> {
+  return (await lireCookie(SESSION_COOKIE, "admin")) !== null;
+}
+
+/** Connexion faite il y a moins de 15 minutes : exigée pour changer les clés d'accès */
+export async function connexionRecente(): Promise<boolean> {
+  const expires = await lireCookie(SESSION_COOKIE, "admin");
+  return expires !== null && expires - SESSION_DAYS * 86_400 > Date.now() / 1000 - RECENT_MINUTES * 60;
+}
+
+/** Le lien de l'e-mail vient d'être validé dans ce navigateur : il ne manque que le deuxième facteur */
+export const ouvrirEtape = () => poserCookie(ETAPE_COOKIE, "etape", ETAPE_MINUTES * 60);
+export const etapeValable = async () => (await lireCookie(ETAPE_COOKIE, "etape")) !== null;
+
+export type LinkResult = "envoye" | "attente" | "plafond" | "erreur";
 
 /** Crée un jeton à usage unique et l'envoie par email à l'adresse du propriétaire */
 export async function sendLoginLink(): Promise<LinkResult> {
@@ -93,6 +127,11 @@ export async function sendLoginLink(): Promise<LinkResult> {
     .bind(new Date(now - COOLDOWN_SECONDS * 1000).toISOString())
     .first();
   if (recent) return "attente";
+  const jour = await database
+    .prepare(`SELECT COUNT(*) AS n FROM admin_tokens WHERE created_at > ?1`)
+    .bind(new Date(now - 24 * 3600_000).toISOString())
+    .first<{ n: number }>();
+  if ((jour?.n ?? 0) >= LIENS_PAR_JOUR) return "plafond";
 
   const token = toBase64Url(crypto.getRandomValues(new Uint8Array(32)));
   const tokenHash = await sha256(token);
@@ -155,17 +194,8 @@ export async function consumeLoginToken(token: string): Promise<boolean> {
 
 /** Ouvre une session de SESSION_DAYS jours (cookie signé) */
 export async function startSession(): Promise<boolean> {
-  const key = await sessionKey();
-  if (!key) return false;
-  const expires = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86_400;
-  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(`admin.${expires}`)));
-  (await cookies()).set(SESSION_COOKIE, `${expires}.${toBase64Url(signature)}`, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_DAYS * 86_400,
-  });
+  if (!(await poserCookie(SESSION_COOKIE, "admin", SESSION_DAYS * 86_400))) return false;
+  (await cookies()).delete({ name: ETAPE_COOKIE, path: "/", secure: true });
   return true;
 }
 

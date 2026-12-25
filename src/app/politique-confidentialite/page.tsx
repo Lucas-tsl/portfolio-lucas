@@ -68,7 +68,8 @@ export default function PolitiqueConfidentialitePage() {
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Durée de conservation</h2>
           <p className="mt-3">
             Les données du formulaire de contact sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter
-            de la dernière interaction, puis supprimées automatiquement de la base de suivi. Les durées propres au forum et à
+            de la dernière interaction, puis supprimées automatiquement de la base de suivi. Une copie de
+            sauvegarde, gardée huit semaines au plus sur un ordinateur du propriétaire du site, permet de les récupérer après une panne. Les durées propres au forum et à
             la ville sont indiquées dans leurs sections.
           </p>
         </section>
@@ -105,8 +106,8 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-3">
             Ce site n&apos;utilise aucun cookie de traçage, de mesure d&apos;audience ou de ciblage publicitaire.
             Le seul cookie que le site dépose chez ses visiteurs est celui du forum (« forum_auteur », voir plus bas), si vous y publiez un message.
-            L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus un cookie de session
-            technique qui n&apos;est jamais déposé chez les visiteurs.
+            L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus des cookies
+            techniques de connexion qui ne sont jamais déposés chez les visiteurs.
           </p>
           <p className="mt-3">
             Vos préférences (thème clair ou sombre, options d&apos;accessibilité) et, dans la ville, vos réglages, votre panier

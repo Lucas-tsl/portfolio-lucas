@@ -52,6 +52,17 @@ const SCHEMA = [
     expires_at TEXT NOT NULL,
     used_at    TEXT
   )`,
+  // Deuxième facteur de /admin (voir src/lib/admin-cles.ts) : clés publiques seulement, et empreintes des codes de secours
+  `CREATE TABLE IF NOT EXISTS admin_cles (
+    id           TEXT PRIMARY KEY,
+    cle_publique TEXT NOT NULL,
+    compteur     INTEGER NOT NULL,
+    nom          TEXT NOT NULL,
+    cree_le      TEXT NOT NULL,
+    vu_le        TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS admin_codes (empreinte TEXT PRIMARY KEY, utilise_le TEXT)`,
+  `CREATE TABLE IF NOT EXISTS admin_defis (defi TEXT PRIMARY KEY, utilise_le TEXT NOT NULL)`,
 ];
 
 // Une seule initialisation par isolate Worker

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { contactSubjects } from "@/data/portfolio-data";
 import { isAdmin } from "@/lib/admin-auth";
+import { nombreDeCles } from "@/lib/admin-cles";
 import { pendingCount } from "@/lib/forum/db";
 import { rapport } from "@/lib/portfolio-stats";
 import { countByStatus, listRequests, purgeExpiredRequests } from "@/lib/requests-db";
@@ -33,7 +34,7 @@ async function ouNul<T>(lecture: Promise<T>): Promise<T | null> {
 }
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ lien?: string }> }) {
-  if (!(await isAdmin())) return <LoginView status={(await searchParams).lien} />;
+  if (!(await isAdmin())) return <LoginView status={(await searchParams).lien} avecCle={((await ouNul(nombreDeCles())) ?? 0) > 0} />;
 
   await ouNul(purgeExpiredRequests());
   const [stats, ville, statuts, demandes, forum] = await Promise.all([
