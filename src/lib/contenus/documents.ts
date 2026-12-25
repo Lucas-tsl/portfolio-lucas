@@ -213,8 +213,9 @@ export const DOCUMENTS: DocumentSite[] = [
     ],
   },
   {
-    id: "cv", titre: "CV", description: "Contenu de la page CV, plus court que le parcours. Le PDF à télécharger ne change pas tout seul.", page: "/cv",
+    id: "cv", titre: "CV", description: "Contenu de la page CV, plus court que le parcours. Le PDF à télécharger se met à jour en même temps.", page: "/cv",
     champs: [
+      texte("role", "Métier"), long("disponibilite", "Disponibilité"),
       entreeCv("experience", "Expérience"),
       entreeCv("projets", "Projets"),
       entreeCv("etudes", "Études"),

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
-import { cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvSkills } from "@/data/cv-data";
+import { cvAvailability, cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvRole, cvSkills } from "@/data/cv-data";
 import { PrintButton } from "@/components/cv/print-button";
 import { BASE_URL } from "@/lib/site";
 import styles from "./cv.module.css";
@@ -105,10 +105,8 @@ export default function CvPage() {
             </svg>
             <div>
               <p className={styles.name}>{profile.name}</p>
-              <p className={styles.role}>Chef de projet Data / IA et développeur web</p>
-              <p className={styles.available}>
-                Disponible dès maintenant pour des projets. Je cherche un poste à partir de septembre 2027.
-              </p>
+              <p className={styles.role}>{cvRole}</p>
+              <p className={styles.available}>{cvAvailability}</p>
               <p className={styles.contact}>
                 {contactLines.map(({ label, href }) => (
                   <a key={label} href={href}>

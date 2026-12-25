@@ -34,6 +34,7 @@ Pour chaque feature ou fix :
 - `content/site/*.json` : tous les textes du site (profil, projets, parcours, CV, formations, FAQ, outils), modifiables depuis `/admin/contenus`. `src/data/*-data.ts` ne fait que les lire et les typer : ne pas y écrire de texte
 - `src/lib/contenus/` : champs du formulaire admin, contrôles et publication (un enregistrement = un commit sur `main`, secret `GITHUB_CONTENU_TOKEN`). Un champ ajouté au JSON doit l'être aussi dans `champs`/`documents`
 - Photos envoyées depuis l'admin : JPEG dans `content/images/`, convertis en WebP et AVIF par `scripts/photos-envoyees.mjs` avant chaque build (`public/images/envois/`, non versionné). Brouillons d'articles : base D1 (`src/lib/contenus/brouillons.ts`), jamais sur GitHub, le dépôt est public
+- `public/cv.pdf` : créé avant chaque build par `scripts/cv-pdf.mjs` à partir de `content/site/cv.json`, non versionné
 - Tâches programmées : `triggers` de `wrangler.jsonc` → `scheduled` de `worker.ts` → `/api/taches/<nom>` signé (`src/lib/taches.ts`). `surveillance` alerte Lucas par e-mail si une publication n'arrive pas en ligne
 - `src/components/admin/` : barre « Modifier cette page » affichée sur le site à Lucas connecté. Les pages publiques restent statiques et identiques pour tous ; la session est vérifiée par `/api/admin/*`. Nouvelle page modifiable : l'ajouter dans `src/lib/contenus/pages.ts`
 - `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
