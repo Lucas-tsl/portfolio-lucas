@@ -1,13 +1,20 @@
 ﻿import { profile } from "@/data/portfolio-data";
 import { ExternalLink } from "lucide-react";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
+
+const { wordpress } = ACCUEIL;
+const ETIQUETTES = [
+  "bg-blue-50 text-blue-700 ring-blue-700/10 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30",
+  "bg-purple-50 text-purple-700 ring-purple-700/10 dark:bg-purple-400/10 dark:text-purple-400 dark:ring-purple-400/30",
+];
 
 export function WordpressProfile() {
   if (!profile.wordpress) return null;
   
   return (
     <section className="mx-auto w-full container-site px-6 pb-14">
-      <div className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-950/50">
+      <div {...modif("accueil", "wordpress")} className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-950/50">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex flex-col items-center gap-6 md:flex-row text-center md:text-left">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#0073AA] shrink-0">
@@ -21,16 +28,17 @@ export function WordpressProfile() {
               </svg>
             </div>
             <div>
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Profil WordPress.org</h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">Contributeur actif de l'écosystème open-source.</p>
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">{wordpress.titre}</h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{wordpress.texte}</p>
               <div className="mt-3 flex flex-wrap justify-center md:justify-start gap-2">
-                 <span className="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30">Plugin Developer</span>
-                 <span className="inline-flex items-center rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700 ring-1 ring-inset ring-purple-700/10 dark:bg-purple-400/10 dark:text-purple-400 dark:ring-purple-400/30">Theme Developer</span>
+                {wordpress.etiquettes.map((e, i) => (
+                  <span key={e} className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${ETIQUETTES[i % ETIQUETTES.length]}`}>{e}</span>
+                ))}
               </div>
             </div>
           </div>
           <a {...modif("profil", "profil", "wordpress")} href={profile.wordpress} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-[#0073AA] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005177] shrink-0">
-            Voir le profil <ExternalLink className="h-4 w-4" />
+            {wordpress.bouton} <ExternalLink className="h-4 w-4" />
           </a>
         </div>
       </div>

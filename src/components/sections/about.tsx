@@ -1,12 +1,16 @@
 "use client";
 
-import { urlMarque } from "@/data/marques-novi";
+
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 
 import { FocusCard } from "./focus-card";
 import { WordpressProfile } from "./wordpress-profile";
+import { LIEN_DISCRET, Riche } from "@/components/ui/texte-riche";
+import { ACCUEIL } from "@/data/accueil-data";
+import { modif } from "@/lib/contenus/reperes";
 
+const { presentation } = ACCUEIL;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function AboutSection() {
@@ -22,47 +26,31 @@ export function AboutSection() {
           transition={{ duration: 0.45, ease }}
           className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-16"
         >
-          <div>
+          <div {...modif("accueil", "presentation")}>
           <h2 id="about-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-            À propos
+            {presentation.titre}
           </h2>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-            Chef de projet Data&nbsp;/&nbsp;IA en alternance chez Groupe NOVI à Bordeaux, où je travaille pour des marques comme{" "}
-            {(["Les Senteurs Gourmandes", "Jozz Beauty", "Physiomins", "Pur Eden"] as const).map((name, i, arr) => {
-              return (
-                <span key={name}>
-                  <a
-                    href={urlMarque(name)}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="underline decoration-dotted decoration-zinc-300 underline-offset-2 transition-colors hover:decoration-zinc-500 dark:decoration-zinc-600 dark:hover:decoration-zinc-400"
-                  >
-                    {name}
-                  </a>
-                  {i < arr.length - 2 ? ", " : i === arr.length - 2 ? " et " : ""}
-                </span>
-              );
-            })}.{" "}
-            SEO technique, Core Web Vitals, écosystème Google et intégration de LLMs dans les processus métier. En parallèle, je poursuis un Master Data&nbsp;&amp;&nbsp;IA à Nexa Digital School. Dehors&nbsp;: surf sur l&apos;Atlantique, escalade, et japonais en autodidacte.
+            <Riche texte={presentation.texte} styles={{ lien: LIEN_DISCRET }} />
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm text-zinc-600 dark:text-zinc-400">
             <Link
               href="/about"
               className="rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
-              Mon parcours complet
+              {presentation.parcours}
             </Link>
             <Link
               href="/blog"
               className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
-              Blog
+              {presentation.blog}
             </Link>
             <Link
               href="/projects"
               className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
-              Projets
+              {presentation.projets}
             </Link>
           </div>
           </div>

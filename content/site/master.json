@@ -271,5 +271,42 @@
       "source": "Présentation NEX'IN M1-M2 26-27",
       "note": "Date dépassée : à vérifier."
     }
-  ]
+  ],
+  "page": {
+    "entete": {
+      "etiquette": "Mastère 2 Data & IA · Nexa Digital School, Bordeaux (Darwin) · 2026-2027",
+      "titre": "Mes projets et échéances de *l'année de master*",
+      "intro": "Titre RNCP 37137 « Chef de projet data et intelligence artificielle » : 5 blocs validés séparément, par 3 études de cas, 3 jeux de rôle et une thèse professionnelle soutenue devant un jury.",
+      "bouton": "Ma thèse : sujet, problématique et planning →"
+    },
+    "cartes": {
+      "prochaine": "Prochaine échéance",
+      "janvier": "Épreuves de janvier",
+      "janvierTexte": "Études de cas BC1, BC2 et jeux de rôle BC1, BC4 (25 au 27/01)",
+      "rendu": "Rendu final",
+      "renduTexte": "Thèse, ZIP et support, le 22/08/2027 à 23h59",
+      "sansDate": "Sans date",
+      "sansDateTexte": "À demander à l'école ou à l'intervenant"
+    },
+    "frise": {
+      "titre": "Frise de l'année",
+      "aide": "Pointillés : aujourd'hui. Plus le point est gros, plus l'enjeu est fort."
+    },
+    "venir": {
+      "titre": "À venir, par ordre de priorité",
+      "aide": "Urgent : moins de 3 semaines, ou épreuve certifiante à moins de 2 mois. Ensuite, l'échéance la plus proche passe devant, puis l'enjeu."
+    },
+    "clarifier": "Sans date : à clarifier",
+    "passe": "Déjà passé",
+    "sources": {
+      "titre": "Sources et hypothèses",
+      "points": [
+        "Dates des épreuves, du rendu final et de la soutenance : présentation de rentrée 2026-2027 (« Les dates clés »). Le guide des évaluations certificatives (V2 du 30/09/2026) donne les mois et le contenu des épreuves.",
+        "Les études de cas blanches sont notées « 16 & 17 décembre 2027 » : décembre 2026 a été retenu, en cohérence avec le calendrier d'alternance (semaine en centre du 14 au 18/12/2026).",
+        "Les jalons de thèse (décembre, mars, mai) n'ont pas de date précise : la fin du mois sert de repère.",
+        "Aucun coefficient chiffré n'est donné, les blocs se validant séparément. L'enjeu est classé : certifiant, noté, entraînement, facultatif.",
+        "Les jours restants se recalculent à chaque visite."
+      ]
+    }
+  }
 }

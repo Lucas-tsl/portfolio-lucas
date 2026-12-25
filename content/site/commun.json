@@ -1,0 +1,23 @@
+{
+  "maj": "2026-12-25",
+  "menu": {
+    "accueil": "Accueil",
+    "apropos": "À propos",
+    "projets": "Projets",
+    "saito": "Saito",
+    "formations": "Formations",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "pied": {
+    "saito": "Extensions Saito",
+    "outils": "Boîte à outils",
+    "formations": "Formations",
+    "forum": "Forum",
+    "avis": "Laisser un avis Google",
+    "droits": "Tous droits réservés.",
+    "mentions": "Mentions légales",
+    "confidentialite": "Confidentialité",
+    "accessibilite": "Accessibilité"
+  }
+}

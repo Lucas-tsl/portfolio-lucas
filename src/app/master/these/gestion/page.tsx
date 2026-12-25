@@ -4,8 +4,11 @@ import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { DaysLeft } from "@/components/master/days-left";
 import { TheseTabs } from "@/components/master/these-tabs";
 import {
+  THESE_CLES,
   THESE_ECHEANCES,
   THESE_LIVRABLES,
+  THESE_METHODE,
+  THESE_PAGE,
   THESE_PHASES,
   THESE_PLAN,
   THESE_RISQUES,
@@ -42,13 +45,6 @@ const STATUT_ICON: Record<Statut, React.ReactNode> = {
   "À faire": <Circle size={16} className="mt-0.5 shrink-0 text-zinc-400" aria-hidden="true" />,
 };
 
-const METHODE = [
-  { titre: "Méthode", texte: "Scrum allégé : sprints de 2 à 3 semaines calés sur le rythme de l'alternance, avec un backlog unique." },
-  { titre: "Outils", texte: "GitHub Projects (Kanban : À faire, En cours, Fait), dépôt Git pour le code, ce tableau de bord pour le suivi." },
-  { titre: "Rituels", texte: "Point hebdomadaire avec le tuteur NOVI, revue en fin de sprint (démo + mise à jour de cette page), rétrospective courte." },
-  { titre: "Rédaction", texte: "Une partie de thèse rédigée à la fin de chaque phase, pour ne pas tout écrire en été." },
-];
-
 const card = "rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900";
 const h2 = "text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100";
 
@@ -74,12 +70,6 @@ export default function GestionPage() {
   const enCours = taches.filter((t) => t.statut === "En cours").length;
   const months: number[] = [];
   for (let d = new Date(START); d.getTime() < END; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(d.getTime());
-  const cles = [
-    { label: "Cadrage", date: "2026-12-31", sub: "Partie 1 : entreprise, marché, problématique" },
-    { label: "Épreuves de janvier", date: "2027-01-25", sub: "Études de cas BC1, BC2 et jeux de rôle (25 au 27/01)" },
-    { label: "Rendu final", date: "2027-08-22", sub: "Thèse, ZIP et support, à 23h59" },
-    { label: "Soutenance", date: "2027-09-03", sub: "90 min, jeu de rôle BC5 inclus" },
-  ];
 
   return (
     <main id="main" className="mx-auto w-full container-site px-6 py-14">
@@ -93,8 +83,8 @@ export default function GestionPage() {
       />
 
       <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
-          Thèse professionnelle · RNCP 37137 · 2026-2027
+        <p {...modif("these", "page", "etiquette")} className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+          {THESE_PAGE.etiquette}
         </p>
         <h1 {...modif("these", "sujet", "titre")} className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
       </header>
@@ -103,21 +93,21 @@ export default function GestionPage() {
 
       <div className="mt-10 space-y-14">
         <section aria-label="Dates clés" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {cles.map((c) => (
-            <div key={c.label} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{c.label}</p>
+          {THESE_CLES.map((c) => (
+            <div key={c.titre} {...modif("these", ["cles", c.titre])} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{c.titre}</p>
               <p className="mt-2 text-3xl font-bold tabular-nums tracking-tight text-zinc-900 dark:text-zinc-100">
                 <DaysLeft date={c.date} />
               </p>
               <p className="mt-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">{fmtDay.format(parseDay(c.date))}</p>
-              <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{c.sub}</p>
+              <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{c.texte}</p>
             </div>
           ))}
         </section>
 
         <section aria-labelledby="avancement-heading" className={card}>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="avancement-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Avancement</h2>
+            <h2 {...modif("these", "page", "avancement")} id="avancement-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{THESE_PAGE.avancement}</h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
               <strong className="text-zinc-900 dark:text-zinc-100">{faites}</strong> faite{faites > 1 ? "s" : ""},{" "}
               <strong className="text-zinc-900 dark:text-zinc-100">{enCours}</strong> en cours, sur {taches.length} tâches
@@ -130,7 +120,7 @@ export default function GestionPage() {
             {THESE_PHASES.map((p) => {
               const done = p.taches.filter((t) => t.statut === "Fait").length;
               return (
-                <li key={p.id}>
+                <li key={p.id} {...modif("these", ["phases", p.id])}>
                   <div className="mb-1.5 flex justify-between gap-2 text-sm">
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">{p.nom}</span>
                     <span className="tabular-nums text-zinc-500 dark:text-zinc-400">
@@ -145,10 +135,10 @@ export default function GestionPage() {
         </section>
 
         <section aria-labelledby="methode-heading">
-          <h2 id="methode-heading" className={h2}>Comment on procède</h2>
+          <h2 {...modif("these", "page", "methode")} id="methode-heading" className={h2}>{THESE_PAGE.methode}</h2>
           <dl className="mt-6 grid gap-4 md:grid-cols-2">
-            {METHODE.map((m) => (
-              <div key={m.titre} className={card}>
+            {THESE_METHODE.map((m) => (
+              <div key={m.titre} {...modif("these", ["methode", m.titre])} className={card}>
                 <dt className="font-semibold text-zinc-900 dark:text-zinc-100">{m.titre}</dt>
                 <dd className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{m.texte}</dd>
               </div>
@@ -157,7 +147,7 @@ export default function GestionPage() {
         </section>
 
         <section aria-labelledby="echeances-heading">
-          <h2 id="echeances-heading" className={h2}>Échéances</h2>
+          <h2 {...modif("these", "page", "echeances")} id="echeances-heading" className={h2}>{THESE_PAGE.echeances}</h2>
           <ul className="mt-6 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
             {THESE_ECHEANCES.map((e) => (
               <li key={e.date + e.titre} {...modif("these", ["echeances", e.titre])} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[11rem_1fr_9rem_5rem] sm:items-baseline sm:gap-4">
@@ -172,13 +162,13 @@ export default function GestionPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-            Les jalons de thèse (décembre, mars, mai) n&apos;ont pas de date précise dans le guide : la fin du mois sert de repère.
+          <p {...modif("these", "page", "echeancesNote")} className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+            {THESE_PAGE.echeancesNote}
           </p>
         </section>
 
         <section aria-labelledby="planning-heading">
-          <h2 id="planning-heading" className={h2}>Planning par phase</h2>
+          <h2 {...modif("these", "page", "planning")} id="planning-heading" className={h2}>{THESE_PAGE.planning}</h2>
           <div className={`${card} mt-6 overflow-x-auto`}>
             <div className="min-w-[680px]">
               {THESE_PHASES.map((p) => {
@@ -245,9 +235,9 @@ export default function GestionPage() {
         </section>
 
         <section aria-labelledby="livrables-heading">
-          <h2 id="livrables-heading" className={h2}>Ce qu&apos;il faut rendre à la fin</h2>
-          <p className="mt-2 max-w-3xl text-sm text-zinc-500 dark:text-zinc-400">
-            D&apos;après le guide des évaluations certificatives (V2 du 30/09/2026). Nommage : NOM_PRENOM_PROJET.pdf et NOM_PRENOM_PREZ.pdf.
+          <h2 {...modif("these", "page", "livrables")} id="livrables-heading" className={h2}>{THESE_PAGE.livrables}</h2>
+          <p {...modif("these", "page", "livrablesNote")} className="mt-2 max-w-3xl text-sm text-zinc-500 dark:text-zinc-400">
+            {THESE_PAGE.livrablesNote}
           </p>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {THESE_LIVRABLES.map((l) => (
@@ -272,7 +262,7 @@ export default function GestionPage() {
         </section>
 
         <section aria-labelledby="plan-heading">
-          <h2 id="plan-heading" className={h2}>Plan du dossier de thèse</h2>
+          <h2 {...modif("these", "page", "plan")} id="plan-heading" className={h2}>{THESE_PAGE.plan}</h2>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-zinc-50 text-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300">
@@ -298,7 +288,7 @@ export default function GestionPage() {
         </section>
 
         <section aria-labelledby="risques-heading">
-          <h2 id="risques-heading" className={h2}>Risques identifiés</h2>
+          <h2 {...modif("these", "page", "risques")} id="risques-heading" className={h2}>{THESE_PAGE.risques}</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {THESE_RISQUES.map((r) => (
               <li key={r.risque} {...modif("these", ["risques", r.risque])} className={card}>

@@ -97,7 +97,7 @@ export function ToolsCatalog({
         if (items.length === 0) return null;
         return (
           <section key={cat.value} className="mt-12" aria-labelledby={`cat-${cat.value}`} data-category={cat.value}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+            <div {...modif("outils", "familles", cat.value)} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
               <h2 id={`cat-${cat.value}`} className="titre text-2xl text-zinc-900 dark:text-zinc-100">
                 {cat.label}
               </h2>

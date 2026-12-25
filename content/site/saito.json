@@ -676,5 +676,131 @@
         }
       ]
     }
-  ]
+  ],
+  "familles": {
+    "engagement": {
+      "label": "Engagement & conversion",
+      "description": "Retenir le visiteur et l'aider à commander"
+    },
+    "catalogue": {
+      "label": "Fiches produit",
+      "description": "Mieux présenter et expliquer les produits"
+    },
+    "contenu": {
+      "label": "Contenu, SEO & conformité",
+      "description": "Être trouvé localement et rester transparent"
+    },
+    "performance": {
+      "label": "Performance",
+      "description": "Des pages servies plus vite"
+    }
+  },
+  "page": {
+    "entete": {
+      "etiquette": "Gamme d'extensions",
+      "titre": "Saito",
+      "intro": "Des extensions WordPress, WooCommerce et PrestaShop pensées pour les boutiques en ligne : plus de conversion, une meilleure accessibilité et un référencement soigné, sans alourdir le site.",
+      "bouton": "Voir les extensions",
+      "wordpress": "Profil WordPress.org",
+      "extensions": "extensions et modules",
+      "surWordpress": "sur WordPress.org",
+      "pourPrestashop": "pour PrestaShop"
+    },
+    "socle": {
+      "titre": "Le socle commun",
+      "points": [
+        {
+          "titre": "Un seul menu « Saito »",
+          "texte": "Sur WordPress comme sur PrestaShop, les extensions se rangent dans le même menu d'administration, avec un tableau de bord, un onglet par extension et la documentation.",
+          "icone": "grille"
+        },
+        {
+          "titre": "Code ouvert et testé",
+          "texte": "Gratuit et open source, code sur GitHub, tests automatiques à chaque envoi (PHPUnit ou tests dédiés), conventions de chaque plateforme et chaînes traduisibles.",
+          "icone": "code"
+        },
+        {
+          "titre": "Essai sans installation",
+          "texte": "Les extensions publiées sur WordPress.org s'essaient dans WordPress Playground : un vrai WordPress, dans votre navigateur, en quelques secondes.",
+          "icone": "essai"
+        }
+      ]
+    },
+    "menu": {
+      "titre": "Le menu Saito dans votre back-office",
+      "intro": "Dès qu'une extension Saito est installée, un menu « Saito » regroupe toutes les autres. Il est embarqué dans chaque extension : rien à installer en plus, et il reste en place tant qu'une extension Saito est active.",
+      "plateformes": [
+        {
+          "nom": "WordPress",
+          "chemin": "Menu **Saito**",
+          "points": [
+            "**Tableau de bord** : les extensions Saito, installées ou non, avec leur version et un accès direct aux réglages.",
+            "**Un sous-menu par extension active** : ajouté par l'extension elle-même.",
+            "**Outils** : CSS et JavaScript additionnels, sans modifier le thème.",
+            "**Documentation** : code source, documentation et fiche WordPress.org de chaque extension."
+          ]
+        },
+        {
+          "nom": "PrestaShop",
+          "chemin": "Menu **Personnaliser > Saito**",
+          "points": [
+            "**Tableau de bord** : les modules Saito, installés ou non, avec leur version, un bouton Réglages ou Télécharger et un lien vers leur page ici.",
+            "**Un onglet par module installé** : Saito Navi, Saito AI Disclosure (et son Registre IA), Saito Cache, Saito Top Bar.",
+            "**Documentation** : la description de chaque module et le lien vers sa page.",
+            "**Toujours disponible** : si le module qui porte le menu est désinstallé, un autre module Saito le reprend. L'ancien chemin Modules > Configurer reste valable."
+          ]
+        }
+      ],
+      "captures": [
+        {
+          "src": "/images/saito/menu-prestashop/tableau-de-bord.webp",
+          "alt": "Tableau de bord Saito dans le back-office PrestaShop : les quatre modules Saito Navi, Saito AI Disclosure, Saito Cache et Saito Top Bar, actifs, avec leur version, un bouton Réglages et un lien Documentation",
+          "width": 1600,
+          "height": 517,
+          "caption": "PrestaShop : le tableau de bord Saito"
+        },
+        {
+          "src": "/images/saito/menu-prestashop/menu.webp",
+          "alt": "Menu Saito ouvert dans la barre latérale du back-office PrestaShop : Tableau de bord, Saito Navi, Saito AI Disclosure, Registre IA, Saito Cache, Saito Top Bar et Documentation",
+          "width": 422,
+          "height": 438,
+          "caption": "Le menu Saito ouvert"
+        }
+      ]
+    },
+    "fin": {
+      "titre": "Besoin d'une adaptation ou d'une extension sur mesure ?",
+      "texte": "Une fonctionnalité manquante, un thème récalcitrant, une intégration spécifique : décrivez votre besoin, je vous réponds rapidement.",
+      "contact": "Me contacter",
+      "github": "Code sur GitHub"
+    }
+  },
+  "fiche": {
+    "titres": {
+      "fonctions": "Fonctionnalités",
+      "captures": "Captures d'écran",
+      "shortcodes": "Shortcodes et blocs",
+      "documentation": "Documentation",
+      "technique": "Fiche technique",
+      "blog": "À lire sur le blog",
+      "autres": "Autres extensions Saito",
+      "gamme": "Toute la gamme"
+    },
+    "essai": "« Essayer en ligne » ouvre un WordPress complet dans votre navigateur (WordPress Playground), avec l'extension déjà installée. Rien n'est enregistré.",
+    "utile": {
+      "titre": "Ce module vous est utile ?",
+      "texte": "Une étoile sur GitHub aide d'autres boutiques à le trouver.",
+      "bouton": "Mettre une étoile sur GitHub"
+    },
+    "etude": {
+      "titre": "Étude de cas",
+      "texte": "Contexte, choix techniques et résultats en production.",
+      "bouton": "Lire l'étude de cas"
+    },
+    "besoin": {
+      "titre": "Besoin d'une adaptation ?",
+      "texte": "Intégration à votre thème, fonctionnalité sur mesure, installation.",
+      "bouton": "Me contacter"
+    }
+  }
 }

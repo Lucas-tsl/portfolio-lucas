@@ -5,6 +5,9 @@ import { SimulateurLogement } from "@/components/simulateur/simulateur-logement"
 import { LignePage } from "@/components/ui/ligne-page";
 import { BAREMES_MAJ } from "@/lib/simulateur-logement";
 import { BASE_URL } from "@/lib/site";
+import { Paragraphes } from "@/components/ui/texte-riche";
+import { SIMULATEUR } from "@/data/simulateur-data";
+import { modif } from "@/lib/contenus/reperes";
 
 const TITLE = "Simulateur logement pour alternants et jeunes salariés";
 const DESCRIPTION =
@@ -42,48 +45,26 @@ export default function SimulateurPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Boîte à outils", href: "/outils" }, { label: "Simulateur logement" }]} />
 
       <header className="mt-6 max-w-3xl">
-        <h1 className="titre titre-page text-zinc-900 dark:text-zinc-100">Rester ou déménager ?</h1>
-        <p className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-          Comparez vos logements, seul, en couple ou en colocation. Le simulateur estime l&apos;aide au logement et la prime
-          d&apos;activité, puis calcule ce qu&apos;il vous reste chaque mois.
+        <h1 {...modif("simulateur", "titre")} className="titre titre-page text-zinc-900 dark:text-zinc-100">{SIMULATEUR.titre}</h1>
+        <p {...modif("simulateur", "intro")} className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+          {SIMULATEUR.intro}
         </p>
-        <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-          Barèmes vérifiés le <time dateTime={BAREMES_MAJ}>{maj}</time> · Estimation sans valeur officielle.
+        <p {...modif("simulateur", "mention")} className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+          Barèmes vérifiés le <time dateTime={BAREMES_MAJ}>{maj}</time> · {SIMULATEUR.mention}
         </p>
       </header>
       <LignePage className="mt-8" />
 
       <SimulateurLogement />
 
-      <section className="mt-14 max-w-3xl">
-        <h2 className="titre titre-section text-zinc-900 dark:text-zinc-100">Comment le calcul est fait</h2>
-        <ul className="mt-4 list-disc space-y-3 pl-5 leading-7 text-zinc-600 dark:text-zinc-400">
-          <li>
-            <strong>Aide au logement :</strong> barème d&apos;octobre 2026, pour un locataire sans enfant en métropole. Le salaire
-            d&apos;apprenti n&apos;est compté qu&apos;au-delà d&apos;un SMIC annuel brut. Celui du conjoint l&apos;est sur les 12 derniers mois.
-          </li>
-          <li>
-            <strong>Prime d&apos;activité :</strong> barème d&apos;avril 2026. Un apprenti doit gagner plus de 1 162,80 € net par mois.
-            En couple, la moitié de la prime vous est attribuée.
-          </li>
-          <li>
-            <strong>Ce qui n&apos;est pas compté :</strong> enfants, bourses, épargne, handicap, Mobili-Jeune et autres revenus. La
-            CAF peut aussi retenir un forfait de ressources pour les étudiants.
-          </li>
-          <li>
-            Pour un montant fiable, utilisez le{" "}
-            <a href="https://www.caf.fr" target="_blank" rel="noopener noreferrer" className={lien}>
-              simulateur de la CAF<span className="sr-only"> (nouvel onglet)</span>
-            </a>
-            . Les règles pour les apprentis sont sur{" "}
-            <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F38630" target="_blank" rel="noopener noreferrer" className={lien}>
-              Service-Public<span className="sr-only"> (nouvel onglet)</span>
-            </a>
-            .
-          </li>
-        </ul>
+      <section {...modif("simulateur", "calcul")} className="mt-14 max-w-3xl">
+        <h2 className="titre titre-section text-zinc-900 dark:text-zinc-100">{SIMULATEUR.calcul.titre}</h2>
+        <Paragraphes
+          texte={SIMULATEUR.calcul.texte}
+          styles={{ lien, liste: "mt-4 list-disc space-y-3 pl-5 leading-7 text-zinc-600 dark:text-zinc-400", paragraphe: "mt-4 leading-7 text-zinc-600 dark:text-zinc-400" }}
+        />
         <p className="mt-6">
-          <Link href="/outils" className={lien}>Voir la boîte à outils</Link>
+          <Link href="/outils" className={lien}>{SIMULATEUR.calcul.retour}</Link>
         </p>
       </section>
     </main>

@@ -31,3 +31,4 @@ export interface MasterItem {
 const VIDE = { bloc: "", date: "", dateFin: "", livrables: "", source: "", note: "" };
 
 export const MASTER_ITEMS = (master.echeances as Partial<MasterItem>[]).map((e) => ({ ...VIDE, ...e }) as MasterItem);
+export const MASTER_PAGE = master.page;

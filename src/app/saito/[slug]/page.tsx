@@ -1,4 +1,4 @@
-import path from "node:path";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,14 +6,14 @@ import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, 
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
-import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, saitoPlugins } from "@/data/saito-data";
+import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, SAITO_FICHE as fiche, saitoPlugins } from "@/data/saito-data";
 import { profile, projects } from "@/data/portfolio-data";
-import { readContentDocument } from "@/lib/content";
+import { docSaito } from "@/data/saito-docs-data";
 import { BASE_URL } from "@/lib/site";
 import { getLinkedArticles } from "@/lib/internal-links";
 import { modif } from "@/lib/contenus/reperes";
 
-const DOCS_DIR = path.join(process.cwd(), "content/docs/saito");
+
 
 export const dynamicParams = false;
 
@@ -54,7 +54,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const plugin = getSaitoPlugin(slug);
   if (!plugin) notFound();
 
-  const doc = readContentDocument(DOCS_DIR, plugin.slug);
+  const doc = docSaito(plugin.slug);
   const demo = playgroundUrl(plugin);
   const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
   const articles = getLinkedArticles(plugin.articles);
@@ -101,10 +101,10 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
         <div className="min-w-0 max-w-3xl">
           <h1 {...ici("name")} className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
           <p {...ici("tagline")} className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
-          <div className="mt-4">
+          <div {...ici("platforms")} className="mt-4">
             <SaitoBadges plugin={plugin} />
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div {...ici("githubUrl")} className="mt-6 flex flex-wrap gap-3">
             {plugin.downloadUrl && !plugin.wordpressOrg ? (
               <a href={plugin.downloadUrl} className={btnPrimary}>
                 <Download size={16} aria-hidden="true" />
@@ -144,8 +144,8 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             )}
           </div>
           {demo && (
-            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-              « Essayer en ligne » ouvre un WordPress complet dans votre navigateur (WordPress Playground), avec l&apos;extension déjà installée. Rien n&apos;est enregistré.
+            <p {...modif("saito", "fiche", "essai")} className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+              {fiche.essai}
             </p>
           )}
         </div>
@@ -156,9 +156,9 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           <p {...ici("description")} className="max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">{plugin.description}</p>
 
           {/* Fonctionnalités */}
-          <section className="mt-12" aria-labelledby="features-heading">
-            <h2 id="features-heading" {...ici("features")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
-              Fonctionnalités
+          <section {...ici("features")} className="mt-12" aria-labelledby="features-heading">
+            <h2 id="features-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+              {fiche.titres.fonctions}
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
               {plugin.features.map((f) => (
@@ -175,9 +175,9 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
 
           {/* Captures */}
           {plugin.screenshots.length > 0 && (
-            <section className="mt-12" aria-labelledby="screens-heading">
-              <h2 id="screens-heading" {...ici("screenshots")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
-                Captures d&apos;écran
+            <section {...ici("screenshots")} className="mt-12" aria-labelledby="screens-heading">
+              <h2 id="screens-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+                {fiche.titres.captures}
               </h2>
               {/* Grille de cadres identiques (captures verticales et horizontales mélangées) ; clic = taille réelle */}
               <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
@@ -218,9 +218,9 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
 
           {/* Shortcodes */}
           {plugin.shortcodes && plugin.shortcodes.length > 0 && (
-            <section className="mt-12" aria-labelledby="shortcodes-heading">
-              <h2 id="shortcodes-heading" {...ici("shortcodes")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
-                Shortcodes et blocs
+            <section {...ici("shortcodes")} className="mt-12" aria-labelledby="shortcodes-heading">
+              <h2 id="shortcodes-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+                {fiche.titres.shortcodes}
               </h2>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
                 <table className="w-full text-left text-sm">
@@ -245,14 +245,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             </section>
           )}
 
-          {/* Documentation (content/docs/saito/[slug].md) */}
+          {/* Documentation (content/site/saito-docs.json) */}
           {doc && (
-            <section className="mt-12 max-w-3xl" aria-labelledby="doc-heading">
+            <section {...modif("saito-docs", ["documentations", plugin.slug], "texte")} className="mt-12 max-w-3xl" aria-labelledby="doc-heading">
               <h2 id="doc-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-                Documentation
+                {fiche.titres.documentation}
               </h2>
               <div className="mt-4">
-                <MarkdownReader title="" body={demoteHeadings(doc.body)} metadata={[]} naked />
+                <MarkdownReader title="" body={demoteHeadings(doc)} metadata={[]} naked />
               </div>
             </section>
           )}
@@ -262,7 +262,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
         <aside aria-label="Fiche technique">
           <div className="space-y-5 lg:sticky lg:top-24">
             <div {...modif("saito", ["extensions", plugin.slug])} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.titres.technique}</p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
                   { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
@@ -314,18 +314,18 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+            <div {...modif("saito", "fiche", "utile")} className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
               <p className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 <Star size={16} aria-hidden="true" className="text-amber-500" />
-                Ce module vous est utile ?
+                {fiche.utile.titre}
               </p>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                Une étoile sur GitHub aide d&apos;autres boutiques à le trouver.
+                {fiche.utile.texte}
               </p>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                    <Star size={14} aria-hidden="true" /> {plugin.prestashop ? "Étoile pour la version WordPress" : "Mettre une étoile sur GitHub"}
+                    <Star size={14} aria-hidden="true" /> {plugin.prestashop ? "Étoile pour la version WordPress" : fiche.utile.bouton}
                     <span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
@@ -342,25 +342,26 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
 
             {project && (
               <Link
+                {...modif("saito", "fiche", "etude")}
                 href={`/projects/${project.id}`}
                 className="group block rounded-2xl border border-zinc-200 p-5 transition hover:border-indigo-300 dark:border-zinc-800 dark:hover:border-indigo-800"
               >
-                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Étude de cas</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.etude.titre}</p>
                 <p className="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
                   {project.title}
                 </p>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Contexte, choix techniques et résultats en production.</p>
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{fiche.etude.texte}</p>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 dark:text-indigo-400">
-                  Lire l&apos;étude de cas
+                  {fiche.etude.bouton}
                   <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
             )}
 
             {articles.length > 0 && (
-              <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+              <div {...ici("articles")} className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
                 <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                  À lire sur le blog
+                  {fiche.titres.blog}
                 </p>
                 <ul className="mt-3 space-y-3">
                   {articles.map((a) => (
@@ -378,11 +379,11 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               </div>
             )}
 
-            <div className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
-              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Besoin d&apos;une adaptation ?</p>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">Intégration à votre thème, fonctionnalité sur mesure, installation.</p>
+            <div {...modif("saito", "fiche", "besoin")} className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">{fiche.besoin.titre}</p>
+              <p className="mt-1 text-zinc-600 dark:text-zinc-400">{fiche.besoin.texte}</p>
               <Link href="/#contact" className="mt-3 inline-flex items-center gap-1.5 font-medium text-indigo-700 hover:underline dark:text-indigo-400">
-                Me contacter
+                {fiche.besoin.bouton}
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
@@ -393,11 +394,11 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
       {/* Autres extensions */}
       <section className="mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800" aria-labelledby="others-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="others-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
-            Autres extensions Saito
+          <h2 {...modif("saito", "fiche", "titres")} id="others-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
+            {fiche.titres.autres}
           </h2>
-          <Link href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400">
-            Toute la gamme
+          <Link {...modif("saito", "fiche", "titres", "gamme")} href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+            {fiche.titres.gamme}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>

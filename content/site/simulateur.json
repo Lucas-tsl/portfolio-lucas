@@ -1,0 +1,11 @@
+{
+  "maj": "2026-12-25",
+  "titre": "Rester ou déménager ?",
+  "intro": "Comparez vos logements, seul, en couple ou en colocation. Le simulateur estime l'aide au logement et la prime d'activité, puis calcule ce qu'il vous reste chaque mois.",
+  "mention": "Estimation sans valeur officielle.",
+  "calcul": {
+    "titre": "Comment le calcul est fait",
+    "texte": "- **Aide au logement :** barème d'octobre 2026, pour un locataire sans enfant en métropole. Le salaire d'apprenti n'est compté qu'au-delà d'un SMIC annuel brut. Celui du conjoint l'est sur les 12 derniers mois.\n- **Prime d'activité :** barème d'avril 2026. Un apprenti doit gagner plus de 1 162,80 € net par mois. En couple, la moitié de la prime vous est attribuée.\n- **Ce qui n'est pas compté :** enfants, bourses, épargne, handicap, Mobili-Jeune et autres revenus. La CAF peut aussi retenir un forfait de ressources pour les étudiants.\n- Pour un montant fiable, utilisez le [simulateur de la CAF](https://www.caf.fr). Les règles pour les apprentis sont sur [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F38630).",
+    "retour": "Voir la boîte à outils"
+  }
+}

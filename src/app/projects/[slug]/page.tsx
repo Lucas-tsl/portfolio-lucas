@@ -27,6 +27,10 @@ import { BASE_URL } from "@/lib/site";
 import { toDateTime } from "@/lib/utils";
 import { getLinkedArticles } from "@/lib/internal-links";
 import { modif } from "@/lib/contenus/reperes";
+import { PAGES_PROJETS } from "@/data/pages-projets-data";
+import { remplir } from "@/components/ui/texte-riche";
+
+const { fiche, saito } = PAGES_PROJETS;
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:           "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -153,18 +157,19 @@ export default async function ProjectDetailPage({
         <p {...ici("description")} className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
-        <ProjectActions project={project} liveLabel={project.liveLabel ?? (isSoftware ? "Voir en ligne" : "Voir l'annonce")} />
+        <ProjectActions project={project} liveLabel={project.liveLabel ?? (isSoftware ? fiche.enLigne : fiche.annonce)} />
         {saitoPlugin && (
           <Link
+            {...modif("pages-projets", "saito")}
             href={`/saito/${saitoPlugin.slug}`}
             className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 px-5 py-4 transition hover:border-indigo-300 hover:bg-indigo-50 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:hover:border-indigo-800"
           >
             <span>
               <span className="block text-sm font-semibold text-indigo-900 dark:text-indigo-200">
-                {saitoPlugin.name} fait partie de la gamme Saito
+                {remplir(saito.titre, { nom: saitoPlugin.name })}
               </span>
               <span className="mt-0.5 block text-sm text-indigo-800/80 dark:text-indigo-300/80">
-                Documentation, captures, essai en ligne et téléchargement.
+                {saito.texte}
               </span>
             </span>
             <ArrowRight size={16} className="shrink-0 text-indigo-600 transition group-hover:translate-x-0.5 dark:text-indigo-400" aria-hidden="true" />
@@ -172,19 +177,18 @@ export default async function ProjectDetailPage({
         )}
       </header>
 
-      {project.workTime && <ProjectWorkTimeCounter workTime={project.workTime} />}
+      {project.workTime && <ProjectWorkTimeCounter workTime={project.workTime} titre={fiche.heures} repere={ici("workTime")} />}
 
-      {project.preview && <ProjectPreview preview={project.preview} />}
+      {project.preview && <ProjectPreview preview={project.preview} repere={ici("preview")} />}
 
       {/* Gallery */}
       {project.images && project.images.length > 0 ? (
-        <section className="mb-12" aria-labelledby="gallery-heading">
+        <section className="mb-12" {...ici("images")} aria-labelledby="gallery-heading">
           <h2
-            {...ici("images")}
             id="gallery-heading"
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            {isSoftware ? <>Captures d&apos;écran</> : "Photos"}
+            {isSoftware ? fiche.captures : fiche.photos}
           </h2>
           <ProjectGallery images={project.images} />
         </section>
@@ -211,30 +215,30 @@ export default async function ProjectDetailPage({
       {/* Challenge */}
         {project.challenge && (
           <section aria-labelledby="challenge-heading" className="h-full">
-            <div className="h-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div {...ici("challenge")} className="h-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
               <h2
                 id="challenge-heading"
                 className="mb-3 flex items-center gap-2 titre text-xl text-zinc-900 dark:text-zinc-100"
               >
                 <Lightbulb size={18} aria-hidden="true" />
-                Le défi
+                {fiche.defi}
               </h2>
-              <p {...ici("challenge")} className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
+              <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
             </div>
           </section>
         )}
       {/* Result */}
         {project.result && (
           <section aria-labelledby="result-heading" className="h-full">
-            <div className="h-full rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10">
+            <div {...ici("result")} className="h-full rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10">
               <h2
                 id="result-heading"
                 className="mb-3 flex items-center gap-2 titre text-xl text-emerald-800 dark:text-emerald-300"
               >
                 <TrendingUp size={18} aria-hidden="true" />
-                Le résultat
+                {fiche.resultat}
               </h2>
-              <p {...ici("result")} className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
+              <p className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
             </div>
           </section>
         )}
@@ -243,14 +247,14 @@ export default async function ProjectDetailPage({
 
       {/* Highlights */}
       {project.highlights.length > 0 && (
-        <section className="mb-12" aria-labelledby="highlights-heading">
+        <section className="mb-12" {...ici("highlights")} aria-labelledby="highlights-heading">
           <h2
             id="highlights-heading"
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            Points clés
+            {fiche.points}
           </h2>
-          <ul {...ici("highlights")} className="space-y-4">
+          <ul className="space-y-4">
             {project.highlights.map((h) => (
               <li key={h} className="flex items-start gap-3 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
                 <CheckCircle2
@@ -267,13 +271,12 @@ export default async function ProjectDetailPage({
 
       {/* Timeline */}
       {project.timeline && project.timeline.length > 0 && (
-        <section className="mb-12" aria-labelledby="timeline-heading">
+        <section className="mb-12" {...ici("timeline")} aria-labelledby="timeline-heading">
           <h2
             id="timeline-heading"
-            {...ici("timeline")}
             className="mb-6 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            Déroulé du projet
+            {fiche.etapes}
           </h2>
           <ol className="relative border-l border-zinc-200 dark:border-zinc-800 space-y-0">
             {project.timeline.map((phase, i) => (
@@ -297,13 +300,12 @@ export default async function ProjectDetailPage({
       )}
 
       {/* Stack */}
-      <section className="mb-12" aria-labelledby="stack-heading">
+      <section className="mb-12" {...ici("technologies")} aria-labelledby="stack-heading">
         <h2
           id="stack-heading"
-          {...ici("technologies")}
           className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
         >
-          {isSoftware ? "Stack technique" : "Compétences mobilisées"}
+          {isSoftware ? fiche.stack : fiche.metiers}
         </h2>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -321,13 +323,12 @@ export default async function ProjectDetailPage({
 
       {/* Documentation & téléchargements */}
       {project.resources && project.resources.length > 0 && (
-        <section className="mb-12" aria-labelledby="resources-heading">
+        <section className="mb-12" {...ici("resources")} aria-labelledby="resources-heading">
           <h2
             id="resources-heading"
-            {...ici("resources")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            Documentation
+            {fiche.documentation}
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {project.resources.map((r) => {
@@ -359,13 +360,12 @@ export default async function ProjectDetailPage({
 
       {/* Articles liés (maillage interne projet ↔ blog) */}
       {articles.length > 0 && (
-        <section className="mb-12" aria-labelledby="articles-heading">
+        <section className="mb-12" {...ici("articles")} aria-labelledby="articles-heading">
           <h2
             id="articles-heading"
-            {...ici("articles")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            {articles.length > 1 ? "Articles liés" : "Article lié"}
+            {articles.length > 1 ? fiche.articles : fiche.article}
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {articles.map((a) => (
@@ -393,13 +393,12 @@ export default async function ProjectDetailPage({
 
       {/* Projets liés */}
       {project.related && project.related.length > 0 && (
-        <section className="mb-12" aria-labelledby="related-heading">
+        <section className="mb-12" {...ici("related")} aria-labelledby="related-heading">
           <h2
             id="related-heading"
-            {...ici("related")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            Projet lié
+            {fiche.lies}
           </h2>
           <ul className="space-y-3">
             {project.related.map((r) => (
@@ -462,10 +461,11 @@ export default async function ProjectDetailPage({
       {otherProjects.length > 0 && (
         <section className="mt-16 border-t border-zinc-100 pt-10 dark:border-zinc-800" aria-labelledby="other-projects-heading">
           <h2
+            {...modif("pages-projets", "fiche")}
             id="other-projects-heading"
             className="mb-6 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
-            Autres projets
+            {fiche.autres}
           </h2>
           <ul className="space-y-3">
             {otherProjects.map((p) => (
@@ -500,7 +500,7 @@ function ProjectActions({ project, liveLabel }: { project: Project; liveLabel: s
   if (project.internal || visible.length === 0) return null;
 
   return (
-    <div className="mt-6 space-y-3">
+    <div {...modif("projets", ["projets", project.id], project.variants?.length ? "variants" : project.liveUrl ? "liveUrl" : "githubUrl")} className="mt-6 space-y-3">
       {visible.map((g) => {
         const suffix = g.label ? `, version ${g.label}` : "";
         return (
@@ -532,7 +532,7 @@ function ProjectActions({ project, liveLabel }: { project: Project; liveLabel: s
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
               >
                 <Github size={14} aria-hidden="true" />
-                Code source
+                {fiche.code}
               </a>
             )}
           </div>

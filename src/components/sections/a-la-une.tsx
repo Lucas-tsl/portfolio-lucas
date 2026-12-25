@@ -9,15 +9,17 @@ type Props = {
   titre: string;
   texte: string;
   action: string;
+  /** Contenu à modifier pour Lucas connecté */
+  repere?: { "data-modif": string };
 };
 
 const SIZES = "(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 100vw";
 const srcSet = (image: string, format: string) => [1232, 2464].map((l) => `${image}-${l}.${format} ${l}w`).join(", ");
 
 /** Grande image en tête d'une page de liste */
-export function ALaUne({ href, image, alt, titre, texte, action }: Props) {
+export function ALaUne({ href, image, alt, titre, texte, action, repere }: Props) {
   return (
-    <section aria-label="À la une">
+    <section aria-label="À la une" {...repere}>
       <Link href={href} className="group grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
         <picture className="overflow-hidden rounded-2xl">
           <source type="image/avif" srcSet={srcSet(image, "avif")} sizes={SIZES} />

@@ -10,7 +10,7 @@ import type { ProjectPreview as Preview, ProjectPreviewClip } from "@/types/port
  * reste sur l'image fixe si l'utilisateur réduit les animations ou économise ses données,
  * et peut toujours être mise en pause (WCAG 2.2.2).
  */
-export function ProjectPreview({ preview }: { preview: Preview }) {
+export function ProjectPreview({ preview, repere }: { preview: Preview; repere: { "data-modif": string } }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [clip, setClip] = useState<ProjectPreviewClip | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -51,7 +51,7 @@ export function ProjectPreview({ preview }: { preview: Preview }) {
   };
 
   return (
-    <figure className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+    <figure {...repere} className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="relative" style={{ aspectRatio: `${preview.width} / ${preview.height}` }}>
         {clip && (
           <>

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
-import { pageMarque } from "@/data/marques-novi";
+import { BOUTIQUES_PAGE as page, BOUTIQUES_QUESTIONS as QUESTIONS, pageMarque } from "@/data/marques-novi";
 import { BASE_URL } from "@/lib/site";
 import { boutiquesVille } from "@/lib/ville-produits";
+import { Riche, remplir } from "@/components/ui/texte-riche";
+import { modif } from "@/lib/contenus/reperes";
 
 // Version texte de la ville : ce que le jeu 3D montre, lisible sans WebGL, par les moteurs et par les lecteurs d'écran.
 // Volontairement sans prix ni description recopiée : la référence reste le site de chaque marque.
@@ -22,13 +24,6 @@ export const metadata: Metadata = {
   openGraph: { title: TITRE, description: DESCRIPTION, url: URL_PAGE, images: [IMAGE] },
 };
 
-const QUESTIONS = [
-  { q: "Quelles marques font partie du Groupe Novi ?", r: "La ville présente quatre marques du Groupe Novi : Les Senteurs Gourmandes (parfums), Physiomins (compléments alimentaires et nutrition), Jozz Beauty (maquillage) et Pur Eden (soins du visage et du corps)." },
-  { q: "Peut-on acheter dans la ville 3D ?", r: "Non. Le passage en caisse est simulé et rien n'est débité. Chaque fiche produit renvoie vers le site officiel de la marque, où se fait l'achat." },
-  { q: "Faut-il installer quelque chose pour visiter les boutiques ?", r: "Non. La ville s'ouvre dans le navigateur, sur ordinateur comme sur téléphone, sans compte ni installation." },
-  { q: "Peut-on essayer le maquillage Jozz Beauty en ligne ?", r: "Oui. Le miroir d'essayage de la boutique Jozz Beauty pose les teintes sur le visage avec la caméra ou une photo. L'image reste dans le navigateur : elle n'est ni envoyée ni enregistrée." },
-];
-
 export default function BoutiquesPage() {
   const boutiques = boutiquesVille();
   const total = boutiques.reduce((n, b) => n + b.total, 0);
@@ -42,7 +37,7 @@ export default function BoutiquesPage() {
         about: boutiques.map((b) => ({ "@type": "Brand", name: b.nom, url: b.url, description: b.resume })),
         mainEntity: { "@type": "VideoGame", "@id": `${BASE_URL}/ville#jeu`, name: "La ville du Groupe Novi", url: `${BASE_URL}/ville/` },
       },
-      { "@type": "FAQPage", mainEntity: QUESTIONS.map(({ q, r }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) },
+      { "@type": "FAQPage", mainEntity: QUESTIONS.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) },
     ],
   };
   const lien = "underline decoration-zinc-300 underline-offset-2 transition-colors hover:decoration-emerald-600 dark:decoration-zinc-600";
@@ -50,17 +45,17 @@ export default function BoutiquesPage() {
     <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Projets", href: "/projects" }, { label: "La ville du Groupe Novi", href: "/projects/ville-groupe-novi" }, { label: "Boutiques et produits" }]} />
-      <h1 className="titre leading-tight text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">{TITRE}</h1>
-      <p className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">
-        La <Link href="/projects/ville-groupe-novi" className={lien}>ville du Groupe Novi</Link> est un jeu 3D où l&apos;on visite quatre boutiques et prend leurs produits en main. Elle présente {total} produits : chaque boutique a sa page, avec la liste complète et le lien vers les fiches officielles.
+      <h1 {...modif("boutiques", "page", "titre")} className="titre leading-tight text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">{page.titre}</h1>
+      <p {...modif("boutiques", "page", "intro")} className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">
+        <Riche texte={remplir(page.intro, { total })} styles={{ lien }} />
       </p>
-      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-        Je travaille en alternance pour le Groupe Novi. Les prix et la disponibilité sont à lire sur le site de chaque marque.
+      <p {...modif("boutiques", "page", "note")} className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        {page.note}
       </p>
-      <div className="mt-6 flex flex-wrap gap-3 text-sm">
+      <div {...modif("boutiques", "page")} className="mt-6 flex flex-wrap gap-3 text-sm">
         {/* page statique hors de Next.js : lien classique */}
-        <a href="/ville/" className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">Visiter la ville en 3D <ArrowRight size={14} aria-hidden="true" /></a>
-        <Link href="/blog/ville-3d-groupe-novi-marques-navigateur" className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">Lire comment elle a été faite</Link>
+        <a href="/ville/" className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">{page.visiter} <ArrowRight size={14} aria-hidden="true" /></a>
+        <Link href="/blog/ville-3d-groupe-novi-marques-navigateur" className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">{page.article}</Link>
       </div>
       <nav aria-label="Marques" className="mt-8">
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -73,7 +68,7 @@ export default function BoutiquesPage() {
         </ul>
       </nav>
       {boutiques.map((b) => (
-        <section key={b.id} id={b.id} aria-labelledby={`${b.id}-titre`} className="mt-14 scroll-mt-24">
+        <section key={b.id} id={b.id} aria-labelledby={`${b.id}-titre`} {...modif("boutiques", "marques", b.id)} className="mt-14 scroll-mt-24">
           <h2 id={`${b.id}-titre`} className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">{b.nom}</h2>
           <p className="mt-3 leading-7 text-zinc-700 dark:text-zinc-300">{b.resume}</p>
           <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">{b.dansLaVille}</p>
@@ -90,10 +85,10 @@ export default function BoutiquesPage() {
         </section>
       ))}
       <section aria-labelledby="questions" className="mt-16">
-        <h2 id="questions" className="titre titre-section text-zinc-900 dark:text-zinc-100">Questions fréquentes</h2>
+        <h2 id="questions" {...modif("boutiques", "page", "questions")} className="titre titre-section text-zinc-900 dark:text-zinc-100">{page.questions}</h2>
         <dl className="mt-5 space-y-5">
-          {QUESTIONS.map(({ q, r }) => (
-            <div key={q}><dt className="font-semibold text-zinc-900 dark:text-zinc-100">{q}</dt><dd className="mt-1 leading-7 text-zinc-700 dark:text-zinc-300">{r}</dd></div>
+          {QUESTIONS.map(({ question, answer }) => (
+            <div key={question} {...modif("boutiques", ["questions", question])}><dt className="font-semibold text-zinc-900 dark:text-zinc-100">{question}</dt><dd className="mt-1 leading-7 text-zinc-700 dark:text-zinc-300">{answer}</dd></div>
           ))}
         </dl>
       </section>

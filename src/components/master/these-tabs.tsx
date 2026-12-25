@@ -1,14 +1,16 @@
 import Link from "next/link";
+import { THESE_PAGE } from "@/data/these-data";
+import { modif } from "@/lib/contenus/reperes";
 
 const TABS = [
-  { href: "/master/these", label: "Sujet et problématique" },
-  { href: "/master/these/gestion", label: "Gestion du projet" },
+  { href: "/master/these", label: THESE_PAGE.ongletSujet },
+  { href: "/master/these/gestion", label: THESE_PAGE.ongletGestion },
 ];
 
 /** Onglets de l'espace thèse : la page courante est passée par le parent (Server Component). */
 export function TheseTabs({ active }: { active: string }) {
   return (
-    <nav aria-label="Sections de la thèse" className="mt-8 border-b border-zinc-200 dark:border-zinc-800">
+    <nav {...modif("these", "page", "ongletSujet")} aria-label="Sections de la thèse" className="mt-8 border-b border-zinc-200 dark:border-zinc-800">
       <ul className="-mb-px flex gap-6">
         {TABS.map((tab) => {
           const current = tab.href === active;

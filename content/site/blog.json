@@ -1,0 +1,52 @@
+{
+  "maj": "2026-12-25",
+  "page": {
+    "titre": "Articles et retours d'expérience",
+    "intro": "Un espace pour publier des articles de fond : plugin WordPress, SEO, IA, productivité, et idées utiles pour l'équipe ou les visiteurs du portfolio.",
+    "forum": "Une question ? [Posez-la sur le forum](/blog/forum), un pseudo suffit.",
+    "bouton": "Lire l'article"
+  },
+  "article": {
+    "retour": "Tous les articles",
+    "partage": "Vous avez aimé cet article ?",
+    "question": "Une question, une remarque ?",
+    "discuter": "Discuter de cet article sur le forum",
+    "projets": "Les projets derrière cet article",
+    "projet": "Le projet derrière cet article",
+    "autres": "Autres articles"
+  },
+  "forum": {
+    "titre": "Forum",
+    "intro": "Une question sur WordPress, PrestaShop, le référencement ou l'IA ? Posez-la ici, ou répondez aux autres. Un pseudo suffit, sans compte. Le premier message de chacun est relu avant publication.",
+    "bouton": "Nouvelle discussion",
+    "vide": "Aucune discussion pour l'instant.",
+    "premiere": "Lancer la première",
+    "rappel": "Avant de publier, lisez la [charte du forum](/blog/forum/charte). Un message vous semble inacceptable ? Utilisez le lien « Signaler » sous le message."
+  },
+  "nouvelle": {
+    "titre": "Nouvelle discussion",
+    "intro": "Décrivez votre question avec le plus de détails possible : version de WordPress ou de PrestaShop, extension concernée, message d'erreur exact. Votre premier message est relu avant publication, en général sous 24 heures."
+  },
+  "charte": {
+    "titre": "Charte du forum",
+    "intro": "Le forum sert à poser des questions et à échanger sur le développement web, le e-commerce, le référencement et l'IA. En publiant, vous acceptez les règles ci-dessous.",
+    "sections": [
+      {
+        "titre": "Les règles",
+        "texte": "- Restez courtois : pas d'insultes, d'attaques personnelles, de propos haineux, discriminatoires ou harcelants.\n- Pas de publicité, de démarchage ni de liens commerciaux sans rapport avec la discussion.\n- Ne publiez pas de données personnelles (les vôtres ou celles d'autrui), ni d'identifiants, mots de passe ou clés d'API.\n- Respectez le droit d'auteur : citez vos sources, ne copiez pas de contenus protégés.\n- Aucun contenu illicite (incitation à la violence, contenus pédopornographiques, apologie de crimes, contrefaçon…)."
+      },
+      {
+        "titre": "Modération",
+        "texte": "- Le premier message de chaque participant est relu avant publication. Ensuite, vos messages sont publiés directement.\n- Un message qui contient un lien vers un site extérieur est relu avant publication, sauf pour quelques sites de référence (documentation officielle WordPress, PrestaShop, MDN, GitHub…). Les liens publiés ne transmettent aucune popularité (attributs `nofollow ugc`).\n- Certains mots sont refusés automatiquement : reformulez votre message si c'est le cas.\n- Pour limiter le spam : {messages} messages au plus toutes les {minutes} minutes, et une vérification anti-robot Cloudflare Turnstile.\n- Un message peut être masqué ou supprimé, et son auteur exclu, s'il ne respecte pas cette charte."
+      },
+      {
+        "titre": "Signaler un contenu",
+        "texte": "Chaque message a un lien « Signaler ». Après {signalements} signalements, le message est masqué en attendant une décision. Pour un contenu manifestement illicite, vous pouvez aussi écrire à [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr) en indiquant l'adresse de la page et la raison : il sera retiré promptement, comme le prévoit la loi pour la confiance dans l'économie numérique (LCEN) pour les hébergeurs de contenus."
+      },
+      {
+        "titre": "Vos données",
+        "texte": "- Pas de compte ni d'adresse e-mail : seuls votre pseudo et vos messages sont publiés.\n- Un cookie technique (« forum_auteur », valable un an) reconnaît votre navigateur d'un message à l'autre, pour publier directement vos messages une fois le premier approuvé. Il ne sert à rien d'autre.\n- Votre adresse IP est enregistrée avec chaque message : elle sert à limiter le spam, et la loi impose de la conserver {duree} (décret n° 2021-1362). Elle est ensuite effacée et n'est jamais publiée.\n- Pour faire supprimer vos messages, écrivez à [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr) avec l'adresse des messages concernés. Détails dans la [politique de confidentialité](/politique-confidentialite)."
+      }
+    ]
+  }
+}

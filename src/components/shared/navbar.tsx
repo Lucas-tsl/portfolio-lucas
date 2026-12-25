@@ -7,15 +7,16 @@ import { profile } from "@/data/portfolio-data";
 import { useCommandPalette } from "@/context/command-palette";
 import { useA11y } from "@/context/accessibility";
 import { Accessibility, ChevronRight, Menu, Search, X } from "lucide-react";
+import { COMMUN } from "@/data/commun-data";
 
 const navLinks = [
-  { href: "/", label: "Accueil" },
-  { href: "/about", label: "À propos" },
-  { href: "/projects", label: "Projets" },
-  { href: "/saito", label: "Saito" },
-  { href: "/formations", label: "Formations" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/", label: COMMUN.menu.accueil },
+  { href: "/about", label: COMMUN.menu.apropos },
+  { href: "/projects", label: COMMUN.menu.projets },
+  { href: "/saito", label: COMMUN.menu.saito },
+  { href: "/formations", label: COMMUN.menu.formations },
+  { href: "/blog", label: COMMUN.menu.blog },
+  { href: "/#contact", label: COMMUN.menu.contact },
 ];
 
 function isActive(href: string, pathname: string) {

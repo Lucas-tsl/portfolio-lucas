@@ -5,9 +5,14 @@ import { MessageSquare, Plus } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { FORUM_CATEGORIES, LIMITS, categoryLabel, isForumCategory } from "@/lib/forum/config";
 import { listThreads, type ThreadSummary } from "@/lib/forum/db";
+import { Riche } from "@/components/ui/texte-riche";
+import { BLOG } from "@/data/blog-data";
+import { modif } from "@/lib/contenus/reperes";
 
 // Contenu publié par les visiteurs : lu dans D1 à chaque requête
 export const dynamic = "force-dynamic";
+
+const textes = BLOG.forum;
 
 type Search = Promise<{ categorie?: string; page?: string }>;
 
@@ -59,19 +64,19 @@ export default async function ForumPage({ searchParams }: { searchParams: Search
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Blog", href: "/blog" }, { label: "Forum" }]} />
 
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">Forum</h1>
+        <div {...modif("blog", "forum")} className="max-w-2xl">
+          <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">{textes.titre}</h1>
           <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">
-            Une question sur WordPress, PrestaShop, le référencement ou l&apos;IA ? Posez-la ici, ou répondez aux autres.
-            Un pseudo suffit, sans compte. Le premier message de chacun est relu avant publication.
+            {textes.intro}
           </p>
         </div>
         <Link
+          {...modif("blog", "forum", "bouton")}
           href={category ? `/blog/forum/nouvelle?categorie=${category}` : "/blog/forum/nouvelle"}
           className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
           <Plus size={16} aria-hidden="true" />
-          Nouvelle discussion
+          {textes.bouton}
         </Link>
       </div>
 
@@ -105,11 +110,11 @@ export default async function ForumPage({ searchParams }: { searchParams: Search
         ) : data.threads.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
             <MessageSquare className="mx-auto text-zinc-400" size={28} aria-hidden="true" />
-            <p className="mt-3 text-zinc-700 dark:text-zinc-300">
-              {category ? "Aucune discussion dans cette catégorie pour l'instant." : "Aucune discussion pour l'instant."}
+            <p {...modif("blog", "forum", "vide")} className="mt-3 text-zinc-700 dark:text-zinc-300">
+              {category ? "Aucune discussion dans cette catégorie pour l'instant." : textes.vide}
             </p>
-            <Link href="/blog/forum/nouvelle" className="mt-2 inline-block text-sm font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400">
-              Lancer la première
+            <Link {...modif("blog", "forum", "premiere")} href="/blog/forum/nouvelle" className="mt-2 inline-block text-sm font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400">
+              {textes.premiere}
             </Link>
           </div>
         ) : (
@@ -154,12 +159,8 @@ export default async function ForumPage({ searchParams }: { searchParams: Search
         </nav>
       )}
 
-      <p className="mt-12 text-sm text-zinc-500 dark:text-zinc-400">
-        Avant de publier, lisez la{" "}
-        <Link href="/blog/forum/charte" className="font-medium text-zinc-700 underline underline-offset-4 dark:text-zinc-300">
-          charte du forum
-        </Link>
-        . Un message vous semble inacceptable ? Utilisez le lien « Signaler » sous le message.
+      <p {...modif("blog", "forum", "rappel")} className="mt-12 text-sm text-zinc-500 dark:text-zinc-400">
+        <Riche texte={textes.rappel} styles={{ lien: "font-medium text-zinc-700 underline underline-offset-4 dark:text-zinc-300" }} />
       </p>
     </main>
   );

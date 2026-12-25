@@ -1,0 +1,110 @@
+{
+  "maj": "2026-12-25",
+  "intro": {
+    "titre": "À propos de moi",
+    "texte": "Je m'appelle **Lucas Troteseil**, je suis **{metier}** en alternance chez **Groupe NOVI** à Bordeaux.\n\nJe soutiens des marques comme *[Les Senteurs Gourmandes](https://lessenteursgourmandes.fr), [Jozz Beauty](https://jozzbeauty.com), [Physiomins](https://www.physiomins.com)* et *[Pur Eden](https://pureden.fr)* dans le développement et le positionnement stratégique de leurs plateformes digitales — SEO technique, Core Web Vitals, écosystème Google et intégration IA.\n\nEn parallèle, je poursuis un **Master Data & IA à Nexa Digital School** et je développe des projets internes et open-source, comme le hub d'engagement **Navi** (WordPress & PrestaShop).",
+    "photo": {
+      "src": "/images/about/randonnee.webp",
+      "alt": "Lucas en randonnée sur un sentier de montagne, au-dessus d'une vallée",
+      "width": 1536,
+      "height": 640
+    }
+  },
+  "bref": {
+    "titre": "En bref",
+    "photo": {
+      "src": "/images/about/portrait.webp",
+      "alt": "Lucas Troteseil, de profil, souriant",
+      "width": 800,
+      "height": 800
+    },
+    "mode": "hybride ou à distance",
+    "etudes": "Master Data & IA en alternance",
+    "disponible": "Disponible pour des projets",
+    "contact": "Me contacter",
+    "cv": "Mon CV"
+  },
+  "enCeMoment": {
+    "titre": "En ce moment",
+    "intro": "Ce sur quoi je travaille actuellement",
+    "activites": [
+      {
+        "titre": "Master Data & IA — Nexa",
+        "texte": "En alternance depuis octobre 2025 : formation en Data Science et IA appliquée à Nexa Digital School, en parallèle de mon poste chez Groupe NOVI.",
+        "icone": "etudes"
+      },
+      {
+        "titre": "Navi — Hub WordPress & PrestaShop",
+        "texte": "Plugin/module qui regroupe cookies, accessibilité, panier sticky et bulles vidéo Stories derrière un seul bouton flottant, décliné sur WordPress et PrestaShop.",
+        "icone": "extension",
+        "lien": "/projects/navi"
+      },
+      {
+        "titre": "Automatisation interne Groupe NOVI",
+        "texte": "Bots et outils internes (publication d'avis clients, monitoring du tunnel de commande, extension de gestion produits) pour fiabiliser des tâches répétitives côté marques.",
+        "icone": "robot"
+      },
+      {
+        "titre": "Formations gratuites",
+        "texte": "WordPress & WooCommerce, SEO et IA appliquée : des formations bénévoles pour indépendants, associations et TPE, à distance ou à Bordeaux.",
+        "icone": "presentation",
+        "lien": "/formations"
+      }
+    ]
+  },
+  "rubriques": {
+    "experience": "Expérience professionnelle",
+    "entreprise": "Groupe NOVI",
+    "contrat": "Contrat en alternance · Bordeaux, Nouvelle-Aquitaine · Hybride",
+    "formation": "Formation",
+    "certifications": "Certifications & veille",
+    "competences": "Compétences clés",
+    "outils": "Voir tous les outils que j'utilise, et comment"
+  },
+  "loisirs": {
+    "titre": "En dehors du travail",
+    "photos": [
+      {
+        "titre": "Montagne et slackline",
+        "texte": "Marcher, camper, puis tendre une sangle entre deux rochers.",
+        "src": "/images/about/slackline.webp",
+        "alt": "Lucas en équilibre sur une slackline, devant un lac de montagne",
+        "width": 1200,
+        "height": 925,
+        "large": true
+      },
+      {
+        "titre": "Escalade",
+        "texte": "Bloc en salle et en extérieur. Un bon exutoire après une semaine chargée.",
+        "src": "/images/about/escalade.webp",
+        "alt": "Lucas de dos, en train de grimper un bloc jaune en salle",
+        "width": 900,
+        "height": 900
+      },
+      {
+        "titre": "Photographie",
+        "texte": "Animaux, sommets et architecture, au fil des voyages.",
+        "src": "/images/about/photo-vache.webp",
+        "alt": "Vache rousse dans une prairie de montagne, photographiée derrière des herbes floues",
+        "width": 800,
+        "height": 800
+      }
+    ],
+    "passions": [
+      {
+        "titre": "Surf",
+        "texte": "Dans l'océan dès que possible. La côte atlantique est juste là.",
+        "icone": "vagues"
+      },
+      {
+        "titre": "Japonais",
+        "texte": "Apprentissage autodidacte en cours. Hiragana, katakana et premiers kanji.",
+        "icone": "langues"
+      }
+    ]
+  },
+  "suite": {
+    "projets": "Voir mes projets",
+    "contact": "Me contacter"
+  }
+}

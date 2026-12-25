@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faq-data";
 import type { FaqItem } from "@/data/faq-data";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
 
 export type { FaqItem };
 
@@ -49,15 +50,15 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="mx-auto w-full container-site px-6 py-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
     >
-      <div className="text-center lg:text-left">
+      <div {...modif("accueil", "faq")} className="text-center lg:text-left">
       <h2
         id="faq-heading"
         className="titre titre-section text-zinc-900 dark:text-zinc-100"
       >
-        Questions fréquentes
+        {ACCUEIL.faq.titre}
       </h2>
       <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-        Tout ce que vous voulez savoir avant de me contacter.
+        {ACCUEIL.faq.intro}
       </p>
       </div>
 

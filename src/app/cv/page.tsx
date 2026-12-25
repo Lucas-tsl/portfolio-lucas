@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
-import { cvAvailability, cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvRole, cvSkills } from "@/data/cv-data";
+import { cvAvailability, cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvRole, cvRubriques, cvSkills } from "@/data/cv-data";
 import { PrintButton } from "@/components/cv/print-button";
 import { BASE_URL } from "@/lib/site";
 import styles from "./cv.module.css";
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
   },
 };
 
-function Row({ title, tight, children }: { title: string; tight?: boolean; children: React.ReactNode }) {
+function Row({ rubrique, tight, children }: { rubrique: "experience" | "projets" | "etudes" | "competences" | "certifications" | "plus"; tight?: boolean; children: React.ReactNode }) {
   return (
     <section className={tight ? `${styles.row} ${styles.tight}` : styles.row}>
-      <h2 className={styles.label}>{title}</h2>
+      <h2 {...modif("cv", "rubriques", rubrique)} className={styles.label}>{cvRubriques[rubrique]}</h2>
       <div>{children}</div>
     </section>
   );
@@ -52,10 +52,10 @@ function Entries({ liste, items }: { liste: string; items: typeof cvExperience }
 
 function Pairs({ liste, items }: { liste: string; items: typeof cvSkills }) {
   return (
-    <dl className={styles.pairs}>
+    <dl {...modif("cv", liste)} className={styles.pairs}>
       {items.map((i) => (
         <Fragment key={i.label}>
-          <dt {...modif("cv", [liste, i.label])}>{i.label}</dt>
+          <dt>{i.label}</dt>
           <dd>{i.text}</dd>
         </Fragment>
       ))}
@@ -75,17 +75,18 @@ export default function CvPage() {
     <div className="bg-zinc-100 py-10 dark:bg-zinc-900 print:bg-white print:py-0">
       {/* Barre d'actions — masquée à l'impression */}
       <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-end justify-between gap-3 px-4 print:hidden">
-        <div>
-          <h1 className="titre text-3xl leading-tight text-zinc-900 dark:text-zinc-100">Mon CV</h1>
+        <div {...modif("cv", "rubriques", "titre")}>
+          <h1 className="titre text-3xl leading-tight text-zinc-900 dark:text-zinc-100">{cvRubriques.titre}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
+            {...modif("cv", "rubriques", "bouton")}
             href="/cv.pdf"
             download="CV_Lucas_Troteseil.pdf"
             className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             <Download size={15} aria-hidden="true" />
-            Télécharger le PDF
+            {cvRubriques.bouton}
           </a>
           <PrintButton />
         </div>
@@ -107,7 +108,7 @@ export default function CvPage() {
               <p {...modif("profil", "profil", "name")} className={styles.name}>{profile.name}</p>
               <p {...modif("cv", "role")} className={styles.role}>{cvRole}</p>
               <p {...modif("cv", "disponibilite")} className={styles.available}>{cvAvailability}</p>
-              <p className={styles.contact}>
+              <p {...modif("profil", "profil")} className={styles.contact}>
                 {contactLines.map(({ label, href }) => (
                   <a key={label} href={href}>
                     {label}
@@ -117,22 +118,22 @@ export default function CvPage() {
             </div>
           </header>
           <div className={styles.line} aria-hidden="true" />
-          <Row title="Expérience">
+          <Row rubrique="experience">
             <Entries liste="experience" items={cvExperience} />
           </Row>
-          <Row title="Projets">
+          <Row rubrique="projets">
             <Entries liste="projets" items={cvProjects} />
           </Row>
-          <Row title="Formation" tight>
+          <Row rubrique="etudes" tight>
             <Entries liste="etudes" items={cvEducation} />
           </Row>
-          <Row title="Compétences">
+          <Row rubrique="competences">
             <Pairs liste="competences" items={cvSkills} />
           </Row>
-          <Row title="Certifications">
+          <Row rubrique="certifications">
             <p {...modif("cv", "certifications")}>{cvCertifications}</p>
           </Row>
-          <Row title="En plus">
+          <Row rubrique="plus">
             <Pairs liste="plus" items={cvMore} />
           </Row>
         </article>

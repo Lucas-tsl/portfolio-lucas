@@ -10,8 +10,10 @@ import { readContentDirectory, readContentDocument } from "@/lib/content";
 import { getPagesLinkingTo } from "@/lib/internal-links";
 import { extractToc, getReadingTime } from "@/lib/blog-utils";
 import { BASE_URL } from "@/lib/site";
-import { modifArticle } from "@/lib/contenus/reperes";
+import { modif, modifArticle } from "@/lib/contenus/reperes";
+import { BLOG } from "@/data/blog-data";
 
+const textes = BLOG.article;
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
 // Slug inconnu → 404 statique (pas de lecture fs au runtime sur Cloudflare Workers)
@@ -116,13 +118,14 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         <aside aria-label="À propos de cet article" className="hidden xl:block">
           <div className="sticky top-24 space-y-6 text-sm">
             <Link
+              {...modif("blog", "article", "retour")}
               href="/blog"
               className="inline-flex items-center gap-1.5 font-medium text-zinc-600 transition hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400"
             >
               <ArrowLeft size={14} aria-hidden="true" />
-              Tous les articles
+              {textes.retour}
             </Link>
-            <dl className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+            <dl {...modifArticle(slug)} className="space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
               {formattedDate && (
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Publié le</dt>
@@ -166,15 +169,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         </aside>
 
         <div className="mx-auto w-full min-w-0 max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
-            {category || "Blog"}
-          </p>
-          <h1 {...modifArticle(slug)} className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">
-            {title}
-          </h1>
-          {summary && (
-            <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">{summary}</p>
-          )}
+          <div {...modifArticle(slug)}>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
+              {category || "Blog"}
+            </p>
+            <h1 className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">
+              {title}
+            </h1>
+            {summary && (
+              <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">{summary}</p>
+            )}
+          </div>
 
           {/* Infos en ligne sous le titre : sur grand écran elles sont dans la colonne de gauche */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800 xl:hidden">
@@ -195,7 +200,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           </div>
           <div className="mt-6 hidden border-b border-zinc-200 dark:border-zinc-800 xl:block" aria-hidden="true" />
 
-          <div className="mt-10">
+          <div {...modifArticle(slug)} className="mt-10">
             <MarkdownReader
               title=""
               body={post.body}
@@ -205,16 +210,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-            <p className="text-sm text-zinc-500">Vous avez aimé cet article ?</p>
+            <p {...modif("blog", "article", "partage")} className="text-sm text-zinc-500">{textes.partage}</p>
             <BlogShare title={title} url={pageUrl} />
           </div>
-          <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
-            Une question, une remarque ?{" "}
+          <p {...modif("blog", "article")} className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+            {textes.question}{" "}
             <Link
               href={`/blog/forum/nouvelle?article=${slug}`}
               className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-400"
             >
-              Discuter de cet article sur le forum
+              {textes.discuter}
             </Link>
           </p>
         </div>
@@ -231,8 +236,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       {/* Projets et extensions liés à l'article (maillage interne) */}
       {linkedPages.length > 0 && (
         <section className="mt-16 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10" aria-labelledby="linked-pages-heading">
-          <h2 id="linked-pages-heading" className="titre text-lg text-zinc-900 dark:text-zinc-100">
-            {linkedPages.length > 1 ? "Les projets derrière cet article" : "Le projet derrière cet article"}
+          <h2 {...modif("blog", "article", linkedPages.length > 1 ? "projets" : "projet")} id="linked-pages-heading" className="titre text-lg text-zinc-900 dark:text-zinc-100">
+            {linkedPages.length > 1 ? textes.projets : textes.projet}
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {linkedPages.map((l) => (
@@ -256,8 +261,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       {/* Autres articles : grille sur toute la largeur */}
       {relatedPosts.length > 0 && (
         <section className="mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
-            Autres articles
+          <h2 {...modif("blog", "article", "autres")} id="related-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
+            {textes.autres}
           </h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {relatedPosts.map((p) => (
@@ -280,7 +285,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                     </span>
                   ) : null}
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    Lire l&apos;article
+                    {BLOG.page.bouton}
                     <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>

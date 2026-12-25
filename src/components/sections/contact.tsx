@@ -9,6 +9,10 @@ import { TurnstileWidget } from "@/components/shared/turnstile-widget";
 import { HumanCheckField } from "@/components/shared/human-check-field";
 import { TechIcon, hasTechIcon, getTechAbbrev } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
+import { ACCUEIL } from "@/data/accueil-data";
+import { Riche } from "@/components/ui/texte-riche";
+
+const { contact } = ACCUEIL;
 
 function fieldClass(hasError: boolean) {
   return `rounded-xl border px-4 py-3 text-sm text-zinc-900 outline-none transition focus:ring-2 dark:text-zinc-100 placeholder:text-zinc-400 ${
@@ -63,12 +67,14 @@ export function ContactSection() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h2 id="contact-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-            Contact
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-            Une question, un projet ou une collaboration en tête ? Sélectionnez le sujet qui correspond le mieux et je reviens vers vous rapidement.
-          </p>
+          <div {...modif("accueil", "contact")}>
+            <h2 id="contact-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+              {contact.titre}
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              {contact.intro}
+            </p>
+          </div>
         </motion.div>
         {/* Formulaire */}
         <motion.form
@@ -186,9 +192,8 @@ export function ContactSection() {
             <TurnstileWidget siteKey={TURNSTILE_SITE_KEY} resetSignal={turnstileResetSignal} />
           )}
 
-          <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">
-            Votre nom, votre e-mail et votre message servent uniquement à vous répondre. Vos droits et la durée de conservation :{" "}
-            <a href="/politique-confidentialite" className="underline underline-offset-2">politique de confidentialité</a>.
+          <p {...modif("accueil", "contact", "mention")} className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+            <Riche texte={contact.mention} styles={{ lien: "underline underline-offset-2" }} />
           </p>
 
           {/* Submit */}
@@ -208,7 +213,7 @@ export function ContactSection() {
                   ? "Envoi en cours"
                   : status === "success"
                   ? "Message envoyé avec succès"
-                  : "Envoyer le message"
+                  : contact.bouton
               }
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -248,7 +253,7 @@ export function ContactSection() {
                     className="flex items-center gap-2"
                   >
                     <Send size={15} aria-hidden="true" />
-                    Envoyer le message
+                    {contact.bouton}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -322,33 +327,35 @@ export function ContactSection() {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-zinc-200 p-5 text-center dark:border-zinc-800">
+            <div {...modif("accueil", "contact", "aide")} className="rounded-2xl border border-dashed border-zinc-200 p-5 text-center dark:border-zinc-800">
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Sélectionnez un sujet pour voir les compétences associées
+                {contact.aide}
               </p>
             </div>
           )}
 
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Contact direct</p>
+            <p {...modif("accueil", "contact", "direct")} className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{contact.direct}</p>
             <a
-              href="mailto:contact@lucas-troteseil.fr"
+              {...modif("profil", "profil", "email")}
+              href={`mailto:${profile.email}`}
               className="mt-2 block text-sm font-medium text-zinc-900 underline underline-offset-2 dark:text-zinc-100"
             >
-              contact@lucas-troteseil.fr
+              {profile.email}
             </a>
             <p {...modif("profil", "profil", "availabilityNote")} className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
-              {["Basé à Bordeaux", profile.availabilityNote || (profile.available && "Disponible pour des projets")].filter(Boolean).join(" · ")}
+              {[contact.lieu, profile.availabilityNote || (profile.available && "Disponible pour des projets")].filter(Boolean).join(" · ")}
             </p>
             {profile.googleReview && (
               <a
+                {...modif("accueil", "contact", "avis")}
                 href={profile.googleReview}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 border-t border-zinc-100 pt-4 text-xs font-medium text-zinc-600 underline-offset-2 hover:text-zinc-900 hover:underline dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 <Star className="h-3.5 w-3.5" aria-hidden="true" />
-                Déjà travaillé ensemble ? Laisser un avis Google
+                {contact.avis}
               </a>
             )}
           </div>

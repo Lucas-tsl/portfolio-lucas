@@ -31,8 +31,8 @@ Pour chaque feature ou fix :
 
 - `src/app/` — pages App Router (Server Components par défaut)
 - `src/components/` — composants partagés et sections
-- `content/site/*.json` : tous les textes du site (profil, projets, parcours, CV, formations, FAQ, outils, extensions Saito, mémoire, mastère), modifiables depuis `/admin/contenus`. `src/data/*-data.ts` ne fait que les lire et les typer : ne pas y écrire de texte
-- `src/lib/contenus/` : champs du formulaire admin, contrôles et publication (un enregistrement = un commit sur `main`, secret `GITHUB_CONTENU_TOKEN`). Un champ ajouté au JSON doit l'être aussi dans `champs`/`documents`
+- `content/site/*.json` : tous les textes du site (profil, projets, parcours, CV, formations, FAQ, outils, extensions Saito et leur documentation, mémoire, mastère, titres et boutons de chaque page, menu, pages légales), modifiables depuis `/admin/contenus`. `src/data/*-data.ts` ne fait que les lire et les typer : ne pas y écrire de texte
+- `src/lib/contenus/` : champs du formulaire admin, contrôles et publication (un enregistrement = un commit sur `main`, secret `GITHUB_CONTENU_TOKEN`). Un champ ajouté au JSON doit l'être aussi dans `documents.ts`/`documents-pages.ts`. Texte avec gras, liens ou listes : `<Riche>` et `<Paragraphes>` (`src/components/ui/texte-riche.tsx`) ; `{nombre}` calculé : `remplir`
 - Photos envoyées depuis l'admin : JPEG dans `content/images/`, convertis en WebP et AVIF par `scripts/photos-envoyees.mjs` avant chaque build (`public/images/envois/`, non versionné). Brouillons d'articles : base D1 (`src/lib/contenus/brouillons.ts`), jamais sur GitHub, le dépôt est public
 - `public/cv.pdf` : créé avant chaque build par `scripts/cv-pdf.mjs` à partir de `content/site/cv.json`, non versionné
 - Tâches programmées : `triggers` de `wrangler.jsonc` → `scheduled` de `worker.ts` → `/api/taches/<nom>` signé (`src/lib/taches.ts`). `surveillance` alerte Lucas par e-mail si une publication n'arrive pas en ligne, `resume` lui envoie les visites et demandes de la semaine le lundi
@@ -41,8 +41,8 @@ Pour chaque feature ou fix :
 - Fiches de paie en PDF (`/admin/outils/paie`) : lues dans le navigateur avec pdfjs-dist (`lire-pdf.ts`), montants repérés par `src/lib/outils-perso/fiche-pdf.ts`. Le fichier et son texte ne doivent jamais partir vers le serveur. pdfjs reste hors du paquet du Worker (import conditionnel)
 - Connexion à l'admin : `src/lib/admin-auth.ts` (lien par e-mail, session) et `src/lib/admin-cles.ts` (clés d'accès, codes de secours). Toute action qui touche aux clés passe par `peutChanger` (`src/app/admin/securite/actions.ts`)
 - `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
-- `src/lib/content.ts` — lecture des fichiers Markdown (blog, docs)
-- `content/blog/` et `content/docs/` — contenu Markdown
+- `src/lib/content.ts` — lecture des fichiers Markdown (blog)
+- `content/blog/` — articles en Markdown
 - `src/lib/og-image.tsx` — template partagé pour les OG images
 
 ## Ville du Groupe Novi
