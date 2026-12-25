@@ -4,10 +4,14 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { createContext, useContext, useId, useRef, useState } from "react";
 import { BoutonPhoto, ChoixPhoto, type PhotoPosee } from "./photos";
 import { flushSync } from "react-dom";
+import { cleDeListe } from "@/lib/contenus/reperes";
 import { estVide, modele, type Champ, type Erreur, type Valeurs } from "@/lib/contenus/champs";
 
 /** Erreurs renvoyées par la dernière tentative de publication, par chemin (« projets.3.title ») */
 export const ErreursContexte = createContext<Erreur[]>([]);
+
+/** Sur le site : fait défiler la page jusqu'à l'élément qu'on ouvre dans le formulaire */
+export const SuivreContexte = createContext<(chemin: string, valeur: string, rang: number) => void>(() => {});
 
 // 16 px sur téléphone : en dessous, l'iPhone zoome dans la page à chaque champ touché
 const saisie =
@@ -168,6 +172,7 @@ function Liste({ champ, valeur, chemin, onChange }: { champ: Extract<Champ, { ty
   const [ouverts, setOuverts] = useState<ReadonlySet<number>>(new Set());
   const [recherche, setRecherche] = useState("");
   const erreurs = useContext(ErreursContexte);
+  const suivre = useContext(SuivreContexte);
   const erreurListe = erreurs.find((e) => e.chemin === chemin)?.message;
 
   const nom = (element: Valeurs) => (estVide(element[champ.titre]) ? `Sans nom` : String(element[champ.titre]));
@@ -224,7 +229,10 @@ function Liste({ champ, valeur, chemin, onChange }: { champ: Extract<Champ, { ty
                   onClick={() => {
                     const suite = new Set(ouverts);
                     if (ouvert) suite.delete(cle);
-                    else suite.add(cle);
+                    else {
+                      suite.add(cle);
+                      suivre(chemin, String(element[cleDeListe(champ)] ?? ""), i);
+                    }
                     setOuverts(suite);
                   }}
                   className="min-w-0 flex-1 rounded-xl px-4 py-3 text-left text-sm font-medium text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:text-zinc-100"

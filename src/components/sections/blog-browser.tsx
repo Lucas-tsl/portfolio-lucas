@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { modifArticle } from "@/lib/contenus/reperes";
 
 type BlogItem = {
   slug: string;
@@ -79,6 +80,7 @@ export function BlogBrowser({ posts, une }: { posts: BlogItem[]; une?: string })
         {filteredPosts.map((post) => (
           <a
             key={post.slug}
+            {...modifArticle(post.slug)}
             href={`/blog/${post.slug}`}
             className="group rounded-3xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
           >

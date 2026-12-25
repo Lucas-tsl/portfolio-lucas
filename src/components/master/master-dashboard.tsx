@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CalendarClock, GraduationCap, HelpCircle } from "lucide-react";
 import { MASTER_ITEMS, type MasterCategory, type MasterItem } from "@/data/master-m2-data";
+import { modif } from "@/lib/contenus/reperes";
 
 type Priority = "Urgent" | "À préparer" | "Plus tard" | "Facultatif" | "À clarifier" | "Passé";
 
@@ -227,6 +228,7 @@ export function MasterDashboard() {
           {upcoming.map((item) => (
             <li
               key={item.id}
+              {...modif("master", ["echeances", item.id])}
               className="grid gap-4 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 md:grid-cols-[9rem_1fr_12rem]"
             >
               <div className="flex flex-row items-center gap-3 md:flex-col md:items-start">
@@ -281,7 +283,7 @@ export function MasterDashboard() {
           </h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {unknown.map((item) => (
-              <li key={item.id} className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
+              <li key={item.id} {...modif("master", ["echeances", item.id])} className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{item.titre}</h3>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{item.livrables}</p>
                 <p className="mt-2 text-xs font-medium text-amber-800 dark:text-amber-300">{item.note}</p>
@@ -298,7 +300,7 @@ export function MasterDashboard() {
           </h2>
           <ul className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800">
             {past.map((item) => (
-              <li key={item.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 text-sm">
+              <li key={item.id} {...modif("master", ["echeances", item.id])} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 text-sm">
                 <span className="w-40 shrink-0 tabular-nums text-zinc-500 dark:text-zinc-400">{dateLabel(item)}</span>
                 <span className="font-medium text-zinc-700 dark:text-zinc-300">{item.titre}</span>
                 {item.note && <span className="text-xs text-zinc-500 dark:text-zinc-400">{item.note}</span>}

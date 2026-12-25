@@ -26,6 +26,7 @@ import { ProjectWorkTimeCounter } from "@/components/sections/project-work-time"
 import { BASE_URL } from "@/lib/site";
 import { toDateTime } from "@/lib/utils";
 import { getLinkedArticles } from "@/lib/internal-links";
+import { modif } from "@/lib/contenus/reperes";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:           "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -96,6 +97,7 @@ export default async function ProjectDetailPage({
     ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
   };
 
+  const ici = (champ: string) => modif("projets", ["projets", project.id], champ);
   return (
     <main className="mx-auto max-w-4xl px-6 py-16" id="main">
       {isSoftware && (
@@ -112,7 +114,7 @@ export default async function ProjectDetailPage({
 
       {/* Header */}
       <header className="mb-12">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div {...modif("projets", ["projets", project.id])} className="mb-4 flex flex-wrap items-center gap-2">
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
               PROJECT_CONTEXT_STYLES[project.context]
@@ -143,12 +145,12 @@ export default async function ProjectDetailPage({
           <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
         </div>
 
-        <h1 className="titre leading-tight mb-3 text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">
+        <h1 {...ici("title")} className="titre leading-tight mb-3 text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">
           {project.title}
         </h1>
-        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{project.role}</p>
+        <p {...ici("role")} className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{project.role}</p>
 
-        <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p {...ici("description")} className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
         <ProjectActions project={project} liveLabel={project.liveLabel ?? (isSoftware ? "Voir en ligne" : "Voir l'annonce")} />
@@ -178,6 +180,7 @@ export default async function ProjectDetailPage({
       {project.images && project.images.length > 0 ? (
         <section className="mb-12" aria-labelledby="gallery-heading">
           <h2
+            {...ici("images")}
             id="gallery-heading"
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
@@ -186,7 +189,7 @@ export default async function ProjectDetailPage({
           <ProjectGallery images={project.images} />
         </section>
       ) : project.featured ? (
-        <figure className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <figure {...ici("featured")} className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
           <picture>
             <source srcSet={project.featured.cover.src.replace(/\.webp$/, ".avif")} type="image/avif" />
             <img
@@ -216,7 +219,7 @@ export default async function ProjectDetailPage({
                 <Lightbulb size={18} aria-hidden="true" />
                 Le défi
               </h2>
-              <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
+              <p {...ici("challenge")} className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
             </div>
           </section>
         )}
@@ -231,7 +234,7 @@ export default async function ProjectDetailPage({
                 <TrendingUp size={18} aria-hidden="true" />
                 Le résultat
               </h2>
-              <p className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
+              <p {...ici("result")} className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
             </div>
           </section>
         )}
@@ -247,7 +250,7 @@ export default async function ProjectDetailPage({
           >
             Points clés
           </h2>
-          <ul className="space-y-4">
+          <ul {...ici("highlights")} className="space-y-4">
             {project.highlights.map((h) => (
               <li key={h} className="flex items-start gap-3 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
                 <CheckCircle2
@@ -267,6 +270,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="timeline-heading">
           <h2
             id="timeline-heading"
+            {...ici("timeline")}
             className="mb-6 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Déroulé du projet
@@ -296,6 +300,7 @@ export default async function ProjectDetailPage({
       <section className="mb-12" aria-labelledby="stack-heading">
         <h2
           id="stack-heading"
+          {...ici("technologies")}
           className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
         >
           {isSoftware ? "Stack technique" : "Compétences mobilisées"}
@@ -319,6 +324,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="resources-heading">
           <h2
             id="resources-heading"
+            {...ici("resources")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Documentation
@@ -356,6 +362,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="articles-heading">
           <h2
             id="articles-heading"
+            {...ici("articles")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             {articles.length > 1 ? "Articles liés" : "Article lié"}
@@ -389,6 +396,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="related-heading">
           <h2
             id="related-heading"
+            {...ici("related")}
             className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Projet lié

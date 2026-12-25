@@ -1,5 +1,6 @@
 ﻿import { profile } from "@/data/portfolio-data";
 import { ExternalLink } from "lucide-react";
+import { modif } from "@/lib/contenus/reperes";
 
 export function WordpressProfile() {
   if (!profile.wordpress) return null;
@@ -28,7 +29,7 @@ export function WordpressProfile() {
               </div>
             </div>
           </div>
-          <a href={profile.wordpress} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-[#0073AA] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005177] shrink-0">
+          <a {...modif("profil", "profil", "wordpress")} href={profile.wordpress} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-[#0073AA] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005177] shrink-0">
             Voir le profil <ExternalLink className="h-4 w-4" />
           </a>
         </div>

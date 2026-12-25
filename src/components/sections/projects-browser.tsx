@@ -10,6 +10,7 @@ import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "
 import { projects } from "@/data/portfolio-data";
 import { PROJECT_CATEGORIES, PROJECT_CONTEXT_FILTER_LABELS, PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
+import { modif } from "@/lib/contenus/reperes";
 
 const STATUS_COLORS: Record<ProjectStatus, string> = {
   Actif:          "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -124,6 +125,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const hiddenTech = project.technologies.slice(MAX_TECH);
   return (
     <motion.article
+      {...modif("projets", ["projets", project.id])}
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}

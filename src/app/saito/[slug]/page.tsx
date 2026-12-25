@@ -11,6 +11,7 @@ import { profile, projects } from "@/data/portfolio-data";
 import { readContentDocument } from "@/lib/content";
 import { BASE_URL } from "@/lib/site";
 import { getLinkedArticles } from "@/lib/internal-links";
+import { modif } from "@/lib/contenus/reperes";
 
 const DOCS_DIR = path.join(process.cwd(), "content/docs/saito");
 
@@ -88,6 +89,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
     author: { "@type": "Person", name: profile.name, url: BASE_URL },
   };
 
+  const ici = (champ: string) => modif("saito", ["extensions", plugin.slug], champ);
   return (
     <main id="main" className="mx-auto w-full container-site px-6 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareLd) }} />
@@ -97,8 +99,8 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
       <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
         <SaitoMark size={80} />
         <div className="min-w-0 max-w-3xl">
-          <h1 className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
-          <p className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
+          <h1 {...ici("name")} className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
+          <p {...ici("tagline")} className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
           <div className="mt-4">
             <SaitoBadges plugin={plugin} />
           </div>
@@ -151,11 +153,11 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
-          <p className="max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">{plugin.description}</p>
+          <p {...ici("description")} className="max-w-3xl text-base leading-7 text-zinc-700 dark:text-zinc-300">{plugin.description}</p>
 
           {/* Fonctionnalités */}
           <section className="mt-12" aria-labelledby="features-heading">
-            <h2 id="features-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+            <h2 id="features-heading" {...ici("features")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
               Fonctionnalités
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
@@ -174,7 +176,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           {/* Captures */}
           {plugin.screenshots.length > 0 && (
             <section className="mt-12" aria-labelledby="screens-heading">
-              <h2 id="screens-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+              <h2 id="screens-heading" {...ici("screenshots")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
                 Captures d&apos;écran
               </h2>
               {/* Grille de cadres identiques (captures verticales et horizontales mélangées) ; clic = taille réelle */}
@@ -217,7 +219,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           {/* Shortcodes */}
           {plugin.shortcodes && plugin.shortcodes.length > 0 && (
             <section className="mt-12" aria-labelledby="shortcodes-heading">
-              <h2 id="shortcodes-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+              <h2 id="shortcodes-heading" {...ici("shortcodes")} className="titre titre-section text-zinc-900 dark:text-zinc-100">
                 Shortcodes et blocs
               </h2>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
@@ -259,7 +261,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
         {/* Fiche technique */}
         <aside aria-label="Fiche technique">
           <div className="space-y-5 lg:sticky lg:top-24">
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <div {...modif("saito", ["extensions", plugin.slug])} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Fiche technique</p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[

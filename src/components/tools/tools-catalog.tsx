@@ -10,6 +10,7 @@ import type { Tool, ToolCategory } from "@/data/tools-data";
 import { toolSlug } from "@/lib/tool-slug";
 import logos from "@/data/tools-logos.json";
 import { ToolsController } from "@/components/tools/tools-controller";
+import { modif } from "@/lib/contenus/reperes";
 
 const LOGOS = logos as Record<string, string>;
 
@@ -107,7 +108,7 @@ export function ToolsCatalog({
                 const id = `outil-${toolSlug(t.name)}`;
                 const internal = t.url.startsWith("/");
                 return (
-                  <li key={t.name} data-tool>
+                  <li key={t.name} data-tool {...modif("outils", ["outils", t.name])}>
                     <button type="button" className="tool-tile" data-open={id} aria-haspopup="dialog" aria-controls={id}>
                       <span className="tool-logo">
                         <ToolLogo tool={t} size={40} />

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { TheseTabs } from "@/components/master/these-tabs";
 import { THESE_SUJET } from "@/data/these-data";
+import { modif } from "@/lib/contenus/reperes";
 
 // Espace de travail personnel : volontairement hors sitemap et non indexé.
 export const metadata: Metadata = {
@@ -24,8 +25,8 @@ export default function ThesePage() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
           Thèse professionnelle · RNCP 37137 · 2026-2027
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <h1 {...modif("these", "sujet", "titre")} className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
+        <p {...modif("these", "sujet")} className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
           {THESE_SUJET.entreprise} · {THESE_SUJET.mission} · {THESE_SUJET.ecole}
         </p>
       </header>
@@ -37,13 +38,13 @@ export default function ThesePage() {
           <h2 id="problematique-heading" className="text-xs font-semibold uppercase tracking-widest text-emerald-800 dark:text-emerald-300">
             Problématique
           </h2>
-          <p className="mt-3 text-lg font-medium leading-8 text-zinc-900 dark:text-zinc-100">{THESE_SUJET.problematique}</p>
+          <p {...modif("these", "sujet", "problematique")} className="mt-3 text-lg font-medium leading-8 text-zinc-900 dark:text-zinc-100">{THESE_SUJET.problematique}</p>
         </section>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section aria-labelledby="contexte-heading" className={card}>
             <h2 id="contexte-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Contexte</h2>
-            <div className="mt-3 space-y-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            <div {...modif("these", "sujet", "contexte")} className="mt-3 space-y-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
               {THESE_SUJET.contexte.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -51,7 +52,7 @@ export default function ThesePage() {
           </section>
           <section aria-labelledby="questions-heading" className={card}>
             <h2 id="questions-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Questions de recherche</h2>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            <ol {...modif("these", "sujet", "sousQuestions")} className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
               {THESE_SUJET.sousQuestions.map((q) => (
                 <li key={q}>{q}</li>
               ))}
@@ -72,7 +73,7 @@ export default function ThesePage() {
               </thead>
               <tbody className="divide-y divide-zinc-200 text-zinc-600 dark:divide-zinc-800 dark:text-zinc-400">
                 {THESE_SUJET.objectifs.map((o) => (
-                  <tr key={o.objectif}>
+                  <tr key={o.objectif} {...modif("these", "sujet", ["objectifs", o.objectif])}>
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">{o.objectif}</td>
                     <td className="px-4 py-3">{o.indicateur}</td>
                     <td className="px-4 py-3">{o.cible}</td>
@@ -86,7 +87,7 @@ export default function ThesePage() {
         <section aria-labelledby="solution-heading" className={card}>
           <h2 id="solution-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Solution envisagée</h2>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Hypothèse de départ, à confirmer par l&apos;audit des données et la comparaison des scénarios.</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          <ul {...modif("these", "sujet", "solution")} className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
             {THESE_SUJET.solution.map((s) => (
               <li key={s}>{s}</li>
             ))}

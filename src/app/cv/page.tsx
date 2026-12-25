@@ -6,6 +6,7 @@ import { cvAvailability, cvCertifications, cvEducation, cvExperience, cvMore, cv
 import { PrintButton } from "@/components/cv/print-button";
 import { BASE_URL } from "@/lib/site";
 import styles from "./cv.module.css";
+import { modif } from "@/lib/contenus/reperes";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -27,9 +28,9 @@ function Row({ title, tight, children }: { title: string; tight?: boolean; child
   );
 }
 
-function Entries({ items }: { items: typeof cvExperience }) {
-  return items.map((e) => (
-    <div key={`${e.title}-${e.detail}`} className={styles.entry}>
+function Entries({ liste, items }: { liste: string; items: typeof cvExperience }) {
+  return items.map((e, i) => (
+    <div key={`${e.title}-${e.detail}`} {...modif("cv", [liste, e.title, i])} className={styles.entry}>
       <div className={styles.head}>
         <h3>
           {e.title}
@@ -49,12 +50,12 @@ function Entries({ items }: { items: typeof cvExperience }) {
   ));
 }
 
-function Pairs({ items }: { items: typeof cvSkills }) {
+function Pairs({ liste, items }: { liste: string; items: typeof cvSkills }) {
   return (
     <dl className={styles.pairs}>
       {items.map((i) => (
         <Fragment key={i.label}>
-          <dt>{i.label}</dt>
+          <dt {...modif("cv", [liste, i.label])}>{i.label}</dt>
           <dd>{i.text}</dd>
         </Fragment>
       ))}
@@ -103,9 +104,9 @@ export default function CvPage() {
               <path fill="#F6F7F6" d="M19 20 L32 18.5 L31.5 98.5 L111 98 L112 111 L18.5 111.5 Z M42.5 19 L111.5 18.5 L111 52.5 L98.5 51 L98.5 31.5 L83 31.5 L83.5 87 L70 88.5 L70.5 31.5 L55 32 L55 51.5 L42 52.5 Z" />
             </svg>
             <div>
-              <p className={styles.name}>{profile.name}</p>
-              <p className={styles.role}>{cvRole}</p>
-              <p className={styles.available}>{cvAvailability}</p>
+              <p {...modif("profil", "profil", "name")} className={styles.name}>{profile.name}</p>
+              <p {...modif("cv", "role")} className={styles.role}>{cvRole}</p>
+              <p {...modif("cv", "disponibilite")} className={styles.available}>{cvAvailability}</p>
               <p className={styles.contact}>
                 {contactLines.map(({ label, href }) => (
                   <a key={label} href={href}>
@@ -117,22 +118,22 @@ export default function CvPage() {
           </header>
           <div className={styles.line} aria-hidden="true" />
           <Row title="Expérience">
-            <Entries items={cvExperience} />
+            <Entries liste="experience" items={cvExperience} />
           </Row>
           <Row title="Projets">
-            <Entries items={cvProjects} />
+            <Entries liste="projets" items={cvProjects} />
           </Row>
           <Row title="Formation" tight>
-            <Entries items={cvEducation} />
+            <Entries liste="etudes" items={cvEducation} />
           </Row>
           <Row title="Compétences">
-            <Pairs items={cvSkills} />
+            <Pairs liste="competences" items={cvSkills} />
           </Row>
           <Row title="Certifications">
-            <p>{cvCertifications}</p>
+            <p {...modif("cv", "certifications")}>{cvCertifications}</p>
           </Row>
           <Row title="En plus">
-            <Pairs items={cvMore} />
+            <Pairs liste="plus" items={cvMore} />
           </Row>
         </article>
       </div>

@@ -8,6 +8,7 @@ import type { PhotoEnvoyee } from "@/lib/contenus/github";
 import { PHOTOS_MAX } from "@/lib/contenus/photos";
 import { Apercu } from "./apercu";
 import { ErreursContexte, Formulaire, boutonSecondaire } from "./formulaire";
+import { lireA, poserA, type Endroit } from "@/lib/contenus/reperes";
 import { FournisseurPhotos, useReservePhotos } from "./photos";
 import { Suivi } from "./suivi";
 
@@ -25,8 +26,8 @@ type Props = {
   adresseDepart?: string;
   /** Sans clé GitHub, le formulaire se consulte mais ne publie pas */
   modifiable: boolean;
-  /** Un seul élément d'une liste (le projet affiché) ; tout le document sinon */
-  element?: { liste: string; cle: string; valeur: string };
+  /** Une seule partie du document (le projet affiché, une question) ; tout sinon. Lu une fois, au montage. */
+  endroit?: Endroit;
   /** Dans le panneau ouvert sur le site : remplace les liens vers l'admin */
   panneau?: { fermer: () => void; surModification: (modifie: boolean) => void };
 };
@@ -45,7 +46,7 @@ const SANS_REPONSE: Resultat = { etat: "refuse", message: "Pas de réponse du se
 const adresseDepuis = (titre: string) =>
   titre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 
-export function Editeur({ champs, depart, cible, page, ancienne = false, brouillon, adresseDepart, modifiable, element, panneau }: Props) {
+export function Editeur({ champs, depart, cible, page, ancienne = false, brouillon, adresseDepart, modifiable, endroit, panneau }: Props) {
   const [valeurs, setValeurs] = useState(depart);
   const [adresse, setAdresse] = useState<string | null>(adresseDepart ?? null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
@@ -62,8 +63,7 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, brouill
   const publiable = modifie || Boolean(garde);
 
   // Repéré une fois pour toutes : l'élément reste le bon même si son identifiant change pendant la saisie
-  const [rang] = useState(() => (element ? ((depart[element.liste] as Valeurs[] | undefined) ?? []).findIndex((e) => e[element.cle] === element.valeur) : -1));
-  const liste = rang >= 0 ? champs.find((c): c is Extract<Champ, { type: "liste" }> => c.type === "liste" && c.nom === element?.liste) : undefined;
+  const [partie] = useState(endroit);
 
   const surModification = panneau?.surModification;
   useEffect(() => surModification?.(modifie), [surModification, modifie]);
@@ -231,12 +231,12 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, brouill
               <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Proposée d&apos;après le titre. Elle ne change plus après la publication.</p>
             </div>
           )}
-          {liste ? (
+          {partie ? (
             <Formulaire
-              champs={liste.champs}
-              valeurs={(valeurs[liste.nom] as Valeurs[])[rang]}
-              chemin={`${liste.nom}.${rang}.`}
-              onChange={(v) => setValeurs({ ...valeurs, [liste.nom]: (valeurs[liste.nom] as Valeurs[]).map((e, k) => (k === rang ? v : e)) })}
+              champs={partie.champs}
+              valeurs={lireA(valeurs, partie.chemin)}
+              chemin={partie.chemin.map((c) => `${c}.`).join("")}
+              onChange={(v) => setValeurs(poserA(valeurs, partie.chemin, v))}
             />
           ) : (
             <Formulaire champs={champs} valeurs={valeurs} onChange={setValeurs} />
