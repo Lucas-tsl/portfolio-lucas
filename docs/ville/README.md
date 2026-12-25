@@ -94,6 +94,7 @@ Si le pare-feu d'un site refuse la copie des images (erreur 403), le script gard
 ## Changements courants
 
 - **Déplacer un produit** : `rayons` dans `gamme.json`.
+- **Hauteur d'un produit en étagère** : `RAYONS` (`index.html`) donne la hauteur libre de chaque planche. Un produit plus haut y est présenté réduit, pour ne cacher ni les prix ni les produits du dessus ; en main, il garde sa taille. Le panneau du fond n'imprime que les textes que les produits laissent voir (`masque`, `panneau`) : l'étiquette de prix porte déjà le nom.
 - **Changer les produits de la caisse** : `CAISSE` dans `decors.js`.
 - **Ajouter un look** : une entrée dans `looks.json`, avec `occasions`. Les versions Light et Full face sont calculées.
 - **Ajouter un argument de vente** : `familles` ou `accords` dans `conseils.json`. Seulement des faits publiés par la marque, sans effet santé promis.

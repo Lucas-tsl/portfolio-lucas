@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { creerConseil } from "../../public/ville/js/conseil.js";
+import { accroche, creerConseil } from "../../public/ville/js/conseil.js";
 
 // Conseil de vente de la ville : toutes les références existent et les calculs de prix sont justes.
 const lire = (f: string) => JSON.parse(readFileSync(path.join(process.cwd(), "public", f), "utf8"));
@@ -18,6 +18,12 @@ const C = creerConseil({ conseils, prix: (p: P) => p.cents, trouver });
 const marques = ["senteurs", "physiomins", "jozz", "pureden"].map(marque);
 
 describe("conseil de vente", () => {
+  it("coupe une description trop longue entre deux mots", () => {
+    expect(accroche("Une pointe ultra-fine. Et la suite.")).toBe("Une pointe ultra-fine.");
+    expect(accroche("Une pointe ultra-fine qui glisse sur la paupière", 42)).toBe("Une pointe ultra-fine qui glisse sur la…");
+    expect(accroche(undefined)).toBe("");
+  });
+
   it.each(marques.map((m) => [m.id, m] as const))("%s : toutes les références existent", (id, m) => {
     const refs = [...(conseils.familles[id] ?? []).flatMap((f: { membres: object }) => Object.keys(f.membres)), ...Object.entries(conseils.coffrets[id] ?? {}).flatMap(([k, v]) => [k, ...(v as string[])]), ...Object.values(conseils.accords[id] ?? {}).flat(), ...Object.keys(conseils.formats[id] ?? {}).filter((r) => !["622", "660", "690"].includes(r))] as string[];
     expect(refs.filter((r) => !trouver(m, r))).toEqual([]);

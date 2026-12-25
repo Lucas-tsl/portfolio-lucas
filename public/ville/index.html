@@ -287,8 +287,8 @@
   #insFormats button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:9px 11px; border:1px solid #ddd5ca; border-radius:12px; background:#fff; color:#2b2622; font:inherit; font-size:14px; text-align:left; cursor:pointer; }
   #insFormats button[aria-pressed=true] { box-shadow:0 0 0 2px var(--brand,#333); border-color:transparent; } #insFormats button:disabled { opacity:.5; cursor:not-allowed; } #insFormats small { font-size:11.5px; color:#6d655c; }
   #insPText h4 { margin:16px 0 4px; font-size:14px; } #insPText h4:first-child { margin-top:0; }
-  .cmp { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid #e9e2d8; font-size:14px; } .cmp b { font-weight:600; } .cmp small { display:block; color:#6d655c; font-size:12.5px; line-height:1.35; }
-  .cmp.ici { background:#f4eee5; margin:0 -10px; padding:9px 10px; border-radius:10px; border-color:transparent; } .cmpP { text-align:right; white-space:nowrap; font-weight:600; } .cmpP button { display:block; margin:3px 0 0 auto; padding:5px 13px; border:1px solid var(--brand,#333); border-radius:99px; background:#fff; color:var(--brand,#333); font:inherit; font-size:12.5px; cursor:pointer; }
+  .cmp { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--pierre2); font-size:16px; } .cmp b { font-weight:600; } .cmp small { display:block; margin-top:2px; color:var(--muted); font-size:15px; line-height:1.35; }
+  .cmp.ici { background:var(--pierre); margin:4px 0; padding:10px 12px; border-radius:var(--r2); border-color:transparent; } .cmpP { text-align:right; white-space:nowrap; font-weight:600; } .cmpP button { display:block; margin:5px 0 0 auto; padding:5px 16px; min-height:36px; border:0; border-radius:99px; background:var(--encre); color:var(--papier); font:inherit; font-size:15px; cursor:pointer; } .cmpP button:hover { background:var(--encre2); }
   .cartShip { margin:10px 0; font-size:13px; } .cartShip p { margin:0 0 6px; } .cartShip.ok { color:#2f7a45; font-weight:600; } .jauge { display:block; height:6px; border-radius:9px; background:#e9e2d8; overflow:hidden; } .jauge i { display:block; height:100%; background:var(--b); }
   .cartShip .sug { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:9px 0 0; } .cartShip .sug small { display:block; opacity:.75; } .cartShip .sug button { width:auto; margin:0; padding:7px 14px; }
   #insShades { display:flex; flex-wrap:wrap; gap:9px; margin:14px 0 16px; }
@@ -300,7 +300,7 @@
   #insSheet .ibtn.on { background:#fff; color:var(--ink); box-shadow:0 2px 10px rgba(0,0,0,.1); }
   #insSheet #insPanel { position:static; transform:none; width:auto; background:none; box-shadow:none; padding:0 2px; border-radius:0; min-height:110px; }
   #insSheet #insPanel h3 { display:none; }
-  .irow { display:grid; grid-template-columns:38% 1fr; gap:12px; padding:9px 0; border-bottom:1px solid #ebe3d6; font-size:14px; line-height:1.45; }
+  .irow { display:grid; grid-template-columns:38% 1fr; gap:12px; padding:9px 0; border-bottom:1px solid var(--pierre2); font-size:14px; line-height:1.45; }
   .irow:last-child { border-bottom:0; }
   .irow b { color:var(--muted); font-weight:600; }
   .ipara { margin:8px 0; font-size:14px; line-height:1.6; color:#3b3732; }
@@ -2462,7 +2462,7 @@ for (let k = 0; k < 4; k++) { // bacs en pierre avec buis taillé et fleurs, aux
 const W = 14, D = 12, H = 5, DOOR = 3;
 let curStyle = {};
 
-const RAYONS = [[.98, .2], [1.32, .1], [1.66, 0]];   // [dessus de la planche, avancée], du bas vers le haut
+const RAYONS = [[.98, .2, .3], [1.32, .1, .27], [1.66, 0, .23]];   // [dessus de la planche, avancée, hauteur libre sous les étiquettes ou l'enseigne du dessus], du bas vers le haut
 function shelfUnit(parent, x, z, rot) {
   const u = new THREE.Group(); u.position.set(x, 0, z); u.rotation.y = rot;
   const wood = mat(curStyle.shelfWood || '#f4f1ea', { roughness:.7 }), side = mat(curStyle.shelfSide || '#d9cfc0');
@@ -2474,7 +2474,7 @@ function shelfUnit(parent, x, z, rot) {
   [-.865, 0, .865].forEach(dx => [.275, .665].forEach(y => { extra.push(mesh(geo('box', .84, .36, .014), wood, dx, y, .409, u), mesh(geo('box', .2, .014, .022), GOLD(), dx, y + .11, .425, u)); }));
   parent.add(u); colliders.push(u);
   blob(parent, x, z, 3.1, 1.0, rot, .5, .107);
-  return { group:u, extra, slots:RAYONS.flatMap(([y, av]) => [-.85, 0, .85].map(sx => new THREE.Vector3(sx, y, av))) };
+  return { group:u, extra, slots:RAYONS.flatMap(([y, av, haut]) => [-.85, 0, .85].map(sx => Object.assign(new THREE.Vector3(sx, y, av), { haut }))) };
 }
 
 function npc(parent, x, z, brand) {
@@ -3266,7 +3266,7 @@ function etiquette(parent, slot, p, brand) {   // étiquette prix, assez grande 
 const a = inclinaison(slot.y), t = mesh(geo('plane', .18, .063), priceTag(p, brand), slot.x + .3, slot.y - .002 - .0315 * Math.cos(a), slot.z + .229 + .0315 * Math.sin(a), parent); t.rotation.x = -a;
 }
 function fond(parent, slot, id, L, brand, stock) {
-  mesh(geo('plane', .79, .265), fondMat(id, L, brand), slot.x, slot.y + .1335, slot.z - .02, parent);
+  mesh(geo('plane', .79, .265), fondMat(id, L, brand, descente(slot.y)), slot.x, slot.y + .1335, slot.z - .02, parent);
   stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), slot.x, slot.y + .136, slot.z - .0255, parent));
 }
 function stockSlot(parent, slot, p, brand, seed, stock) {
@@ -3300,14 +3300,14 @@ const RAYONS_JOZZ = [null,   // 1re étagère : coffrets de Noël
 const rayonMat = (titre, brand) => new THREE.MeshStandardMaterial({ map:textTexture(titre, { w:1024, h:160, bg:brand.primary, fg:'#ffffff', font:'700 92px Georgia, serif' }), roughness:.6 });
 // fond de présentoir : nom du produit et nuancier, lisibles depuis l'allée
 const fondMats = new Map();
-function fondMat(id, L, brand) {
-  if (!fondMats.has(id)) fondMats.set(id, new THREE.MeshStandardMaterial({ roughness:.55, map:textureFrom(1024, 344, (x, w, h) => {
+function fondMat(id, L, brand, bas = 0) {
+  const k = id + '|' + bas, dy = bas * 1024 / .79; if (!fondMats.has(k)) fondMats.set(k, new THREE.MeshStandardMaterial({ roughness:.55, map:textureFrom(1024, 344, (x, w, h) => {
     const gr = x.createLinearGradient(0, 0, w, h); const jz = brand.id === 'jozz', c1 = new THREE.Color(brand.primary).lerp(new THREE.Color('#ffffff'), .78); gr.addColorStop(0, jz ? '#fdf3ee' : '#fffdf9'); gr.addColorStop(1, jz ? '#f3d6cd' : '#' + c1.getHexString()); x.fillStyle = gr; x.fillRect(0, 0, w, h);
-    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; x.font = '700 64px Georgia, "Times New Roman", serif'; x.fillText(L[0].base, 36, 78, w - 72);
-    x.font = '500 30px Geist, system-ui, sans-serif'; x.fillStyle = '#5c4a44'; x.fillText(L[0].badges[0], 38, 132, w - 420);
-    if (L.length > 1) L.forEach((p, i) => { const R = 25, cx = w - 40 - R - (L.length - 1 - i) * 62; x.fillStyle = p.color; x.beginPath(); x.arc(cx, 136, R, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.stroke(); });
+    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; x.font = '700 64px Georgia, "Times New Roman", serif'; x.fillText(L[0].base, 36, 60 + dy, w - 72);
+    x.font = '500 30px Geist, system-ui, sans-serif'; x.fillStyle = '#5c4a44'; x.fillText(L[0].badges[0], 38, 112 + dy, w - 420);
+    if (L.length > 1) L.forEach((p, i) => { const R = 22, cx = w - 40 - R - (L.length - 1 - i) * 56; x.fillStyle = p.color; x.beginPath(); x.arc(cx, 118 + dy, R, 0, 7); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 4; x.stroke(); });
   }) }));
-  return fondMats.get(id);
+  return fondMats.get(k);
 }
 // un emplacement = un produit, toutes ses teintes côte à côte sur un présentoir. Les objets sont fusionnés ; seules les zones de prise restent cliquables.
 function gammeSlot(parent, slot, id, brand, stock) {
@@ -3340,9 +3340,10 @@ function etiquettePlane(p, brand, w = .15) {
   const o = etiquettes.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, w * 74 / 204), o), o.m);
 }
 const panneaux = new Map();
-function panneau(brand, titre, sous, w, h) {   // panneau imprimé (fond de rayon)
-  const k = brand.id + titre + sous + w; if (!panneaux.has(k)) panneaux.set(k, atlasPart(500, 500 * h / w, (x, W, H) => { const jz = brand.id === 'jozz', gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, jz ? '#fdf3ee' : '#fffdf9'); gr.addColorStop(1, jz ? '#f3d6cd' : '#' + new THREE.Color(brand.primary).lerp(new THREE.Color('#fff'), .78).getHexString()); x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; let t = 32, L; do { x.font = `700 ${t}px ${SERIF}`; L = wrapText(x, titre, W - 36); t -= 2; } while (L.length > (t < 26 ? 2 : 1) && t > 17); L.slice(0, 2).forEach((l, i) => x.fillText(l, 18, 34 + i * (t + 6), W - 36)); x.fillStyle = '#5c4a44'; x.font = `500 16px ${SANS}`; x.fillText(sous, 19, L.length > 1 ? 86 : 65, W - 38); }));
+// `bas` : descente du texte, sous les étiquettes de la planche du dessus. `libre` : hauteur de panneau que les produits laissent voir, en partant du haut. Un texte qui passerait derrière eux n'est pas imprimé : l'étiquette de prix porte déjà le nom.
+function panneau(brand, titre, sous, w, h, libre = h, bas = 0) {   // panneau imprimé (fond de rayon)
+  const place = Math.floor(libre / h * 20) / 20, k = brand.id + titre + sous + w + '|' + place + '|' + bas; if (!panneaux.has(k)) panneaux.set(k, atlasPart(500, 500 * h / w, (x, W, H) => { const jz = brand.id === 'jozz', gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, jz ? '#fdf3ee' : '#fffdf9'); gr.addColorStop(1, jz ? '#f3d6cd' : '#' + new THREE.Color(brand.primary).lerp(new THREE.Color('#fff'), .78).getHexString()); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    x.fillStyle = darker(brand.primary, jz ? 1 : .55); x.textBaseline = 'middle'; let t = 32, L; do { x.font = `700 ${t}px ${SERIF}`; L = wrapText(x, titre, W - 36); t -= 2; } while (L.length > (t < 26 ? 2 : 1) && t > 17); L = L.slice(0, 2); const vu = H * place, y0 = 34 + bas * W / w, ySous = y0 + (L.length > 1 ? 52 : 31); if (y0 + (L.length - 1) * (t + 6) + t / 2 > vu) return; L.forEach((l, i) => x.fillText(l, 18, y0 + i * (t + 6), W - 36)); if (ySous + 9 > vu) return; x.fillStyle = '#5c4a44'; x.font = `500 16px ${SANS}`; x.fillText(sous, 19, ySous, W - 38); }));
   const o = panneaux.get(k); return new THREE.Mesh(uvPart(new THREE.PlaneGeometry(w, h), o), o.m);
 }
 // petit présentoir : le produit sorti de son paquet (barre croquée, gélules, flacon du coffret…)
@@ -3354,22 +3355,27 @@ function demoDe(p, brand) {
 }
 // remplit un emplacement avec plusieurs produits : exemplaires côte à côte, étiquette sous chacun, zone de prise par produit.
 // spot : bord avant (x, y, z), orientation ry, largeur utile w ; bord : l'étiquette se colle au chant de la planche
+// haut : hauteur libre ; un produit plus grand est présenté réduit, sinon il cache les prix et les produits de la planche du dessus (en main, il garde sa taille)
+/** Hauteur cachée sur le panneau du fond, 20 cm derrière un produit haut de `h`, dans le pire cas pour un visiteur debout : à un mètre si le produit dépasse ses yeux, à 2,50 m sinon. */
+const masque = (h, y) => { const d = h - (1.65 - y); return h + (d > 0 ? .2 : .08) * d; };
+/** Vues de haut, les étiquettes de la planche du milieu couvrent le haut des panneaux de la planche du bas (m). */
+const descente = y => y < 1.2 ? .022 : 0;
 function garnir(s, spot, refs, brand, stock, theme) {
-  const L = refs.split(' ').map(r => trouver(brand, r)).filter(Boolean).map(p => ({ p, sz:sizeOf(p, brand), n:1, demo:demoDe(p, brand) })); if (!L.length) return;
+  const L = refs.split(' ').map(r => trouver(brand, r)).filter(Boolean).map(p => { const t = sizeOf(p, brand), k = Math.min(1, (spot.haut || 9) / t.y); return { p, k, sz:t.clone().multiplyScalar(k), n:1, demo:demoDe(p, brand) }; }); if (!L.length) return;
   const E = .026, larg = () => L.reduce((t, l) => t + l.n * (l.sz.x + .008) + (l.demo ? l.demo.w + .012 : 0), 0) + (L.length - 1) * E;
   for (let i = L.length - 1; i >= 0 && larg() > spot.w; i--) L[i].demo = null;   // pas la place : le paquet passe avant sa démonstration
   while (larg() > spot.w && L.length > 1) (garnir.oublis ||= []).push(brand.id + ' ' + L.pop().p.name);
   for (let ok = true; ok;) { ok = false; [...L].sort((a, b) => a.n * a.sz.x - b.n * b.sz.x).some(l => { if (l.n >= (spot.max || 5)) return false; l.n++; if (larg() <= spot.w) return (ok = true); l.n--; return false; }); }
   const h = new THREE.Group(); h.position.set(spot.x, spot.y, spot.z); h.rotation.y = spot.ry || 0; h.userData.rayon = true; s.add(h);
-  if (spot.fond) { const noms = L.map(l => l.p.name.split(' · ')[0]).join(' · '), seul = L.length === 1, t = panneau(brand, noms, seul || L.every(l => l.p.sorte && l.p.sorte === L[0].p.sorte) ? L[0].p.sorte || (L[0].p.badges || [''])[0] : theme, .79, .265); t.position.set(0, .1335, -.245); h.add(t); stock.push(t);
+  if (spot.fond) { const noms = L.map(l => l.p.name.split(' · ')[0]).join(' · '), seul = L.length === 1, t = panneau(brand, noms, seul || L.every(l => l.p.sorte && l.p.sorte === L[0].p.sorte) ? L[0].p.sorte || (L[0].p.badges || [''])[0] : theme, .79, .265, .266 - masque(Math.max(...L.map(l => l.sz.y)), spot.y), descente(spot.y)); t.position.set(0, .1335, -.245); h.add(t); stock.push(t);
     stock.push(mesh(geo('box', .8, .272, .008), mat('#ffffff', { roughness:.4 }), 0, .136, -.2505, h)); }
   let x = -larg() / 2; const recul = spot.bord ? .025 : .05;
-  L.forEach(({ p, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
+  L.forEach(({ p, k:reduit, sz, n, demo }) => { const w = n * (sz.x + .008), cx = x + w / 2; x += w + E;
     if (demo) { const c = x - E + .006 + demo.w / 2, q = new THREE.Group(); q.position.set(c, 0, -recul - demo.d / 2 + .004); h.add(q); x += demo.w + .012; mesh(geo('box', +(demo.w + .006).toFixed(3), .016, +(demo.d + .004).toFixed(3)), mat('#ffffff', { roughness:.12, envMapIntensity:.7 }), 0, .008, 0, q); demo.g().forEach((o, i) => { o.position.x += demo.x[i]; o.position.z += demo.dz[i]; o.position.y += .0165; q.add(o); }); stock.push(q); }
     const tailles = p.forme === 'parfum' || p.type === 'lsg' ? CONSEIL.formats(brand, p).map(f => f.ml).reverse() : [];
-    for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[Math.floor(k * tailles.length / n)] } : p, brand); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
+    for (let k = 0; k < n; k++) { const g = buildProduct(tailles.length ? { ...p, ml:tailles[Math.floor(k * tailles.length / n)] } : p, brand); g.scale.multiplyScalar(reduit); g.position.set(cx + (k - (n - 1) / 2) * (sz.x + .008), 0, -recul - sz.z / 2); h.add(g); stock.push(g); }
     const z = new THREE.Group(); z.position.set(cx, 0, -recul - sz.z / 2); h.add(z); z.userData = { kind:'product', product:p, brand }; interactables.push(z); mesh(geo('box', +(w + .02).toFixed(3), +(sz.y + .03).toFixed(3), +(sz.z + .04).toFixed(3)), solidM, 0, sz.y / 2, 0, z);
-    const lw = Math.min(.15, w + E - .004), a = inclinaison(spot.y), lh = lw * 74 / 204, e = etiquettePlane(p, brand, lw); if (spot.bord) { e.position.set(cx, -.002 - lh / 2 * Math.cos(a), .009 + lh / 2 * Math.sin(a)); e.rotation.x = -a; } else { e.position.set(cx, .016, -.018); e.rotation.x = -.95; }
+    const lw = Math.min(.18, w + E - .004), a = inclinaison(spot.y), lh = lw * 74 / 204, e = etiquettePlane(p, brand, lw); if (spot.bord) { e.position.set(cx, -.002 - lh / 2 * Math.cos(a), .009 + lh / 2 * Math.sin(a)); e.rotation.x = -a; } else { e.position.set(cx, .016, -.018); e.rotation.x = -.95; }
     h.add(e); stock.push(e); });
 }
 /* ---------- Présentoirs ---------- */
@@ -3461,7 +3467,7 @@ function makeShop(brand) {
     stock.push(...u.extra); const q = u.group;
     enRayon('etagere', theme, () => u.slots.forEach((slot, j) => { const id = R && R.ids[j], refs = liste[j];
       if (!refs && id && brand.gamme.some(p => p.gid === id)) { gammeSlot(q, slot, id, brand, stock); return; }
-      if (refs && refs.split(' ').some(r => trouver(brand, r))) garnir(q, { x:slot.x, y:slot.y, z:slot.z + .225, w:.8, fond:true, bord:true }, refs, brand, stock, theme);
+      if (refs && refs.split(' ').some(r => trouver(brand, r))) garnir(q, { x:slot.x, y:slot.y, z:slot.z + .225, w:.8, haut:slot.haut, fond:true, bord:true }, refs, brand, stock, theme);
       else stockSlot(q, slot, products[i++ % products.length], brand, i, stock); }));
   });
   if (brand.rayons) {   // nouveaux présentoirs

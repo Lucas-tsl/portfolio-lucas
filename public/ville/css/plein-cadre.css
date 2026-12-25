@@ -168,7 +168,7 @@ body .qjeu strong { font-size:18px; } body .qjeu small { font-size:16px; } body 
 body :is(.qcom, .qing, #q input[type=text]) { background:var(--pierre); border:0; color:var(--encre); } body .qcom:hover, body .qing.on { background:var(--pierre2); } body .qong { background:var(--pierre); } body .qong button { color:var(--encre); } body .qing button:hover { background:var(--pierre2); } body .qpyr .piste { background:var(--pierre); }
 
 /* ---------- Produit en main : la fiche à gauche, l'objet au centre, les photos à droite ---------- */
-#inspect { background:radial-gradient(circle at var(--cx, 50%) 46%, rgb(39 39 42 / .82), rgb(9 9 11 / .95) 62%); backdrop-filter:none; -webkit-backdrop-filter:none; }
+#inspect { background:radial-gradient(circle at var(--cx, 50%) 46%, rgb(39 39 42 / .9), rgb(9 9 11 / .98) 62%); backdrop-filter:none; -webkit-backdrop-filter:none; }
 #insSheet { left:calc(var(--marge) * 1.6); right:auto; top:calc(50% + 24px); bottom:auto; width:min(440px, 33vw); max-height:calc(100% - 104px); overflow:hidden; padding:0; border-radius:0; background:none; color:var(--encre); box-shadow:none; }
 /* La fiche défile dans #insCorps ; les boutons d'achat restent toujours entiers dessous. */
 #insSheet .insCta { position:static; flex:none; margin:0; padding:0 2px 4px; background:none; }
