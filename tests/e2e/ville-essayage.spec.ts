@@ -49,4 +49,34 @@ test.describe("Quitter le miroir d'essayage sur téléphone", () => {
     expect(page.url()).toBe(adresse);
     await expect(page.locator("#cMenu")).toBeVisible();
   });
+
+  test("tenu droit, on se voit pendant qu'on choisit ses teintes", async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 780 });
+    await page.goto("/essayage/index.html");
+    await page.getByRole("button", { name: "Activer la caméra" }).tap();
+    const bouton = (name: string) => page.getByRole("button", { name, exact: true });
+    await expect(bouton("Couper la caméra")).toBeVisible({ timeout: 30_000 });
+
+    // L'image garde les deux tiers de l'écran, les outils restent sur son bord droit
+    const image = page.locator("#vue"), hauteur = async () => (await image.boundingBox())!.height;
+    expect(await hauteur()).toBeGreaterThan(780 * 0.66);
+    for (const nom of ["Filtre", "Avant", "Prendre une photo", "Couper la caméra"]) expect((await bouton(nom).boundingBox())!.x).toBeGreaterThan(412 * 0.8);
+
+    // Choisir une teinte ne réduit pas l'image et ne déplace pas la rangée
+    await page.getByRole("tab", { name: "Lèvres" }).tap();
+    const teinte = page.locator("#rapide [data-pose=levres]").nth(2), rangee = page.locator(".rangee");
+    await teinte.scrollIntoViewIfNeeded();
+    const place = await rangee.evaluate((e) => e.scrollLeft);
+    await teinte.tap();
+    await expect(teinte).toHaveAttribute("aria-pressed", "true");
+    expect(await rangee.evaluate((e) => e.scrollLeft)).toBe(place);
+    expect(await hauteur()).toBeGreaterThan(780 * 0.66);
+
+    // Le panneau complet se déplie et se replie, l'image reste visible
+    await bouton("Détails").tap();
+    await expect(page.locator("#contenu")).toBeVisible();
+    expect(await hauteur()).toBeGreaterThan(780 * 0.35);
+    await bouton("Réduire").tap();
+    await expect(page.locator("#contenu")).toBeHidden();
+  });
 });

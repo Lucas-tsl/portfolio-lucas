@@ -7,7 +7,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 :focus-visible { outline:2px solid var(--jozz); outline-offset:2px; }
 #app { display:grid; grid-template-columns:minmax(0,1fr) 400px; height:100dvh; }
 #scene { position:relative; display:grid; place-items:center; overflow:hidden; min-height:0; }
-#vue { width:100%; height:100%; object-fit:contain; }
+#vue { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 #accueil { max-width:430px; margin:24px; padding:32px; text-align:center; background:var(--fond); border-radius:18px; }
 #accueil h1 { font-size:26px; line-height:1.2; font-weight:650; margin:18px 0 8px; text-wrap:balance; }
 #accueil .btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:22px 0 16px; }
@@ -102,6 +102,30 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .ftitre { margin:8px 0 6px; font-weight:600; font-size:14px; } .fnote { margin:4px 0 0; font-size:12.5px; line-height:1.4; color:var(--doux); } #filtres input:disabled { opacity:.45; }
 #filtres .reglage { margin-top:6px; font-size:13px; } #filtres .reglage input { height:26px; }
 @media (max-width:820px) { #filtres { bottom:58px; max-height:calc(100% - 66px); padding:10px 14px; } }
-/* La sortie occupe le haut du miroir : le message passe dessous, et l'accueil défile s'il manque de hauteur */
-@media (max-width:900px) { #etat { top:54px; width:max-content; max-width:calc(100% - 24px); } #scene:has(#fermer:not([hidden])) #accueil { max-height:calc(100% - 62px); margin:52px 10px 10px; overflow-y:auto; align-self:start; } }
+#outils svg, #outils .court, #rapide, .plus { display:none; }
+
+/* ---------- Téléphone : l'image remplit le miroir (cadrer, essayage.js), les outils tiennent sur le côté ---------- */
+@media (max-width:900px) {
+  .direct #vue { object-fit:cover; }
+  #outils { left:auto; right:6px; top:10px; bottom:auto; flex-flow:column; gap:4px; }
+  #outils button { position:relative; display:grid; justify-items:center; gap:2px; width:56px; min-height:0; padding:0; border:0; background:none !important; color:#fff !important; font-size:12px; font-weight:600; line-height:1.2; text-shadow:0 1px 3px rgba(0,0,0,.9); }
+  #outils svg { display:block; box-sizing:border-box; width:40px; height:40px; padding:9px; border-radius:50%; background:rgba(28,18,20,.62); fill:none; stroke:#fff; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; } #outils .plein svg { background:var(--jozz); }
+  #outils .court { display:block; } #outils .long { display:none; } #outils button:focus-visible { outline-color:#fff; }
+  #etat { top:auto; bottom:12px; width:max-content; max-width:calc(100% - 24px); }
+  /* L'accueil passe sous la sortie, et défile s'il manque de hauteur */
+  #scene:has(#fermer:not([hidden])) #accueil { max-height:calc(100% - 62px); margin:52px 10px 10px; overflow-y:auto; }
+}
 @media (max-width:900px) and (max-height:480px) { #accueil img { display:none; } #accueil h1 { margin-top:0; } }
+
+/* Tenu droit : onglets, une rangée qui défile et un réglage. « Détails » déplie le panneau complet, l'image reste au-dessus. */
+@media (max-width:820px) and (orientation:portrait) {
+  #app { grid-template-rows:minmax(0,1fr) auto; } #app.deplie { grid-template-rows:minmax(0,1fr) minmax(0,58dvh); } #app:has(#filtres:not([hidden])) { grid-template-rows:minmax(0,1fr) minmax(0,50dvh); }
+  #app:not(.deplie) :is(#contenu, #look) { display:none; } #app:not(.deplie) #rapide, .plus { display:block; } .deplie #outils { display:none; }
+  #panneau { min-width:0; } #panneau header { padding:4px 8px; } #onglets { overflow-x:auto; scrollbar-width:none; } #onglets button { min-height:40px; }
+  #filtres { inset:0; max-height:none; border:0; border-radius:0; box-shadow:none; }
+  .rangee { display:flex; gap:18px; overflow-x:auto; padding:10px 14px 6px; scrollbar-width:none; overscroll-behavior-x:contain; } .rangee::-webkit-scrollbar { display:none; }
+  .groupe { flex:none; min-width:130px; } .groupe p { width:0; min-width:100%; margin-bottom:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; color:var(--doux); } .groupe p b { color:var(--encre); font-weight:600; } .groupe .nuancier { flex-wrap:nowrap; padding:3px; margin:0 -3px; } .groupe .nuancier button { flex:none; }
+  .rangee .look { flex:none; width:104px; padding-bottom:7px; } .rangee:has(.look) { gap:8px; } .rangee .look b { margin-top:6px; padding:0 8px; font-size:13px; line-height:1.25; } .rangee .look .sous { display:none; } .rangee .bande { height:34px; } .bande.sans { background:linear-gradient(to top right, #fff calc(50% - 1px), var(--jozz) 50%, #fff calc(50% + 1px)); }
+  .bas { display:flex; align-items:center; gap:12px; min-height:52px; padding:0 14px 6px; } .bas > :first-child { flex:1; min-width:0; } .bas .niveaux { margin:0; } .bas .niveaux button { min-height:40px; padding:0 4px; font-size:14px; } .bas .reglage { display:flex; align-items:center; gap:12px; margin:0; } .bas .reglage input { flex:1; min-width:0; } .porte { font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .bas .lien { flex:none; min-height:44px; font-size:14px; }
+  .plus { flex:none; min-height:44px; padding:0; border:0; background:none; color:var(--jozz); font-weight:600; font-size:15px; }
+}

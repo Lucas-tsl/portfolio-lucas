@@ -298,6 +298,7 @@ function dessiner(lm) {
 }
 
 /* ---------- Caméra, photo et détection ---------- */
+const telephone = matchMedia('(max-width:900px)'), nommer = (id, long, court) => { const b = $(id); b.setAttribute('aria-label', long); b.querySelector('.long').textContent = long; b.querySelector('.court').textContent = court; };
 let fm = null, flux = null, video = null, tourne = false, attente = null, miroir = true;
 async function moteur() {
   if (fm) return fm;
@@ -318,14 +319,25 @@ async function camera() {
   $('msg').textContent = ''; $('bCam').disabled = true;
   try {
     if (!navigator.mediaDevices) throw Object.assign(new Error(), { name:'SansCamera' });
-    flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false });
+    // Demander une image couchée à un téléphone tenu droit la fait recadrer en carré : le menton disparaît
+    const [width, height] = matchMedia('(orientation:portrait) and (max-width:820px)').matches ? [720, 1280] : [1280, 720];
+    flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:width }, height:{ ideal:height }, resizeMode:{ ideal:'none' } }, audio:false });
     $('accueil').hidden = true; await moteur();
     video = document.createElement('video'); video.playsInline = video.muted = true; video.srcObject = flux; await video.play();
-    miroir = true; tourne = true; reset(); $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Couper la caméra'; versJeu('camera'); boucle();
+    miroir = true; tourne = true; reset(); $('vue').hidden = $('outils').hidden = false; nommer('bStop', 'Couper la caméra', 'Couper'); $('app').classList.add('direct'); versJeu('camera'); boucle();
   } catch (e) {
     couper(false);
     erreur({ NotAllowedError:'L’accès à la caméra a été refusé. Autorisez-la dans la barre d’adresse, ou utilisez une photo.', NotFoundError:'Aucune caméra trouvée. Vous pouvez utiliser une photo.', NotReadableError:'La caméra est déjà utilisée par une autre application. Fermez-la puis réessayez.', SansCamera:'La caméra n’est disponible qu’en HTTPS ou sur localhost. Vous pouvez utiliser une photo.' }[e.name] || 'Le miroir n’a pas pu démarrer sur ce navigateur. Essayez avec Chrome, Edge ou Safari à jour.'); console.warn(e);
   } finally { $('bCam').disabled = false; }
+}
+/* Sur téléphone, l'image remplit l'écran et suit le visage : il reste entier même si l'appareil est tenu un peu bas. */
+const cadre = { x:.5, y:.5 };
+function cadrer(l) {
+  if (!telephone.matches || !l) return; const k = Math.max(vue.clientWidth / vue.width, vue.clientHeight / vue.height);
+  // du front (10) au menton (152) ; part de l'image à cacher de chaque côté pour amener ce milieu au centre
+  const place = (c, boite, taille) => { const reste = boite - taille * k; return reste > -1 ? .5 : Math.min(1, Math.max(0, (boite / 2 - c * k) / reste)); };
+  cadre.x += (place((l[20] + l[304]) / 2, vue.clientWidth, vue.width) - cadre.x) * .15; cadre.y += (place((l[21] + l[305]) / 2, vue.clientHeight, vue.height) - cadre.y) * .15;
+  vue.style.objectPosition = `${(cadre.x * 100).toFixed(1)}% ${(cadre.y * 100).toFixed(1)}%`;
 }
 let sans = 0;
 async function boucle() {
@@ -333,13 +345,13 @@ async function boucle() {
   if (video.readyState >= 2 && !document.hidden) {
     const W = video.videoWidth, H = video.videoHeight; if (image.width !== W || image.height !== H) { image.width = W; image.height = H; }
     cx.setTransform(-1, 0, 0, 1, W, 0); cx.drawImage(video, 0, 0); cx.setTransform(1, 0, 0, 1, 0, 0);
-    try { let l = await analyser(); if (!tourne) return; if (l) { sans = 0; l = lisser(l, performance.now(), Math.hypot(l[66] - l[526], l[67] - l[527])); } else sans++; dessiner(l); dire(sans > 12 ? 'Placez votre visage face à la caméra' : ''); }
+    try { let l = await analyser(); if (!tourne) return; if (l) { sans = 0; l = lisser(l, performance.now(), Math.hypot(l[66] - l[526], l[67] - l[527])); } else sans++; dessiner(l); cadrer(l); dire(sans > 12 ? 'Placez votre visage face à la caméra' : ''); }
     catch (e) { console.error(e); couper(false); erreur('Le miroir s’est arrêté. Rechargez la page pour réessayer.'); return; }
   }
   if (video.requestVideoFrameCallback && !document.hidden) video.requestVideoFrameCallback(() => boucle()); else setTimeout(boucle, 60);
 }
 function couper(accueil = true) {
-  tourne = false; if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; video = null; dire('');
+  tourne = false; $('app').classList.remove('direct'); if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; video = null; dire('');
   if (accueil) { $('filtres').hidden = true; $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
 }
 async function photo(f) {
@@ -349,7 +361,7 @@ async function photo(f) {
     image.width = Math.round(b.width * k); image.height = Math.round(b.height * k); cx.drawImage(b, 0, 0, image.width, image.height);
     $('accueil').hidden = true; await moteur(); let l = null; for (let i = 0; i < 4 && !l; i++) l = await analyser(); for (let i = 0; i < 2 && l; i++) l = await analyser() || l;
     if (!l) { erreur('Aucun visage trouvé sur cette photo. Essayez une photo de face, bien éclairée.'); return; }
-    miroir = false; dernier = null; dessiner(l); dire(''); $('vue').hidden = $('outils').hidden = false; $('bStop').textContent = 'Changer d’image'; versJeu('photo');
+    miroir = false; dernier = null; dessiner(l); dire(''); $('vue').hidden = $('outils').hidden = false; nommer('bStop', 'Changer d’image', 'Changer'); versJeu('photo');
   } catch (e) { console.warn(e); erreur('Cette image n’a pas pu être lue. Essayez un fichier JPG ou PNG.'); }
 }
 const rafraichir = () => { if (!tourne && dernier) dessiner(dernier); };
@@ -357,7 +369,7 @@ const rafraichir = () => { if (!tourne && dernier) dessiner(dernier); };
 /* ---------- Filtre de confort ---------- */
 function majFiltre(garde = true) {
   const f = etat.filtre; if (garde) garderFiltre(f);
-  $('bFiltre').textContent = f.actif ? 'Filtre activé' : 'Filtre'; $('bFiltre').classList.toggle('plein', f.actif); $('douxDepart').checked = f.actif;
+  nommer('bFiltre', f.actif ? 'Filtre activé' : 'Filtre', 'Filtre'); $('bFiltre').classList.toggle('plein', f.actif); $('douxDepart').checked = f.actif;
   const ouvert = !$('filtres').hidden, foc = document.activeElement && $('filtres').contains(document.activeElement) ? document.activeElement.dataset.f : null; if (ouvert) { $('filtres').innerHTML = vueFiltres(f); if (foc) { const e = $('filtres').querySelector(`[data-f="${foc}"]`); if (e) e.focus(); } }
   rafraichir();
 }
@@ -432,11 +444,32 @@ function vueFiche(p) {
     ${p.long ? `<details><summary>Description complète</summary><p>${esc(p.long)}</p></details>` : ''}
     ${p.composition.map(c => `<details><summary>Composition${p.composition.length > 1 ? ' · ' + esc(c.teintes.join(', ')) : ''}</summary><p>${esc(c.inci)}</p></details>`).join('')}</div>`;
 }
+/* ---------- Téléphone tenu droit : une rangée de couleurs sous la caméra, le panneau complet à la demande ---------- */
+const groupe = (nom, choisie, corps) => `<div class="groupe"><p>${esc(nom)}${choisie ? ` · <b>${esc(choisie)}</b>` : ''}</p><div class="nuancier">${corps}</div></div>`;
+const groupesProduits = zone => CAT.filter(p => p.zone === zone).map(p => { const cle = ['contour', 'blush', 'bronzer', 'enlumineur'].includes(p.fini) ? p.fini : zone, s = etat[cle], ici = s && s.id === p.id;
+  return groupe(court(p), ici && joli(teinte(s).nom), p.teintes.map((t, i) => pastille(t, !!ici && s.t === i, `data-pose="${cle}" data-id="${p.id}" data-t="${i}"`)).join('')); }).join('');
+const groupesFards = (p, debut) => Object.entries(ZONES).map(([z, n]) => { const on = etat.zones[z], ici = on !== null && on >= debut && on < debut + p.teintes.length;
+  return groupe(n, ici && joli(FARDS_PORTABLES[on].nom), p.teintes.map((t, i) => pastille(t, on === debut + i, `data-zone="${z}" data-t="${debut + i}"`)).join('') + `<button class="rien" data-zone="${z}" data-t="" aria-pressed="${on === null}" aria-label="Aucun fard : ${n.toLowerCase()}">–</button>`); }).join('');
+const RANGEES = {
+  looks:() => `<button class="look" data-vider aria-pressed="${!Object.values(etat.zones).some(z => z !== null) && !POSES.some(k => etat[k])}"><span class="bande sans" aria-hidden="true"></span><b>Sans maquillage</b></button>` + [...MODELES.filter(l => !etat.occasion || l.occasions.includes(etat.occasion)), ...mesLooks].map(carteLook).join(''),
+  yeux:() => groupesFards(TRIO, 0) + groupesProduits('liner'), levres:() => groupesProduits('levres'), teint:() => groupesProduits('teint'),
+  coffret:() => COFFRET.produits.map(p => p.poses.map(z => z === 'fards' ? groupesFards(p, p.debut) : groupe(p.nom, etat[z] && etat[z].id === p.id && teinte(etat[z]).nom, p.teintes.map((t, i) => pastille(t, !!etat[z] && etat[z].id === p.id && etat[z].t === i, `data-pose="${z}" data-id="${p.id}" data-t="${i}"`)).join(''))).join('')).join(''),
+};
+const curseur = (cle, v, max) => `<label class="reglage"><span>Intensité</span><input type="range" data-regle="${cle}" min=".2" max="${max}" step=".05" value="${v}"></label>`;
+const REGLAGES = { looks:() => `<div class="niveaux" role="group" aria-label="Version du look">${Object.entries(NIVEAUX).map(([k, n]) => `<button data-niveau="${k}" aria-pressed="${etat.niveau === k}">${n}</button>`).join('')}</div>`, yeux:() => curseur('intensite', etat.intensite, 1), teint:() => curseur('intTeint', etat.intTeint, 1.4),
+  levres:() => { const s = etat.levres; return s ? `<span class="porte">${esc(joli(teinte(s).nom))}</span>${embarque && CAT.some(p => p.id === s.id) ? `<button class="lien" data-ajout="${s.id}" data-t="${s.t}">Ajouter au panier</button>` : ''}` : '<span class="porte">Touchez une teinte</span>'; }, coffret:() => '<span class="porte">Touchez une teinte</span>' };
+let rangee = null;   // onglet affiché dans la rangée : on garde son défilement tant qu'il ne change pas
+function afficherRapide() {
+  const o = etat.onglet, R = $('rapide'), x = rangee === o && R.firstChild ? R.firstChild.scrollLeft : null; $('app').classList.toggle('deplie', etat.deplie || !RANGEES[o]); if (!RANGEES[o]) return;
+  R.innerHTML = `<div class="rangee">${RANGEES[o]()}</div><div class="bas">${REGLAGES[o]()}<button class="plus" data-deplier="1">Détails</button></div>`; rangee = o;
+  const L = R.firstChild, b = L.querySelector('[aria-pressed=true]:not(.rien):not([data-vider])'); L.scrollLeft = x !== null ? x : b ? b.getBoundingClientRect().left - L.getBoundingClientRect().left - L.clientWidth / 2 + 30 : 0;
+}
 function afficher(haut) {
   $('onglets').innerHTML = Object.entries(ONGLETS).map(([k, n]) => `<button role="tab" data-onglet="${k}" aria-selected="${k === etat.onglet}">${n}</button>`).join('');
   const y = $('contenu').scrollTop; $('contenu').innerHTML = { coffret:vueCoffret, looks:vueLooks, yeux:vuesFards, levres:() => vuesNuanciers('levres'), teint:() => `<h2>Blush, bronzer, enlumineur</h2><p class="sous">Le blush se pose sur le rond des joues, le bronzer en dessous, l’enlumineur au-dessus.</p><label class="reglage">Intensité du teint<input type="range" id="intT" min=".2" max="1.4" step=".05" value="${etat.intTeint}"></label>${vuesNuanciers('teint')}<p class="sous">Fond de teint et anti-cernes ne s’essaient pas ici : la caméra ne lit pas assez bien votre carnation.</p>`, gamme:vueGamme }[etat.onglet](); $('contenu').scrollTop = haut ? 0 : y;
   const n = (Object.values(etat.zones).some(z => z !== null) ? 1 : 0) + POSES.filter(k => etat[k]).length, la = lookActif();
-  $('look').innerHTML = `<span>${la ? esc(la.nom) : n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n && !la && !porteCoffret() ? '<button data-garder>Enregistrer</button>' : ''}${n ? '<button data-vider>Tout retirer</button>' : ''}`;
+  $('look').innerHTML = `<span>${la ? esc(la.nom) : n ? `${n} produit${n > 1 ? 's' : ''} sur votre visage` : 'Aucun maquillage'}</span>${n && !la && !porteCoffret() ? '<button data-garder>Enregistrer</button>' : ''}${n ? '<button data-vider>Tout retirer</button>' : ''}<button class="plus" data-deplier="">Réduire</button>`;
+  afficherRapide();
   rafraichir();
 }
 document.addEventListener('click', e => {
@@ -456,6 +489,7 @@ document.addEventListener('click', e => {
   else if (d.fiche) { etat.onglet = 'gamme'; etat.fiche = d.fiche; haut = true; }
   else if ('retour' in d) { etat.fiche = null; haut = true; }
   else if (d.essai) { etat.onglet = ZONE_ONGLET[d.essai]; haut = true; }
+  else if ('deplier' in d) { etat.deplie = !!d.deplier; if (!RANGEES[etat.onglet]) { etat.onglet = COFFRET ? 'coffret' : 'looks'; etat.fiche = null; } rangee = null; haut = true; }
   else if ('vider' in d) { etat.prepa = []; etat.sans = []; etat.zones = { lid:null, creux:null, coin:null }; POSES.forEach(k => { etat[k] = null; }); etat.look = null; }
   else if ('paniercoffret' in d) { versJeu('paniercoffret'); b.textContent = 'Ajouté au panier'; b.disabled = true; return; }
   else if ('panier' in d) { versJeu('panier'); b.textContent = 'Ajouté au panier'; return; }
@@ -465,7 +499,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.porte, l = id && lookActif(); if (!l) return;
   poserLook(l, e.target.checked ? etat.sans.filter(i => i !== id) : [...etat.sans, id]); afficher(); const c = document.querySelector(`[data-porte="${id}"]`); if (c) c.focus({ preventScroll:true }); });
-document.addEventListener('input', e => { if (e.target.id === 'int') { etat.intensite = +e.target.value; etat.look = null; rafraichir(); } else if (e.target.id === 'intT') { etat.intTeint = +e.target.value; rafraichir(); } });
+document.addEventListener('input', e => { const r = e.target.dataset.regle; if (r) { etat[r] = +e.target.value; if (r === 'intensite') etat.look = null; rafraichir(); } else if (e.target.id === 'int') { etat.intensite = +e.target.value; etat.look = null; rafraichir(); } else if (e.target.id === 'intT') { etat.intTeint = +e.target.value; rafraichir(); } });
 const avant = v => { etat.avant = v; $('bAvant').classList.toggle('plein', v); rafraichir(); };
 $('bAvant').addEventListener('pointerdown', () => avant(true)); ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(n => $('bAvant').addEventListener(n, () => etat.avant && avant(false)));
 $('bAvant').addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) avant(true); }); $('bAvant').addEventListener('keyup', () => avant(false));
