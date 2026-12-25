@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { Download } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
 import { cvCertifications, cvEducation, cvExperience, cvMore, cvProjects, cvSkills } from "@/data/cv-data";
@@ -19,20 +18,6 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/cv`,
   },
 };
-
-const zenKaku = localFont({
-  src: [
-    { path: "./fonts/zen-kaku-gothic-new-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/zen-kaku-gothic-new-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/zen-kaku-gothic-new-latin-700-normal.woff2", weight: "700" },
-  ],
-  variable: "--font-cv",
-});
-const delaGothic = localFont({
-  src: "./fonts/dela-gothic-one-latin-400-normal.woff2",
-  weight: "400",
-  variable: "--font-cv-title",
-});
 
 function Row({ title, tight, children }: { title: string; tight?: boolean; children: React.ReactNode }) {
   return (
@@ -91,8 +76,7 @@ export default function CvPage() {
       {/* Barre d'actions — masquée à l'impression */}
       <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-end justify-between gap-3 px-4 print:hidden">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Curriculum vitæ</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Mon CV</h1>
+          <h1 className="titre text-3xl leading-tight text-zinc-900 dark:text-zinc-100">Mon CV</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
@@ -112,7 +96,7 @@ export default function CvPage() {
         <article
           id="cv-sheet"
           aria-label="CV de Lucas Troteseil"
-          className={`${styles.sheet} ${zenKaku.variable} ${delaGothic.variable} shadow-xl ring-1 ring-zinc-200 print:shadow-none print:ring-0`}
+          className={`${styles.sheet} shadow-xl ring-1 ring-zinc-200 print:shadow-none print:ring-0`}
         >
           <header className={styles.row}>
             <svg viewBox="0 0 130 130" className={styles.seal} aria-hidden="true">
@@ -134,6 +118,7 @@ export default function CvPage() {
               </p>
             </div>
           </header>
+          <div className={styles.line} aria-hidden="true" />
           <Row title="Expérience">
             <Entries items={cvExperience} />
           </Row>

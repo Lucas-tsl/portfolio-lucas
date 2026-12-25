@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
 import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
+import { LigneVerte } from "@/components/ui/ligne-verte";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 
 /* ─── Données ─────────────────────────────────────────────── */
@@ -259,13 +260,11 @@ function FormationPanel() {
 
 export function AboutContent() {
   return (
+    <div className="overflow-x-clip">
     <main className="mx-auto w-full container-site px-6 py-16">
 
       {/* En-tête */}
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
-        Mon parcours
-      </p>
-      <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">
         À propos de moi
       </h1>
 
@@ -357,9 +356,19 @@ export function AboutContent() {
       </aside>
       </div>
 
+      {/* La sangle verte traverse la page et plie sous la carte « En bref » */}
+      <div className="relative mt-14 h-11">
+        <LigneVerte
+          depuis="gauche"
+          hauteur={44}
+          className="left-1/2 h-full max-w-none -translate-x-1/2 !w-screen"
+          d="M-5 4 L1110 31 Q1176 38 1242 29 L1445 15"
+        />
+      </div>
+
       {/* Activités actuelles */}
       <section className="mt-14" aria-labelledby="activities-heading">
-        <h2 id="activities-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="activities-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           En ce moment
         </h2>
         <p className="mt-2 text-sm text-zinc-500">Ce sur quoi je travaille actuellement</p>
@@ -392,14 +401,14 @@ export function AboutContent() {
       {/* ── Section à onglets ─────────────────────────────── */}
       <div className="mt-14 grid gap-14 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:gap-12">
       <section aria-labelledby="experience-heading">
-        <h2 id="experience-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="experience-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Expérience professionnelle
         </h2>
         <ExperiencePanel />
       </section>
 
       <section aria-labelledby="formation-heading">
-        <h2 id="formation-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="formation-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Formation
         </h2>
         <FormationPanel />
@@ -408,7 +417,7 @@ export function AboutContent() {
 
       {/* Certifications */}
       <section className="mt-14" aria-labelledby="certs-heading">
-        <h2 id="certs-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="certs-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Certifications & veille
         </h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
@@ -429,7 +438,7 @@ export function AboutContent() {
 
       {/* Compétences : mêmes 3 groupes que l'accueil (données homeSkills) */}
       <section className="mt-14" aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="skills-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Compétences clés
         </h2>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -459,7 +468,7 @@ export function AboutContent() {
 
       {/* Perso */}
       <section className="mt-14" aria-labelledby="personal-heading">
-        <h2 id="personal-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="personal-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           En dehors du travail
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -508,5 +517,6 @@ export function AboutContent() {
         </Link>
       </section>
     </main>
+    </div>
   );
 }

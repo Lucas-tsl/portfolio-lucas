@@ -194,7 +194,7 @@ export default function FormationsPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
           Formations
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">
+        <h1 className="titre leading-tight mt-3 text-3xl text-zinc-900 dark:text-zinc-100 md:text-4xl">
           Des formations concrètes pour gagner en autonomie sur le web et l&apos;IA
         </h1>
         <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
@@ -218,7 +218,7 @@ export default function FormationsPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
             Votre formateur
           </p>
-          <h2 id="trainer-heading" className="mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 id="trainer-heading" className="titre titre-section mt-3 text-zinc-900 dark:text-zinc-100">
             Quelqu&apos;un qui pratique ce qu&apos;il enseigne
           </h2>
           <div className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
@@ -257,7 +257,7 @@ export default function FormationsPage() {
       </section>
 
       <section aria-labelledby="formats-heading" className="mt-20">
-        <h2 id="formats-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="formats-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Des formats qui s&apos;adaptent à vous
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -274,7 +274,7 @@ export default function FormationsPage() {
       </section>
 
       <section aria-labelledby="steps-heading" className="mt-20">
-        <h2 id="steps-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="steps-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Comment ça se passe
         </h2>
         <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -300,7 +300,7 @@ export default function FormationsPage() {
         <div>
           <h2
             id="formations-faq-heading"
-            className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
+            className="titre titre-section text-zinc-900 dark:text-zinc-100"
           >
             Questions fréquentes
           </h2>
@@ -330,7 +330,7 @@ export default function FormationsPage() {
       </section>
 
       <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
-        <h2 className="text-2xl font-bold tracking-tight text-white">Un projet de formation ?</h2>
+        <h2 className="titre titre-section text-white">Un projet de formation ?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-300">
           Décrivez votre besoin en quelques lignes : je vous réponds avec une proposition de programme adaptée.
         </p>

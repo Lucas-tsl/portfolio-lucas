@@ -34,7 +34,7 @@ export default function ProjectsPage() {
     <main id="main" className="mx-auto w-full container-site px-6 py-14 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
       <header className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">
+        <h1 className="titre titre-page text-zinc-900 dark:text-zinc-100">
           Projets
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400">

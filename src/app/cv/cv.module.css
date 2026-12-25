@@ -1,13 +1,14 @@
-/* Feuille A4 du CV, identité Sceau : toujours en clair, y compris en thème sombre */
+/* Feuille A4 du CV, direction « ligne verte » : toujours en clair, y compris en thème sombre */
 .sheet {
-  width: 210mm; height: 297mm; margin-inline: auto; padding: 11mm 16mm 10mm 14mm;
+  position: relative; width: 210mm; height: 297mm; margin-inline: auto; padding: 11mm 16mm 10mm 14mm;
   display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
-  background: #fff; color: #1b1a24;
-  font: 400 8.9pt/1.37 var(--font-cv), sans-serif;
+  background: #fff; color: #09090b;
+  font: 400 8.5pt/1.36 var(--font-geist-sans), sans-serif;
 }
 .row { display: grid; grid-template-columns: 30mm 1fr; column-gap: 7mm; }
+.line { height: 0.5mm; background: #047857; }
 .seal { display: block; width: 30mm; height: 30mm; }
-.name { font: 400 27pt/1.05 var(--font-cv-title), sans-serif; letter-spacing: -0.01em; }
+.name { font: 760 25pt/1.05 var(--font-archivo-large), sans-serif; letter-spacing: -0.015em; }
 .role { margin-top: 1.2mm; font-size: 12pt; font-weight: 700; }
 .available { margin-top: 1mm; }
 .contact { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0 5mm; font-weight: 500; }

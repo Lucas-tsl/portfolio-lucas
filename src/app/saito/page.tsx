@@ -47,7 +47,7 @@ export default function SaitoPage() {
               <SaitoMark size={64} />
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-100">Gamme d&apos;extensions</p>
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">Saito</h1>
+            <h1 className="titre titre-page mt-6">Saito</h1>
             <p className="mt-4 text-lg leading-8 text-indigo-50">
               Des extensions WordPress, WooCommerce et PrestaShop pensées pour les boutiques en ligne : plus de
               conversion, une meilleure accessibilité et un référencement soigné, sans alourdir le site.
@@ -92,7 +92,7 @@ export default function SaitoPage() {
 
       {/* Ce que les extensions ont en commun */}
       <section className="mt-20" aria-labelledby="saito-common">
-        <h2 id="saito-common" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="saito-common" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Le socle commun
         </h2>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
@@ -124,7 +124,7 @@ export default function SaitoPage() {
 
       {/* Le menu Saito, détaillé par plateforme (saito-hub : embarqué dans chaque extension) */}
       <section id="menu-saito" className="mt-20 scroll-mt-24" aria-labelledby="saito-menu">
-        <h2 id="saito-menu" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="saito-menu" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Le menu Saito dans votre back-office
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
@@ -197,7 +197,7 @@ export default function SaitoPage() {
       </section>
 
       <section className="mt-20 rounded-3xl bg-zinc-950 px-6 py-12 text-center dark:bg-zinc-900 sm:px-12">
-        <h2 className="text-2xl font-bold tracking-tight text-white">Besoin d&apos;une adaptation ou d&apos;une extension sur mesure ?</h2>
+        <h2 className="titre titre-section text-white">Besoin d&apos;une adaptation ou d&apos;une extension sur mesure ?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-zinc-300">
           Une fonctionnalité manquante, un thème récalcitrant, une intégration spécifique : décrivez votre besoin, je vous réponds rapidement.
         </p>

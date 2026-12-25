@@ -28,6 +28,13 @@ const geistMono = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
 });
 
+// Archivo en chasse large (125 %) : titres et chiffres. Fichier figé à une seule graisse, en latin, pour rester léger.
+const archivoLarge = localFont({
+  src: "../fonts/archivo-large.woff2",
+  variable: "--font-archivo-large",
+  weight: "760",
+});
+
 // Jeton public Cloudflare Web Analytics (vide = script désactivé)
 const CF_BEACON_TOKEN = "ee73a0d870d64fbe8b0be37cc0500495";
 
@@ -90,7 +97,7 @@ export default function RootLayout({
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${archivoLarge.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Skip navigation — accessibility */}

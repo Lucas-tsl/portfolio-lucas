@@ -77,7 +77,7 @@ export default function FicheProduitDotationsPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-100">
             Extension Chrome · outil interne
           </p>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{EXT.name}</h1>
+          <h1 className="titre titre-page mt-4">{EXT.name}</h1>
           <p className="mt-4 text-lg leading-8 text-emerald-50">
             La fiche parfum et la recherche rapide directement dans l&apos;outil de dotations : notes olfactives,
             saisons, occasions, parfums proches et stock, sans quitter la page.
@@ -107,7 +107,7 @@ export default function FicheProduitDotationsPage() {
       </header>
 
       <section className="mt-16" aria-labelledby="fonctions">
-        <h2 id="fonctions" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="fonctions" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Ce que fait l&apos;extension
         </h2>
         <ul className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -130,7 +130,7 @@ export default function FicheProduitDotationsPage() {
       </section>
 
       <section id="installation" className="mt-16 scroll-mt-24" aria-labelledby="installation-title">
-        <h2 id="installation-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="installation-title" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Installer en 2 minutes
         </h2>
         <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">
@@ -200,7 +200,7 @@ export default function FicheProduitDotationsPage() {
       </section>
 
       <section className="mt-16" aria-labelledby="usage-title">
-        <h2 id="usage-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="usage-title" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Au quotidien, en images
         </h2>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
@@ -229,7 +229,7 @@ export default function FicheProduitDotationsPage() {
       </section>
 
       <section className="mt-16" aria-labelledby="faq-title">
-        <h2 id="faq-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="faq-title" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Questions et petits soucis
         </h2>
         <div className="mt-6 max-w-3xl divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
@@ -253,7 +253,7 @@ export default function FicheProduitDotationsPage() {
         className="mt-16 rounded-3xl bg-zinc-100 px-6 py-10 text-center dark:bg-zinc-900 sm:px-10"
         aria-labelledby="cta-title"
       >
-        <h2 id="cta-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h2 id="cta-title" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Prêt à l&apos;installer ?
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">

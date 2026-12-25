@@ -25,7 +25,7 @@ export default function ForumCharterPage() {
         ]}
       />
       <article className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">Charte du forum</h1>
+        <h1 className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">Charte du forum</h1>
         <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">
           Le forum sert à poser des questions et à échanger sur le développement web, le e-commerce, le référencement et l&apos;IA.
           En publiant, vous acceptez les règles ci-dessous.

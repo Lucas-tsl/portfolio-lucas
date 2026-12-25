@@ -59,8 +59,7 @@ export default async function ForumPage({ searchParams }: { searchParams: Search
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Blog</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">Forum</h1>
+          <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">Forum</h1>
           <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">
             Une question sur WordPress, PrestaShop, le référencement ou l&apos;IA ? Posez-la ici, ou répondez aux autres.
             Un pseudo suffit, sans compte. Le premier message de chacun est relu avant publication.

@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({
           <span className="text-xs text-zinc-500 dark:text-zinc-400">{project.year}</span>
         </div>
 
-        <h1 className="mb-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">
+        <h1 className="titre leading-tight mb-3 text-3xl text-zinc-900 sm:text-4xl dark:text-zinc-100">
           {project.title}
         </h1>
         <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{project.role}</p>

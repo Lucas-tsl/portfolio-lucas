@@ -83,7 +83,7 @@ export function MarkdownReader({
           )}
         </div>
       ) : null}
-      {title ? <h2 className="mt-4 text-2xl font-bold text-zinc-950 dark:text-zinc-50">{title}</h2> : null}
+      {title ? <h2 className="titre titre-section mt-4 text-zinc-950 dark:text-zinc-50">{title}</h2> : null}
       {summary ? <p className="mt-3 text-lg leading-7 text-zinc-600 dark:text-zinc-400">{summary}</p> : null}
       <div
         className="markdown-body mt-6"

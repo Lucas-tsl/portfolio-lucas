@@ -35,6 +35,22 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* ───────────────────────────── Titres ──────────────────────────────────── */
+/* Une classe par niveau : elles remplacent text-*, font-* et tracking-* sur les titres. */
+@utility titre {
+  font-family: var(--font-archivo-large), var(--font-geist-sans), sans-serif;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+}
+@utility titre-page {
+  font-size: clamp(1.625rem, 0.95rem + 3.8vw, 4rem);
+  line-height: 1.06;
+}
+@utility titre-section {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  line-height: 1.14;
+}
+
 /* ───────────────────────────── Gradient text ───────────────────────────── */
 .gradient-text {
   background: linear-gradient(135deg, var(--accent-from), var(--accent-to));

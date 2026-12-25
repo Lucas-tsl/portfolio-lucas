@@ -28,7 +28,7 @@ export function ProjectsSection() {
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease }}
       >
-        <h2 id="projects-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-3xl">
+        <h2 id="projects-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           Projets phares
         </h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">

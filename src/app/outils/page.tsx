@@ -42,7 +42,7 @@ export default function ToolsPage() {
 
       <header className="mt-6 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-400">Bibliothèque</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl">Boîte à outils</h1>
+        <h1 className="titre titre-page mt-3 text-zinc-900 dark:text-zinc-100">Boîte à outils</h1>
         <p className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Les {tools.length} outils, extensions et services que j&apos;utilise vraiment pour développer, mesurer et livrer
           des sites e-commerce. Cliquez sur un logo pour voir quand je le sors et comment je m&apos;en sers, avec le projet
