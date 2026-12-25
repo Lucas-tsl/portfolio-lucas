@@ -12,6 +12,7 @@ import {
   THESE_SUJET,
   type Statut,
 } from "@/data/these-data";
+import { modif } from "@/lib/contenus/reperes";
 
 // Espace de travail personnel : volontairement hors sitemap et non indexé.
 export const metadata: Metadata = {
@@ -95,7 +96,7 @@ export default function GestionPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
           Thèse professionnelle · RNCP 37137 · 2026-2027
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
+        <h1 {...modif("these", "sujet", "titre")} className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-4xl">{THESE_SUJET.titre}</h1>
       </header>
 
       <TheseTabs active="/master/these/gestion" />
@@ -159,7 +160,7 @@ export default function GestionPage() {
           <h2 id="echeances-heading" className={h2}>Échéances</h2>
           <ul className="mt-6 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
             {THESE_ECHEANCES.map((e) => (
-              <li key={e.date + e.titre} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[11rem_1fr_9rem_5rem] sm:items-baseline sm:gap-4">
+              <li key={e.date + e.titre} {...modif("these", ["echeances", e.titre])} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[11rem_1fr_9rem_5rem] sm:items-baseline sm:gap-4">
                 <span className="tabular-nums font-medium text-zinc-900 dark:text-zinc-100">{fmtDay.format(parseDay(e.date))}</span>
                 <span className="text-zinc-700 dark:text-zinc-300">{e.titre}</span>
                 <span className={e.statut === "Confirmée" ? "text-xs text-emerald-700 dark:text-emerald-400" : "text-xs text-amber-700 dark:text-amber-400"}>
@@ -212,7 +213,7 @@ export default function GestionPage() {
 
           <ol className="mt-6 space-y-4">
             {THESE_PHASES.map((p) => (
-              <li key={p.id} className={card}>
+              <li key={p.id} {...modif("these", ["phases", p.id])} className={card}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{p.nom}</h3>
                   <p className="text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
@@ -250,7 +251,7 @@ export default function GestionPage() {
           </p>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {THESE_LIVRABLES.map((l) => (
-              <li key={l.nom} className={card}>
+              <li key={l.nom} {...modif("these", ["livrables", l.nom])} className={card}>
                 <div className="flex items-start gap-3">
                   <Package size={20} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                   <div>
@@ -284,7 +285,7 @@ export default function GestionPage() {
               </thead>
               <tbody className="divide-y divide-zinc-200 text-zinc-600 dark:divide-zinc-800 dark:text-zinc-400">
                 {THESE_PLAN.map((p) => (
-                  <tr key={p.partie}>
+                  <tr key={p.partie} {...modif("these", ["plan", p.partie])}>
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">{p.partie}</td>
                     <td className="px-4 py-3 tabular-nums">{p.pages}</td>
                     <td className="px-4 py-3">{p.competences || "—"}</td>
@@ -300,7 +301,7 @@ export default function GestionPage() {
           <h2 id="risques-heading" className={h2}>Risques identifiés</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {THESE_RISQUES.map((r) => (
-              <li key={r.risque} className={card}>
+              <li key={r.risque} {...modif("these", ["risques", r.risque])} className={card}>
                 <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{r.risque}</h3>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{r.cause}</p>
                 <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">{r.action}</p>

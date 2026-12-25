@@ -1,4 +1,5 @@
 import { profile } from "@/data/portfolio-data";
+import { modif } from "@/lib/contenus/reperes";
 
 export function FocusCard() {
   return (
@@ -22,7 +23,7 @@ export function FocusCard() {
           Exécution produit de l&apos;idée à la mise en prod
         </li>
       </ul>
-      <p className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
+      <p {...modif("profil", "profil", "available")} className="mt-6 text-sm text-zinc-500 dark:text-zinc-400">
         <span title="Localisation : Bordeaux, disponible à distance">Bordeaux · Hybride ou à distance</span>
         {profile.available && (
           <span className="ml-3 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
@@ -32,7 +33,7 @@ export function FocusCard() {
         )}
       </p>
       {profile.availabilityNote && (
-        <p className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-500">
+        <p {...modif("profil", "profil", "availabilityNote")} className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-500">
           {profile.availabilityNote}
         </p>
       )}

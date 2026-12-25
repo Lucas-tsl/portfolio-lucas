@@ -6,7 +6,7 @@ import { documentParId } from "./documents";
 describe("contenusDePage", () => {
   it("vise le projet affiché", () => {
     const [c] = contenusDePage(`/projects/${projets.projets[0].id}`);
-    expect(c).toMatchObject({ nom: "projets", element: { liste: "projets", cle: "id", valeur: projets.projets[0].id } });
+    expect(c).toMatchObject({ nom: "projets", pas: [["projets", projets.projets[0].id]] });
   });
   it("vise l'article affiché, pas le forum", () => {
     expect(contenusDePage("/blog/core-web-vitals-guide/")).toEqual([{ type: "article", nom: "core-web-vitals-guide", titre: "Article" }]);

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BookOpen, FlaskConical } from "lucide-react";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
 import type { SaitoGroup, SaitoPlatform, SaitoPlugin } from "@/data/saito-data";
+import { modif } from "@/lib/contenus/reperes";
 
 type Filter = "Toutes" | SaitoPlatform;
 const FILTERS: Filter[] = ["Toutes", "WordPress", "PrestaShop"];
@@ -58,6 +59,7 @@ export function SaitoCatalog({
               {items.map((p) => (
                 <li
                   key={p.slug}
+                  {...modif("saito", ["extensions", p.slug])}
                   hidden={!matches(p)}
                   className="relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
                 >

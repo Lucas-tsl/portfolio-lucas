@@ -12,6 +12,7 @@ import {
   type Formation,
 } from "@/data/formations-data";
 import { BASE_URL } from "@/lib/site";
+import { modif } from "@/lib/contenus/reperes";
 
 // Page 100 % statique et sans JavaScript : <details> natifs pour le programme et la FAQ
 
@@ -104,6 +105,7 @@ function FormationCard({ formation }: { formation: Formation }) {
   return (
     <article
       id={formation.id}
+      {...modif("formations", ["formations", formation.id])}
       aria-labelledby={`${formation.id}-title`}
       className="flex scroll-mt-24 flex-col rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
     >
@@ -217,7 +219,7 @@ export default function FormationsPage() {
           <h2 id="trainer-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
             Quelqu&apos;un qui pratique ce qu&apos;il enseigne
           </h2>
-          <div className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
+          <div {...modif("formations", "formateur", "paragraphs")} className="mt-4 space-y-3 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
             {TRAINER.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -242,7 +244,7 @@ export default function FormationsPage() {
         <div className="self-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/about/portrait.webp" alt="Portrait de Lucas Troteseil" width={800} height={800} loading="lazy" className="mb-6 aspect-square w-full max-w-sm rounded-2xl object-cover" />
-        <ul className="space-y-3">
+        <ul {...modif("formations", "formateur", "highlights")} className="space-y-3">
           {TRAINER.highlights.map((highlight) => (
             <li
               key={highlight}
@@ -264,6 +266,7 @@ export default function FormationsPage() {
           {FORMATION_FORMATS.map((format) => (
             <div
               key={format.title}
+              {...modif("formations", ["formats", format.title])}
               className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900/50"
             >
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{format.title}</h3>
@@ -279,7 +282,7 @@ export default function FormationsPage() {
         </h2>
         <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FORMATION_STEPS.map((step, i) => (
-            <li key={step.title}>
+            <li key={step.title} {...modif("formations", ["etapes", step.title])}>
               <span
                 aria-hidden="true"
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white"
@@ -314,7 +317,7 @@ export default function FormationsPage() {
         </div>
         <div className="mt-4 lg:mt-0">
           {FORMATION_FAQ.map((item) => (
-            <details key={item.question} className="group border-b border-zinc-200 dark:border-zinc-800">
+            <details key={item.question} {...modif("formations", ["questions", item.question])} className="group border-b border-zinc-200 dark:border-zinc-800">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-sm font-medium text-zinc-900 transition hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 [&::-webkit-details-marker]:hidden">
                 {item.question}
                 <ChevronDown

@@ -3,6 +3,7 @@
 import { m as motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { profile } from "@/data/portfolio-data";
+import { modif } from "@/lib/contenus/reperes";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,6 +34,7 @@ export function HeroSection() {
       <div className="relative mx-auto w-full container-site px-6 pt-8 lg:flex lg:h-[min(55.52vw,900px)] lg:items-center lg:pt-0">
         <div className="lg:max-w-[min(475px,41vw)]">
           <motion.h1
+            {...modif("profil", "profil", "name")}
             initial={{ y: 16 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.55, ease, delay: 0.08 }}
@@ -45,6 +47,7 @@ export function HeroSection() {
             initial={{ y: 14 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, ease, delay: 0.15 }}
+            {...modif("profil", "profil", "title")}
             className="mt-4 text-xl font-medium text-zinc-700 dark:text-zinc-200 lg:mt-6 lg:text-lg lg:text-zinc-100 xl:text-xl"
           >
             {profile.title}
@@ -54,6 +57,7 @@ export function HeroSection() {
             initial={{ y: 14 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.5, ease, delay: 0.22 }}
+            {...modif("profil", "profil", "tagline")}
             className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300 lg:max-w-[440px] lg:text-base lg:text-zinc-200 xl:text-lg"
           >
             {profile.tagline}

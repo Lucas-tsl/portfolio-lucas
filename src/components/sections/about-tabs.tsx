@@ -8,6 +8,7 @@ import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
 import { LigneVerte } from "@/components/ui/ligne-verte";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
+import { modif } from "@/lib/contenus/reperes";
 
 /* ─── Données ─────────────────────────────────────────────── */
 
@@ -156,7 +157,7 @@ function ExperiencePanel() {
           {noviRoles.map((role) => {
             const duration = role.current && now ? formatDuration(monthsSince(role.since, now)) : role.duration;
             return (
-            <div key={role.role} className="px-6 py-5">
+            <div key={role.role} {...modif("parcours", ["novi", role.role])} className="px-6 py-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -202,8 +203,8 @@ function ExperiencePanel() {
 
       {/* Autres expériences */}
       <div className="mt-6 space-y-6">
-        {otherExperiences.map((exp) => (
-          <div key={`${exp.company}-${exp.role}`} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
+        {otherExperiences.map((exp, i) => (
+          <div key={`${exp.company}-${exp.role}`} {...modif("parcours", ["autres", exp.role, i])} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
             <TimelineDot color="zinc" />
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -232,7 +233,7 @@ function FormationPanel() {
   return (
     <div className="mt-6 space-y-6">
       {education.map((edu) => (
-        <div key={edu.degree} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
+        <div key={edu.degree} {...modif("parcours", ["etudes", edu.degree])} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
           <TimelineDot color={edu.current ? "amber" : "zinc"} />
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
@@ -317,7 +318,7 @@ export function AboutContent() {
         />
         <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">En bref</p>
         <ul className="mt-4 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
-          <li className="flex items-start gap-2.5">
+          <li {...modif("profil", "profil", "location")} className="flex items-start gap-2.5">
             <MapPin size={16} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             {profile.location} · hybride ou à distance
           </li>
@@ -326,7 +327,7 @@ export function AboutContent() {
             Master Data &amp; IA en alternance
           </li>
           {profile.available && (
-            <li className="flex items-start gap-2.5">
+            <li {...modif("profil", "profil", "availabilityNote")} className="flex items-start gap-2.5">
               <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
               <span>
                 <span className="font-medium text-zinc-900 dark:text-zinc-100">Disponible pour des projets</span>
@@ -424,6 +425,7 @@ export function AboutContent() {
           {certifications.map((cert) => (
             <div
               key={cert.label}
+              {...modif("parcours", ["certifications", cert.label])}
               className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
             >
               <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{cert.label}</p>
@@ -445,6 +447,7 @@ export function AboutContent() {
           {homeSkills.map((group) => (
             <div
               key={group.id}
+              {...modif("competences", ["accueil", group.id])}
               className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">{group.label}</p>
@@ -454,7 +457,7 @@ export function AboutContent() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        <p {...modif("competences", "complement")} className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
           <span className="font-semibold text-zinc-800 dark:text-zinc-200">Côté pilotage&nbsp;:</span> {homeSkillsExtra}
         </p>
         <Link

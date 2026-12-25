@@ -8,6 +8,7 @@ import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { TurnstileWidget } from "@/components/shared/turnstile-widget";
 import { HumanCheckField } from "@/components/shared/human-check-field";
 import { TechIcon, hasTechIcon, getTechAbbrev } from "@/components/ui/tech-icon";
+import { modif } from "@/lib/contenus/reperes";
 
 function fieldClass(hasError: boolean) {
   return `rounded-xl border px-4 py-3 text-sm text-zinc-900 outline-none transition focus:ring-2 dark:text-zinc-100 placeholder:text-zinc-400 ${
@@ -85,7 +86,7 @@ export function ContactSection() {
             <label htmlFor="subject-select" className="font-medium text-zinc-700 dark:text-zinc-300">
               Sujet de la demande <span aria-hidden="true" className="text-red-500">*</span>
             </label>
-            <div className="relative">
+            <div {...modif("profil", "sujets")} className="relative">
               <select
                 id="subject-select"
                 name="subject"
@@ -336,7 +337,7 @@ export function ContactSection() {
             >
               contact@lucas-troteseil.fr
             </a>
-            <p className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
+            <p {...modif("profil", "profil", "availabilityNote")} className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
               {["Basé à Bordeaux", profile.availabilityNote || (profile.available && "Disponible pour des projets")].filter(Boolean).join(" · ")}
             </p>
             {profile.googleReview && (

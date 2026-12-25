@@ -10,6 +10,7 @@ import { readContentDirectory, readContentDocument } from "@/lib/content";
 import { getPagesLinkingTo } from "@/lib/internal-links";
 import { extractToc, getReadingTime } from "@/lib/blog-utils";
 import { BASE_URL } from "@/lib/site";
+import { modifArticle } from "@/lib/contenus/reperes";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
@@ -168,7 +169,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
             {category || "Blog"}
           </p>
-          <h1 className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">
+          <h1 {...modifArticle(slug)} className="titre leading-tight mt-3 text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">
             {title}
           </h1>
           {summary && (

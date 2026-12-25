@@ -3,6 +3,7 @@
 import { m as motion } from "framer-motion";
 import { homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
+import { modif } from "@/lib/contenus/reperes";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,6 +34,7 @@ export function SkillsSection() {
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {homeSkills.map((group, idx) => (
           <motion.article
+            {...modif("competences", ["accueil", group.id])}
             key={group.id}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +64,7 @@ export function SkillsSection() {
         ))}
       </div>
 
-      <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+      <p {...modif("competences", "complement")} className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
         <span className="font-semibold text-zinc-800 dark:text-zinc-200">Côté pilotage&nbsp;:</span> {homeSkillsExtra}
       </p>
     </section>

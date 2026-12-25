@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { projects } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
+import { modif } from "@/lib/contenus/reperes";
 
 // Projets mis en avant sur l'accueil : leur version courte est dans le champ `featured` de portfolio-data.ts
 const FEATURED_PROJECT_IDS = ["kaizen-formations", "ville-groupe-novi"];
@@ -57,6 +58,7 @@ export function ProjectsSection() {
 
           return (
             <motion.article
+              {...modif("projets", ["projets", project.id])}
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

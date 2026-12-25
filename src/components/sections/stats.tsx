@@ -4,6 +4,7 @@ import { m as motion } from "framer-motion";
 import { metrics } from "@/data/portfolio-data";
 import { LigneVerte } from "@/components/ui/ligne-verte";
 import { CountUp } from "@/components/ui/count-up";
+import { modif } from "@/lib/contenus/reperes";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -17,6 +18,7 @@ function MetricCard({ m, i }: { m: { value: string; label: string; sublabel: str
   const { prefix, num, suffix } = parseMetric(m.value);
   return (
     <motion.div
+      {...modif("profil", ["chiffres", m.label])}
       initial={{ y: 12 }}
       whileInView={{ y: 0 }}
       viewport={{ once: true }}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faq-data";
 import type { FaqItem } from "@/data/faq-data";
+import { modif } from "@/lib/contenus/reperes";
 
 export type { FaqItem };
 
@@ -12,7 +13,7 @@ function FaqEntry({ item, index }: { item: FaqItem; index: number }) {
   const id = `faq-${index}`;
 
   return (
-    <div className="border-b border-zinc-200 dark:border-zinc-800">
+    <div {...modif("faq", ["questions", item.question])} className="border-b border-zinc-200 dark:border-zinc-800">
       <button
         type="button"
         aria-expanded={open}
