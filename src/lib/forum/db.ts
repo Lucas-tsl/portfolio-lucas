@@ -4,7 +4,8 @@
 // Une discussion est visible quand son premier message est publié ; ses réponses visibles sont les messages publiés.
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { IP_RETENTION_DAYS, LIMITS } from "./config";
+import { purgerIpForum } from "../conservation";
+import { LIMITS } from "./config";
 
 export type PostStatus = "pending" | "published" | "hidden";
 
@@ -392,11 +393,5 @@ export async function setBannedWords(words: string[]): Promise<void> {
 
 /** RGPD / LCEN : adresses IP effacées après IP_RETENTION_DAYS, bannissements d'IP levés au même terme */
 export async function purgeForumIps(): Promise<void> {
-  const database = await forumDb();
-  const limit = new Date(Date.now() - IP_RETENTION_DAYS * 86_400_000).toISOString();
-  await database.batch([
-    database.prepare(`UPDATE forum_posts SET ip = NULL WHERE ip IS NOT NULL AND created_at < ?1`).bind(limit),
-    database.prepare(`DELETE FROM forum_reports WHERE created_at < ?1`).bind(limit),
-    database.prepare(`DELETE FROM forum_ip_bans WHERE created_at < ?1`).bind(limit),
-  ]);
+  await purgerIpForum(await forumDb());
 }

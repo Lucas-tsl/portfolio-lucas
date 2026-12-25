@@ -3,6 +3,7 @@
 // Dates : ISO 8601 UTC (ex. 2026-11-20T09:41:00.000Z).
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { purgerDemandes } from "./conservation";
 
 export type RequestStatus = "nouveau" | "en_cours" | "repondu" | "clos";
 
@@ -28,9 +29,6 @@ export type ContactRequest = {
   message: string;
   status: RequestStatus;
 };
-
-// Durée de conservation annoncée dans la politique de confidentialité
-const RETENTION_YEARS = 3;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS requests (
@@ -122,13 +120,6 @@ export async function setRequestStatus(ref: string, status: RequestStatus): Prom
 }
 
 /** Supprime les demandes sans interaction depuis la durée de conservation (RGPD : « 3 ans à compter de la dernière interaction ») */
-export async function purgeExpiredRequests(): Promise<number> {
-  const database = await db();
-  const limit = new Date();
-  limit.setFullYear(limit.getFullYear() - RETENTION_YEARS);
-  const { meta } = await database
-    .prepare(`DELETE FROM requests WHERE updated_at < ?1`)
-    .bind(limit.toISOString())
-    .run();
-  return meta.changes ?? 0;
+export async function purgeExpiredRequests(): Promise<void> {
+  await purgerDemandes(await db());
 }

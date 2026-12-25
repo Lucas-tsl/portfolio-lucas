@@ -214,7 +214,7 @@ test.describe("La ville du Groupe Novi", () => {
     expect(flanc).toBeGreaterThan(0.027);
     expect(epaule).toBeLessThan(flanc * 0.86);   // l'épaule se resserre sous le bouchon ; un cylindre de liquide y dépassait
   });
-  test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant le clic", async ({ page }) => {
+  test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant l'accord", async ({ page }) => {
     const appels: string[] = [];
     await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<title>lecteur</title>" }); });
     await enterCity(page);
@@ -228,6 +228,9 @@ test.describe("La ville du Groupe Novi", () => {
     expect(appels).toEqual([]);
     await videos.first().click();
     await expect(page.locator(".vidTitre")).toHaveText("Découvrir Prune Jasmin");
+    await expect(cadre).toHaveCount(0);
+    expect(appels).toEqual([]);
+    await page.getByRole("button", { name: "Accepter et lire" }).click();
     await expect(cadre).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/kSoUBuS2PgY\?/);
     await expect.poll(() => appels.length).toBeGreaterThan(0);
     // revenir à une photo ou reposer le produit coupe la vidéo
@@ -235,9 +238,14 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(cadre).toHaveCount(0);
     await expect(page.locator("#insPhotoBox")).toBeVisible();
     await videos.nth(1).click();
-    await expect(cadre).toHaveCount(1);
-    await page.locator("#insClose").click();
+    await expect(cadre).toHaveCount(1); // l'accord n'est demandé qu'une fois
+    await page.getByRole("button", { name: "Retirer mon accord" }).click();
     await expect(cadre).toHaveCount(0);
+    await videos.nth(1).click();
+    await expect(page.getByRole("button", { name: "Accepter et lire" })).toBeVisible();
+    await expect(cadre).toHaveCount(0);
+    await page.locator("#insClose").click();
+    await expect(page.locator(".vidAccord")).toHaveCount(0);
   });
 
   test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {
@@ -416,6 +424,36 @@ test.describe("La ville du Groupe Novi", () => {
     await page.getByRole("button", { name: /Essayer sur moi/ }).click();
     await expect(miroir.getByRole("tab", { name: "Palette" })).toHaveAttribute("aria-selected", "true");
     await expect(miroir.getByRole("button", { name: "Drama" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("un blush sorti d'un coffret est posé à plat, couvercle levé à l'arrière", async ({ page }) => {
+    await enterCity(page);
+    const tailles = () => page.evaluate(() => {
+      type Noeud = { visible: boolean; children: Noeud[]; geometry?: { attributes: { position: { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }; matrix: { elements: number[] }; updateMatrix(): void };
+      const piece = (window as unknown as { __game: { ins: { parts: { type: string; obj: Noeud } | null } } }).__game.ins.parts;
+      if (piece?.type !== "compact") return null;
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      type Point = [number, number, number];
+      const voir = (n: Noeud, vers: (q: Point) => Point) => {
+        n.updateMatrix();
+        const e = n.matrix.elements;
+        const ici = ([x, y, z]: Point) => vers([0, 1, 2].map((i) => e[i] * x + e[4 + i] * y + e[8 + i] * z + e[12 + i]) as Point);
+        const pos = n.geometry?.attributes.position;
+        for (let i = 0; pos && i < pos.count; i++) ici([pos.getX(i), pos.getY(i), pos.getZ(i)]).forEach((v, k) => { min[k] = Math.min(min[k], v); max[k] = Math.max(max[k], v); });
+        n.children.filter((c) => c.visible).forEach((c) => voir(c, ici));
+      };
+      voir(piece.obj, (q) => q);
+      return { largeur: max[0] - min[0], hauteur: max[1] - min[1] };
+    });
+    await page.evaluate(() => {
+      type Marque = { catalogue: Map<string, unknown> };
+      const g = (window as unknown as { __game: { BRANDS: Marque[]; openInspect: (t: unknown) => void } }).__game, brand = g.BRANDS.find((b) => b.catalogue.has("10582"))!;
+      g.openInspect({ userData: { product: brand.catalogue.get("10582"), brand } });
+    });
+    await page.getByRole("group", { name: "Tester un produit du coffret" }).getByRole("button", { name: "Blush poudre" }).click();
+    await expect.poll(async () => { const t = await tailles(); return t && t.hauteur / t.largeur; }).toBeGreaterThan(0.5); // couvercle levé
+    await page.getByRole("button", { name: /Refermer/ }).click();
+    await expect.poll(async () => { const t = await tailles(); return t && t.hauteur / t.largeur; }, { timeout: 30_000 }).toBeLessThan(0.4); // refermé : un disque couché
   });
 
   test("le panier ouvre les produits choisis sur le vrai site de chaque marque", async ({ page, context }) => {

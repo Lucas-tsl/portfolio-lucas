@@ -10,7 +10,7 @@ export default function PolitiqueConfidentialitePage() {
       <h1 className="titre titre-page text-zinc-950 dark:text-zinc-50">
         Politique de confidentialité
       </h1>
-      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 1er décembre 2026</p>
+      <p className="mt-4 text-sm text-zinc-500">Dernière mise à jour : 25 décembre 2026</p>
 
       <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
         <section>
@@ -24,20 +24,23 @@ export default function PolitiqueConfidentialitePage() {
         <section>
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Données collectées</h2>
           <p className="mt-3">
-            Ce site collecte uniquement les données saisies volontairement dans le formulaire de contact :
+            Le formulaire de contact enregistre uniquement ce que vous y saisissez :
           </p>
           <ul className="mt-3 space-y-1 list-disc pl-5">
             <li><strong className="text-zinc-700 dark:text-zinc-300">Nom</strong> — pour personnaliser la réponse</li>
             <li><strong className="text-zinc-700 dark:text-zinc-300">Adresse email</strong> — pour répondre à la demande</li>
             <li><strong className="text-zinc-700 dark:text-zinc-300">Message</strong> — contenu de la demande</li>
           </ul>
+          <p className="mt-3">
+            Le forum, la ville du Groupe Novi et le miroir d&apos;essayage sont décrits plus bas.
+          </p>
           <p className="mt-3">Aucune donnée n&apos;est collectée à des fins de prospection, de profilage ou de revente.</p>
         </section>
 
         <section>
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Finalité et base légale</h2>
           <p className="mt-3">
-            Les données sont collectées dans le but exclusif de répondre aux demandes envoyées via le formulaire de contact,
+            Les données du formulaire de contact servent exclusivement à répondre à votre demande,
             sur la base de l&apos;intérêt légitime (article 6.1.f du RGPD).
           </p>
         </section>
@@ -52,13 +55,21 @@ export default function PolitiqueConfidentialitePage() {
             Europe de l&apos;Ouest), accessible uniquement par Lucas Troteseil afin d&apos;assurer le suivi des demandes.
             Elles ne sont communiquées à aucun autre tiers.
           </p>
+          <p className="mt-3">
+            Resend et Cloudflare sont des sociétés américaines : des données peuvent être traitées aux États-Unis. Ces
+            transferts sont encadrés par le Data Privacy Framework entre l&apos;Union européenne et les États-Unis, auquel les
+            deux sociétés déclarent adhérer, et par les clauses contractuelles types de la Commission européenne
+            (<a href="https://resend.com/legal/dpa" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">Resend</a>,{" "}
+            <a href="https://www.cloudflare.com/fr-fr/privacypolicy/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">Cloudflare</a>).
+          </p>
         </section>
 
         <section>
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Durée de conservation</h2>
           <p className="mt-3">
-            Les données personnelles sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter
-            de la dernière interaction, puis supprimées automatiquement de la base de suivi.
+            Les données du formulaire de contact sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter
+            de la dernière interaction, puis supprimées automatiquement de la base de suivi. Les durées propres au forum et à
+            la ville sont indiquées dans leurs sections.
           </p>
         </section>
 
@@ -90,13 +101,19 @@ export default function PolitiqueConfidentialitePage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Cookies</h2>
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Cookies et stockage local</h2>
           <p className="mt-3">
             Ce site n&apos;utilise aucun cookie de traçage, de mesure d&apos;audience ou de ciblage publicitaire.
-            Seul un cookie technique peut être déposé par le navigateur pour mémoriser la préférence de thème (clair/sombre),
-            ainsi que le cookie technique du forum (« forum_auteur », voir plus bas) si vous y publiez un message.
+            Le seul cookie que le site dépose chez ses visiteurs est celui du forum (« forum_auteur », voir plus bas), si vous y publiez un message.
             L&apos;espace d&apos;administration, réservé au propriétaire du site, utilise en plus un cookie de session
             technique qui n&apos;est jamais déposé chez les visiteurs.
+          </p>
+          <p className="mt-3">
+            Vos préférences (thème clair ou sombre, options d&apos;accessibilité) et, dans la ville, vos réglages, votre panier
+            et vos looks sont gardés dans le stockage local de votre navigateur. Vous pouvez les effacer à tout moment dans
+            les réglages du navigateur. Ces usages sont nécessaires aux fonctions que vous utilisez et ne demandent pas de
+            consentement : c&apos;est pourquoi il n&apos;y a pas de bandeau. Seules les vidéos YouTube de la ville demandent votre
+            accord, au moment de les lancer.
           </p>
           <p className="mt-3">
             La fréquentation du site est mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne collecte
@@ -155,19 +172,26 @@ export default function PolitiqueConfidentialitePage() {
           <p className="mt-3">
             Si vous activez le micro, ou si vous acceptez d&apos;écouter les voix proches, la voix est échangée directement
             entre navigateurs : comme pour tout appel en ligne, votre adresse IP peut alors être visible de l&apos;autre
-            visiteur, sauf si la connexion passe par le relais de Cloudflare.
+            visiteur, sauf si la connexion passe par le relais de Cloudflare. Quand ce relais n&apos;est pas disponible, votre navigateur
+            interroge un serveur de Google (STUN) pour établir la liaison : Google reçoit alors votre adresse IP, jamais votre voix.
           </p>
-          <p className="mt-3">
+          <p id="essayage" className="mt-3 scroll-mt-24">
             Le miroir d&apos;essayage Jozz Beauty (page /essayage) n&apos;utilise la caméra que si vous l&apos;activez. Les
             points du visage sont calculés dans votre navigateur, uniquement pour placer le maquillage : ni l&apos;image, ni
             ces points ne sont envoyés ou enregistrés, et la caméra se coupe quand vous fermez le miroir. Une photo
-            n&apos;est gardée que si vous la téléchargez vous-même.
+            n&apos;est gardée que si vous la téléchargez vous-même. Il en va de même si vous choisissez une photo au lieu de la
+            caméra. Les looks que vous enregistrez (des teintes, jamais une image) restent dans votre navigateur.
           </p>
           <p className="mt-3">
             Les fiches produit proposent des vidéos des marques. Les vignettes des vidéos YouTube passent par notre serveur :
-            YouTube ne reçoit rien tant que vous ne lancez pas une vidéo. Elle est alors lue par YouTube, dans son mode de confidentialité avancée (youtube-nocookie.com), ou
-            depuis le site de la marque : ce service reçoit votre adresse IP et applique sa propre politique de
-            confidentialité.
+            YouTube ne reçoit rien tant que vous ne lancez pas une vidéo. Elle est alors lue par YouTube, dans son mode de confidentialité avancée (youtube-nocookie.com) : YouTube (Google) reçoit
+            votre adresse IP et peut lire ou enregistrer des informations dans votre navigateur. Votre accord est demandé avant
+            la première vidéo, et vous pouvez le retirer sous les vidéos de chaque fiche. Voir les{" "}
+            <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">règles de Google</a>.
+          </p>
+          <p className="mt-3">
+            D&apos;autres extraits sont hébergés sur le site de la marque. Leur aperçu s&apos;affiche dès l&apos;ouverture de la fiche
+            produit : le site de la marque reçoit alors votre adresse IP, comme si vous le visitiez.
           </p>
           <p className="mt-3">
             Au comptoir de chaque boutique, un vendeur virtuel répond à vos questions. C&apos;est une intelligence

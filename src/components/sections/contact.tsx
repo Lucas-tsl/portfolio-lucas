@@ -185,6 +185,11 @@ export function ContactSection() {
             <TurnstileWidget siteKey={TURNSTILE_SITE_KEY} resetSignal={turnstileResetSignal} />
           )}
 
+          <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+            Votre nom, votre e-mail et votre message servent uniquement à vous répondre. Vos droits et la durée de conservation :{" "}
+            <a href="/politique-confidentialite" className="underline underline-offset-2">politique de confidentialité</a>.
+          </p>
+
           {/* Submit */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <motion.button
