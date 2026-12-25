@@ -1,0 +1,17 @@
+# Mises à jour proposées une fois par semaine, regroupées. Rien n'est appliqué sans accord.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Paris }
+    open-pull-requests-limit: 3
+    groups:
+      petites-mises-a-jour:
+        update-types: [minor, patch]
+    ignore:
+      # Les versions majeures cassent souvent quelque chose : elles se décident à part
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
