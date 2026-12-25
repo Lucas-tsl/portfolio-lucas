@@ -1,24 +1,20 @@
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
 import storybook from "eslint-plugin-storybook";
-
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
+import coreWebVitals from "eslint-config-next/core-web-vitals";
+import typescript from "eslint-config-next/typescript";
 
 const eslintConfig = [{
   ignores: ["next-env.d.ts", ".next/**", ".open-next/**", "storybook-static/**", "node_modules/**", "public/ville/labo/vendor/**"],
-}, ...compat.extends("next/core-web-vitals", "next/typescript"), {
+}, ...coreWebVitals, ...typescript, {
   rules: {
     "react/no-unescaped-entities": "off",
     "@next/next/no-html-link-for-pages": "off",
-    "@typescript-eslint/no-explicit-any": "off"
+    "@typescript-eslint/no-explicit-any": "off",
+    // Règles du React Compiler, qui n'est pas activé ici : signalées sans bloquer le contrôle.
+    // Lire localStorage ou l'URL dans un effet, après l'hydratation, est voulu (pages statiques identiques pour tous).
+    "react-hooks/set-state-in-effect": "warn",
+    "react-hooks/purity": "warn",
+    "react-hooks/preserve-manual-memoization": "warn"
   }
 }, ...storybook.configs["flat/recommended"]];
 

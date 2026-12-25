@@ -108,7 +108,7 @@ export default function AccessibilitePage() {
         <section>
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Technologies utilisées</h2>
           <ul className="mt-3 space-y-1.5 list-disc pl-5">
-            <li><strong className="text-zinc-700 dark:text-zinc-300">Framework :</strong> Next.js 15.5 (React 18)</li>
+            <li><strong className="text-zinc-700 dark:text-zinc-300">Framework :</strong> Next.js 16.5 (React 19)</li>
             <li><strong className="text-zinc-700 dark:text-zinc-300">Langage :</strong> TypeScript</li>
             <li><strong className="text-zinc-700 dark:text-zinc-300">Styles :</strong> Tailwind CSS v4</li>
             <li><strong className="text-zinc-700 dark:text-zinc-300">Animations :</strong> Framer Motion</li>
