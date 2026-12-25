@@ -16,7 +16,7 @@ vi.mock("@/lib/requests-db", () => ({ db: async () => etat.base }));
 vi.mock("resend", () => ({ Resend: class { emails = { send: async () => (etat.envois++, { error: null }) }; } }));
 
 import { connexionRecente, etapeValable, isAdmin, ouvrirEtape, sendLoginLink, startSession } from "./admin-auth";
-import { codesRestants, consommerCode, creerCodes } from "./admin-cles";
+import { codesRestants, consommerCode, creerCodes, preparerAjout } from "./admin-cles";
 
 let sqlite: Sqlite;
 beforeEach(() => {
@@ -25,12 +25,14 @@ beforeEach(() => {
   etat.cookies.clear();
   etat.envois = 0;
   sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(`CREATE TABLE admin_codes (empreinte TEXT PRIMARY KEY, utilise_le TEXT);
+  sqlite.exec(`CREATE TABLE admin_cles (id TEXT PRIMARY KEY, nom TEXT, cree_le TEXT, vu_le TEXT);
+    CREATE TABLE admin_codes (empreinte TEXT PRIMARY KEY, utilise_le TEXT);
     CREATE TABLE admin_tokens (token_hash TEXT PRIMARY KEY, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT)`);
   const requete = (sql: string, p: unknown[] = []) => ({
     bind: (...valeurs: unknown[]) => requete(sql, valeurs),
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...p).changes) } }),
     first: async () => sqlite.prepare(sql).get(...p) ?? null,
+    all: async () => ({ results: sqlite.prepare(sql).all(...p) }),
   });
   etat.base = { prepare: requete, batch: async (l: { run(): Promise<unknown> }[]) => { for (const r of l) await r.run(); } };
 });
@@ -49,6 +51,13 @@ describe("codes de secours", () => {
     const [nouveau] = await creerCodes();
     expect(await consommerCode(ancien)).toBe(false);
     expect(await consommerCode(nouveau)).toBe(true);
+  });
+});
+
+describe("ajout d'une clé d'accès", () => {
+  it("se fait sur l'appareil utilisé, avec empreinte, visage ou code exigé", async () => {
+    const options = await preparerAjout();
+    expect(options.authenticatorSelection).toMatchObject({ authenticatorAttachment: "platform", residentKey: "required", userVerification: "required" });
   });
 });
 

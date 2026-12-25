@@ -113,6 +113,8 @@ export async function preparerAjout(): Promise<PublicKeyCredentialCreationOption
     attestationType: "none",
     excludeCredentials: (await listerCles()).map(({ id }) => ({ id })),
     authenticatorSelection: { residentKey: "required", userVerification: "required" },
+    // La clé reste sur l'appareil utilisé (Touch ID sur le Mac). Sans ça, le navigateur peut l'enregistrer ailleurs.
+    preferredAuthenticatorType: "localDevice",
   });
   await poserDefi("ajout", options.challenge);
   return options;
