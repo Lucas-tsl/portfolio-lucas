@@ -12,6 +12,7 @@ import { isAdmin } from "@/lib/admin-auth";
 import type { Valeurs } from "@/lib/contenus/champs";
 import { cheminDocument, documentParId } from "@/lib/contenus/documents";
 import { historique, lireFichier, publicationActive, type Version } from "@/lib/contenus/github";
+import { sansDate } from "@/lib/contenus/publication";
 import { AdminShell } from "../../admin-shell";
 import { lienVert } from "../../graphiques";
 import { Editeur } from "../editeur";
@@ -27,13 +28,6 @@ export const metadata: Metadata = {
 
 /** Version en ligne, montrée quand GitHub n'est pas joignable */
 const EN_LIGNE: Record<string, Valeurs> = { competences, cv, faq, formations, outils, parcours, profil, projets };
-
-/** La date de mise à jour (« maj ») est posée à la publication, elle ne se saisit pas */
-function sansDate(contenu: Valeurs): Valeurs {
-  const valeurs = { ...contenu };
-  delete valeurs.maj;
-  return valeurs;
-}
 
 type Props = { params: Promise<{ document: string }>; searchParams: Promise<{ version?: string }> };
 

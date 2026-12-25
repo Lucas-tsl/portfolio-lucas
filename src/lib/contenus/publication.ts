@@ -1,10 +1,10 @@
-"use server";
+// Ouverture et publication des contenus, pour src/app/api/admin/contenu : la même porte sert à /admin/contenus et à la barre affichée sur le site.
 
 import { isAdmin } from "@/lib/admin-auth";
-import { CHAMPS_ARTICLE, SLUG_ARTICLE, cheminArticle, ecrireArticle, lireArticle } from "@/lib/contenus/articles";
-import { ranger, verifier, type Erreur, type Valeurs } from "@/lib/contenus/champs";
-import { cheminDocument, documentParId } from "@/lib/contenus/documents";
-import { lireFichier, publicationActive, publierFichier } from "@/lib/contenus/github";
+import { CHAMPS_ARTICLE, SLUG_ARTICLE, cheminArticle, ecrireArticle, lireArticle } from "./articles";
+import { ranger, verifier, type Champ, type Erreur, type Valeurs } from "./champs";
+import { cheminDocument, documentParId } from "./documents";
+import { lireFichier, publicationActive, publierFichier } from "./github";
 
 export type Resultat = { etat: "publie" } | { etat: "refuse"; message: string; erreurs?: Erreur[] };
 
@@ -14,7 +14,7 @@ const INVALIDE = "Certains champs sont à corriger.";
 const SHA = /^[0-9a-f]{40}$/;
 const aujourdhui = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
 
-// Chaque action re-vérifie la session et le contenu : une action serveur est un point d'entrée HTTP à part entière
+// La session est revérifiée ici à chaque publication, quel que soit l'écran d'où elle part
 async function interdit(): Promise<Resultat | null> {
   if (!(await isAdmin())) return refus("La session a expiré. Se reconnecter dans un autre onglet, puis publier à nouveau.");
   return publicationActive() ? null : refus("La clé GitHub n'est pas configurée.");
@@ -63,4 +63,34 @@ export async function publierArticle(slug: string, sha: string | null, valeurs: 
     }
   }
   return publier(cheminArticle(slug), ecrireArticle(valeurs, autres), sha, `contenu: article ${slug} ${sha ? "modifié" : "ajouté"} depuis l'admin`);
+}
+
+export type Cible = { type: "document"; id: string; sha: string } | { type: "article"; slug: string | null; sha: string | null };
+export type Ouverture = { titre: string; champs: Champ[]; depart: Valeurs; cible: Cible } | { probleme: "session" | "cle" | "github" | "absent" };
+
+/** Dernière version d'un contenu sur GitHub, prête à modifier */
+export async function ouvrir(type: string | null, nom: string): Promise<Ouverture> {
+  if (!(await isAdmin())) return { probleme: "session" };
+  if (!publicationActive()) return { probleme: "cle" };
+  const doc = type === "document" ? documentParId(nom) : undefined;
+  if (!doc && (type !== "article" || !SLUG_ARTICLE.test(nom))) return { probleme: "absent" };
+  try {
+    const fichier = await lireFichier(doc ? cheminDocument(doc.id) : cheminArticle(nom));
+    if (!fichier) return { probleme: "absent" };
+    if (!doc) {
+      const depart = lireArticle(fichier.texte).valeurs;
+      return { titre: String(depart.title ?? "Article"), champs: CHAMPS_ARTICLE, depart, cible: { type: "article", slug: nom, sha: fichier.sha } };
+    }
+    return { titre: doc.titre, champs: doc.champs, depart: sansDate(JSON.parse(fichier.texte) as Valeurs), cible: { type: "document", id: doc.id, sha: fichier.sha } };
+  } catch (error) {
+    console.error("[contenus]", error);
+    return { probleme: "github" };
+  }
+}
+
+/** La date de mise à jour (« maj ») est posée à la publication, elle ne se saisit pas */
+export function sansDate(contenu: Valeurs): Valeurs {
+  const valeurs = { ...contenu };
+  delete valeurs.maj;
+  return valeurs;
 }

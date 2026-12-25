@@ -2,25 +2,35 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { ranger, verifier, type Champ, type Erreur, type Valeurs } from "@/lib/contenus/champs";
-import { publierArticle, publierDocument, type Resultat } from "./actions";
+import type { Cible, Resultat } from "@/lib/contenus/publication";
 import { ErreursContexte, Formulaire, boutonSecondaire } from "./formulaire";
 
 type Props = {
   champs: Champ[];
   depart: Valeurs;
-  cible: { type: "document"; id: string; sha: string } | { type: "article"; slug: string | null; sha: string | null };
+  cible: Cible;
   /** Page du site où voir le résultat */
   page: string;
   /** Ancienne version rouverte : publiable sans rien changer d'autre */
   ancienne?: boolean;
   /** Sans clé GitHub, le formulaire se consulte mais ne publie pas */
   modifiable: boolean;
+  /** Un seul élément d'une liste (le projet affiché) ; tout le document sinon */
+  element?: { liste: string; cle: string; valeur: string };
+  /** Dans le panneau ouvert sur le site : remplace les liens vers l'admin */
+  panneau?: { fermer: () => void; surModification: (modifie: boolean) => void };
 };
+
+async function envoyer(cible: Cible, valeurs: Valeurs): Promise<Resultat> {
+  const res = await fetch("/api/admin/contenu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cible, valeurs }) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json() as Promise<Resultat>;
+}
 
 const adresseDepuis = (titre: string) =>
   titre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 
-export function Editeur({ champs, depart, cible, page, ancienne = false, modifiable }: Props) {
+export function Editeur({ champs, depart, cible, page, ancienne = false, modifiable, element, panneau }: Props) {
   const [valeurs, setValeurs] = useState(depart);
   const [adresse, setAdresse] = useState<string | null>(null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
@@ -29,6 +39,13 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, modifia
   const slug = cible.type === "article" ? (cible.slug ?? adresse ?? adresseDepuis(String(valeurs.title ?? ""))) : "";
   const publie = resultat?.etat === "publie";
   const modifie = !publie && (ancienne || valeurs !== depart);
+
+  // Repéré une fois pour toutes : l'élément reste le bon même si son identifiant change pendant la saisie
+  const [rang] = useState(() => (element ? ((depart[element.liste] as Valeurs[] | undefined) ?? []).findIndex((e) => e[element.cle] === element.valeur) : -1));
+  const liste = rang >= 0 ? champs.find((c): c is Extract<Champ, { type: "liste" }> => c.type === "liste" && c.nom === element?.liste) : undefined;
+
+  const surModification = panneau?.surModification;
+  useEffect(() => surModification?.(modifie), [surModification, modifie]);
 
   // Fermer l'onglet ou suivre un lien ne doit pas faire perdre une saisie
   useEffect(() => {
@@ -56,7 +73,7 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, modifia
     if (erreurs.length) return setResultat({ etat: "refuse", message: "Certains champs sont à corriger.", erreurs });
     demarrer(async () => {
       try {
-        setResultat(cible.type === "document" ? await publierDocument(cible.id, cible.sha, propres) : await publierArticle(slug, cible.sha, propres));
+        setResultat(await envoyer(cible.type === "article" ? { ...cible, slug } : cible, propres));
       } catch {
         setResultat({ etat: "refuse", message: "Pas de réponse du serveur. Vérifier la connexion, puis réessayer : rien n'est perdu sur cette page." });
       }
@@ -69,13 +86,19 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, modifia
         <p className="titre text-lg">C&apos;est enregistré</p>
         <p className="mt-1">Le site se reconstruit : la modification sera en ligne dans deux à trois minutes.</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <a href="/admin/contenus" className={boutonSecondaire}>Retour aux contenus</a>
-          {nouveau ? (
-            <a href={`/admin/contenus/articles/${slug}`} className={boutonSecondaire}>Continuer à modifier</a>
+          {panneau ? (
+            <button type="button" onClick={panneau.fermer} className={boutonSecondaire}>Revenir à la page</button>
           ) : (
-            <a href={typeof window === "undefined" ? "" : window.location.pathname} className={boutonSecondaire}>Continuer à modifier</a>
+            <>
+              <a href="/admin/contenus" className={boutonSecondaire}>Retour aux contenus</a>
+              {nouveau ? (
+                <a href={`/admin/contenus/articles/${slug}`} className={boutonSecondaire}>Continuer à modifier</a>
+              ) : (
+                <a href={typeof window === "undefined" ? "" : window.location.pathname} className={boutonSecondaire}>Continuer à modifier</a>
+              )}
+              <a href={nouveau ? `/blog/${slug}` : page} target="_blank" rel="noopener" className={boutonSecondaire}>Voir la page</a>
+            </>
           )}
-          <a href={nouveau ? `/blog/${slug}` : page} target="_blank" rel="noopener" className={boutonSecondaire}>Voir la page</a>
         </div>
       </div>
     );
@@ -107,7 +130,16 @@ export function Editeur({ champs, depart, cible, page, ancienne = false, modifia
               <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">Proposée d&apos;après le titre. Elle ne change plus après la publication.</p>
             </div>
           )}
-          <Formulaire champs={champs} valeurs={valeurs} onChange={setValeurs} />
+          {liste ? (
+            <Formulaire
+              champs={liste.champs}
+              valeurs={(valeurs[liste.nom] as Valeurs[])[rang]}
+              chemin={`${liste.nom}.${rang}.`}
+              onChange={(v) => setValeurs({ ...valeurs, [liste.nom]: (valeurs[liste.nom] as Valeurs[]).map((e, k) => (k === rang ? v : e)) })}
+            />
+          ) : (
+            <Formulaire champs={champs} valeurs={valeurs} onChange={setValeurs} />
+          )}
         </fieldset>
         {modifiable && (
           <div className="sticky bottom-0 z-10 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 bg-white py-4 dark:border-zinc-800 dark:bg-zinc-950">

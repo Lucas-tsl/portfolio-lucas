@@ -110,19 +110,19 @@ export async function sendLoginLink(): Promise<LinkResult> {
     .then(() => new Resend(process.env.RESEND_API_KEY).emails.send({
     from: mailFrom(),
     to: contactEmail(),
-    subject: "[Portfolio] Lien de connexion à l'espace demandes",
+    subject: "[Portfolio] Lien de connexion à votre espace privé",
     text: [
       "Bonjour Lucas,",
       "",
-      `Voici votre lien de connexion à l'espace demandes (valable ${TOKEN_MINUTES} minutes, une seule fois) :`,
+      `Voici votre lien de connexion à votre espace privé (valable ${TOKEN_MINUTES} minutes, une seule fois) :`,
       link,
       "",
       "Si vous n'avez rien demandé, ignorez cet email : sans ce lien, personne ne peut se connecter.",
     ].join("\n"),
     html: `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;color:#18181b;max-width:480px">
 <p>Bonjour Lucas,</p>
-<p>Voici votre lien de connexion à l'espace demandes, valable <strong>${TOKEN_MINUTES}&nbsp;minutes</strong> et utilisable une seule fois.</p>
-<p style="margin:24px 0"><a href="${link}" style="display:inline-block;background:#047857;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px">Ouvrir l'espace demandes</a></p>
+<p>Voici votre lien de connexion à votre espace privé, valable <strong>${TOKEN_MINUTES}&nbsp;minutes</strong> et utilisable une seule fois.</p>
+<p style="margin:24px 0"><a href="${link}" style="display:inline-block;background:#047857;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px">Ouvrir mon espace privé</a></p>
 <p style="font-size:13px;color:#71717a">Si vous n'avez rien demandé, ignorez cet email : sans ce lien, personne ne peut se connecter.</p>
 </div>`,
     }))
