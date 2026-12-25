@@ -9,8 +9,7 @@ import styles from "./cv.module.css";
 
 export const metadata: Metadata = {
   title: "CV",
-  description:
-    "CV de Lucas Troteseil — Chef de projet Data / IA & Développeur Web à Bordeaux. Disponible pour des projets, poste recherché à partir de septembre 2027.",
+  description: `CV de ${profile.name} — ${cvRole} à Bordeaux. ${cvAvailability}`,
   alternates: { canonical: `${BASE_URL}/cv` },
   openGraph: {
     title: "CV — Lucas Troteseil",

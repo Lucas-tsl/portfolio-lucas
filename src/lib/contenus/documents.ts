@@ -210,7 +210,7 @@ export const DOCUMENTS: DocumentSite[] = [
           long("tagline", "Accroche"),
           long("about", "Présentation"),
           { type: "case", nom: "available", label: "Disponible" },
-          long("availabilityNote", "Note de disponibilité", facultatif),
+          long("availabilityNote", "Note de disponibilité", { ...facultatif, aide: "Affichée sur l'accueil, la page À propos et à côté du formulaire de contact. Le CV a sa propre phrase." }),
           texte("location", "Lieu"),
           texte("email", "E-mail affiché"),
           lien("github", "GitHub"),
@@ -290,7 +290,7 @@ export const DOCUMENTS: DocumentSite[] = [
   {
     id: "cv", titre: "CV", description: "Contenu de la page CV, plus court que le parcours. Le PDF à télécharger se met à jour en même temps.", page: "/cv",
     champs: [
-      texte("role", "Métier"), long("disponibilite", "Disponibilité"),
+      texte("role", "Métier"), long("disponibilite", "Disponibilité", { aide: "Affichée sur le CV et dans sa description pour Google. Le reste du site utilise la note du profil." }),
       entreeCv("experience", "Expérience"),
       entreeCv("projets", "Projets"),
       entreeCv("etudes", "Études"),
