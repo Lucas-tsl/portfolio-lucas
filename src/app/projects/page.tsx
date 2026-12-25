@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { ALaUne } from "@/components/sections/a-la-une";
 import { ProjectsBrowser } from "@/components/sections/projects-browser";
+import { LignePage } from "@/components/ui/ligne-page";
 import { profile, projects } from "@/data/portfolio-data";
 import { BASE_URL } from "@/lib/site";
 
@@ -42,6 +44,15 @@ export default function ProjectsPage() {
           à un besoin concret — performance, automatisation ou expérience utilisateur.
         </p>
       </header>
+      <ALaUne
+        href="/projects/ville-groupe-novi"
+        image="/images/projects/ville-groupe-novi/panorama-jour"
+        alt="La place de Noël de la ville en 3D : les boutiques Jozz et Pur Eden, le grand sapin et la fontaine sous la neige"
+        titre="La ville du Groupe Novi"
+        texte="Quatre boutiques à visiter en 3D dans le navigateur, avec plus de 220 vrais produits à prendre en main."
+        action="Voir le projet"
+      />
+      <LignePage className="mb-12 mt-8" />
       <ProjectsBrowser />
     </main>
   );

@@ -1,3 +1,4 @@
+import { LignePage } from "@/components/ui/ligne-page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
@@ -41,8 +42,7 @@ export default function ToolsPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Boîte à outils" }]} />
 
       <header className="mt-6 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-400">Bibliothèque</p>
-        <h1 className="titre titre-page mt-3 text-zinc-900 dark:text-zinc-100">Boîte à outils</h1>
+        <h1 className="titre titre-page text-zinc-900 dark:text-zinc-100">Boîte à outils</h1>
         <p className="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Les {tools.length} outils, extensions et services que j&apos;utilise vraiment pour développer, mesurer et livrer
           des sites e-commerce. Cliquez sur un logo pour voir quand je le sors et comment je m&apos;en sers, avec le projet
@@ -52,6 +52,7 @@ export default function ToolsPage() {
           Mis à jour le <time dateTime={TOOLS_UPDATED}>{updated}</time> · Aucun lien affilié.
         </p>
       </header>
+      <LignePage className="mt-8" />
 
       <ToolsCatalog categories={TOOL_CATEGORIES} tools={tools} />
 

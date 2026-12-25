@@ -1,3 +1,4 @@
+import { LignePage } from "@/components/ui/ligne-page";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -178,7 +179,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="gallery-heading">
           <h2
             id="gallery-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             {isSoftware ? <>Captures d&apos;écran</> : "Photos"}
           </h2>
@@ -199,6 +200,8 @@ export default async function ProjectDetailPage({
         </figure>
       ) : null}
 
+      <LignePage className="mb-12" />
+
       {/* Le défi → le résultat */}
       {(project.challenge || project.result) && (
         <div className="mb-12 grid gap-4 md:grid-cols-2">
@@ -208,9 +211,9 @@ export default async function ProjectDetailPage({
             <div className="h-full rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
               <h2
                 id="challenge-heading"
-                className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                className="mb-3 flex items-center gap-2 titre text-xl text-zinc-900 dark:text-zinc-100"
               >
-                <Lightbulb size={13} aria-hidden="true" />
+                <Lightbulb size={18} aria-hidden="true" />
                 Le défi
               </h2>
               <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">{project.challenge}</p>
@@ -223,9 +226,9 @@ export default async function ProjectDetailPage({
             <div className="h-full rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10">
               <h2
                 id="result-heading"
-                className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-500"
+                className="mb-3 flex items-center gap-2 titre text-xl text-emerald-800 dark:text-emerald-300"
               >
-                <TrendingUp size={13} aria-hidden="true" />
+                <TrendingUp size={18} aria-hidden="true" />
                 Le résultat
               </h2>
               <p className="text-sm leading-6 text-emerald-900 dark:text-emerald-200">{project.result}</p>
@@ -240,7 +243,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="highlights-heading">
           <h2
             id="highlights-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Points clés
           </h2>
@@ -264,7 +267,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="timeline-heading">
           <h2
             id="timeline-heading"
-            className="mb-6 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-6 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Déroulé du projet
           </h2>
@@ -293,7 +296,7 @@ export default async function ProjectDetailPage({
       <section className="mb-12" aria-labelledby="stack-heading">
         <h2
           id="stack-heading"
-          className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+          className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
         >
           {isSoftware ? "Stack technique" : "Compétences mobilisées"}
         </h2>
@@ -316,7 +319,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="resources-heading">
           <h2
             id="resources-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Documentation
           </h2>
@@ -353,7 +356,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="articles-heading">
           <h2
             id="articles-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             {articles.length > 1 ? "Articles liés" : "Article lié"}
           </h2>
@@ -386,7 +389,7 @@ export default async function ProjectDetailPage({
         <section className="mb-12" aria-labelledby="related-heading">
           <h2
             id="related-heading"
-            className="mb-5 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-5 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Projet lié
           </h2>
@@ -452,7 +455,7 @@ export default async function ProjectDetailPage({
         <section className="mt-16 border-t border-zinc-100 pt-10 dark:border-zinc-800" aria-labelledby="other-projects-heading">
           <h2
             id="other-projects-heading"
-            className="mb-6 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            className="mb-6 titre text-xl text-zinc-900 dark:text-zinc-100"
           >
             Autres projets
           </h2>

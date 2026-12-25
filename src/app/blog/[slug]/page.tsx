@@ -230,7 +230,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       {/* Projets et extensions liés à l'article (maillage interne) */}
       {linkedPages.length > 0 && (
         <section className="mt-16 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 dark:border-emerald-900/40 dark:bg-emerald-900/10" aria-labelledby="linked-pages-heading">
-          <h2 id="linked-pages-heading" className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 id="linked-pages-heading" className="titre text-lg text-zinc-900 dark:text-zinc-100">
             {linkedPages.length > 1 ? "Les projets derrière cet article" : "Le projet derrière cet article"}
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -255,7 +255,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       {/* Autres articles : grille sur toute la largeur */}
       {relatedPosts.length > 0 && (
         <section className="mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 id="related-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
             Autres articles
           </h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
