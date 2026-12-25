@@ -1,6 +1,6 @@
-// Templates des emails du formulaire de contact — concept « ticket de demande ».
-// Chaque demande reçoit un numéro (#LT-MMJJ-HHMM), les métadonnées sont présentées comme un reçu
-// en police mono, le message du visiteur est imprimé sur un « coupon » entre deux lignes de découpe.
+// Templates des emails du formulaire de contact, dans l'identité « Ta ligne est verte ».
+// Chaque demande reçoit un numéro (#LT-MMJJ-HHMM). Une ligne verte ouvre la feuille et relie les étapes
+// du suivi ; le reste est noir, blanc et gris, dans la police du système.
 //
 // Contraintes des clients mail : tables, styles INLINE (Gmail retire souvent <style>), 600 px max,
 // aucune image (souvent bloquées). Le bloc <style> ne sert qu'au mode sombre (Apple Mail, Outlook macOS…).
@@ -21,11 +21,11 @@ const C = {
   muted: "#71717a",
   faint: "#71717a", // libellés discrets, contraste suffisant sur blanc
   rule: "#d4d4d8",
-  emerald: "#059669",
+  line: "#10b981", // la ligne verte
+  emerald: "#047857", // aplats et boutons
   emeraldText: "#047857",
 };
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const MONO = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
 
 // Échappe les champs saisis par le visiteur (anti-injection HTML)
 export function esc(str: string): string {
@@ -68,7 +68,7 @@ export function ticketRef(date = new Date()): string {
 
 function receivedAt(date = new Date()): string {
   const p = parisParts(date);
-  return `${p.day}.${p.month}.${p.year} — ${p.hour}:${p.minute}`;
+  return `${p.day}.${p.month}.${p.year} à ${p.hour}:${p.minute}`;
 }
 
 function subjectLabelOf(subject: string): string {
@@ -80,32 +80,20 @@ function subjectLabelOf(subject: string): string {
 /** Ligne de reçu : CLÉ ........ valeur */
 function receiptRow(key: string, valueHtml: string): string {
   return `<tr>
-    <td class="muted rule" style="padding:9px 0;font-family:${MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:${C.muted};white-space:nowrap;vertical-align:top;border-bottom:1px dotted ${C.rule};" width="110">${key}</td>
-    <td class="ink rule" style="padding:9px 0;font-family:${MONO};font-size:13px;color:${C.ink};text-align:right;border-bottom:1px dotted ${C.rule};">${valueHtml}</td>
+    <td class="muted rule" style="padding:9px 0;font-family:${SANS};font-size:14px;color:${C.muted};white-space:nowrap;vertical-align:top;border-bottom:1px solid ${C.rule};" width="110">${key}</td>
+    <td class="ink rule" style="padding:9px 0;font-family:${SANS};font-size:15px;color:${C.ink};text-align:right;border-bottom:1px solid ${C.rule};">${valueHtml}</td>
   </tr>`;
 }
 
-/** Ligne de découpe : ✂ - - - - - - - - - - - LIBELLÉ */
-function cutLine(caption: string): string {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-    <td class="faint" style="font-family:${MONO};font-size:13px;color:${C.faint};width:18px;line-height:1;">&#9986;</td>
-    <td style="border-top:1px dashed ${C.rule};font-size:0;line-height:0;" class="rule">&nbsp;</td>
-    <td class="faint" style="font-family:${MONO};font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${C.faint};padding-left:10px;white-space:nowrap;width:1%;">${caption}</td>
-  </tr></table>`;
+/** Le message du visiteur, entre deux filets */
+function quoted(message: string, caption: string): string {
+  return `<div class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};margin:0 0 8px 0;">${caption}</div>
+  <div class="text rule" style="padding:18px 0;border-top:1px solid ${C.rule};border-bottom:1px solid ${C.rule};font-family:${SANS};font-size:15px;line-height:1.7;color:${C.text};">${multiline(message)}</div>`;
 }
 
-/** Le message du visiteur, imprimé sur un coupon détachable */
-function coupon(message: string, caption: string): string {
-  return `${cutLine(caption)}
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
-    <tr><td class="text" style="padding:22px 0 22px 0;font-family:${SANS};font-size:15px;line-height:1.7;color:${C.text};">${multiline(message)}</td></tr>
-  </table>
-  ${cutLine("fin")}`;
-}
-
-/** Grand titre court, terminé par un point émeraude */
+/** Grand titre court */
 function headline(text: string): string {
-  return `<h1 class="ink" style="margin:0;font-family:${SANS};font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:${C.ink};">${text}<span style="color:${C.emerald};">.</span></h1>`;
+  return `<h1 class="ink" style="margin:0;font-family:${SANS};font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:${C.ink};">${text}</h1>`;
 }
 
 /** Frise de statut type suivi de colis : étapes franchies pleines, à venir en contour */
@@ -118,18 +106,18 @@ function statusTrack(steps: { label: string; done: boolean }[]): string {
       const labelColor = step.done ? C.ink : C.muted;
       const line =
         i < steps.length - 1
-          ? `<td class="track-line" style="padding:0 6px;vertical-align:middle;"><div class="rule" style="border-top:2px ${steps[i + 1].done ? "solid" : "dashed"} ${steps[i + 1].done ? C.emerald : C.rule};font-size:0;line-height:0;">&nbsp;</div></td>`
+          ? `<td class="track-line" style="padding:0 6px;vertical-align:middle;"><div class="rule" style="border-top:2px ${steps[i + 1].done ? "solid" : "dashed"} ${steps[i + 1].done ? C.line : C.rule};font-size:0;line-height:0;">&nbsp;</div></td>`
           : "";
       return `<td class="track-step" style="vertical-align:middle;white-space:nowrap;width:1%;">
-          <span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;text-align:center;font-family:${MONO};font-size:11px;font-weight:700;vertical-align:middle;${dot}">${step.done ? "&#10003;" : i + 1}</span>
-          <span class="${step.done ? "ink" : "muted"}" style="font-family:${MONO};font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${labelColor};vertical-align:middle;padding-left:6px;">${step.label}</span>
+          <span style="display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;text-align:center;font-family:${SANS};font-size:14px;font-weight:700;vertical-align:middle;${dot}">${step.done ? "&#10003;" : i + 1}</span>
+          <span class="${step.done ? "ink" : "muted"}" style="font-family:${SANS};font-size:14px;color:${labelColor};vertical-align:middle;padding-left:6px;">${step.label}</span>
         </td>${line}`;
     })
     .join("");
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cells}</tr></table>`;
 }
 
-/** Squelette : bandeau mono (site / n° de ticket), feuille blanche, signature mono */
+/** Squelette : bandeau (site / n° de demande), feuille blanche ouverte par la ligne verte, signature */
 function layout({ preheader, ref, body }: { preheader: string; ref: string; body: string }): string {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -142,7 +130,7 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
 <style>
   @media (prefers-color-scheme: dark) {
     .bg { background:#09090b !important; }
-    .paper { background:#18181b !important; border-color:#27272a !important; }
+    .paper { background:#18181b !important; border-color:#10b981 #27272a #27272a #27272a !important; }
     .ink { color:#fafafa !important; }
     .text { color:#d4d4d8 !important; }
     .muted { color:#a1a1aa !important; }
@@ -167,17 +155,17 @@ function layout({ preheader, ref, body }: { preheader: string; ref: string; body
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
     <tr><td class="pad" style="padding:0 4px 12px 4px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};white-space:nowrap;">
-          <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/apple-icon.png" width="24" height="24" alt="LT" style="display:inline-block;width:24px;height:24px;border:0;border-radius:6px;vertical-align:middle;font-family:${MONO};font-size:11px;font-weight:700;color:${C.ink};"></a>&nbsp;&nbsp;<span style="vertical-align:middle;">lucas-troteseil.fr<span class="hide-sm"> / contact</span></span>
+        <td class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};white-space:nowrap;">
+          <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/apple-icon.png" width="24" height="24" alt="LT" style="display:inline-block;width:24px;height:24px;border:0;border-radius:4px;vertical-align:middle;font-family:${SANS};font-size:14px;font-weight:700;color:${C.ink};"></a>&nbsp;&nbsp;<span style="vertical-align:middle;">lucas-troteseil.fr<span class="hide-sm"> / contact</span></span>
         </td>
-        <td class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:1px;color:${C.muted};text-align:right;white-space:nowrap;">#${esc(ref)}</td>
+        <td class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};text-align:right;white-space:nowrap;">#${esc(ref)}</td>
       </tr></table>
     </td></tr>
-    <tr><td class="paper pad" style="background:${C.paper};border:1px solid #e4e4e7;border-radius:4px;padding:40px 44px 36px 44px;">
+    <tr><td class="paper pad" style="background:${C.paper};border:1px solid #e4e4e7;border-top:5px solid ${C.line};padding:40px 44px 36px 44px;">
       ${body}
     </td></tr>
-    <tr><td class="pad" style="padding:18px 4px 0 4px;font-family:${MONO};font-size:11px;line-height:1.8;color:${C.muted};" >
-      <span class="muted" style="color:${C.muted};">— Lucas Troteseil · ${esc(profile.title)} · Bordeaux</span><br>
+    <tr><td class="pad" style="padding:18px 4px 0 4px;font-family:${SANS};font-size:14px;line-height:1.8;color:${C.muted};" >
+      <span class="muted" style="color:${C.muted};">Lucas Troteseil, ${esc(profile.title)}, Bordeaux</span><br>
       <a href="${SITE}" class="link" style="color:${C.emeraldText};text-decoration:none;">site</a>
       <span class="faint" style="color:${C.faint};">/</span> <a href="${SITE}/projects" class="link" style="color:${C.emeraldText};text-decoration:none;">projets</a>
       <span class="faint" style="color:${C.faint};">/</span> <a href="${SITE}/formations" class="link" style="color:${C.emeraldText};text-decoration:none;">formations</a>
@@ -296,7 +284,7 @@ export function ownerEmail(
     preheader: `${name} · ${subjectLabel} — ${message.slice(0, 90)}`,
     ref,
     body: `
-      <div class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin:0 0 10px 0;">Ticket ouvert</div>
+      <div class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};margin:0 0 10px 0;">Demande #${esc(ref)}</div>
       ${headline("Nouvelle demande")}
       <p class="text" style="margin:12px 0 28px 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.text};">${esc(name)} vous écrit au sujet de : <strong class="ink" style="color:${C.ink};">${esc(subjectLabel)}</strong></p>
 
@@ -308,17 +296,17 @@ export function ownerEmail(
         ${receiptRow("Reçu le", esc(at))}
       </table>
 
-      ${coupon(message, "message")}
+      ${quoted(message, "Son message")}
 
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0 0;">
-        <tr><td class="ink" style="background:${C.ink};border-radius:2px;">
-          <a href="${esc(mailtoHref(email, replySubject))}" style="display:inline-block;padding:13px 22px;font-family:${MONO};font-size:13px;font-weight:700;letter-spacing:0.5px;color:#ffffff;text-decoration:none;">Répondre&nbsp;&nbsp;<span style="color:#34d399;">&rarr;</span></a>
+        <tr><td style="background:${C.emerald};border-radius:6px;">
+          <a href="${esc(mailtoHref(email, replySubject))}" style="display:inline-block;padding:13px 22px;font-family:${SANS};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">Répondre à ${esc(name)}</a>
         </td></tr>
       </table>
-      <p style="margin:16px 0 0 0;font-family:${MONO};font-size:12px;line-height:2;">
-        <span class="muted" style="color:${C.muted};">réponses rapides :</span><br>
-        <a href="${esc(callDraft)}" class="link" style="color:${C.emeraldText};text-decoration:none;">&#8627; proposer un appel</a><br>
-        <a href="${esc(detailsDraft)}" class="link" style="color:${C.emeraldText};text-decoration:none;">&#8627; demander des précisions</a>
+      <p style="margin:16px 0 0 0;font-family:${SANS};font-size:14px;line-height:2;">
+        <span class="muted" style="color:${C.muted};">Réponses toutes prêtes :</span><br>
+        <a href="${esc(callDraft)}" class="link" style="color:${C.emeraldText};text-decoration:none;">Proposer un appel</a><br>
+        <a href="${esc(detailsDraft)}" class="link" style="color:${C.emeraldText};text-decoration:none;">Demander des précisions</a>
       </p>`,
   });
 
@@ -331,9 +319,9 @@ export function ownerEmail(
     ...(formation ? [`Origine : page formations · ${formation.title}`] : []),
     `Reçu le : ${at}`,
     "",
-    "✂ ---------------------------- message",
+    "Son message :",
     message,
-    "✂ -------------------------------- fin",
+    "---",
     "",
     `Répondre : « Répondre » dans votre messagerie (vers ${email}).`,
   ].join("\n");
@@ -352,7 +340,7 @@ export function confirmationEmail(name: string, subject: string, message: string
     preheader: `Merci ${name} : votre demande #${ref} est bien arrivée. Réponse sous ${RESPONSE_DELAY}.`,
     ref,
     body: `
-      <div class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin:0 0 10px 0;">Demande #${esc(ref)}</div>
+      <div class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};margin:0 0 10px 0;">Demande #${esc(ref)}</div>
       ${headline("Message reçu")}
       <p class="text" style="margin:14px 0 26px 0;font-family:${SANS};font-size:16px;line-height:1.65;color:${C.text};">Merci ${esc(name)}. Votre message est bien arrivé, je le lis attentivement et je vous réponds personnellement sous <strong class="ink" style="color:${C.ink};">${RESPONSE_DELAY}</strong>.</p>
 
@@ -364,13 +352,13 @@ export function confirmationEmail(name: string, subject: string, message: string
         ])}
       </div>
 
-      <div class="muted" style="font-family:${MONO};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin:0 0 8px 0;">La suite</div>
+      <div class="muted" style="font-family:${SANS};font-size:14px;color:${C.muted};margin:0 0 8px 0;">La suite</div>
       <p class="text" style="margin:0 0 12px 0;font-family:${SANS};font-size:15px;line-height:1.65;color:${C.text};">${esc(intro)} Pour gagner du temps, vous pouvez déjà me répondre sur ces points :</p>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 32px 0;">
         ${questions
           .map(
             (q) => `<tr>
-          <td class="link" style="font-family:${MONO};font-size:13px;color:${C.emeraldText};padding:4px 10px 4px 0;vertical-align:top;">&rarr;</td>
+          <td class="link" style="font-family:${SANS};font-size:13px;color:${C.emeraldText};padding:4px 10px 4px 0;vertical-align:top;">•</td>
           <td class="text" style="font-family:${SANS};font-size:15px;line-height:1.55;color:${C.text};padding:4px 0;">${esc(q)}</td>
         </tr>`
           )
@@ -383,7 +371,7 @@ export function confirmationEmail(name: string, subject: string, message: string
         ${receiptRow("Référence", `#${esc(ref)}`)}
       </table>
 
-      ${coupon(message, "votre message")}
+      ${quoted(message, "Votre message")}
 
       <p class="text" style="margin:32px 0 10px 0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.text};">Pour compléter votre demande, répondez simplement à cet email en gardant la référence dans l'objet.</p>
       <p class="text" style="margin:0;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.text};">En attendant : <a href="${SITE}/projects" class="link" style="color:${C.emeraldText};font-weight:600;text-decoration:none;">mes projets</a>, <a href="${SITE}/formations" class="link" style="color:${C.emeraldText};font-weight:600;text-decoration:none;">mes formations</a> ou <a href="${SITE}/blog" class="link" style="color:${C.emeraldText};font-weight:600;text-decoration:none;">le blog</a>.</p>
@@ -400,21 +388,21 @@ export function confirmationEmail(name: string, subject: string, message: string
     "",
     "LA SUITE",
     `${intro} Pour gagner du temps, vous pouvez déjà me répondre sur ces points :`,
-    ...questions.map((q) => `→ ${q}`),
+    ...questions.map((q) => `- ${q}`),
     "",
     `Sujet     : ${subjectLabel}`,
     `Envoyé le : ${at}`,
     `Référence : #${ref}`,
     "",
-    "✂ ---------------------- votre message",
+    "Votre message :",
     message,
-    "✂ -------------------------------- fin",
+    "---",
     "",
     "Pour compléter votre demande, répondez simplement à cet email.",
     `Projets : ${SITE}/projects · Formations : ${SITE}/formations · Blog : ${SITE}/blog`,
     "",
     "Lucas",
-    `— Lucas Troteseil · ${profile.title} · Bordeaux`,
+    `Lucas Troteseil, ${profile.title}, Bordeaux`,
   ].join("\n");
 
   return { html, text };

@@ -116,8 +116,12 @@ export default function PolitiqueConfidentialitePage() {
             accord, au moment de les lancer.
           </p>
           <p className="mt-3">
-            La fréquentation du site est mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne collecte
-            aucune donnée personnelle identifiante et ne suit pas les visiteurs d&apos;un site à l&apos;autre.
+            La fréquentation des pages du site, hors ville et miroir d&apos;essayage, est mesurée avec Cloudflare Web Analytics.
+            Un petit script envoie à Cloudflare la page vue, la page d&apos;où vous venez et les temps de chargement. Selon{" "}
+            <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">Cloudflare</a>,
+            il n&apos;enregistre ni ne lit rien dans votre navigateur (ni cookie, ni stockage local), et votre adresse IP, reçue
+            comme pour toute connexion, est écartée sans être conservée. Ces mesures servent seulement à des statistiques
+            globales, sans suivi d&apos;un site à l&apos;autre.
           </p>
           <p className="mt-3">
             Le formulaire de contact est protégé contre les robots par Cloudflare Turnstile. Ce service analyse des
