@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { TocEntry } from "@/lib/blog-utils";
+import { defilement } from "@/lib/defilement";
 
 export function BlogToc({ entries }: { entries: TocEntry[] }) {
   const [activeId, setActiveId] = useState<string>("");
@@ -46,7 +47,7 @@ export function BlogToc({ entries }: { entries: TocEntry[] }) {
               ].join(" ")}
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById(id)?.scrollIntoView({ behavior: defilement() });
               }}
             >
               {text}

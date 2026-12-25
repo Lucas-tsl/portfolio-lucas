@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectImage } from "@/types/portfolio.types";
+import { defilement } from "@/lib/defilement";
 
 export function ProjectGallery({ images }: { images: ProjectImage[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -10,7 +11,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
   const scrollByAmount = (direction: 1 | -1) => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
+    el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: defilement() });
   };
 
   return (

@@ -94,11 +94,11 @@
       },
       {
         "titre": "Contenus non conformes",
-        "texte": "- Certains contrastes de couleurs peuvent être insuffisants selon les contextes d'affichage.\n- Des composants interactifs (filtres, formulaires) nécessitent une harmonisation ARIA complémentaire.\n- Les animations (Framer Motion) ne sont pas encore systématiquement désactivées via `prefers-reduced-motion`.\n- L'absence d'un lien d'évitement vers le contenu principal."
+        "texte": "- Certains contrastes de couleurs peuvent être insuffisants selon les contextes d'affichage.\n- Des composants interactifs (filtres, formulaires) nécessitent une harmonisation ARIA complémentaire."
       },
       {
         "titre": "Stratégie d'amélioration",
-        "texte": "- Audit régulier des pages prioritaires (Accueil, Blog, Contact, À propos).\n- Correction progressive des contrastes, labels et associations de champs.\n- Intégration de `prefers-reduced-motion` sur toutes les animations.\n- Ajout d'un lien d'évitement vers le contenu principal.\n- Vérification clavier avant chaque mise en production.\n- Mise à jour de la présente déclaration à chaque évolution significative."
+        "texte": "- Audit régulier des pages prioritaires (Accueil, Blog, Contact, À propos).\n- Correction progressive des contrastes, labels et associations de champs.\n- Vérification clavier avant chaque mise en production.\n- Mise à jour de la présente déclaration à chaque évolution significative."
       },
       {
         "titre": "Retour d'information et contact",
