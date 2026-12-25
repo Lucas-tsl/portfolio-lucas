@@ -21,6 +21,10 @@
 #vidPied .vidTitre:empty { display:none; }
 #vidPied .vidTitre { font-weight:600; font-size:14px; color:#fff; }
 #vidPied .vidNote { margin-top:2px; font-size:12px; line-height:1.4; color:rgba(255,255,255,.72); }
+#vidPied .vidNote button { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; cursor:pointer; }
+.vidAccord { display:grid; gap:10px; justify-items:center; box-sizing:border-box; max-height:100%; padding:14px; overflow:auto; line-height:1.4; }
+.vidAccord p { margin:0; } .vidAccord small { font-size:12px; color:rgba(255,255,255,.8); } .vidAccord a { color:inherit; }
+.vidAccord button { min-height:44px; padding:0 16px; border:0; border-radius:99px; background:#fff; color:#17130f; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 #vidPied .vidComptes { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:4px; }
 .vidComptes a { display:inline-flex; align-items:center; gap:7px; min-height:32px; font-size:13px; font-weight:600; color:#fff; text-decoration:none; }
 .vidComptes a:hover { text-decoration:underline; }

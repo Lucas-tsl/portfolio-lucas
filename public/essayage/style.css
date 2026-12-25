@@ -11,7 +11,7 @@ button { font:inherit; color:inherit; cursor:pointer; }
 #accueil { max-width:430px; margin:24px; padding:32px; text-align:center; background:var(--fond); border-radius:18px; }
 #accueil h1 { font-size:26px; line-height:1.2; font-weight:650; margin:18px 0 8px; text-wrap:balance; }
 #accueil .btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:22px 0 16px; }
-.prive { font-size:13px; color:var(--doux); }
+.prive { font-size:13px; color:var(--doux); } .prive a { color:inherit; }
 #msg { color:#a3152b; font-weight:550; margin-top:10px; }
 #msg:empty { display:none; }
 .btns button, #outils button, .fiche button, .fiche a.btn { min-height:44px; padding:0 18px; border-radius:22px; border:1.5px solid var(--jozz); background:#fff; color:var(--jozz); font-weight:600; }

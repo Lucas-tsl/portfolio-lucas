@@ -18,8 +18,8 @@ const PAGE_UPDATED = {
   outils: "2026-12-23",
   cv: "2026-12-24",
   accessibilite: "2026-11-19",
-  mentionsLegales: "2026-12-02",
-  confidentialite: "2026-12-23",
+  mentionsLegales: "2026-12-25",
+  confidentialite: "2026-12-25",
   ville: "2026-12-24", // jeu /ville ET pages des boutiques et produits
   forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
 } as const;

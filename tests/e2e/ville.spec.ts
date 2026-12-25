@@ -214,7 +214,7 @@ test.describe("La ville du Groupe Novi", () => {
     expect(flanc).toBeGreaterThan(0.027);
     expect(epaule).toBeLessThan(flanc * 0.86);   // l'épaule se resserre sous le bouchon ; un cylindre de liquide y dépassait
   });
-  test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant le clic", async ({ page }) => {
+  test("une vidéo de la marque se lit dans la fiche, et rien ne part vers YouTube avant l'accord", async ({ page }) => {
     const appels: string[] = [];
     await page.route(/youtube|ytimg/, (r) => { appels.push(r.request().url()); return r.fulfill({ contentType: "text/html", body: "<title>lecteur</title>" }); });
     await enterCity(page);
@@ -228,6 +228,9 @@ test.describe("La ville du Groupe Novi", () => {
     expect(appels).toEqual([]);
     await videos.first().click();
     await expect(page.locator(".vidTitre")).toHaveText("Découvrir Prune Jasmin");
+    await expect(cadre).toHaveCount(0);
+    expect(appels).toEqual([]);
+    await page.getByRole("button", { name: "Accepter et lire" }).click();
     await expect(cadre).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/kSoUBuS2PgY\?/);
     await expect.poll(() => appels.length).toBeGreaterThan(0);
     // revenir à une photo ou reposer le produit coupe la vidéo
@@ -235,9 +238,14 @@ test.describe("La ville du Groupe Novi", () => {
     await expect(cadre).toHaveCount(0);
     await expect(page.locator("#insPhotoBox")).toBeVisible();
     await videos.nth(1).click();
-    await expect(cadre).toHaveCount(1);
-    await page.locator("#insClose").click();
+    await expect(cadre).toHaveCount(1); // l'accord n'est demandé qu'une fois
+    await page.getByRole("button", { name: "Retirer mon accord" }).click();
     await expect(cadre).toHaveCount(0);
+    await videos.nth(1).click();
+    await expect(page.getByRole("button", { name: "Accepter et lire" })).toBeVisible();
+    await expect(cadre).toHaveCount(0);
+    await page.locator("#insClose").click();
+    await expect(page.locator(".vidAccord")).toHaveCount(0);
   });
 
   test("un paquet se déballe, et la fiche compare les produits et les contenances", async ({ page }) => {

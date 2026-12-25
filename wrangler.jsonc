@@ -18,6 +18,8 @@
       "service": "portfolio-lucas"
     }
   ],
+  // Chaque nuit à 3 h 17 UTC : effacement des données arrivées à terme (src/lib/conservation.ts)
+  "triggers": { "crons": ["17 3 * * *"] },
   // Base des demandes du formulaire de contact (page privée /admin)
   "d1_databases": [
     {
