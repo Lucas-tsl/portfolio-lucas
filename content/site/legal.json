@@ -78,7 +78,7 @@
   },
   "accessibilite": {
     "titre": "Déclaration d'accessibilité",
-    "intro": "Établie le 15 juin 2026 — Mise à jour le 15 juin 2026",
+    "intro": "Établie le 15 juin 2026 — Mise à jour le 25 décembre 2026",
     "sections": [
       {
         "titre": "Introduction",
@@ -110,7 +110,7 @@
       },
       {
         "titre": "Technologies utilisées",
-        "texte": "- **Framework :** Next.js 16.5 (React 19)\n- **Langage :** TypeScript\n- **Styles :** Tailwind CSS v4\n- **Animations :** Framer Motion\n- **Gestion des thèmes :** next-themes\n- **Déploiement :** Vercel"
+        "texte": "- **Framework :** Next.js 16.5 (React 19)\n- **Langage :** TypeScript\n- **Styles :** Tailwind CSS v4\n- **Animations :** Framer Motion\n- **Gestion des thèmes :** next-themes\n- **Déploiement :** Cloudflare Workers"
       },
       {
         "titre": "Technologies d'assistance et navigateurs",
