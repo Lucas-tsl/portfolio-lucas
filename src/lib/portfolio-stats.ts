@@ -28,6 +28,7 @@ const PAGES_CONNUES = new Set([
   "/master/these/gestion",
   "/mentions-legales",
   "/outils",
+  "/outils/simulateur-logement",
   "/politique-confidentialite",
   "/projects",
   "/projects/ville-groupe-novi/boutiques",

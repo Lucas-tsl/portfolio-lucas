@@ -54,6 +54,14 @@ export default function ToolsPage() {
       </header>
       <LignePage className="mt-8" />
 
+      <p className="mt-8 max-w-3xl leading-7 text-zinc-600 dark:text-zinc-400">
+        Nouveau : mon{" "}
+        <Link href="/outils/simulateur-logement" className="font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-400">
+          simulateur logement
+        </Link>{" "}
+        compare vos solutions avec l&apos;APL et la prime d&apos;activité estimées.
+      </p>
+
       <ToolsCatalog categories={TOOL_CATEGORIES} tools={tools} />
 
       <aside className="mt-16 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">

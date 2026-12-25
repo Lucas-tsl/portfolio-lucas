@@ -12,6 +12,7 @@ import outils from "../../content/site/outils.json";
 import parcours from "../../content/site/parcours.json";
 import profil from "../../content/site/profil.json";
 import projets from "../../content/site/projets.json";
+import { BAREMES_MAJ } from "@/lib/simulateur-logement";
 import { BASE_URL } from "@/lib/site";
 
 // Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
@@ -26,7 +27,8 @@ const PAGE_UPDATED = {
   projects: recente("2026-12-23", projets.maj), // liste des projets ET pages détail
   formations: recente("2026-12-02", formations.maj),
   saito: "2026-12-21", // page /saito ET pages /saito/[slug] (documentation)
-  outils: recente("2026-12-23", outils.maj),
+  outils: recente("2026-12-25", outils.maj),
+  simulateur: recente("2026-12-25", BAREMES_MAJ),
   cv: recente("2026-12-24", cv.maj),
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-25",
@@ -57,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/projects`,                  lastModified: new Date(PAGE_UPDATED.projects),        changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/formations`,                lastModified: new Date(PAGE_UPDATED.formations),      changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/outils`,                    lastModified: new Date(PAGE_UPDATED.outils),          changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/outils/simulateur-logement`, lastModified: new Date(PAGE_UPDATED.simulateur),   changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/cv`,                        lastModified: new Date(PAGE_UPDATED.cv),              changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog`,                      lastModified: new Date(latestPost),                   changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog/forum`,                lastModified: new Date(PAGE_UPDATED.forum),           changeFrequency: "daily",   priority: 0.6 },

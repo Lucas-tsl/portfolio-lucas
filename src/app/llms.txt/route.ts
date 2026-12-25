@@ -61,6 +61,7 @@ export async function GET() {
     "",
     `- [À propos](${BASE_URL}/about): parcours, compétences et expériences`,
     `- [Formations](${BASE_URL}/formations): formations proposées`,
+    `- [Simulateur logement](${BASE_URL}/outils/simulateur-logement): comparer des logements avec l'APL et la prime d'activité estimées`,
     `- [Contact](${BASE_URL}/#contact): ${profile.email}`,
     "",
     "## Optional",
