@@ -26,7 +26,7 @@ const QUESTIONS: Champ = {
 };
 
 const image = [
-  lien("src", "Fichier", { aide: "Chemin de l'image dans le site, par exemple /images/projects/navi/accueil.webp." }),
+  lien("src", "Fichier", { photo: true, aide: "Rempli tout seul quand on choisit une photo." }),
   long("alt", "Description de l'image", { aide: "Lue par les lecteurs d'écran et par Google." }),
   { type: "nombre", nom: "width", label: "Largeur (pixels)", requis: true },
   { type: "nombre", nom: "height", label: "Hauteur (pixels)", requis: true },

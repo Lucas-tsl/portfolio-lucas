@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/photos-envoyees.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/photos-envoyees.mjs",
     "build": "next build",
     "start": "next start",
     "cf:build": "opennextjs-cloudflare build",
@@ -58,6 +60,7 @@
     "eslint-config-next": "^15.0.4",
     "eslint-plugin-storybook": "^10.4.5",
     "playwright": "^1.61.0",
+    "sharp": "0.35.5",
     "simple-icons": "^16.40.0",
     "storybook": "^10.4.5",
     "tailwindcss": "^4",

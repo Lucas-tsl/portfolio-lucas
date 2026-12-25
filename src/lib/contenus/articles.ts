@@ -12,7 +12,7 @@ export const CHAMPS_ARTICLE: Champ[] = [
   { type: "lignes", nom: "tags", label: "Mots-clés", aide: "Un par ligne." },
   { type: "texte", nom: "seoTitle", label: "Titre pour Google", aide: "Environ 60 caractères. Le titre est repris si le champ est vide." },
   { type: "long", nom: "description", label: "Description pour Google", aide: "Environ 155 caractères. Le résumé est repris si le champ est vide." },
-  { type: "long", nom: "corps", label: "Texte de l'article", requis: true, aide: "En Markdown : ## pour un titre, ** autour d'un mot important, - pour une liste." },
+  { type: "long", nom: "corps", label: "Texte de l'article", requis: true, markdown: true, aide: "En Markdown : ## pour un titre, ** autour d'un mot important, - pour une liste." },
 ];
 
 const CLES = CHAMPS_ARTICLE.map((c) => c.nom).filter((n) => n !== "corps");

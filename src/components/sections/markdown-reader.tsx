@@ -49,7 +49,8 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedSchemes: ["https", "http", "mailto"],
 };
 
-function renderMarkdown(body: string): string {
+/** Markdown → HTML nettoyé. Sert aussi à l'aperçu des articles dans /admin. */
+export function renderMarkdown(body: string): string {
   const raw = marked.parse(body, { renderer }) as string;
   return sanitizeHtml(raw, SANITIZE_OPTIONS);
 }
