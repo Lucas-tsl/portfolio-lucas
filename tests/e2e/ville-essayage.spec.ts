@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 // Le miroir d'essayage sur téléphone : on en sort d'un geste, et la caméra s'éteint.
-type Fenetre = { __game: { openMirror: () => void }; __pistes?: MediaStreamTrack[] };
+type Fenetre = { __sens: string[]; __game: { openMirror: () => void }; __pistes?: MediaStreamTrack[] };
 
 test.use({
   hasTouch: true, isMobile: true, viewport: { width: 890, height: 411 }, permissions: ["camera"],
@@ -23,7 +23,12 @@ test.describe("Quitter le miroir d'essayage sur téléphone", () => {
   test("par le bouton comme par le retour du téléphone, sans perdre la ville", async ({ page }) => {
     // Garde les pistes de la caméra dans la page du jeu, pour les suivre une fois le miroir fermé
     await page.addInitScript(() => {
-      if (window.parent === window) return;
+      if (window.parent === window) {   // plein écran d'Android, où la ville impose le paysage
+        const sens: string[] = ((window as unknown as Fenetre).__sens = []);
+        Object.defineProperty(document, "fullscreenElement", { get: () => document.documentElement });
+        Object.assign(screen.orientation, { lock: async (s: string) => { sens.push(s); }, unlock: () => { sens.push("libre"); } });
+        return;
+      }
       const md = navigator.mediaDevices, demander = md.getUserMedia.bind(md);
       md.getUserMedia = async (c) => { const f = await demander(c), p = window.parent as unknown as Fenetre; (p.__pistes ??= []).push(...f.getTracks()); return f; };
     });
@@ -41,6 +46,8 @@ test.describe("Quitter le miroir d'essayage sur téléphone", () => {
     await sortie.tap();
     await expect(page.locator("#mirror")).toHaveCount(0);
     expect(await camera(page)).toBe("ended");
+    // Le téléphone tourne librement dans le miroir, la ville reprend le paysage à la sortie
+    expect((await page.evaluate(() => (window as unknown as Fenetre).__sens)).slice(-2)).toEqual(["libre", "landscape"]);
 
     await ouvrir(page);
     await page.evaluate(() => history.back());

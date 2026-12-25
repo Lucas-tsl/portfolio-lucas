@@ -315,13 +315,17 @@ async function analyser() {
 }
 function dire(t) { $('etat').textContent = t || ''; $('etat').hidden = !t; }
 function erreur(t) { $('msg').textContent = t; dire(''); $('accueil').hidden = false; $('vue').hidden = $('outils').hidden = true; }
+// Demander une image couchée à un téléphone tenu droit la fait recadrer en carré : le menton disparaît
+const debout = matchMedia('(orientation:portrait) and (max-width:820px)'), format = () => { const [w, h] = debout.matches ? [720, 1280] : [1280, 720]; return { width:{ ideal:w }, height:{ ideal:h }, resizeMode:{ ideal:'none' } }; };
+/* Téléphone tourné caméra allumée : si l'image n'a pas suivi d'elle-même, on redemande le bon format sans couper la caméra. */
+debout.addEventListener('change', () => setTimeout(() => {
+  if (flux && video && (video.videoHeight > video.videoWidth) !== debout.matches) flux.getVideoTracks()[0].applyConstraints({ facingMode:'user', ...format() }).catch(e => console.warn(e));
+}, 500));
 async function camera() {
   $('msg').textContent = ''; $('bCam').disabled = true;
   try {
     if (!navigator.mediaDevices) throw Object.assign(new Error(), { name:'SansCamera' });
-    // Demander une image couchée à un téléphone tenu droit la fait recadrer en carré : le menton disparaît
-    const [width, height] = matchMedia('(orientation:portrait) and (max-width:820px)').matches ? [720, 1280] : [1280, 720];
-    flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:width }, height:{ ideal:height }, resizeMode:{ ideal:'none' } }, audio:false });
+    flux = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', ...format() }, audio:false });
     $('accueil').hidden = true; await moteur();
     video = document.createElement('video'); video.playsInline = video.muted = true; video.srcObject = flux; await video.play();
     miroir = true; tourne = true; reset(); $('vue').hidden = $('outils').hidden = false; nommer('bStop', 'Couper la caméra', 'Couper'); $('app').classList.add('direct'); versJeu('camera'); boucle();
@@ -331,19 +335,22 @@ async function camera() {
   } finally { $('bCam').disabled = false; }
 }
 /* Sur téléphone, l'image remplit l'écran et suit le visage : il reste entier même si l'appareil est tenu un peu bas. */
-const cadre = { x:.5, y:.5 };
+const cadre = { x:.5, y:.5, t:0, taille:'', net:0 };   // net : jusqu'à cet instant, on se place d'un coup (téléphone tourné, panneau déplié)
 function cadrer(l) {
   if (!telephone.matches || !l) return; const k = Math.max(vue.clientWidth / vue.width, vue.clientHeight / vue.height);
   // du front (10) au menton (152) ; part de l'image à cacher de chaque côté pour amener ce milieu au centre
   const place = (c, boite, taille) => { const reste = boite - taille * k; return reste > -1 ? .5 : Math.min(1, Math.max(0, (boite / 2 - c * k) / reste)); };
-  cadre.x += (place((l[20] + l[304]) / 2, vue.clientWidth, vue.width) - cadre.x) * .15; cadre.y += (place((l[21] + l[305]) / 2, vue.clientHeight, vue.height) - cadre.y) * .15;
+  const t = performance.now(), taille = [vue.clientWidth, vue.clientHeight, vue.width, vue.height].join(); if (taille !== cadre.taille) { cadre.taille = taille; cadre.net = t + 700; }
+  // en temps et non en images : un téléphone lent se recadre aussi vite qu'un rapide
+  const a = t < cadre.net ? 1 : 1 - Math.exp((cadre.t - t) / 300); cadre.t = t;
+  cadre.x += (place((l[20] + l[304]) / 2, vue.clientWidth, vue.width) - cadre.x) * a; cadre.y += (place((l[21] + l[305]) / 2, vue.clientHeight, vue.height) - cadre.y) * a;
   vue.style.objectPosition = `${(cadre.x * 100).toFixed(1)}% ${(cadre.y * 100).toFixed(1)}%`;
 }
 let sans = 0;
 async function boucle() {
   if (!tourne) return;
   if (video.readyState >= 2 && !document.hidden) {
-    const W = video.videoWidth, H = video.videoHeight; if (image.width !== W || image.height !== H) { image.width = W; image.height = H; }
+    const W = video.videoWidth, H = video.videoHeight; if (image.width !== W || image.height !== H) { image.width = W; image.height = H; reset(); }   // image tournée : on ne lisse pas avec l'ancienne
     cx.setTransform(-1, 0, 0, 1, W, 0); cx.drawImage(video, 0, 0); cx.setTransform(1, 0, 0, 1, 0, 0);
     try { let l = await analyser(); if (!tourne) return; if (l) { sans = 0; l = lisser(l, performance.now(), Math.hypot(l[66] - l[526], l[67] - l[527])); } else sans++; dessiner(l); cadrer(l); dire(sans > 12 ? 'Placez votre visage face à la caméra' : ''); }
     catch (e) { console.error(e); couper(false); erreur('Le miroir s’est arrêté. Rechargez la page pour réessayer.'); return; }

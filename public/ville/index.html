@@ -5381,6 +5381,7 @@ function renderActions() {
 }
 /* ---------- v2.3 : miroir d'essayage Jozz Beauty ----------
    Page isolée (/essayage) dans une iframe : ses règles de sécurité sont à part et la caméra n'est demandée que là. */
+const enPaysage = () => { try { Promise.resolve(screen.orientation.lock('landscape')).catch(() => {}); } catch {} };   // Android en plein écran ; ailleurs, refusé sans bruit
 let mirror = null, retour = false;   // retour : on vient de demander nous-mêmes history.back()
 const etapeMiroir = () => { if (!retour && !(history.state && history.state.miroir)) history.pushState({ miroir:true }, ''); };
 function openMirror(onglet, p, essai) {   // essai : articles d'un coffret ou d'une palette (js/essais.js)
@@ -5389,10 +5390,12 @@ function openMirror(onglet, p, essai) {   // essai : articles d'un coffret ou d'
   mirror.innerHTML = `<iframe src="/essayage/index.html${essai ? '?essai=' + encodeURIComponent(JSON.stringify(essai)) : p ? `?produit=${p.gid}&t=${p.t}` : onglet ? '?onglet=' + onglet : ''}" title="Miroir d’essayage Jozz Beauty" allow="camera"></iframe>`; document.body.append(mirror);
   if (locked) { suppressPause = true; document.exitPointerLock(); }
   keys.clear(); setTarget(null); $('resumeHint').classList.add('hidden'); track('panel', 'Jozz Beauty', 'essayage');
+  if (isTouch && document.fullscreenElement) try { screen.orientation.unlock(); } catch {}   // on se regarde aussi téléphone droit ; la ville reprend le paysage à la sortie
   etapeMiroir();   // le bouton retour du téléphone quitte l'essayage, pas la ville
 }
 function closeMirror() {
   if (!mirror) return; mirror.remove(); mirror = null; if (history.state && history.state.miroir && !retour) { retour = true; history.back(); } closedAt = performance.now(); clock.getDelta();
+  if (isTouch && document.fullscreenElement) enPaysage();
   if (!inspecting && !dragMode && !isTouch) showResume();
 }
 addEventListener('message', e => {
@@ -5914,7 +5917,7 @@ $('go').addEventListener('click', () => {
   if (isTouch) {
     dragMode = true; joyEl.classList.remove('hidden'); $('touchUi').classList.remove('hidden'); document.body.classList.add('playing');
     const de = document.documentElement, fs = de.requestFullscreen || de.webkitRequestFullscreen;   // plein écran + paysage (Android ; iPhone : bandeau « tournez »)
-    try { const r = fs && fs.call(de, { navigationUI:'hide' }); Promise.resolve(r).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); } catch {}
+    try { const r = fs && fs.call(de, { navigationUI:'hide' }); Promise.resolve(r).then(enPaysage).catch(() => {}); } catch {}
   }
   else requestLock();
   const arrivee = arriveeDemandee(planEntries());
