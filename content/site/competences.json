@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-24",
+  "maj": "2026-12-25",
   "accueil": [
     {
       "id": "quotidien",
@@ -51,7 +51,7 @@
       "name": "Front-end & Back-end",
       "description": "Conception d'applications web modernes, performantes et maintenables avec une stack orientée TypeScript.",
       "focus": "Next.js, TypeScript, Node.js, React",
-      "level": 85,
+      "level": 86,
       "items": [
         "JavaScript",
         "TypeScript",
