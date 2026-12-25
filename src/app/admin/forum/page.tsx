@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
-import { BASE_BANNED_WORDS } from "@/lib/forum/config";
+import { BASE_BANNED_GROUPS, BASE_BANNED_WORDS } from "@/lib/forum/config";
 import { extraBannedWords, moderationQueue, purgeForumIps, type ModerationItem } from "@/lib/forum/db";
 import { renderForumMarkdown } from "@/lib/forum/markdown";
 import { AdminShell } from "../admin-shell";
@@ -156,8 +156,8 @@ export default async function ForumAdminPage() {
           Mots interdits
         </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Un mot ou une expression par ligne. Comparaison sur le mot entier, sans tenir compte des majuscules, accents, chiffres
-          remplaçant des lettres (v1agra) ni lettres séparées (v.i.a.g.r.a). Un message qui en contient un est refusé.
+          Un mot ou une expression par ligne. Comparaison sur le mot entier, sans tenir compte des majuscules, accents, pluriels,
+          chiffres remplaçant des lettres (v1agra), lettres séparées (v.i.a.g.r.a), répétées (viaaagra) ou masquées (vi*gra). Un message qui en contient un est refusé.
         </p>
         <form action={saveBannedWords} className="mt-4 grid gap-3">
           <label htmlFor="mots-interdits" className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -177,8 +177,17 @@ export default async function ForumAdminPage() {
           </div>
         </form>
         <details className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-          <summary className="cursor-pointer font-medium">Liste de base, toujours active ({BASE_BANNED_WORDS.length} mots)</summary>
-          <p className="mt-2 font-mono text-xs leading-6">{BASE_BANNED_WORDS.join(", ")}</p>
+          <summary className="cursor-pointer font-medium">Liste de base, toujours active ({BASE_BANNED_WORDS.length} mots et expressions)</summary>
+          <dl className="mt-3 grid gap-4">
+            {BASE_BANNED_GROUPS.map((group) => (
+              <div key={group.label}>
+                <dt className="font-medium text-zinc-900 dark:text-zinc-100">
+                  {group.label} ({group.words.length})
+                </dt>
+                <dd className="mt-1 font-mono text-xs leading-6">{group.words.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
         </details>
       </section>
     </AdminShell>

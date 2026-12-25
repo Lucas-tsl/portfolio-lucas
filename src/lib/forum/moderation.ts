@@ -4,12 +4,29 @@ import { BASE_BANNED_WORDS, LINK_ALLOWLIST } from "./config";
 
 const LEET: Record<string, string> = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", $: "s", "!": "i", "€": "e" };
 
-/** Minuscules, sans accents, chiffres et symboles « l33t » remplacés, ponctuation transformée en espaces */
-export function normalize(text: string): string {
+/** Lettres cyrilliques qui ressemblent à des lettres latines, remplacées seulement dans un mot qui mélange les deux */
+const LOOKALIKES: Record<string, string> = { а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i" };
+
+/** Minuscules, sans accents ni caractères invisibles, ligatures et lettres imitées ramenées à l'alphabet latin */
+function toLatin(text: string): string {
   return text
+    .replace(/\p{Cf}/gu, "")
     .toLowerCase()
-    .normalize("NFD")
+    .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .replace(/\p{L}+/gu, (w) => (/[a-z]/.test(w) ? w.replace(/[аеорсухі]/g, (c) => LOOKALIKES[c]) : w));
+}
+
+/**
+ * Chiffres et symboles « l33t » remplacés, ponctuation transformée en espaces.
+ * « ! » n'est une lettre que devant une autre (« v!agra », pas « connard! ») et « @ » qu'à l'intérieur d'un mot
+ * (« s@lope », pas « @pseudo »).
+ */
+export function normalize(text: string): string {
+  return toLatin(text)
+    .replace(/!(?![a-z0-9])|(?<![a-z0-9])@/g, " ")
     .replace(/[013457@$!€]/g, (c) => LEET[c] ?? c)
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
@@ -20,9 +37,28 @@ function joinSpacedLetters(normalized: string): string {
   return normalized.replace(/\b(?:[a-z0-9] ){2,}[a-z0-9]\b/g, (m) => m.replace(/ /g, ""));
 }
 
-/** « viaaagra » → « viagra » : les lettres répétées sont réduites à une seule (appliqué au texte et aux mots) */
-function squeeze(s: string): string {
-  return s.replace(/([a-z])\1+/g, "$1");
+/**
+ * Motif d'un mot interdit (mot entier). À partir de 4 lettres, accepte aussi le pluriel et les lettres répétées :
+ * « viaaagra » est reconnu. Une lettre double reste exigée double : « Niger » et « cône » ne sont pas des injures.
+ */
+function wordPattern(word: string): RegExp | null {
+  const w = normalize(word);
+  if (!w) return null;
+  if (w.replace(/ /g, "").length < 4) return new RegExp(`\\b${w}\\b`);
+  return new RegExp(`\\b${w.replace(/[a-z]/g, "$&+")}s*\\b`);
+}
+
+const BASE_PATTERNS = BASE_BANNED_WORDS.map((word) => ({ word, pattern: wordPattern(word) }));
+
+/** « p*te », « conn**d » : mots dont des lettres sont cachées par des astérisques (une par lettre) */
+function findMaskedWord(text: string, words: readonly string[]): string | null {
+  for (const [masked] of toLatin(text).matchAll(/(?<![a-z0-9*])[a-z]+(?:\*+[a-z]+)+(?![a-z0-9*])/g)) {
+    if (masked.replace(/\*/g, "").length < 3) continue;
+    const pattern = new RegExp(`^${masked.replace(/\*/g, "[a-z]")}$`);
+    const word = words.find((w) => pattern.test(normalize(w)) || pattern.test(`${normalize(w)}s`));
+    if (word) return word;
+  }
+  return null;
 }
 
 /**
@@ -31,18 +67,10 @@ function squeeze(s: string): string {
  */
 export function findBannedWord(text: string, extraWords: readonly string[] = []): string | null {
   const base = normalize(text);
-  const plain = [base, joinSpacedLetters(base)].map((v) => ` ${v} `);
-  const squeezed = plain.map((v) => ` ${squeeze(v.trim())} `);
-  for (const word of [...BASE_BANNED_WORDS, ...extraWords]) {
-    const w = normalize(word);
-    if (!w) continue;
-    if (plain.some((v) => v.includes(` ${w} `))) return word;
-    // Version sans lettres répétées, comparée au texte réduit de la même façon. Ignorée si elle devient trop courte :
-    // « xxx » réduit à « x » bloquerait tout message contenant un « x » isolé (« src=x », « 3 x 2 »).
-    const s = squeeze(w);
-    if (s.replace(/ /g, "").length >= 4 && squeezed.some((v) => v.includes(` ${s} `))) return word;
-  }
-  return null;
+  const versions = [base, joinSpacedLetters(base)];
+  const patterns = [...BASE_PATTERNS, ...extraWords.map((word) => ({ word, pattern: wordPattern(word) }))];
+  const found = patterns.find(({ pattern }) => pattern && versions.some((v) => pattern.test(v)));
+  return found?.word ?? findMaskedWord(text, [...BASE_BANNED_WORDS, ...extraWords]);
 }
 
 // Extensions de domaine fréquentes dans le spam, détectées même sans « http » (ex. « promo-xyz.shop »)
