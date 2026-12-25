@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
+import { LigneVerte } from "@/components/ui/ligne-verte";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -13,15 +14,15 @@ export default function NotFound() {
       className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center"
       id="main-content"
     >
-      {/* Large 404 */}
-      <p
-        className="select-none bg-gradient-to-br from-emerald-500 to-teal-500 bg-clip-text text-[10rem] font-black leading-none tracking-tighter text-transparent sm:text-[14rem]"
-        aria-hidden="true"
-      >
-        404
-      </p>
+      <div className="relative w-screen">
+        <p className="titre select-none text-[clamp(7rem,24vw,17rem)] leading-none text-zinc-900 dark:text-zinc-100" aria-hidden="true">
+          404
+        </p>
+        {/* La sangle plie sous le poids du 404 */}
+        <LigneVerte d="M-5 4 L440 52 Q480 56 720 57 Q960 56 1000 52 L1445 4" hauteur={60} depuis="gauche" className="-bottom-5 left-0 h-14" />
+      </div>
 
-      <h1 className="titre leading-tight mt-4 text-2xl text-zinc-900 dark:text-zinc-100">
+      <h1 className="titre leading-tight mt-14 text-2xl text-zinc-900 dark:text-zinc-100">
         Page introuvable
       </h1>
       <p className="mt-3 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">

@@ -49,7 +49,7 @@ export function SaitoCatalog({
         return (
           <section key={group.value} className="mt-12" aria-labelledby={`group-${group.value}`} hidden={!anyVisible}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id={`group-${group.value}`} className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <h2 id={`group-${group.value}`} className="titre text-2xl text-zinc-900 dark:text-zinc-100">
                 {group.label}
               </h2>
               <p className="text-sm text-zinc-500 dark:text-zinc-400">{group.description}</p>

@@ -17,6 +17,13 @@ const featuredProjects = FEATURED_PROJECT_IDS
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is FeaturedProject => Boolean(p?.featured));
 
+const COVER_SIZES = "(min-width: 1280px) 600px, (min-width: 768px) 46vw, calc(100vw - 3rem)";
+/** L'image d'un projet en deux largeurs : 640 px pour les cartes sur téléphone et petit écran, l'original pour les écrans Retina */
+const coverSrcSet = (cover: { src: string; width: number }, format: "avif" | "webp") => {
+  const base = cover.src.replace(/\.webp$/, "");
+  return `${base}-640.${format} 640w, ${base}.${format} ${cover.width}w`;
+};
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectsSection() {
@@ -67,9 +74,11 @@ export function ProjectsSection() {
                 className="block overflow-hidden border-b border-zinc-200 dark:border-zinc-800"
               >
                 <picture>
-                  <source srcSet={featured.cover.src.replace(/\.webp$/, ".avif")} type="image/avif" />
+                  <source srcSet={coverSrcSet(featured.cover, "avif")} sizes={COVER_SIZES} type="image/avif" />
                   <img
                     src={featured.cover.src}
+                    srcSet={coverSrcSet(featured.cover, "webp")}
+                    sizes={COVER_SIZES}
                     alt=""
                     width={featured.cover.width}
                     height={featured.cover.height}
