@@ -1,5 +1,5 @@
 // Durées de conservation annoncées dans la politique de confidentialité, et effacement des données arrivées à terme.
-// Appelé chaque nuit par worker.ts (tâche planifiée, voir `triggers` dans wrangler.jsonc) et à l'ouverture de /admin.
+// Appelé chaque nuit par worker.ts (tâche planifiée, voir `triggers` dans wrangler.jsonc) et à l'ouverture des pages /admin.
 // Ce module ne dépend ni de Next.js ni d'OpenNext : la tâche planifiée tourne en dehors d'une requête.
 
 import { IP_RETENTION_DAYS } from "./forum/config";
@@ -17,6 +17,17 @@ export function limiteIp(maintenant = new Date()): string {
   return new Date(maintenant.getTime() - IP_RETENTION_DAYS * 86_400_000).toISOString();
 }
 
+/** Compteurs anonymes de la ville : 90 jours, au format AAAA-MM-JJ */
+export const VILLE_STATS_RETENTION_DAYS = 90;
+
+export function limiteStatsVille(maintenant = new Date()): string {
+  return new Date(maintenant.getTime() - VILLE_STATS_RETENTION_DAYS * 86_400_000).toISOString().slice(0, 10);
+}
+
+export async function purgerStatsVille(base: D1Database, maintenant = new Date()): Promise<void> {
+  await base.prepare(`DELETE FROM ville_stats WHERE day < ?1`).bind(limiteStatsVille(maintenant)).run();
+}
+
 export async function purgerDemandes(base: D1Database, maintenant = new Date()): Promise<void> {
   await base.prepare(`DELETE FROM requests WHERE updated_at < ?1`).bind(limiteDemandes(maintenant)).run();
 }
@@ -31,9 +42,9 @@ export async function purgerIpForum(base: D1Database, maintenant = new Date()): 
   ]);
 }
 
-/** Les deux effacements sont indépendants : l'échec de l'un (table pas encore créée) n'empêche pas l'autre. */
+/** Les effacements sont indépendants : l'échec de l'un (table pas encore créée) n'empêche pas les autres. */
 export async function purgerTout(base: D1Database, maintenant = new Date()): Promise<void> {
-  const resultats = await Promise.allSettled([purgerDemandes(base, maintenant), purgerIpForum(base, maintenant)]);
+  const resultats = await Promise.allSettled([purgerDemandes(base, maintenant), purgerIpForum(base, maintenant), purgerStatsVille(base, maintenant)]);
   for (const r of resultats) {
     if (r.status === "rejected") console.error("conservation : effacement impossible,", r.reason instanceof Error ? r.reason.message : r.reason);
   }

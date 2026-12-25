@@ -157,9 +157,11 @@ export default function PolitiqueConfidentialitePage() {
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Le mini-jeu « La ville du Groupe Novi »</h2>
           <p className="mt-3">
             Le jeu (page /ville) compte de façon anonyme ce qui s&apos;y passe : nombre de visites, boutiques visitées,
-            produits pris en main et temps passé, panneaux consultés, clics vers les sites des marques. Ce ne sont que des
-            totaux par jour, sans cookie, sans adresse IP enregistrée, sans pseudo ni identifiant : il est impossible d&apos;y
-            retrouver un visiteur. Ces totaux sont conservés 90 jours dans la base Cloudflare du site.
+            produits pris en main et temps passé, panneaux consultés, fonctions utilisées (vendeur, vidéos, quêtes, miroir
+            d&apos;essayage et looks essayés, jamais une image), ajouts au panier, passages en caisse et commandes fictives,
+            clics vers les sites des marques. Ces mesures servent seulement à savoir ce qui est utilisé et à améliorer le
+            jeu. Ce ne sont que des totaux par jour, sans cookie, sans adresse IP enregistrée, sans pseudo ni identifiant : il est impossible d&apos;y
+            retrouver un visiteur. Ces totaux sont conservés 90 jours dans la base Cloudflare du site, puis effacés automatiquement.
           </p>
           <p className="mt-3">
             Vos réglages et vos statistiques personnelles restent dans votre navigateur (stockage local) et ne sont
