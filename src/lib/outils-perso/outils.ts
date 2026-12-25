@@ -27,7 +27,7 @@ export const estOutil = (v: unknown): v is IdOutil => typeof v === "string" && O
 
 /** Cartes de /admin/outils. `donnees` : l'outil dont la page utilise les données. */
 export const OUTILS_PERSO: { page: string; donnees: IdOutil; titre: string; description: string }[] = [
-  { page: "paie", donnees: "paie", titre: "Fiches de paie", description: "Saisir une fiche et vérifier le brut minimum, le net, l'impôt et le transport." },
+  { page: "paie", donnees: "paie", titre: "Fiches de paie", description: "Lire une fiche en PDF ou la saisir, et vérifier le brut minimum, le net, l'impôt et le transport." },
   { page: "contrat", donnees: "contrat", titre: "Contrat", description: "Dates, salaire par période, et échéances à ne pas manquer." },
   { page: "caf", donnees: "caf", titre: "CAF", description: "Versements comparés à l'estimation, déclarations et démarches." },
   { page: "candidatures", donnees: "candidatures", titre: "Candidatures", description: "Où en est chaque candidature, et qui relancer." },

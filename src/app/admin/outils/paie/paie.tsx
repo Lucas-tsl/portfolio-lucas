@@ -8,6 +8,7 @@ import { lireChamps } from "@/lib/outils-perso/fiches";
 import { Chiffre } from "../../graphiques";
 import { BarreOutil, ListeFiches, appliquer, useDonnees } from "../commun";
 import { discret, nomMois } from "../textes";
+import { ImportPdf } from "./import-pdf";
 
 const ICONES = {
   bon: <CircleCheck aria-label="Correct" size={18} className="mt-0.5 shrink-0 text-emerald-700 dark:text-emerald-400" />,
@@ -53,6 +54,12 @@ export function FichesPaie({ initial, contrat = CONTRAT_VIDE, version, aujourdhu
       </div>
       {doubles.length > 0 && <p className="text-sm font-medium text-amber-800 dark:text-amber-300">Mois saisi deux fois : {doubles.map(nomMois).join(", ")}.</p>}
       <BarreOutil outil={outil} />
+      <ImportPdf
+        fiches={fiches}
+        aujourdhui={aujourdhui}
+        entete={(f) => <Controles controles={controler(f, contrat)} />}
+        garder={(f) => outil.modifier({ fiches: [f, ...fiches.filter((x) => x.id !== f.id)] })}
+      />
       <ListeFiches
         fiches={triees}
         champs={CHAMPS_PAIE}

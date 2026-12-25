@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Fiches de paie", robots: { index: fa
 
 export default function Page() {
   return (
-    <PageOutil outil="paie" titre="Fiches de paie" intro="Recopier les montants d'une fiche : les vérifications se font tout de suite. Aucun PDF n'est envoyé.">
+    <PageOutil outil="paie" titre="Fiches de paie" intro="Lire une fiche en PDF ou recopier ses montants : les vérifications se font tout de suite.">
       {({ donnees, version, aujourdhui }) => <FichesPaie initial={donnees.paie} contrat={donnees.contrat} version={version} aujourdhui={aujourdhui} />}
     </PageOutil>
   );
