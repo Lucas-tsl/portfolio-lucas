@@ -12,6 +12,7 @@ const NOMS = new Map<string, string>([
   ["/cv", "CV"],
   ["/formations", "Formations"],
   ["/outils", "Boîte à outils"],
+  ["/outils/simulateur-logement", "Simulateur logement"],
   ["/saito", "Extensions Saito"],
   ["/projects/ville-groupe-novi/boutiques", "Ville : les quatre boutiques"],
   ...projects.map((p) => [`/projects/${p.id}`, p.title] as const),

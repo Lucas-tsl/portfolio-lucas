@@ -110,7 +110,8 @@ export default function PolitiqueConfidentialitePage() {
             techniques de connexion qui ne sont jamais déposés chez les visiteurs.
           </p>
           <p className="mt-3">
-            Vos préférences (thème clair ou sombre, options d&apos;accessibilité) et, dans la ville, vos réglages, votre panier
+            Vos préférences (thème clair ou sombre, options d&apos;accessibilité), les chiffres saisis dans le simulateur logement
+            (jamais envoyés, effaçables depuis la page) et, dans la ville, vos réglages, votre panier
             et vos looks sont gardés dans le stockage local de votre navigateur. Vous pouvez les effacer à tout moment dans
             les réglages du navigateur. Ces usages sont nécessaires aux fonctions que vous utilisez et ne demandent pas de
             consentement : c&apos;est pourquoi il n&apos;y a pas de bandeau. Seules les vidéos YouTube de la ville demandent votre
