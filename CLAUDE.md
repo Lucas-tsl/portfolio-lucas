@@ -20,7 +20,7 @@ Pour chaque feature ou fix :
 
 ## Stack
 
-- Next.js 15 App Router, TypeScript strict, Tailwind CSS v4
+- Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS v4
 - Framer Motion pour les animations
 - Cloudflare Workers via OpenNext (`wrangler.jsonc`) pour le déploiement — Workers Builds automatique sur push main
 - URL canonique centralisée dans `src/lib/site.ts` (`BASE_URL`)

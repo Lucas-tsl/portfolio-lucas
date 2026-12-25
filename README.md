@@ -56,7 +56,7 @@ Le vert du site est celui de ma slackline. La sangle sort de la photo d'accueil 
 
 | Rôle | Outils |
 |---|---|
-| Site | Next.js 15 (App Router), React 18, TypeScript strict |
+| Site | Next.js 16 (App Router), React 19, TypeScript strict |
 | Style et animations | Tailwind CSS v4, Framer Motion, next-themes |
 | Jeu 3D | Three.js, GLSL, lumière calculée dans Blender, Web Audio, WebRTC |
 | Hébergement | Cloudflare Workers avec OpenNext, D1, Durable Objects, Workers AI |

@@ -1766,15 +1766,15 @@
     {
       "title": "Portfolio (ce site)",
       "id": "portfolio",
-      "summary": "Ce site : Next.js 15 et Tailwind v4 sur Cloudflare Workers, contenu Markdown, formulaire de contact et thème sombre.",
-      "description": "Portfolio personnel conçu et développé from scratch avec Next.js 15 et Tailwind CSS v4. Hébergé sur Cloudflare Workers (OpenNext) avec déploiement continu, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
+      "summary": "Ce site : Next.js 16 et Tailwind v4 sur Cloudflare Workers, contenu Markdown, formulaire de contact et thème sombre.",
+      "description": "Portfolio personnel conçu et développé from scratch avec Next.js 16 et Tailwind CSS v4. Hébergé sur Cloudflare Workers (OpenNext) avec déploiement continu, contenu markdown dynamique, formulaire de contact avec Resend et thème sombre/clair.",
       "role": "Développeur Full-Stack",
       "context": "perso",
       "status": "En production",
       "category": "Site web",
       "year": "2025",
       "technologies": [
-        "Next.js 15",
+        "Next.js 16",
         "TypeScript",
         "Tailwind CSS v4",
         "Resend",
