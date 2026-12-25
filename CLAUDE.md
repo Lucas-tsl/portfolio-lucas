@@ -33,6 +33,7 @@ Pour chaque feature ou fix :
 - `src/components/` — composants partagés et sections
 - `content/site/*.json` : tous les textes du site (profil, projets, parcours, CV, formations, FAQ, outils), modifiables depuis `/admin/contenus`. `src/data/*-data.ts` ne fait que les lire et les typer : ne pas y écrire de texte
 - `src/lib/contenus/` : champs du formulaire admin, contrôles et publication (un enregistrement = un commit sur `main`, secret `GITHUB_CONTENU_TOKEN`). Un champ ajouté au JSON doit l'être aussi dans `champs`/`documents`
+- `src/components/admin/` : barre « Modifier cette page » affichée sur le site à Lucas connecté. Les pages publiques restent statiques et identiques pour tous ; la session est vérifiée par `/api/admin/*`. Nouvelle page modifiable : l'ajouter dans `src/lib/contenus/pages.ts`
 - `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog, docs)
 - `content/blog/` et `content/docs/` — contenu Markdown

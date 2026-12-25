@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BarChart3, Building2, ExternalLink, Inbox, LayoutDashboard, LogOut, MessagesSquare, PenLine } from "lucide-react";
+import { MemoireAdmin } from "@/components/admin/memoire-admin";
 import { logout } from "./actions";
 
 const SECTIONS = [
@@ -28,6 +29,7 @@ const lienDiscret = `${lienMenu} text-zinc-600 hover:bg-zinc-100 hover:text-zinc
 export function AdminShell({ current, titre, intro, actions, children }: Props) {
   return (
     <div data-admin className="mx-auto w-full max-w-7xl lg:flex">
+      <MemoireAdmin connecte />
       <aside className="border-b border-zinc-200 px-4 py-3 dark:border-zinc-800 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-56 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r lg:py-8">
         <p className="titre px-3 text-sm text-zinc-900 dark:text-zinc-100">Espace privé</p>
         <nav aria-label="Sections de l'espace privé" className="mt-2 flex gap-1 overflow-x-auto lg:mt-6 lg:flex-col">

@@ -10,6 +10,7 @@ import { Footer } from "@/components/shared/footer";
 import { CommandPaletteLoader } from "@/components/shared/command-palette-loader";
 import { A11yProvider } from "@/context/accessibility";
 import { Mesure } from "@/components/shared/mesure";
+import { BarreAdminLoader } from "@/components/admin/barre-admin-loader";
 import { BackToTop } from "@/components/shared/back-to-top";
 import "./globals.css";
 import { BASE_URL } from "@/lib/site";
@@ -134,6 +135,8 @@ export default function RootLayout({
         </ThemeProvider>
         {/* Compteurs anonymes du site, lus dans /admin/statistiques */}
         <Mesure />
+        {/* Rien pour les visiteurs : la barre ne se charge que sur un appareil déjà connecté à /admin */}
+        <BarreAdminLoader />
         {/* Cloudflare Web Analytics — sans cookie, jeton public (Web Analytics > lucas-troteseil.fr) */}
         {CF_BEACON_TOKEN && (
           <Script

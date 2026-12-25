@@ -7,8 +7,9 @@ import { estVide, modele, type Champ, type Erreur, type Valeurs } from "@/lib/co
 /** Erreurs renvoyées par la dernière tentative de publication, par chemin (« projets.3.title ») */
 export const ErreursContexte = createContext<Erreur[]>([]);
 
+// 16 px sur téléphone : en dessous, l'iPhone zoome dans la page à chaque champ touché
 const saisie =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm leading-6 text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 aria-[invalid=true]:border-red-600 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100";
+  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base leading-6 text-zinc-900 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 aria-[invalid=true]:border-red-600 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100";
 const petitBouton =
   "rounded-lg p-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-30 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
 export const boutonSecondaire =

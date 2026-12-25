@@ -1,3 +1,4 @@
+import { MemoireAdmin } from "@/components/admin/memoire-admin";
 import { requestLoginLink } from "./actions";
 
 const LINK_MESSAGES: Record<string, { text: string; tone: "ok" | "info" | "error" }> = {
@@ -17,6 +18,7 @@ export function LoginView({ status }: { status?: string }) {
   const message = status ? LINK_MESSAGES[status] : undefined;
   return (
     <main id="main" data-admin className="mx-auto w-full max-w-md px-6 py-20">
+      <MemoireAdmin connecte={false} />
       <h1 className="titre text-3xl text-zinc-900 dark:text-zinc-100">Espace privé</h1>
       <p className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
         Un lien de connexion est envoyé à l&apos;adresse du propriétaire du site. Il fonctionne une seule fois.
