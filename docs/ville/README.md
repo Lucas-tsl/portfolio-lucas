@@ -141,7 +141,7 @@ Une face prise dans une vidéo se range dans `tools/ville/sources/` (`source` da
 - `titre` : court et factuel, sans promesse de santé. `duree` en secondes, `format` `vertical` ou `horizontal`.
 - `produits` : références des produits montrés (`657`, `g:satin-silk`, `*0`). Liste vide pour un film de marque, qui n'apparaît dans aucune fiche.
 
-Les vidéos sont des vignettes à la suite des photos du produit, et se lisent à la place de la grande photo. Sur petit écran, `insLayout()` déplace la galerie dans la fiche. Le navigateur ne demande rien à YouTube avant le clic : les vignettes sont relayées par `/api/ville-vignette/[id]`, qui n'accepte que les identifiants de `videos.json`. Le lecteur est `youtube-nocookie.com`, seul domaine autorisé dans `frame-src` (`next.config.ts` et `public/_headers`). Une iframe YouTube ne peut pas devenir une texture 3D : pour un écran dans la ville, utiliser les extraits `source: "site"`.
+Les vidéos sont des vignettes à la suite des photos du produit, et se lisent à la place de la grande photo. Sur petit écran, `insLayout()` déplace la galerie dans la fiche. Le navigateur ne demande rien à YouTube avant l’accord du visiteur, demandé sur la première vidéo et gardé dans `novi-youtube` : les vignettes sont relayées par `/api/ville-vignette/[id]`, qui n'accepte que les identifiants de `videos.json`. Le lecteur est `youtube-nocookie.com`, seul domaine autorisé dans `frame-src` (`next.config.ts` et `public/_headers`). Une iframe YouTube ne peut pas devenir une texture 3D : pour un écran dans la ville, utiliser les extraits `source: "site"`.
 
 ## Vendeurs IA
 

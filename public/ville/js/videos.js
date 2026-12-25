@@ -1,6 +1,6 @@
 // Vidéos des marques dans la galerie de la fiche produit, en vignettes à la suite des photos : shorts YouTube et extraits
 // hébergés sur les sites des marques. Les données sont dans catalogue/videos.json. Le navigateur ne demande rien à YouTube
-// avant un clic : les vignettes passent par notre serveur (/api/ville-vignette).
+// avant l'accord du visiteur : les vignettes passent par notre serveur (/api/ville-vignette).
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 export const minutes = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -20,12 +20,18 @@ const LOGOS = {
 };
 const LIRE = '<svg class="vidLire" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 
+// Le lecteur YouTube peut déposer des traceurs : la CNIL demande un accord avant de l'activer. Il est gardé sur l'appareil et se retire sous les vidéos.
+const ACCORD = 'novi-youtube';
+const lireAccord = () => { try { return localStorage.getItem(ACCORD) === '1'; } catch { return false; } };
+const garderAccord = oui => { try { if (oui) localStorage.setItem(ACCORD, '1'); else localStorage.removeItem(ACCORD); } catch { /* stockage refusé : l'accord vaut pour cette visite */ } };
+const REGLES = '<a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">Règles de Google</a>';
+
 /**
  * `galerie` : le bloc des photos, qui prend la classe `vid` pendant la lecture. `cadre` : là où la vidéo se lit, à la place de la
  * grande photo. `vignettes` : la rangée des photos. `pied` : titre de la vidéo et comptes de la marque.
  */
 export function creerVideos({ donnees, galerie, cadre, vignettes, pied, son = () => {}, lancee = () => {} }) {
-  let D = { comptes:{}, videos:[] }, enCours = false; const pret = Promise.resolve(donnees).then(d => { if (d) D = d; });
+  let D = { comptes:{}, videos:[] }, enCours = false, accord = lireAccord(); const pret = Promise.resolve(donnees).then(d => { if (d) D = d; });
   /** Vidéos d'un produit : celles qui ne parlent que de lui d'abord, les courts extraits en dernier. */
   function pour(brand, p) {
     const r = refVideo(brand, p), rang = v => (v.source === 'site' ? 100 : 0) + v.produits.length;
@@ -36,12 +42,24 @@ export function creerVideos({ donnees, galerie, cadre, vignettes, pied, son = ()
     if (!enCours) return; enCours = false; cadre.replaceChildren(); galerie.classList.remove('vid', 'large'); titre('');
     vignettes.querySelectorAll('[data-video]').forEach(b => b.classList.remove('on')); son(true);
   }
+  const noter = () => {
+    const n = pied.querySelector('.vidNote'); if (!n) return;
+    n.innerHTML = accord ? 'Vous avez accepté les vidéos YouTube. <button type="button" data-retirer>Retirer mon accord</button>' : 'YouTube ne reçoit rien tant que vous n’avez pas accepté ses vidéos.';
+    if (accord) n.querySelector('[data-retirer]').addEventListener('click', () => { accord = false; garderAccord(false); arreter(); noter(); });
+  };
+  /** Carte affichée à la place de la vidéo, avant la première lecture YouTube. */
+  function demander(v, bouton) {
+    const c = document.createElement('div'); c.className = 'vidAccord';
+    c.innerHTML = `<p>YouTube (Google) lit cette vidéo. Il recevra votre adresse IP et pourra déposer des traceurs pour ses statistiques et ses services.</p><button type="button">Accepter et lire</button><small>Sinon, choisissez une photo : la fiche reste complète. ${REGLES}</small>`;
+    c.querySelector('button').addEventListener('click', () => { accord = true; garderAccord(true); noter(); lire(v, bouton); }); return c;
+  }
   function lire(v, bouton) {
-    arreter(); enCours = true; let e;
-    if (v.source === 'site') { e = document.createElement('video'); Object.assign(e, { src:v.fichier, autoplay:true, loop:true, muted:true, playsInline:true, controls:true }); e.onerror = () => { cadre.textContent = 'Cette vidéo ne répond pas. Essayez-en une autre.'; }; }
+    arreter(); enCours = true; let e; const attend = v.source !== 'site' && !accord;
+    if (attend) e = demander(v, bouton);
+    else if (v.source === 'site') { e = document.createElement('video'); Object.assign(e, { src:v.fichier, autoplay:true, loop:true, muted:true, playsInline:true, controls:true }); e.onerror = () => { cadre.textContent = 'Cette vidéo ne répond pas. Essayez-en une autre.'; }; }
     else { e = document.createElement('iframe'); e.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; e.allowFullscreen = true; e.referrerPolicy = 'strict-origin-when-cross-origin'; e.src = lecteur(v); son(false); }
-    e.title = v.titre; cadre.replaceChildren(e); galerie.classList.add('vid'); galerie.classList.toggle('large', v.format === 'horizontal'); titre(v.titre);
-    vignettes.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === bouton)); vignettes.scrollLeft = bouton.offsetLeft - vignettes.offsetLeft - bouton.offsetWidth; cadre.scrollIntoView({ block:'nearest' }); lancee(v);
+    if (!attend) e.title = v.titre; cadre.replaceChildren(e); galerie.classList.add('vid'); galerie.classList.toggle('large', v.format === 'horizontal'); titre(v.titre);
+    vignettes.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === bouton)); vignettes.scrollLeft = bouton.offsetLeft - vignettes.offsetLeft - bouton.offsetWidth; cadre.scrollIntoView({ block:'nearest' }); if (attend) e.querySelector('button').focus({ preventScroll:true }); else lancee(v);
   }
   function bouton(v) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.video = v.id; b.title = v.titre; b.setAttribute('aria-label', `Lire la vidéo : ${v.titre} (${minutes(v.duree)})`);
@@ -55,7 +73,7 @@ export function creerVideos({ donnees, galerie, cadre, vignettes, pied, son = ()
     arreter(); const L = pour(brand, p), C = D.comptes[brand.id] || {}; pied.classList.toggle('hidden', !L.length); if (!L.length) return 0;
     vignettes.append(...L.map(bouton));
     const compte = (k, nom) => C[k] ? `<a href="${esc(C[k])}" target="_blank" rel="noopener">${LOGOS[k]}${nom}</a>` : '';
-    pied.innerHTML = `<p class="vidTitre" aria-live="polite"></p>${L.some(v => v.source !== 'site') ? '<p class="vidNote">YouTube reçoit votre adresse IP quand vous lancez une de ses vidéos.</p>' : ''}<p class="vidComptes">${compte('youtube', 'YouTube')}${compte('instagram', 'Instagram')}</p>`;
+    pied.innerHTML = `<p class="vidTitre" aria-live="polite"></p>${L.some(v => v.source !== 'site') ? '<p class="vidNote"></p>' : ''}<p class="vidComptes">${compte('youtube', 'YouTube')}${compte('instagram', 'Instagram')}</p>`; noter();
     return L.length;
   }
   galerie.addEventListener('keydown', e => { if (['Space', 'KeyL', 'KeyO'].includes(e.code)) e.stopPropagation(); });   // Espace active la vignette au lieu de tester le produit
