@@ -1,7 +1,9 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { createContext, useContext, useId, useState } from "react";
+import { createContext, useContext, useId, useRef, useState } from "react";
+import { BoutonPhoto, ChoixPhoto, type PhotoPosee } from "./photos";
+import { flushSync } from "react-dom";
 import { estVide, modele, type Champ, type Erreur, type Valeurs } from "@/lib/contenus/champs";
 
 /** Erreurs renvoyées par la dernière tentative de publication, par chemin (« projets.3.title ») */
@@ -33,15 +35,20 @@ export function Formulaire({ champs, valeurs, chemin = "", onChange }: Props) {
             else suite[champ.nom] = v;
             onChange(suite);
           }}
+          // Une photo remplit d'un coup son adresse et ses dimensions
+          onPhoto={(p) => onChange({ ...valeurs, ...Object.fromEntries(champs.filter((c) => c.nom in p).map((c) => [c.nom, p[c.nom as keyof PhotoPosee]])) })}
         />
       ))}
     </div>
   );
 }
 
-function UnChamp({ champ, valeur, chemin, onChange }: { champ: Champ; valeur: unknown; chemin: string; onChange: (v: unknown) => void }) {
+type PropsChamp = { champ: Champ; valeur: unknown; chemin: string; onChange: (v: unknown) => void; onPhoto: (photo: PhotoPosee) => void };
+
+function UnChamp({ champ, valeur, chemin, onChange, onPhoto }: PropsChamp) {
   const id = useId();
   const erreurs = useContext(ErreursContexte);
+  const zone = useRef<HTMLTextAreaElement>(null);
   if (champ.type === "liste") return <Liste champ={champ} valeur={(valeur as Valeurs[]) ?? []} chemin={chemin} onChange={onChange} />;
   if (champ.type === "objet") return <Objet champ={champ} valeur={valeur as Valeurs | undefined} chemin={chemin} onChange={onChange} />;
 
@@ -54,6 +61,16 @@ function UnChamp({ champ, valeur, chemin, onChange }: { champ: Champ; valeur: un
   };
   const texteChange = (e: { target: { value: string } }) => onChange(e.target.value === "" && !champ.requis ? undefined : e.target.value);
   const texte = typeof valeur === "string" ? valeur : "";
+
+  const inserer = (p: PhotoPosee) => {
+    const ici = zone.current?.selectionStart ?? texte.length;
+    const legende = "Décrire la photo";
+    const debut = `${texte.slice(0, ici).trimEnd()}\n\n![`.trimStart();
+    flushSync(() => onChange(`${debut}${legende}](${p.src})\n\n${texte.slice(ici).trimStart()}`));
+    // La description est sélectionnée : il n'y a plus qu'à l'écrire
+    zone.current?.focus();
+    zone.current?.setSelectionRange(debut.length, debut.length + legende.length);
+  };
 
   if (champ.type === "case") {
     return (
@@ -80,8 +97,10 @@ function UnChamp({ champ, valeur, chemin, onChange }: { champ: Champ; valeur: un
           </span>
         )}
       </div>
+      {champ.type === "texte" && champ.photo && <ChoixPhoto src={texte} onPhoto={onPhoto} />}
+      {champ.type === "long" && champ.markdown && <div className="mb-2 flex flex-wrap items-center gap-3"><BoutonPhoto label="Ajouter une photo" onPhoto={inserer} /></div>}
       {champ.type === "texte" && <input {...commun} type={champ.format === "date" ? "date" : "text"} value={texte} onChange={texteChange} />}
-      {champ.type === "long" && <textarea {...commun} rows={champ.nom === "corps" ? 28 : Math.min(9, Math.max(2, Math.ceil(texte.length / 85)))} value={texte} onChange={texteChange} />}
+      {champ.type === "long" && <textarea ref={zone} {...commun} rows={champ.nom === "corps" ? 28 : Math.min(9, Math.max(2, Math.ceil(texte.length / 85)))} value={texte} onChange={texteChange} />}
       {champ.type === "nombre" && (
         <input {...commun} type="number" min={0} value={typeof valeur === "number" ? valeur : ""} onChange={(e) => onChange(e.target.value === "" ? undefined : e.target.valueAsNumber)} />
       )}

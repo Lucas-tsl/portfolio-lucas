@@ -21,7 +21,8 @@
     }
   ],
   // Chaque nuit à 3 h 17 UTC : effacement des données arrivées à terme (src/lib/conservation.ts)
-  "triggers": { "crons": ["17 3 * * *"] },
+  // Toutes les 15 minutes : alerte si une publication n'est pas arrivée en ligne (src/lib/surveillance.ts)
+  "triggers": { "crons": ["17 3 * * *", "*/15 * * * *"] },
   // Base des demandes du formulaire de contact (page privée /admin)
   "d1_databases": [
     {

@@ -27,3 +27,6 @@ tsconfig.tsbuildinfo
 # planches de contrôle de la ville
 .captures/
 __pycache__/
+
+# créées au build par scripts/photos-envoyees.mjs
+public/images/envois/

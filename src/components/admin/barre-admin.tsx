@@ -126,6 +126,7 @@ function Panneau({ page, contenus, fermer }: { page: string; contenus: ContenuDe
           champs={lu.champs}
           depart={lu.depart}
           cible={lu.cible}
+          brouillon={lu.brouillon}
           page={page}
           modifiable
           element={element}

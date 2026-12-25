@@ -4,7 +4,7 @@
 
 type Base = { nom: string; label: string; aide?: string; requis?: boolean };
 export type Champ =
-  | (Base & { type: "texte" | "long"; min?: number; max?: number; format?: "lien" | "date" | "identifiant" })
+  | (Base & { type: "texte" | "long"; min?: number; max?: number; format?: "lien" | "date" | "identifiant"; /** Bouton « Choisir une photo » : remplit aussi `width` et `height` */ photo?: boolean; /** Bouton « Ajouter une photo » dans un texte Markdown */ markdown?: boolean })
   | (Base & { type: "nombre" })
   | (Base & { type: "case" })
   | (Base & { type: "choix"; options: readonly { value: string; label: string }[] })
