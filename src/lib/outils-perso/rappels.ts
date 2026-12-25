@@ -1,0 +1,46 @@
+// Ce qui demande une action, tous outils confondus : affiché en haut de /admin/outils.
+import { prochaineDeclaration } from "./caf";
+import { suiteDe } from "./candidatures";
+import { jours, plusJours } from "./fiches";
+import type { DonneesContrat } from "./contrat";
+import type { ToutesDonnees } from "./outils";
+
+export type Rappel = { date: string; titre: string; page: string };
+/** Un rappel apparaît au plus ce nombre de jours à l'avance */
+export const HORIZON_JOURS = 60;
+const AVANT_FIN_JOURS = 90;
+
+/** Échéances du contrat : celles saisies et celles qui découlent de ses dates */
+export function echeancesContrat({ contrat, periodes, echeances }: DonneesContrat): Rappel[] {
+  return [
+    ...echeances.filter((e) => !e.fait && e.date).map((e) => ({ date: e.date, titre: e.titre || "Échéance", page: "contrat" })),
+    ...periodes.filter((p) => p.du && p.du !== contrat.debut).map((p) => ({ date: p.du, titre: `Le salaire passe à ${String(p.pourcentage).replace(".", ",")} % du SMIC`, page: "contrat" })),
+    ...(contrat.fin
+      ? [
+          { date: plusJours(contrat.fin, -AVANT_FIN_JOURS), titre: "Préparer la suite du contrat (fin dans trois mois)", page: "contrat" },
+          { date: contrat.fin, titre: "Fin du contrat : certificat de travail, solde de tout compte, attestation France Travail", page: "contrat" },
+        ]
+      : []),
+  ];
+}
+
+export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[] {
+  const declaration = d.caf && prochaineDeclaration(d.caf.suivi.declaration, aujourdhui.slice(0, 7));
+  const calcules = d.contrat ? echeancesContrat({ ...d.contrat, echeances: [] }) : [];
+  const saisis = [
+    ...(d.contrat ? echeancesContrat({ ...d.contrat, periodes: [], contrat: { ...d.contrat.contrat, fin: "" } }) : []),
+    ...(d.caf?.demarches ?? []).filter((x) => !x.fait && x.date).map((x) => ({ date: x.date, titre: `CAF : ${x.titre || "démarche"}`, page: "caf" })),
+    ...(d.candidatures?.liste ?? []).flatMap((c) => {
+      const s = suiteDe(c);
+      return s ? [{ ...s, page: c.pays === "japon" ? "japon" : "candidatures" }] : [];
+    }),
+  ];
+  return [
+    // Une action saisie reste affichée en retard tant qu'elle n'est pas faite ; une date calculée disparaît une fois passée
+    ...saisis,
+    ...calcules.filter((r) => r.date >= aujourdhui),
+    ...(declaration ? [{ date: declaration === aujourdhui.slice(0, 7) ? aujourdhui : `${declaration}-01`, titre: "Déclaration trimestrielle à la CAF", page: "caf" }] : []),
+  ]
+    .filter((r) => jours(aujourdhui, r.date) <= HORIZON_JOURS)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}

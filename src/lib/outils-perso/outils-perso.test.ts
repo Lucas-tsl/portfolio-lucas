@@ -92,7 +92,7 @@ describe("/api/admin/outils", () => {
   });
 
   it("chaque outil a un identifiant simple et unique", () => {
-    expect(new Set(OUTILS_PERSO.map((o) => o.id)).size).toBe(OUTILS_PERSO.length);
-    for (const o of OUTILS_PERSO) expect(o.id).toMatch(/^[a-z-]+$/);
+    expect(new Set(OUTILS_PERSO.map((o) => o.page)).size).toBe(OUTILS_PERSO.length);
+    for (const o of OUTILS_PERSO) expect(o.page).toMatch(/^[a-z-]+$/);
   });
 });

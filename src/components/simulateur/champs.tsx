@@ -4,7 +4,7 @@
 import { useId, useState } from "react";
 import { lireNombre } from "@/lib/simulateur-logement";
 
-export const euros = (n: number) => `${(Math.round(n) || 0).toLocaleString("fr-FR")}\u00a0€`;
+export { euros } from "./euros";
 
 export const champ =
   "min-h-11 w-full rounded-lg border border-zinc-400 bg-white px-3 text-base text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 aria-invalid:border-red-600 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100";

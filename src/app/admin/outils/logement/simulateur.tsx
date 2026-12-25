@@ -23,6 +23,7 @@ import {
   type ResultatPerso,
 } from "@/lib/outils-perso/logement";
 import { carte } from "../../graphiques";
+import { AlerteEnregistrement } from "../commun";
 import { useEnregistrement } from "../use-enregistrement";
 import { COULEURS, Courbe, Pastille } from "./courbe";
 
@@ -181,16 +182,7 @@ export function SimulateurPrive({ initial, version, annee }: { initial: DonneesL
       )}
       <input ref={fichier} type="file" accept="application/json,.json" className="hidden" aria-label="Fichier de données" onChange={(e) => { void importer(e.target.files?.[0]); e.target.value = ""; }} />
       {erreurImport && <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-400">{erreurImport}</p>}
-      {(enregistrement === "conflit" || enregistrement === "echec") && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-600 bg-red-50 px-4 py-3 text-sm leading-6 text-red-950 dark:bg-red-950/40 dark:text-red-100">
-          <p>
-            {enregistrement === "conflit"
-              ? "Ces données ont été modifiées dans un autre onglet ou sur un autre appareil. Exporter cette version si elle compte, puis recharger la page."
-              : `L'enregistrement a échoué. ${message || "Vérifier la connexion, puis réessayer."}`}
-          </p>
-          {enregistrement === "echec" && <Button variant="secondary" size="sm" className={bouton} onClick={() => void reessayer()}>Réessayer</Button>}
-        </div>
-      )}
+      <AlerteEnregistrement etat={enregistrement} message={message} reessayer={reessayer} />
 
       <section aria-labelledby="sp-resultat" className={`${carte} p-5 sm:p-6`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
