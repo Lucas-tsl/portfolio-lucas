@@ -1,0 +1,39 @@
+# Contrôle automatique : à chaque proposition de changement, à chaque arrivée sur main
+# (y compris depuis /admin/contenus), et chaque lundi matin.
+name: Contrôle
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Règles de code
+        run: npx eslint src worker.ts
+      - name: Tests
+        run: npx vitest run --project '!storybook'
+      - name: Construction du site
+        run: npm run build
+      - name: Failles connues dans ce qui tourne en ligne
+        run: npm audit --omit=dev --audit-level=high
