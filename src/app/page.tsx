@@ -66,6 +66,16 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
+      {/* Téléphone : la photo d'accueil part avant les scripts. Mêmes fichiers que la première source de HeroSection. */}
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(max-width: 639px)"
+        imageSrcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
