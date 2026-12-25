@@ -14,7 +14,7 @@ describe("contenusDePage", () => {
     expect(contenusDePage("/blog/forum/12")).toEqual([]);
   });
   it("ne cite que des documents existants", () => {
-    for (const page of ["/", "/projects", "/about", "/cv", "/formations", "/outils"]) {
+    for (const page of ["/", "/projects", "/about", "/cv", "/formations", "/outils", "/saito", "/saito/saito-faq", "/master", "/master/these", "/master/these/gestion"]) {
       const contenus = contenusDePage(page);
       expect(contenus.length).toBeGreaterThan(0);
       for (const c of contenus) expect(documentParId(c.nom)).toBeDefined();

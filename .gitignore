@@ -30,3 +30,5 @@ __pycache__/
 
 # créées au build par scripts/photos-envoyees.mjs
 public/images/envois/
+# créé au build par scripts/cv-pdf.mjs
+public/cv.pdf

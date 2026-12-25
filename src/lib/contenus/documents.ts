@@ -3,6 +3,8 @@
 
 import { PROJECT_CATEGORIES, PROJECT_CONTEXT_LABELS } from "@/types/portfolio.types";
 import { TOOL_CATEGORIES } from "@/data/tools-data";
+import { MASTER_CATEGORIES } from "@/data/master-m2-data";
+import { SAITO_GROUPS } from "@/data/saito-data";
 import type { Champ } from "./champs";
 
 export type DocumentSite = {
@@ -123,6 +125,79 @@ const titreTexte = (nom: string, label: string, element: string): Champ => ({
   type: "liste", nom, label, element, titre: "title", requis: true, champs: [texte("title", "Titre"), long("description", "Texte")],
 });
 
+const choix = (nom: string, label: string, valeurs: readonly string[]): Champ => ({ type: "choix", nom, label, requis: true, options: valeurs.map((v) => ({ value: v, label: v })) });
+const jour = (nom: string, label: string, plus = {}) => texte(nom, label, { format: "date", ...plus });
+const COMPETENCES = texte("competences", "Compétences du référentiel", { ...facultatif, aide: "Par exemple C1.1, C5.5." });
+
+const EXTENSION: Champ[] = [
+  texte("slug", "Identifiant", { format: "identifiant", aide: "Dernière partie de l'adresse, et nom du fichier de documentation. Le changer casse les liens déjà partagés." }),
+  texte("name", "Nom"),
+  long("tagline", "Accroche", { aide: "Une phrase, sur les cartes et en sous-titre." }),
+  long("description", "Description", { aide: "Deux ou trois phrases, reprises par Google." }),
+  { type: "choix", nom: "group", label: "Famille", requis: true, options: SAITO_GROUPS },
+  lignes("platforms", "Plateformes", { aide: "WordPress, PrestaShop ou les deux : une par ligne.", parmi: ["WordPress", "PrestaShop"] }),
+  texte("version", "Version", { aide: "Celle de la dernière release publiée." }),
+  choix("woocommerce", "WooCommerce", ["requis", "optionnel", "non"]),
+  lignes("requirements", "Configuration requise"),
+  lien("wordpressOrg", "Page WordPress.org", facultatif),
+  lien("githubUrl", "Dépôt GitHub"),
+  {
+    type: "objet", nom: "prestashop", label: "Module PrestaShop équivalent",
+    champs: [
+      lien("githubUrl", "Dépôt GitHub"), lignes("requirements", "Configuration requise"),
+      texte("version", "Version", { ...facultatif, aide: "Si elle diffère de celle de l'extension WordPress." }), lien("downloadUrl", "Zip à télécharger", facultatif),
+    ],
+  },
+  { type: "objet", nom: "playground", label: "Essai en ligne", champs: [lignes("plugins", "Extensions installées", { aide: "Identifiants WordPress.org, un par ligne." }), lien("url", "Page ouverte")] },
+  lien("downloadUrl", "Zip à télécharger", { ...facultatif, aide: "Module PrestaShop seul." }),
+  { type: "objet", nom: "license", label: "Licence", aide: "GPL v2 si rien n'est rempli.", champs: [texte("label", "Nom"), lien("url", "Lien")] },
+  lignes("articles", "Articles liés", { ...facultatif, aide: "Fin de l'adresse de chaque article, une par ligne." }),
+  { type: "liste", nom: "features", label: "Fonctions", element: "fonction", titre: "title", requis: true, champs: [texte("title", "Titre"), long("text", "Texte")] },
+  { type: "liste", nom: "shortcodes", label: "Shortcodes et blocs", element: "shortcode", titre: "code", champs: [texte("code", "Code"), long("effect", "Effet")] },
+  { type: "liste", nom: "screenshots", label: "Captures d'écran", element: "capture", titre: "alt", champs: image },
+  texte("projectId", "Étude de cas liée", { ...facultatif, format: "identifiant", aide: "Identifiant du projet." }),
+];
+
+const THESE: Champ[] = [
+  {
+    type: "objet", nom: "sujet", label: "Sujet", requis: true,
+    champs: [
+      long("titre", "Titre"), long("entreprise", "Entreprise"), texte("ecole", "École"), texte("mission", "Mission"), long("problematique", "Problématique"),
+      lignes("contexte", "Contexte", { aide: "Un paragraphe par ligne." }), lignes("sousQuestions", "Sous-questions"),
+      { type: "liste", nom: "objectifs", label: "Objectifs", element: "objectif", titre: "objectif", requis: true, champs: [texte("objectif", "Objectif"), texte("indicateur", "Indicateur"), texte("cible", "Cible")] },
+      lignes("solution", "Solution"),
+    ],
+  },
+  {
+    type: "liste", nom: "phases", label: "Phases", element: "phase", titre: "nom", unique: "id", requis: true,
+    champs: [
+      texte("id", "Identifiant", { format: "identifiant" }), texte("nom", "Nom"), jour("debut", "Début"), jour("fin", "Fin"), long("objectif", "Objectif"),
+      texte("partie", "Partie de la thèse"), long("jalon", "Jalon", facultatif),
+      { type: "liste", nom: "taches", label: "Tâches", element: "tâche", titre: "titre", requis: true, champs: [long("titre", "Tâche"), choix("statut", "Statut", ["À faire", "En cours", "Fait"]), COMPETENCES] },
+    ],
+  },
+  {
+    type: "liste", nom: "plan", label: "Plan du dossier", element: "partie", titre: "partie", requis: true,
+    champs: [texte("partie", "Partie"), texte("bloc", "Bloc", facultatif), { type: "nombre", nom: "pages", label: "Pages", requis: true }, COMPETENCES, long("contenu", "Contenu")],
+  },
+  { type: "liste", nom: "risques", label: "Risques", element: "risque", titre: "risque", requis: true, champs: [texte("risque", "Risque"), long("cause", "Cause"), long("action", "Action")] },
+  {
+    type: "liste", nom: "echeances", label: "Échéances", element: "échéance", titre: "titre", requis: true,
+    champs: [jour("date", "Date"), texte("titre", "Titre"), choix("type", "Type", ["Jalon thèse", "Épreuve", "Rendu final", "Soutenance"]), choix("statut", "Statut", ["Confirmée", "Indicative"])],
+  },
+  { type: "liste", nom: "livrables", label: "Livrables", element: "livrable", titre: "nom", requis: true, champs: [texte("nom", "Nom"), texte("format", "Format"), texte("echeance", "Échéance"), lignes("contenu", "Contenu")] },
+];
+
+const ECHEANCES_MASTER: Champ = {
+  type: "liste", nom: "echeances", label: "Échéances", element: "échéance", titre: "titre", unique: "id", requis: true,
+  champs: [
+    texte("id", "Identifiant", { format: "identifiant" }), texte("titre", "Titre"), choix("categorie", "Catégorie", MASTER_CATEGORIES), texte("bloc", "Bloc", facultatif),
+    jour("date", "Date", { ...facultatif, aide: "Vide si l'école ne l'a pas communiquée." }), jour("dateFin", "Date de fin", facultatif), texte("statutDate", "Statut de la date", { aide: "Commence par « Confirmée » pour s'afficher en vert." }),
+    { type: "nombre", nom: "poids", label: "Importance", requis: true, aide: "3 certifiant, 2 noté, 1 entraînement, 0 facultatif." }, texte("poidsLabel", "Importance, en mots"),
+    long("modalite", "Modalité"), long("livrables", "Livrables", facultatif), long("source", "Source", facultatif), long("note", "Note", facultatif),
+  ],
+};
+
 export const DOCUMENTS: DocumentSite[] = [
   {
     id: "profil", titre: "Profil et accueil", description: "Présentation, liens, disponibilité, chiffres clés, sujets du formulaire", page: "/",
@@ -213,8 +288,9 @@ export const DOCUMENTS: DocumentSite[] = [
     ],
   },
   {
-    id: "cv", titre: "CV", description: "Contenu de la page CV, plus court que le parcours. Le PDF à télécharger ne change pas tout seul.", page: "/cv",
+    id: "cv", titre: "CV", description: "Contenu de la page CV, plus court que le parcours. Le PDF à télécharger se met à jour en même temps.", page: "/cv",
     champs: [
+      texte("role", "Métier"), long("disponibilite", "Disponibilité"),
       entreeCv("experience", "Expérience"),
       entreeCv("projets", "Projets"),
       entreeCv("etudes", "Études"),
@@ -256,6 +332,9 @@ export const DOCUMENTS: DocumentSite[] = [
       },
     ],
   },
+  { id: "saito", titre: "Extensions Saito", description: "Textes, versions, liens et captures de chaque extension et module", page: "/saito", champs: [{ type: "liste", nom: "extensions", label: "Extensions", element: "extension", titre: "name", unique: "slug", requis: true, champs: EXTENSION }] },
+  { id: "these", titre: "Mémoire", description: "Sujet, phases et tâches, plan, risques, échéances et livrables", page: "/master/these", champs: THESE },
+  { id: "master", titre: "Mastère", description: "Échéances de l'année : épreuves, modules, rendus", page: "/master", champs: [ECHEANCES_MASTER] },
 ];
 
 export const documentParId = (id: string) => DOCUMENTS.find((d) => d.id === id);

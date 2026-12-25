@@ -1,7 +1,7 @@
 /* Feuille A4 du CV, direction « ligne verte » : toujours en clair, y compris en thème sombre */
 .sheet {
-  position: relative; width: 210mm; height: 297mm; margin-inline: auto; padding: 11mm 16mm 10mm 14mm;
-  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  position: relative; width: 210mm; min-height: 297mm; margin-inline: auto; padding: 11mm 16mm 10mm 14mm;
+  display: flex; flex-direction: column; justify-content: space-between;
   background: #fff; color: #09090b;
   font: 400 8.5pt/1.36 var(--font-geist-sans), sans-serif;
 }
@@ -24,3 +24,5 @@
 .points li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 1.3mm; height: 1.3mm; background: currentColor; }
 .pairs { display: grid; grid-template-columns: 24mm 1fr; row-gap: 0.5mm; }
 .pairs dt { font-weight: 700; }
+/* Marge d'arrondi : sinon l'imprimante peut ajouter une page blanche */
+@media print { .sheet { min-height: 296mm; } }

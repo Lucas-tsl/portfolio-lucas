@@ -78,8 +78,9 @@ function Panneau({ page, contenus, fermer }: { page: string; contenus: ContenuDe
   const quitter = () => abandonner() && fermer();
 
   const element = contenu.type === "document" ? contenu.element : undefined;
-  const titre = element && lu && "depart" in lu
-    ? String((lu.depart[element.liste] as Record<string, unknown>[] | undefined)?.find((e) => e[element.cle] === element.valeur)?.title ?? contenu.titre)
+  const affiche = element && lu && "depart" in lu ? (lu.depart[element.liste] as Record<string, unknown>[] | undefined)?.find((e) => e[element.cle] === element.valeur) : undefined;
+  const titre = affiche
+    ? String(affiche.title ?? affiche.name ?? contenu.titre)
     : lu && "titre" in lu ? lu.titre : contenu.titre;
 
   return (

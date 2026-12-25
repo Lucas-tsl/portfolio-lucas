@@ -9,7 +9,7 @@ export type Champ =
   | (Base & { type: "case" })
   | (Base & { type: "choix"; options: readonly { value: string; label: string }[] })
   /** Liste de textes : un par ligne */
-  | (Base & { type: "lignes"; max?: number })
+  | (Base & { type: "lignes"; max?: number; /** Seules valeurs permises */ parmi?: readonly string[] })
   | (Base & { type: "objet"; champs: Champ[] })
   /** `titre` : champ dont la valeur nomme chaque élément ; `unique` : champ sans doublon */
   | (Base & { type: "liste"; champs: Champ[]; titre: string; element: string; unique?: string });
@@ -65,6 +65,7 @@ export function verifier(champs: Champ[], valeurs: unknown, chemin = ""): Erreur
       case "lignes":
         if (!Array.isArray(v) || v.some((l) => typeof l !== "string" || !l.trim())) refuser("contient une ligne vide");
         else if (champ.max && v.length > champ.max) refuser(`dépasse ${champ.max} lignes`);
+        else if (champ.parmi && v.some((l) => !champ.parmi!.includes(l))) refuser(`n'accepte que : ${champ.parmi.join(", ")}`);
         break;
       case "objet":
         erreurs.push(...verifier(champ.champs, v, `${ici}.`));

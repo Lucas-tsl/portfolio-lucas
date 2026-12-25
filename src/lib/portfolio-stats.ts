@@ -236,12 +236,12 @@ export function construireRapport(lignes: StatRow[], jours: number, debut: strin
   };
 }
 
-export async function rapport(jours: number): Promise<PortfolioReport> {
+export async function rapport(jours: number, aujourdhui = new Date()): Promise<PortfolioReport> {
   const database = await db();
-  const depuis = jour(new Date(Date.now() - (2 * jours - 1) * JOUR_MS));
+  const depuis = jour(new Date(aujourdhui.getTime() - (2 * jours - 1) * JOUR_MS));
   const [lignes, premier] = await database.batch<StatRow>([
     database.prepare(`SELECT day, kind, item, count FROM portfolio_stats WHERE day >= ?1`).bind(depuis),
     database.prepare(`SELECT MIN(day) AS day FROM portfolio_stats`),
   ]);
-  return construireRapport(lignes.results, jours, premier.results[0]?.day ?? null);
+  return construireRapport(lignes.results, jours, premier.results[0]?.day ?? null, aujourdhui);
 }

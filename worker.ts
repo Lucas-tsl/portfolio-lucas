@@ -11,7 +11,9 @@ import type { EnvSalon } from "./src/salon/salon";
 
 export { Salon } from "./src/salon/salon";
 
-const NUIT = "17 3 * * *"; // même texte que dans wrangler.jsonc
+// Mêmes textes que dans wrangler.jsonc
+const NUIT = "17 3 * * *";
+const LUNDI = "0 6 * * MON";
 
 async function lancer(tache: Tache, env: EnvSalon & { ADMIN_SESSION_SECRET?: string }, ctx: ExecutionContext): Promise<void> {
   const signature = await signerTache(tache, env.ADMIN_SESSION_SECRET);
@@ -28,7 +30,7 @@ const worker = {
   // Horaires : `triggers` dans wrangler.jsonc
   async scheduled({ cron }: ScheduledController, env: EnvSalon & { DB: D1Database; ADMIN_SESSION_SECRET?: string }, ctx: ExecutionContext): Promise<void> {
     if (cron === NUIT) return purgerTout(env.DB); // durées annoncées dans la politique de confidentialité
-    await lancer("surveillance", env, ctx);
+    await lancer(cron === LUNDI ? "resume" : "surveillance", env, ctx);
   },
 };
 

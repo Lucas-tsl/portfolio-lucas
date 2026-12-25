@@ -1,6 +1,6 @@
 // Tâches lancées par l'horloge de Cloudflare (`triggers` dans wrangler.jsonc). worker.ts les appelle à travers le site
 // (/api/taches/<nom>), signées avec le secret de l'admin : une adresse connue de tous, mais que lui seul peut déclencher.
-export const TACHES = ["surveillance"] as const;
+export const TACHES = ["surveillance", "resume"] as const;
 export type Tache = (typeof TACHES)[number];
 
 export async function signerTache(tache: string, secret: string | undefined): Promise<string | null> {
