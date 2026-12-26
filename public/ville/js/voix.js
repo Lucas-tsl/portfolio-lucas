@@ -35,6 +35,8 @@ export function creerVoix({ index, sortie, reglages, joueur }) {
   }
 
   return {
+    /** Aucun enregistrement dans cette langue : le réglage du son des vendeurs ne sert à rien. */
+    vide: !Object.keys(index).length,
     existe: (voix, texte) => !!trouver(voix, texte),
     get parle() { return !!encours; },
     /** Charge une phrase à l'avance, pour qu'elle parte sans délai. */

@@ -1,5 +1,5 @@
 // La ville en anglais (/ville/en/) : fabriquée à partir du français par tools/ville/anglais/generer.mjs, avant les tests.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { fabriquer } from "../../tools/ville/anglais/generer.mjs";
@@ -26,10 +26,17 @@ describe("copie anglaise", () => {
     const page = fichiers.get("ville/en/index.html")!;
     for (const [, f] of page.matchAll(/(?:from |import\(|fetch\()['"]\.?\/?((?:en\/)?(?:js|catalogue)\/[^'"?]+)/g)) expect(la(`ville/${f}`), f).toBe(true);
     for (const [f, t] of fichiers) if (f.endsWith(".js")) for (const [, m] of t.matchAll(/(?:from |import\(|import )['"](\.[^'"]+)['"]/g)) expect(la(path.posix.join(path.posix.dirname(f), m)), `${f} : ${m}`).toBe(true);
-    expect(page).toContain('<html lang="en">');
+    expect(page).toContain('<html lang="en"');
     expect(page).toContain('<link rel="canonical" href="https://lucas-troteseil.fr/ville/en/">');
     expect(page).toContain("en/js/");
     expect(page).not.toMatch(/(from|import\()\s*['"]\.\/js\//);
+  });
+});
+
+describe("feuilles de style communes", () => {
+  it("un mot écrit par le CSS passe par une variable, que la page anglaise traduit", () => {
+    const css = ["css/plein-cadre.css", "css/salon.css", "js/essais.css", "js/recherche.css", "js/repere.css", "js/vendeurs.css", "js/videos.css", "js/quetes/quetes.css"].map((f) => readFileSync(path.join(process.cwd(), "public/ville", f), "utf8")).join("");
+    expect(css.match(/content: ?['"][^'"]*[a-zà-ÿ]{2}[^'"]*['"]/gi)).toBeNull();
   });
 });
 

@@ -25,7 +25,8 @@ const NOMS_TRADUITS = ["quetes", "essais"];
 /** Remplacements après traduction : [avant, après, nombre attendu (1 par défaut)]. */
 const APRES = {
   "ville/index.html": [
-    ['<html lang="fr">', '<html lang="en">'],
+    // les trois mots écrits par css/plein-cadre.css
+    ['<html lang="fr">', `<html lang="en" style="--mot-fermer:'Close'; --mot-clic:'Click'; --mot-vous:'You: '">`],
     [`<link rel="canonical" href="${SITE}">`, `<link rel="canonical" href="${SITE}en/">`],
     [`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}en/">`],
     ['content="fr_FR"', 'content="en_GB"'],
