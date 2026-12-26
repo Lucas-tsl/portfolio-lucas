@@ -5,7 +5,7 @@
 
 Écrit public/ville/voix-en/<empreinte>.mp3 et public/ville/catalogue/voix-en.json. On peut interrompre et relancer.
 """
-import argparse, json, multiprocessing, os, subprocess, sys
+import argparse, json, multiprocessing, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -14,13 +14,18 @@ import voix   # tools/ville/voix.py : le dossier parent passe avant celui-ci
 
 decouper = voix.morceaux
 # hors accolades, l'anglais ; entre accolades, un nom français : l'inverse de la version française
-voix.morceaux = lambda dit: [(t, {'fr': 'en', 'en': 'fr'}[g]) for t, g in decouper(dit)]
+# au-delà de 250 lettres, la dernière phrase est dite à part : sinon le modèle s'arrête avant (« call one one two », message d'urgence)
+voix.morceaux = lambda dit: [(p, {'fr': 'en', 'en': 'fr'}[g]) for t, g in decouper(dit) for p in (re.split(r'(?<=[.!?]) (?=[^.!?]+[.!?]$)', t) if len(t) > 250 else [t])]
 voix.SORTIE = voix.RACINE / 'public/ville/voix-en'
 INDEX = voix.RACINE / 'public/ville/catalogue/voix-en.json'
 
 
 def preparer(*b):   # définies ici : chaque processus relit ce fichier, donc applique les réglages ci-dessus
     voix.preparer(*b)
+    from chatterbox.models.t3.inference.alignment_stream_analyzer import AlignmentStreamAnalyzer as Controle
+    controler = Controle.step
+    # chatterbox 0.1.7 plante sur un texte de cinq jetons ou moins (« Hello! ») : on s'y passe de son contrôle, la réécoute note la prise
+    Controle.step = lambda self, logits, **k: controler(self, logits, **k) if self.alignment.shape[1] > 5 else logits
 
 
 def enregistrer(l):
