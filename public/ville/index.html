@@ -581,6 +581,8 @@
 <link rel="modulepreload" href="js/repere.js">
 <link rel="modulepreload" href="js/vendeur-savoir.js">
 <link rel="modulepreload" href="js/plein-cadre.js">
+<link rel="modulepreload" href="js/recherche.js">
+<link rel="modulepreload" href="js/recherche-savoir.js">
 <link rel="preload" href="catalogue/faces/faces.json" as="fetch" crossorigin>
 <link rel="preload" href="catalogue/gamme.json" as="fetch" crossorigin>
 <link rel="preload" href="catalogue/sites.json" as="fetch" crossorigin>
@@ -733,12 +735,13 @@
             <dt><kbd>Souris</kbd></dt><dd>Regarder</dd><dt><kbd>Clic</kbd> <kbd>E</kbd></dt><dd>Interagir</dd>
             <dt><kbd>C</kbd></dt><dd>Vue 1re / 3e personne</dd><dt><kbd>M</kbd></dt><dd>Plan de la ville</dd><dt><kbd>B</kbd></dt><dd>Panier</dd>
             <dt><kbd>T</kbd></dt><dd>L’action proposée en bas de l’écran</dd>
+            <dt><kbd>R</kbd></dt><dd>Rechercher un produit dans les quatre boutiques</dd>
             <dt><kbd>J</kbd></dt><dd>Carnet de quêtes et mini-jeux</dd><dt><kbd>G</kbd></dt><dd>Gestes : maintenir et viser, ou un chiffre</dd><dt><kbd>Entrée</kbd></dt><dd>Écrire dans le chat</dd><dt><kbd>Tab</kbd></dt><dd>Visiteurs, chat et micro</dd>
             <dt><kbd>V</kbd></dt><dd>Micro (ou appuyer pour parler)</dd><dt><kbd>Échap</kbd></dt><dd>Menu et paramètres</dd></dl></div>
           <div><h3>Téléphone (paysage)</h3><dl class="cxKeys">
             <dt>Joystick</dt><dd>Se déplacer, au bord pour courir</dd><dt>Glisser</dt><dd>Regarder</dd>
             <dt>Bouton rond</dt><dd>Prendre ou parler, selon ce que vise le point</dd><dt>Loupe</dt><dd>Regarder de près</dd>
-            <dt>Menu</dt><dd>Plan, panier, quêtes, visiteurs et micro, paramètres</dd></dl></div>
+            <dt>Menu</dt><dd>Recherche, plan, panier, quêtes, visiteurs et micro, paramètres</dd></dl></div>
         </div>
       </section>
       <section data-cx="dev" hidden>
@@ -926,6 +929,7 @@ import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
 import { creerVoix } from './js/voix.js';
 import { creerPleinCadre } from './js/plein-cadre.js';
+import { creerRecherche } from './js/recherche.js';
 import { creerRepere } from './js/repere.js';
 import { poseMarche, poseRepos, regarder, geste, humeur, creerPassants, PAS } from './js/vie.js';
 window.__engineReady = true;
@@ -4027,7 +4031,7 @@ function renderSettings() {
         <div class="skeys"><span><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Se déplacer · <kbd>Maj</kbd> courir</span>
           <span><kbd>E</kbd> / clic</span><span>Interagir</span><span><kbd>C</kbd></span><span>Vue 1re / 3e personne</span>
           <span><kbd>T</kbd></span><span>L’action proposée en bas de l’écran</span><span><kbd>M</kbd></span><span>Plan de la ville</span><span><kbd>Entrée</kbd> <kbd>Tab</kbd></span><span>Chat · visiteurs et micro</span>
-          <span><kbd>V</kbd></span><span>Micro</span></div>
+          <span><kbd>V</kbd></span><span>Micro</span><span><kbd>R</kbd></span><span>Rechercher un produit</span></div>
       </div>
       <div class="spage" data-page="gfx" ${setTab === 'gfx' ? '' : 'hidden'}>
         ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse'], ['medium', 'Moyenne'], ['high', 'Haute']])}
@@ -6006,9 +6010,35 @@ const quetes = await creerQuetes({
     quizOpen = false; closedAt = performance.now(); if (dragMode || isTouch) return; if (clavier) showResume(); else requestLock();
   },
 });
+/* ---------- Recherche par le sens dans les quatre boutiques (js/recherche.js) ---------- */
+/** L'exemplaire en rayon le plus facile à atteindre depuis la porte : la vitrine et l'arrière du comptoir en dernier. */
+function objetEnRayon(brand, ref) {
+  const p = trouver(brand, ref), e = p && planEntries().find(q => q.zone && q.zone.brand === brand); if (!e) return null;
+  const v = new THREE.Vector3(), l = new THREE.Vector3(); let m = null, d = 1e9;
+  for (const o of interactables) {
+    const u = o.userData; if (u.kind !== 'product' || u.brand !== brand || !(u.product === p || (p.gid ? u.product.gid === p.gid : u.product.name === p.name))) continue;
+    o.getWorldPosition(v); e.zone.group.worldToLocal(l.copy(v)); const c = v.distanceTo(e.pos) + (u.rayon?.genre === 'vitrine' ? 100 : l.x < -1.8 && l.z < -3 ? 50 : 0); if (c < d) { d = c; m = o; }
+  }
+  return m;
+}
+/** Entre dans la boutique du produit, le regard vers lui, et l'encadre. Déjà sur place : on ne bouge pas. */
+function rejoindre(brand, objet, infos) {
+  const e = planEntries().find(q => q.zone && q.zone.brand === brand); if (currentZone !== e.zone) player.pos.copy(e.pos);
+  const v = objet.getWorldPosition(new THREE.Vector3()), x = v.x - player.pos.x, z = v.z - player.pos.z;
+  player.yaw = Math.atan2(-x, -z); player.pitch = Math.atan2(v.y - player.pos.y, Math.hypot(x, z)); checkZone(); REPERE.viser(objet, infos);
+}
+const RECHERCHE = creerRecherche({
+  marques:BRANDS, tactile:isTouch, donnees:{ gamme:GAMMES, sites:SITES, conseils:CONSEILS, vendeurs:await lireJson('catalogue/vendeurs.json') || {}, jozz:GAMME },
+  libre:() => started && !inspecting && !planOpen && !quizOpen && !mirror, objet:objetEnRayon, photo:(b, ref) => (trouver(b, ref)?.images || [])[0] || '',
+  aller:rejoindre, prendre:(b, o, infos) => { rejoindre(b, o, infos); openInspect(o); }, compter:() => { stats.panels.recherche = (stats.panels.recherche || 0) + 1; saveStats(); track('panel', '', 'recherche'); },
+  geler:(on, clavier, garder) => {
+    if (on) { quizOpen = true; $('resumeHint').classList.add('hidden'); setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } return; }
+    quizOpen = false; closedAt = performance.now(); if (garder || dragMode || isTouch) return; if (clavier) showResume(); else requestLock();
+  },
+});
 /* ---------- Interface plein cadre (js/plein-cadre.js) : lieu, menu unique, sous-titres du vendeur, action du moment ---------- */
 const CADRE = creerPleinCadre({
-  $, tactile:isTouch, vendeurs:VENDEURS, quetes, joueur:player, loupe:LOUPE, reglages:settings, demarre:() => started, zone:() => currentZone, souris:setFreeMouse,
+  $, tactile:isTouch, vendeurs:VENDEURS, recherche:RECHERCHE, quetes, joueur:player, loupe:LOUPE, reglages:settings, demarre:() => started, zone:() => currentZone, souris:setFreeMouse,
   plan:() => planOpen, ouvrirPlan:openPlan, fermerPlan:closePlan, dessinerCarte:drawMinimap, lieux:() => planEntries().map(e => e.zone ? { x:e.zone.brand.pos[0], z:e.zone.brand.pos[1] } : { x:0, z:0 }),
   fenetre:() => quizOpen && !$('quiz').classList.contains('hidden'), fermerFenetre:c => { if (!$('quiz').classList.contains('hidden')) closeQuiz(c); },
   enMain:() => inspecting, reposer:closeInspect, prendre:o => { if (!quetes.interagir(o)) openInspect(o); }, achat:() => !!(ins.achat && priceCents(ins.achat)),
@@ -6016,7 +6046,7 @@ const CADRE = creerPleinCadre({
   articles:() => cartCount(), ouvrirPanier:openCart, visiteurs:() => net.id ? net.players.size + 1 : 0, ouvrirMenu:() => openMenu('gmCarte'), commandes:() => openAbout('cmd'),
 });
 // crochet de test (sans effet en jeu)
-window.__game = { CADRE, ESSAIS, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
+window.__game = { CADRE, RECHERCHE, ESSAIS, REPERE, VITRINES, interact, quetes, VENDEURS, fluide, lumiere, meteo, toggleOpen, LOUPE, PRESENTOIR, lireEtiquette, walkers, humeur, faceMat, ins, pick, garnir, pasMain:updateMains, rendre:() => renderMain(), saluer, montrer, annuler:() => { mains.lacher(); viderMain(); picking = false; }, mains, gestesMains, ATLAS, person, coudes, sitPose, walkPose, openMirror, closeMirror, buildProduct, BRANDS, convos, startLine, convoNear, bubbles, MULTI, get zone() { return currentZone; }, get cart() { return cart; }, addToCart, openCart, goCheckout, openCheckout, animals, benches, sitDown, player, camera, renderer, interactables, openInspect, pickUp, openPlan, openQuiz, settings, applySettings, setView, me, talkToDev, openTrends, get trend() { return TREND; }, openInspectFor:t => openInspect(t), get shelves() { return interactables.filter(o => o.userData.product); }, get target() { return target; }, get quality() { return qApplied; }, net, toggleMic, blocked, standUp, get seats() { return interactables.filter(o => o.userData.kind === 'seat'); }, get stats() { return stats; },
   start(){ started = true; $('start').classList.add('hidden'); $('mapWrap').classList.remove('hidden'); renderBag(); quetes.demarrer(); } };
 function finishLoading() {
   setLoad('Allumage des lumières…');

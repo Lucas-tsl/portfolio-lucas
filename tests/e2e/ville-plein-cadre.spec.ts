@@ -48,7 +48,7 @@ test.describe("Le plein cadre de la ville", () => {
     await presser(page, "#cMenu");
     await expect(page.locator("#pause")).toBeVisible();
     await expect(page.locator("#pause #minimap")).toBeVisible();
-    for (const nom of ["Plan de la ville", "Panier", "Quêtes", "Visiteurs et chat", "Mon personnage", "Paramètres", "Statistiques", "Commandes", "À propos et règles", "Retour au portfolio"])
+    for (const nom of ["Rechercher un produit", "Plan de la ville", "Panier", "Quêtes", "Visiteurs et chat", "Mon personnage", "Paramètres", "Statistiques", "Commandes", "À propos et règles", "Retour au portfolio"])
       await expect(page.locator("#pause .gmBtn", { hasText: nom })).toBeVisible();
     await presser(page, "#resume");
     await expect(page.locator("#pause")).toBeHidden();

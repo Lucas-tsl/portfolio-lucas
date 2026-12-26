@@ -2,17 +2,8 @@
 // En mode « catalogue », le jeu affiche sa propre réponse. Règles, quota et contrôle : src/lib/ville-vendeur.ts.
 import { NextRequest, NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { memeSite } from "@/lib/ville-origine";
 import { lireDemande, repondreIA } from "@/lib/ville-vendeur";
-
-const HOTES = new Set(["lucas-troteseil.fr", "www.lucas-troteseil.fr", "localhost"]);
-function memeSite(req: NextRequest): boolean {
-  try {
-    const hote = new URL(req.headers.get("origin") ?? "").hostname;
-    return HOTES.has(hote) || hote.endsWith("-portfolio-lucas.lulu-tslpeyo.workers.dev");
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(req: NextRequest) {
   if (!memeSite(req)) return new NextResponse(null, { status: 403 });

@@ -50,13 +50,13 @@ const EXONERATION_APPRENTI = 21622;
 
 const borner = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-function plafonds(l: Logement, zone: Zone) {
+function plafonds(l: Pick<Logement, "mode">, zone: Zone) {
   const reference = l.mode === "couple" ? PLAFOND[zone].couple : PLAFOND[zone].seul;
   return { reference, plafond: l.mode === "coloc" ? reference * 0.75 : reference };
 }
 
 /** Loyer hors charges à partir duquel l'aide au logement baisse */
-export function loyerDegressif(l: Logement, zone: Zone) {
+export function loyerDegressif(l: Pick<Logement, "mode">, zone: Zone) {
   return plafonds(l, zone).plafond * DEGRESSIVITE[zone][0];
 }
 
