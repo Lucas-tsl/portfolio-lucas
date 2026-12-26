@@ -1,15 +1,15 @@
 {
- "note": "Ce que disent les personnages de la ville, et avec quelle voix. Après un changement : python3 tools/ville/voix.py. « timbre » : voix du modèle Supertonic (0 à 4 féminines, 5 à 9 masculines).",
+ "note": "Ce que disent les personnages de la ville, et avec quelle voix. Après un changement : python3 tools/ville/voix.py. « voix » : description de chaque voix, dont le modèle est dans tools/ville/voix-modeles/.",
  "voix": {
-  "ambre": { "timbre": 4, "vitesse": 1 },
-  "basile": { "timbre": 8, "vitesse": 1.04 },
-  "jade": { "timbre": 1, "vitesse": 1 },
-  "florent": { "timbre": 9, "vitesse": 1.06 },
-  "hotesse": { "timbre": 2, "vitesse": 1.03 },
-  "hote": { "timbre": 7, "vitesse": 1 },
-  "conseillere": { "timbre": 3, "vitesse": 1 },
-  "cliente": { "timbre": 0, "vitesse": 1.03 },
-  "lucas": { "timbre": 5, "vitesse": 1.03 }
+  "ambre": "femme, trentaine, chaude et douce",
+  "basile": "homme, quarantaine, baryton rassurant",
+  "jade": "femme, vingt-cinq ans, claire et vive",
+  "florent": "homme, trentaine, grave et calme",
+  "hotesse": "femme, quarantaine, élégante et posée",
+  "hote": "homme, vingt-cinq ans, clair et poli",
+  "conseillere": "femme, trente-cinq ans, attentionnée",
+  "cliente": "jeune femme, enjouée et spontanée",
+  "lucas": "jeune homme, décontracté et enthousiaste"
  },
  "scenes": {
   "senteurs": [

@@ -27,7 +27,7 @@ export function repliques() {
     for (const r of [...etageres, ilot, caisses || table].filter(Boolean)) dire(voix, phraseRayon(r[0]));
     for (const f of fiches) dire(voix, phraseProduit(f));
   }
-  return [...T.values()].map((l) => ({ ...l, ...R.voix[l.voix] }));
+  return [...T.values()];
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(JSON.stringify(repliques()));
