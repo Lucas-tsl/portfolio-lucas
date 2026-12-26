@@ -121,6 +121,14 @@ describe("contrôle de l'IA en anglais", () => {
     ["un lien", "Fraîcheur Pamplemousse is on www.parfum.com."], ["du HTML", "<b>Fraîcheur Pamplemousse</b> will suit you."], ["un autre produit", "Fraîcheur Pamplemousse, or Black Oud, will suit you."],
     ["une fausse identité", "I am a human shop assistant and I recommend Fraîcheur Pamplemousse."], ["un label", "Fraîcheur Pamplemousse is vegan and certified organic."],
   ])("refuse %s", (_, texte) => expect(juge(texte)).toBe(false));
+  it("un type de produit demandé passe avant le besoin", () => {
+    // vu en ligne : l'IA proposait une crème à qui voulait un nettoyant pour peau sèche
+    for (const [langue, message, type, regle] of [["en", "Do you have a gentle cleanser for dry skin?", "Cleanser", "recommend only that type"], ["fr", "Avez-vous un nettoyant doux pour peau sèche ?", "Nettoyant", "recommande seulement ce type"]] as const) {
+      const d = { ...demande("pureden", message), langue }, L = candidats(d);
+      expect(L.slice(0, 2).map((f) => f.type)).toEqual([type, type]);
+      expect(messages(d, L)[0].content).toContain(regle);
+    }
+  });
   it("consignes, fiches et phrase de Physiomins en anglais, sous 40 neurones", () => {
     const d = demande("physiomins", "a salty snack"), L = candidats(d);
     expect(L.some((q) => q.sensible)).toBe(false);
