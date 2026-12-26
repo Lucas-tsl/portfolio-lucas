@@ -138,7 +138,7 @@ export function criteres(message) {
   const non = []; for (const m of p.matchAll(/(?:pas (?:trop |du tout |de |d )*|sans |n aime pas (?:le |la |les |l )?|deteste (?:le |la |les |l )?|evite[rz]? (?:le |la |les |l )?)([a-z]{3,})/g)) if (!/^(plus|trop|cher|tres|savoir|sure?|encore|parfum|sucres?$)/.test(m[1]) || /trop sucre/.test(m[0])) non.push(racine(m[1]));
   return { max: max ? +max[1] * 100 : 0, min: min && !/pas plus de/.test(p) ? +min[1] * 100 : 0, non };
 }
-const developper = (boutique, L) => { const T = new Map(); for (const m of L) { T.set(m, 1); for (const [k, v] of idees[boutique] || []) if (k.has(m)) for (const q of v) if (!T.has(q)) T.set(q, .55); } return T; };
+export const developper = (boutique, L) => { const T = new Map(); for (const m of L) { T.set(m, 1); for (const [k, v] of idees[boutique] || []) if (k.has(m)) for (const q of v) if (!T.has(q)) T.set(q, .55); } return T; };
 /** Les fiches qui répondent le mieux, la meilleure d'abord : [{ f, note }]. Les produits « sensibles » n'y sont jamais, sauf demande de leur type. */
 export function chercher(fiches, message, { limite = 3, sauf = [] } = {}) {
   if (!fiches.length) return [];

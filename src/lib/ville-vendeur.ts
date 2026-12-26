@@ -33,7 +33,7 @@ export function fichesDe(boutique: Boutique): Fiche[] {
   return L;
 }
 
-const propre = (t: unknown, max: number) => (typeof t === "string" ? t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "");
+export const propre = (t: unknown, max: number) => (typeof t === "string" ? t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 /** Valide la demande envoyée par le jeu. Seuls les messages du visiteur sont repris : jamais une « réponse du vendeur » venue du navigateur. */
 export function lireDemande(body: unknown): Demande | null {
@@ -110,17 +110,18 @@ export const coutEstime = (M: { content: string }[]) => Math.ceil((M.reduce((s, 
 /** Part du plafond ouverte à cette heure : un quart à minuit UTC, tout en fin de journée. Un visiteur trop bavard ne vide pas la journée des autres. */
 export const plafondDuMoment = (plafond: number, date = new Date()) => Math.floor(plafond * Math.min(1, 0.25 + (0.75 * (date.getUTCHours() * 60 + date.getUTCMinutes())) / 1200));
 
-type Env = { AI?: { run: (modele: string, entree: unknown, options?: unknown) => Promise<unknown> }; DB?: D1Database; VILLE_IA_DEBIT?: { limit: (o: { key: string }) => Promise<{ success: boolean }> }; VILLE_IA_PLAFOND?: string };
+export type Env = { AI?: { run: (modele: string, entree: unknown, options?: unknown) => Promise<unknown> }; DB?: D1Database; VILLE_IA_DEBIT?: { limit: (o: { key: string }) => Promise<{ success: boolean }> }; VILLE_IA_PLAFOND?: string };
 
 let table: Promise<unknown> | null = null;
 const jour = () => new Date().toISOString().slice(0, 10);
-async function reserver(db: D1Database, cout: number, plafond: number): Promise<boolean> {
+/** Réserve l'usage avant l'appel. `reponses` : 0 pour la recherche, qui partage le quota sans compter comme une réponse de vendeur. */
+export async function reserver(db: D1Database, cout: number, plafond: number, reponses = 1): Promise<boolean> {
   table ??= db.prepare("CREATE TABLE IF NOT EXISTS ville_ia (jour TEXT PRIMARY KEY, neurones INTEGER NOT NULL DEFAULT 0, reponses INTEGER NOT NULL DEFAULT 0, rejets INTEGER NOT NULL DEFAULT 0)").run().catch((e) => { table = null; throw e; });
   await table;
   const r = await db.prepare(
-    `INSERT INTO ville_ia (jour, neurones, reponses) VALUES (?1, ?2, 1)
-     ON CONFLICT (jour) DO UPDATE SET neurones = neurones + excluded.neurones, reponses = reponses + 1 WHERE neurones + excluded.neurones <= ?3
-     RETURNING neurones`).bind(jour(), cout, plafond).first();
+    `INSERT INTO ville_ia (jour, neurones, reponses) VALUES (?1, ?2, ?4)
+     ON CONFLICT (jour) DO UPDATE SET neurones = neurones + excluded.neurones, reponses = reponses + excluded.reponses WHERE neurones + excluded.neurones <= ?3
+     RETURNING neurones`).bind(jour(), cout, plafond, reponses).first();
   return r !== null;
 }
 
