@@ -12,6 +12,8 @@ test("la ville anglaise démarre, le vendeur répond en anglais et les prix sont
   test.setTimeout(180_000);
   const erreurs: string[] = [];
   page.on("pageerror", (e) => erreurs.push(e.message));
+  const voix: string[] = [];
+  page.on("response", (r) => { if (r.url().endsWith(".mp3") && r.url().includes("/voix")) voix.push(`${r.status()} ${new URL(r.url()).pathname.replace(/[^/]+$/, "")}`); });
   await page.goto("/ville/en/index.html");
   await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -24,6 +26,8 @@ test("la ville anglaise démarre, le vendeur répond en anglais et les prix sont
   });
   await expect.poll(() => jeu(page, (g) => g.zone?.brand.id), { timeout: 20_000 }).toBe("senteurs");
   await jeu(page, (g) => g.VENDEURS.ouvrir(g.zone!.brand));
+  // le vendeur salue avec sa voix anglaise, jamais avec la française
+  await expect.poll(() => [...new Set(voix)].filter((v) => !v.startsWith("206")), { timeout: 20_000 }).toEqual(["200 /ville/voix-en/"]);
   const champ = page.locator("#vendeur input");
   await champ.fill("How much is Vanille Chocolat?");
   await champ.press("Enter");

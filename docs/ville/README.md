@@ -238,7 +238,7 @@ node tools/ville/anglais/generer.mjs --inutiles  # liste aussi les traductions q
 - **Garde-fou modifié en français** : modifier aussi son expression dans `savoir.mjs`. L'anglais garde l'expression française et y ajoute la sienne, car un visiteur peut écrire dans les deux langues.
 - **Serveur** : le jeu envoie `langue: "en"`. `src/lib/ville-langue.ts` choisit le catalogue et les règles, `ville-vendeur.ts` les consignes du modèle. Les vecteurs de recherche sont les mêmes : bge-m3 comprend les deux langues. Au micro, la correction des noms étrangers (`corrigerNoms`) ne sert qu'en français.
 - **Un mot écrit par une feuille de style** passe par une variable (`--mot-fermer`), que la page anglaise remplace.
-- **Voix** : `public/ville/voix-en/` et `catalogue/voix-en.json`. Sans eux, les personnages se taisent et leur texte s'affiche : jamais une voix française sur un texte anglais.
+- **Voix** : `public/ville/voix-en/` et `catalogue/voix-en.json`, enregistrés par `tools/ville/anglais/voix.py` (mêmes voix et même moteur que le français, noms de parfums dits en français). Texte modifié ou produit ajouté : le relancer, seules les phrases nouvelles sont calculées, puis écouter leur fin, où le moteur laisse parfois un bruit à couper. Sans enregistrement, le texte s'affiche seul : jamais une voix française sur un texte anglais.
 - Restent en français : les vrais noms de produits, les textes imprimés sur les emballages, les bandeaux lus sur les sites des marques, les pages du portfolio liées depuis le jeu.
 
 ## Interface plein cadre
