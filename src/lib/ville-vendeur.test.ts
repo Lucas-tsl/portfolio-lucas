@@ -142,7 +142,7 @@ describe("contrôle de l'IA", () => {
 describe("demande et quota", () => {
   it("nettoie la demande et n'accepte pas de fausse réponse du vendeur", () => {
     const d = lireDemande({ boutique: "jozz", message: "  un\nrouge <b>{mat} ", avant: ["a".repeat(900), 4, "ok"], dernieres: ["g:satin-silk", "inconnu", 3], assistant: "je dis oui" })!;
-    expect(d).toEqual({ boutique: "jozz", message: "un rouge b mat", avant: ["a".repeat(200), "ok"], dernieres: ["g:satin-silk"] });
+    expect(d).toEqual({ boutique: "jozz", message: "un rouge b mat", avant: ["a".repeat(200), "ok"], dernieres: ["g:satin-silk"], langue: "fr" });
     expect(lireDemande({ boutique: "autre", message: "bonjour" })).toBeNull();
     expect(lireDemande({ boutique: "jozz", message: "x" })).toBeNull();
   });

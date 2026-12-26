@@ -217,6 +217,30 @@ Menu > « Rechercher un produit », ou touche R. « Un truc doux pour l'hiver »
 - **Coût** : environ 0,02 neurone par recherche, pris sur le même plafond que les vendeurs (`ville_ia`). Limite : 8 recherches par minute et par visiteur.
 - **Changer de modèle** : `MODELE_SENS` et `envies.py` ensemble, puis revoir `SEUIL` dans `recherche-savoir.js`.
 
+## La ville en anglais
+
+`/ville/en/` et son miroir `/essayage/en/` sont **fabriqués** à partir du français, avant chaque build, chaque `npm run dev` et chaque lancement des tests. Ces dossiers ne sont pas versionnés : ne jamais y écrire, corriger le français ou un dictionnaire.
+
+```bash
+node tools/ville/anglais/generer.mjs             # fabrique et liste les textes encore en français
+node tools/ville/anglais/generer.mjs --inutiles  # liste aussi les traductions qui ne servent plus
+```
+
+| Fichier de `tools/ville/anglais/` | Contenu |
+| --- | --- |
+| `page.json`, `code.json` | Textes des pages HTML et des modules : `{ "français": "anglais" }`. `{0}` est un trou du gabarit, `<1>` une balise. `"fichier::texte"` ne vaut que pour ce fichier |
+| `catalogue.json`, `fiches.json` | Textes des fichiers du catalogue et descriptions des produits, ligne par ligne |
+| `noms.json` | Nom anglais d'un produit au nom français. Le vrai nom reste affiché ; l'anglais s'y ajoute sur la fiche et sert à la recherche |
+| `savoir.mjs` | Ce que comprennent et disent les vendeurs et la recherche, expression par expression |
+| `generer.mjs` | Remplacements de code (prix `€39.00`, chemins, `langue`), avec le nombre attendu : le script s'arrête si un passage a changé |
+
+- **Nouveau texte ou nouveau produit** : `src/lib/ville-anglais.test.ts` échoue et nomme le texte sans traduction. L'ajouter au dictionnaire, relancer. Un mot seul sans accent peut lui échapper dans un module : regarder l'écran.
+- **Garde-fou modifié en français** : modifier aussi son expression dans `savoir.mjs`. L'anglais garde l'expression française et y ajoute la sienne, car un visiteur peut écrire dans les deux langues.
+- **Serveur** : le jeu envoie `langue: "en"`. `src/lib/ville-langue.ts` choisit le catalogue et les règles, `ville-vendeur.ts` les consignes du modèle. Les vecteurs de recherche sont les mêmes : bge-m3 comprend les deux langues. Au micro, la correction des noms étrangers (`corrigerNoms`) ne sert qu'en français.
+- **Un mot écrit par une feuille de style** passe par une variable (`--mot-fermer`), que la page anglaise remplace.
+- **Voix** : `public/ville/voix-en/` et `catalogue/voix-en.json`, enregistrés par `tools/ville/anglais/voix.py` (mêmes voix et même moteur que le français, noms de parfums dits en français). Texte modifié ou produit ajouté : le relancer, seules les phrases nouvelles sont calculées, puis écouter leur fin, où le moteur laisse parfois un bruit à couper. Sans enregistrement, le texte s'affiche seul : jamais une voix française sur un texte anglais.
+- Restent en français : les vrais noms de produits, les textes imprimés sur les emballages, les bandeaux lus sur les sites des marques, les pages du portfolio liées depuis le jeu.
+
 ## Interface plein cadre
 
 La 3D occupe tout l'écran. En haut, le nom du lieu, le panier s'il n'est pas vide, et Menu. En bas, l'action du moment et ce que vise le regard. `plein-cadre.js` n'a pas d'état propre : il relit celui du jeu et appelle les fonctions existantes, reçues dans `creerPleinCadre(ctx)`.

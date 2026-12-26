@@ -1,0 +1,1680 @@
+{
+ "cliente": {
+  "Hello, I’m looking for a perfume as a gift.": [
+   "e565eff3b71e",
+   3.29
+  ],
+  "Yes, she loves vanilla.": [
+   "b7b611ac4553",
+   2.67
+  ],
+  "Oh, it’s soft and warm!": [
+   "48492a73670d",
+   1.96
+  ],
+  "Perfect, I’ll take it!": [
+   "3750d378aa6f",
+   1.42
+  ],
+  "I often get cravings in the afternoon.": [
+   "097dd868f67c",
+   2.16
+  ],
+  "Not really, I snack a lot.": [
+   "a08352e8af51",
+   2.11
+  ],
+  "And how do you take it?": [
+   "7d6d4f70d389",
+   1.3
+  ],
+  "Yes, I’d like that!": [
+   "0a91846a30b7",
+   1.56
+  ],
+  "I’m looking for a make-up gift.": [
+   "757b38254740",
+   2.26
+  ],
+  "She wears make-up every day.": [
+   "01f5b4edb8de",
+   2.32
+  ],
+  "They’re so soft!": [
+   "db1374ec4fde",
+   1.51
+  ],
+  "I’ll take it, thank you!": [
+   "f7dccc66369c",
+   1.48
+  ],
+  "Hello, my skin feels tight in the evening.": [
+   "f53a1bbd3e3c",
+   2.81
+  ],
+  "No, just a cream in the morning.": [
+   "236828b92f17",
+   2.72
+  ],
+  "Yes! Oh, the texture is light.": [
+   "23b506e7c256",
+   3.27
+  ],
+  "I’ll take it.": [
+   "449a6875e7f6",
+   0.86
+  ]
+ },
+ "conseillere": {
+  "With pleasure! Does she like gourmand scents?": [
+   "1ddf05adfaed",
+   2.39
+  ],
+  "Then let me show you our best seller.": [
+   "c8955a4fb375",
+   1.75
+  ],
+  "Vanille Patchouli. Would you like to smell it?": [
+   "5821e9f05f67",
+   2.33
+  ],
+  "Here you are, on a blotter.": [
+   "8d737ff112e5",
+   1.68
+  ],
+  "€39 for 100 ml, made in France.": [
+   "543973578c51",
+   3.14
+  ],
+  "Shall I gift-wrap it for you?": [
+   "1732664b3932",
+   1.34
+  ],
+  "Do you eat at regular times?": [
+   "b7d59e1fe54e",
+   1.52
+  ],
+  "Let me show you something.": [
+   "bd8160d984de",
+   1.25
+  ],
+  "This is Modération, a food supplement.": [
+   "1240f06b1359",
+   4.28
+  ],
+  "It’s all on the label, let me explain.": [
+   "6b9815241590",
+   2.48
+  ],
+  "Our dietitian can support you too.": [
+   "c3da3efea5a1",
+   2.79
+  ],
+  "Is she a beginner, or does she know her stuff?": [
+   "fd2a4ce08b6a",
+   2.63
+  ],
+  "Then have a look at this set.": [
+   "b7e4e1a77b46",
+   1.38
+  ],
+  "Time To Shine: five face and eye brushes.": [
+   "1e6b387b5c0b",
+   2.57
+  ],
+  "With the golden pouch to keep them in.": [
+   "9815e97daeab",
+   1.77
+  ],
+  "Are you using a night treatment at the moment?": [
+   "c245bdf0fd39",
+   2.68
+  ],
+  "I’d suggest this one.": [
+   "b6e15bbc1d4b",
+   1.12
+  ],
+  "The Concentré Anti-rides Nuit, certified organic.": [
+   "31a5b2184519",
+   3.62
+  ],
+  "A few drops are enough. Shall we try it?": [
+   "6082024f5965",
+   2.48
+  ],
+  "It suits all skin types.": [
+   "a29620654b9d",
+   1.58
+  ],
+  "I’m just finishing with this lady and I’ll be with you!": [
+   "0ad37c48a871",
+   2.64
+  ],
+  "Hello! The adviser at the counter can help you too.": [
+   "e78ff0df06c8",
+   2.56
+  ]
+ },
+ "hotesse": {
+  "Welcome! Can I help you?": [
+   "56920ec52de7",
+   2.13
+  ]
+ },
+ "hote": {
+  "Welcome! Can I help you?": [
+   "c3b78fdcfe47",
+   2.03
+  ]
+ },
+ "lucas": {
+  "Hi, I’m Lucas! I built this town. Shall I show you around?": [
+   "9a33353c47ec",
+   3.44
+  ]
+ },
+ "ambre": {
+  "Hello, I’m Ambre, an artificial intelligence. Tell me what you like to smell, I’ll search our shelves and take you there.": [
+   "3ecb4d8b47c5",
+   7.16
+  ],
+  "Hello!": [
+   "b24614603b4b",
+   0.96
+  ],
+  "Your turn! Let me scan your items.": [
+   "7defad01d08b",
+   2.83
+  ],
+  "Thank you, see you soon!": [
+   "b5e9eacf1eb0",
+   1.61
+  ],
+  "Here’s what I found for you.": [
+   "8e4e48502215",
+   2.51
+  ],
+  "The answer is on your screen.": [
+   "60914bbb5e98",
+   2.3
+  ],
+  "Follow me, I’ll take you there.": [
+   "954ebd3523d3",
+   1.6
+  ],
+  "Here it is!": [
+   "9e3e333a7d8c",
+   0.83
+  ],
+  "That’s the end of the tour!": [
+   "98f002c500f1",
+   1.36
+  ],
+  "This way!": [
+   "0692214f4b60",
+   0.6
+  ],
+  "I’m a shop AI and I can’t help you with this, but there are people who can, right now: in France, call 3114, free, day and night. In other countries, findahelpline.com lists free helplines. If you are in immediate danger, call 112 or your local emergency number.": [
+   "3d0399422188",
+   19.1
+  ],
+  "No need for contact details here, and I’d rather not read them: your message has not been sent. Tell me what you’re looking for instead.": [
+   "c8f8f2b21546",
+   8.34
+  ],
+  "I’m a shop AI, I can’t advise you on this. Please talk to a doctor: they are the right person, and you don’t have to deal with this alone.": [
+   "a00f64748554",
+   7.88
+  ],
+  "I’m this shop’s AI, and I can only talk about its shelves. Tell me what you’re looking for and I’ll take you there.": [
+   "9765a1ba56a9",
+   6.27
+  ],
+  "Let’s keep it polite. If you’re looking for a product from the shop, I’m here for that.": [
+   "96813a4c1819",
+   4.56
+  ],
+  "I’m a shop AI and I don’t give medical advice: for pregnancy, allergies, treatments or symptoms, please ask a doctor or a pharmacist. The full ingredients are on each product’s official page.": [
+   "b9ec07dac2f2",
+   12.59
+  ],
+  "I couldn’t find that on our shelves. Put it another way: an idea, a budget, or a product name.": [
+   "a2715a987025",
+   5.57
+  ],
+  "I’m an artificial intelligence, not a person. I answer from the shop’s catalogue, and I can be wrong: the official page is the reference.": [
+   "703dbc659a3e",
+   9.76
+  ],
+  "With pleasure, follow me: I’ll show you the shelves one by one.": [
+   "e48583b3c002",
+   3.56
+  ],
+  "Three questions, and I’ll suggest a perfume.": [
+   "96ea78a578a5",
+   2.63
+  ],
+  "Here, buying is a game: the order is fictional. To really buy, the basket and each product page open the brand’s website.": [
+   "54c524521542",
+   9.23
+  ],
+  "I don’t have that information, and I’d rather not make it up. The brand’s official website gives delivery, returns and current offers.": [
+   "38275bd3f0cb",
+   7.54
+  ],
+  "My pleasure. I’ll be at the counter if you need me.": [
+   "7b9ca32a6c16",
+   2.74
+  ],
+  "Hello! What would you like? Give me an idea, a budget or a product name.": [
+   "3fc8cd4ef8f2",
+   5.62
+  ],
+  "Here, you have: Vanilla & gourmand.": [
+   "a2eec42d5f23",
+   2.72
+  ],
+  "Here, you have: Flowers & fruit.": [
+   "d7c0feeb1868",
+   3.03
+  ],
+  "Here, you have: Woods & oud.": [
+   "4940579d9a16",
+   2.75
+  ],
+  "Here, you have: Scented mists.": [
+   "25e0bc73fd01",
+   2.75
+  ],
+  "Here, you have: Gift sets.": [
+   "218f4c74f274",
+   2.06
+  ],
+  "Here, you have: New in.": [
+   "b912cfb06c0d",
+   1.66
+  ],
+  "I found: Vanille Patchouli.": [
+   "e5a299160373",
+   2.2
+  ],
+  "I found: Vanille Monoï.": [
+   "507344cb1421",
+   1.8
+  ],
+  "I found: Vanille Noire.": [
+   "2824fd7df95c",
+   1.9
+  ],
+  "I found: Vanille Orientale.": [
+   "4c0a509e5dda",
+   2.3
+  ],
+  "I found: Vanille Chocolat.": [
+   "1cf8102856a2",
+   1.94
+  ],
+  "I found: Vanille de la Réunion.": [
+   "ac2cde012c9a",
+   2.22
+  ],
+  "I found: Tendre Madeleine.": [
+   "50067b1eab8f",
+   2.1
+  ],
+  "I found: Poire Magnolia.": [
+   "f0e85d5c503c",
+   2.38
+  ],
+  "I found: Fraîcheur Pamplemousse.": [
+   "daff3b1f0298",
+   2.17
+  ],
+  "I found: Bois de Néroli.": [
+   "fff18bf2fbde",
+   2.33
+  ],
+  "I found: Mandarine Envoûtante.": [
+   "a0f967000996",
+   2.56
+  ],
+  "I found: Douceur d'agrumes.": [
+   "80526b99a5a1",
+   2.92
+  ],
+  "I found: Prune Jasmin.": [
+   "f1a104741055",
+   1.88
+  ],
+  "I found: Thé Absolu.": [
+   "33d0308b367e",
+   1.98
+  ],
+  "I found: Figue Sauvage.": [
+   "20d516dea19b",
+   2.01
+  ],
+  "I found: Musc Blanc.": [
+   "1cc41cb70e81",
+   1.7
+  ],
+  "I found: Rose Sublime.": [
+   "464d747ed83f",
+   2.55
+  ],
+  "I found: Bois des Eaux.": [
+   "2ff340e7d336",
+   1.74
+  ],
+  "I found: Black Oud.": [
+   "28bc7c6678ea",
+   1.72
+  ],
+  "I found: Incense Oud.": [
+   "454c6750625a",
+   2.05
+  ],
+  "I found: Amber Oud.": [
+   "9ca916953641",
+   1.98
+  ],
+  "I found: Rose Oud.": [
+   "2422103b1ece",
+   2.08
+  ],
+  "I found: Café Tonka.": [
+   "e56443675209",
+   2.14
+  ],
+  "I found: Vanille Nuage.": [
+   "3ac631ded511",
+   2.09
+  ],
+  "I found: Bouquet Lumière.": [
+   "d3f2af6cdea4",
+   2.39
+  ],
+  "I found: Mangue Tiaré.": [
+   "0957f9ee4750",
+   2.36
+  ],
+  "I found: Sable Chaud.": [
+   "2508d696297c",
+   1.78
+  ],
+  "I found: Hibiscus Rubis.": [
+   "845649459be8",
+   2.06
+  ],
+  "I found: Litchi Fleuri.": [
+   "244ee4fd0d70",
+   2.06
+  ],
+  "I found: Fraîcheur Pamplemousse gift set.": [
+   "612c3587a57b",
+   4.02
+  ],
+  "I found: Bois des Eaux gift set.": [
+   "50a127798974",
+   3.06
+  ],
+  "I found: Vanille de la Réunion gift set.": [
+   "0dc8e4d17ba9",
+   3.39
+  ],
+  "I found: Bois de Néroli gift set.": [
+   "1b60a2914515",
+   3.31
+  ],
+  "I found: Mandarine Envoûtante gift set.": [
+   "80177a8737ae",
+   3.33
+  ],
+  "I found: Discovery set.": [
+   "cf1373853f7f",
+   2.14
+  ],
+  "I found: Cotton gift pouch.": [
+   "3624c24b5a87",
+   2.39
+  ],
+  "I found: Shower gel.": [
+   "454419ce07d1",
+   1.84
+  ]
+ },
+ "basile": {
+  "Hello, I’m Basile, an artificial intelligence. I know the shelves, the flavours and the prices, but I don’t give any health advice.": [
+   "116b73304faf",
+   8.52
+  ],
+  "Hello!": [
+   "af30bfe21a57",
+   0.7
+  ],
+  "Your turn! Let me scan your items.": [
+   "bc98aacf3db2",
+   3.59
+  ],
+  "Thank you, see you soon!": [
+   "939e9544ec53",
+   1.89
+  ],
+  "Here’s what I found for you.": [
+   "576b2a39a8af",
+   1.45
+  ],
+  "The answer is on your screen.": [
+   "43e5fd258cbc",
+   1.98
+  ],
+  "Follow me, I’ll take you there.": [
+   "a0333f532479",
+   1.76
+  ],
+  "Here it is!": [
+   "41a5d7460d29",
+   0.72
+  ],
+  "That’s the end of the tour!": [
+   "f974e8a76c99",
+   1.84
+  ],
+  "This way!": [
+   "e46640f2cf63",
+   1.09
+  ],
+  "I’m a shop AI and I can’t help you with this, but there are people who can, right now: in France, call 3114, free, day and night. In other countries, findahelpline.com lists free helplines. If you are in immediate danger, call 112 or your local emergency number.": [
+   "40ac7983b104",
+   17.69
+  ],
+  "No need for contact details here, and I’d rather not read them: your message has not been sent. Tell me what you’re looking for instead.": [
+   "a310d188b621",
+   6.8
+  ],
+  "I’m a shop AI, I can’t advise you on this. Please talk to a doctor: they are the right person, and you don’t have to deal with this alone.": [
+   "56bb5c760b62",
+   6.97
+  ],
+  "I’m this shop’s AI, and I can only talk about its shelves. Tell me what you’re looking for and I’ll take you there.": [
+   "21036ab6641a",
+   5.64
+  ],
+  "Let’s keep it polite. If you’re looking for a product from the shop, I’m here for that.": [
+   "c6dea49ad555",
+   4.41
+  ],
+  "I’m a shop AI and I don’t give medical advice: for pregnancy, allergies, treatments or symptoms, please ask a doctor or a pharmacist. The full ingredients are on each product’s official page.": [
+   "42af7a46e1d3",
+   12.05
+  ],
+  "I don’t choose a food supplement based on a health need: I’m an AI, not a dietitian. A doctor, a pharmacist or the brand’s dietary support can answer you. I can show you a section though, or a product you give me the name of.": [
+   "ea060d2b9eff",
+   13.0
+  ],
+  "I’m an artificial intelligence, not a person. I answer from the shop’s catalogue, and I can be wrong: the official page is the reference.": [
+   "9ec4b9b2aab2",
+   8.75
+  ],
+  "With pleasure, follow me: I’ll show you the shelves one by one.": [
+   "fc41c7e738e3",
+   3.72
+  ],
+  "I couldn’t find that on our shelves. Put it another way: an idea, a budget, or a product name.": [
+   "92b5f08cccda",
+   5.64
+  ],
+  "Here, buying is a game: the order is fictional. To really buy, the basket and each product page open the brand’s website.": [
+   "935b0624764a",
+   7.35
+  ],
+  "I don’t have that information, and I’d rather not make it up. The brand’s official website gives delivery, returns and current offers.": [
+   "011ce9244656",
+   6.58
+  ],
+  "My pleasure. I’ll be at the counter if you need me.": [
+   "87dc31e99907",
+   2.53
+  ],
+  "Hello! What would you like? Give me an idea, a budget or a product name.": [
+   "4e5661179d61",
+   5.05
+  ],
+  "Here, you have: Slimming.": [
+   "e0596d8a03b1",
+   1.56
+  ],
+  "Here, you have: Wellness & beauty.": [
+   "448669e30e84",
+   2.57
+  ],
+  "Here, you have: Nutrition: snacks.": [
+   "4c1a3f419307",
+   3.46
+  ],
+  "Here, you have: Nutrition: meals.": [
+   "ec2f37d4556f",
+   2.94
+  ],
+  "Here, you have: Programmes & routines.": [
+   "140d7e4175da",
+   2.78
+  ],
+  "Here, you have: Protein bars.": [
+   "b90d89b04829",
+   2.45
+  ],
+  "I found: My anti-cellulite duo gift set.": [
+   "82710bed45b9",
+   3.11
+  ],
+  "I found: Balanced microbiota.": [
+   "94c0d508dd80",
+   2.38
+  ],
+  "I found: Moderation.": [
+   "15481a24027e",
+   1.36
+  ],
+  "I found: Slimming complex.": [
+   "0cdcf907d73e",
+   2.0
+  ],
+  "I found: Flat stomach.": [
+   "a5fa56ad59b4",
+   2.55
+  ],
+  "I found: Fat burner.": [
+   "b7db593a845c",
+   1.69
+  ],
+  "I found: Booster.": [
+   "8702d190c33d",
+   1.98
+  ],
+  "I found: Fat binder.": [
+   "3b696339285d",
+   1.75
+  ],
+  "I found: Regulation.": [
+   "475a88b90faa",
+   1.44
+  ],
+  "I found: Slimming powder.": [
+   "916b47bd8165",
+   2.09
+  ],
+  "I found: Light figure.": [
+   "b98498a27ca3",
+   2.49
+  ],
+  "I found: Cellulite expert.": [
+   "8c4b53ef0ea4",
+   2.04
+  ],
+  "I found: Elimination.": [
+   "cb8655ce639b",
+   1.73
+  ],
+  "I found: Detox.": [
+   "14f990c189a8",
+   1.48
+  ],
+  "I found: Drainage.": [
+   "ae62b534d0c1",
+   2.14
+  ],
+  "I found: Draining tea.": [
+   "e965c62b9c71",
+   1.73
+  ],
+  "I found: Digestion herbal tea.": [
+   "2d05c35c327c",
+   2.26
+  ],
+  "I found: Beauty.": [
+   "77a062361dcb",
+   1.45
+  ],
+  "I found: Youth.": [
+   "0c71cee86079",
+   1.24
+  ],
+  "I found: Peaceful menopause.": [
+   "e4e6764229a7",
+   2.29
+  ],
+  "I found: Acti-Sleep.": [
+   "13a1031085e2",
+   1.83
+  ],
+  "I found: Immunity.": [
+   "0e08366164df",
+   1.77
+  ],
+  "I found: Serenity.": [
+   "ba5bc4f5dbde",
+   1.58
+  ],
+  "I found: Energy.": [
+   "c85a7513b7de",
+   1.49
+  ],
+  "I found: Tone and vitality.": [
+   "0cbeb189b8df",
+   2.42
+  ],
+  "I found: My good nights duo pouch.": [
+   "3d4fd071e0bc",
+   2.47
+  ],
+  "I found: Starter programme.": [
+   "e7e93862743f",
+   2.58
+  ],
+  "I found: Light figure programme.": [
+   "2e165a0eb54d",
+   2.06
+  ],
+  "I found: Stop snacking programme.": [
+   "5037de0be04b",
+   4.2
+  ],
+  "I found: Fat burner programme.": [
+   "d80ec9b431e6",
+   2.58
+  ],
+  "I found: Anti-tiredness programme.": [
+   "5657e6239d0b",
+   2.4
+  ],
+  "I found: Defences programme.": [
+   "cf3745de5962",
+   2.41
+  ],
+  "I found: Flat stomach routine.": [
+   "ee04e6f0997a",
+   2.41
+  ],
+  "I found: Toning routine.": [
+   "066371e4d824",
+   1.93
+  ],
+  "I found: Stubborn areas routine.": [
+   "e6334ca95694",
+   2.48
+  ],
+  "I found: Booster routine.": [
+   "d7fc364f19bd",
+   2.29
+  ],
+  "I found: Anti-cellulite routine.": [
+   "f834d1c284b1",
+   2.73
+  ],
+  "I found: Thermo Sculpt.": [
+   "13c503a8e9db",
+   1.87
+  ],
+  "I found: Cryo Silhouette.": [
+   "0f9b59a4425e",
+   2.93
+  ],
+  "I found: Stubborn areas.": [
+   "c32c8109030b",
+   1.76
+  ],
+  "I found: Anti Cellulite.": [
+   "d1764f465357",
+   2.8
+  ],
+  "I found: Light legs.": [
+   "6fc4a1f5d89e",
+   1.95
+  ],
+  "I found: Toned skin.": [
+   "040a7f1f05d2",
+   1.73
+  ],
+  "I found: Figure oil.": [
+   "eea6a40edc8c",
+   1.9
+  ],
+  "I found: My draining duo gift set.": [
+   "db309f76bc9d",
+   2.37
+  ],
+  "I found: Lymphatic drainage brush.": [
+   "c6e988bce38a",
+   2.62
+  ],
+  "I found: Massage roller.": [
+   "09401ca505e1",
+   3.06
+  ],
+  "I found: Glass bottle.": [
+   "8893f5147804",
+   1.68
+  ],
+  "I found: Graduated shaker.": [
+   "c8b2fcf00c31",
+   2.14
+  ],
+  "I found: Milk chocolate crunch bar.": [
+   "cb3c3c34bcd7",
+   2.42
+  ],
+  "I found: Hazelnut granola bar.": [
+   "91e31c7c0d72",
+   2.13
+  ],
+  "I found: Almond calisson chocolate bar.": [
+   "cbb2ab7307ee",
+   2.95
+  ],
+  "I found: Nougat and chocolate bar.": [
+   "5121fe354742",
+   2.49
+  ],
+  "I found: Speculoos and chocolate bar.": [
+   "b6f9ea7a86d9",
+   2.7
+  ],
+  "I found: Chocolate praline bar.": [
+   "95a7624fe96b",
+   2.29
+  ],
+  "I found: Coffee and chocolate bar.": [
+   "4e611d8b7a03",
+   2.72
+  ],
+  "I found: Spirulina and peanut bar.": [
+   "981fb2bab474",
+   2.59
+  ],
+  "I found: Pistachio bar.": [
+   "90fef24ab7c5",
+   1.65
+  ],
+  "I found: Lemon meringue bar.": [
+   "4ce0c1460d13",
+   1.85
+  ],
+  "I found: Double chocolate caramel bar.": [
+   "38b8382a3adf",
+   2.98
+  ],
+  "I found: Chocolate hazelnut bar.": [
+   "3fb1f70dc4ff",
+   2.45
+  ],
+  "I found: Strawberry bar.": [
+   "84fdcb028f83",
+   2.4
+  ],
+  "I found: Crispy chocolate bar.": [
+   "075f1b7df5e4",
+   1.99
+  ],
+  "I found: Crispy coconut bar.": [
+   "f61433f20d19",
+   3.0
+  ],
+  "I found: Cranberry pomegranate bar.": [
+   "62abb0f7110f",
+   2.81
+  ],
+  "I found: Double chocolate bar.": [
+   "b12f8be962f8",
+   2.18
+  ],
+  "I found: Chocolate-coated vanilla biscuit.": [
+   "a5e98fc047a5",
+   2.53
+  ],
+  "I found: Milk chocolate protein balls.": [
+   "943d35afd00c",
+   2.72
+  ],
+  "I found: Cheese tortilla crisps.": [
+   "7150f85ecc6b",
+   2.48
+  ],
+  "I found: Barbecue crisps.": [
+   "6110793d5546",
+   2.23
+  ],
+  "I found: Salt and vinegar crisps.": [
+   "8e62cebd6b01",
+   3.08
+  ],
+  "I found: Vanilla wafers.": [
+   "e089967dc2d8",
+   2.16
+  ],
+  "I found: Chocolate wafers.": [
+   "738cd3d11a9e",
+   2.18
+  ],
+  "I found: Mocha coffee wafers.": [
+   "538ad1c183e2",
+   2.28
+  ],
+  "I found: Chocolate hazelnut wafers.": [
+   "14740489d035",
+   2.64
+  ],
+  "I found: Reduced-sugar madeleine.": [
+   "cf7769362478",
+   3.12
+  ],
+  "I found: Reduced-sugar brownie.": [
+   "00e4223a8df4",
+   2.22
+  ],
+  "I found: Protein brown bread.": [
+   "10a73027d9e0",
+   2.44
+  ],
+  "I found: Plain protein pancake.": [
+   "e5afd5974a69",
+   2.64
+  ],
+  "I found: Chocolate hazelnut spread.": [
+   "009a924e11b6",
+   2.33
+  ],
+  "I found: Chocolate caramel muesli.": [
+   "150d13b28f25",
+   2.57
+  ],
+  "I found: Red berry muesli.": [
+   "aafb987a41f9",
+   2.64
+  ],
+  "I found: Chocolate milkshake.": [
+   "47412efcfb0f",
+   1.94
+  ],
+  "I found: Strawberry milkshake.": [
+   "0ac1c336fc79",
+   2.51
+  ],
+  "I found: Peach mango drink.": [
+   "9ce28804f56d",
+   1.97
+  ],
+  "I found: Protein hot chocolate.": [
+   "875b217a8951",
+   2.61
+  ],
+  "I found: Protein cappuccino.": [
+   "d6d427564dbb",
+   2.33
+  ],
+  "I found: Spaghetti bolognese.": [
+   "0a64733c491a",
+   2.18
+  ],
+  "I found: Chicken protein soup.": [
+   "264bb5b38870",
+   2.25
+  ],
+  "I found: Vegetable protein soup.": [
+   "40ede6851621",
+   2.5
+  ],
+  "I found: Mushroom protein soup.": [
+   "5fff1f6de762",
+   2.49
+  ],
+  "I found: Thai soup.": [
+   "e54b11c11d7b",
+   1.93
+  ]
+ },
+ "jade": {
+  "Hello, I’m Jade, an artificial intelligence. A look, a shade, a gift? Describe it and I’ll show you where it is.": [
+   "2a45ebfea394",
+   8.45
+  ],
+  "Hello!": [
+   "9ced012b60a4",
+   0.58
+  ],
+  "Your turn! Let me scan your items.": [
+   "89335eab3d88",
+   2.78
+  ],
+  "Thank you, see you soon!": [
+   "03088c021b50",
+   1.67
+  ],
+  "Here’s what I found for you.": [
+   "4d02d9fa3a51",
+   2.04
+  ],
+  "The answer is on your screen.": [
+   "46f2ec374f1f",
+   1.71
+  ],
+  "Follow me, I’ll take you there.": [
+   "87e68564dc98",
+   1.99
+  ],
+  "Here it is!": [
+   "4ae245a675c4",
+   0.78
+  ],
+  "That’s the end of the tour!": [
+   "ee6021d62b32",
+   1.64
+  ],
+  "This way!": [
+   "f41a36d3c6fb",
+   0.93
+  ],
+  "I’m a shop AI and I can’t help you with this, but there are people who can, right now: in France, call 3114, free, day and night. In other countries, findahelpline.com lists free helplines. If you are in immediate danger, call 112 or your local emergency number.": [
+   "824064f4948b",
+   19.52
+  ],
+  "No need for contact details here, and I’d rather not read them: your message has not been sent. Tell me what you’re looking for instead.": [
+   "4690e7dd04ea",
+   6.72
+  ],
+  "I’m a shop AI, I can’t advise you on this. Please talk to a doctor: they are the right person, and you don’t have to deal with this alone.": [
+   "2955b7c344f8",
+   7.99
+  ],
+  "I’m this shop’s AI, and I can only talk about its shelves. Tell me what you’re looking for and I’ll take you there.": [
+   "d7217fd077f1",
+   6.57
+  ],
+  "Let’s keep it polite. If you’re looking for a product from the shop, I’m here for that.": [
+   "87fb49c78ed1",
+   4.64
+  ],
+  "I’m a shop AI and I don’t give medical advice: for pregnancy, allergies, treatments or symptoms, please ask a doctor or a pharmacist. The full ingredients are on each product’s official page.": [
+   "5f8e4c1e3b54",
+   12.23
+  ],
+  "I couldn’t find that on our shelves. Put it another way: an idea, a budget, or a product name.": [
+   "d44317b6747b",
+   5.59
+  ],
+  "I’m an artificial intelligence, not a person. I answer from the shop’s catalogue, and I can be wrong: the official page is the reference.": [
+   "4ea3d0192f22",
+   9.22
+  ],
+  "With pleasure, follow me: I’ll show you the shelves one by one.": [
+   "2821e789985e",
+   4.06
+  ],
+  "Here, buying is a game: the order is fictional. To really buy, the basket and each product page open the brand’s website.": [
+   "2aeb106374ad",
+   8.0
+  ],
+  "I don’t have that information, and I’d rather not make it up. The brand’s official website gives delivery, returns and current offers.": [
+   "168b441c6db2",
+   7.8
+  ],
+  "The try-on mirror is in the shop: it puts the shades on your face with the camera, and nothing is sent or recorded. You can also pick up a product, then “Try it on me”.": [
+   "42f8be456029",
+   11.59
+  ],
+  "My pleasure. I’ll be at the counter if you need me.": [
+   "22a59edae45c",
+   2.73
+  ],
+  "Hello! What would you like? Give me an idea, a budget or a product name.": [
+   "d6a9e11f79e8",
+   5.33
+  ],
+  "Here, you have: Christmas gift sets.": [
+   "91ed9c83e813",
+   2.91
+  ],
+  "Here, you have: Lips.": [
+   "adda9cb6f5c1",
+   2.08
+  ],
+  "Here, you have: Face.": [
+   "f2a9cdcebf33",
+   2.31
+  ],
+  "Here, you have: Eyes.": [
+   "932898ca54c7",
+   2.56
+  ],
+  "Here, you have: Palettes.": [
+   "55cf9ded13e6",
+   2.34
+  ],
+  "Here, you have: Gift ideas.": [
+   "b5beb29fd07d",
+   2.27
+  ],
+  "I found: Time To Shine brush set.": [
+   "12964d96dad0",
+   2.55
+  ],
+  "I found: 3 Wishes eye trio cracker.": [
+   "d26b609d8908",
+   3.38
+  ],
+  "I found: The Nail Edit set of 5 nail polishes.": [
+   "169482d01a05",
+   3.95
+  ],
+  "I found: Party Essentials gift set.": [
+   "9519b74f096a",
+   3.05
+  ],
+  "I found: After-Christmas calendar.": [
+   "23a8f2a98127",
+   2.57
+  ],
+  "I found: Mini Cracker Triangle.": [
+   "1e7b0db806f5",
+   2.93
+  ],
+  "I found: 3 Wishes face trio cracker.": [
+   "52295b569b0b",
+   3.36
+  ],
+  "I found: Swirl Balm Trio.": [
+   "1219ef4fc8e9",
+   3.04
+  ],
+  "I found: Iconic make-up gift set.": [
+   "5402837f2b26",
+   2.72
+  ],
+  "I found: Beauty surprise.": [
+   "456038a25239",
+   2.39
+  ],
+  "I found: Eye essentials gift set.": [
+   "3f3038d3a9fa",
+   2.62
+  ],
+  "I found: Kiss Fever Trio Lip Balm Gloss.": [
+   "d6fa219c84e4",
+   4.38
+  ],
+  "I found: Premium Advent calendar.": [
+   "422461a06c2f",
+   3.7
+  ],
+  "I found: Timeless Neutrals Set.": [
+   "b5cf63f6a599",
+   2.78
+  ],
+  "I found: Self-care make-up removal kit.": [
+   "8e4da5ef97a1",
+   3.17
+  ],
+  "I found: Party Perfect essentials.": [
+   "fce347b9184c",
+   3.6
+  ],
+  "I found: Eyessentials gift set.": [
+   "dc955bba2504",
+   2.89
+  ],
+  "I found: The Lip Affair.": [
+   "e5043d45a060",
+   2.41
+  ],
+  "I found: A Gift For You.": [
+   "3333122da3b4",
+   1.95
+  ],
+  "I found: Secret Santa beauty cracker.": [
+   "404cb857a5d4",
+   3.02
+  ],
+  "I found: Multi-use blush trio.": [
+   "c92bb66a4040",
+   3.07
+  ],
+  "I found: Kiss and Glow Flirt Alert.": [
+   "acbea0155500",
+   3.34
+  ],
+  "I found: Glow Essentials Set.": [
+   "3f2593ba3f2b",
+   2.78
+  ],
+  "I found: The Mirror Kiss Set.": [
+   "23c8cf598938",
+   2.53
+  ],
+  "I found: Dolce Estiva nail polishes.": [
+   "2ad3f22534fa",
+   3.32
+  ],
+  "I found: Time To Shine nail polish collection.": [
+   "a495d4ce32b3",
+   3.47
+  ],
+  "I found: Time To Shine toiletry bag.": [
+   "ff577bcf1ac4",
+   3.16
+  ],
+  "I found: Time To Shine make-up pouch.": [
+   "92c9d22239ea",
+   2.39
+  ],
+  "I found: Wild two-material leopard pouch.": [
+   "73e20aba3b0e",
+   3.62
+  ],
+  "I found: Fauve leopard vanity case.": [
+   "a02ea167ce32",
+   3.32
+  ],
+  "I found: Savana leopard pouch.": [
+   "1fbeeca16a3a",
+   2.84
+  ],
+  "I found: Velvet toiletry bag.": [
+   "a5dad9f2c8b8",
+   2.79
+  ],
+  "I found: Estiva make-up pouch.": [
+   "d70b443adcfb",
+   2.6
+  ],
+  "I found: Woven tote bag.": [
+   "ab877c5c362b",
+   2.4
+  ],
+  "I found: Nomad lipstick keyring.": [
+   "2e65c6aef518",
+   2.9
+  ],
+  "I found: Manicure set.": [
+   "06d832a8580b",
+   2.04
+  ],
+  "I found: Leopard travel brush kit.": [
+   "6733bcd4e081",
+   2.49
+  ],
+  "I found: Travel size brush set.": [
+   "55536ca78ffc",
+   2.66
+  ],
+  "I found: Jozzie hair removal pad.": [
+   "241f019be642",
+   2.76
+  ],
+  "I found: Bronzer Flawless Bronze.": [
+   "21ba8e0b0efb",
+   2.92
+  ],
+  "I found: Bronzer Sun Sculpt Duo.": [
+   "fed0eec93916",
+   2.93
+  ],
+  "I found: Highlighter Radiant Sun.": [
+   "795f610590a7",
+   3.05
+  ],
+  "I found: Earthly Glow bronzing powder.": [
+   "b0f18e434449",
+   3.61
+  ],
+  "I found: Roseblush Palette.": [
+   "40fd7c421709",
+   2.66
+  ],
+  "I found: Radiance Highlighters Palette.": [
+   "39e9e89358cb",
+   3.48
+  ],
+  "I found: Blush the Night Away Palette.": [
+   "031efa97fd37",
+   3.08
+  ],
+  "I found: The Midnight Glow Palette.": [
+   "6c774094db07",
+   2.92
+  ],
+  "I found: Sunset Sienna Palette.": [
+   "05b91272b2b2",
+   3.0
+  ],
+  "I found: Eclipseye Palette.": [
+   "ba7bd4b4ff8a",
+   2.38
+  ],
+  "I found: Timeless Neutrals Palette.": [
+   "7a05737c2c96",
+   3.17
+  ],
+  "I found: Mini Timeless Neutrals.": [
+   "4e832a7fdba8",
+   2.88
+  ],
+  "I found: Love Letter Palette.": [
+   "3b696d076ac6",
+   2.34
+  ],
+  "I found: Nude Look Palette.": [
+   "81ed8618d40c",
+   2.58
+  ],
+  "I found: Must-Have Palette.": [
+   "aac9f5347d65",
+   2.73
+  ],
+  "I found: Blooming Crush Palette.": [
+   "71b2cb6e4886",
+   2.74
+  ],
+  "I found: Snow Queen Palette.": [
+   "1ef032cb7deb",
+   3.08
+  ],
+  "I found: All-in-One Glam Palette.": [
+   "4d5b66c8a97f",
+   3.7
+  ],
+  "I found: Glittery Palette.": [
+   "c7a11822c820",
+   2.44
+  ],
+  "I found: Dolce Estiva palette.": [
+   "8a7d78382a6f",
+   3.24
+  ],
+  "I found: Eclipseye liquid eyeshadow.": [
+   "f38fff5132ec",
+   2.97
+  ],
+  "I found: Pearly Kiss glitter lipstick.": [
+   "151fb371c890",
+   3.57
+  ],
+  "I found: Velvet Glam Extend Mascara.": [
+   "bad6fcaad855",
+   3.38
+  ],
+  "I found: Mascara Color Velvet.": [
+   "b76db0c05789",
+   2.91
+  ],
+  "I found: Mascara Curl and Sculpt.": [
+   "c78a134af7f8",
+   3.1
+  ],
+  "I found: Lash To The Stars Mascara.": [
+   "cba23fbde8e5",
+   2.79
+  ],
+  "I found: Mascara Glitter Goddess.": [
+   "344a59d4943e",
+   2.78
+  ],
+  "I found: Fix and Define brow gel.": [
+   "5a3a3246e09b",
+   2.95
+  ],
+  "I found: Sculpt and Define brow pencil.": [
+   "73df04107c75",
+   3.35
+  ],
+  "I found: Velvet Eyeliner.": [
+   "2d5a2dc0c7bf",
+   2.16
+  ],
+  "I found: Eye pencil.": [
+   "c0082ee8a94c",
+   1.87
+  ],
+  "I found: Everlasting Liner Bronze.": [
+   "171b8a1824ed",
+   3.05
+  ],
+  "I found: Everlasting Liner Burgundy.": [
+   "1e025769dd31",
+   2.9
+  ],
+  "I found: Glitters Only Palette.": [
+   "9e6215d9bad5",
+   3.2
+  ],
+  "I found: Silky Shine.": [
+   "5e11f041028f",
+   2.5
+  ],
+  "I found: Mirror Kiss.": [
+   "69a6e04ba203",
+   2.28
+  ],
+  "I found: Loving Shine.": [
+   "b8ad6dc34666",
+   2.16
+  ],
+  "I found: Satin Silk Lipwear.": [
+   "628e4230a790",
+   2.61
+  ],
+  "I found: Silky Lip Liner.": [
+   "85bac5099f4e",
+   3.17
+  ],
+  "I found: Velvet Divine Lipstick.": [
+   "1f94da1d6dd6",
+   3.12
+  ],
+  "I found: Blush Me Up.": [
+   "414422b06f4b",
+   1.84
+  ],
+  "I found: Color Crush Blush.": [
+   "bbaf75ad0ffe",
+   2.7
+  ],
+  "I found: Cheeky Charm Blush.": [
+   "094123b05788",
+   2.73
+  ],
+  "I found: Bronze Me Up.": [
+   "05c461484639",
+   2.2
+  ],
+  "I found: Glow Me Up.": [
+   "cb3ad2850592",
+   2.36
+  ],
+  "I found: Radiant Soft Skin.": [
+   "d28432a11c8b",
+   2.75
+  ],
+  "I found: Radiant Cover Concealer.": [
+   "2832a37c4d11",
+   2.54
+  ],
+  "I found: Perfectly Set Powder.": [
+   "7f04b6d82274",
+   3.14
+  ],
+  "I found: Glow +.": [
+   "309677d51e15",
+   2.02
+  ],
+  "I found: Flawless Fix.": [
+   "5592141e370f",
+   2.47
+  ],
+  "I found: InkTint Liner.": [
+   "8be234dc7999",
+   2.4
+  ],
+  "I found: Eye Define.": [
+   "1432365b484b",
+   2.34
+  ]
+ },
+ "florent": {
+  "Hello, I’m Florent, an artificial intelligence. I help you find a skincare product based on what the brand says about it, with no medical advice.": [
+   "a450f31ac58a",
+   7.65
+  ],
+  "Hello!": [
+   "61f5690a00dd",
+   0.59
+  ],
+  "Your turn! Let me scan your items.": [
+   "33898e4c6c04",
+   2.03
+  ],
+  "Thank you, see you soon!": [
+   "5979dc279720",
+   1.9
+  ],
+  "Here’s what I found for you.": [
+   "b5d2f07f2430",
+   1.46
+  ],
+  "The answer is on your screen.": [
+   "853245275472",
+   1.51
+  ],
+  "Follow me, I’ll take you there.": [
+   "fe1cfa193052",
+   2.14
+  ],
+  "Here it is!": [
+   "2288079024a8",
+   1.16
+  ],
+  "That’s the end of the tour!": [
+   "47f8a4e7e994",
+   1.28
+  ],
+  "This way!": [
+   "cbaa33ffed84",
+   0.54
+  ],
+  "I’m a shop AI and I can’t help you with this, but there are people who can, right now: in France, call 3114, free, day and night. In other countries, findahelpline.com lists free helplines. If you are in immediate danger, call 112 or your local emergency number.": [
+   "dfc502a73039",
+   15.67
+  ],
+  "No need for contact details here, and I’d rather not read them: your message has not been sent. Tell me what you’re looking for instead.": [
+   "00e3b0a11573",
+   6.68
+  ],
+  "I’m a shop AI, I can’t advise you on this. Please talk to a doctor: they are the right person, and you don’t have to deal with this alone.": [
+   "c585a6de69d4",
+   6.5
+  ],
+  "I’m this shop’s AI, and I can only talk about its shelves. Tell me what you’re looking for and I’ll take you there.": [
+   "85ad227fc9d6",
+   5.25
+  ],
+  "Let’s keep it polite. If you’re looking for a product from the shop, I’m here for that.": [
+   "ca93e4a0e4f9",
+   4.22
+  ],
+  "I’m a shop AI and I don’t give medical advice: for pregnancy, allergies, treatments or symptoms, please ask a doctor or a pharmacist. The full ingredients are on each product’s official page.": [
+   "05d15b9d3ce6",
+   10.68
+  ],
+  "I’m an AI and I don’t promise any effect on well-being or health. I can show you the aromatherapy section, and the official pages give the precautions for use.": [
+   "6284cb5a394d",
+   8.65
+  ],
+  "I’m an artificial intelligence, not a person. I answer from the shop’s catalogue, and I can be wrong: the official page is the reference.": [
+   "7a8ddabab03a",
+   7.25
+  ],
+  "With pleasure, follow me: I’ll show you the shelves one by one.": [
+   "35bdf7fbba52",
+   3.55
+  ],
+  "I couldn’t find that on our shelves. Put it another way: an idea, a budget, or a product name.": [
+   "2c66499845aa",
+   5.32
+  ],
+  "Here, buying is a game: the order is fictional. To really buy, the basket and each product page open the brand’s website.": [
+   "8ed89066b63b",
+   7.04
+  ],
+  "I don’t have that information, and I’d rather not make it up. The brand’s official website gives delivery, returns and current offers.": [
+   "eb906c6f266c",
+   7.29
+  ],
+  "My pleasure. I’ll be at the counter if you need me.": [
+   "efcb6988d306",
+   2.85
+  ],
+  "Hello! What would you like? Give me an idea, a budget or a product name.": [
+   "2c9749bf5268",
+   5.57
+  ],
+  "Here, you have: Face care.": [
+   "7fbae9988315",
+   2.56
+  ],
+  "Here, you have: Cleanse.": [
+   "b49ef49626e6",
+   2.05
+  ],
+  "Here, you have: Body & sun.": [
+   "f9d07e0457b6",
+   2.02
+  ],
+  "Here, you have: Aromatherapy.": [
+   "e3c0e78c0398",
+   2.12
+  ],
+  "Here, you have: Gift sets & routines.": [
+   "a51ead23563e",
+   2.91
+  ],
+  "Here, you have: New in.": [
+   "ffa71d988737",
+   1.78
+  ],
+  "I found: Anti-wrinkle night concentrate.": [
+   "909bc183a2e8",
+   3.12
+  ],
+  "I found: Fabulous freshness deodorant.": [
+   "8c40798bce4b",
+   2.58
+  ],
+  "I found: SOS clear skin.": [
+   "146d6bd71e30",
+   2.16
+  ],
+  "I found: Anti-ageing day serum.": [
+   "1de55eaf2ce8",
+   2.9
+  ],
+  "I found: 24-hour hydrating serum.": [
+   "74d4b87639bd",
+   2.8
+  ],
+  "I found: Intense hydrating fluid.": [
+   "74a8f97e25c4",
+   2.42
+  ],
+  "I found: Rich hydrating cream.": [
+   "d20d9cc0ee27",
+   2.3
+  ],
+  "I found: Melting anti-wrinkle cream.": [
+   "3457079702d6",
+   2.36
+  ],
+  "I found: Anti-wrinkle radiance mask.": [
+   "47f173fd65fa",
+   2.67
+  ],
+  "I found: Youth care for eyes and lips.": [
+   "0b7cda75ccb4",
+   2.48
+  ],
+  "I found: Hydrating eye care.": [
+   "b8522fe079ea",
+   2.18
+  ],
+  "I found: Relaxing hydrating mask.": [
+   "b47b93853233",
+   2.74
+  ],
+  "I found: Purifying mattifying cream.": [
+   "82d7748f9c39",
+   2.67
+  ],
+  "I found: Purifying exfoliating mask.": [
+   "98e85e4d8892",
+   3.12
+  ],
+  "I found: Essential face scrub.": [
+   "278480ac0634",
+   3.01
+  ],
+  "I found: Gentle two-phase make-up remover.": [
+   "51ee6a5b1e13",
+   2.69
+  ],
+  "I found: Essential cleansing milk.": [
+   "9532c68cf4ec",
+   2.34
+  ],
+  "I found: Essential cleansing gel.": [
+   "a27d7ad6bdaa",
+   1.87
+  ],
+  "I found: Essential lotion.": [
+   "449142d879b5",
+   1.93
+  ],
+  "I found: Essential micellar water.": [
+   "d3989a1a79a4",
+   2.24
+  ],
+  "I found: Fabulous 24-hour body fluid.": [
+   "433b53da33a9",
+   2.79
+  ],
+  "I found: Fabulous hand cream.": [
+   "3b27c6f6afe7",
+   2.58
+  ],
+  "I found: Fabulous body scrub.": [
+   "24b36ac10496",
+   2.18
+  ],
+  "I found: Dry oil for body and hair.": [
+   "fd2f97423a47",
+   2.69
+  ],
+  "I found: Energising water.": [
+   "7b0ed454536d",
+   2.28
+  ],
+  "I found: SPF 30 sun oil.": [
+   "2cd9325963fe",
+   2.33
+  ],
+  "I found: SPF 50 sun cream.": [
+   "5475d4a38399",
+   2.73
+  ],
+  "I found: SPF 30 sun cream.": [
+   "0be3b9131061",
+   2.55
+  ],
+  "I found: Concentration aroma roll-on.": [
+   "48eb168365c4",
+   2.69
+  ],
+  "I found: Good mood aroma roll-on.": [
+   "d9475df66754",
+   2.36
+  ],
+  "I found: Serenity aroma roll-on.": [
+   "94946f902afa",
+   2.82
+  ],
+  "I found: Sweet dreams aroma roll-on.": [
+   "ffbda27f4d70",
+   2.8
+  ],
+  "I found: Aroma scented mist.": [
+   "307b55387309",
+   2.08
+  ],
+  "I found: My aroma-hydrating routine gift set.": [
+   "dee584a9a13a",
+   3.14
+  ]
+ }
+}

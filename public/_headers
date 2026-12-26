@@ -29,6 +29,8 @@
 # le nom d'un enregistrement change avec son contenu
 /ville/voix/*
   Cache-Control: public, max-age=31536000, immutable
+/ville/voix-en/*
+  Cache-Control: public, max-age=31536000, immutable
 /ville/ecrans/*
   Cache-Control: public, max-age=86400
 /ville/lumiere/*

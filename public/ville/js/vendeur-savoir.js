@@ -3,7 +3,7 @@
 // Tests : src/lib/ville-vendeur.test.ts. Règle : chaque fait vient du catalogue, aucun conseil de santé.
 
 /* ---------- Mots ---------- */
-export const plat = (t) => String(t).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%€]+/g, ' ').trim();
+export const plat = (t) => String(t).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%€]+/g, ' ').replace(/ ?€ ?/g, ' € ').trim();
 /** Racine grossière : « boisées » et « bois », « rouges » et « rouge » se rejoignent. */
 export const racine = (m) => { let r = m; if (r.length > 4) r = r.replace(/[sx]$/, ''); while (r.length > 4 && r.endsWith('e')) r = r.slice(0, -1); return r; };
 const VIDES = new Set(('a ai aime aimerais alors as au aussi autre aux avec avez avoir bien bon bonjour bonsoir ca ce cela ces cet cette chercher cherche chez choix choisir comme comment conseil conseiller conseillez dans de des dire dites du elle elles en entre est et etre eu fait faire faites faut il ils je jeune jour la le les leur lui ma mais me mes moi mon ne nos notre nous on ou par pas peu peut peux plus pour pouvez pourriez prendre prefere preferez produit produits propose proposer proposez puis quand que quel quelle quelles quels quelque qui quoi sa salut sans se ses si son sont sur svp ta te tes toi ton tous tout toute tres trop trouver tu un une veut veux voir voila voir voudrais vos votre voulez vous vraiment y idee truc chose offrir recherche besoin envie plait merci oui non suis serait soit genre type tones tons ton euro euros prix cher chere coute combien moins max maximum budget montrez montrer montre emmenez emmene mene ouest parfait super avez').split(' ').map(racine));
@@ -72,19 +72,19 @@ export function construireFiches({ boutique, gamme = {}, sites = {}, jozz = [], 
   for (const f of (conseils.familles && conseils.familles[boutique]) || []) Object.assign(atout, f.membres);
   // contenances du site, comme dans la fiche du jeu (conseil.js)
   const formatsDe = (id) => Object.entries((S[id] && S[id].contenances) || ((conseils.formats || {})[boutique] || {})[id] || {}).map(([ml, [cents, stock]]) => ({ ml: +ml, cents, stock: !!stock })).sort((a, b) => a.ml - b.ml);
-  const L = ((vendeurs[boutique] || {}).vedettes || []).map((v, i) => { const F = v.id ? formatsDe(v.id) : []; return { ref: '*' + i, nom: v.nom, type: v.type, cents: F.length ? Math.min(...F.map((x) => x.cents)) : v.prix, des: F.length > 1, faits: v.desc, stock: true, vedette: true, formats: F.length ? F : undefined }; });
+  const L = ((vendeurs[boutique] || {}).vedettes || []).map((v, i) => { const F = v.id ? formatsDe(v.id) : []; return { ref: '*' + i, nom: v.nom, glose: v.glose, type: v.type, cents: F.length ? Math.min(...F.map((x) => x.cents)) : v.prix, des: F.length > 1, faits: v.desc, stock: true, vedette: true, formats: F.length ? F : undefined }; });
   const produits = (gamme[boutique] || {}).produits || [], connus = new Set(produits.map((p) => p.id));
   const nouveaux = Object.entries(S).filter(([id, s]) => s.nouveau && !connus.has(id)).map(([id, s]) => ({ id, nom: s.nom, type: s.nouveau.type || 'Nouveauté', prix: s.prix }));   // parus sur le site depuis la dernière gamme
   for (const p of [...produits, ...nouveaux]) {
     const s = S[p.id]; if (aJour && !s) continue;
     const F = formatsDe(p.id);
-    L.push({ ref: p.id, nom: titre(p.nom), type: p.type, cents: (s && s.prix) || p.prix, des: F.length > 1 || !!(s && s.apartir), faits: faitsDe(boutique, p.type, s && s.desc), atout: atout[p.id], stock: !s || s.stock !== false, formats: F.length ? F : undefined });
+    L.push({ ref: p.id, nom: titre(p.nom), glose: p.glose, type: p.type, cents: (s && s.prix) || p.prix, des: F.length > 1 || !!(s && s.apartir), faits: faitsDe(boutique, p.type, s && s.desc), atout: atout[p.id], stock: !s || s.stock !== false, formats: F.length ? F : undefined });
   }
   if (boutique === 'jozz') for (const p of jozz) if (p.id !== 'trio-3-wishes') L.push({ ref: 'g:' + p.id, nom: p.nom.replace(/ ! Cream Stick$/, ''), type: p.type, cents: Math.round(p.prix * 100), faits: faitsDe('jozz', p.type, p.desc), atout: atout['g:' + p.id], stock: true, teintes: p.teintes.length > 1 ? p.teintes.map((t) => t.nom.replace(/^N°\d+ /, '').toLowerCase()) : undefined });
   for (const f of L) {
     f.sensible = sensible(boutique, f.type); f.boutique = boutique;
     f.sac = new Map(); const poser = (t, n) => { for (const m of mots(t || '')) f.sac.set(m, Math.max(n, f.sac.get(m) || 0)); };
-    poser(f.faits, 1); poser((f.teintes || []).join(' '), 1); poser(f.atout, 2); poser(f.type, 2.4); poser(f.nom, 3);
+    poser(f.faits, 1); poser((f.teintes || []).join(' '), 1); poser(f.atout, 2); poser(f.type, 2.4); poser(f.glose, 2.6); poser(f.nom, 3);
   }
   return L;
 }
@@ -123,8 +123,10 @@ const COURANTS = new Set('beaute jeunesse energie regulation elimination serenit
 /** Produits cités par leur nom, du nom le plus précis au moins précis. */
 export function nommes(fiches, message) {
   const M = new Set(plat(message).split(' ').map(racine)), T = [];
-  for (const f of fiches) {
-    const N = [...new Set(plat(f.nom).split(' ').map(racine).filter((m) => m.length > 2 && !['des', 'les', 'pour', 'une', 'avec', 'the'].includes(m)))], propres = N.filter((m) => !GENERIQUES.has(m)), vus = propres.filter((m) => M.has(m)).length;
+  // en anglais, une fiche a aussi un nom traduit (`glose`) : « Velouté poulet » et « Chicken protein soup »
+  for (const f of fiches) for (const nom of [f.nom, f.glose]) {
+    if (!nom || T.some((t) => t.f === f)) continue;
+    const N = [...new Set(plat(nom).split(' ').map(racine).filter((m) => m.length > 2 && !['des', 'les', 'pour', 'une', 'avec', 'the', 'and', 'for', 'with'].includes(m)))], propres = N.filter((m) => !GENERIQUES.has(m)), vus = propres.filter((m) => M.has(m)).length;
     if (!propres.length || vus < propres.length) { if (vus < propres.length - 1 || !(propres.length > 3 || (propres.length === 3 && M.has(propres[0]) && M.has(propres[1])))) continue; }
     if (propres.length === 1 && (COURANTS.has(propres[0]) || f.type.toLowerCase().includes(propres[0])) && M.size > 4) continue;
     if (N.length > propres.length && propres.length === 1 && N.filter((m) => M.has(m)).length < 2) continue;
@@ -163,7 +165,7 @@ const point = (t) => (/[.!?…]$/.test(t) ? t : t + '.');
 export const MENTION = 'Un complément alimentaire ne remplace pas une alimentation variée et équilibrée. Précautions et dose : fiche officielle, ou avis d’un professionnel de santé.';
 /** Une phrase par produit, avec les seuls faits du catalogue. */
 export function presenter(f) {
-  let t = `${f.nom}, ${minuscule(f.type)}, ${prixDe(f)}`;
+  let t = `${f.nom}${f.glose ? ` (${f.glose})` : ''}, ${minuscule(f.type)}, ${prixDe(f)}`;
   if (f.formats && f.formats.length > 1) t += ` (${liste(f.formats.map((x) => x.ml))} ml)`;
   if (f.teintes) t += `, ${f.teintes.length} teintes`;
   t += '.'; if (f.atout) t += ` ${point(f.atout)}`; else if (f.faits) t += f.boutique === 'physiomins' || f.vedette ? ` ${point(f.faits)}` : ` Ce qu’en dit la marque : « ${f.faits} »`;
@@ -228,7 +230,7 @@ const AFFIRMATIONS = new Set(('abricot acajou agrume aloe amande ambre anis arga
 /** Vrai si le texte de l'IA peut être montré tel quel. `L` : fiches qu'il recommande, parmi celles qu'on lui a données. */
 export function controler(texte, L, { fiches, message = '' }) {
   if (typeof texte !== 'string' || texte.length < 12 || texte.length > 520 || INTERDITS.test(texte) || PROMESSES.test(plat(texte))) return false;
-  const p = plat(texte), dit = plat(message), su = plat(L.map((f) => [f.nom, f.type, f.faits, f.atout, (f.teintes || []).join(' '), f.teintes ? f.teintes.length : '', euros(f.cents), (f.formats || []).map((x) => `${x.ml} ${euros(x.cents)}`).join(' ')].join(' ')).join(' ')), connus = new Set([...su.split(' '), ...dit.split(' ')].map(racine));
+  const p = plat(texte), dit = plat(message), su = plat(L.map((f) => [f.nom, f.glose, f.type, f.faits, f.atout, (f.teintes || []).join(' '), f.teintes ? f.teintes.length : '', euros(f.cents), (f.formats || []).map((x) => `${x.ml} ${euros(x.cents)}`).join(' ')].join(' ')).join(' ')), connus = new Set([...su.split(' '), ...dit.split(' ')].map(racine));
   if ((p.match(/\d+/g) || []).some((n) => !connus.has(racine(n)) && !(n === '00') && n !== String(L.length))) return false;
   if (p.split(' ').some((m) => { const r = racine(m); return AFFIRMATIONS.has(r) && !connus.has(r); })) return false;
   // un produit de la boutique cité sans être recommandé : l'IA mélange ses fiches

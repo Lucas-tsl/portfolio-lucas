@@ -52,5 +52,6 @@ Avant de toucher à `public/ville` ou `public/essayage`, lire `docs/ville/README
 
 - Nouveau code du jeu : un module dans `public/ville/js/`, pas dans `index.html`.
 - Produits, prix, rangement, conseils et looks sont des données JSON : ne pas les écrire en dur.
+- La ville en anglais (`/ville/en/`) est fabriquée à partir du français par `tools/ville/anglais/generer.mjs` : tout nouveau texte demande sa traduction dans ce dossier, `ville-anglais.test.ts` le rappelle.
 - Après un changement visuel : regarder les planches de `tools/ville/voir.py`. Après un changement de rayon : lancer `tools/ville/portee.py`.
 - Ne merger la ville sur `main` qu'avec l'accord explicite de Lucas : le merge met en ligne.

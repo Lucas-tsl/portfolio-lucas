@@ -3,7 +3,7 @@
 // texte de l'IA) s'affiche en entier, et le vendeur en dit une version courte. Aucun prix n'est dit : il peut changer.
 
 /** Présente un produit, sans le recommander : la phrase sert aussi aux compléments alimentaires demandés par leur nom. */
-export const phraseProduit = (f) => `J’ai trouvé : ${f.nom}.`;
+export const phraseProduit = (f) => `J’ai trouvé : ${f.glose || f.nom}.`;
 export const phraseRayon = (titre) => `Ici, vous avez : ${titre}.`;
 /** Le texte sans la mention légale, qui reste à l'écran, ni les guillemets. */
 export const nettoyer = (t) => t.replace(/ Un complément alimentaire ne remplace.*$/, '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();

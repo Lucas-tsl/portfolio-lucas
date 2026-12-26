@@ -132,7 +132,7 @@ export function creerVendeurs(jeu) {
   const bande = el('button', 'hidden'); bande.id = 'vendeurSuivi'; bande.type = 'button'; bande.addEventListener('click', () => { if (mene) rentrer(mene); }); document.body.append(boite, bande);
 
   function suivi() { bande.classList.toggle('hidden', !mene); if (!mene) return; const e = mene.etape; bande.replaceChildren(el('b', '', mene.dit ? 'C’est ici' : `Suivez ${mene.D.prenom}`), el('span', '', `${e.nom}${e.rang ? ` · ${e.rang}` : ''}`), ...(e.lieu ? [el('span', 'vdLieu', e.lieu)] : []), el('small', '', jeu.tactile ? 'Toucher pour arrêter' : `Parlez-lui pour arrêter`)); bande.style.setProperty('--b', mene.z.brand.primary); }
-  function icone() { bVoix.textContent = son.voix ? 'Voix : oui' : 'Voix : non'; bVoix.setAttribute('aria-pressed', son.voix); }
+  function icone() { bVoix.textContent = son.voix ? 'Voix : oui' : 'Voix : non'; bVoix.setAttribute('aria-pressed', son.voix); bVoix.classList.toggle('hidden', !!voix.vide); }
   bVoix.addEventListener('click', () => { son.voix = !son.voix; try { localStorage.setItem('novi-vendeur-voix', son.voix ? '1' : '0'); } catch { /* stockage refusé */ } if (!son.voix) voix.arreter(); icone(); });
 
   /** Pendant la conversation, la carte active et son produit en rayon portent le même repère. */

@@ -13,6 +13,8 @@ export default defineConfig({
     }
   },
   test: {
+    // la ville en anglais n'est pas versionnée : elle est fabriquée avant les tests, comme avant le build
+    globalSetup: ["./tools/ville/anglais/avant-tests.mjs"],
     projects: [{
       extends: true,
       test: {
