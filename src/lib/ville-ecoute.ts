@@ -25,7 +25,9 @@ export function dureeWav(son: ArrayBuffer): number | null {
 /** Les noms de produits de la boutique aident le modèle à bien les écrire. Il ne lit que 224 jetons. */
 export function amorce(boutique: Boutique): string {
   const noms: string[] = [];
-  for (const { nom } of fichesDe(boutique)) if (!noms.includes(nom) && noms.join(", ").length + nom.length < 380) noms.push(nom);
+  // les plus courts d'abord : plus de noms dans la même place
+  const L = [...new Set(fichesDe(boutique).map((f) => f.nom))].sort((a, b) => a.length - b.length);
+  for (const nom of L) if (noms.join(", ").length + nom.length < 520) noms.push(nom);
   return `Un client pose une question au vendeur de la boutique. Produits : ${noms.join(", ")}.`;
 }
 

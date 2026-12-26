@@ -48,7 +48,7 @@ describe("transcription", () => {
     for (const t of ["Sous-titres réalisés par la communauté d'Amara.org", "Merci d'avoir regardé cette vidéo !", " ... ", "", null]) expect(nettoyer(t)).toBe("");
     expect(nettoyer("  Je cherche un parfum <b>doux</b> ")).toBe("Je cherche un parfum b doux /b");
   });
-  it.each(BOUTIQUES)("l'amorce de %s reste courte", (b) => expect(amorce(b).length).toBeLessThan(500));
+  it.each(BOUTIQUES)("l'amorce de %s reste courte", (b) => expect(amorce(b).length).toBeLessThan(620));
   it("renvoie le texte, et réserve l'usage d'après la durée", async () => {
     const run = vi.fn(async () => ({ text: " Je cherche un parfum doux. " }));
     expect(await ecouter("senteurs", son(3), 3, { AI: { run }, DB: base(), VILLE_IA_PLAFOND: "8000" } as never, "1.1.1.1")).toEqual({ mode: "texte", texte: "Je cherche un parfum doux." });
