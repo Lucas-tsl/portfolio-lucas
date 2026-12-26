@@ -1,5 +1,9 @@
 // Question au micro dans la ville : le son devient du texte avec Whisper (Workers AI), puis le jeu l'envoie au vendeur comme un message écrit.
 // Ni le son ni le texte ne sont enregistrés ou écrits dans les journaux. Le quota est celui des vendeurs (table ville_ia).
+import conseils from "../../public/ville/catalogue/conseils.json";
+import envies from "../../public/ville/catalogue/envies.json";
+import dits from "../../public/ville/catalogue/prononciations.json";
+import { motsUsuels, preparerNoms, retablir } from "../../public/ville/js/ecoute-noms.js";
 import type { Langue } from "./ville-langue";
 import { BOUTIQUES, fichesDe, plafondDuMoment, propre, reserver, tropDemande, visiteurDe, type Boutique, type Env } from "./ville-vendeur";
 
@@ -38,6 +42,17 @@ export function nettoyer(texte: unknown): string {
   return INVENTE.test(t) || t.length < 2 ? "" : t;
 }
 
+/** Tous les textes d'un fichier de données. */
+const textes = (o: unknown): string[] => (typeof o === "string" ? [o] : o && typeof o === "object" ? Object.values(o).flatMap(textes) : []);
+let usuels: Set<string> | null = null;
+const noms = new Map<Boutique, ReturnType<typeof preparerNoms>>();
+/** Remet les noms de produits étrangers que Whisper a écrits comme il les entendait. En français seulement : la comparaison des sons suppose une phrase française. */
+export function corrigerNoms(boutique: Boutique, texte: string): string {
+  usuels ??= motsUsuels([...textes(envies), ...textes(conseils), ...BOUTIQUES.flatMap((b) => fichesDe(b).map((f) => f.nom))], dits);
+  if (!noms.has(boutique)) noms.set(boutique, preparerNoms(fichesDe(boutique).map((f) => f.nom), dits));
+  return retablir(texte, noms.get(boutique)!, { usuels, dits });
+}
+
 export async function ecouter(boutique: Boutique, son: ArrayBuffer, duree: number, env: Env, ip: string, langue: Langue = "fr"): Promise<Ecoute> {
   if (!env.AI || !env.DB) return { mode: "non", raison: "indisponible" };
   const visiteur = `ecoute:${visiteurDe(ip)}`;
@@ -50,7 +65,7 @@ export async function ecouter(boutique: Boutique, son: ArrayBuffer, duree: numbe
       new Promise<never>((_, non) => { minuterie = setTimeout(() => non(new Error("délai dépassé")), DELAI_MS); }),
     ]);
     const texte = nettoyer((sortie as { text?: unknown })?.text);
-    return texte ? { mode: "texte", texte } : { mode: "rien" };
+    return texte ? { mode: "texte", texte: langue === "fr" ? corrigerNoms(boutique, texte) : texte } : { mode: "rien" };
   } catch (error) {
     const m = error instanceof Error ? error.message : "";
     console.error("ville-ecoute:", m.slice(0, 160));   // jamais ce qui a été dit

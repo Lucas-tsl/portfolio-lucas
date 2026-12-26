@@ -11,6 +11,8 @@ import { DIRE, expressions, retouches, textes } from "./savoir.mjs";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url)), PUBLIC = path.join(ICI, "../../../public");
 const lire = (f) => fs.readFileSync(path.join(PUBLIC, f), "utf8"), json = (f) => JSON.parse(fs.readFileSync(path.join(ICI, f), "utf8"));
+/** Modules lus par le serveur seulement, et seulement en français. */
+const SERVEUR = ["ville/js/ecoute-noms.js"];
 const modules = (d) => fs.readdirSync(path.join(PUBLIC, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? modules(`${d}/${e.name}`) : e.name.endsWith(".js") ? [`${d}/${e.name}`] : []));
 
 const SITE = "https://lucas-troteseil.fr/ville/";
@@ -69,7 +71,7 @@ export function fabriquer() {
   const dico = new Dictionnaire({ ...mots, ...textes }, expressions), fichiers = new Map();
   const savoir = (f) => /savoir\.js$|voix-repliques\.js$/.test(f);
 
-  for (const f of [...modules("ville/js"), "essayage/essayage.js", "essayage/coffret.js", "essayage/filtres.js", "essayage/versions.js"]) {
+  for (const f of [...modules("ville/js").filter((m) => !SERVEUR.includes(m)), "essayage/essayage.js", "essayage/coffret.js", "essayage/filtres.js", "essayage/versions.js"]) {
     let t = lire(f);
     if (f.endsWith("voix-repliques.js")) t = t.replace(/const DIRE = \[[\s\S]*?\n\];/, () => DIRE);
     if (retouches[f]) t = remplacer(t, retouches[f], f);
