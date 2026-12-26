@@ -148,6 +148,23 @@ const IMAGES = {
     await v.page.addStyleTag({ content: "#chat, #help, #cadre { visibility: hidden !important }" }); await v.page.waitForTimeout(1500);
     return v.page.locator("#quiz .card");
   },
+  /* ---------- Article sur les voix, la recherche et le micro ---------- */
+  async recherche(nav) {   // résultats relevés sur le vrai site : l'IA ne tourne pas en local
+    const v = await ouvrir(nav, { taille: [1200, 760] });
+    await v.page.route("**/api/ville-recherche", (r) => r.fulfill({ json: { mode: "sens", produits: [["senteurs", "58218"], ["physiomins", "190"], ["senteurs", "674"], ["senteurs", "*0"], ["senteurs", "629"], ["jozz", "10607"], ["pureden", "13058"], ["senteurs", "52579"]].map(([boutique, ref]) => ({ boutique, ref })) } }));
+    await placer(v.page, { de: [.3, 11], vers: [0, 0], haut: 1.6 }); await v.avance(4);
+    await v.page.keyboard.press("KeyR"); await v.page.locator("#recherche input").fill("Un truc doux pour l’hiver"); await v.page.locator("#recherche input").press("Enter");
+    await v.page.locator(".rcListe li").first().waitFor(); await v.page.waitForTimeout(2500); await v.avance(.5); return v.page;
+  },
+  async micro(nav) {   // le micro est remplacé par une phrase enregistrée du jeu
+    const v = await ouvrir(nav); await placer(v.page, { b: "senteurs", de: [-3.3, -.9], vers: [-3.8, -3.8] }); await v.avance(2);
+    await v.page.evaluate(() => { navigator.mediaDevices.getUserMedia = async () => {
+      const c = new AudioContext(), d = c.createMediaStreamDestination(), s = c.createBufferSource(); await c.resume();
+      s.buffer = await c.decodeAudioData(await (await fetch("/ville/voix/5dd159a2a952.mp3")).arrayBuffer()); s.loop = true; s.connect(d); s.start(); return d.stream; }; });
+    await v.page.evaluate(() => __game.VENDEURS.ouvrir(__game.zone.brand)); await v.avance(1);
+    await v.page.getByRole("button", { name: "Poser la question au micro" }).click(); await v.page.waitForFunction(() => document.querySelector("#vendeur input").placeholder.startsWith("Je vous écoute"), null, { polling: 100 }); await v.page.waitForTimeout(1200); await v.avance(.2);
+    await v.page.addStyleTag({ content: "#chat, #help, #badge { visibility: hidden !important }" }); return v.page;
+  },
   /* ---------- Page projet ---------- */
   async place(nav) {
     const v = await ouvrir(nav, { taille: [1120, 700] }); await placer(v.page, { de: [.3, 9.6], vers: [0, 0], haut: 1.6 });
@@ -181,7 +198,7 @@ async function boutique(nav, b, taille) {
   await v.avance(1); await v.page.waitForFunction((id) => __game.lumiere.etat?.[id] !== undefined || true, b); await v.page.waitForTimeout(3500); await v.avance(3); return v.page;
 }
 
-const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "menu", "ticket-de-caisse"];
+const ARTICLE = ["place-marche", "spectacle-noel", "ecran-accueil", "vitrine", "boutique-jozz", "vendeur", "visiteurs", "atelier", "deux-mains", "produit-fidele", "deballer", "contenances", "menu", "ticket-de-caisse", "recherche", "micro"];
 async function enregistrer(nom, png) {
   // De nuit, le raccord de l'aurore tombe dans le bord droit : la vue est prise plus large, puis recadrée
   if (nom === "panorama-soir") png = await sharp(png).extract({ left: 0, top: 150, width: PANORAMA.width, height: PANORAMA.height }).png().toBuffer();
