@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { simuler } from "@/lib/simulateur-logement";
-import { EXEMPLE_LOGEMENT, MOIS_MAX, calculer, coutTotal, lireDonneesLogement, moisConjoint, periode } from "./logement";
+import { EXEMPLE_LOGEMENT, MOIS_MAX, calculer, coutTotal, lireDonneesLogement, moisConjoint, periode, totalFactures } from "./logement";
 import { OUTILS_PERSO } from "./outils";
 
 const admin = vi.hoisted(() => ({ connecte: false }));
@@ -16,7 +16,7 @@ describe("simulateur logement privé", () => {
   it("reprend les calculs du simulateur public", () => {
     const [couple] = actuel.logements;
     const r = calculer(couple, actuel, "2027-01");
-    const attendu = simuler(couple, { ...actuel, moisConjoint: 12, depenses: 450 });
+    const attendu = simuler({ ...couple, factures: 100 }, { ...actuel, moisConjoint: 12, depenses: 450 });
     expect(r).toMatchObject({ aide: attendu.aide, prime: attendu.prime, reste: attendu.reste });
     expect(calculer({ ...couple, mobili: 50 }, actuel, "2027-01").reste).toBeCloseTo(attendu.reste + 50);
     expect(calculer(couple, { ...actuel, compterPrime: false }, "2027-01").prime).toBe(0);
@@ -40,6 +40,20 @@ describe("simulateur logement privé", () => {
     const r = calculer(studio, actuel, "2027-01");
     expect(periode({ debut: "2026-11", fin: "2027-02" })).toEqual(["2026-11", "2026-12", "2027-01", "2027-02"]);
     expect(coutTotal(studio, actuel)).toBeCloseTo(studio.frais + 12 * (r.logement - r.prime));
+  });
+
+  it("partage chaque facture et garde les dépenses en plus pour la personne", () => {
+    const [couple] = actuel.logements;
+    const reste = (m: object) => calculer({ ...couple, ...m }, actuel, "2027-01").reste;
+    expect(reste({ eau: 14, ordures: 8 })).toBeCloseTo(reste({}) - 11);
+    expect(reste({ enPlus: 50 })).toBeCloseTo(reste({}) - 50);
+    expect(coutTotal({ ...couple, enPlus: 50 }, actuel)).toBeCloseTo(coutTotal(couple, actuel) + 12 * 50);
+  });
+
+  it("reprend les données d'avant le détail des factures", () => {
+    const l = lireDonneesLogement({ actuel: { logements: [{ id: "a", loyer: 500, factures: 90 }] } })!.actuel.logements[0];
+    expect(l).toMatchObject({ autres: 90, eau: 0, enPlus: 0 });
+    expect(totalFactures(l)).toBe(90);
   });
 
   it("relit ses propres données à l'identique", () => {

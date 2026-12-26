@@ -9,6 +9,7 @@ import {
   DEPENSES_MAX,
   EXEMPLE_LOGEMENT,
   MOIS_MAX,
+  POSTES,
   SOLUTIONS_MAX,
   VERSIONS_MAX,
   calculer,
@@ -20,6 +21,7 @@ import {
   type DonneesLogement,
   type EtatPerso,
   type LogementPerso,
+  type Poste,
   type ResultatPerso,
 } from "@/lib/outils-perso/logement";
 import { carte } from "../../graphiques";
@@ -36,17 +38,21 @@ const moisCourt = formatMois({ month: "short" });
 const h2 = "titre text-xl text-zinc-900 dark:text-zinc-100";
 const discret = "text-sm leading-6 text-zinc-600 dark:text-zinc-400";
 const bouton = "min-h-11";
+const auCentime = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
+/** Montant saisi, sans arrondi : 13,50 € reste 13,50 € */
+const exact = (n: number) => (Number.isInteger(n) ? euros(n) : auCentime.format(n));
 const nomDe = (l: LogementPerso) => l.nom || "Sans nom";
 
-type CleMontant = "loyer" | "charges" | "factures" | "part" | "mobili" | "frais" | "depot";
+type CleMontant = "loyer" | "charges" | Poste | "part" | "mobili" | "frais" | "depot" | "enPlus";
 const CHAMPS: [CleMontant, string, string?][] = [
   ["loyer", "Loyer hors charges"],
   ["charges", "Charges communes"],
-  ["factures", "Énergie, internet, assurance"],
+  ...POSTES.map(([cle, label]): [CleMontant, string] => [cle, label]),
   ["part", "Ma part", "%"],
   ["mobili", "Mobili-Jeune par mois"],
   ["frais", "Agence et déménagement"],
   ["depot", "Dépôt de garantie"],
+  ["enPlus", "Mes dépenses en plus ici"],
 ];
 
 function Case({ label, coche, onChange }: { label: string; coche: boolean; onChange: (v: boolean) => void }) {
@@ -150,14 +156,22 @@ export function SimulateurPrive({ initial, version, annee }: { initial: DonneesL
   const optionsConjoint: [string, string][] = [["", "Depuis plus d'un an"], ...optionsMois];
   if (actuel.debutConjoint && !optionsMois.some(([m]) => m === actuel.debutConjoint)) optionsConjoint.splice(1, 0, [actuel.debutConjoint, moisLong(actuel.debutConjoint)]);
 
-  type Rangee = { titre: string; valeur: (x: { l: LogementPerso; r: ResultatPerso; total: number }) => number; fort?: boolean };
+  type Rangee = { titre: string; valeur: (x: { l: LogementPerso; r: ResultatPerso; total: number }) => number; fort?: boolean; format?: (n: number) => string };
+  // Une facture à zéro partout n'a pas de ligne
+  const depense = (titre: string, valeur: (l: LogementPerso) => number): Rangee[] =>
+    actuel.logements.some((l) => valeur(l) > 0) ? [{ titre, valeur: (x) => valeur(x.l), format: exact }] : [];
   const lignes: Rangee[] = [
     { titre: "Mon salaire net", valeur: () => actuel.salaire },
-    { titre: "Loyer, charges et factures", valeur: (x) => x.r.brut },
+    ...depense("Loyer hors charges", (l) => l.loyer),
+    ...depense("Charges communes", (l) => l.charges),
+    ...POSTES.flatMap(([cle, titre]) => depense(titre, (l) => l[cle])),
+    { titre: "Total du logement", valeur: (x) => x.r.brut, fort: true },
     { titre: "Aide au logement du foyer", valeur: (x) => x.r.aide },
     { titre: "Ma part du logement, après aides", valeur: (x) => x.r.logement, fort: true },
     { titre: "Ma prime d'activité", valeur: (x) => x.r.prime },
-    { titre: "Mes autres dépenses", valeur: (x) => x.r.depenses },
+    ...actuel.depenses.flatMap((d) => depense(d.nom || "Dépense sans nom", () => d.montant)),
+    ...depense("Mes dépenses en plus dans cette solution", (l) => l.enPlus),
+    { titre: "Total de mes dépenses", valeur: (x) => x.r.depenses, fort: true },
     { titre: "Reste par mois", valeur: (x) => x.r.reste, fort: true },
     { titre: "Reste sans aucune aide", valeur: (x) => x.r.resteSansAide },
     { titre: "Coût net sur la période, frais d'entrée compris", valeur: (x) => x.total, fort: true },
@@ -245,10 +259,10 @@ export function SimulateurPrive({ initial, version, annee }: { initial: DonneesL
                 {CHAMPS.map(([cle, label, unite]) => (
                   <div key={cle}>
                     <Nombre label={label} unite={unite} max={cle === "part" ? 100 : undefined} valeur={l[cle]} onChange={(n) => surLogement(l.id, { [cle]: n }, cle)} />
-                    <Depart montre={origine !== undefined && origine[cle] !== l[cle]}>{unite ? `${origine?.[cle]} %` : euros(origine?.[cle] ?? 0)}</Depart>
+                    <Depart montre={origine !== undefined && origine[cle] !== l[cle]}>{unite ? `${origine?.[cle]} %` : exact(origine?.[cle] ?? 0)}</Depart>
                   </div>
                 ))}
-                {l.mode === "coloc" && <p className={discret}>Indiquer ma part du loyer et des charges.</p>}
+                <p className={discret}>{l.mode === "coloc" ? "Indiquer ma part du loyer, des charges et des factures." : "Loyer, charges et factures : pour tout le logement, par mois."} Les dépenses en plus sont pour moi seulement, comme des courses plus chères.</p>
                 {l.loyer > limite && <p className={discret}>Au-dessus de {euros(limite)} hors charges, l&apos;aide au logement baisse.</p>}
                 <div className="flex flex-wrap gap-1">
                   {actuel.logements.length < SOLUTIONS_MAX && (
@@ -322,10 +336,10 @@ export function SimulateurPrive({ initial, version, annee }: { initial: DonneesL
               </tr>
             </thead>
             <tbody>
-              {lignes.map((g) => (
-                <tr key={g.titre} className={`border-t border-zinc-200 dark:border-zinc-800 ${g.fort ? "font-semibold" : ""}`}>
+              {lignes.map((g, i) => (
+                <tr key={`${i}-${g.titre}`} className={`border-t border-zinc-200 dark:border-zinc-800 ${g.fort ? "font-semibold" : ""}`}>
                   <th scope="row" className={`min-w-36 py-2 pr-3 text-left ${g.fort ? "font-semibold" : "font-normal"}`}>{g.titre}</th>
-                  {resultats.map((x) => <td key={x.l.id} className="whitespace-nowrap px-3 py-2 text-right">{euros(g.valeur(x))}</td>)}
+                  {resultats.map((x) => <td key={x.l.id} className="whitespace-nowrap px-3 py-2 text-right">{(g.format ?? euros)(g.valeur(x))}</td>)}
                 </tr>
               ))}
               {trimestres.map(({ m, i }) => (
