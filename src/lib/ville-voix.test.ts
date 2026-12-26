@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import index from "../../public/ville/catalogue/voix.json";
 import scenes from "../../public/ville/catalogue/repliques.json";
 import { creerVoix } from "../../public/ville/js/voix.js";
-import { phraseProduit, prononcer, versionDite } from "../../public/ville/js/voix-repliques.js";
+import { baliser, phraseProduit, prononcer, versionDite } from "../../public/ville/js/voix-repliques.js";
 import { repliques } from "../../tools/ville/voix.mjs";
 
 const VILLE = path.join(process.cwd(), "public/ville");
@@ -43,6 +43,20 @@ describe("ce que dit le vendeur", () => {
 
   it("prononce les prix, les contenances et les numéros", () => {
     expect(prononcer("39 € les 100 ml : l’IA, le 3114")).toBe("39 euros les 100 millilitres: l'intelligence artificielle, le trente-et-un quatorze");
+  });
+});
+
+describe("noms anglais", () => {
+  it("sépare le nom anglais du reste, le plus long d'abord", () => {
+    expect(baliser("Coffret Eyessentials.", ["Eyessentials"])).toBe("Coffret {Eyessentials}.");
+    expect(baliser("The Mirror Kiss Set.", ["Mirror Kiss", "The Mirror Kiss Set"])).toBe("{The Mirror Kiss Set}.");
+    expect(baliser("Wildness, Sauvage.", ["Wild"])).toBe("Wildness, Sauvage.");
+    expect(baliser("Rien.", [])).toBe("Rien.");
+  });
+
+  it("chaque nom de la liste sert à une phrase", () => {
+    const dits = repliques().map((l) => l.dit).join("\n");
+    expect(scenes.anglais.filter((n) => !dits.includes(`{${n}}`))).toEqual([]);
   });
 });
 
