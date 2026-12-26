@@ -17,9 +17,9 @@ Ce dépôt contient le code de mon portfolio, en ligne sur **[lucas-troteseil.fr
 
 <p><a href="https://lucas-troteseil.fr/ville"><img src="public/images/projects/ville-groupe-novi/panorama-soir-2464.webp" width="100%" alt="La place de la ville en 3D, le soir : une fontaine, des boutiques décorées pour Noël et une aurore boréale"></a></p>
 
-Une ville en 3D dans le navigateur, sur ordinateur comme sur téléphone. On y visite les boutiques de quatre marques, on prend leurs vrais produits en main, on demande conseil à un vendeur IA et on croise les autres visiteurs.
+Une ville en 3D dans le navigateur, sur ordinateur comme sur téléphone. On y visite les boutiques de quatre marques, on prend leurs vrais produits en main, on cherche une envie avec ses mots, on demande conseil à un vendeur IA, par écrit ou au micro, et on croise les autres visiteurs. La ville existe aussi [en anglais](https://lucas-troteseil.fr/ville/en/).
 
-**[Jouer](https://lucas-troteseil.fr/ville)** · [Lire l'étude du projet](https://lucas-troteseil.fr/projects/ville-groupe-novi) · [Comprendre le code](docs/ville/README.md)
+**[Jouer](https://lucas-troteseil.fr/ville)** · [Lire l'étude du projet](https://lucas-troteseil.fr/projects/ville-groupe-novi) · [L'article sur la ville](https://lucas-troteseil.fr/blog/ville-3d-groupe-novi-marques-navigateur) · [L'article sur les voix, la recherche et le micro](https://lucas-troteseil.fr/blog/voix-recherche-micro-ville-3d) · [Comprendre le code](docs/ville/README.md)
 
 ## Dans le site
 
@@ -59,6 +59,7 @@ Le vert du site est celui de ma slackline. La sangle sort de la photo d'accueil 
 | Site | Next.js 16 (App Router), React 19, TypeScript strict |
 | Style et animations | Tailwind CSS v4, Framer Motion, next-themes |
 | Jeu 3D | Three.js, GLSL, lumière calculée dans Blender, Web Audio, WebRTC |
+| IA de la ville | Gemma (vendeurs), Whisper (micro) et bge-m3 (recherche) sur Workers AI ; Chatterbox pour les voix, enregistrées d'avance |
 | Hébergement | Cloudflare Workers avec OpenNext, D1, Durable Objects, Workers AI |
 | Formulaires et e-mails | Zod, Turnstile, Resend |
 | Tests | Vitest, Playwright, Storybook |
