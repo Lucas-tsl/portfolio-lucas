@@ -43,6 +43,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Question au micro : bouton, écoute, fin de parole | `public/ville/js/ecoute.js`, `ecoute-son.js`, `ecoute-worklet.js`, voir « Question au micro » |
+| Question au micro : noms étrangers retrouvés par le son | `public/ville/js/ecoute-noms.js` (utilisé par le serveur) |
 | Question au micro : transcription | `src/lib/ville-ecoute.ts`, route `src/app/api/ville-ecoute` |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
 | Voix des personnages : lecture dans l'espace, file d'attente | `public/ville/js/voix.js`, voir « Voix des personnages » |
@@ -87,6 +88,7 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
+| `public/ville/catalogue/prononciations.json` | Mots étrangers des noms de produits, écrits comme on les entend | À la main |
 | `public/ville/catalogue/repliques.json` | Voix de chaque personnage, conversations et phrases courtes | À la main |
 | `public/ville/voix/`, `catalogue/voix.json` | Enregistrements et leur index | `tools/ville/voix.py`, d'après `tools/ville/voix-modeles/` |
 | `public/ville/catalogue/envies.json` | Ce qu'un visiteur dirait pour chercher chaque produit (jamais affiché) | À la main, puis `tools/ville/envies.py` |
@@ -178,10 +180,12 @@ Dans la conversation avec un vendeur, le bouton micro remplace le clavier : on p
 1. `ecoute.js` ouvre le micro le temps de la question. `suivreParole()` repère la parole et son seuil suit le bruit autour. Si personne ne parle pendant 6 s, rien n'est envoyé.
 2. Le son utile devient un WAV mono 16 kHz, le même pour tous les navigateurs, et part vers `/api/ville-ecoute`.
 3. Whisper (`MODELE_ECOUTE`, Workers AI) écrit la phrase en français. Il reçoit les noms de produits de la boutique pour mieux les écrire. `nettoyer()` jette les phrases qu'il invente sur un silence.
-4. Le texte passe par `envoyer()` : mêmes garde-fous et mêmes réponses qu'au clavier.
+4. `corrigerNoms()` remet les noms de produits étrangers que Whisper écrit comme il les entend : « ne l'y pas faire » redevient « The Lip Affair ». `ecoute-noms.js` compare les sons, pas les lettres, et devient très exigeant quand tous les mots entendus sont français.
+5. Le texte passe par `envoyer()` : mêmes garde-fous et mêmes réponses qu'au clavier.
 
 - **Coût** : 46,63 neurones par minute de son, soit 2 à 4 par question et 10 au plus, sur le même plafond que les vendeurs (`ville_ia`). Limites : 8 questions par minute et 40 par jour et par visiteur.
 - **Données** : ni son ni texte dans la base ou les journaux. À la différence du clavier, les garde-fous passent après la transcription : le son est déjà parti vers Workers AI. La page de confidentialité le dit.
+- **Nouveau produit au nom étranger** : ajouter ses mots dans `catalogue/prononciations.json`, écrits comme un Français les entend. Un nom mal compris : ajouter ce que Whisper a écrit dans `src/lib/ville-ecoute-noms.essais.json`.
 - **Voix de proximité** : `net.prive` la coupe pendant la question, pour que les visiteurs proches ne l'entendent pas.
 - **Sans micro**, refusé ou en panne : le champ de texte reste utilisable et dit pourquoi.
 
