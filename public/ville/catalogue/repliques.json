@@ -1,0 +1,77 @@
+{
+ "note": "Ce que disent les personnages de la ville, et avec quelle voix. Après un changement : python3 tools/ville/voix.py. « voix » : description de chaque voix, dont le modèle est dans tools/ville/voix-modeles/.",
+ "voix": {
+  "ambre": "femme, trentaine, chaude et douce",
+  "basile": "homme, quarantaine, baryton rassurant",
+  "jade": "femme, vingt-cinq ans, claire et vive",
+  "florent": "homme, trentaine, grave et calme",
+  "hotesse": "femme, quarantaine, élégante et posée",
+  "hote": "homme, vingt-cinq ans, clair et poli",
+  "conseillere": "femme, trente-cinq ans, attentionnée",
+  "cliente": "jeune femme, enjouée et spontanée",
+  "lucas": "jeune homme, décontracté et enthousiaste"
+ },
+ "scenes": {
+  "senteurs": [
+   ["c", "Bonjour, je cherche un parfum à offrir."],
+   ["a", "Avec plaisir ! Elle aime le gourmand ?"],
+   ["c", "Oui, elle adore la vanille."],
+   ["a", "Alors je vous montre notre best-seller.", "fetch"],
+   ["a", "Vanille Patchouli. Vous voulez la sentir ?", "show"],
+   ["a", "Voilà, sur une mouillette.", "spray"],
+   ["c", "Oh, elle est douce et chaleureuse !", "smell"],
+   ["a", "39 € les 100 ml, fabriquée en France.", "give"],
+   ["c", "Parfait, je la prends !", "happy"],
+   ["a", "Je vous fais un paquet cadeau ?"]
+  ],
+  "physiomins": [
+   ["c", "J’ai souvent des fringales l’après-midi."],
+   ["a", "Vous mangez à heures régulières ?"],
+   ["c", "Pas vraiment, je grignote beaucoup."],
+   ["a", "Je vais vous montrer quelque chose.", "fetch"],
+   ["a", "Voici Modération, un complément alimentaire.", "show"],
+   ["c", "Et ça se prend comment ?", "give"],
+   ["a", "Tout est sur l’étiquette, je vous explique."],
+   ["a", "Notre diététicienne peut aussi vous suivre."],
+   ["c", "Oui, ça m’intéresse !", "happy"]
+  ],
+  "jozz": [
+   ["c", "Je cherche un cadeau maquillage."],
+   ["a", "Elle débute, ou elle s’y connaît ?"],
+   ["c", "Elle se maquille tous les jours."],
+   ["a", "Alors regardez ce coffret.", "fetch"],
+   ["a", "Time To Shine : cinq pinceaux teint et yeux.", "show"],
+   ["c", "Ils sont tout doux !", "give"],
+   ["a", "Avec la pochette dorée pour les ranger."],
+   ["c", "Je le prends, merci !", "happy"]
+  ],
+  "pureden": [
+   ["c", "Bonjour, ma peau tiraille le soir."],
+   ["a", "Vous avez un soin de nuit en ce moment ?"],
+   ["c", "Non, juste une crème le matin."],
+   ["a", "Je vous conseille celui-ci.", "fetch"],
+   ["a", "Le Concentré Anti-rides Nuit, certifié bio.", "show"],
+   ["a", "Quelques gouttes suffisent. On teste ?", "drop"],
+   ["c", "Oui ! Oh, la texture est légère.", "smell"],
+   ["a", "Il convient à tous les types de peau.", "give"],
+   ["c", "Je vais le prendre.", "happy"]
+  ]
+ },
+ "repliques": {
+  "accueil": "Bienvenue ! Est-ce que je peux vous aider ?",
+  "bonjour": "Bonjour !",
+  "caisse": "C’est à vous ! Je passe vos articles.",
+  "merci": "Merci et à bientôt !",
+  "occupee": "Je termine avec madame et je suis à vous !",
+  "libre": "Bonjour ! Le conseiller au comptoir peut aussi vous aider.",
+  "createur": "Salut, moi c’est Lucas ! J’ai construit cette ville. Je te montre tout ?"
+ },
+ "courtes": {
+  "trouve": "Voici ce que j’ai trouvé pour vous.",
+  "affiche": "Je vous affiche la réponse.",
+  "mener": "Suivez-moi, je vous y emmène.",
+  "ici": "C’est ici !",
+  "tour": "Voilà pour le tour !",
+  "appel": "Par ici !"
+ }
+}

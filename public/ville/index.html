@@ -574,6 +574,10 @@
 <link rel="modulepreload" href="js/quetes/course.js">
 <link rel="modulepreload" href="js/quetes/chasse.js">
 <link rel="modulepreload" href="js/vendeurs.js">
+<link rel="modulepreload" href="js/voix.js">
+<link rel="modulepreload" href="js/voix-repliques.js">
+<link rel="preload" href="catalogue/repliques.json" as="fetch" crossorigin>
+<link rel="preload" href="catalogue/voix.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="js/repere.js">
 <link rel="modulepreload" href="js/vendeur-savoir.js">
 <link rel="modulepreload" href="js/plein-cadre.js">
@@ -923,6 +927,7 @@ import { SAISONS, TEMPS, saisonDuJour, saisonValide, tempsValide } from './js/sa
 import { creerMultijoueur } from './js/multijoueur.js';
 import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
+import { creerVoix } from './js/voix.js';
 import { creerPleinCadre } from './js/plein-cadre.js';
 import { creerRecherche } from './js/recherche.js';
 import { creerRepere } from './js/repere.js';
@@ -3014,7 +3019,7 @@ function receptionExtras(s, brand) {
   chair(s, 3.78, 4.75, Math.PI / 2, brand.primary); chair(s, 5.42, 4.75, -Math.PI / 2, brand.primary);
   // hôte d'accueil juste derrière la porte
   const i = BRANDS.indexOf(brand), p = person({ coat:'#2c2c34', scarf:brand.primary, skin:SKINS[(i * 2 + 3) % SKINS.length], hair:HAIRS[(i + 2) % HAIRS.length], skirt:i % 2 === 1 });
-  p.root.position.set(2.15, 0, 4.35); p.root.rotation.y = -.9; p.arms.forEach(a => { a.rotation.x = -.2; });
+  p.voix = i % 2 === 1 ? 'hotesse' : 'hote'; p.root.position.set(2.15, 0, 4.35); p.root.rotation.y = -.9; p.arms.forEach(a => { a.rotation.x = -.2; });
   p.root.userData = { kind:'npc', role:'host', brand }; s.add(p.root); interactables.push(p.root); vendors.push(p);
   blob(s, 2.15, 4.35, .9, .9, 0, .45, .107);
   return p;
@@ -3023,52 +3028,6 @@ function receptionExtras(s, brand) {
    Chaque boutique a une scène qui tourne en boucle : la cliente explique ce qu'elle cherche, la conseillère pose une
    question, va chercher le produit en rayon, le montre, le fait sentir ou tester, puis le lui tend.
    Les répliques s'affichent en bulles quand on est dans la boutique, et sont lues à voix haute quand on s'approche. */
-const SCRIPTS = {
-  senteurs:[
-    ['c', 'Bonjour, je cherche un parfum à offrir.'],
-    ['a', 'Avec plaisir ! Elle aime le gourmand ?'],
-    ['c', 'Oui, elle adore la vanille.'],
-    ['a', 'Alors je vous montre notre best-seller.', 'fetch'],
-    ['a', 'Vanille Patchouli. Vous voulez la sentir ?', 'show'],
-    ['a', 'Voilà, sur une mouillette.', 'spray'],
-    ['c', 'Oh, elle est douce et chaleureuse !', 'smell'],
-    ['a', '39 € les 100 ml, fabriquée en France.', 'give'],
-    ['c', 'Parfait, je la prends !', 'happy'],
-    ['a', 'Je vous fais un paquet cadeau ?'],
-  ],
-  physiomins:[
-    ['c', 'J’ai souvent des fringales l’après-midi.'],
-    ['a', 'Vous mangez à heures régulières ?'],
-    ['c', 'Pas vraiment, je grignote beaucoup.'],
-    ['a', 'Je vais vous montrer quelque chose.', 'fetch'],
-    ['a', 'Voici Modération, un complément alimentaire.', 'show'],
-    ['c', 'Et ça se prend comment ?', 'give'],
-    ['a', 'Tout est sur l’étiquette, je vous explique.'],
-    ['a', 'Notre diététicienne peut aussi vous suivre.'],
-    ['c', 'Oui, ça m’intéresse !', 'happy'],
-  ],
-  jozz:[
-    ['c', 'Je cherche un cadeau maquillage.'],
-    ['a', 'Elle débute, ou elle s’y connaît ?'],
-    ['c', 'Elle se maquille tous les jours.'],
-    ['a', 'Alors regardez ce coffret.', 'fetch'],
-    ['a', 'Time To Shine : cinq pinceaux teint et yeux.', 'show'],
-    ['c', 'Ils sont tout doux !', 'give'],
-    ['a', 'Avec la pochette dorée pour les ranger.'],
-    ['c', 'Je le prends, merci !', 'happy'],
-  ],
-  pureden:[
-    ['c', 'Bonjour, ma peau tiraille le soir.'],
-    ['a', 'Vous avez un soin de nuit en ce moment ?'],
-    ['c', 'Non, juste une crème le matin.'],
-    ['a', 'Je vous conseille celui-ci.', 'fetch'],
-    ['a', 'Le Concentré Anti-rides Nuit, certifié bio.', 'show'],
-    ['a', 'Quelques gouttes suffisent. On teste ?', 'drop'],
-    ['c', 'Oui ! Oh, la texture est légère.', 'smell'],
-    ['a', 'Il convient à tous les types de peau.', 'give'],
-    ['c', 'Je vais le prendre.', 'happy'],
-  ],
-};
 // produit que la conseillère va chercher, par marque (index dans brand.products)
 const SCRIPT_PRODUCT = { senteurs:0, physiomins:2, jozz:0, pureden:0 };
 const convos = [], mainDe = (P, i) => P.arms[i].userData.main || P.arms[i];
@@ -3082,6 +3041,7 @@ function makeConvo(s, brand) {
   const A = advisor(brand), C = randomPerson(i * 5 + 3, { hairStyle:1, skirt:i % 2 === 0, lashes:true });
   const apos = new THREE.Vector3(5.5, .1, .95), cpos = new THREE.Vector3(4.75, .1, 1.35), shelf = new THREE.Vector3(6.3, .1, .55);
   A.root.position.copy(apos); C.root.position.copy(cpos);
+  A.voix = 'conseillere'; C.voix = 'cliente';
   const face = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
   A.root.rotation.y = face(apos, cpos); C.root.rotation.y = face(cpos, apos);
   A.root.userData = { kind:'npc', role:'advisor', brand }; s.add(A.root, C.root); interactables.push(A.root);
@@ -3092,7 +3052,7 @@ function makeConvo(s, brand) {
   prop.visible = false; mainDe(A, 1).add(prop);
   // mouillette (Senteurs) : bande de papier qu'on tend à la cliente
   const strip = mesh(geo('box', .012, .14, .0008), mat('#fbfaf6', { roughness:.9 }), 0, -.10, .02, mainDe(A, 0)); strip.visible = false;
-  convos.push({ s, brand, A, C, prop, strip, lines:SCRIPTS[brand.id], i:-1, t:0, wait:2 + i * 3, holder:null, homeA:A.root.rotation.y, homeC:C.root.rotation.y, shelfYaw:face(apos, shelf) });
+  convos.push({ s, brand, A, C, prop, strip, lines:REPLIQUES.scenes[brand.id] || [], i:-1, t:0, wait:REPLIQUES.scenes[brand.id] ? 2 + i * 3 : Infinity, holder:null, homeA:A.root.rotation.y, homeC:C.root.rotation.y, shelfYaw:face(apos, shelf) });
 }
 function convoNear(c) {
   if (!started) return 99;
@@ -3100,11 +3060,11 @@ function convoNear(c) {
   return Math.hypot(player.pos.x - w.x, player.pos.z - w.z);
 }
 function startLine(c) {
-  const [who, text, act] = c.lines[c.i], P = who === 'a' ? c.A : c.C, d = 1.6 + text.length * .055;
+  const [who, text, act] = c.lines[c.i], P = who === 'a' ? c.A : c.C, near = convoNear(c), inside = currentZone && currentZone.group === c.s;
+  const dite = near < 3.2 ? VOIX.dire(P, text, { fond:true }) : 0, d = Math.max(dite, 1.6 + text.length * .055), suite = c.lines[c.i + 1];
+  if (near < 6 && suite) VOIX.preparer(suite[0] === 'a' ? c.A : c.C, suite[1]);
   c.t = d + .5; c.act = act || null; c.speaker = P; P.talk = d;
-  const near = convoNear(c), inside = currentZone && currentZone.group === c.s;
   if (inside || near < 9) bubble(P.root, text, d * 1000 + 300, 2.12);
-  if (near < 3.2 && settings.sound && !(window.speechSynthesis && speechSynthesis.speaking)) speak(text, who === 'a' ? 1.08 : 1.2);
   if (act === 'show') c.prop.visible = true;
   if (act === 'give') { mainDe(c.C, 1).add(c.prop); c.holder = c.C; c.prop.visible = true; c.strip.visible = false; }
   if (act === 'spray') { c.strip.visible = true; const w = c.prop.getWorldPosition(new THREE.Vector3()); w.y += .1; sparkle(scene, w, '#ffffff', .25, .02); }
@@ -3155,7 +3115,7 @@ function updateConvos(dt) {
     c.A.body.position.y = Math.sin(t * 1.6) * .006; c.C.body.position.y = Math.sin(t * 1.4 + 1) * .006;   // respiration
   }
 }
-/* ---------- Bulles de dialogue et voix (synthèse vocale du navigateur) ---------- */
+/* ---------- Bulles de dialogue, dites à voix haute par js/voix.js ---------- */
 const bubbles = [];
 function bubbleTex(text) {
   const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = '600 40px system-ui, sans-serif';
@@ -3175,17 +3135,11 @@ function updateBubbles() {
   const now = performance.now();
   for (let i = bubbles.length - 1; i >= 0; i--) { const b = bubbles[i]; if (now > b.until) { b.obj.remove(b.sp); b.sp.material.map.dispose(); b.sp.material.dispose(); bubbles.splice(i, 1); } }
 }
-function speak(text, pitch = 1) {
-  if (!settings.sound || !('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(text), fr = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
-  u.lang = 'fr-FR'; if (fr.length) u.voice = fr[(pitch > 1 ? 0 : 1) % fr.length]; u.pitch = pitch; u.rate = 1.03; u.volume = Math.min(1, settings.volume * 1.6);
-  speechSynthesis.speak(u);
-}
-function say(p, text, pitch) { bubble(p.root, text); speak(text, pitch); }
+function say(p, text) { if (!text) return 0; bubble(p.root, text); return VOIX.dire(p, text); }
 function greet(z) {
   const now = performance.now(); if (now - (z.lastGreet || -1e9) < 25000) return; z.lastGreet = now;
-  say(z.host, 'Bienvenue ! Est-ce que je peux vous aider ?', 1.15); z.host.wave = 2.6;
-  setTimeout(() => { if (currentZone === z) say(z.vendor, 'Bonjour !', .95); }, 2700);
+  const d = say(z.host, DIT.accueil); z.host.wave = 2.6;
+  setTimeout(() => { if (currentZone === z) say(z.vendor, DIT.bonjour); }, Math.max(2700, d * 1000 + 350));
 }
 function updateHosts(dt) {
   shopZones.forEach(z => { const h = z.host; if (!h) return;
@@ -3290,6 +3244,8 @@ function stockSlot(parent, slot, p, brand, seed, stock) {
 const nomTeinte = n => n.replace(/^N°\d+ /, '').replace(/ - .*/, '').toLowerCase().replace(/(^|\s)\p{L}/gu, m => m.toUpperCase());
 const nomGamme = (p, t) => p.id === 'trio-3-wishes' ? p.nom : p.nom.replace(/ ! Cream Stick$/, '') + (t == null ? '' : ' · ' + nomTeinte(p.teintes[t].nom));
 const lireJson = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+/* ---------- Voix des personnages (js/voix.js), répliques dans catalogue/repliques.json ---------- */
+const [REPLIQUES, VOIX_DITES] = await Promise.all([lireJson('catalogue/repliques.json').then(d => d || { scenes:{}, repliques:{}, courtes:{} }), lireJson('catalogue/voix.json').then(d => d || {})]), DIT = REPLIQUES.repliques;
 const [catalogueJozz, photosJozz] = await Promise.all([lireJson('/essayage/catalogue.json'), lireJson('/essayage/photos/index.json')]);
 const GAMME = (catalogueJozz && catalogueJozz.produits) || [];
 const RAYONS_JOZZ = [null,   // 1re étagère : coffrets de Noël
@@ -3935,7 +3891,7 @@ function standUp() {
 }
 /* ---------- PNJ : Lucas Troteseil, le créateur du jeu, sur la place ---------- */
 const DEV = { pos:new THREE.Vector3(-2.6, 0, 6.4), wave:0, near:false, lastHi:-1e9 };
-DEV.p = person({ coat:'#26324a', skin:'#e8c3a4', hair:'#3a2a1e', pants:'#1f2430', scarf:'#f2c14e', hairStyle:3, mouth:'smile' });
+DEV.p = person({ coat:'#26324a', skin:'#e8c3a4', hair:'#3a2a1e', pants:'#1f2430', scarf:'#f2c14e', hairStyle:3, mouth:'smile' }); DEV.p.voix = 'lucas';
 DEV.root = DEV.p.root; DEV.root.position.set(DEV.pos.x, terrainH(DEV.pos.x, DEV.pos.z), DEV.pos.z);
 DEV.root.rotation.y = Math.atan2(0 - DEV.pos.x, 9 - DEV.pos.z);
 scene.add(DEV.root); blob(DEV.root, 0, 0, .7, .7, 0, .35);
@@ -3961,7 +3917,7 @@ function updateDev(dt) {
   walkPose(DEV.p, 0, 0); DEV.p.body.position.y = Math.sin(worldT * 1.6) * .008;
 }
 function talkToDev() {
-  DEV.wave = 1.6; say(DEV.p, 'Salut, moi c’est Lucas ! J’ai construit cette ville. Je te montre tout ?', 1);
+  DEV.wave = 1.6; say(DEV.p, DIT.createur);
   stats.panels.createur = (stats.panels.createur || 0) + 1; saveStats(); track('panel', '', 'createur');
   setTimeout(() => openAbout('jeu'), 900);
 }
@@ -4087,7 +4043,7 @@ function renderSettings() {
       </div>
       <div class="spage" data-page="snd" ${setTab === 'snd' ? '' : 'hidden'}>
         ${rng('volume', 'Volume général', 0, 1, .05)}
-        ${chk('sound', 'Ambiance sonore', 'Pas, fontaine, vendeurs, bruitages')}
+        ${chk('sound', 'Ambiance sonore', 'Pas, fontaine, bruitages, et voix de synthèse des personnages')}
         ${chk('music', 'Musique', XMAS ? 'Airs de Noël' : 'Comptines et airs anciens')}
       </div>
       <div class="spage" data-page="voice" ${setTab === 'voice' ? '' : 'hidden'}>
@@ -4323,8 +4279,8 @@ function interact(t = target) {
   else if (u.kind === 'spectacle') meteo.spectacle();
   else if (u.kind === 'remote') MULTI.interagir(u);
   else if (u.kind === 'dev') talkToDev();
-  else if (u.kind === 'npc' && u.role === 'advisor') { const c = convos.find(c => c.A.root === t); say(c.A, c.i >= 0 ? 'Je termine avec madame et je suis à vous !' : 'Bonjour ! Le conseiller au comptoir peut aussi vous aider.', 1.08); }
-  else if (u.kind === 'npc' && u.role === 'host') { const z = shopZones.find(z => z.host && z.host.root === t); say(z.host, 'Bienvenue ! Est-ce que je peux vous aider ?', 1.15); z.host.wave = 2.2;
+  else if (u.kind === 'npc' && u.role === 'advisor') { const c = convos.find(c => c.A.root === t); say(c.A, c.i >= 0 ? DIT.occupee : DIT.libre); }
+  else if (u.kind === 'npc' && u.role === 'host') { const z = shopZones.find(z => z.host && z.host.root === t); say(z.host, DIT.accueil); z.host.wave = 2.2;
     toast(u.brand.name, 'Les produits sont sur les étagères : approchez-vous pour les prendre en main. Le conseiller est au comptoir, et le coin fauteuils vous attend près de la vitrine.', 5200); }
   else if (u.kind === 'npc') VENDEURS.ouvrir(u.brand);
   else pickUp(t);
@@ -4600,7 +4556,7 @@ function openCheckout(brand) {
   const lines = cart.filter(l => l.b === brand.id); if (!lines.length) return;
   const z = shopZones.find(z => z.brand === brand);
   co = { brand, lines:lines.map(l => ({ ...l })), sub:cartTotal(lines), mode:null };
-  if (z && z.vendor) { say(z.vendor, 'C’est à vous ! Je passe vos articles.', 1); z.vendor.wave = 1.6; }
+  if (z && z.vendor) { say(z.vendor, DIT.caisse); z.vendor.wave = 1.6; }
   track('checkout', brand.name); stats.panels.caisse = (stats.panels.caisse || 0) + 1; saveStats();
   $('quizStep').textContent = `Caisse · ${brand.name}`; $('quizQ').textContent = 'Le conseiller passe vos articles';
   $('quizWhy').innerHTML = '<div class="scanList" id="scanList"></div>';
@@ -4647,7 +4603,7 @@ function checkoutDone() {
   co.id = `NV-${brand.id.slice(0, 3).toUpperCase()}-${String(Math.floor(1000 + Math.random() * 9000))}`; co.date = new Date();
   cart = cart.filter(l => l.b !== brand.id); saveCart();
   tone(1320, 1320, .18, .06, 'sine'); setTimeout(() => tone(1760, 1760, .35, .06, 'sine'), 140);
-  if (z && z.vendor) { say(z.vendor, 'Merci et à bientôt !', 1.05); z.vendor.wave = 2.2; }
+  if (z && z.vendor) { say(z.vendor, DIT.merci); z.vendor.wave = 2.2; }
   track('order', brand.name); flush(); stats.orders = (stats.orders || 0) + 1; saveStats();
   const img = receiptCanvas(co).toDataURL('image/png');
   $('quizStep').textContent = `Commande ${co.id}`; $('quizQ').textContent = 'Merci pour votre commande !';
@@ -5983,10 +5939,11 @@ addEventListener('resize', () => {
 });
 
 /* ---------- Vendeurs IA au comptoir (js/vendeurs.js) ---------- */
+const VOIX = creerVoix({ index:VOIX_DITES, sortie:() => AU.ctx ? AU : null, reglages:settings, joueur:player });
 const VENDEURS = creerVendeurs({
   zones:shopZones, joueur:player, bloque:blocked, cible:{ trouver, objets:() => interactables }, tactile:isTouch,
   donnees:{ gamme:GAMMES, sites:SITES, conseils:CONSEILS, vendeurs:await lireJson('catalogue/vendeurs.json') || {}, jozz:GAMME, gammeJozz:RAYONS_JOZZ.map(r => r && r.ids.filter(Boolean)) },
-  dire:speak, bulle:(p, texte) => bubble(p.root, texte, 3400, 2.4), son:{ voix:localStorage.getItem('novi-vendeur-voix') !== '0' },
+  voix:VOIX, courtes:REPLIQUES.courtes, bulle:(p, texte) => bubble(p.root, texte, 3400, 2.4), son:{ voix:localStorage.getItem('novi-vendeur-voix') !== '0' },
   etiquette:texte => { const { t, a } = nameTex(texte), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, depthWrite:false })); s.scale.set(.12 * a, .12, 1); s.renderOrder = 19; return s; },
   ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:REPERE.viser, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
   souris:{ liberer() { setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } }, reprendre(touche) { closedAt = performance.now(); if (dragMode || isTouch) return; if (touche) showResume(); else requestLock(); } },

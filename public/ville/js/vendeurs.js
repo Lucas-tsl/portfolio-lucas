@@ -5,18 +5,19 @@ import * as THREE from 'three';
 import { poseMarche, poseRepos, regarder, geste, humeur, PAS } from './vie.js';
 import { lieuDe } from './repere.js';
 import { construireFiches, prixDe, repondre } from './vendeur-savoir.js';
+import { phraseRayon, versionDite } from './voix-repliques.js';
 
 const VITESSE = 1.55, PASG = .2, NX = 67, NZ = 57, X0 = -6.6, Z0 = -5.6;   // grille de marche, en mètres, dans le repère de la boutique
 const TOUR = Math.PI * 2, ecart = (a) => ((a + Math.PI * 3) % TOUR) - Math.PI, attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function creerVendeurs(jeu) {
-  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, dire, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son } = jeu;
+  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, voix, courtes, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son } = jeu;
   const V = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3();
   let ouvert = null, mene = null, envoi = null, montre = false;
 
   for (const z of zones) {
     const D = donnees.vendeurs[z.brand.id]; if (!D || !z.vendor) continue;
-    const p = z.vendor, S = etiquette(`${D.prenom} · ${D.role}`); S.position.y = 2.16; S.visible = false; p.root.add(S);
+    const p = z.vendor; p.voix = D.prenom.toLowerCase(); const S = etiquette(`${D.prenom} · ${D.role}`); S.position.y = 2.16; S.visible = false; p.root.add(S);
     p.root.userData.invite = `Parler à ${D.prenom}, ${D.role[0].toLowerCase() + D.role.slice(1)}`;
     const o = ombre(p.root); o.visible = false;
     V.set(z.brand.id, { z, p, D, S, o, base: p.root.position.clone(), cap: p.root.rotation.y, fil: null, avant: [], dernieres: [], demande: '', etat: 'comptoir', ph: 0, vit: 0, poids: 0, chemin: [], suite: [] });
@@ -75,7 +76,7 @@ export function creerVendeurs(jeu) {
     }
     const L = []; let x = v.p.root.position.x, z = v.p.root.position.z;
     while (S.length) { let m = 0, d = 1e9; S.forEach((e, i) => { local(v, e.objet.getWorldPosition(a), b); e.x = b.x; e.z = b.z; const q = Math.hypot(b.x - x, b.z - z); if (q < d) { d = q; m = i; } }); const [e] = S.splice(m, 1); x = e.x; z = e.z; L.push(e); }
-    if (!L.length) return false; L.forEach((e, i) => { e.rang = `${i + 1} sur ${L.length}`; }); v.suite = L; partir(v, v.suite.shift()); return true;
+    if (!L.length) return false; L.forEach((e, i) => { e.dite = phraseRayon(e.nom); e.rang = `${i + 1} sur ${L.length}`; }); v.suite = L; partir(v, v.suite.shift()); return true;
   }
   function rentrer(v) {
     guider(null); if (mene === v) mene = null; suivi(); v.suite = []; if (!v.p.occupe) return;
@@ -89,15 +90,15 @@ export function creerVendeurs(jeu) {
       if (v.etat === 'mene' && dj > 7.5 && !dedans) { rentrer(v); return; }
       const but = v.chemin[v.i], loin = v.etat === 'mene' && dj > (v.pause ? 2.4 : 3.6); v.pause = loin;
       if (!but) { if (v.etat === 'retour') { p.root.position.copy(v.base); p.root.rotation.y = v.cap; p.occupe = false; v.o.visible = false; v.etat = 'comptoir'; p.arms.forEach((m, i) => { m.rotation.z = (i ? 1 : -1) * .08; }); return; } v.etat = 'montre'; v.attente = 0; }
-      else if (loin) { cap = Math.atan2(b.x - r.x, b.z - r.z); g = 'salut'; v.appel -= dt; if (v.appel <= 0) { v.appel = 9; bulle(p, 'Par ici !'); } }
+      else if (loin) { cap = Math.atan2(b.x - r.x, b.z - r.z); g = 'salut'; v.appel -= dt; if (v.appel <= 0) { v.appel = 9; bulle(p, courtes.appel); if (son.voix) voix.dire(p, courtes.appel); } }
       else { const dx = but.x - r.x, dz = but.z - r.z, d = Math.hypot(dx, dz), pas = VITESSE * v.vit * dt; cap = Math.atan2(dx, dz); marche = true; if (d <= pas + .02) v.i++; if (d > .001) { r.x += dx / d * Math.min(d, pas); r.z += dz / d * Math.min(d, pas); } }
     }
     if (v.etat === 'montre') {
       const ici = dj < 3.1; v.attente += dt; cap = v.dit && v.attente > 6 && ouvert !== v ? Math.atan2(b.x - r.x, b.z - r.z) : ouvert === v ? Math.atan2(b.x - r.x, b.z - r.z) : Math.atan2(v.but.x - r.x, v.but.z - r.z);
-      if (ici && !v.dit) { v.dit = true; v.attente = 0; suivi(); humeur(p, 'joie', 2.5); bulle(p, v.etape.phrase); p.talk = 1.4; if (son.voix) dire(v.etape.phrase, v.timbre); }
+      if (ici && !v.dit) { v.dit = true; v.attente = 0; suivi(); humeur(p, 'joie', 2.5); bulle(p, v.etape.phrase); p.talk = 1.4; if (son.voix) voix.dire(p, voix.existe(p.voix, v.etape.dite) ? v.etape.dite : courtes.ici); }
       if (v.dit && v.attente < 6) g = 'montre';
       if (v.dit && ouvert !== v && v.suite.length && v.attente > 5) { partir(v, v.suite.shift()); return; }
-      if (v.dit && v.etape.rang && !v.suite.length && !v.fini && v.attente > 5) { v.fini = true; bulle(p, 'Voilà pour le tour !'); }
+      if (v.dit && v.etape.rang && !v.suite.length && !v.fini && v.attente > 5) { v.fini = true; bulle(p, courtes.tour); if (son.voix) voix.dire(p, courtes.tour); }
       if (ouvert !== v && (!dedans || v.attente > (v.dit ? (v.etape.rang ? 9 : 25) : 45) || (v.dit && dj > 5))) { v.fini = false; rentrer(v); return; }
     }
     v.vit += ((marche ? 1 : 0) - v.vit) * (1 - Math.exp(-dt * 6)); p.root.rotation.y += ecart(cap - p.root.rotation.y) * (1 - Math.exp(-dt * 8)); r.y = .1;
@@ -111,16 +112,16 @@ export function creerVendeurs(jeu) {
   const el = (n, c, t) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; return e; };
   const css = el('link'); css.rel = 'stylesheet'; css.href = 'js/vendeurs.css'; document.head.append(css);
   const boite = el('section', 'hidden'); boite.id = 'vendeur'; boite.setAttribute('role', 'dialog');
-  const tete = el('header'), pastille = el('span', 'vdRond'), qui = el('div'), nom = el('b'), role = el('small'), voix = el('button', 'vdIcone'), fermerB = el('button', 'vdIcone', '×');
-  qui.append(nom, role); voix.type = fermerB.type = 'button'; fermerB.setAttribute('aria-label', 'Fermer la conversation'); tete.append(pastille, qui, voix, fermerB);
+  const tete = el('header'), pastille = el('span', 'vdRond'), qui = el('div'), nom = el('b'), role = el('small'), bVoix = el('button', 'vdIcone'), fermerB = el('button', 'vdIcone', '×');
+  qui.append(nom, role); bVoix.type = fermerB.type = 'button'; fermerB.setAttribute('aria-label', 'Fermer la conversation'); tete.append(pastille, qui, bVoix, fermerB);
   const fil = el('div', 'vdFil'); fil.setAttribute('aria-live', 'polite'); const puces = el('div', 'vdPuces'), form = el('form'), champ = el('input'), ok = el('button', 'vdOk', 'Envoyer');
   Object.assign(champ, { type: 'text', maxLength: 300, placeholder: 'Que cherchez-vous ?', autocomplete: 'off', enterKeyHint: 'send' }); champ.setAttribute('aria-label', 'Votre message au vendeur'); ok.type = 'submit'; form.append(champ, ok);
-  boite.append(tete, fil, puces, form, el('p', 'vdNote', 'Réponses d’une IA ou du catalogue : elles peuvent être fausses, la fiche officielle fait foi. N’écrivez rien de personnel ; rien n’est conservé.'));
+  boite.append(tete, fil, puces, form, el('p', 'vdNote', 'Réponses d’une IA ou du catalogue : elles peuvent être fausses, la fiche officielle fait foi. Voix de synthèse. N’écrivez rien de personnel ; rien n’est conservé.'));
   const bande = el('button', 'hidden'); bande.id = 'vendeurSuivi'; bande.type = 'button'; bande.addEventListener('click', () => { if (mene) rentrer(mene); }); document.body.append(boite, bande);
 
   function suivi() { bande.classList.toggle('hidden', !mene); if (!mene) return; const e = mene.etape; bande.replaceChildren(el('b', '', mene.dit ? 'C’est ici' : `Suivez ${mene.D.prenom}`), el('span', '', `${e.nom}${e.rang ? ` · ${e.rang}` : ''}`), ...(e.lieu ? [el('span', 'vdLieu', e.lieu)] : []), el('small', '', jeu.tactile ? 'Toucher pour arrêter' : `Parlez-lui pour arrêter`)); bande.style.setProperty('--b', mene.z.brand.primary); }
-  function icone() { voix.textContent = son.voix ? 'Voix : oui' : 'Voix : non'; voix.setAttribute('aria-pressed', son.voix); }
-  voix.addEventListener('click', () => { son.voix = !son.voix; try { localStorage.setItem('novi-vendeur-voix', son.voix ? '1' : '0'); } catch { /* stockage refusé */ } if (!son.voix && window.speechSynthesis) speechSynthesis.cancel(); icone(); });
+  function icone() { bVoix.textContent = son.voix ? 'Voix : oui' : 'Voix : non'; bVoix.setAttribute('aria-pressed', son.voix); }
+  bVoix.addEventListener('click', () => { son.voix = !son.voix; try { localStorage.setItem('novi-vendeur-voix', son.voix ? '1' : '0'); } catch { /* stockage refusé */ } if (!son.voix) voix.arreter(); icone(); });
 
   /** Pendant la conversation, la carte active et son produit en rayon portent le même repère. */
   function designer(v, carte, objet, ref) { if (ouvert !== v || !carte) return; fil.querySelectorAll('.vdCarte.ici').forEach((c) => c.classList.remove('ici')); carte.classList.add('ici'); montre = true; viser(v, objet, ref); }
@@ -136,7 +137,11 @@ export function creerVendeurs(jeu) {
     const p = m.querySelector('.vdCarte'), n = p && refs.find((r) => objetDe(v, r)); if (n && ouvert === v) designer(v, [...m.querySelectorAll('.vdCarte')].find((c) => c.dataset.ref === n), objetDe(v, n), n);
     if (source) m.append(el('small', 'vdSource', source)); v.fil.append(m); if (ouvert === v) fil.scrollTop = qui === 'lui' && refs.length ? m.offsetTop - fil.offsetTop - 10 : fil.scrollHeight; return m;
   }
-  function parle(v, texte) { v.p.talk = Math.min(7, 1.2 + texte.length * .04); humeur(v.p, 'joie', 1.6); if (son.voix) { if (window.speechSynthesis) speechSynthesis.cancel(); dire(texte.replace(/ Un complément alimentaire ne remplace.*$/, '').replace(/[«»]/g, ''), v.timbre); } }
+  /** Dit la réponse, ou sa version courte : le texte complet est à l'écran. */
+  function parle(v, S) {
+    v.p.talk = Math.min(7, 1.2 + S.texte.length * .04); humeur(v.p, 'joie', 1.6); if (!son.voix) return;
+    const f = S.refs && fiches(v).find((q) => q.ref === S.refs[0]); voix.arreter(); const d = voix.dire(v.p, versionDite(S, f, courtes, (t) => voix.existe(v.p.voix, t))); if (d) v.p.talk = d;
+  }
   function proposer(v) {
     const n = panier(v.z.brand), Q = [...(n ? [[`Passer en caisse (${n})`, () => { fermer(true); caisse(v.z.brand); }]] : []), ...(v.avant.length ? [] : v.D.questions.map((q) => [q, () => envoyer(q)])), ...(v.z.brand.id === 'senteurs' ? [['Faire le quiz', () => { fermer(true); quiz(); }]] : [])];
     if (v.avant.length) Q.push(['Moins cher ?', () => envoyer('Moins cher ?')], ['Autre chose', () => envoyer('Autre chose')], ['Visiter les rayons', () => envoyer('Faites-moi visiter')]);
@@ -162,7 +167,7 @@ export function creerVendeurs(jeu) {
     points.remove(); v.attend = false;
     if (!['perso', 'detresse', 'sante', 'insulte', 'detourne'].includes(R.sujet)) { v.avant = [...v.avant, message].slice(-3); if (R.sujet === 'conseil' && !/^autre chose/i.test(message)) v.demande = message; }
     if (S.refs.length) v.dernieres = S.refs.slice(0, 3);
-    ligne(v, 'lui', S.texte, { refs: S.refs, source }); parle(v, S.texte); if (ouvert !== v) return; proposer(v);
+    ligne(v, 'lui', S.texte, { refs: S.refs, source }); parle(v, S); if (ouvert !== v) return; proposer(v);
     if (R.action === 'visite') { await attendre(900); if (ouvert === v) { fermer(); if (!visiter(v)) bulle(v.p, 'Les rayons sont autour de vous.'); } }
     else if (R.action === 'mener') { await attendre(900); if (ouvert === v) { fermer(); mener(v, R.refs); } }
     else if (R.action === 'quiz') { await attendre(900); if (ouvert === v) { fermer(true); quiz(); } }
@@ -176,10 +181,10 @@ export function creerVendeurs(jeu) {
 
   function ouvrir(brand) {
     const v = V.get(brand.id); if (!v || ouvert) return !!v; if (mene === v && v.etat === 'mene') rentrer(v);
-    ouvert = v; v.timbre = v.D.role.startsWith('Conseillère') ? 1.15 : .95; souris.liberer(); compter(brand);
+    ouvert = v; souris.liberer(); compter(brand);
     boite.style.setProperty('--b', brand.primary); boite.setAttribute('aria-label', `Conversation avec ${v.D.prenom}, ${v.D.role}, ${brand.name}`); pastille.textContent = v.D.prenom[0]; nom.textContent = v.D.prenom; role.textContent = `${v.D.role} · ${brand.name}`; icone();
     if (!v.fil) { v.fil = el('div'); fil.replaceChildren(v.fil); ligne(v, 'lui', v.D.accueil); } else fil.replaceChildren(v.fil);
-    proposer(v); boite.classList.remove('hidden'); document.body.classList.add('vdOuvert'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, v.D.accueil); return true;
+    proposer(v); boite.classList.remove('hidden'); document.body.classList.add('vdOuvert'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, { texte: v.D.accueil }); return true;
   }
   /** `garder` : une autre fenêtre s'ouvre ou la souris est déjà reprise. */
   function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (montre) { montre = false; if (mene) viser(mene, mene.etape.objet, mene.etape.ref); else guider(null); } if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }

@@ -43,6 +43,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
+| Voix des personnages : lecture dans l'espace, file d'attente | `public/ville/js/voix.js`, voir « Voix des personnages » |
+| Voix : phrase dite pour chaque réponse, prononciation | `public/ville/js/voix-repliques.js` |
 | Recherche par le sens : panneau, trajet jusqu'au produit | `public/ville/js/recherche.js` et `recherche.css`, voir plus bas |
 | Recherche par le sens : garde-fous et classement (partagés avec le serveur) | `public/ville/js/recherche-savoir.js` |
 | Recherche par le sens : appel du modèle | `src/lib/ville-recherche.ts`, route `src/app/api/ville-recherche` |
@@ -83,6 +85,8 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
+| `public/ville/catalogue/repliques.json` | Voix de chaque personnage, conversations et phrases courtes | À la main |
+| `public/ville/voix/`, `catalogue/voix.json` | Enregistrements et leur index | `tools/ville/voix.py`, d'après `tools/ville/voix-modeles/` |
 | `public/ville/catalogue/envies.json` | Ce qu'un visiteur dirait pour chercher chaque produit (jamais affiché) | À la main, puis `tools/ville/envies.py` |
 | `public/ville/recherche/` | Vecteurs des envies et des fiches, et leur index | `tools/ville/envies.py` |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
@@ -164,6 +168,18 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Voix des personnages
+
+Les phrases sont enregistrées d'avance avec Chatterbox Multilingual (V3), un modèle libre, dans neuf voix. Le jeu ne se sert jamais de la synthèse vocale du navigateur : selon l'appareil, elle sonne comme un robot. Rien n'est calculé en ligne, donc aucun coût ni quota.
+
+- **Timbre de chaque personnage** : Chatterbox imite `tools/ville/voix-modeles/<voix>.flac`. Ces modèles ont été inventés par Qwen3-TTS VoiceDesign à partir d'une description (résumée dans `repliques.json`) : ce ne sont les voix de personne. Ne pas y mettre l'enregistrement de quelqu'un sans son accord écrit.
+- **Réponses variables** (prix, comparaison, texte de l'IA) : le texte complet s'affiche et le vendeur en dit une version courte, « J'ai trouvé : Vanille Nuage. » (`versionDite`). Aucun prix n'est dit dans ces versions, car il peut changer.
+- **Nouveau produit, ou phrase modifiée** : `python3 tools/ville/voix.py --modele DOSSIER --ecoute DOSSIER`. Seules les phrases nouvelles sont calculées (environ 15 secondes chacune sur 4 cœurs). En attendant, un produit sans enregistrement est annoncé par « Voici ce que j'ai trouvé pour vous. », et le test `ville-voix.test.ts` échoue pour le rappeler.
+- **Contrôle** : chaque phrase est réécoutée par reconnaissance vocale, et recommencée jusqu'à trois fois si elle ne correspond pas au texte. Les pauses de plus d'une demi-seconde sont raccourcies (`resserrer`). Le script affiche la note de chacune ; une note basse sur un nom anglais est normale.
+- **Fichiers des modèles**, hors du dépôt : `ResembleAI/chatterbox` sur Hugging Face (`ve.pt`, `conds.pt`, `grapheme_mtl_merged_expanded_v1.json`, `Cangjie5_TC.json`, `t3_mtl23ls_v3.safetensors`, `s3gen_v3.pt`). `chatterbox-tts` 0.1.7 cherche les deux derniers sous les noms `t3_mtl23ls_v2.safetensors` et `s3gen.pt` : les renommer. Pour l'écoute, Whisper small au format CTranslate2.
+- **Mot mal prononcé** : une ligne dans `DIRE` (`voix-repliques.js`). Une phrase ratée : `--refaire EMPREINTE`, le résultat change à chaque calcul.
+- **Licences** : Chatterbox est sous licence MIT, Qwen3-TTS sous Apache 2.0. Chatterbox ajoute un filigrane inaudible qui signale une voix artificielle : le laisser. Garder « voix de synthèse » dans les paramètres et sous la conversation du vendeur.
 
 ## Recherche par le sens
 
