@@ -29,6 +29,10 @@
 #vendeur form { display:flex; gap:8px; padding:0 14px; }
 #vendeur input { flex:1; min-width:0; border:1px solid #cfc3b2; border-radius:12px; background:#fff; color:inherit; padding:10px 12px; font:16px system-ui, sans-serif; -webkit-user-select:text; user-select:text; }
 #vendeur .vdOk { border-radius:12px; padding:0 14px; }
+#vendeur .vdMicro { flex:none; display:grid; place-items:center; width:48px; min-height:44px; padding:0; border:0; border-radius:12px; background:#ece4d8; color:inherit; box-shadow:0 0 0 calc(var(--n, 0) * 12px) rgb(255 255 255 / .22); }
+#vendeur form[data-micro=ecoute] .vdMicro { background:#dc2626 !important; color:#fff; }
+#vendeur form:is([data-micro=demande], [data-micro=lecture]) .vdMicro { animation:vdAttente 1s infinite alternate; }
+#vendeur .vdAnnonce { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
 #vendeur .vdNote { margin:8px 14px 12px; font-size:11px; line-height:1.35; color:#6a635b; }
 #vendeur :focus-visible { outline:3px solid #f2c14e; outline-offset:2px; }
 /* Pendant la conversation : l'énigme en cours passe à gauche du dialogue, ou s'efface si la place manque */
@@ -41,4 +45,4 @@ body.vdOuvert.touch #qHud { visibility:hidden; }
 @media (max-height:640px) { #vendeur { top:10px; bottom:10px; height:auto; min-height:0; } }
 @media (max-height:460px) { #vendeur { width:min(420px, 56vw); } #vendeur header { padding:7px 12px; } #vendeur .vdFil { padding:10px; } #vendeur .vdPuces { flex-wrap:nowrap; overflow-x:auto; touch-action:pan-x; padding-bottom:8px; } #vendeur .vdPuces button { white-space:nowrap; } #vendeur .vdNote { margin:5px 14px 7px; font-size:10px; } #vendeurSuivi { bottom:64px; } }
 @media (max-width:520px) and (orientation:portrait) { #vendeur { left:10px; right:10px; bottom:10px; width:auto; height:58vh; min-height:0; } }
-@media (prefers-reduced-motion:reduce) { #vendeur .vdMsg.attente p { animation:none; } }
+@media (prefers-reduced-motion:reduce) { #vendeur .vdMsg.attente p, #vendeur form .vdMicro { animation:none !important; } }

@@ -6,12 +6,13 @@ import { poseMarche, poseRepos, regarder, geste, humeur, PAS } from './vie.js';
 import { lieuDe } from './repere.js';
 import { construireFiches, prixDe, repondre } from './vendeur-savoir.js';
 import { phraseRayon, versionDite } from './voix-repliques.js';
+import { creerEcoute } from './ecoute.js';
 
 const VITESSE = 1.55, PASG = .2, NX = 67, NZ = 57, X0 = -6.6, Z0 = -5.6;   // grille de marche, en mètres, dans le repère de la boutique
 const TOUR = Math.PI * 2, ecart = (a) => ((a + Math.PI * 3) % TOUR) - Math.PI, attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function creerVendeurs(jeu) {
-  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, voix, courtes, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son } = jeu;
+  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, voix, courtes, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son, prive } = jeu;
   const V = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3();
   let ouvert = null, mene = null, envoi = null, montre = false;
 
@@ -116,7 +117,18 @@ export function creerVendeurs(jeu) {
   qui.append(nom, role); bVoix.type = fermerB.type = 'button'; fermerB.setAttribute('aria-label', 'Fermer la conversation'); tete.append(pastille, qui, bVoix, fermerB);
   const fil = el('div', 'vdFil'); fil.setAttribute('aria-live', 'polite'); const puces = el('div', 'vdPuces'), form = el('form'), champ = el('input'), ok = el('button', 'vdOk', 'Envoyer');
   Object.assign(champ, { type: 'text', maxLength: 300, placeholder: 'Que cherchez-vous ?', autocomplete: 'off', enterKeyHint: 'send' }); champ.setAttribute('aria-label', 'Votre message au vendeur'); ok.type = 'submit'; form.append(champ, ok);
-  boite.append(tete, fil, puces, form, el('p', 'vdNote', 'Réponses d’une IA ou du catalogue : elles peuvent être fausses, la fiche officielle fait foi. Voix de synthèse. N’écrivez rien de personnel ; rien n’est conservé.'));
+  const INVITE = champ.placeholder, bMicro = el('button', 'vdMicro'), annonce = el('p', 'vdAnnonce'); bMicro.type = 'button'; annonce.setAttribute('role', 'status'); form.append(annonce);
+  bMicro.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const ecoute = creerEcoute({ prive, niveau: (n) => bMicro.style.setProperty('--n', n.toFixed(2)), changer(etat, message) {
+    form.dataset.micro = etat; champ.placeholder = message || INVITE; annonce.textContent = message; bMicro.setAttribute('aria-label', etat === 'repos' ? 'Poser la question au micro' : etat === 'ecoute' ? 'J’ai fini de parler' : 'Annuler le micro');
+  } });
+  if (ecoute.possible) { bMicro.setAttribute('aria-label', 'Poser la question au micro'); champ.after(bMicro); }
+  async function parler() {
+    const v = ouvert; if (!v || v.attend) return; if (ecoute.etat === 'ecoute') { ecoute.finir(); return; } if (ecoute.etat !== 'repos') { ecoute.annuler(); return; }
+    voix.arreter(); champ.value = ''; const texte = await ecoute.ecouter(v.z.brand.id); if (texte && ouvert === v) envoyer(texte, true);
+  }
+  bMicro.addEventListener('click', parler); champ.addEventListener('input', () => { if (ecoute.etat !== 'repos') ecoute.annuler(); });
+  boite.append(tete, fil, puces, form, el('p', 'vdNote', 'Réponses d’une IA ou du catalogue : elles peuvent être fausses, la fiche officielle fait foi. Voix de synthèse. Au micro, votre phrase part vers une IA qui l’écrit. Ne donnez rien de personnel ; rien n’est conservé.'));
   const bande = el('button', 'hidden'); bande.id = 'vendeurSuivi'; bande.type = 'button'; bande.addEventListener('click', () => { if (mene) rentrer(mene); }); document.body.append(boite, bande);
 
   function suivi() { bande.classList.toggle('hidden', !mene); if (!mene) return; const e = mene.etape; bande.replaceChildren(el('b', '', mene.dit ? 'C’est ici' : `Suivez ${mene.D.prenom}`), el('span', '', `${e.nom}${e.rang ? ` · ${e.rang}` : ''}`), ...(e.lieu ? [el('span', 'vdLieu', e.lieu)] : []), el('small', '', jeu.tactile ? 'Toucher pour arrêter' : `Parlez-lui pour arrêter`)); bande.style.setProperty('--b', mene.z.brand.primary); }
@@ -152,10 +164,10 @@ export function creerVendeurs(jeu) {
     try { const r = await fetch('/api/ville-vendeur', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: envoi.signal, body: JSON.stringify({ boutique: v.z.brand.id, message, avant, dernieres: v.dernieres }) }); return r.ok ? await r.json() : { mode: 'catalogue', raison: 'indisponible' }; }
     catch { return { mode: 'catalogue', raison: 'indisponible' }; } finally { clearTimeout(stop); envoi = null; }
   }
-  async function envoyer(texte) {
-    const v = ouvert, message = texte.trim().slice(0, 300); if (!v || !message || v.attend) return;
+  async function envoyer(texte, dite = false) {
+    const v = ouvert, message = texte.trim().slice(0, 300); if (!v || !message || v.attend) return; ecoute.annuler();
     champ.value = ''; const R = repondre({ boutique: v.z.brand.id, fiches: fiches(v), message, contexte: { dernieres: v.dernieres, vu: vu(v.z.brand), demande: v.demande } });
-    ligne(v, 'moi', R.sujet === 'perso' ? 'Message non envoyé' : message);
+    ligne(v, 'moi', R.sujet === 'perso' ? (dite ? 'Phrase masquée' : 'Message non envoyé') : message);
     let S = R, source = 'Réponse du catalogue';
     v.attend = true; const points = ligne(v, 'lui attente', '…');
     if (R.sur) await attendre(280);
@@ -187,7 +199,7 @@ export function creerVendeurs(jeu) {
     proposer(v); boite.classList.remove('hidden'); document.body.classList.add('vdOuvert'); fil.scrollTop = fil.scrollHeight; if (!jeu.tactile) champ.focus(); if (!v.avant.length) parle(v, { texte: v.D.accueil }); return true;
   }
   /** `garder` : une autre fenêtre s'ouvre ou la souris est déjà reprise. */
-  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; if (montre) { montre = false; if (mene) viser(mene, mene.etape.objet, mene.etape.ref); else guider(null); } if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }
+  function fermer(garder = false, touche = false) { if (!ouvert) return; ouvert = null; ecoute.annuler(); if (montre) { montre = false; if (mene) viser(mene, mene.etape.objet, mene.etape.ref); else guider(null); } if (envoi) envoi.abort(); boite.classList.add('hidden'); document.body.classList.remove('vdOuvert'); champ.blur(); if (!garder) souris.reprendre(touche); }
 
   return {
     ouvrir, fermer, mener: (id, ref) => mener(V.get(id), [ref]), visiter: (id) => visiter(V.get(id)), envoyer, V, get ouvert() { return ouvert && ouvert.z.brand.id; },

@@ -574,6 +574,8 @@
 <link rel="modulepreload" href="js/quetes/course.js">
 <link rel="modulepreload" href="js/quetes/chasse.js">
 <link rel="modulepreload" href="js/vendeurs.js">
+<link rel="modulepreload" href="js/ecoute.js">
+<link rel="modulepreload" href="js/ecoute-son.js">
 <link rel="modulepreload" href="js/voix.js">
 <link rel="modulepreload" href="js/voix-repliques.js">
 <link rel="preload" href="catalogue/repliques.json" as="fetch" crossorigin>
@@ -5836,7 +5838,7 @@ async function toggleMic() {
 $('micBtn').addEventListener('click', toggleMic);
 /* Micro ouvert, ou « appuyer pour parler » (maintenir V) */
 function applyPtt() {
-  const live = !!net.mic && (!settings.ptt || isTouch || net.pttOn);
+  const live = !!net.mic && !net.prive && (!settings.ptt || isTouch || net.pttOn);
   if (net.mic) net.mic.getAudioTracks().forEach(t => { t.enabled = live; });
   $('micLbl').innerHTML = !net.mic ? 'Micro coupé · <kbd>V</kbd>' : settings.ptt && !isTouch ? (net.pttOn ? 'Vous parlez…' : 'Maintenir <kbd>V</kbd> pour parler') : 'Micro ouvert · <kbd>V</kbd> pour couper';
 }
@@ -5947,6 +5949,7 @@ const VENDEURS = creerVendeurs({
   etiquette:texte => { const { t, a } = nameTex(texte), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, depthWrite:false })); s.scale.set(.12 * a, .12, 1); s.renderOrder = 19; return s; },
   ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:REPERE.viser, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
   souris:{ liberer() { setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } }, reprendre(touche) { closedAt = performance.now(); if (dragMode || isTouch) return; if (touche) showResume(); else requestLock(); } },
+  prive(oui) { net.prive = oui; applyPtt(); },   // question au micro : les visiteurs proches ne l'entendent pas
   caisse:openCheckout, quiz:openQuiz, panier:brand => cartCount(cart.filter(l => l.b === brand.id)), occupe:() => inspecting || planOpen || quizOpen || !!mirror,
   vu:brand => { const p = ins.brand === brand.name && ins.product; return !p ? null : p.gid ? 'g:' + p.gid : p.ref || (i => i < 0 ? null : '*' + i)(brand.products.findIndex(q => q.name === p.name)); },
   compter:brand => { stats.panels.vendeur = (stats.panels.vendeur || 0) + 1; saveStats(); track('panel', brand.name, 'vendeur'); },

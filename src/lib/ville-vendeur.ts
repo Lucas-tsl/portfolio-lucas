@@ -128,7 +128,7 @@ export async function reserver(db: D1Database, cout: number, plafond: number, re
 // Limite par visiteur et par jour, en mémoire seulement : l'adresse n'est écrite nulle part
 const PAR_JOUR = 40;
 let compteurs = new Map<string, number>(), jourCompteurs = "";
-function tropDemande(visiteur: string): boolean {
+export function tropDemande(visiteur: string): boolean {
   if (jourCompteurs !== jour() || compteurs.size > 5000) { compteurs = new Map(); jourCompteurs = jour(); }
   const n = (compteurs.get(visiteur) ?? 0) + 1;
   compteurs.set(visiteur, n);

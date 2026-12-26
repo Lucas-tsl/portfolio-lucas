@@ -42,6 +42,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Vendeurs IA : dialogue, visite, trajet jusqu'au produit | `public/ville/js/vendeurs.js` et `vendeurs.css`, voir plus bas |
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
+| Question au micro : bouton, écoute, fin de parole | `public/ville/js/ecoute.js`, `ecoute-son.js`, `ecoute-worklet.js`, voir « Question au micro » |
+| Question au micro : transcription | `src/lib/ville-ecoute.ts`, route `src/app/api/ville-ecoute` |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
 | Voix des personnages : lecture dans l'espace, file d'attente | `public/ville/js/voix.js`, voir « Voix des personnages » |
 | Voix : phrase dite pour chaque réponse, prononciation | `public/ville/js/voix-repliques.js` |
@@ -168,6 +170,20 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Question au micro
+
+Dans la conversation avec un vendeur, le bouton micro remplace le clavier : on parle, l'écoute s'arrête après 1,3 s de silence, et la question part comme un message écrit.
+
+1. `ecoute.js` ouvre le micro le temps de la question. `suivreParole()` repère la parole et son seuil suit le bruit autour. Si personne ne parle pendant 6 s, rien n'est envoyé.
+2. Le son utile devient un WAV mono 16 kHz, le même pour tous les navigateurs, et part vers `/api/ville-ecoute`.
+3. Whisper (`MODELE_ECOUTE`, Workers AI) écrit la phrase en français. Il reçoit les noms de produits de la boutique pour mieux les écrire. `nettoyer()` jette les phrases qu'il invente sur un silence.
+4. Le texte passe par `envoyer()` : mêmes garde-fous et mêmes réponses qu'au clavier.
+
+- **Coût** : 46,63 neurones par minute de son, soit 2 à 4 par question et 10 au plus, sur le même plafond que les vendeurs (`ville_ia`). Limites : 8 questions par minute et 40 par jour et par visiteur.
+- **Données** : ni son ni texte dans la base ou les journaux. À la différence du clavier, les garde-fous passent après la transcription : le son est déjà parti vers Workers AI. La page de confidentialité le dit.
+- **Voix de proximité** : `net.prive` la coupe pendant la question, pour que les visiteurs proches ne l'entendent pas.
+- **Sans micro**, refusé ou en panne : le champ de texte reste utilisable et dit pourquoi.
 
 ## Voix des personnages
 
