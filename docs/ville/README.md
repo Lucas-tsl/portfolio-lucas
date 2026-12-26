@@ -43,6 +43,8 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
+| Voix des personnages : lecture dans l'espace, file d'attente | `public/ville/js/voix.js`, voir « Voix des personnages » |
+| Voix : phrase dite pour chaque réponse, prononciation | `public/ville/js/voix-repliques.js` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
@@ -80,6 +82,8 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
+| `public/ville/catalogue/repliques.json` | Voix de chaque personnage, conversations et phrases courtes | À la main |
+| `public/ville/voix/`, `catalogue/voix.json` | Enregistrements et leur index | `tools/ville/voix.py` |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
@@ -159,6 +163,16 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Limites par visiteur** : 8 demandes par minute (liaison `VILLE_IA_DEBIT`) et environ 40 par jour, comptées en mémoire.
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
+
+## Voix des personnages
+
+Les phrases sont enregistrées d'avance avec Supertonic 3, un modèle libre et gratuit, dans neuf voix (`voix` dans `repliques.json`). Le jeu ne se sert jamais de la synthèse vocale du navigateur : selon l'appareil, elle sonne comme un robot. Rien n'est calculé en ligne, donc aucun coût ni quota.
+
+- **Réponses variables** (prix, comparaison, texte de l'IA) : le texte complet s'affiche et le vendeur en dit une version courte, « J'ai trouvé : Vanille Nuage. » (`versionDite`). Aucun prix n'est dit dans ces versions, car il peut changer.
+- **Nouveau produit, ou phrase modifiée** : `python3 tools/ville/voix.py --modele DOSSIER`. Seules les phrases nouvelles sont calculées. En attendant, un produit sans enregistrement est annoncé par « Voici ce que j'ai trouvé pour vous. », et le test `ville-voix.test.ts` échoue pour le rappeler.
+- **Modèle** : 145 Mo, hors du dépôt. Fichiers Supertonic 3 (`Supertone/supertonic-3` sur Hugging Face) convertis pour sherpa-onnx ; les paquets npm `@3sln/donki-lle-voice-multi`, `-2` et `-3` les contiennent aussi, découpés en base64 (ordre des morceaux dans `voice.js`).
+- **Mot mal prononcé** : une ligne dans `DIRE` (`voix-repliques.js`). Une phrase ratée : `--refaire EMPREINTE`, le résultat change un peu à chaque calcul.
+- **Licence** (OpenRAIL-M) : usage commercial permis, à condition de dire que la voix est artificielle. Garder « voix de synthèse » dans les paramètres et sous la conversation du vendeur.
 
 ## Interface plein cadre
 
