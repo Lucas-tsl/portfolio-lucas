@@ -667,6 +667,7 @@
  "<1>v1.7 · Tendances<2>": "<1>v1.7 · Trending<2>",
  "<1>v1.9 · Finitions<2>": "<1>v1.9 · Finishing touches<2>",
  "<1>v2.17 · Plein cadre<2>": "<1>v2.17 · Full frame<2>",
+ "<1>v2.18 · La parole<2>": "<1>v2.18 · Finding a voice<2>",
  "offert": "free",
  "<h3>{0}</h3><div class=\"nuancier\">{1}<button class=\"rien\" data-zone=\"{2}\" data-t=\"\" aria-pressed=\"{3}\" aria-label=\"Aucun fard : {4}\">–</button></div><p class=\"teinte\">{5}</p>": "<h3>{0}</h3><div class=\"nuancier\">{1}<button class=\"rien\" data-zone=\"{2}\" data-t=\"\" aria-pressed=\"{3}\" aria-label=\"No eyeshadow: {4}\">–</button></div><p class=\"teinte\">{5}</p>",
  "<button class=\"rien\" data-zone=\"{0}\" data-t=\"\" aria-pressed=\"{1}\" aria-label=\"Aucun fard : {2}\">–</button>": "<button class=\"rien\" data-zone=\"{0}\" data-t=\"\" aria-pressed=\"{1}\" aria-label=\"No eyeshadow: {2}\">–</button>",

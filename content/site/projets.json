@@ -5,7 +5,7 @@
       "title": "La ville du Groupe Novi — visite 3D multijoueur",
       "id": "ville-groupe-novi",
       "summary": "Une ville de Noël en 3D dans le navigateur : les boutiques du Groupe Novi, leurs vrais produits et les autres visiteurs.",
-      "description": "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : gestes, chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Un vendeur IA conseille dans chaque boutique, des mini-jeux font découvrir les gammes, et la météo change au fil des saisons. Les emballages reprennent les photos officielles des marques, et un miroir permet d'essayer le maquillage Jozz Beauty sur soi. Tout est construit par le code, sans modèle 3D tout fait ni fichier son importé.",
+      "description": "Une petite ville de Noël en 3D, jouable dans le navigateur, où l'on visite les boutiques des quatre marques du Groupe Novi (Les Senteurs Gourmandes, Physiomins, Jozz, Pur Eden), prend leurs vrais produits en main et croise les autres visiteurs : gestes, chat écrit et voix de proximité, sur ordinateur comme sur téléphone. Un vendeur IA conseille dans chaque boutique, par écrit ou au micro, des mini-jeux font découvrir les gammes, et la météo change au fil des saisons. Les emballages reprennent les photos officielles des marques, et un miroir permet d'essayer le maquillage Jozz Beauty sur soi. Tout est construit par le code, sans modèle 3D ni son tout fait.",
       "role": "Conception, développement 3D, son et design",
       "context": "perso",
       "status": "En production",
@@ -30,6 +30,10 @@
         "Plus de 220 vrais produits en 3D : on les prend en main, on les ouvre, on les déballe, on les vaporise, avec une fiche qui compare les produits et les contenances, et un lien vers la boutique",
         "Du jeu à l'achat : le panier ouvre les articles choisis sur le vrai site de chaque marque, dans la bonne teinte et la bonne contenance",
         "Un vendeur IA dans chaque boutique : il conseille à partir du catalogue et mène au rayon ; chaque réponse de l'IA est contrôlée, sans conseil de santé",
+        "Question au vendeur à voix haute : Whisper écrit la phrase, puis un programme retrouve par le son les noms de produits anglais mal entendus",
+        "Recherche par le sens : « un truc doux pour l'hiver » trouve des produits des quatre boutiques, avec le budget et les refus",
+        "Neuf voix de synthèse naturelles, enregistrées d'avance avec un modèle libre et contrôlées par reconnaissance vocale",
+        "Ville entière en anglais, fabriquée à partir du français à chaque mise en ligne : textes, voix, vendeurs, recherche et micro",
         "Vitrines animées : produits à prendre depuis la rue, film de la marque et bandeau qui reprend le message en cours sur le vrai site",
         "Quêtes et mini-jeux : chasse aux quatre sceaux, atelier de parfum, mélange de teintes, commande minute, herbier et course contre son propre fantôme",
         "194 vidéos des marques dans les fiches produit, sans aucune requête vers YouTube avant le clic",
@@ -43,7 +47,7 @@
         "Un seul menu pour le plan, le panier, les quêtes, les visiteurs et les paramètres, « appuyer pour parler », et un personnage du créateur sur la place qui ouvre le carnet du projet"
       ],
       "challenge": "Faire tenir une vraie petite ville vivante dans une page web qui reste fluide sur un téléphone, sans reprendre de modèles 3D tout faits ni de sons, et y faire se croiser des inconnus en toute sécurité : modération du chat, voix qui passe les box et la 4G, aucune donnée personnelle.",
-      "result": "En ligne sur ce portfolio depuis décembre 2026 : vingt-huit versions en un mois, une page HTML d'environ 6 000 lignes et ses modules, plus un salon temps réel (Cloudflare Durable Objects) pour le multijoueur, la modération et la voix.",
+      "result": "En ligne sur ce portfolio depuis décembre 2026 : vingt-neuf versions en un mois, une page HTML d'environ 6 000 lignes et ses modules, plus un salon temps réel (Cloudflare Durable Objects) pour le multijoueur, la modération et la voix.",
       "workTime": {
         "hours": 33,
         "estimated": true,
@@ -159,6 +163,11 @@
           "date": "Version 2.17",
           "label": "Plein cadre",
           "description": "La 3D occupe tout l'écran : un menu unique avec le plan, une touche pour l'action du moment, un vendeur qui parle en sous-titres et une fiche produit réorganisée autour de l'objet."
+        },
+        {
+          "date": "Version 2.18",
+          "label": "La parole",
+          "description": "Voix naturelles pour tous les personnages, question au micro pour les vendeurs, recherche par le sens dans les quatre boutiques, ville en anglais et fiche produit compacte sur téléphone."
         }
       ],
       "images": [

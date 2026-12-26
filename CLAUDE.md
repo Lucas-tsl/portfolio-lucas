@@ -43,7 +43,7 @@ Pour chaque feature ou fix :
 - Connexion à l'admin : `src/lib/admin-auth.ts` (lien par e-mail, session) et `src/lib/admin-cles.ts` (clés d'accès, codes de secours). Toute action qui touche aux clés passe par `peutChanger` (`src/app/admin/securite/actions.ts`)
 - `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog)
-- `content/blog/` — articles en Markdown
+- `content/blog/` — articles en Markdown. Extrait sonore : `<audio controls preload="none" src="/audio/blog/…" aria-label="…"></audio>`
 - `src/lib/og-image.tsx` — template partagé pour les OG images
 
 ## Ville du Groupe Novi
@@ -53,5 +53,6 @@ Avant de toucher à `public/ville` ou `public/essayage`, lire `docs/ville/README
 - Nouveau code du jeu : un module dans `public/ville/js/`, pas dans `index.html`.
 - Produits, prix, rangement, conseils et looks sont des données JSON : ne pas les écrire en dur.
 - La ville en anglais (`/ville/en/`) est fabriquée à partir du français par `tools/ville/anglais/generer.mjs` : tout nouveau texte demande sa traduction dans ce dossier, `ville-anglais.test.ts` le rappelle.
+- Nouvelle phrase dite ou nouveau produit : l'enregistrer avec `tools/ville/voix.py` (et `tools/ville/anglais/voix.py`), `ville-voix.test.ts` le rappelle.
 - Après un changement visuel : regarder les planches de `tools/ville/voir.py`. Après un changement de rayon : lancer `tools/ville/portee.py`.
 - Ne merger la ville sur `main` qu'avec l'accord explicite de Lucas : le merge met en ligne.

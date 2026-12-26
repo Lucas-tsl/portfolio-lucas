@@ -6,7 +6,7 @@ description: "Une ville 3D jouable dans le navigateur pour les quatre marques du
 category: "Projet / 3D"
 tags: ["threejs", "webgl", "jeu-video", "e-commerce", "webrtc", "essayage-virtuel", "groupe-novi"]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-26"
 cover: "/images/projects/ville-groupe-novi/panorama-soir"
 coverAlt: "La ville en 3D de nuit : boutiques éclairées, guirlandes et fontaine sous une aurore boréale verte"
 status: "Publié"
@@ -30,6 +30,7 @@ On choisit un pseudo, on entre, et on arrive sur une place de village avec une f
 
 - **Les vrais produits, en 3D.** Plus de 220 produits des catalogues sont en rayon : parfums, sérums, cures, barres protéinées, palettes, trousses… On les prend en main, on les fait tourner, et une fiche s'ouvre avec le prix, les caractéristiques et un lien vers la vraie boutique. [La liste complète, marque par marque](/projects/ville-groupe-novi/boutiques), existe aussi en texte.
 - **Des vitrines animées**, avec des produits que l'on peut prendre depuis la rue.
+- **Une recherche par envie** : on écrit « un truc doux pour l'hiver », et la ville propose des produits des quatre boutiques, puis y emmène.
 - **Un vendeur IA dans chaque boutique**, qui conseille et mène jusqu'au rayon, et des passants qui flânent, s'arrêtent devant une vitrine ou discutent entre eux.
 - **Les autres visiteurs.** On les croise sur la place, on leur fait signe, on leur écrit dans un chat de proximité, et on peut leur parler à la voix quand on est assez près.
 - **Des quêtes et des mini-jeux**, pour découvrir les gammes en jouant.
@@ -67,7 +68,7 @@ La fiche aide aussi à choisir. Un onglet « Comparer » classe les produits d'u
 
 ### Demander conseil à un vendeur IA
 
-Au comptoir de chaque boutique, un vendeur répond aux questions écrites. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon, où un cadre entoure le produit. Il peut aussi faire visiter la boutique. La conversation s'affiche en sous-titres, comme dans un film : le regard se tourne vers le vendeur, et seule sa dernière réplique reste à l'écran.
+Au comptoir de chaque boutique, un vendeur répond aux questions, écrites ou posées au micro. Il se présente comme une IA, donne un prix ou une contenance, compare deux produits, propose une idée selon l'envie du moment, puis emmène le visiteur devant le bon rayon, où un cadre entoure le produit. Il peut aussi faire visiter la boutique. La conversation s'affiche en sous-titres, comme dans un film : le regard se tourne vers le vendeur, et seule sa dernière réplique reste à l'écran.
 
 ![Ambre, la conseillère IA des Senteurs Gourmandes, derrière son comptoir : elle répond à « Je cherche un parfum à la vanille » avec des parfums du catalogue](/images/blog/ville-groupe-novi/vendeur.webp)
 
@@ -120,7 +121,7 @@ Pour acheter vraiment, le panier et le ticket ouvrent les articles choisis sur l
 
 ### Tout est construit par le code
 
-La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 6 000 lignes et une cinquantaine de modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun fichier son :
+La ville tourne avec [Three.js](https://threejs.org/), dans une page HTML d'environ 6 000 lignes et une cinquantaine de modules JavaScript. Je n'y ai repris aucun modèle 3D tout fait ni aucun son tout fait :
 
 - les bâtiments, les meubles, les produits, les animaux, la neige et la fumée des cheminées sont assemblés à partir de formes simples ;
 - les personnages et les mains du joueur sont sculptés par un script Python, qui les exporte avec leur squelette ; la démarche, les regards et les gestes sont calculés dans le jeu ;
@@ -168,6 +169,8 @@ Un modèle de langage laissé libre finit par inventer un prix ou une vertu. Pou
 
 Le modèle tourne sur Workers AI, le service de Cloudflare, avec un plafond quotidien qui reste dans l'offre gratuite. Une fois ce plafond atteint, les vendeurs continuent de répondre avec le catalogue.
 
+Depuis la version 2.18, les personnages ont de vraies voix, et l'on peut parler aux vendeurs. J'ai raconté ces choix dans [un article à part, avec des extraits à écouter](/blog/voix-recherche-micro-ville-3d).
+
 ### Le miroir, sans envoyer d'image
 
 Le miroir repère 478 points du visage avec MediaPipe, puis un shader teinte la peau en gardant ses ombres et sa texture. Le plus long n'a pas été la couleur mais la stabilité : sans lissage, le maquillage tremble à l'arrêt et traîne quand on bouge.
@@ -208,10 +211,10 @@ Chaque visite produit des statistiques anonymes : produits pris en main, ajouts 
 
 ## Ce que j'en retiens
 
-- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.17, sa vingt-huitième version, et chacune était jouable.
+- **Commencer petit, livrer souvent.** La version 1.0 tenait en une place, une fontaine et quatre boutiques. La ville en est à la 2.18, sa vingt-neuvième version, et chacune était jouable.
 - **La sécurité ne s'ajoute pas à la fin.** Dès qu'un chat ouvert aux inconnus existe, la modération devient le sujet principal, avant les graphismes.
 - **Une IA se cadre avant de se montrer.** Le plus long n'a pas été de la faire parler, mais de décider ce qu'elle n'a pas le droit de dire.
 - **Conseiller sans forcer la main.** Comparer des produits aide à vendre à condition de rester exact : des prix, des différences réelles, pas de fausse remise ni de compte à rebours.
 - **Le navigateur est une vraie plateforme de jeu.** Pas d'installation ni de boutique d'applications : un lien suffit pour qu'un client entre dans la ville.
 
-L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville/) : promenez-vous, demandez conseil à un vendeur, composez un parfum, essayez un look. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).
+L'interview de Deltakosh m'a surtout montré qu'on pouvait se lancer seul. La ville reste un prototype, mais elle est jouable sur [lucas-troteseil.fr/ville](/ville/), et [en anglais](/ville/en/) : promenez-vous, demandez conseil à un vendeur, composez un parfum, essayez un look. Le détail du projet et ses versions sont sur [la fiche projet](/projects/ville-groupe-novi).
