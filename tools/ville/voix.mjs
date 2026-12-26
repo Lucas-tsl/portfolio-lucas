@@ -1,9 +1,9 @@
-// Toutes les phrases à enregistrer, voix par voix : [{ voix, texte, dit }]. Appelé par voix.py et par src/lib/ville-voix.test.ts.
+// Toutes les phrases à enregistrer, voix par voix : [{ voix, texte, dit }], où {…} entoure ce qui se dit en anglais. Appelé par voix.py et par src/lib/ville-voix.test.ts.
 //     node tools/ville/voix.mjs
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { construireFiches, garde, repondre } from "../../public/ville/js/vendeur-savoir.js";
-import { nettoyer, phraseProduit, phraseRayon, prononcer } from "../../public/ville/js/voix-repliques.js";
+import { baliser, nettoyer, phraseProduit, phraseRayon, prononcer } from "../../public/ville/js/voix-repliques.js";
 
 const lire = (f) => JSON.parse(readFileSync(new URL(`../../public/${f}`, import.meta.url), "utf8"));
 // Une question par réponse fixe de vendeur-savoir.js
@@ -14,7 +14,7 @@ export const QUESTIONS = [
 
 export function repliques() {
   const R = lire("ville/catalogue/repliques.json"), vendeurs = lire("ville/catalogue/vendeurs.json"), gamme = lire("ville/catalogue/gamme.json"), sites = lire("ville/catalogue/sites.json"), conseils = lire("ville/catalogue/conseils.json"), jozz = lire("essayage/catalogue.json").produits;
-  const T = new Map(), dire = (voix, texte) => T.set(`${voix}|${texte}`, { voix, texte, dit: prononcer(texte) });
+  const T = new Map(), dire = (voix, texte) => T.set(`${voix}|${texte}`, { voix, texte, dit: baliser(prononcer(texte), R.anglais) });
   for (const L of Object.values(R.scenes)) for (const [qui, texte] of L) dire(qui === "a" ? "conseillere" : "cliente", texte);
   for (const v of ["hotesse", "hote"]) dire(v, R.repliques.accueil);
   for (const c of ["occupee", "libre"]) dire("conseillere", R.repliques[c]);

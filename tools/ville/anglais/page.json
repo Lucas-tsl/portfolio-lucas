@@ -527,5 +527,13 @@
  "Filtre de confort": "Comfort filter",
  "Jeu 3D dans le navigateur : on visite quatre boutiques, on prend leurs produits en main et on croise les autres visiteurs.": "3D game in the browser: visit four shops, pick up their products and meet the other visitors.",
  "<1>Clic<2> <3>E<4>": "<1>Click<2> <3>E<4>",
- "<1>Les produits en texte<2>": "<1>Products as text (French)<2>"
+ "<1>Les produits en texte<2>": "<1>Products as text (French)<2>",
+ "Regarder (pouce droit)": "Look around (right thumb)",
+ "<1>v2.15 · On se parle, on joue<2>": "<1>v2.15 · Talking and playing together<2>",
+ "<1>JavaScript<2> · modules ES, sans framework": "<1>JavaScript<2> · ES modules, no framework",
+ "· <1>Espace<2> tester": "· <1>Space<2> try it",
+ "100 % d'origine naturelle": "100% natural origin",
+ "8 souches probiotiques": "8 probiotic strains",
+ "Navigateur web": "Web browser",
+ "<1>Three.js<2> · rendu 3D WebGL": "<1>Three.js<2> · WebGL 3D rendering"
 }
