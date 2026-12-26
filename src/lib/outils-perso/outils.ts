@@ -4,6 +4,7 @@ import { lireDonneesCaf, type DonneesCaf } from "./caf";
 import { lireDonneesCandidatures, type DonneesCandidatures } from "./candidatures";
 import { lireDonneesContrat, lireDonneesPaie, type DonneesContrat, type DonneesPaie } from "./contrat";
 import { lireDonneesLogement, type DonneesLogement } from "./logement";
+import { lireDonneesPermis, type DonneesPermis } from "./permis";
 
 export type ToutesDonnees = {
   logement: DonneesLogement;
@@ -11,6 +12,7 @@ export type ToutesDonnees = {
   contrat: DonneesContrat;
   caf: DonneesCaf;
   candidatures: DonneesCandidatures;
+  permis: DonneesPermis;
 };
 export type IdOutil = keyof ToutesDonnees;
 
@@ -21,6 +23,7 @@ export const LECTEURS: { [K in IdOutil]: (v: unknown) => ToutesDonnees[K] | null
   contrat: lireDonneesContrat,
   caf: lireDonneesCaf,
   candidatures: lireDonneesCandidatures,
+  permis: lireDonneesPermis,
 };
 export const IDS = Object.keys(LECTEURS) as IdOutil[];
 export const estOutil = (v: unknown): v is IdOutil => typeof v === "string" && Object.hasOwn(LECTEURS, v);
@@ -32,6 +35,7 @@ export const OUTILS_PERSO: { page: string; donnees: IdOutil; titre: string; desc
   { page: "caf", donnees: "caf", titre: "CAF", description: "Versements comparés à l'estimation, déclarations et démarches." },
   { page: "candidatures", donnees: "candidatures", titre: "Candidatures", description: "Où en est chaque candidature, et qui relancer." },
   { page: "japon", donnees: "candidatures", titre: "Emploi au Japon", description: "Sites d'offres, visas, salaires, et mes offres repérées." },
+  { page: "permis", donnees: "permis", titre: "Permis moto", description: "Séances de conduite, heures faites et restantes, et examens." },
   { page: "logement", donnees: "logement", titre: "Simulateur logement", description: "Comparer jusqu'à six solutions mois par mois, aides comprises." },
 ];
 export const titreDe = (id: IdOutil) => OUTILS_PERSO.find((o) => o.page === id)?.titre ?? id;

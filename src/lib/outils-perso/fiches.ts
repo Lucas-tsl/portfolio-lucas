@@ -4,7 +4,7 @@ import { montant } from "@/lib/simulateur-logement";
 export type Champ = {
   cle: string;
   label: string;
-  type: "texte" | "note" | "lien" | "date" | "mois" | "nombre" | "choix" | "case";
+  type: "texte" | "note" | "lien" | "date" | "heure" | "mois" | "nombre" | "choix" | "case";
   unite?: string;
   max?: number;
   options?: readonly (readonly [string, string])[];
@@ -13,6 +13,7 @@ export type Champ = {
 export type Valeur = string | number | boolean;
 
 const DATE = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MOIS = /^20\d\d-(0[1-9]|1[0-2])$/;
 
 function lireValeur(c: Champ, v: unknown): Valeur {
@@ -23,6 +24,8 @@ function lireValeur(c: Champ, v: unknown): Valeur {
   switch (c.type) {
     case "date":
       return DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : "";
+    case "heure":
+      return HEURE.test(v) ? v : "";
     case "mois":
       return MOIS.test(v) ? v : "";
     case "choix":

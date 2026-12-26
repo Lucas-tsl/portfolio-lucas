@@ -87,7 +87,7 @@ function ChampTexte({ c, valeur, onChange }: { c: Champ; valeur: string; onChang
       {c.type === "note" ? (
         <textarea id={id} rows={3} maxLength={4000} className={`${champ} mt-1 py-2`} value={valeur} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input id={id} type={c.type === "date" ? "date" : c.type === "lien" ? "url" : "text"} maxLength={c.type === "date" ? undefined : c.type === "lien" ? 1000 : 200} className={`${champ} mt-1`} value={valeur} onChange={(e) => onChange(e.target.value)} />
+        <input id={id} type={c.type === "date" ? "date" : c.type === "heure" ? "time" : c.type === "lien" ? "url" : "text"} maxLength={c.type === "date" || c.type === "heure" ? undefined : c.type === "lien" ? 1000 : 200} className={`${champ} mt-1`} value={valeur} onChange={(e) => onChange(e.target.value)} />
       )}
       {lien && (
         <a href={lien} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-6 items-center gap-1 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
