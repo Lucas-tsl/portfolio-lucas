@@ -88,4 +88,31 @@ test.describe("Le plein cadre de la ville", () => {
     await expect(page.locator("#cPanier b")).toHaveText("1");
     expect(erreurs).toEqual([]);
   });
+
+  test("montre les informations du produit sans défiler sur téléphone", async ({ browser }) => {
+    const contexte = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+    const page = await contexte.newPage();
+    await page.goto("/ville/index.html");
+    await expect(page.locator("#loader")).toBeHidden({ timeout: 120_000 });
+    await page.evaluate(`(() => { const g = window.__game; g.settings.quality = "low"; g.applySettings(); g.start(); g.openInspect(g.shelves.find((o) => o.userData.product.ref === "657")); })()`);
+    await expect(page.locator("#inspect")).toBeVisible();
+    const boite = async (s: string) => (await page.locator(s).boundingBox())!;
+    for (const [width, height] of [[844, 390], [740, 360], [412, 840]]) {
+      await page.setViewportSize({ width, height });
+      // le parfum a le plus de boutons : photos, contenances et onglets ; deux lignes d'informations restent lisibles dessous
+      await expect.poll(async () => { const c = await boite("#insCorps"); return c.y + c.height - (await boite("#insPText")).y; }, { message: `${width} × ${height}` }).toBeGreaterThan(60);
+      const achat = await boite("#insAdd"), zoom = await boite("#insZoom"), fiche = await boite("#insSheet");
+      expect(achat.y + achat.height).toBeLessThanOrEqual(height);
+      expect(zoom.x + zoom.width <= fiche.x || zoom.y + zoom.height <= fiche.y, "le zoom ne couvre pas la fiche").toBe(true);
+    }
+    // les photos et le lien vers la fiche complète restent accessibles
+    await expect(page.locator("#insThumbs button").first()).toBeVisible();
+    await expect(page.locator("#insCorps #insLink")).toBeVisible();
+    await presser(page, "#insThumbs [data-video='site-vanille-chocolat']");
+    await expect(page.locator("#vidCadre")).toBeVisible();
+    // de retour sur grand écran, le lien reprend sa place sous les boutons d'achat
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await expect(page.locator(".insCta #insLink")).toBeVisible();
+    await contexte.close();
+  });
 });

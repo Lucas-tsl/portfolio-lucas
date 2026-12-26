@@ -888,7 +888,7 @@
   <div id="insPanel"><h3 id="insPTitle"></h3><div id="insPText"></div><div class="demo" id="insDemo"></div></div>
   </div>
   <div class="insCta"><button id="insAdd" class="buyBtn" type="button">Ajouter au panier</button>
-    <a id="insBuy" class="buyBtn ghostBuy" href="#" target="_blank" rel="noopener">Acheter directement sur le site ↗</a>
+    <a id="insBuy" class="buyBtn ghostBuy" href="#" target="_blank" rel="noopener">Acheter sur le site ↗</a>
     <a id="insLink" href="#" target="_blank" rel="noopener">Voir la fiche complète ↗</a></div>
   </section>
   <div id="insZoom" role="group" aria-label="Zoom">
@@ -4982,7 +4982,7 @@ function openInspect(t) {
   if (p.url) {
     $('insLink').href = utm(p.url, 'fiche');
     $('insBuy').href = utm(p.url, 'acheter');
-    $('insBuy').textContent = 'Acheter directement sur le site ↗';
+    $('insBuy').textContent = 'Acheter sur le site ↗';
   }
   if (REPERE.objet && REPERE.objet.userData.product.name === p.name) REPERE.viser(null);
   showPhoto(p); $('insPhoto').classList.toggle('hidden', !!(p.gid || p.ref) && !(p.images || []).length && !VIDEOS.pour(brand, p).length);
@@ -5000,7 +5000,7 @@ function openInspect(t) {
 }
 function choisirFormat(p, brand, ml) {   // prix, bouton d'achat et contenances
   const F = CONSEIL.formats(brand, p), f = formatDe(p, brand, ml), q = f ? auFormat(p, f) : p; ins.achat = q;
-  $('insFormats').classList.toggle('hidden', !F.length); $('insFormats').innerHTML = F.map(g => `<button type="button" data-ml="${g.ml}" aria-pressed="${g === f}" ${g.stock ? '' : 'disabled'}><b>${g.ml} ml</b><span>${euro(g.cents)}</span><small>${g.stock ? `soit ${euro(g.aux100)} les 100 ml` : 'épuisé en ligne'}</small></button>`).join('');
+  $('insFormats').classList.toggle('hidden', !F.length); $('insFormats').innerHTML = F.map(g => `<button type="button" data-ml="${g.ml}" aria-pressed="${g === f}" ${g.stock ? '' : 'disabled'}><b>${g.ml} ml</b><span>${euro(g.cents)}</span><small>${g.stock ? `${euro(g.aux100)}/100 ml` : 'épuisé en ligne'}</small></button>`).join('');
   $('insFormats').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { if (ins.busy || b.getAttribute('aria-pressed') === 'true') return; const ry = ins.ry; choisirFormat(p, brand, +b.dataset.ml); resetInspectExtras(); monterObjet({ ...p, ml:+b.dataset.ml }, brand); ins.ry = ry;  const c = $('insFormats').querySelector(`[data-ml="${b.dataset.ml}"]`); if (c) c.focus(); }));
   $('insPrice').textContent = f ? `${euro(f.cents)} les ${f.ml} ml` : p.price || ''; const pc = priceCents(q), l = cart.find(l => l.b === brand.id && l.n === q.name);
   $('insAdd').classList.toggle('hidden', !pc); $('insAdd').textContent = l ? `✓ Dans le panier (${l.q}) · en ajouter un` : `Ajouter au panier · ${euro(pc)}`;
@@ -5073,7 +5073,7 @@ function showInfo(k, count) {
   const p = ins.product, brand = brandByName(ins.brand), cmp = k === 'comparer' && p && htmlComparer(p, brand); if (!p || !(cmp || p.info[k])) return;
   ins.key = k;
   document.querySelectorAll('.ibtn').forEach(x => x.classList.toggle('on', x.dataset.k === k));
-  if (count) { stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
+  if (count) { const o = $('insBtns'), b = o.querySelector('.on'); o.scrollLeft = b.offsetLeft - o.offsetLeft - (o.clientWidth - b.offsetWidth) / 2; stats.panels[k] = (stats.panels[k] || 0) + 1; saveStats(); track('panel', ins.brand || '', k); }
   $('insPTitle').textContent = `${PANEL_TITLES[k]} · ${p.name}`;
   $('insPText').innerHTML = cmp || fmtInfo(p.info[k]);
   const corps = $('insCorps'); corps.scrollTop = count ? $('insBtns').offsetTop - corps.offsetTop : 0;   // un onglet choisi remonte avec son texte
@@ -5083,7 +5083,7 @@ const petitEcran = matchMedia('(max-width:900px), (orientation:landscape) and (m
 function insLayout() {   // centre le produit 3D entre la galerie et la fiche ; sur petit écran, la galerie entre dans la fiche
   if (!ins.renderer) return;
   const gal = $('insPhoto'), hote = petitEcran.matches ? $('insCorps') : $('inspect');
-  if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); }
+  if (gal.parentElement !== hote) { VIDEOS.arreter(); hote.insertBefore(gal, petitEcran.matches ? $('insShades') : $('insSheet')); (petitEcran.matches ? $('insCorps') : document.querySelector('.insCta')).append($('insLink')); }   // petit écran : le lien vers la fiche complète passe à la fin du texte
   const W = innerWidth, H = innerHeight, r = $('insSheet').getBoundingClientRect(), side = r.width < W * .7,
     l = $('insSheet').offsetLeft,   // offsetLeft : la place finale, même pendant l'animation d'entrée de la fiche
     [g, d] = petitEcran.matches ? [0, side ? l : W] : [l + r.width, gal.offsetWidth ? gal.offsetLeft : W - l], cx = (g + d) / 2;   // bords libres de part et d'autre du produit
