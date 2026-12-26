@@ -166,5 +166,3 @@ Je suis disponible pour des projets, et je cherche un poste à partir de septemb
 <br>
 
 <p><img src="public/signature/sceau.png" width="56" alt="Sceau LT de Lucas Troteseil"></p>
-
-*Je signe ce que je fabrique.*
