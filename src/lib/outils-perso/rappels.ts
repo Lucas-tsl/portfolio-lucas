@@ -2,6 +2,7 @@
 import { prochaineDeclaration } from "./caf";
 import { suiteDe } from "./candidatures";
 import { jours, plusJours } from "./fiches";
+import { NOMS_EPREUVE, NOMS_SEANCE, nomHeure, prochaineSeance } from "./permis";
 import type { DonneesContrat } from "./contrat";
 import type { ToutesDonnees } from "./outils";
 
@@ -27,6 +28,7 @@ export function echeancesContrat({ contrat, periodes, echeances }: DonneesContra
 export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[] {
   const declaration = d.caf && prochaineDeclaration(d.caf.suivi.declaration, aujourdhui.slice(0, 7));
   const calcules = d.contrat ? echeancesContrat({ ...d.contrat, echeances: [] }) : [];
+  const seance = d.permis && prochaineSeance(d.permis.seances, aujourdhui);
   const saisis = [
     ...(d.contrat ? echeancesContrat({ ...d.contrat, periodes: [], contrat: { ...d.contrat.contrat, fin: "" } }) : []),
     ...(d.caf?.demarches ?? []).filter((x) => !x.fait && x.date).map((x) => ({ date: x.date, titre: `CAF : ${x.titre || "démarche"}`, page: "caf" })),
@@ -34,6 +36,9 @@ export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[]
       const s = suiteDe(c);
       return s ? [{ ...s, page: c.pays === "japon" ? "japon" : "candidatures" }] : [];
     }),
+    ...(d.permis?.examens ?? []).filter((e) => e.date && e.resultat === "prevu").map((e) => ({ date: e.date, titre: `Permis moto : examen, ${NOMS_EPREUVE[e.epreuve].toLowerCase()}`, page: "permis" })),
+    // Seulement la prochaine séance : tout le planning remplirait la liste
+    ...(seance ? [{ date: seance.date, titre: `Permis moto : ${NOMS_SEANCE[seance.type].toLowerCase()}${seance.debut ? ` à ${nomHeure(seance.debut)}` : ""}`, page: "permis" }] : []),
   ];
   return [
     // Une action saisie reste affichée en retard tant qu'elle n'est pas faite ; une date calculée disparaît une fois passée
