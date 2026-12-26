@@ -1,6 +1,7 @@
 /* Recherche dans la ville (js/recherche.js) : panneau plein écran, mêmes variables que css/plein-cadre.css */
 #recherche { --encre:#fafafa; --papier:#18181b; --pierre:rgb(255 255 255 / .15); --pierre2:rgb(255 255 255 / .26); --muted:#d4d4d8; position:fixed; inset:0; z-index:30; box-sizing:border-box; overflow:auto; overscroll-behavior:contain; padding:calc(44px + env(safe-area-inset-top)) max(40px, 50vw - 560px) 36px; background:var(--voile); color:var(--encre); font:500 17px/1.4 var(--ui); animation:voile .3s both; }
 #recherche.hidden { display:none; }
+body:has(#recherche:not(.hidden)) #cMenu { visibility:hidden; } /* le panneau a son bouton Fermer */
 #recherche header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 #recherche h2 { margin:0; font:700 clamp(32px, 3.6vw, 52px)/1.05 var(--titre); letter-spacing:-.04em; }
 #recherche button { min-height:44px; padding:0 18px; border:0; border-radius:var(--rond); background:var(--pierre); color:var(--encre); font:600 16px var(--ui); cursor:pointer; touch-action:manipulation; }
@@ -22,6 +23,8 @@
 @media (max-height:520px) {
   #recherche { padding:12px max(18px, env(safe-area-inset-right)) 14px max(18px, env(safe-area-inset-left)); font-size:15px; }
   #recherche h2 { font-size:24px; } #recherche form { margin:6px 0 8px; } #recherche input { min-height:44px; font-size:16px; } #recherche button { padding:0 14px; font-size:15px; } .rcEtat { margin:10px 0 8px; }
+  /* téléphone : les exemples tiennent sur une ligne qui défile, pour laisser la place aux produits */
+  .rcPuces { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -18px; padding:3px 18px; } #recherche .rcPuces button { flex:none; }
   .rcListe { gap:14px 20px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); } .rcListe li { grid-template-columns:84px 1fr; gap:6px 12px; } .rcListe img { width:84px; height:84px; } .rcListe b { font-size:16px; } .rcListe small, .rcMarque { font-size:14px; } .rcNote { margin-top:14px; font-size:13px; }
 }
 @media (max-width:820px) and (orientation:portrait) { #recherche { padding-left:18px; padding-right:18px; } #recherche .rcOk { padding:0 16px; } }
