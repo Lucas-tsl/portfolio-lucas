@@ -131,6 +131,7 @@ body {
 .dark .markdown-body h2 { border-color: #3f3f46; }
 .markdown-body h3 { font-size: 1.1rem; }
 .markdown-body p { margin-bottom: 1em; }
+.markdown-body audio { display: block; width: 100%; max-width: 28rem; margin-bottom: 1em; }
 .markdown-body ul,
 .markdown-body ol { padding-left: 1.5em; margin-bottom: 1em; }
 .markdown-body li { margin-bottom: 0.25em; }

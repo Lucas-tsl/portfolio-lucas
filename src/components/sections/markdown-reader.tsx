@@ -36,12 +36,13 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: [
     ...sanitizeHtml.defaults.allowedTags,
     "img", "h1", "h2", "h3", "h4", "h5", "h6",
-    "details", "summary", "mark", "del", "ins",
+    "details", "summary", "mark", "del", "ins", "audio",
   ],
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
     a: ["href", "name", "target", "rel"],
     img: ["src", "alt", "title", "width", "height", "loading"],
+    audio: ["src", "controls", "preload", "aria-label"],
     code: ["class"],
     pre: ["class"],
     "*": ["id", "class"],
