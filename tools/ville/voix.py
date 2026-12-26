@@ -75,6 +75,18 @@ def silences(x, hz, garde=.25):
     return [i * pas + int(.1 * hz) for i in L if i * pas > garde * len(x)][-3:]
 
 
+def resserrer(x, hz, maxi=.45):
+    """Ramène à `maxi` secondes les pauses plus longues au milieu d'une phrase : on y entend une hésitation."""
+    pas = int(.01 * hz)
+    calme = np.array([np.abs(x[i:i + pas]).max() < .014 for i in range(0, len(x), pas)])
+    bords = np.flatnonzero(np.diff(np.r_[0, calme, 0]))
+    garder = np.ones(len(x), bool)
+    for a, b in zip(bords[::2], bords[1::2]):
+        trop = (b - a) - int(maxi * 100)
+        if a > 0 and b < len(calme) and trop > 0: garder[(a + b - trop) // 2 * pas:(a + b + trop) // 2 * pas] = False
+    return x[garder]
+
+
 def enregistrer(l):
     import torch
     if l['voix'] not in voix:
@@ -104,6 +116,7 @@ def enregistrer(l):
     bloc = x[:len(x) // 1024 * 1024].reshape(-1, 1024)
     force = np.sqrt((bloc ** 2).mean(1))
     x = x * min(NIVEAU / np.sqrt((force[force > .02] ** 2).mean()), CRETE / np.abs(x).max())   # même volume pour tous
+    x = resserrer(x, hz)
     f = int(.012 * hz)
     x[:f] *= np.linspace(0, 1, f)
     x[-f * 4:] *= np.linspace(1, 0, f * 4)
