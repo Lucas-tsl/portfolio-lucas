@@ -244,6 +244,7 @@ python volume_ecrire.py $BOUTIQUE
 
 - **Les rayons ne se vident jamais** dans la boutique où l'on est, quel que soit le réglage. L'intérieur d'une boutique à plus de 17 m n'est pas dessiné.
 - En qualité Auto, si le jeu passe sous 42 images par seconde, `fluidite.js` réduit d'abord la finesse de l'image, cran par cran, et la remonte ensuite. Les effets ne baissent qu'en dernier recours, car changer les ombres oblige à recompiler toutes les matières.
+- Sur téléphone, Auto part de Haute, avec une image plus fine que sur ordinateur (`Q`, `index.html`) : les points de l'écran y sont si serrés que les produits en rayon étaient flous à distance. La finesse s'y arrête à 75 % (`ECHELLES_TACTILE`), puis ce sont les effets qui baissent. Après une perte de mémoire graphique, la page rechargée repart en Basse.
 - `fusion.js` réunit les pièces immobiles. Toutes les matières unies n'en font qu'une : couleur, rugosité, métal et reflets passent dans les sommets. Une matière dont la couleur change en cours de jeu ne doit donc pas passer par `bAdd`.
 - À la fin de `makeShop`, `meubler` réunit aussi les meubles posés par `mesh()`. L'objet d'origine reste en place, invisible, pour les collisions et le regard : le déplacer ou le recolorer ensuite ne se verra pas. Un objet qui bouge se déclare dans `sauf`, porte `userData.kind`, ou s'ajoute après cet appel.
 - Deux pièces exactement au même niveau : la dernière dessinée gagne, selon l'ordre d'arrivée des matières (`rangs`). Mieux vaut les écarter d'un millimètre.

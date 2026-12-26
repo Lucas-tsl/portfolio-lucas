@@ -6,6 +6,7 @@ import * as THREE from 'three';
 
 const ENTRE = 15.5, SORT = 17;                          // distance (m) au centre d'une boutique : on montre le détail en deçà, on le cache au-delà
 const ECHELLES = [1, .85, .72, .6];                    // finesse de l'image par rapport au réglage de qualité
+const ECHELLES_TACTILE = [1, .87, .75];                // sur téléphone on s'arrête plus tôt : en dessous, les produits en rayon deviennent flous
 const BAS = 42, CRITIQUE = 30, HAUT = 57;              // images par seconde
 
 const _b = new THREE.Box3(), _d = new THREE.Vector3(), _c = new THREE.Vector3();
@@ -27,7 +28,8 @@ function silhouette(G, pas) {
   const g = new THREE.BufferGeometry(); for (const k in G.attributes) g.setAttribute(k, G.attributes[k]); g.setIndex(L); g.boundingSphere = G.boundingSphere; return g;
 }
 
-export function creerFluidite({ renderer, taille, baisser }) {
+export function creerFluidite({ renderer, tactile, taille, baisser }) {
+  const echelles = tactile ? ECHELLES_TACTILE : ECHELLES;
   const boutiques = [];
 
   /* ---------- Détail des boutiques ---------- */
@@ -70,7 +72,7 @@ export function creerFluidite({ renderer, taille, baisser }) {
 
   /* ---------- Finesse de l'image selon la vitesse ---------- */
   let cran = 0, plafond = 0, avant = 0, somme = 0, n = 0, bons = 0, repos = 4000;   // plafond : cran au-dessus duquel on a déjà ralenti
-  function regler(c) { cran = c; taille(ECHELLES[c]); somme = n = bons = 0; repos = 1200; }
+  function regler(c) { cran = c; taille(echelles[c]); somme = n = bons = 0; repos = 1200; }
   function veiller(actif) {
     const t = performance.now(), dt = t - avant; avant = t;
     if (!actif || document.hidden) { somme = n = bons = 0; repos = 2500; return; }
@@ -80,7 +82,7 @@ export function creerFluidite({ renderer, taille, baisser }) {
     const ips = n * 1000 / somme; somme = n = 0;
     if (ips < BAS) {
       bons = 0;
-      if (cran < ECHELLES.length - 1) { plafond = Math.max(plafond, cran + 1); regler(cran + 1); }
+      if (cran < echelles.length - 1) { plafond = Math.max(plafond, cran + 1); regler(cran + 1); }
       else if (ips < CRITIQUE && baisser()) regler(1);
     } else if (ips > HAUT && cran > plafond) { if (++bons >= 5) regler(cran - 1); }
   }
@@ -89,6 +91,7 @@ export function creerFluidite({ renderer, taille, baisser }) {
 
   /* ---------- Mémoire de la carte graphique ---------- */
   let depart = false;
+  function dejaPerdu() { try { return !!sessionStorage.getItem('novi-recharge'); } catch { return false; } }
   const toile = renderer.domElement;
   toile.addEventListener('webglcontextlost', (e) => {
     e.preventDefault(); if (depart) return;
@@ -114,5 +117,5 @@ export function creerFluidite({ renderer, taille, baisser }) {
     if (!file.length) file = null;
   }
 
-  return { boutique, alleger, personnage, simplifier, visible, veiller, reessayer, preparer, avancer, get cran() { return cran; }, boutiques };
+  return { boutique, alleger, personnage, simplifier, visible, veiller, reessayer, dejaPerdu, preparer, avancer, get cran() { return cran; }, boutiques };
 }
