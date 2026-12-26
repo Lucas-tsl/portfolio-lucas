@@ -3,7 +3,17 @@
 import { EXEMPLE as EXEMPLE_PUBLIC, montant, simuler, type Logement, type Mode, type Zone } from "@/lib/simulateur-logement";
 
 export type Depense = { nom: string; montant: number };
-export type LogementPerso = Logement & { couleur: number; mobili: number; depot: number };
+/** Factures d'un logement, par mois et pour tout le logement */
+export const POSTES = [
+  ["electricite", "Électricité et gaz"],
+  ["internet", "Box internet"],
+  ["eau", "Eau"],
+  ["ordures", "Ordures ménagères"],
+  ["autres", "Assurance et autres factures"],
+] as const;
+export type Poste = (typeof POSTES)[number][0];
+/** `enPlus` : ce que la personne dépense en plus dans cette solution, par exemple des courses pour une seule personne */
+export type LogementPerso = Omit<Logement, "factures"> & Record<Poste, number> & { couleur: number; mobili: number; depot: number; enPlus: number };
 export type EtatPerso = {
   zone: Zone;
   apprenti: boolean;
@@ -47,13 +57,15 @@ export function moisConjoint(debutConjoint: string, mois: string): number {
   return Math.max(0, Math.min(12, trimestre - 1 - rang(debutConjoint)));
 }
 
+export const totalFactures = (l: LogementPerso) => POSTES.reduce((t, [cle]) => t + l[cle], 0);
 export const totalDepenses = (e: EtatPerso) => e.depenses.reduce((t, d) => t + d.montant, 0);
 
 export type ResultatPerso = { brut: number; aide: number; prime: number; logement: number; depenses: number; reste: number; resteSansAide: number };
 
 export function calculer(l: LogementPerso, e: EtatPerso, mois: string): ResultatPerso {
-  const depenses = totalDepenses(e);
-  const r = simuler(l, {
+  const depenses = totalDepenses(e) + l.enPlus;
+  const factures = totalFactures(l);
+  const r = simuler({ ...l, factures }, {
     zone: e.zone,
     apprenti: e.apprenti,
     salaire: e.salaire,
@@ -64,14 +76,14 @@ export function calculer(l: LogementPerso, e: EtatPerso, mois: string): Resultat
   });
   const prime = e.compterPrime ? r.prime : 0;
   const logement = Math.max(0, r.logement - l.mobili);
-  return { brut: l.loyer + l.charges + l.factures, aide: r.aide, prime, logement, depenses, reste: e.salaire + prime - logement - depenses, resteSansAide: r.resteSansAide };
+  return { brut: l.loyer + l.charges + factures, aide: r.aide, prime, logement, depenses, reste: e.salaire + prime - logement - depenses, resteSansAide: r.resteSansAide };
 }
 
-/** Coût net du logement sur la période, frais d'entrée compris */
+/** Coût net du logement sur la période, frais d'entrée et dépenses propres à la solution compris */
 export const coutTotal = (l: LogementPerso, e: EtatPerso) =>
   periode(e).reduce((t, m) => {
     const r = calculer(l, e, m);
-    return t + r.logement - r.prime;
+    return t + r.logement + l.enPlus - r.prime;
   }, l.frais);
 
 const EXEMPLE_ETAT: EtatPerso = {
@@ -85,7 +97,7 @@ const EXEMPLE_ETAT: EtatPerso = {
   debut: "2027-01",
   fin: "2027-12",
   depenses: [{ nom: "Courses", montant: 250 }, { nom: "Transport", montant: 50 }, { nom: "Loisirs", montant: 150 }],
-  logements: EXEMPLE_PUBLIC.logements.map((l, i) => ({ ...l, couleur: i, mobili: 0, depot: 0 })),
+  logements: EXEMPLE_PUBLIC.logements.map(({ factures, ...l }, i) => ({ ...l, electricite: factures - 20, internet: 20, eau: 0, ordures: 0, autres: 0, couleur: i, mobili: 0, depot: 0, enPlus: 0 })),
 };
 /** Affiché tant que rien n'est enregistré */
 export const EXEMPLE_LOGEMENT: DonneesLogement = { actuel: EXEMPLE_ETAT, depart: EXEMPLE_ETAT, versions: [] };
@@ -124,11 +136,17 @@ function lireEtat(v: unknown): EtatPerso | null {
       couleur: Math.floor(montant(x.couleur, i, SOLUTIONS_MAX - 1)),
       loyer: montant(x.loyer, 0),
       charges: montant(x.charges, 0),
-      factures: montant(x.factures, 0),
+      electricite: montant(x.electricite, 0),
+      internet: montant(x.internet, 0),
+      eau: montant(x.eau, 0),
+      ordures: montant(x.ordures, 0),
+      // Données d'avant le détail des factures : un seul montant
+      autres: montant(x.autres, montant(x.factures, 0)),
       part: montant(x.part, 100, 100),
       mobili: montant(x.mobili, 0),
       frais: montant(x.frais, 0),
       depot: montant(x.depot, 0),
+      enPlus: montant(x.enPlus, 0),
     })),
   };
 }
