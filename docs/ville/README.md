@@ -43,6 +43,9 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
+| Recherche par le sens : panneau, trajet jusqu'au produit | `public/ville/js/recherche.js` et `recherche.css`, voir plus bas |
+| Recherche par le sens : garde-fous et classement (partagés avec le serveur) | `public/ville/js/recherche-savoir.js` |
+| Recherche par le sens : appel du modèle | `src/lib/ville-recherche.ts`, route `src/app/api/ville-recherche` |
 | Miroir : suivi du visage et maquillage | `public/essayage/essayage.js` |
 | Looks et versions Light, Complet, Full face | `public/essayage/looks.json`, `versions.js` |
 | Filtre de confort (réglages, lumières) | `public/essayage/filtres.js`, calcul dans le shader d'`essayage.js` |
@@ -80,6 +83,8 @@ Une information n'est écrite qu'à un endroit.
 | `public/ville/catalogue/videos.json` | Vidéos YouTube et extraits des sites, comptes des marques, produits montrés | À la main |
 | `public/ville/catalogue/quetes.json` | Énigmes, ingrédients, clients, notes des parfums, plantes | À la main |
 | `public/ville/catalogue/vendeurs.json` | Prénom, accueil et questions des vendeurs, faits sur les produits vedettes | À la main |
+| `public/ville/catalogue/envies.json` | Ce qu'un visiteur dirait pour chercher chaque produit (jamais affiché) | À la main, puis `tools/ville/envies.py` |
+| `public/ville/recherche/` | Vecteurs des envies et des fiches, et leur index | `tools/ville/envies.py` |
 | `public/essayage/catalogue.json` | Gamme permanente Jozz et teintes | Import du fichier Excel |
 | `public/essayage/looks.json` | Looks, occasions, gestes | À la main |
 
@@ -160,11 +165,26 @@ Un vendeur par boutique, au comptoir. Il se présente comme une IA, conseille le
 - **Données** : ni message, ni réponse, ni adresse IP dans la base ou les journaux.
 - **Changer de modèle** : `MODELE`, `ENTREE` et `SORTIE` dans `ville-vendeur.ts`. Vérifier qu'il est ouvert au plan gratuit et qu'il n'est pas annoncé en retrait.
 
+## Recherche par le sens
+
+Menu > « Rechercher un produit », ou touche R. « Un truc doux pour l'hiver » trouve des produits des quatre boutiques sans le mot exact. « Y aller » place le visiteur à l'entrée de la boutique, tourné vers le produit encadré.
+
+1. `regles()` (navigateur, puis serveur) arrête les messages de santé, de détresse ou personnels : ils ne partent pas.
+2. `/api/ville-recherche` transforme la phrase en vecteur avec bge-m3 (Workers AI) et la compare aux vecteurs calculés d'avance. Rien n'est téléchargé par le visiteur : le même modèle dans le navigateur pèserait plusieurs centaines de mégaoctets.
+3. `classer()` ajoute les mots en commun, le budget et les refus (« pas trop sucré »), puis garde huit produits au plus, trois par type.
+4. IA absente, lente ou quota atteint : le jeu cherche avec les mots et le dit.
+
+- **Un produit sort mal** : ajouter une phrase dans `envies.json`, puis `python3 tools/ville/envies.py`. Pas de promesse de santé, même si ces phrases ne sont pas affichées. Un nouveau produit sans envie se trouve par ses mots, puis par sa description une fois le script relancé.
+- **Essais** : `src/lib/ville-recherche.essais.json` liste des phrases et les produits attendus. Après en avoir ajouté une (`sens` est la phrase sans budget ni refus), lancer `envies.py --essai`.
+- **Compléments alimentaires et roll-on** : ils n'ont pas de vecteur. Ils ne sortent que si le visiteur les nomme, ou nomme leur type (« infusion »).
+- **Coût** : environ 0,02 neurone par recherche, pris sur le même plafond que les vendeurs (`ville_ia`). Limite : 8 recherches par minute et par visiteur.
+- **Changer de modèle** : `MODELE_SENS` et `envies.py` ensemble, puis revoir `SEUIL` dans `recherche-savoir.js`.
+
 ## Interface plein cadre
 
 La 3D occupe tout l'écran. En haut, le nom du lieu, le panier s'il n'est pas vide, et Menu. En bas, l'action du moment et ce que vise le regard. `plein-cadre.js` n'a pas d'état propre : il relit celui du jeu et appelle les fonctions existantes, reçues dans `creerPleinCadre(ctx)`.
 
-- **Menu unique** (`#pause`) : plan, panier, quêtes, visiteurs, personnage, paramètres, statistiques, commandes, règles, portfolio, avec la carte à droite. Une nouvelle fonction s'ajoute là, pas à l'écran.
+- **Menu unique** (`#pause`) : recherche, plan, panier, quêtes, visiteurs, personnage, paramètres, statistiques, commandes, règles, portfolio, avec la carte à droite. Une nouvelle fonction s'ajoute là, pas à l'écran.
 - **Un seul panneau ouvert à la fois**, en plein écran sur la scène assombrie. `toutFermer()` ferme les autres ; `body.cPanneau` cache le reste.
 - **Vendeur en sous-titres** : seule la dernière réplique s'affiche, « Relire » montre tout l'échange. S'il est loin, on s'avance jusqu'au comptoir, le regard se tourne vers lui et le champ se resserre (`loupe.serrer`).
 - **Touche T** : `action()` choisit selon la situation. Sur la place il ouvre le plan ; en boutique il parle au vendeur ; pendant la conversation il mène au rayon ; en suivant le vendeur il prend le produit ; produit en main il l'ajoute au panier. Il s'efface pendant un mini-jeu.
@@ -315,7 +335,7 @@ python3 tools/ville/portee.py
 python3 tools/ville/quetes.py acces
 python3 tools/ville/quetes.py planche            # ajouter « tel » pour un téléphone
 npm run build
-npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-plein-cadre.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
+npx playwright test tests/e2e/ville.spec.ts tests/e2e/ville-plein-cadre.spec.ts tests/e2e/ville-recherche.spec.ts tests/e2e/ville-meteo.spec.ts tests/e2e/ville-quetes.spec.ts tests/e2e/ville-ensemble.spec.ts tests/e2e/ville-labo.spec.ts
 ```
 
 Les planches arrivent dans `.captures/` (ignoré par Git). Compter cinq à six minutes pour les tests Playwright sans carte graphique.
@@ -334,7 +354,7 @@ Les visiteurs des images sont des personnages de démonstration, posés par le s
 
 - **Sortir du miroir** : « Quitter » reste en haut à gauche du miroir, caméra allumée ou non. Échap et le bouton retour du téléphone font la même chose (`openMirror` ajoute une étape à l'historique). Retirer l'iframe coupe la caméra : `tests/e2e/ville-essayage.spec.ts` le vérifie.
 - **Miroir sur téléphone** : l'image remplit la scène et suit le visage (`cadrer`, `essayage.js`), les outils tiennent en colonne à droite. Tenu droit, le panneau se réduit à une rangée qui défile (`RANGEES`) et un réglage (`REGLAGES`). « Détails » déplie le panneau complet. Un nouvel onglet sans rangée s'ouvre déplié. La caméra est demandée debout (720 × 1280) quand le téléphone est droit : demandée couchée, Chrome la recadre en carré et coupe le visage. Le miroir libère l'orientation (la ville impose le paysage en plein écran) et se recadre d'un coup quand le téléphone tourne.
-- **Touches déjà prises** : E, F, C, M, B, V, T (action du moment), G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
+- **Touches déjà prises** : E, F, C, M, B, V, T (action du moment), R (recherche), G (gestes), J (carnet), H (indice), X (arrêter un jeu), Entrée, Tab, Échap, et O, L, Espace en main. En choisir une autre pour un nouveau module.
 - Pendant une conversation avec un vendeur, `body.vdOuvert` est posé : le carnet et la roue ne s'ouvrent pas, l'énigme passe à gauche du dialogue.
 - Un nouvel élément d'interface s'ajoute à la liste de `quetes.css` (`.qpanneau`, `.qcine`), pour disparaître pendant les jeux et la cinématique.
 - `tests/e2e/ville-ensemble.spec.ts` vérifie ces croisements.

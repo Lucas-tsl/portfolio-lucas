@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const AIDE_MS = 14000, CARTON_MS = 3200, REDUIT = matchMedia('(prefers-reduced-motion:reduce)');
 
 export function creerPleinCadre(ctx) {
-  const { $, tactile, vendeurs, quetes, joueur, loupe, reglages } = ctx;
+  const { $, tactile, vendeurs, recherche, quetes, joueur, loupe, reglages } = ctx;
   const el = (n, attrs = {}, html = '') => { const e = document.createElement(n); Object.assign(e, attrs); e.innerHTML = html; return e; };
   const touche = (k) => tactile ? '' : `<kbd>${k}</kbd>`;
 
@@ -35,7 +35,7 @@ export function creerPleinCadre(ctx) {
   /* ---------- Menu unique ---------- */
   const entree = (cle, nom, f) => { const b = el('button', { type: 'button', className: 'gmBtn' }, `<span>${nom}</span><small></small>`); if (cle) b.dataset.b = cle; b.addEventListener('click', f); return b; };
   const parametres = document.querySelector('.gmBtn[data-pane="gmSettings"]'), E = {};
-  for (const [cle, nom] of [['plan', 'Plan de la ville'], ['panier', 'Panier'], ['quetes', 'Quêtes'], ['visiteurs', 'Visiteurs et chat']]) parametres.before(E[cle] = entree(cle, nom, () => basculer(cle)));
+  for (const [cle, nom] of [['recherche', 'Rechercher un produit'], ['plan', 'Plan de la ville'], ['panier', 'Panier'], ['quetes', 'Quêtes'], ['visiteurs', 'Visiteurs et chat']]) parametres.before(E[cle] = entree(cle, nom, () => basculer(cle)));
   parametres.before(entree('', 'Mon personnage', () => $('salonOutils').querySelector('[data-o="perso"]').click()));
   $('aboutBtn2').before(entree('', 'Commandes', () => ctx.commandes()));
 
@@ -54,17 +54,17 @@ export function creerPleinCadre(ctx) {
 
   /* ---------- Ouvrir, fermer ---------- */
   const visible = (id) => !$(id).classList.contains('hidden'), enPause = () => visible('pause') || visible('about');
-  const ouvert = () => amis ? 'visiteurs' : enPause() ? 'menu' : ctx.plan() ? 'plan' : quetes.ui && quetes.ui.ouvert ? 'quetes' : ctx.fenetre() ? ($('cartClose') ? 'panier' : 'fenetre') : null;
+  const ouvert = () => amis ? 'visiteurs' : enPause() ? 'menu' : ctx.plan() ? 'plan' : quetes.ui && quetes.ui.ouvert ? 'quetes' : recherche.ouvert ? 'recherche' : ctx.fenetre() ? ($('cartClose') ? 'panier' : 'fenetre') : null;
   /** `suite` : autre chose s'ouvre juste après, on ne reprend donc pas la souris. */
   function toutFermer(suite) {
     if (amis) ctx.souris(false, suite);
     if (visible('about')) $('about').classList.add('hidden');
     if (visible('pause')) { if (suite) $('pause').classList.add('hidden'); else $('resume').click(); }
     if (quetes.ui && quetes.ui.ouvert) quetes.ui.clore(suite);
-    ctx.fermerPlan(suite); ctx.fermerFenetre(suite); ctx.reposer(suite); if (vendeurs.ouvert) vendeurs.fermer(suite);
+    recherche.fermer(suite); ctx.fermerPlan(suite); ctx.fermerFenetre(suite); ctx.reposer(suite); if (vendeurs.ouvert) vendeurs.fermer(suite);
     if (suite) $('resumeHint').classList.add('hidden');
   }
-  const OUVRIR = { plan: ctx.ouvrirPlan, quetes: () => quetes.carnet(), visiteurs: () => ctx.souris(true), panier: ctx.ouvrirPanier, menu: ctx.ouvrirMenu };
+  const OUVRIR = { recherche: recherche.ouvrir, plan: ctx.ouvrirPlan, quetes: () => quetes.carnet(), visiteurs: () => ctx.souris(true), panier: ctx.ouvrirPanier, menu: ctx.ouvrirMenu };
   function basculer(cle) { if (ouvert() === cle) { toutFermer(false); return; } toutFermer(true); OUVRIR[cle](); maj(); }
 
   /* ---------- L'action du moment : la touche T, et le bouton du bas quand rien ne la montre déjà (`muet`) ---------- */
@@ -85,6 +85,11 @@ export function creerPleinCadre(ctx) {
     if (e.code !== 'KeyT' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !ctx.demarre() || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
     if (document.querySelector('dialog[open]')) return;
     e.preventDefault(); principal.click();
+  });
+  addEventListener('keydown', (e) => {   // R : rechercher, sauf produit en main, mini-jeu ou saisie
+    if (e.code !== 'KeyR' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !ctx.demarre() || ctx.enMain() || ouvert() || vendeurs.ouvert || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    if (document.querySelector('dialog[open]') || document.body.classList.contains('qcine') || document.body.classList.contains('qcentre')) return;
+    e.preventDefault(); basculer('recherche');
   });
 
   /* ---------- Le vendeur en sous-titres : la dernière réplique, la photo des produits, et le regard qui se tourne vers lui ---------- */
