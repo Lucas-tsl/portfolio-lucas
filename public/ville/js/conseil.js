@@ -1,6 +1,8 @@
 // Conseil de vente : formats, comparaison dans une même famille, produits qui vont ensemble, contenu réel des coffrets.
 // Fonctions pures, testées par src/lib/ville-conseil.test.ts. Règle : des faits et des prix, jamais de fausse urgence ni de fausse remise.
 export const cle = p => p.gid ? 'g:' + p.gid : p.ref || '';
+/** Première phrase d'une description, coupée entre deux mots si elle est trop longue. */
+export function accroche(texte, max = 130) { const t = (texte || '').split(/(?<=[.!?])\s|\n/)[0].trim(); return t.length <= max ? t : t.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:–-]+$/, '') + '…'; }
 const base = n => n.split(' · ')[0].toLowerCase();
 
 export function creerConseil({ conseils, sites = {}, prix, trouver }) {
@@ -16,7 +18,7 @@ export function creerConseil({ conseils, sites = {}, prix, trouver }) {
     const k = cle(p), F = (C.familles[brand.id] || []).find(f => k in f.membres);
     if (F) return { titre:F.titre, L:Object.entries(F.membres).map(([r, fait]) => ({ p:r === k ? p : trouver(brand, r), fait, ici:r === k })).filter(l => l.p && prix(l.p)).map(l => ({ ...l, cents:prix(l.p) })).sort((a, b) => a.cents - b.cents) };
     if (!p.sorte || !brand.catalogue) return null;
-    const ici = prix(p), T = [...brand.catalogue.values()].filter(q => q !== p && q.sorte === p.sorte && prix(q) && prix(q) !== ici).sort((a, b) => prix(a) - prix(b)), moins = T.filter(q => prix(q) < ici).pop(), plus = T.find(q => prix(q) > ici), phrase = q => (sites[brand.id]?.[q.ref]?.desc || '').split(/(?<=[.!?])\s|\n/)[0].slice(0, 110);
+    const ici = prix(p), T = [...brand.catalogue.values()].filter(q => q !== p && q.sorte === p.sorte && prix(q) && prix(q) !== ici).sort((a, b) => prix(a) - prix(b)), moins = T.filter(q => prix(q) < ici).pop(), plus = T.find(q => prix(q) > ici), phrase = q => accroche(sites[brand.id]?.[q.ref]?.desc);
     const L = [moins, p, plus].filter(Boolean).map(q => ({ p:q, cents:prix(q), fait:phrase(q), ici:q === p })); return L.length > 1 ? { titre:p.sorte, L } : null;
   }
   /** Coffret : ce que coûteraient les mêmes produits à l'unité (seulement si le contenu est connu). */
