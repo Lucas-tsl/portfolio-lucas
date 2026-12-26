@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { fabriquer } from "../../tools/ville/anglais/generer.mjs";
+import { repliques } from "../../tools/ville/anglais/voix.mjs";
 import { SAVOIRS } from "./ville-langue";
 import { amorce, ecouter, nettoyer } from "./ville-ecoute";
 import { propos, rechercher, resultat, toutesLesFiches } from "./ville-recherche";
@@ -37,6 +38,19 @@ describe("feuilles de style communes", () => {
   it("un mot écrit par le CSS passe par une variable, que la page anglaise traduit", () => {
     const css = ["css/plein-cadre.css", "css/salon.css", "js/essais.css", "js/recherche.css", "js/repere.css", "js/vendeurs.css", "js/videos.css", "js/quetes/quetes.css"].map((f) => readFileSync(path.join(process.cwd(), "public/ville", f), "utf8")).join("");
     expect(css.match(/content: ?['"][^'"]*[a-zà-ÿ]{2}[^'"]*['"]/gi)).toBeNull();
+  });
+});
+
+describe("voix anglaises", () => {
+  const lignes = repliques() as { voix: string; texte: string; dit: string }[], index = path.join(process.cwd(), "public/ville/catalogue/voix-en.json");
+  it("les phrases à enregistrer sont en anglais, noms français à part", () => {
+    expect(lignes.length).toBeGreaterThan(380);
+    expect(lignes.find((l) => l.texte === "I found: Vanille Patchouli.")?.dit).toBe("I found: {Vanille Patchouli}.");
+    for (const l of lignes) expect(l.dit.replace(/\{[^}]*\}/g, "")).not.toMatch(/[àâçèêëîïôùûœ€«»]/);
+  });
+  it.skipIf(!existsSync(index))("chaque phrase est enregistrée (sinon : tools/ville/anglais/voix.py)", () => {
+    const I = JSON.parse(readFileSync(index, "utf8")) as Record<string, Record<string, [string, number]>>;
+    expect(lignes.filter((l) => !I[l.voix]?.[l.texte] || !existsSync(path.join(process.cwd(), "public/ville/voix-en", `${I[l.voix][l.texte][0]}.mp3`))).map((l) => l.texte)).toEqual([]);
   });
 });
 

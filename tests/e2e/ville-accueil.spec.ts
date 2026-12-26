@@ -14,7 +14,7 @@ test.describe("L'accueil de la ville sur téléphone", () => {
     expect(await page.evaluate(() => (window as unknown as { __game: { quality: string } }).__game.quality), "qualité haute par défaut sur téléphone").toBe("high");
     for (const [width, height] of [[412, 780], [360, 600], [890, 411], [667, 331]]) {
       await page.setViewportSize({ width, height });
-      for (const id of ["#pseudo", "#go"]) {
+      for (const id of ["#langue", "#pseudo", "#go"]) {
         const b = (await page.locator(id).boundingBox())!;
         expect(b.y, `${id} ${width}x${height}`).toBeGreaterThanOrEqual(0);
         expect(b.y + b.height, `${id} ${width}x${height}`).toBeLessThanOrEqual(height);
