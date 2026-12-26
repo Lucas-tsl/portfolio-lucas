@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COURSES_VIDE, enDouble, lireDonneesCourses, listeDe, platDe, preparerSemaine, texteListe, totalDe, type DonneesCourses } from "./courses";
+import { COURSES_VIDE, enDouble, lireDonneesCourses, listeDe, platDe, preparerSemaine, recherche, texteListe, totalDe, type DonneesCourses } from "./courses";
 import { documentSemaine } from "./courses-document";
 import { RECETTES } from "./recettes";
 
@@ -68,6 +68,9 @@ describe("courses de la semaine", () => {
     expect(html).not.toContain("<script>");
     expect(html).toContain("à cuisiner en double");
     expect(html).toContain("Pâtée pour chat");
+  });
+  it("réduit un article aux mots à chercher", () => {
+    expect(["Carottes 1 kg", "Ail, 3 têtes", "Bœuf haché 15 % 500 g", "Pâtée pour chat, 12 sachets", "7up 1,5 L", ", 3"].map(recherche)).toEqual(["Carottes", "Ail", "Bœuf haché", "Pâtée pour chat", "7up", ", 3"]);
   });
   it("n'utilise que des quantités positives", () => {
     for (const r of Object.values(RECETTES)) expect(Object.values(r.ingredients).every((q) => q > 0)).toBe(true);

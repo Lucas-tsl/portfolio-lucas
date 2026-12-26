@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardCopy, ExternalLink, FileText, Plus, Trash2 } from "lucide-react";
+import { Check, ClipboardCopy, ExternalLink, FileText, Plus, Trash2 } from "lucide-react";
 import { Choix, Nombre } from "@/components/simulateur/champs";
 import { Button } from "@/components/ui/button";
-import { CHAMPS_HABITUEL, CHAMPS_REGLAGES, COURSES_VIDE, MOMENTS, SEMAINES_MAX, enDouble, listeDe, platDe, preparerSemaine, texteListe, totalDe, type DonneesCourses, type Ligne, type Moment, type Repas, type Semaine } from "@/lib/outils-perso/courses";
+import { CHAMPS_HABITUEL, CHAMPS_REGLAGES, COURSES_VIDE, MOMENTS, SEMAINES_MAX, enDouble, listeDe, platDe, preparerSemaine, recherche, texteListe, totalDe, type DonneesCourses, type Ligne, type Moment, type Repas, type Semaine } from "@/lib/outils-perso/courses";
 import { documentSemaine } from "@/lib/outils-perso/courses-document";
 import { lienSur, lireChamps, plusJours } from "@/lib/outils-perso/fiches";
 import { ARTICLES, RAYONS, RECETTES, type IdArticle, type IdRecette } from "@/lib/outils-perso/recettes";
@@ -23,6 +23,21 @@ const RESTE: [Repas, string] = ["reste", "Reste de la veille au soir"];
 const estArticle = (id: string): id is IdArticle => Object.hasOwn(ARTICLES, id);
 const bascule = (liste: string[], id: string) => (liste.includes(id) ? liste.filter((x) => x !== id) : [...liste, id]);
 
+/** Copie les mots à coller dans la recherche du drive, et le confirme sur le bouton */
+function CopierArticle({ nom }: { nom: string }) {
+  const [etat, setEtat] = useState<"" | "copie" | "refus">("");
+  const copier = async () => {
+    setEtat(await navigator.clipboard.writeText(recherche(nom)).then(() => "copie" as const, () => "refus" as const));
+    setTimeout(() => setEtat(""), 2000);
+  };
+  return (
+    <Button variant="secondary" size="sm" className={`${bouton} w-24`} onClick={() => void copier()}>
+      {etat === "copie" ? <Check aria-hidden size={14} /> : <ClipboardCopy aria-hidden size={14} />}
+      <span aria-live="polite">{etat === "copie" ? "Copié" : etat === "refus" ? "Refusé" : "Copier"}</span><span className="sr-only"> : {recherche(nom)}</span>
+    </Button>
+  );
+}
+
 function LigneCourse({ ligne, semaine, onSemaine, onPrix }: { ligne: Ligne; semaine: Semaine; onSemaine: (s: Semaine) => void; onPrix?: (n: number) => void }) {
   const maison = semaine.maison.includes(ligne.id);
   const pris = semaine.pris.includes(ligne.id);
@@ -36,6 +51,7 @@ function LigneCourse({ ligne, semaine, onSemaine, onPrix }: { ligne: Ligne; sema
         </span>
       </label>
       {onPrix ? <Nombre label="Prix" max={1000} valeur={ligne.prix} onChange={onPrix} /> : <span className={discret}>{euros(ligne.prix)}</span>}
+      <CopierArticle nom={ligne.nom} />
       <Button variant="ghost" size="sm" className={bouton} aria-pressed={maison} onClick={() => onSemaine({ ...semaine, maison: bascule(semaine.maison, ligne.id) })}>
         {maison ? "À racheter" : "J'en ai déjà"}<span className="sr-only"> : {ligne.nom}</span>
       </Button>
@@ -122,7 +138,7 @@ export function Courses({ initial, version, aujourdhui }: { initial?: DonneesCou
 
           <section>
             <h2 className={h2}>Liste de courses</h2>
-            <p className={`${discret} mb-3 mt-1`}>Les prix sont des estimations. Un prix corrigé ici sert aussi aux semaines suivantes.</p>
+            <p className={`${discret} mb-3 mt-1`}>Les prix sont des estimations. Un prix corrigé ici sert aussi aux semaines suivantes. « Copier » prend le nom d&apos;un article, à coller dans la recherche du drive.</p>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" size="sm" className={bouton} onClick={() => void copier()}><ClipboardCopy aria-hidden size={14} /> Copier la liste</Button>
               <Button variant="secondary" size="sm" className={bouton} onClick={ouvrirDocument}><FileText aria-hidden size={14} /> Document à imprimer</Button>
