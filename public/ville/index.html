@@ -3891,7 +3891,7 @@ shopZones.forEach(({ group:groupe, brand }) => {   // lumière Blender : une bou
   const ombres = []; groupe.traverse(o => { const m = o.isMesh && o.material.map; if (m === wallTex || (m === blobTex && o.geometry.parameters.width > .9)) ombres.push(o); });
   lumiere.placer({ id:brand.id, groupe, ombres, lampes:groupe.children.filter(o => o.isPointLight) });
 });
-const fluide = creerFluidite({ renderer, taille:reglerFinesse, baisser:baisserQualite });
+const fluide = creerFluidite({ renderer, tactile:matchMedia('(pointer:coarse)').matches, taille:reglerFinesse, baisser:baisserQualite });
 shopZones.forEach((z, i) => fluide.boutique(z.group, stockGroups[i]));
 scene.updateMatrixWorld(true); GENS.forEach(fluide.personnage); GENS = { push:fluide.personnage };
 const boxes = colliders.map(o => new THREE.Box3().setFromObject(o)).filter(b => b.max.y > .25);
@@ -4074,7 +4074,7 @@ function renderSettings() {
           <span><kbd>V</kbd></span><span>Micro</span></div>
       </div>
       <div class="spage" data-page="gfx" ${setTab === 'gfx' ? '' : 'hidden'}>
-        ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse · téléphones'], ['medium', 'Moyenne'], ['high', 'Haute']])}
+        ${sel('quality', 'Qualité', [['auto', 'Auto (' + Q_NAME[qAuto] + ')'], ['low', 'Basse'], ['medium', 'Moyenne'], ['high', 'Haute']])}
         ${rng('fov', 'Champ de vision', 55, 95, 1)}
         ${chk('carte', 'Mini-carte à l’écran', 'Toujours visible en haut à droite, en plus du plan (touche M)')}
         ${sel('time', 'Heure', [['auto', 'Cycle jour/nuit'], ['day', 'Jour'], ['dusk', 'Coucher de soleil'], ['night', 'Nuit']])}
@@ -4122,15 +4122,18 @@ document.addEventListener('input', e => {
   });
 });
 const AU = { ctx:null, outdoor:1 };
-/* ---------- Qualité graphique : Basse (téléphones), Moyenne, Haute ----------
-   Auto choisit selon l'appareil, puis baisse d'un cran si le jeu rame (moins de 30 images/s). */
+/* ---------- Qualité graphique : Basse, Moyenne, Haute ----------
+   Auto part de Haute sur téléphone, sinon choisit selon l'appareil, puis baisse d'un cran si le jeu rame (moins de 30 images/s). */
 const Q_NAME = { low:'Basse', medium:'Moyenne', high:'Haute' };
 const Q = {
   low:    { ratio:1,    shadow:0,    far:85,  fog:[28, 78],  lights:false, bloom:false },
   medium: { ratio:1.35, shadow:1536, far:140, fog:[40, 100], lights:true,  bloom:false },
   high:   { ratio:1.75, shadow:3072, far:200, fog:[45, 110], lights:true,  bloom:true },
 };
-let qAuto = isTouch || Math.min(innerWidth, innerHeight) < 600 ? 'low' : (navigator.hardwareConcurrency || 4) <= 4 ? 'medium' : 'high';
+// Un écran de téléphone a peu de points « CSS » mais très serrés : sans cette finesse, un produit vu de loin n'est qu'une tache
+if (isTouch) { Q.high.ratio = 2; Q.medium.ratio = 1.75; }
+// Mémoire graphique perdue pendant la visite : la page rechargée ne redemande pas ce qui vient de la faire tomber
+let qAuto = isTouch ? (fluide.dejaPerdu() ? 'low' : 'high') : Math.min(innerWidth, innerHeight) < 600 ? 'low' : (navigator.hardwareConcurrency || 4) <= 4 ? 'medium' : 'high';
 let qApplied = null;
 function applyQuality() {
   const level = settings.quality === 'auto' ? qAuto : settings.quality;
