@@ -71,7 +71,9 @@ export function page(src, dico, lieu) {
     return b.split(new RegExp(`(<(?!/?(?:${EN_LIGNE})\\b)[^>]*>)`)).map((t, i) => {
       if (i % 2) return attributs(t);
       const balises = [], cle = entites(t).replace(/<[^>]*>/g, (x) => `<${balises.push(attributs(x))}>`), [, avant, milieu, apres] = /^(\s*)([\s\S]*?)(\s*)$/.exec(cle);
-      const v = milieu ? dico.lire(milieu.replace(/\s+/g, " "), lieu) : null, rendre = (x) => x.replace(/&(?!\w+;)/g, "&amp;").replace(/<(\d+)>/g, (_, n) => balises[n - 1]);
+      const texte = milieu.replace(/\s+/g, " "), v = milieu ? dico.lire(texte, lieu) : null;
+      if (v === null && /[a-zà-ÿ]{3}[^<>]*[ (][a-zà-ÿ]{3}/i.test(texte)) dico.manque.set(texte, lieu);   // la page n'affiche que du texte à lire : tout y est signalé, français reconnu ou non
+      const rendre = (x) => x.replace(/&(?!\w+;)/g, "&amp;").replace(/<(\d+)>/g, (_, n) => balises[n - 1]);
       return v === null ? rendre(cle) : avant + rendre(v) + apres;
     }).join("");
   }).join("");
