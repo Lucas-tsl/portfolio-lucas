@@ -22,7 +22,7 @@ export function versionDite({ sujet, texte }, fiche, courtes, existe) {
 const DIRE = [
   [/\b3114\b/g, 'trente-et-un quatorze'], [/\b112\b/g, 'cent douze'], [/\ble 15\b/g, 'le quinze'],
   [/(\d+)\s*€/g, '$1 euros'], [/(\d+)\s*ml\b/g, '$1 millilitres'], [/\s&\s/g, ' et '], [/\bIA\b/g, 'intelligence artificielle'], [/\bN°\s*/g, 'numéro '],
-  [/\b24H\b/g, '24 heures'], [/ \+(?=[.\s])/g, ' plus'], [/\b3 Wishes/g, 'Three Wishes'], [/\bSPF\b/g, 'S P F'], [/\bSOS\b/g, 'esse o esse'],
+  [/\b24H\b/g, '24 heures'], [/ \+(?=[.\s])/g, ' plus'], [/\b3 Wishes/g, 'Three Wishes'], [/\bSPF\b/g, 'S P F'], [/\bTrio Yeux\b/g, 'trio pour les yeux'], [/\bTrio Teint\b/g, 'trio pour le teint'], [/\bSOS\b/g, 'esse o esse'],
   [/\s+([:.])/g, '$1'], [/’/g, "'"],
 ];
 export const prononcer = (t) => DIRE.reduce((s, [de, vers]) => s.replace(de, vers), t);
