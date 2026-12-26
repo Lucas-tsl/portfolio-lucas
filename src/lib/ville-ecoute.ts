@@ -1,5 +1,6 @@
 // Question au micro dans la ville : le son devient du texte avec Whisper (Workers AI), puis le jeu l'envoie au vendeur comme un message écrit.
 // Ni le son ni le texte ne sont enregistrés ou écrits dans les journaux. Le quota est celui des vendeurs (table ville_ia).
+import type { Langue } from "./ville-langue";
 import { BOUTIQUES, fichesDe, plafondDuMoment, propre, reserver, tropDemande, visiteurDe, type Boutique, type Env } from "./ville-vendeur";
 
 export const MODELE_ECOUTE = "@cf/openai/whisper-large-v3-turbo";
@@ -23,20 +24,21 @@ export function dureeWav(son: ArrayBuffer): number | null {
 }
 
 /** Les noms de produits de la boutique aident le modèle à bien les écrire. Il ne lit que 224 jetons. */
-export function amorce(boutique: Boutique): string {
+export function amorce(boutique: Boutique, langue: Langue = "fr"): string {
   const noms: string[] = [];
-  for (const { nom } of fichesDe(boutique)) if (!noms.includes(nom) && noms.join(", ").length + nom.length < 380) noms.push(nom);
+  for (const { nom } of fichesDe(boutique, langue)) if (!noms.includes(nom) && noms.join(", ").length + nom.length < 380) noms.push(nom);
+  if (langue === "en") return `A customer is asking the shop assistant a question. Products: ${noms.join(", ")}.`;
   return `Un client pose une question au vendeur de la boutique. Produits : ${noms.join(", ")}.`;
 }
 
 // Phrases que Whisper invente quand il n'entend presque rien
-const INVENTE = /sous-titr|amara\.org|radio-canada|merci d['’]avoir (regardé|écouté)|abonnez-vous|un client pose une question|^\W*$/i;
+const INVENTE = /sous-titr|amara\.org|radio-canada|merci d['’]avoir (regardé|écouté)|abonnez-vous|un client pose une question|subtitles? by|(thanks|thank you)( so much| very much)? for (watching|listening)|(like and|don.t forget to) subscribe|a customer is asking the shop|^\W*$/i;
 export function nettoyer(texte: unknown): string {
   const t = propre(texte, 300);
   return INVENTE.test(t) || t.length < 2 ? "" : t;
 }
 
-export async function ecouter(boutique: Boutique, son: ArrayBuffer, duree: number, env: Env, ip: string): Promise<Ecoute> {
+export async function ecouter(boutique: Boutique, son: ArrayBuffer, duree: number, env: Env, ip: string, langue: Langue = "fr"): Promise<Ecoute> {
   if (!env.AI || !env.DB) return { mode: "non", raison: "indisponible" };
   const visiteur = `ecoute:${visiteurDe(ip)}`;
   if (tropDemande(visiteur) || (env.VILLE_IA_DEBIT && !(await env.VILLE_IA_DEBIT.limit({ key: visiteur })).success)) return { mode: "non", raison: "debit" };
@@ -44,7 +46,7 @@ export async function ecouter(boutique: Boutique, son: ArrayBuffer, duree: numbe
   let minuterie: ReturnType<typeof setTimeout> | undefined;
   try {
     const sortie = await Promise.race([
-      env.AI.run(MODELE_ECOUTE, { audio: Buffer.from(son).toString("base64"), task: "transcribe", language: "fr", vad_filter: true, condition_on_previous_text: false, initial_prompt: amorce(boutique) }),
+      env.AI.run(MODELE_ECOUTE, { audio: Buffer.from(son).toString("base64"), task: "transcribe", language: langue, vad_filter: true, condition_on_previous_text: false, initial_prompt: amorce(boutique, langue) }),
       new Promise<never>((_, non) => { minuterie = setTimeout(() => non(new Error("délai dépassé")), DELAI_MS); }),
     ]);
     const texte = nettoyer((sortie as { text?: unknown })?.text);

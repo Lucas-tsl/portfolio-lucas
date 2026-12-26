@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/photos-envoyees.mjs && node scripts/cv-pdf.mjs",
+    "predev": "node scripts/photos-envoyees.mjs && node scripts/cv-pdf.mjs && node tools/ville/anglais/generer.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/photos-envoyees.mjs && node scripts/cv-pdf.mjs",
+    "prebuild": "node scripts/photos-envoyees.mjs && node scripts/cv-pdf.mjs && node tools/ville/anglais/generer.mjs",
     "build": "next build",
     "start": "next start",
     "cf:build": "opennextjs-cloudflare build",

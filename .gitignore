@@ -32,3 +32,7 @@ __pycache__/
 public/images/envois/
 # créé au build par scripts/cv-pdf.mjs
 public/cv.pdf
+
+# créées avant chaque build par tools/ville/anglais/generer.mjs
+public/ville/en/
+public/essayage/en/

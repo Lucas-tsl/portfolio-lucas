@@ -20,7 +20,6 @@
  "Le moteur 3D met du temps à se charger. Vérifiez votre connexion puis rechargez la page.": "The 3D engine is taking a while to load. Check your connection, then reload the page.",
  "Promenez-vous sur la place, entrez dans les boutiques des quatre marques, prenez leurs vrais produits en main et croisez les autres visiteurs.": "Stroll around the square, step into the four brands’ shops, pick up their real products and meet the other visitors.",
  "À propos du projet": "About the project",
- "<1>Les produits en texte<2>": "<1>The products as text (in French)<2>",
  "Se déplacer (ou W A S D / flèches)": "Move (or the arrow keys)",
  "Prendre un produit, parler au vendeur": "Pick up a product, talk to the shop assistant",
  "Visiteurs, chat et micro": "Visitors, chat and microphone",
@@ -525,5 +524,7 @@
  "Maintenir pour voir sans maquillage": "Hold to see yourself without make-up",
  "Prendre une photo": "Take a photo",
  "Couper la caméra": "Turn off the camera",
- "Filtre de confort": "Comfort filter"
+ "Filtre de confort": "Comfort filter",
+ "<1>Les produits en texte<2> <3>English<4>": "<1>Products as text (French)<2> <3>English<4>",
+ "Jeu 3D dans le navigateur : on visite quatre boutiques, on prend leurs produits en main et on croise les autres visiteurs.": "3D game in the browser: visit four shops, pick up their products and meet the other visitors."
 }

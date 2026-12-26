@@ -1,4 +1,4 @@
-// Vendeurs IA de la ville : POST { boutique, message, avant, dernieres } -> { mode: "ia", texte, refs } ou { mode: "catalogue", raison }.
+// Vendeurs IA de la ville : POST { boutique, message, avant, dernieres, langue? } -> { mode: "ia", texte, refs } ou { mode: "catalogue", raison }.
 // En mode « catalogue », le jeu affiche sa propre réponse. Règles, quota et contrôle : src/lib/ville-vendeur.ts.
 import { NextRequest, NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
