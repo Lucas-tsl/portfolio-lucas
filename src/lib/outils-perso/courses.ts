@@ -141,6 +141,9 @@ export function preparerSemaine(donnees: DonneesCourses, aujourdhui: string): Se
   return (essais.find((e) => e.total <= reglages.budget) ?? essais.reduce((min, e) => (e.total < min.total ? e : min))).s;
 }
 
+/** Mots à chercher au drive : le nom sans son conditionnement (« Carottes 1 kg » devient « Carottes ») */
+export const recherche = (nom: string) => nom.split(/,|\s+\d/)[0].trim() || nom;
+
 /** Liste en texte, à coller dans une note */
 export const texteListe = (semaine: Semaine, lignes: Ligne[]) =>
   [semaine.nom, ...lignes.filter((l) => !semaine.maison.includes(l.id)).map((l) => `${l.paquets} x ${l.nom}`)].join("\n");
