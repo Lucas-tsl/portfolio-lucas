@@ -69,7 +69,7 @@ export default async function BoutiquePage({ params }: Props) {
       <p {...ici("resume")} className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">{b.resume} {remplir(fiche.total, { total: b.total })}</p>
       <div {...modif("boutiques", "fiche")} className="mt-6 flex flex-wrap gap-3 text-sm">
         {/* page statique hors de Next.js : lien classique */}
-        <a href={`/ville?boutique=${b.id}`} className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">{fiche.entrer} <ArrowRight size={14} aria-hidden="true" /></a>
+        <a href={`/ville/?boutique=${b.id}`} className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 font-medium text-white transition hover:bg-emerald-800">{fiche.entrer} <ArrowRight size={14} aria-hidden="true" /></a>
         <a href={b.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">Site officiel {b.nom} <ExternalLink size={13} aria-hidden="true" /><span className="sr-only"> (nouvel onglet)</span></a>
       </div>
       <Image src={image.url} alt={image.alt} width={image.width} height={image.height} priority sizes="(min-width: 896px) 848px, 100vw" className="mt-8 h-auto w-full rounded-2xl border border-zinc-200 dark:border-zinc-800" />

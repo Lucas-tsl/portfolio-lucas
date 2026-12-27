@@ -67,11 +67,11 @@ export function TechnologyBrowser({ technologies }: { technologies: TechnologyIt
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {filteredTechnologies.map((tech) => (
           <article key={tech.id} className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{tech.category}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">{tech.category}</p>
             <h2 className="mt-3 text-xl font-bold text-zinc-950 dark:text-zinc-50">{tech.name}</h2>
             <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{tech.description}</p>
             <div className="mt-4 rounded-2xl bg-zinc-100 p-4 dark:bg-zinc-800">
-              <p className="mb-2 text-xs font-semibold text-zinc-500">Focus</p>
+              <p className="mb-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">Focus</p>
               <div className="flex flex-wrap gap-2">
                 {tech.focus.split(",").map((f) => {
                   const name = f.trim();

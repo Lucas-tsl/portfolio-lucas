@@ -53,7 +53,8 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 /** Markdown → HTML nettoyé. Sert aussi à l'aperçu des articles dans /admin. */
 export function renderMarkdown(body: string): string {
   const raw = marked.parse(body, { renderer }) as string;
-  return sanitizeHtml(raw, SANITIZE_OPTIONS);
+  // Blocs de code qui débordent : atteignables au clavier pour les faire défiler
+  return sanitizeHtml(raw, SANITIZE_OPTIONS).replace(/<pre(?=[ >])/g, '<pre tabindex="0"');
 }
 
 export function MarkdownReader({

@@ -85,15 +85,18 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     headline: title,
     description: summary || undefined,
     url: pageUrl,
+    image: `${pageUrl}/opengraph-image`,
     datePublished: publishedAt || undefined,
     dateModified: updatedAt || publishedAt || undefined,
     author: {
       "@type": "Person",
+      "@id": `${BASE_URL}/#person`,
       name: "Lucas Troteseil",
       url: BASE_URL,
     },
     publisher: {
       "@type": "Person",
+      "@id": `${BASE_URL}/#person`,
       name: "Lucas Troteseil",
       url: BASE_URL,
     },
@@ -129,7 +132,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               {formattedDate && (
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Publié le</dt>
-                  <dd className="mt-1 text-zinc-700 dark:text-zinc-300">{formattedDate}</dd>
+                  <dd className="mt-1 text-zinc-700 dark:text-zinc-300"><time dateTime={publishedAt}>{formattedDate}</time></dd>
                 </div>
               )}
               {updatedAt && updatedAt !== publishedAt && (
@@ -184,7 +187,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           {/* Infos en ligne sous le titre : sur grand écran elles sont dans la colonne de gauche */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800 xl:hidden">
             <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-500 dark:text-zinc-400">
-              {formattedDate && <span>{formattedDate}</span>}
+              {formattedDate && <time dateTime={publishedAt}>{formattedDate}</time>}
               <span className="flex items-center gap-1.5">
                 <Clock size={14} aria-hidden="true" />
                 {readingTime} min de lecture
@@ -210,7 +213,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-            <p {...modif("blog", "article", "partage")} className="text-sm text-zinc-500">{textes.partage}</p>
+            <p {...modif("blog", "article", "partage")} className="text-sm text-zinc-500 dark:text-zinc-400">{textes.partage}</p>
             <BlogShare title={title} url={pageUrl} />
           </div>
           <p {...modif("blog", "article")} className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">

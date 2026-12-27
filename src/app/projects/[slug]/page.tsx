@@ -40,6 +40,9 @@ const STATUS_COLORS: Record<ProjectStatus, string> = {
   Archivé:         "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
 };
 
+// Projet inconnu : page 404 du build, sans calcul dans le Worker
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.id }));
 }

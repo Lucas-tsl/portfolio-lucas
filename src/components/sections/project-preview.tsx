@@ -91,7 +91,7 @@ export function ProjectPreview({ preview, repere }: { preview: Preview; repere: 
           </>
         )}
       </div>
-      <figcaption className="px-4 py-2.5 text-xs text-zinc-500 dark:text-zinc-400">{preview.caption}</figcaption>
+      <figcaption className="px-4 py-2.5 text-xs text-zinc-600 dark:text-zinc-400">{preview.caption}</figcaption>
     </figure>
   );
 }

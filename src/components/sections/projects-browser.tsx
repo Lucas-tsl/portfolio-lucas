@@ -93,7 +93,7 @@ function OptionButton({
           <span className="hidden text-xs font-normal text-zinc-500 dark:text-zinc-400 lg:block">{description}</span>
         )}
       </span>
-      <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-500">{count}</span>
+      <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{count}</span>
     </button>
   );
 }
@@ -117,7 +117,7 @@ const MAX_TECH = 3;
 // Boutons de carte : même hauteur, même bordure (transparente ou non) pour un alignement exact
 const BTN_BASE = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition lg:px-3";
 const BTN_OUTLINE = `${BTN_BASE} border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800`;
-const BTN_PRIMARY = `${BTN_BASE} border-emerald-700 bg-emerald-700 text-white hover:border-emerald-800 hover:bg-emerald-800 dark:border-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500`;
+const BTN_PRIMARY = `${BTN_BASE} border-emerald-700 bg-emerald-700 text-white hover:border-emerald-800 hover:bg-emerald-800`;
 const BTN_GHOST = `${BTN_BASE} -mr-2.5 border-transparent lg:-mr-3 text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400`;
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -173,7 +173,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </Link>
       </h3>
 
-      <p className="mt-1 truncate text-xs font-medium text-zinc-500" title={project.role}>{project.role}</p>
+      <p className="mt-1 truncate text-xs font-medium text-zinc-500 dark:text-zinc-400" title={project.role}>{project.role}</p>
       <p className="mt-3 line-clamp-3 min-h-18 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.summary}</p>
 
       <div className="flex-1" />
@@ -408,7 +408,7 @@ export function ProjectsBrowser() {
           {hasActiveFilters && (
             <button
               onClick={resetAll}
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
             >
               <X size={13} aria-hidden="true" />
               Réinitialiser les filtres

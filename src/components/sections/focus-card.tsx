@@ -32,7 +32,7 @@ export function FocusCard() {
         )}
       </p>
       {profile.availabilityNote && (
-        <p {...modif("profil", "profil", "availabilityNote")} className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-500">
+        <p {...modif("profil", "profil", "availabilityNote")} className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
           {profile.availabilityNote}
         </p>
       )}

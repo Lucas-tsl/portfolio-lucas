@@ -15,7 +15,7 @@ export function PageLegale({ page }: { page: "mentions" | "confidentialite" | "a
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 {...modif("legal", page, "titre")} className="titre titre-page text-zinc-950 dark:text-zinc-50">{titre}</h1>
-      {intro && <p {...modif("legal", page, "intro")} className="mt-4 text-sm text-zinc-500">{intro}</p>}
+      {intro && <p {...modif("legal", page, "intro")} className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{intro}</p>}
 
       <div className="mt-10 space-y-10 text-sm leading-7 text-zinc-600 dark:text-zinc-400">
         {sections.map((s) => (

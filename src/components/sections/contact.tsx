@@ -115,7 +115,7 @@ export function ContactSection() {
             </div>
             <FieldError message={fieldErrors.subject} />
             {activeSubject && !fieldErrors.subject && (
-              <p className="text-xs text-zinc-500 dark:text-zinc-500">{activeSubject.description}</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">{activeSubject.description}</p>
             )}
           </div>
 
@@ -305,11 +305,11 @@ export function ContactSection() {
         >
           {activeSubject && activeSubject.skills.length > 0 ? (
             <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 Compétences associées
               </p>
               <p className="mt-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">{activeSubject.label}</p>
-              <p className="mt-1.5 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
+              <p className="mt-1.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
                 {activeSubject.description}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -335,7 +335,7 @@ export function ContactSection() {
           )}
 
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <p {...modif("accueil", "contact", "direct")} className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{contact.direct}</p>
+            <p {...modif("accueil", "contact", "direct")} className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{contact.direct}</p>
             <a
               {...modif("profil", "profil", "email")}
               href={`mailto:${profile.email}`}
@@ -343,7 +343,7 @@ export function ContactSection() {
             >
               {profile.email}
             </a>
-            <p {...modif("profil", "profil", "availabilityNote")} className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-500">
+            <p {...modif("profil", "profil", "availabilityNote")} className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
               {[contact.lieu, profile.availabilityNote || (profile.available && "Disponible pour des projets")].filter(Boolean).join(" · ")}
             </p>
             {profile.googleReview && (
