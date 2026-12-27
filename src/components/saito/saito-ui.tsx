@@ -1,7 +1,7 @@
 import type { SaitoPlugin } from "@/data/saito-data";
 
-/** Dégradé de la marque Saito (bannières WordPress.org : indigo → bleu) */
-export const SAITO_GRADIENT = "bg-gradient-to-br from-indigo-600 via-indigo-500 to-blue-500";
+/** Dégradé de la marque Saito : le vert du portfolio */
+export const SAITO_GRADIENT = "bg-gradient-to-br from-emerald-800 to-emerald-700";
 
 /** Icône Saito dans une tuile blanche arrondie, comme sur les bannières WordPress.org */
 export function SaitoMark({ size = 48, className = "" }: { size?: number; className?: string }) {

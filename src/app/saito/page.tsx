@@ -49,16 +49,16 @@ export default function SaitoPage() {
           <div className="max-w-2xl">
             <div className="flex items-center gap-4">
               <SaitoMark size={64} />
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-100">{page.entete.etiquette}</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-100">{page.entete.etiquette}</p>
             </div>
             <h1 className="titre titre-page mt-6">{page.entete.titre}</h1>
-            <p className="mt-4 text-lg leading-8 text-indigo-50">
+            <p className="mt-4 text-lg leading-8 text-emerald-50">
               {page.entete.intro}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#extensions"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {page.entete.bouton}
                 <ArrowRight size={16} aria-hidden="true" />
@@ -81,8 +81,8 @@ export default function SaitoPage() {
               { value: String(onWordPressOrg), label: page.entete.surWordpress },
               { value: String(saitoPlugins.filter((p) => p.platforms.includes("PrestaShop")).length), label: page.entete.pourPrestashop },
             ].map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/10 px-4 py-3 text-center ring-1 ring-white/20 lg:min-w-44 lg:text-left">
-                <dt className="text-xs text-indigo-100">{s.label}</dt>
+              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-emerald-950/20 px-4 py-3 text-center ring-1 ring-white/20 lg:min-w-44 lg:text-left">
+                <dt className="text-xs text-emerald-100">{s.label}</dt>
                 <dd className="text-2xl font-bold tracking-tight">{s.value}</dd>
               </div>
             ))}
@@ -103,7 +103,7 @@ export default function SaitoPage() {
             const Icon = ICONES[icone as IconeSaito];
             return (
             <li key={titre} {...modif("saito", "page", "socle", ["points", titre])} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
-              <Icon size={22} className="text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              <Icon size={22} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <h3 className="mt-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">{titre}</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{texte}</p>
               </li>
@@ -169,7 +169,7 @@ export default function SaitoPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           >
             <Mail size={16} aria-hidden="true" />
             {page.fin.contact}
