@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 type Props = {
   href: string;
-  /** Chemin de l'image sans largeur ni extension : -1232 et -2464, en .avif et .webp */
+  /** Chemin de l'image sans largeur ni extension : -1232 et -2464 en .avif et .webp, -mobile-750 et -mobile-1290 (cadrées en 16/10) en .avif */
   image: string;
   alt: string;
   titre: string;
@@ -22,6 +22,8 @@ export function ALaUne({ href, image, alt, titre, texte, action, repere }: Props
     <section aria-label="À la une" {...repere}>
       <Link href={href} className="group grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
         <picture className="overflow-hidden rounded-2xl">
+          {/* Téléphone : photo déjà recadrée, deux fois plus légère que la version large dont les bords sont cachés */}
+          <source media="(max-width: 639px)" type="image/avif" srcSet={`${image}-mobile-750.avif 750w, ${image}-mobile-1290.avif 1290w`} sizes="100vw" />
           <source type="image/avif" srcSet={srcSet(image, "avif")} sizes={SIZES} />
           <img
             src={`${image}-1232.webp`}

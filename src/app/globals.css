@@ -6,6 +6,16 @@
 /* Dark mode via class (.dark sur <html>) — nécessaire pour next-themes avec attribute="class" */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Affichée le temps que Geist arrive (voir layout.tsx) : Arial à la largeur de Geist sur un texte en français, pour que rien ne bouge au changement */
+@font-face {
+  font-family: "Geist Secours";
+  src: local("Arial");
+  size-adjust: 101.7%;
+  ascent-override: 98.8%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #09090b;
