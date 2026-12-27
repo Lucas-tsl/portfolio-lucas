@@ -1,5 +1,6 @@
 import path from "node:path";
-import { profile, projects } from "@/data/portfolio-data";
+import { profile } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { versionEnRetard } from "@/lib/saito-version";
 import { TOOL_CATEGORIES, tools } from "@/data/tools-data";

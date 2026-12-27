@@ -1,134 +1,93 @@
-import {
-  siJavascript,
-  siTypescript,
-  siReact,
-  siNextdotjs,
-  siNodedotjs,
-  siPhp,
-  siWordpress,
-  siWoocommerce,
-  siMysql,
-  siPostgresql,
-  siMongodb,
-  siPrisma,
-  siTailwindcss,
-  siFramer,
-  siPython,
-  siGithub,
-  siGithubcopilot,
-  siFigma,
-  siGoogleanalytics,
-  siGoogletagmanager,
-  siCanvas,
-  siExpress,
-  siHtml5,
-  siCss,
-  siElementor,
-  siVercel,
-  siResend,
-  siAnthropic,
-  siGooglecloud,
-  siGooglesearchconsole,
-  siPrestashop,
-  siLighthouse,
-  siNotion,
-  siYoutube,
-  siGooglesheets,
-  siAirtable,
-} from "simple-icons";
-
-type SI = { svg: string; hex: string; title: string };
-
-const ICON_MAP: Record<string, SI> = {
+/** Nom de la techno : fichier de public/images/technos, écrit par scripts/technos-logos.mjs */
+const ICON_MAP: Record<string, string> = {
   // JS / TS
-  javascript:       siJavascript,
-  js:               siJavascript,
-  typescript:       siTypescript,
-  ts:               siTypescript,
+  javascript:       "javascript",
+  js:               "javascript",
+  typescript:       "typescript",
+  ts:               "typescript",
 
   // Frontend
-  react:            siReact,
-  "next.js":        siNextdotjs,
-  "next.js 15":     siNextdotjs,
-  "next.js 16":     siNextdotjs,
-  html5:            siHtml5,
-  html:             siHtml5,
-  css3:             siCss,
-  css:              siCss,
-  "tailwind css":   siTailwindcss,
-  "tailwind css v4":siTailwindcss,
-  "framer motion":  siFramer,
+  react:            "react",
+  "next.js":        "nextdotjs",
+  "next.js 15":     "nextdotjs",
+  "next.js 16":     "nextdotjs",
+  html5:            "html5",
+  html:             "html5",
+  css3:             "css",
+  css:              "css",
+  "tailwind css":   "tailwindcss",
+  "tailwind css v4":"tailwindcss",
+  "framer motion":  "framer",
 
   // Backend / Runtime
-  "node.js":        siNodedotjs,
-  php:              siPhp,
-  express:          siExpress,
-  prisma:           siPrisma,
-  sql:              siMysql,
+  "node.js":        "nodedotjs",
+  php:              "php",
+  express:          "express",
+  prisma:           "prisma",
+  sql:              "mysql",
 
   // CMS / E-commerce
-  wordpress:        siWordpress,
-  woocommerce:      siWoocommerce,
-  prestashop:       siPrestashop,
-  elementor:        siElementor,
+  wordpress:        "wordpress",
+  woocommerce:      "woocommerce",
+  prestashop:       "prestashop",
+  elementor:        "elementor",
 
   // Databases
-  mysql:            siMysql,
-  postgresql:       siPostgresql,
-  mongodb:          siMongodb,
+  mysql:            "mysql",
+  postgresql:       "postgresql",
+  mongodb:          "mongodb",
 
   // Tools / Design / Collab
-  github:                siGithub,
-  "github projects":     siGithub,
-  figma:                 siFigma,
-  "figma (wireframing)": siFigma,
-  canva:                 siCanvas,
-  vercel:                siVercel,
-  "vercel analytics":    siVercel,
-  resend:                siResend,
-  notion:                siNotion,
-  "google sheets":       siGooglesheets,
-  airtable:              siAirtable,
+  github:                "github",
+  "github projects":     "github",
+  figma:                 "figma",
+  "figma (wireframing)": "figma",
+  canva:                 "canvas",
+  vercel:                "vercel",
+  "vercel analytics":    "vercel",
+  resend:                "resend",
+  notion:                "notion",
+  "google sheets":       "googlesheets",
+  airtable:              "airtable",
 
   // Video / Media
-  "api youtube":         siYoutube,
-  "youtube api":         siYoutube,
-  youtube:               siYoutube,
+  "api youtube":         "youtube",
+  "youtube api":         "youtube",
+  youtube:               "youtube",
 
   // Analytics / SEO
-  "google analytics 4":     siGoogleanalytics,
-  "google analytics":        siGoogleanalytics,
-  "google tag manager":      siGoogletagmanager,
-  "tag manager":             siGoogletagmanager,
-  "google data studio":      siGooglecloud,
-  "google merchant center":  siGooglecloud,
-  "google search console":   siGooglesearchconsole,
-  "google places api":       siGooglecloud,
-  "pagespeed insights":      siLighthouse,
-  lighthouse:                siLighthouse,
-  "core web vitals":         siLighthouse,
+  "google analytics 4":     "googleanalytics",
+  "google analytics":        "googleanalytics",
+  "google tag manager":      "googletagmanager",
+  "tag manager":             "googletagmanager",
+  "google data studio":      "googlecloud",
+  "google merchant center":  "googlecloud",
+  "google search console":   "googlesearchconsole",
+  "google places api":       "googlecloud",
+  "pagespeed insights":      "lighthouse",
+  lighthouse:                "lighthouse",
+  "core web vitals":         "lighthouse",
 
   // AI / Dev tools
-  claude:              siAnthropic,
-  "chatgpt / gpt-4":  siAnthropic,
-  "chatgpt":           siAnthropic,
-  "github copilot":    siGithubcopilot,
-  python:              siPython,
-  "python (en formation)": siPython,
+  claude:              "anthropic",
+  "chatgpt / gpt-4":  "anthropic",
+  "chatgpt":           "anthropic",
+  "github copilot":    "githubcopilot",
+  python:              "python",
+  "python (en formation)": "python",
 
   // Extra aliases
-  "css mobile-first":  siCss,
+  "css mobile-first":  "css",
 };
 
 interface TechIconProps {
   name: string;
   size?: number;
   showLabel?: boolean;
-  color?: string;
   className?: string;
 }
 
-export function TechIcon({ name, size = 16, showLabel = false, color, className = "" }: TechIconProps) {
+export function TechIcon({ name, size = 16, showLabel = false, className = "" }: TechIconProps) {
   const key = name.toLowerCase();
   const icon = ICON_MAP[key];
 
@@ -137,25 +96,9 @@ export function TechIcon({ name, size = 16, showLabel = false, color, className 
     return null;
   }
 
-  const fill = color ?? `#${icon.hex}`;
-  // Strip outer <svg> tag and <title> element (title contributes to textContent)
-  const innerSvg = icon.svg
-    .replace(/<svg[^>]*>/, "")
-    .replace("</svg>", "")
-    .replace(/<title>[^<]*<\/title>/, "");
-
   const svgEl = (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      fill={fill}
-      className="shrink-0"
-      dangerouslySetInnerHTML={{ __html: innerSvg }}
-    />
+    // eslint-disable-next-line @next/next/no-img-element -- SVG de moins de 5 Ko, rien à optimiser
+    <img src={`/images/technos/${icon}.svg`} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0" />
   );
 
   if (!showLabel) return svgEl;

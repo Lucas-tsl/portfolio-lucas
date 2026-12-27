@@ -2,7 +2,7 @@
 // Les liens sont déclarés une seule fois (champ `articles` des projets et des extensions),
 // le sens inverse (article → projets) est calculé ici. Lecture du filesystem : runtime Node.js uniquement.
 import path from "node:path";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { readContentDocument } from "@/lib/content";
 

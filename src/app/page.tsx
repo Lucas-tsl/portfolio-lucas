@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/sections/hero";
 import { FaqSection } from "@/components/sections/faq";
 import { FAQ_ITEMS } from "@/data/faq-data";
+import { metrics, projetsAccueil } from "@/data/projets-data";
 import { BASE_URL } from "@/lib/site";
 
 // Above-the-fold: eager
@@ -74,7 +75,7 @@ export default function Home() {
         type="image/avif"
         media="(max-width: 639px)"
         imageSrcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w"
-        imageSizes="100vw"
+        imageSizes="60vw"
         fetchPriority="high"
       />
       <script
@@ -88,9 +89,9 @@ export default function Home() {
       <div className="bg-[radial-gradient(1200px_600px_at_10%_-10%,#fcd34d22,transparent),radial-gradient(900px_500px_at_100%_0%,#34d39922,transparent)] dark:bg-[radial-gradient(1200px_600px_at_10%_-10%,#f59e0b1f,transparent),radial-gradient(900px_500px_at_100%_0%,#10b9811a,transparent)]">
         <main className="flex-1">
           <HeroSection />
-          <StatsSection />
+          <StatsSection metrics={metrics} />
           <AboutSection />
-          <ProjectsSection />
+          <ProjectsSection projets={projetsAccueil} />
           <SkillsSection />
           <ContentHubSection />
           <FaqSection />

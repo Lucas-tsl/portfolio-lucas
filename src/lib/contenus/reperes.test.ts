@@ -38,7 +38,7 @@ import GestionPage from "@/app/master/these/gestion/page";
 import ProjetPage from "@/app/projects/[slug]/page";
 import ExtensionPage from "@/app/saito/[slug]/page";
 import { MARQUES_NOVI } from "@/data/marques-novi";
-import { projects } from "@/data/portfolio-data";
+import { metrics, projects, projetsAccueil } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 
 // Le formulaire du forum lit le routeur, absent de ce rendu
@@ -87,7 +87,7 @@ describe("repères", () => {
 describe("repères posés dans les pages", () => {
   const parametres = (slug: string) => ({ params: Promise.resolve({ slug }) });
   const pages: Record<string, () => ReactElement | Promise<ReactElement>> = {
-    accueil: () => createElement("div", null, ...[HeroSection, StatsSection, AboutSection, FocusCard, WordpressProfile, ProjectsSection, SkillsSection, ContentHubSection, FaqSection, ContactSection, Footer].map((C, key) => createElement(C, { key }))),
+    accueil: () => createElement("div", null, ...[HeroSection, () => createElement(StatsSection, { metrics }), AboutSection, FocusCard, WordpressProfile, () => createElement(ProjectsSection, { projets: projetsAccueil }), SkillsSection, ContentHubSection, FaqSection, ContactSection, Footer].map((C, key) => createElement(C, { key }))),
     projets: ProjectsPage, blog: BlogPage, charte: ChartePage, simulateur: SimulateurPage, boutiques: BoutiquesPage,
     "nouvelle discussion": () => NouvellePage({ searchParams: Promise.resolve({}) }),
     mentions: MentionsPage, confidentialité: ConfidentialitePage, accessibilité: AccessibilitePage,

@@ -1,5 +1,5 @@
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 
 const NOMS = new Map<string, string>([

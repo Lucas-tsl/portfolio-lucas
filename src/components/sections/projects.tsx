@@ -3,21 +3,10 @@
 import { m as motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { projects } from "@/data/portfolio-data";
+import type { ProjetAccueil } from "@/data/projets-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
-
-// Projets mis en avant sur l'accueil : leur version courte est dans le champ `featured` de portfolio-data.ts
-const FEATURED_PROJECT_IDS = ["kaizen-formations", "ville-groupe-novi"];
-
-type FeaturedProject = (typeof projects)[number] & {
-  featured: NonNullable<(typeof projects)[number]["featured"]>;
-};
-
-const featuredProjects = FEATURED_PROJECT_IDS
-  .map((id) => projects.find((p) => p.id === id))
-  .filter((p): p is FeaturedProject => Boolean(p?.featured));
 
 const COVER_SIZES = "(min-width: 1280px) 600px, (min-width: 768px) 46vw, calc(100vw - 3rem)";
 /** L'image d'un projet en deux largeurs : 640 px pour les cartes sur téléphone et petit écran, l'original pour les écrans Retina */
@@ -28,7 +17,7 @@ const coverSrcSet = (cover: { src: string; width: number }, format: "avif" | "we
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function ProjectsSection() {
+export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
@@ -47,7 +36,7 @@ export function ProjectsSection() {
       </motion.div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project, idx) => {
+        {projets.map((project, idx) => {
           const { featured } = project;
           // Liens vers les sites en ligne, nommés en toutes lettres
           const liveLinks = project.variants?.length

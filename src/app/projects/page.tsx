@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ALaUne } from "@/components/sections/a-la-une";
 import { ProjectsBrowser } from "@/components/sections/projects-browser";
 import { LignePage } from "@/components/ui/ligne-page";
-import { profile, projects } from "@/data/portfolio-data";
+import { profile } from "@/data/portfolio-data";
+import { projects, projetsListe } from "@/data/projets-data";
 import { BASE_URL } from "@/lib/site";
 import { PAGES_PROJETS } from "@/data/pages-projets-data";
 import { modif } from "@/lib/contenus/reperes";
@@ -57,7 +58,7 @@ export default function ProjectsPage() {
         repere={modif("pages-projets", "une")}
       />
       <LignePage className="mb-12 mt-8" />
-      <ProjectsBrowser />
+      <ProjectsBrowser projects={projetsListe} />
     </main>
   );
 }

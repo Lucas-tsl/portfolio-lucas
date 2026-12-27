@@ -4,7 +4,7 @@ import { useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Calculator, FolderOpen, GraduationCap, Home, Mail, MessagesSquare, Newspaper, Puzzle, Search, User, Wrench, X } from "lucide-react";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { useCommandPalette } from "@/context/command-palette";
 import { useState } from "react";
