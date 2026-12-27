@@ -90,7 +90,7 @@ function ExperiencePanel() {
           <div className="flex items-center justify-between gap-4">
             <div {...modif("apropos", "rubriques")}>
               <p className="text-base font-bold text-zinc-900 dark:text-zinc-100">{rubriques.entreprise}</p>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
                 {rubriques.contrat}
               </p>
             </div>
@@ -114,7 +114,7 @@ function ExperiencePanel() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-zinc-500">{role.type} · {duration}</p>
+                  <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{role.type} · {duration}</p>
                 </div>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">{role.period}</span>
               </div>
@@ -123,7 +123,7 @@ function ExperiencePanel() {
               </p>
               <ul className="mt-2 space-y-1">
                 {role.missions.map((m) => (
-                  <li key={m} className="flex items-start gap-2 text-xs text-zinc-500">
+                  <li key={m} className="flex items-start gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-400" aria-hidden="true" />
                     {m}
                   </li>
@@ -150,7 +150,7 @@ function ExperiencePanel() {
               </div>
               <div className="flex flex-col items-end gap-1">
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">{exp.period}</span>
-                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-500">
+                <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
                   {exp.type} · {exp.duration}
                 </span>
               </div>
@@ -180,7 +180,7 @@ function FormationPanel() {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-500">{edu.school}</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">{edu.school}</p>
             </div>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">{edu.period}</span>
           </div>
@@ -290,7 +290,7 @@ export function AboutContent() {
         <h2 id="activities-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
           {enCeMoment.titre}
         </h2>
-        <p className="mt-2 text-sm text-zinc-500">{enCeMoment.intro}</p>
+        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{enCeMoment.intro}</p>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {ACTIVITES.map(({ icone, titre, texte, lien }) => (
@@ -350,7 +350,7 @@ export function AboutContent() {
             >
               <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{cert.label}</p>
               <div className="mt-1 flex items-center justify-between">
-                <p className="text-xs text-zinc-500">{cert.issuer}</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">{cert.issuer}</p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">{cert.year}</p>
               </div>
             </div>

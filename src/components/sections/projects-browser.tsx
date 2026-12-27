@@ -93,7 +93,7 @@ function OptionButton({
           <span className="hidden text-xs font-normal text-zinc-500 dark:text-zinc-400 lg:block">{description}</span>
         )}
       </span>
-      <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-500">{count}</span>
+      <span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{count}</span>
     </button>
   );
 }
@@ -173,7 +173,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </Link>
       </h3>
 
-      <p className="mt-1 truncate text-xs font-medium text-zinc-500" title={project.role}>{project.role}</p>
+      <p className="mt-1 truncate text-xs font-medium text-zinc-500 dark:text-zinc-400" title={project.role}>{project.role}</p>
       <p className="mt-3 line-clamp-3 min-h-18 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.summary}</p>
 
       <div className="flex-1" />
@@ -408,7 +408,7 @@ export function ProjectsBrowser() {
           {hasActiveFilters && (
             <button
               onClick={resetAll}
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 underline underline-offset-2 transition hover:text-zinc-900 dark:hover:text-zinc-200"
             >
               <X size={13} aria-hidden="true" />
               Réinitialiser les filtres

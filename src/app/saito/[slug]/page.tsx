@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: plugin.tagline,
     alternates: { canonical: `/saito/${plugin.slug}` },
-    openGraph: { title, description: plugin.tagline, url: `${BASE_URL}/saito/${plugin.slug}`, type: "website" },
+    openGraph: { title, description: plugin.tagline, url: `${BASE_URL}/saito/${plugin.slug}`, type: "website", images: [`${BASE_URL}/saito/opengraph-image.png`] },
   };
 }
 

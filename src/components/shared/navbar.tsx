@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio-data";
 import { useCommandPalette } from "@/context/command-palette";
 import { useA11y } from "@/context/accessibility";
@@ -30,6 +30,19 @@ export function Navbar() {
   const pathname = usePathname();
   const { togglePalette } = useCommandPalette();
   const a11y = useA11y();
+  const boutonMenu = useRef<HTMLButtonElement>(null);
+
+  // Échap ferme le menu du téléphone et rend le focus au bouton. Le panneau d'accessibilité, ouvert par-dessus, passe d'abord.
+  useEffect(() => {
+    if (!isOpen || a11y.open) return;
+    const fermer = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      boutonMenu.current?.focus();
+    };
+    document.addEventListener("keydown", fermer);
+    return () => document.removeEventListener("keydown", fermer);
+  }, [isOpen, a11y.open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/70 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/70">
@@ -95,6 +108,7 @@ export function Navbar() {
             <Search size={18} aria-hidden="true" />
           </button>
           <button
+            ref={boutonMenu}
             className="md:hidden text-zinc-700 dark:text-zinc-300 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}

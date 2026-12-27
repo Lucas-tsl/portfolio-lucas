@@ -16,6 +16,7 @@ export const metadata = {
   description:
     "Articles sur le développement web, WordPress, le SEO technique, l'IA appliquée et la gestion de projet.",
   openGraph: {
+    url: "/blog",
     title: "Blog — Lucas Troteseil",
     description:
       "Articles sur le développement web, WordPress, le SEO technique, l'IA appliquée et la gestion de projet.",

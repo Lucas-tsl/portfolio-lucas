@@ -72,7 +72,7 @@ export default function CvPage() {
   ];
 
   return (
-    <div className="bg-zinc-100 py-10 dark:bg-zinc-900 print:bg-white print:py-0">
+    <main id="main" className="bg-zinc-100 py-10 dark:bg-zinc-900 print:bg-white print:py-0">
       {/* Barre d'actions — masquée à l'impression */}
       <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-end justify-between gap-3 px-4 print:hidden">
         <div {...modif("cv", "rubriques", "titre")}>
@@ -83,7 +83,7 @@ export default function CvPage() {
             {...modif("cv", "rubriques", "bouton")}
             href="/cv.pdf"
             download="CV_Lucas_Troteseil.pdf"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             <Download size={15} aria-hidden="true" />
             {cvRubriques.bouton}
@@ -138,6 +138,6 @@ export default function CvPage() {
           </Row>
         </article>
       </div>
-    </div>
+    </main>
   );
 }

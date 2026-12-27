@@ -18,7 +18,10 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
     <div className="relative">
       <div
         ref={scrollerRef}
-        className="flex items-start snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabIndex={0}
+        role="region"
+        aria-label="Captures du projet, à faire défiler"
+        className="flex items-start snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => (
           <figure
@@ -42,7 +45,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
               </picture>
             </div>
             {img.caption && (
-              <figcaption className="px-4 py-2 text-xs text-zinc-500 dark:text-zinc-500">
+              <figcaption className="px-4 py-2 text-xs text-zinc-500 dark:text-zinc-400">
                 {img.caption}
               </figcaption>
             )}

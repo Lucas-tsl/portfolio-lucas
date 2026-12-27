@@ -8,11 +8,10 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "X-XSS-Protection", value: "1; mode=block" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   {
     key: "Strict-Transport-Security",
@@ -59,7 +58,7 @@ const villeHeaders = [
   ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "Permissions-Policy"),
   { key: "Content-Security-Policy", value: villeCsp },
   // caméra : seulement pour le miroir d'essayage (/essayage), ouvert dans une iframe du même site
-  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=()" },
 ];
 
 // Miroir d'essayage Jozz Beauty (/essayage, fichiers statiques de public/essayage), ouvert depuis la ville.
@@ -81,22 +80,29 @@ const essayageCsp = [
 const essayageHeaders = [
   ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "Permissions-Policy"),
   { key: "Content-Security-Policy", value: essayageCsp },
-  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Début du build : /admin/contenus compare cette date à celle des modifications pour dire si elles sont en ligne
   env: { DATE_BUILD: new Date().toISOString() },
   // CSS (une seule feuille, ~18 Ko compressés) intégrée au HTML : plus de requête CSS qui bloque le premier affichage.
   // Effet secondaire : les faux positifs Tailwind v4 (@property…) apparaissent aussi dans le validateur HTML W3C.
   experimental: { inlineCss: true },
   // la ville est une page statique (public/ville/index.html, avec <base href="/ville/"> pour ses chemins relatifs)
-  rewrites: async () => [
+  rewrites: async () => ({
+    beforeFiles: [],
+    afterFiles: [
     { source: "/ville", destination: "/ville/index.html" },
     { source: "/ville/en", destination: "/ville/en/index.html" }, // copie anglaise, fabriquée par tools/ville/anglais/generer.mjs
     { source: "/ville/labo", destination: "/ville/labo/index.html" }, // comparaison de rendus, non référencée
     { source: "/essayage", destination: "/essayage/index.html" },
-  ],
+    ],
+    // Adresse inconnue : page 404 construite au build et lue dans le cache. Sans cela, chaque 404 démarre tout le
+    // serveur Next dans le Worker et répond parfois 500 (temps de calcul limité de l'offre gratuite).
+    fallback: [{ source: "/:chemin*", destination: "/_not-found" }],
+  }),
   headers: async () => [
     {
       // tout le site sauf la ville et le miroir d'essayage, qui ont leurs propres règles ci-dessous
