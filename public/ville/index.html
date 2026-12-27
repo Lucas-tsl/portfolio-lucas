@@ -196,6 +196,12 @@
   .settings h4 { margin:16px 0 4px; font:700 11px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
   .settings .srow { grid-template-columns:1fr minmax(120px, 190px) 54px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.07); font-size:14px; }
   .settings .srow span { color:#e8e6ef; }
+  .apTest { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+  .settings .mini { font:700 15px var(--ui); padding:8px 14px; }
+  .settings .stabs button { padding-left:7px; padding-right:7px; }
+  .apTest span { flex:1 1 140px; font-size:14px; color:rgba(255,255,255,.75); }
+  .apNiveau { flex:0 0 90px; height:8px; border-radius:99px; background:linear-gradient(#4cd964, #4cd964) 0 / calc(var(--n, 0) * 100%) 100% no-repeat rgba(255,255,255,.18); }
+  .apAcces { padding:4px 0 10px; } .apAcces p { margin:0 0 10px; font-size:14px; color:rgba(255,255,255,.75); }
   .settings .srow small, .settings .scheck small { display:block; color:rgba(255,255,255,.45); font-size:11.5px; margin-top:2px; }
   .settings input[type=range] { -webkit-appearance:none; appearance:none; height:6px; border-radius:99px; background:linear-gradient(90deg, var(--gold) var(--v,50%), rgba(255,255,255,.16) var(--v,50%)); cursor:pointer; }
   .settings input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(242,193,78,.35); }
@@ -563,7 +569,7 @@
 <link rel="modulepreload" href="js/visiteurs.js">
 <link rel="modulepreload" href="js/vie.js">
 <link rel="modulepreload" href="js/gestes.js">
-<link rel="modulepreload" href="js/apparence.js">
+<link rel="modulepreload" href="js/appareils.js"><link rel="modulepreload" href="js/apparence.js">
 <link rel="modulepreload" href="js/feux.js">
 <link rel="modulepreload" href="js/quetes/index.js">
 <link rel="modulepreload" href="js/quetes/regles.js">
@@ -934,6 +940,7 @@ import { creerMultijoueur } from './js/multijoueur.js';
 import { creerQuetes } from './js/quetes/index.js';
 import { creerVendeurs } from './js/vendeurs.js';
 import { creerVoix } from './js/voix.js';
+import { creerAppareils, NEUF as APPAREILS_NEUFS } from './js/appareils.js';
 import { creerPleinCadre } from './js/plein-cadre.js';
 import { creerRecherche } from './js/recherche.js';
 import { creerRepere } from './js/repere.js';
@@ -4004,7 +4011,7 @@ function setView(v) {
   toast(v === 'tp' ? 'Vue à la 3e personne' : 'Vue à la 1re personne', v === 'tp' ? 'Vous voyez votre personnage, comme les autres visiteurs le voient.' : 'Vous voyez la ville par les yeux de votre personnage.', 1800);
 }
 /* ---------- Réglages (sensibilité, inversion, champ de vision) ---------- */
-const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', carte:false, ptt:false, chatSounds:true, voiceVol:1 };
+const settings = { sens:1, invertY:false, fov:70, sound:true, music:true, volume:.5, time:'auto', theme:'auto', meteo:'auto', quality:'auto', view:'fp', carte:false, ptt:false, chatSounds:true, voiceVol:1, ...APPAREILS_NEUFS };
 try { Object.assign(settings, JSON.parse(localStorage.getItem('novi-settings') || '{}')); } catch {}
 const LOUPE = creerLoupe({ camera, settings, player, afficher:(k, x) => { const e = $('loupe'); e.classList.toggle('hidden', k < .06); e.textContent = '×' + x.toFixed(1).replace('.', ','); $('tZoom').classList.toggle('on', k > .1); } });
 // Anciennes versions : Noël et neige étaient des cases à cocher enregistrées, qui restaient sur Noël toute l'année
@@ -4019,14 +4026,14 @@ function updateSeason() { XMAS = (SEASON_URL !== 'auto' ? SEASON_URL : settings.
 updateSeason();
 function saveSettings() { try { localStorage.setItem('novi-settings', JSON.stringify(settings)); } catch {} }
 function applySettings() { updateSeason(); applyQuality(); meteo.appliquer(); camera.fov = settings.fov; camera.updateProjectionMatrix(); xmasGroup.visible = XMAS; xmasObjs.forEach(o => { o.visible = XMAS; }); winterGroup.visible = !XMAS; applySeasonText(); if (AU.master) AU.master.gain.setTargetAtTime(settings.sound ? settings.volume : 0, AU.ctx.currentTime, .1); if (AU.voice) AU.voice.gain.value = settings.volume * settings.voiceVol; }
-const FMT = { sens:v => v.toFixed(1) + '×', fov:v => v + '°', volume:v => Math.round(v * 100) + ' %', voiceVol:v => Math.round(v * 100) + ' %' };
+const FMT = { sens:v => v.toFixed(1) + '×', fov:v => v + '°', volume:v => Math.round(v * 100) + ' %', voiceVol:v => Math.round(v * 100) + ' %', micGain:v => Math.round(v * 100) + ' %' };
 let setTab = 'ctl';
 function renderSettings() {
   const rng = (k, label, min, max, step, sub = '') => { const v = settings[k], pc = (v - min) / (max - min) * 100;
     return `<label class="srow"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="range" min="${min}" max="${max}" step="${step}" data-s="${k}" value="${v}" style="--v:${pc}%"><output>${FMT[k](v)}</output></label>`; };
   const chk = (k, label, sub = '') => `<label class="scheck"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-s="${k}" ${settings[k] ? 'checked' : ''}></label>`;
   const sel = (k, label, opts) => `<label class="srow"><span>${label}</span><select data-s="${k}">${opts.map(([v, l]) => `<option value="${v}" ${settings[k] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
-  const tabs = [['ctl', 'Commandes'], ['gfx', 'Affichage'], ['snd', 'Audio'], ['voice', 'Voix & chat']];
+  const tabs = [['ctl', 'Commandes'], ['gfx', 'Affichage'], ['snd', 'Audio'], ['mic', 'Casque et micro'], ['voice', 'Voix & chat']];
   document.querySelectorAll('[data-settings]').forEach(box => {
     box.innerHTML = `<div class="stabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === setTab ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="spage" data-page="ctl" ${setTab === 'ctl' ? '' : 'hidden'}>
@@ -4052,6 +4059,19 @@ function renderSettings() {
         ${chk('sound', 'Ambiance sonore', 'Pas, fontaine, bruitages, et voix de synthèse des personnages')}
         ${chk('music', 'Musique', XMAS ? 'Airs de Noël' : 'Comptines et airs anciens')}
       </div>
+      <div class="spage" data-page="mic" ${setTab === 'mic' ? '' : 'hidden'}>
+        <div data-appareils="acces"></div>
+        <h4>Casque</h4>
+        <div data-appareils="casque"></div>
+        ${rng('volume', 'Volume général', 0, 1, .05)}
+        <div class="apTest"><button type="button" class="mini" data-ap="essaiCasque">Tester le casque</button><span data-ap-dit="casque" role="status"></span></div>
+        <h4>Micro</h4>
+        <div data-appareils="micro"></div>
+        ${rng('micGain', 'Volume du micro', .2, 2, .1)}
+        <div class="apTest"><button type="button" class="mini" data-ap="essaiMicro">Tester le micro</button><i class="apNiveau" aria-hidden="true"></i><span data-ap-dit="micro" role="status"></span></div>
+        ${chk('micBruit', 'Réduire le bruit autour', 'Ventilateur, clavier, rue')}
+        ${chk('micEcho', 'Supprimer l’écho', 'À garder si vous jouez sans casque')}
+      </div>
       <div class="spage" data-page="voice" ${setTab === 'voice' ? '' : 'hidden'}>
         ${rng('voiceVol', 'Volume des voix', 0, 1.5, .05, 'Les autres visiteurs au micro')}
         ${chk('ptt', 'Appuyer pour parler', 'Maintenez V pour parler, relâchez pour couper')}
@@ -4059,10 +4079,11 @@ function renderSettings() {
         <p class="note" style="color:rgba(255,255,255,.45);margin:12px 0 0">Le micro reste coupé tant que vous ne l’activez pas. Seuls les visiteurs à moins de 20 m vous entendent.</p>
       </div>`;
   });
+  APPAREILS.peindre();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('.stabs button'); if (!b) return;
-  setTab = b.dataset.tab;
+  setTab = b.dataset.tab; b.scrollIntoView({ block:'nearest', inline:'center' });
   document.querySelectorAll('[data-settings]').forEach(box => {
     box.querySelectorAll('.stabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === setTab));
     box.querySelectorAll('.spage').forEach(pg => { pg.hidden = pg.dataset.page !== setTab; });
@@ -4079,6 +4100,7 @@ document.addEventListener('input', e => {
     if (el.type === 'checkbox') el.checked = settings[k]; else el.value = settings[k];
   });
   if (k === 'ptt') applyPtt();
+  APPAREILS.change(k);
   if (k === 'theme') { renderSettings(); MUS.song = 0; MUS.mt = MUS.ct = 0; }
   if (k === 'view') me.camD = .3;
   document.querySelectorAll(`[data-s="${k}"]`).forEach(el => {
@@ -4087,7 +4109,8 @@ document.addEventListener('input', e => {
     if (out && FMT[k]) out.textContent = FMT[k](settings[k]);
   });
 });
-const AU = { ctx:null, outdoor:1 };
+const AU = { ctx:null, outdoor:1 };   // out : tout le son du jeu y passe, vers le casque choisi
+const APPAREILS = creerAppareils({ AU, settings, sauver:saveSettings, demarrer:() => initAudio(), enJeu:() => started, direct:() => net.mic, prive(oui) { net.essai = oui; applyPtt(); }, rouvrir:() => changerMic(), esc, avertir:toast });
 /* ---------- Qualité graphique : Basse, Moyenne, Haute ----------
    Auto part de Haute sur téléphone, sinon choisit selon l'appareil, puis baisse d'un cran si le jeu rame (moins de 30 images/s). */
 const Q_NAME = { low:'Basse', medium:'Moyenne', high:'Haute' };
@@ -4770,7 +4793,8 @@ function initAudio() {
   if (AU.ctx) { AU.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   const ctx = AU.ctx = new AC();
-  AU.master = ctx.createGain(); AU.master.gain.value = settings.sound ? settings.volume : 0; AU.master.connect(ctx.destination);
+  AU.out = ctx.createGain(); AU.out.connect(ctx.destination); APPAREILS.brancher();
+  AU.master = ctx.createGain(); AU.master.gain.value = settings.sound ? settings.volume : 0; AU.master.connect(AU.out);
   const len = ctx.sampleRate * 2;
   const brown = ctx.createBuffer(1, len, ctx.sampleRate), white = ctx.createBuffer(1, len, ctx.sampleRate);
   const bd = brown.getChannelData(0), wd = white.getChannelData(0); let last = 0;
@@ -5770,7 +5794,7 @@ async function onSignal(from, d) {
   } catch (e) { console.warn('voix :', e); }
 }
 function voiceBus() {   // la voix des visiteurs suit le volume général, même si l'ambiance sonore est coupée
-  if (!AU.voice) { AU.voice = AU.ctx.createGain(); AU.voice.connect(AU.ctx.destination); }
+  if (!AU.voice) { AU.voice = AU.ctx.createGain(); AU.voice.connect(AU.out); }
   AU.voice.gain.value = settings.volume * settings.voiceVol; return AU.voice;
 }
 /* Ondes qui sortent de la bouche de celui qui parle au micro */
@@ -5821,28 +5845,49 @@ function attachVoice(p, stream) {
   p.gain.gain.value = 0; p.src.connect(p.gain).connect(p.pan).connect(voiceBus());
   p.an = AU.ctx.createAnalyser(); p.an.fftSize = 512; p.src.connect(p.an);
 }
+const choixMic = () => JSON.stringify(APPAREILS.contraintes());
+function prendreMic(prise) { prise.choix = choixMic(); net.prise = prise; net.mic = prise.flux; prise.piste.onended = () => changerMic(true); applyPtt(); }
+function analyserMic() {   // niveau du micro : ondes du personnage et barre
+  if (me.micSrc) { me.micSrc.disconnect(); me.micSrc = me.an = null; }
+  if (net.mic && AU.ctx) { me.micSrc = AU.ctx.createMediaStreamSource(net.mic); me.an = AU.ctx.createAnalyser(); me.an.fftSize = 512; me.micSrc.connect(me.an); }
+}
+/* Micro changé dans les paramètres, ou débranché (perdu), pendant qu'il est ouvert : les liaisons en cours continuent avec le nouveau */
+let changeMic = Promise.resolve();
+function changerMic(perdu = false) {
+  return changeMic = changeMic.then(async () => {
+    const avant = net.prise; if (!avant || (!perdu && avant.volume(settings.micGain) && avant.choix === choixMic())) return;
+    const ferme = perdu || avant.id === settings.micId; if (ferme) avant.fermer();   // même micro : Chrome garde les anciens réglages (bruit, écho) tant qu'il est ouvert
+    let prise;
+    try { prise = await APPAREILS.ouvrir(); }
+    catch { if (net.prise === avant && ferme) await toggleMic(); toast('Micro', perdu ? 'Votre micro a été débranché.' : ferme ? 'Le micro ne répond plus : il est coupé.' : 'Ce micro ne répond pas : l’ancien reste utilisé.'); return; }
+    if (net.prise !== avant) { prise.fermer(); return; }
+    prendreMic(prise); const piste = net.mic.getAudioTracks()[0];
+    net.players.forEach(p => { if (p.pc) p.pc.getSenders().forEach(s => { if (s.track) s.replaceTrack(piste).catch(() => {}); }); });
+    avant.fermer(); analyserMic();
+  });
+}
 async function toggleMic() {
   if (net.mic) {
-    net.mic.getTracks().forEach(t => t.stop()); net.mic = null;
+    net.prise.fermer(); net.mic = net.prise = null;
     net.players.forEach(p => { if (p.pc) p.pc.getSenders().forEach(s => { if (s.track) p.pc.removeTrack(s); }); });
     netSend({ t:'voice', on:false });
   } else {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('Micro', 'Votre navigateur ne permet pas la voix ici (il faut https ou localhost).'); return; }
-    try { net.mic = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } }); }
+    initAudio();
+    try { prendreMic(await APPAREILS.ouvrir()); }
     catch { toast('Micro', 'Accès au micro refusé. Le chat écrit reste disponible.'); return; }
-    initAudio(); netSend({ t:'voice', on:true }); voixT = 0;
+    netSend({ t:'voice', on:true }); voixT = 0;
     toast('Micro activé', settings.ptt && !isTouch ? 'Maintenez V pour parler aux visiteurs proches.' : 'Les visiteurs proches vous entendent, de moins en moins en s’éloignant.', 3600);
   }
   chatSound('mic', net.mic ? 1 : 0);
-  if (net.mic && AU.ctx) { me.micSrc = AU.ctx.createMediaStreamSource(net.mic); me.an = AU.ctx.createAnalyser(); me.an.fftSize = 512; me.micSrc.connect(me.an); }
-  else if (me.micSrc) { me.micSrc.disconnect(); me.micSrc = me.an = null; }
+  analyserMic();
   $('tMic').classList.toggle('on', !!net.mic);
   $('micBtn').classList.toggle('on', !!net.mic); applyPtt(); renderOnline();
 }
 $('micBtn').addEventListener('click', toggleMic);
 /* Micro ouvert, ou « appuyer pour parler » (maintenir V) */
 function applyPtt() {
-  const live = !!net.mic && !net.prive && (!settings.ptt || isTouch || net.pttOn);
+  const live = !!net.mic && !net.prive && !net.essai && (!settings.ptt || isTouch || net.pttOn);
   if (net.mic) net.mic.getAudioTracks().forEach(t => { t.enabled = live; });
   $('micLbl').innerHTML = !net.mic ? 'Micro coupé · <kbd>V</kbd>' : settings.ptt && !isTouch ? (net.pttOn ? 'Vous parlez…' : 'Maintenir <kbd>V</kbd> pour parler') : 'Micro ouvert · <kbd>V</kbd> pour couper';
 }
@@ -5953,7 +5998,7 @@ const VENDEURS = creerVendeurs({
   etiquette:texte => { const { t, a } = nameTex(texte), s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, depthWrite:false })); s.scale.set(.12 * a, .12, 1); s.renderOrder = 19; return s; },
   ombre:parent => blob(parent, 0, 0, .7, .7, 0, .35, .012), guider:REPERE.viser, prendre:t => { if (!quetes.interagir(t)) openInspect(t); },
   souris:{ liberer() { setTarget(null); keys.clear(); if (locked) { suppressPause = true; document.exitPointerLock(); } }, reprendre(touche) { closedAt = performance.now(); if (dragMode || isTouch) return; if (touche) showResume(); else requestLock(); } },
-  prive(oui) { net.prive = oui; applyPtt(); },   // question au micro : les visiteurs proches ne l'entendent pas
+  micro:APPAREILS, prive(oui) { net.prive = oui; applyPtt(); },   // question au micro : les visiteurs proches ne l'entendent pas
   caisse:openCheckout, quiz:openQuiz, panier:brand => cartCount(cart.filter(l => l.b === brand.id)), occupe:() => inspecting || planOpen || quizOpen || !!mirror,
   vu:brand => { const p = ins.brand === brand.name && ins.product; return !p ? null : p.gid ? 'g:' + p.gid : p.ref || (i => i < 0 ? null : '*' + i)(brand.products.findIndex(q => q.name === p.name)); },
   compter:brand => { stats.panels.vendeur = (stats.panels.vendeur || 0) + 1; saveStats(); track('panel', brand.name, 'vendeur'); },

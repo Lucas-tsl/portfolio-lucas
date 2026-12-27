@@ -8,8 +8,9 @@ export const MESSAGES = {
   debit: 'Trop de questions au micro : patientez ou écrivez', quota: 'Le micro fait une pause : écrivez votre question', indisponible: 'Le micro ne répond pas : écrivez votre question',
 };
 
-/** `changer(etat, message)` : 'repos', 'demande', 'ecoute' ou 'lecture'. `niveau(0..1)` : volume en direct. `prive(oui)` : coupe la voix de proximité pendant la question. */
-export function creerEcoute({ changer, niveau, prive = () => {} }) {
+/** `changer(etat, message)` : 'repos', 'demande', 'ecoute' ou 'lecture'. `niveau(0..1)` : volume en direct. `prive(oui)` : coupe la voix de proximité pendant la question.
+ *  `micro` : micro et volume choisis dans les paramètres (appareils.js). */
+export function creerEcoute({ changer, niveau, micro, prive = () => {} }) {
   const possible = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode && window.OfflineAudioContext);
   let n = 0, etat = 'repos', prise = null, envoi = null;
   const passer = (e, m = '') => { etat = e; changer(e, m); };
@@ -28,16 +29,16 @@ export function creerEcoute({ changer, niveau, prive = () => {} }) {
     annuler(); const moi = ++n, C = window.AudioContext, ctx = new C(); prise = { ctx }; prive(true);   // créé pendant le toucher : exigé par iOS
     const rate = (m) => { if (moi === n) { liberer(); passer('repos', m); } return null; };
     passer('demande', MESSAGES.demande); let flux;
-    const micro = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
-    try { [flux] = await Promise.all([micro, ctx.resume(), ctx.audioWorklet.addModule('js/ecoute-worklet.js')]); }
-    catch (e) { micro.then((f) => f.getTracks().forEach((t) => t.stop()), () => {}); return rate(e?.name === 'NotAllowedError' ? MESSAGES.refus : e?.name === 'NotFoundError' ? MESSAGES.absent : MESSAGES.indisponible); }
+    const demande = micro.demander({ channelCount: 1 });
+    try { [flux] = await Promise.all([demande, ctx.resume(), ctx.audioWorklet.addModule('js/ecoute-worklet.js')]); }
+    catch (e) { demande.then((f) => f.getTracks().forEach((t) => t.stop()), () => {}); return rate(e?.name === 'NotAllowedError' ? MESSAGES.refus : e?.name === 'NotFoundError' ? MESSAGES.absent : MESSAGES.indisponible); }
     if (moi !== n) { flux.getTracks().forEach((t) => t.stop()); return null; }
     const noeud = new AudioWorkletNode(ctx, 'capteur-micro', { numberOfOutputs: 0 }), paquets = [], suivi = suivreParole();
     Object.assign(prise, { flux, noeud }); passer('ecoute', MESSAGES.ecoute);
     const fin = await new Promise((oui) => {
       prise.finir = () => oui(suivi.parle ? 'fini' : 'rien'); flux.getAudioTracks()[0].onended = prise.finir;
       noeud.port.onmessage = ({ data }) => { paquets.push(data); const v = volume(data), f = suivi.ajouter(v, data.length / ctx.sampleRate); niveau(Math.min(1, v * 9)); if (f) oui(f); };
-      ctx.createMediaStreamSource(flux).connect(noeud); prise.lacher = () => oui(null);
+      const gain = ctx.createGain(); gain.gain.value = micro.gain(); ctx.createMediaStreamSource(flux).connect(gain).connect(noeud); prise.lacher = () => oui(null);
     });
     if (moi !== n) return null; const freq = ctx.sampleRate; liberer(); if (fin !== 'fini') return rate(MESSAGES.rien);
     passer('lecture', MESSAGES.lecture); envoi = new AbortController(); const e = envoi, stop = setTimeout(() => e.abort(), 12000);

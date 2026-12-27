@@ -38,7 +38,7 @@ const APRES = {
     ["${p.prix.toFixed(2).replace('.', ',')}", "${p.prix.toFixed(2)}"],
     ["'×' + x.toFixed(1).replace('.', ',')", "'×' + x.toFixed(1)"],
     ["(1 + k * 3.2).toFixed(1).replace('.', ',')", "(1 + k * 3.2).toFixed(1)"],
-    ["Math.round(v * 100) + ' %'", "Math.round(v * 100) + '%'", 2],
+    ["Math.round(v * 100) + ' %'", "Math.round(v * 100) + '%'", 3],
     ["/Coffret/.test(p.sorte)", "/gift|set$/i.test(p.sorte)"],
     ["/vente/i.test(b)", "/seller/i.test(b)"],
     // le nom anglais d'un produit au nom français, en tête de sa fiche
