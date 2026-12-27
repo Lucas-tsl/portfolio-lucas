@@ -43,6 +43,7 @@ Jeu 3D dans le navigateur (`/ville`) et miroir d'essayage Jozz Beauty (`/essayag
 | Repère du produit cherché : cadre, étiquette, pastille au bord de l'écran | `public/ville/js/repere.js` et `repere.css`, voir « Vendeurs IA » |
 | Vendeurs IA : recherche, réponses du catalogue, garde-fous, contrôle de l'IA | `public/ville/js/vendeur-savoir.js` (partagé avec le serveur) |
 | Question au micro : bouton, écoute, fin de parole | `public/ville/js/ecoute.js`, `ecoute-son.js`, `ecoute-worklet.js`, voir « Question au micro » |
+| Casque et micro choisis dans les paramètres : liste, sortie du son, ouverture du micro, tests | `public/ville/js/appareils.js`, voir « Casque et micro » |
 | Question au micro : noms étrangers retrouvés par le son | `public/ville/js/ecoute-noms.js` (utilisé par le serveur) |
 | Question au micro : transcription | `src/lib/ville-ecoute.ts`, route `src/app/api/ville-ecoute` |
 | Vendeurs IA : appel du modèle, quota, limites | `src/lib/ville-vendeur.ts`, route `src/app/api/ville-vendeur` |
@@ -188,6 +189,16 @@ Dans la conversation avec un vendeur, le bouton micro remplace le clavier : on p
 - **Nouveau produit au nom étranger** : ajouter ses mots dans `catalogue/prononciations.json`, écrits comme un Français les entend. Un nom mal compris : ajouter ce que Whisper a écrit dans `src/lib/ville-ecoute-noms.essais.json`.
 - **Voix de proximité** : `net.prive` la coupe pendant la question, pour que les visiteurs proches ne l'entendent pas.
 - **Sans micro**, refusé ou en panne : le champ de texte reste utilisable et dit pourquoi.
+
+## Casque et micro
+
+Onglet « Casque et micro » des paramètres : appareil, volume, bruit, écho et test de chacun. Les choix restent dans `novi-settings`, sur l'appareil du visiteur.
+
+- **Sortie** : tout le son du jeu passe par `AU.out`, jamais par `ctx.destination` directement, sinon il ignore le casque choisi. `AudioContext.setSinkId` la change ; sans lui (Firefox), le son passe par une balise audio. Sans aucun des deux, l'onglet renvoie aux réglages de l'appareil. Une vidéo YouTube garde la sortie du navigateur.
+- **Micro** : toujours l'ouvrir par `APPAREILS.ouvrir()` (voix de proximité) ou `demander()` (question au vendeur). `deviceId` est demandé en `exact`, car Chrome ignore `ideal`, puis sans appareil s'il est débranché.
+- **Changement en direct** : `changerMic()` remplace la piste des liaisons en cours (`replaceTrack`), sans les couper. Même chemin quand le micro est débranché.
+- **Test du micro** : quatre secondes gardées en mémoire puis réécoutées, voix de proximité coupée (`net.essai`). Rien n'est envoyé.
+- **Noms des appareils** : le navigateur les cache tant que le micro n'est pas autorisé, d'où le bouton « Afficher mes appareils ».
 
 ## Voix des personnages
 

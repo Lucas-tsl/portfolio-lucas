@@ -12,7 +12,7 @@ const VITESSE = 1.55, PASG = .2, NX = 67, NZ = 57, X0 = -6.6, Z0 = -5.6;   // gr
 const TOUR = Math.PI * 2, ecart = (a) => ((a + Math.PI * 3) % TOUR) - Math.PI, attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function creerVendeurs(jeu) {
-  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, voix, courtes, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son, prive } = jeu;
+  const { zones, joueur, bloque, cible: { trouver, objets }, donnees, voix, courtes, bulle, etiquette, ombre, guider, prendre, souris, caisse, quiz, panier, vu, compter, occupe, son, micro, prive } = jeu;
   const V = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3();
   let ouvert = null, mene = null, envoi = null, montre = false;
 
@@ -119,7 +119,7 @@ export function creerVendeurs(jeu) {
   Object.assign(champ, { type: 'text', maxLength: 300, placeholder: 'Que cherchez-vous ?', autocomplete: 'off', enterKeyHint: 'send' }); champ.setAttribute('aria-label', 'Votre message au vendeur'); ok.type = 'submit'; form.append(champ, ok);
   const INVITE = champ.placeholder, bMicro = el('button', 'vdMicro'), annonce = el('p', 'vdAnnonce'); bMicro.type = 'button'; annonce.setAttribute('role', 'status'); form.append(annonce);
   bMicro.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-  const ecoute = creerEcoute({ prive, niveau: (n) => bMicro.style.setProperty('--n', n.toFixed(2)), changer(etat, message) {
+  const ecoute = creerEcoute({ micro, prive, niveau: (n) => bMicro.style.setProperty('--n', n.toFixed(2)), changer(etat, message) {
     form.dataset.micro = etat; champ.placeholder = message || INVITE; annonce.textContent = message; bMicro.setAttribute('aria-label', etat === 'repos' ? 'Poser la question au micro' : etat === 'ecoute' ? 'J’ai fini de parler' : 'Annuler le micro');
   } });
   if (ecoute.possible) { bMicro.setAttribute('aria-label', 'Poser la question au micro'); champ.after(bMicro); }
