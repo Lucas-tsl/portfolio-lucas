@@ -26,7 +26,7 @@
         "requirements": [
           "PrestaShop 1.7 à 8.x"
         ],
-        "version": "1.8.3",
+        "version": "1.8.4",
         "downloadUrl": "https://github.com/Lucas-tsl/saito-navi-prestashop/releases/latest/download/navi.zip"
       },
       "playground": {
@@ -474,7 +474,7 @@
           "PrestaShop 1.7.5 à 9.x",
           "PHP 7.1 à 8.5 (PrestaShop)"
         ],
-        "version": "0.2.3",
+        "version": "0.2.4",
         "downloadUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip"
       },
       "articles": [
@@ -561,7 +561,7 @@
       "platforms": [
         "PrestaShop"
       ],
-      "version": "2.1.3",
+      "version": "2.1.4",
       "woocommerce": "non",
       "requirements": [
         "PrestaShop 1.7.1 à 8.x",
@@ -623,7 +623,7 @@
       "platforms": [
         "PrestaShop"
       ],
-      "version": "2.1.1",
+      "version": "2.1.2",
       "woocommerce": "non",
       "requirements": [
         "PrestaShop 1.7.5 à 8.x",
