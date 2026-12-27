@@ -21,6 +21,9 @@ const geistSans = localFont({
   src: "../fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
   weight: "100 900",
+  // Secours réglé à la main dans globals.css : celui de Next.js est trop large pour du français et décalait la page
+  adjustFontFallback: false,
+  fallback: ["Geist Secours"],
 });
 // Police à chasse fixe : même fichier que geist/font/mono, mais sans préchargement.
 // Elle ne sert qu'aux blocs de code, à la palette de recherche et à l'admin : la précharger
