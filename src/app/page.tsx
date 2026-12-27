@@ -75,7 +75,7 @@ export default function Home() {
         type="image/avif"
         media="(max-width: 639px)"
         imageSrcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w"
-        imageSizes="60vw"
+        imageSizes="100vw"
         fetchPriority="high"
       />
       <script

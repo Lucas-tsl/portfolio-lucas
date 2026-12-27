@@ -12,10 +12,9 @@ export function HeroSection() {
   return (
     <section id="top" aria-label="Présentation" className="relative lg:overflow-hidden lg:bg-zinc-950">
       {/* Photo cadrée pour que la sangle verte sorte par le bas, au départ de la ligne des chiffres (voir LigneAccueil) */}
-      {/* Téléphone : 60vw au lieu de 100vw, pour qu’un écran très fin ne prenne pas une photo de 180 Ko (presque 2 points d’image par point d’écran suffisent). Même valeur dans le préchargement de app/page.tsx. */}
       <picture>
-        <source media="(max-width: 639px)" type="image/avif" srcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w" sizes="60vw" />
-        <source media="(max-width: 639px)" type="image/webp" srcSet="/images/accueil/equilibre-mobile-750.webp 750w, /images/accueil/equilibre-mobile-1290.webp 1290w" sizes="60vw" />
+        <source media="(max-width: 639px)" type="image/avif" srcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w" sizes="100vw" />
+        <source media="(max-width: 639px)" type="image/webp" srcSet="/images/accueil/equilibre-mobile-750.webp 750w, /images/accueil/equilibre-mobile-1290.webp 1290w" sizes="100vw" />
         <source type="image/avif" srcSet="/images/accueil/equilibre-1200.avif 1200w, /images/accueil/equilibre-1440.avif 1440w, /images/accueil/equilibre-1920.avif 1920w, /images/accueil/equilibre-2880.avif 2880w, /images/accueil/equilibre-3840.avif 3840w" sizes="(min-width: 1921px) 1920px, 100vw" />
         <img
           src="/images/accueil/equilibre-1920.webp"
