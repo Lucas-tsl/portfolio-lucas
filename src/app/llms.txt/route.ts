@@ -1,6 +1,7 @@
 import path from "node:path";
 import { profile, projects } from "@/data/portfolio-data";
 import { saitoPlugins } from "@/data/saito-data";
+import { versionEnRetard } from "@/lib/saito-version";
 import { TOOL_CATEGORIES, tools } from "@/data/tools-data";
 import { readContentDirectory } from "@/lib/content";
 import { pageMarque } from "@/data/marques-novi";
@@ -26,7 +27,7 @@ export async function GET() {
     "## Extensions Saito (WordPress et PrestaShop, gratuites et open source)",
     "",
     ...saitoPlugins.map(
-      (p) => `- [${p.name}](${BASE_URL}/saito/${p.slug}): ${p.tagline} (${p.platforms.join(", ")}, version ${p.version})`,
+      (p) => `- [${p.name}](${BASE_URL}/saito/${p.slug}): ${p.tagline} (${p.platforms.join(", ")}, version ${p.version}${versionEnRetard(p) ? ` sur GitHub, ${versionEnRetard(p)} sur WordPress.org` : ""})`,
     ),
     "",
     "## Articles",

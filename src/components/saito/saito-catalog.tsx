@@ -7,6 +7,7 @@ import Link from "next/link";
 import { BookOpen, FlaskConical } from "lucide-react";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
 import type { SaitoGroup, SaitoPlatform, SaitoPlugin } from "@/data/saito-data";
+import { versionEnRetard } from "@/lib/saito-version";
 import { modif } from "@/lib/contenus/reperes";
 
 type Filter = "Toutes" | SaitoPlatform;
@@ -76,7 +77,7 @@ export function SaitoCatalog({
                         </Link>
                       </h3>
                       <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                        {p.platforms.join(" & ")} · v{p.version}
+                        {p.platforms.join(" & ")} · v{p.version}{versionEnRetard(p) && " sur GitHub"}
                       </p>
                     </div>
                   </div>

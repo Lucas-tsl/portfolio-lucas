@@ -799,7 +799,7 @@
         "Navigation clavier flèches/Home/End entre les onglets de thème, conforme au pattern ARIA Tabs"
       ],
       "challenge": "Les plugins FAQ existants gèrent les articles, pages et produits, mais pas les catégories de produits WooCommerce — pas de moyen natif d'ajouter une FAQ à une page d'archive de catégorie. Combler ce manque avec une structure de données propre et un regroupement par thème pour les FAQ plus étoffées, sans dupliquer le schéma JSON-LD là où le contenu n'est pas visible.",
-      "result": "Plugin compagnon de Saito Navi, base fonctionnelle testée en environnement de développement local (version 0.1.0), pas encore soumis à WordPress.org.",
+      "result": "Devenu Saito FAQ dans la gamme Saito, publié sur WordPress.org et sur GitHub.",
       "timeline": [
         {
           "date": "2026",

@@ -122,10 +122,11 @@ const EXTENSION: Champ[] = [
   long("description", "Description", { aide: "Deux ou trois phrases, reprises par Google." }),
   { type: "choix", nom: "group", label: "Famille", requis: true, options: SAITO_GROUPS },
   lignes("platforms", "Plateformes", { aide: "WordPress, PrestaShop ou les deux : une par ligne.", parmi: ["WordPress", "PrestaShop"] }),
-  texte("version", "Version", { aide: "Celle de la dernière release publiée." }),
+  texte("version", "Version", { aide: "Celle de la dernière release publiée sur GitHub." }),
   choix("woocommerce", "WooCommerce", ["requis", "optionnel", "non"]),
   lignes("requirements", "Configuration requise"),
   lien("wordpressOrg", "Page WordPress.org", facultatif),
+  texte("versionWordpressOrg", "Version sur WordPress.org", { ...facultatif, aide: "Affichée tant qu'elle diffère de la version GitHub." }),
   lien("githubUrl", "Dépôt GitHub"),
   {
     type: "objet", nom: "prestashop", label: "Module PrestaShop équivalent",

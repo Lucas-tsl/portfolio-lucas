@@ -1,4 +1,5 @@
 import type { SaitoPlugin } from "@/data/saito-data";
+import { versionEnRetard } from "@/lib/saito-version";
 
 /** Dégradé de la marque Saito : le vert du portfolio */
 export const SAITO_GRADIENT = "bg-gradient-to-br from-emerald-800 to-emerald-700";
@@ -28,6 +29,7 @@ const badge = "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-
 
 /** Plateformes, besoin WooCommerce, version et lieu de distribution */
 export function SaitoBadges({ plugin, showVersion = true }: { plugin: SaitoPlugin; showVersion?: boolean }) {
+  const ancienne = versionEnRetard(plugin);
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label="Caractéristiques">
       {plugin.platforms.map((p) => (
@@ -54,11 +56,11 @@ export function SaitoBadges({ plugin, showVersion = true }: { plugin: SaitoPlugi
             : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
         }`}
       >
-        {plugin.wordpressOrg ? "Sur WordPress.org" : "Sur GitHub"}
+        {plugin.wordpressOrg ? `Sur WordPress.org${ancienne ? ` (v${ancienne})` : ""}` : "Sur GitHub"}
       </li>
       {showVersion && (
         <li className={`${badge} border border-zinc-200 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400`}>
-          v{plugin.version}
+          v{plugin.version}{ancienne && " sur GitHub"}
         </li>
       )}
     </ul>

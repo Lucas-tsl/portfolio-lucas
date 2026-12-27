@@ -5,7 +5,7 @@ import saito from "../../content/site/saito.json";
  * Gamme Saito : extensions WordPress (et module PrestaShop) de Lucas.
  * Textes : content/site/saito.json, modifiables dans /admin/contenus.
  * Une entrée = une page /saito/[slug] ; la documentation détaillée est dans content/site/saito-docs.json.
- * Versions : celles publiées (WordPress.org, sinon « Stable tag » du readme.txt du dépôt). À mettre à jour à chaque release.
+ * Versions : `version` est la dernière release GitHub, `versionWordpressOrg` celle du répertoire officiel, qui peut être en retard. À mettre à jour à chaque publication.
  */
 
 export type SaitoPlatform = "WordPress" | "PrestaShop";
@@ -30,11 +30,14 @@ export interface SaitoPlugin {
   description: string;
   group: SaitoGroup;
   platforms: SaitoPlatform[];
+  /** Dernière release GitHub */
   version: string;
   woocommerce: WooCommerceNeed;
   requirements: string[];
   /** Publiée sur le répertoire officiel WordPress.org */
   wordpressOrg?: string;
+  /** Version proposée sur WordPress.org */
+  versionWordpressOrg?: string;
   githubUrl: string;
   /** Zip au nom fixe de la dernière release (module seul, sans WordPress.org) */
   downloadUrl?: string;
