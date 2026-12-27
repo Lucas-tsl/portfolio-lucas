@@ -159,7 +159,7 @@ Les secrets se règlent dans Cloudflare : Workers, portfolio-lucas, Settings, Va
 
 ## Me contacter
 
-Je suis disponible pour des projets, et je cherche un poste à partir de septembre 2027, à la fin de mon Master.
+Je suis disponible pour des projets, et je cherche un poste à partir de novembre 2027, à la fin de mon Master.
 
 [contact@lucas-troteseil.fr](mailto:contact@lucas-troteseil.fr) · [LinkedIn](https://www.linkedin.com/in/lucas-tsl/) · [WordPress.org](https://profiles.wordpress.org/lucastsl/)
 
