@@ -120,7 +120,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -241,7 +241,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.4.1",
+      "version": "1.4.2",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
