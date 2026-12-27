@@ -19,7 +19,7 @@
         "WooCommerce"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-navi/",
-      "versionWordpressOrg": "0.9.1",
+      "versionWordpressOrg": "0.9.3",
       "githubUrl": "https://github.com/Lucas-tsl/saito-navi",
       "prestashop": {
         "githubUrl": "https://github.com/Lucas-tsl/saito-navi-prestashop",
@@ -171,7 +171,7 @@
         "WooCommerce (optionnel, pour les codes promo)"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-calendar-event/",
-      "versionWordpressOrg": "1.1.0",
+      "versionWordpressOrg": "1.1.1",
       "githubUrl": "https://github.com/Lucas-tsl/saito-calendar-event",
       "playground": {
         "plugins": [
@@ -294,7 +294,7 @@
         "WooCommerce (optionnel, pour les produits et catégories)"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-faq/",
-      "versionWordpressOrg": "0.3.0",
+      "versionWordpressOrg": "0.3.1",
       "githubUrl": "https://github.com/Lucas-tsl/saito-faq",
       "playground": {
         "plugins": [
