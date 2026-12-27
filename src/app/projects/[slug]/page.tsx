@@ -15,7 +15,7 @@ import {
   Tag,
   TrendingUp,
 } from "lucide-react";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";

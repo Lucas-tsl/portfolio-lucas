@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import path from "node:path";
 import { readContentDirectory } from "@/lib/content";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
 import competences from "../../content/site/competences.json";

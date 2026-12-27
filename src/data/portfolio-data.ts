@@ -8,10 +8,10 @@ import type {
 } from "@/types/portfolio.types";
 import competences from "../../content/site/competences.json";
 import profil from "../../content/site/profil.json";
-import projets from "../../content/site/projets.json";
 
 export type { Profile, SkillGroup as TechnologyItem, Project, ContactSubject, ProjectStatus, ProjectCategory };
 
+// Les projets sont dans projets-data.ts.
 // Les textes sont dans content/site/*.json : modifiables dans /admin/contenus, ou à la main.
 // Temps de travail de la ville (workTime) : estimé d'après les commits, push et PR (et ceux de novi-map au début), séances
 // coupées après 2 h sans activité, plus 1 h avant la première trace de chacune. Les travaux menés en parallèle ne comptent
@@ -19,7 +19,6 @@ export type { Profile, SkillGroup as TechnologyItem, Project, ContactSubject, Pr
 
 export const profile: Profile = profil.profil;
 export const contactSubjects: ContactSubject[] = profil.sujets;
-export const projects = projets.projets as Project[];
 export const skillGroups: SkillGroup[] = competences.domaines;
 export const technologyItems = skillGroups;
 
@@ -27,5 +26,3 @@ export const technologyItems = skillGroups;
 // (Le détail complet par domaine reste dans skillGroups, utilisé par /about.)
 export const homeSkills = competences.accueil;
 export const homeSkillsExtra = competences.complement;
-
-export const metrics = profil.chiffres.map((m) => ({ ...m, value: m.value.replace("{projets}", String(projects.length)) }));

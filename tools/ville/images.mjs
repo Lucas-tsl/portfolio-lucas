@@ -212,7 +212,7 @@ async function enregistrer(nom, png) {
   if (nom.startsWith("panorama")) {
     for (const l of [2464, 1232]) { const i = sharp(await sharp(png).resize({ width: l }).toBuffer()); await i.clone().webp({ quality: 80 }).toFile(path.join(base, `${nom}-${l}.webp`)); await i.clone().avif({ quality: 58 }).toFile(path.join(base, `${nom}-${l}.avif`)); }
     // Téléphone : recadrées en 16/10, comme ALaUne les affiche
-    for (const l of [750, 1290]) await sharp(png).resize({ width: l, height: Math.round((l * 10) / 16), fit: "cover" }).avif({ quality: 55 }).toFile(path.join(base, `${nom}-mobile-${l}.avif`));
+    for (const l of [750, 1290]) await sharp(png).resize({ width: l, height: Math.round((l * 10) / 16), fit: "cover" }).avif({ quality: 42, chromaSubsampling: "4:2:0", effort: 8 }).toFile(path.join(base, `${nom}-mobile-${l}.avif`));
     return;
   }
   const l = ARTICLE.includes(nom) ? 1200 : 800, i = sharp(await sharp(png).resize({ width: l, withoutEnlargement: true }).toBuffer());

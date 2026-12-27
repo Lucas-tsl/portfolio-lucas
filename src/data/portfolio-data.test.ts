@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projects } from "./portfolio-data";
+import { projects } from "./projets-data";
 
 // Les cartes de /projects suivent un gabarit fixe (résumé sur 3 lignes au plus) :
 // chaque projet doit fournir un résumé court, distinct de sa description complète.

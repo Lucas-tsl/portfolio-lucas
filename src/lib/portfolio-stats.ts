@@ -5,7 +5,7 @@
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 
 export type StatKind = "page" | "visite" | "source" | "appareil" | "pays" | "clic";

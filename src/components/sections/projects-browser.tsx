@@ -7,8 +7,8 @@ import { LazyMotion, m as motion, AnimatePresence } from "framer-motion";
 // Animations de layout (réorganisation de la grille au filtrage) : moteur complet chargé en différé
 const loadLayoutFeatures = () => import("@/lib/motion-features-layout").then((mod) => mod.default);
 import { ArrowRight, ChevronDown, ExternalLink, Github, Lock, Search, X } from "lucide-react";
-import { projects } from "@/data/portfolio-data";
-import { PROJECT_CATEGORIES, PROJECT_CONTEXT_FILTER_LABELS, PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type Project, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
+import type { ProjetListe } from "@/data/projets-data";
+import { PROJECT_CATEGORIES, PROJECT_CONTEXT_FILTER_LABELS, PROJECT_CONTEXT_LABELS, PROJECT_CONTEXT_STYLES, type ProjectContext, type ProjectStatus } from "@/types/portfolio.types";
 import { TechIcon, hasTechIcon, TechLabel } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 
@@ -120,7 +120,7 @@ const BTN_OUTLINE = `${BTN_BASE} border-zinc-300 text-zinc-900 hover:bg-zinc-100
 const BTN_PRIMARY = `${BTN_BASE} border-emerald-700 bg-emerald-700 text-white hover:border-emerald-800 hover:bg-emerald-800`;
 const BTN_GHOST = `${BTN_BASE} -mr-2.5 border-transparent lg:-mr-3 text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400`;
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project, index }: { project: ProjetListe; index: number }) {
   const shownTech = project.technologies.slice(0, MAX_TECH);
   const hiddenTech = project.technologies.slice(MAX_TECH);
   return (
@@ -263,7 +263,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 /* ── Main browser ────────────────────────────────────────────────── */
-export function ProjectsBrowser() {
+export function ProjectsBrowser({ projects }: { projects: ProjetListe[] }) {
   const [search, setSearch] = useState("");
   const [activeContext, setActiveContext] = useState<ProjectContext | typeof ALL>(ALL);
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
@@ -274,19 +274,19 @@ export function ProjectsBrowser() {
   const years = useMemo(() => {
     const unique = [...new Set(projects.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
     return [ALL, ...unique];
-  }, []);
+  }, [projects]);
 
   const statuses = useMemo(() => {
     const unique = [...new Set(projects.map((p) => p.status))];
     return [ALL, ...unique];
-  }, []);
+  }, [projects]);
 
   // Technologies triées par fréquence (les plus utilisées d'abord)
   const techs = useMemo(() => {
     const freq = new Map<string, number>();
     projects.forEach((p) => p.technologies.forEach((t) => freq.set(t, (freq.get(t) ?? 0) + 1)));
     return [ALL, ...[...freq.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
-  }, []);
+  }, [projects]);
 
   // Nombre de projets par catégorie, selon le type choisi (pro / perso / éducation)
   const inContext = activeContext === ALL ? projects : projects.filter((p) => p.context === activeContext);
@@ -303,13 +303,13 @@ export function ProjectsBrowser() {
       if (activeTech !== ALL && !p.technologies.includes(activeTech)) return false;
       return true;
     });
-  }, [search, activeContext, activeCategory, activeYear, activeStatus, activeTech]);
+  }, [projects, search, activeContext, activeCategory, activeYear, activeStatus, activeTech]);
 
   // Ordre de la grille : les projets les plus récents d'abord, partout ;
   // à année égale, les projets en cours avant les archivés, puis l'ordre des catégories du filtre
   const sorted = useMemo(() => {
     const order = new Map(PROJECT_CATEGORIES.map((c, i) => [c.value as string, i]));
-    const live = (p: Project) => (p.status === "Archivé" ? 2 : p.status === "Disponible" ? 1 : 0);
+    const live = (p: ProjetListe) => (p.status === "Archivé" ? 2 : p.status === "Disponible" ? 1 : 0);
     return [...filtered].sort(
       (a, b) =>
         Number(b.year) - Number(a.year) ||

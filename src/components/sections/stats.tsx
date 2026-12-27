@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { metrics } from "@/data/portfolio-data";
+import type { Metric } from "@/data/projets-data";
 import { LigneVerte } from "@/components/ui/ligne-verte";
 import { CountUp } from "@/components/ui/count-up";
 import { modif } from "@/lib/contenus/reperes";
@@ -38,7 +38,7 @@ function MetricCard({ m, i }: { m: { value: string; label: string; sublabel: str
   );
 }
 
-export function StatsSection() {
+export function StatsSection({ metrics }: { metrics: Metric[] }) {
   return (
     <section aria-label="Chiffres clés" className="relative mx-auto w-full max-w-[1920px] pb-24 pt-10 lg:pb-36 lg:pt-22">
       <div className="mx-auto grid w-full container-site grid-cols-2 gap-x-3 gap-y-6 px-6 md:grid-cols-4">

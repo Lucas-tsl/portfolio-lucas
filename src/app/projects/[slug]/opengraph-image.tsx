@@ -1,4 +1,4 @@
-import { projects } from "@/data/portfolio-data";
+import { projects } from "@/data/projets-data";
 import { createOGPage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og-image";
 
 export const size = OG_SIZE;
