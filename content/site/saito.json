@@ -365,7 +365,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "woocommerce": "non",
       "requirements": [
         "WordPress 6.0 ou plus",
