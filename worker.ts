@@ -4,6 +4,7 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore absent tant que le build Cloudflare n'a pas tourné
 import site from "./.open-next/worker.js";
+import { reverifier } from "./src/lib/cache-navigateur";
 import { purgerTout } from "./src/lib/conservation";
 import { signerTache, type Tache } from "./src/lib/taches";
 import { CHEMIN_SALON, entrerAuSalon } from "./src/salon/entree";
@@ -25,7 +26,7 @@ async function lancer(tache: Tache, env: EnvSalon & { ADMIN_SESSION_SECRET?: str
 const worker = {
   async fetch(req: Request, env: EnvSalon, ctx: ExecutionContext): Promise<Response> {
     if (new URL(req.url).pathname === CHEMIN_SALON) return entrerAuSalon(req, env);
-    return site.fetch(req, env, ctx);
+    return reverifier(req, await site.fetch(req, env, ctx));
   },
   // Horaires : `triggers` dans wrangler.jsonc
   async scheduled({ cron }: ScheduledController, env: EnvSalon & { DB: D1Database; ADMIN_SESSION_SECRET?: string }, ctx: ExecutionContext): Promise<void> {

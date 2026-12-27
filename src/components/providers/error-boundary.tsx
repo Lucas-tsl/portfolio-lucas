@@ -10,46 +10,37 @@ interface Props {
 
 interface State {
   hasError: boolean;
+  reloading: boolean;
   error: Error | null;
 }
 
 const RELOAD_KEY = "eb-stale-reload-at";
 
-// ChunkLoadError, import dynamique introuvable, ou fabrique de module webpack
-// absente (minifiée en « e[o] is not a function »).
-const STALE_DEPLOY_RE =
-  /ChunkLoadError|Loading (CSS )?chunk [\w-]+ failed|Failed to fetch dynamically imported module|^\w{1,3}\[\w{1,3}\] is not a function$/;
-
-function isStaleDeployError(error: Error): boolean {
-  return error.name === "ChunkLoadError" || STALE_DEPLOY_RE.test(error.message);
-}
-
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, reloading: false, error: null };
   }
 
-  static getDerivedStateFromError(error: Error): State {
+  static getDerivedStateFromError(error: Error): Partial<State> {
     return { hasError: true, error };
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("[ErrorBoundary]", error, info.componentStack);
 
-    // Onglet ouvert avant un déploiement : le JS déjà chargé référence des
-    // modules qui n'existent plus. Seul un rechargement complet récupère le
-    // nouveau build. Une seule tentative par minute pour éviter une boucle.
-    if (isStaleDeployError(error)) {
-      try {
-        const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
-        if (Date.now() - last > 60_000) {
-          sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-          window.location.reload();
-        }
-      } catch {
-        // sessionStorage indisponible : on laisse le bouton « Réessayer ».
+    // Le plus souvent une mise en ligne : onglet ouvert avant, ou anciennes données gardées par le navigateur, qui ne
+    // vont plus avec le nouveau JavaScript. Seul un rechargement complet récupère un ensemble cohérent.
+    // Une seule tentative par minute : une vraie erreur finit donc par s'afficher.
+    try {
+      const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0);
+      if (Date.now() - last > 60_000) {
+        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+        this.setState({ reloading: true });
+        window.location.reload();
       }
+    } catch {
+      // sessionStorage indisponible : on laisse le bouton « Réessayer ».
     }
   }
 
@@ -58,6 +49,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
   override render() {
     if (!this.state.hasError) return this.props.children;
+
+    if (this.state.reloading) return <div className="min-h-[80vh]" />;
 
     if (this.props.fallback) return this.props.fallback;
 
