@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
 import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, SAITO_FICHE as fiche, saitoPlugins } from "@/data/saito-data";
+import { versionEnRetard } from "@/lib/saito-version";
 import { profile, projects } from "@/data/portfolio-data";
 import { docSaito } from "@/data/saito-docs-data";
 import { BASE_URL } from "@/lib/site";
@@ -60,6 +61,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const articles = getLinkedArticles(plugin.articles);
   const psOnly = isPrestaShopOnly(plugin);
   const license = plugin.license ?? GPL2;
+  const ancienne = versionEnRetard(plugin);
   // Bouton principal : WordPress.org, sinon zip au nom fixe, sinon page des releases
   const mainDownload = plugin.wordpressOrg ?? plugin.downloadUrl ?? `${plugin.githubUrl}/releases/latest`;
   // Autres extensions : celles du même groupe d'abord
@@ -78,7 +80,8 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
     applicationCategory: "BusinessApplication",
     applicationSubCategory: psOnly ? "Module PrestaShop" : "Extension WordPress",
     operatingSystem: plugin.platforms.join(", "),
-    softwareVersion: plugin.version,
+    // La version annoncée est celle que donne downloadUrl
+    softwareVersion: ancienne ?? plugin.version,
     softwareRequirements: plugin.requirements.join(", "),
     license: license.url,
     isAccessibleForFree: true,
@@ -266,6 +269,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <dl className="mt-4 space-y-3 text-sm">
                 {[
                   { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
+                  ...(ancienne ? [{ k: "Sur WordPress.org", v: ancienne }] : []),
                   ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
                   { k: "Plateformes", v: plugin.platforms.join(", ") },
                   { k: "Licence", v: license.label },
@@ -291,6 +295,13 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                   <li>
                     <a href={plugin.wordpressOrg} target="_blank" rel="noopener noreferrer" className={asideLink}>
                       <ExternalLink size={14} aria-hidden="true" /> Page WordPress.org<span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </li>
+                )}
+                {ancienne && (
+                  <li>
+                    <a href={`${plugin.githubUrl}/releases/latest`} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                      <Download size={14} aria-hidden="true" /> Version {plugin.version} sur GitHub<span className="sr-only"> (nouvel onglet)</span>
                     </a>
                   </li>
                 )}
