@@ -43,11 +43,11 @@ function demoteHeadings(md: string) {
 }
 
 const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500";
+  "inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
 const btnSecondary =
   "inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
 const asideLink =
-  "inline-flex items-center gap-1.5 text-zinc-700 hover:text-indigo-700 dark:text-zinc-300 dark:hover:text-indigo-400";
+  "inline-flex items-center gap-1.5 text-zinc-700 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400";
 
 export default async function SaitoPluginPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -164,7 +164,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               {plugin.features.map((f) => (
                 <li key={f.title} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
                   <p className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    <CheckCircle2 size={16} className="shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                    <CheckCircle2 size={16} className="shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                     {f.title}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{f.text}</p>
@@ -344,14 +344,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <Link
                 {...modif("saito", "fiche", "etude")}
                 href={`/projects/${project.id}`}
-                className="group block rounded-2xl border border-zinc-200 p-5 transition hover:border-indigo-300 dark:border-zinc-800 dark:hover:border-indigo-800"
+                className="group block rounded-2xl border border-zinc-200 p-5 transition hover:border-emerald-300 dark:border-zinc-800 dark:hover:border-emerald-800"
               >
                 <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.etude.titre}</p>
-                <p className="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
+                <p className="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
                   {project.title}
                 </p>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{fiche.etude.texte}</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 dark:text-indigo-400">
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                   {fiche.etude.bouton}
                   <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -368,9 +368,9 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                     <li key={a.slug}>
                       <Link
                         href={`/blog/${a.slug}`}
-                        className="group flex items-start gap-2 text-sm font-medium text-zinc-800 hover:text-indigo-700 dark:text-zinc-200 dark:hover:text-indigo-400"
+                        className="group flex items-start gap-2 text-sm font-medium text-zinc-800 hover:text-emerald-700 dark:text-zinc-200 dark:hover:text-emerald-400"
                       >
-                        <ArrowRight size={14} className="mt-0.5 shrink-0 text-indigo-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight size={14} className="mt-0.5 shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
                         {a.title}
                       </Link>
                     </li>
@@ -382,7 +382,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             <div {...modif("saito", "fiche", "besoin")} className="rounded-2xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
               <p className="font-semibold text-zinc-900 dark:text-zinc-100">{fiche.besoin.titre}</p>
               <p className="mt-1 text-zinc-600 dark:text-zinc-400">{fiche.besoin.texte}</p>
-              <Link href="/#contact" className="mt-3 inline-flex items-center gap-1.5 font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+              <Link href="/#contact" className="mt-3 inline-flex items-center gap-1.5 font-medium text-emerald-700 hover:underline dark:text-emerald-400">
                 {fiche.besoin.bouton}
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
@@ -397,7 +397,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           <h2 {...modif("saito", "fiche", "titres")} id="others-heading" className="titre text-xl text-zinc-900 dark:text-zinc-100">
             {fiche.titres.autres}
           </h2>
-          <Link {...modif("saito", "fiche", "titres", "gamme")} href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400">
+          <Link {...modif("saito", "fiche", "titres", "gamme")} href="/saito" className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
             {fiche.titres.gamme}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
@@ -407,11 +407,11 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             <li key={p.slug}>
               <Link
                 href={`/saito/${p.slug}`}
-                className="group flex h-full items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+                className="group flex h-full items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
               >
                 <SaitoMark size={44} />
                 <span className="min-w-0">
-                  <span className="block font-semibold text-zinc-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">{p.name}</span>
+                  <span className="block font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">{p.name}</span>
                   <span className="mt-1 line-clamp-2 block text-sm text-zinc-600 dark:text-zinc-400">{p.tagline}</span>
                 </span>
               </Link>

@@ -162,17 +162,17 @@ export default async function ProjectDetailPage({
           <Link
             {...modif("pages-projets", "saito")}
             href={`/saito/${saitoPlugin.slug}`}
-            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 px-5 py-4 transition hover:border-indigo-300 hover:bg-indigo-50 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:hover:border-indigo-800"
+            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-4 transition hover:border-emerald-300 hover:bg-emerald-50 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:hover:border-emerald-800"
           >
             <span>
-              <span className="block text-sm font-semibold text-indigo-900 dark:text-indigo-200">
+              <span className="block text-sm font-semibold text-emerald-900 dark:text-emerald-200">
                 {remplir(saito.titre, { nom: saitoPlugin.name })}
               </span>
-              <span className="mt-0.5 block text-sm text-indigo-800/80 dark:text-indigo-300/80">
+              <span className="mt-0.5 block text-sm text-emerald-800/80 dark:text-emerald-300/80">
                 {saito.texte}
               </span>
             </span>
-            <ArrowRight size={16} className="shrink-0 text-indigo-600 transition group-hover:translate-x-0.5 dark:text-indigo-400" aria-hidden="true" />
+            <ArrowRight size={16} className="shrink-0 text-emerald-600 transition group-hover:translate-x-0.5 dark:text-emerald-400" aria-hidden="true" />
           </Link>
         )}
       </header>

@@ -32,13 +32,13 @@ export function SaitoCatalog({
             type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
               filter === f
-                ? "border-indigo-600 bg-indigo-600 text-white"
-                : "border-zinc-300 text-zinc-700 hover:border-indigo-400 hover:text-indigo-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-indigo-400"
+                ? "border-emerald-700 bg-emerald-700 text-white"
+                : "border-zinc-300 text-zinc-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-emerald-400"
             }`}
           >
-            {f} <span className={filter === f ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}>({count(f)})</span>
+            {f} <span className={filter === f ? "text-emerald-100" : "text-zinc-500 dark:text-zinc-400"}>({count(f)})</span>
           </button>
         ))}
       </div>
@@ -61,7 +61,7 @@ export function SaitoCatalog({
                   key={p.slug}
                   {...modif("saito", ["extensions", p.slug])}
                   hidden={!matches(p)}
-                  className="relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+                  className="relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-emerald-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
                 >
                   <div className="flex items-start gap-4">
                     <SaitoMark size={52} />
@@ -70,7 +70,7 @@ export function SaitoCatalog({
                         {/* Lien étendu à toute la carte ; « Essayer en ligne » passe au-dessus (z-10) */}
                         <Link
                           href={`/saito/${p.slug}`}
-                          className="rounded after:absolute after:inset-0 after:rounded-2xl hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:hover:text-indigo-400"
+                          className="rounded after:absolute after:inset-0 after:rounded-2xl hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:hover:text-emerald-400"
                         >
                           {p.name}
                         </Link>
@@ -86,7 +86,7 @@ export function SaitoCatalog({
                   </div>
                   <div className="flex-1" />
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
-                    <span className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400" aria-hidden="true">
+                    <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true">
                       <BookOpen size={15} />
                       Documentation
                     </span>
@@ -95,7 +95,7 @@ export function SaitoCatalog({
                         href={p.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative z-10 inline-flex items-center gap-1.5 text-zinc-600 underline-offset-4 hover:text-indigo-700 hover:underline dark:text-zinc-400 dark:hover:text-indigo-400"
+                        className="relative z-10 inline-flex items-center gap-1.5 text-zinc-600 underline-offset-4 hover:text-emerald-700 hover:underline dark:text-zinc-400 dark:hover:text-emerald-400"
                       >
                         <FlaskConical size={15} aria-hidden="true" />
                         Essayer en ligne
