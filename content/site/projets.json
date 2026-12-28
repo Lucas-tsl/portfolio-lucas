@@ -1141,7 +1141,7 @@
       "title": "Pilotage — mon PC fixe piloté depuis le Mac",
       "id": "pilotage-mac",
       "summary": "Une app Mac pour piloter mon PC fixe par SSH : sites de test, fichiers, versions à publier, surveillance et coffre Touch ID.",
-      "description": "J'ai créé cette app pour gagner du temps sur mes tâches de tous les jours et profiter des performances de mon PC fixe (Ryzen 7 5800X, 32 Go de mémoire, RTX 4060) depuis mon MacBook, même loin de chez moi. Elle réunit au même endroit ce que je faisais à la main : ouvrir un terminal, lancer les sites de test Docker, copier des fichiers, comparer les versions de mes extensions avec WordPress.org et surveiller mes sites. Tout passe par SSH, sans programme à installer sur le PC ni port ouvert sur la box. Projet personnel, dépôt privé.",
+      "description": "J'ai créé cette app pour gagner du temps sur mes tâches de tous les jours et profiter des performances de mon PC fixe (Ryzen 7 5800X, 32 Go de mémoire, RTX 4060) depuis mon MacBook Pro M1 (8 Go), même loin de chez moi. Elle réunit au même endroit ce que je faisais à la main : ouvrir un terminal, lancer les sites de test Docker, copier des fichiers, comparer les versions de mes extensions avec WordPress.org et surveiller mes sites. Tout passe par SSH, sans programme à installer sur le PC ni port ouvert sur la box. Projet personnel, dépôt privé.",
       "role": "Conception, développement et design",
       "context": "perso",
       "status": "Actif",
