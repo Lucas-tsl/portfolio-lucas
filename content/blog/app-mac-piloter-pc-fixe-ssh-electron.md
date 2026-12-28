@@ -96,4 +96,4 @@ Comment tester automatiquement une app qui a besoin d'un PC Windows allumé ? J'
 - **Montrer la commande.** Les actions lancées sur le PC sont notées dans un journal. Je sais ce qui a été fait, et je pourrais le refaire à la main.
 - **Décider de ce que l'app ne fera pas.** Un clic peut lancer un conteneur. Il ne doit pas suffire à publier une extension.
 
-J'ai développé Pilotage avec l'aide de Claude Code, ce qui explique le rythme : quatre versions en deux jours, de la 0.5.0 à la 0.7.0. L'app est faite pour mes machines et son code reste privé, mais [sa fiche projet](/projects/pilotage-mac) en montre davantage.
+L'app a connu quatre versions en deux jours, de la 0.5.0 à la 0.7.0. Elle est faite pour mes machines et son code reste privé, mais [sa fiche projet](/projects/pilotage-mac) en montre davantage.
