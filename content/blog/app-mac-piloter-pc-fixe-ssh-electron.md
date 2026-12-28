@@ -11,7 +11,13 @@ status: "Publié"
 
 Mes boutiques de test WordPress et PrestaShop tournent dans Docker, sur un PC fixe sous Windows. Moi, je suis souvent sur un MacBook, et pas toujours dans la même maison que le PC.
 
-La première solution tenait en une commande : `ssh pc`. Une clé, un réseau privé avec [Tailscale](https://tailscale.com), aucun port ouvert sur la box, et j'avais un terminal du PC sur le Mac. Mais pour ouvrir une boutique, il fallait encore connaître son port, créer un tunnel et garder une fenêtre ouverte. Pour savoir si une extension attendait d'être publiée, il fallait regarder ailleurs.
+## Pourquoi j'ai voulu créer cette app
+
+Mon but était simple : gagner du temps sur mes tâches de tous les jours. Lancer un site de test, récupérer un fichier, vérifier qu'un site répond, voir si une extension est à mettre à jour : rien de difficile, mais chaque geste se faisait à un endroit différent.
+
+Il me fallait d'abord un accès à mon PC fixe depuis le terminal du Mac, même quand je ne suis pas chez moi. Une commande a suffi : `ssh pc`. Une clé, un réseau privé avec [Tailscale](https://tailscale.com), aucun port ouvert sur la box, et j'avais un terminal du PC sur le Mac.
+
+L'accès était réglé, pas le quotidien. Pour ouvrir une boutique, il fallait encore connaître son port, créer un tunnel et garder une fenêtre ouverte. Et je voulais aussi voir l'état de mes sites d'un coup d'œil, sans avoir à le chercher.
 
 J'ai donc construit **Pilotage**, une app Mac qui réunit tout cela.
 
