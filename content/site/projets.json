@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23",
+  "maj": "2026-12-28",
   "projets": [
     {
       "title": "La ville du Groupe Novi — visite 3D multijoueur",
@@ -1134,6 +1134,106 @@
         {
           "id": "salonos",
           "label": "SalonOS — la même idée pour la TV du salon"
+        }
+      ]
+    },
+    {
+      "title": "Pilotage — mon PC fixe piloté depuis le Mac",
+      "id": "pilotage-mac",
+      "summary": "Une app Mac pour piloter mon PC fixe par SSH : sites de test, fichiers, versions à publier, surveillance et coffre Touch ID.",
+      "description": "Une app Mac qui réunit ce que je faisais à la main entre mon MacBook et mon PC fixe sous Windows : ouvrir un terminal, lancer les sites de test Docker, copier des fichiers, comparer les versions de mes extensions avec WordPress.org et surveiller mes sites. Tout passe par SSH, sans programme à installer sur le PC ni port ouvert sur la box. Projet personnel, dépôt privé.",
+      "role": "Conception, développement et design",
+      "context": "perso",
+      "status": "Actif",
+      "category": "Application",
+      "year": "2026",
+      "technologies": [
+        "Electron",
+        "JavaScript",
+        "Node.js",
+        "SSH",
+        "PowerShell",
+        "Docker",
+        "Swift",
+        "Lighthouse",
+        "GitHub Actions"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "internal": true,
+      "highlights": [
+        "Vue d'ensemble qui commence par ce qui demande une action : site en panne, sauvegarde manquée, version à publier, pull request oubliée",
+        "Conteneurs Docker du PC lancés, arrêtés ou ouverts en un clic : un tunnel SSH rend le site visible sur ce Mac seulement",
+        "Fichiers copiés dans les deux sens par glisser-déposer, dossier du PC ouvert dans VS Code et terminal intégré",
+        "Envoi des extensions vers WordPress.org préparé dans l'app, mais toujours confirmé au clavier : elle ne peut pas publier seule",
+        "Surveillance des sites avec un second essai et un contrôle de la connexion du Mac, pour éviter les fausses alertes",
+        "Mesure de la vitesse avec Lighthouse, contrôles SEO et visibilité dans les réponses des IA",
+        "Coffre de mots de passe chiffré, ouvert par Touch ID, dont la clé reste dans la puce de sécurité du Mac",
+        "Icône dans la barre du Mac, mode clair ou sombre, reconnexion après une veille et mise à jour depuis l'app avec contrôle de l'empreinte du fichier"
+      ],
+      "challenge": "Donner des boutons à des commandes qui agissent sur un autre ordinateur, sans ouvrir de faille ni permettre une erreur irréversible : noms de fichiers jamais lus comme du code, clé SSH pour seul accès, et une publication sur WordPress.org qui demande toujours un accord tapé au clavier.",
+      "result": "Quatre versions en deux jours, de la 0.5.0 à la 0.7.0. Les tests automatiques se connectent à un faux PC (vrai serveur SSH, PowerShell et fausse commande Docker), et chaque pull request installe puis met à jour l'app sur un vrai Mac.",
+      "timeline": [
+        {
+          "date": "27 décembre 2026",
+          "label": "Version 0.5.0",
+          "description": "Connexion au PC, vue d'ensemble, dépôts, surveillance des sites et icône dans la barre du Mac."
+        },
+        {
+          "date": "28 décembre 2026",
+          "label": "Version 0.6",
+          "description": "Onglets Conteneurs et Fichiers, ouverture dans VS Code, reconnexion automatique et tests avant chaque publication."
+        },
+        {
+          "date": "28 décembre 2026",
+          "label": "Version 0.7.0",
+          "description": "Coffre ouvert par Touch ID, mode clair et mise à jour depuis l'app."
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/projects/pilotage-mac/vue-ensemble.webp",
+          "alt": "Vue d'ensemble de Pilotage : huit tuiles, une extension à envoyer, l'état de la sauvegarde et la santé du PC",
+          "width": 1600,
+          "height": 1040,
+          "caption": "La vue d'ensemble (données de démonstration)"
+        },
+        {
+          "src": "/images/projects/pilotage-mac/conteneurs.webp",
+          "alt": "Onglet Conteneurs : boutiques WordPress et PrestaShop de test avec les boutons Ouvrir, Arrêter et Lancer",
+          "width": 1600,
+          "height": 933,
+          "caption": "Les sites de test du PC (données de démonstration)"
+        },
+        {
+          "src": "/images/projects/pilotage-mac/envoi.webp",
+          "alt": "Écran d'envoi vers WordPress.org : six étapes et un terminal qui attend que l'on tape OUI",
+          "width": 1600,
+          "height": 933,
+          "caption": "Un envoi, confirmé au clavier (données de démonstration)"
+        },
+        {
+          "src": "/images/projects/pilotage-mac/surveillance.webp",
+          "alt": "Onglet Surveillance en mode clair : deux sites en ligne, une panne passée et les réglages",
+          "width": 1600,
+          "height": 907,
+          "caption": "La surveillance, en mode clair (données de démonstration)"
+        },
+        {
+          "src": "/images/projects/pilotage-mac/coffre.webp",
+          "alt": "Coffre de mots de passe ouvert, en mode clair : trois entrées fictives avec les boutons Copier, Modifier et Supprimer",
+          "width": 1600,
+          "height": 667,
+          "caption": "Le coffre ouvert par Touch ID (données de démonstration)"
+        }
+      ],
+      "articles": [
+        "app-mac-piloter-pc-fixe-ssh-electron"
+      ],
+      "related": [
+        {
+          "id": "perfmanager",
+          "label": "PerfManager + PerfDeck — le PC de stream piloté depuis le téléphone"
         }
       ]
     },
