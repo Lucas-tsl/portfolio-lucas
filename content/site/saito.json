@@ -120,7 +120,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.2",
+      "version": "1.0.3",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -163,7 +163,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.1.1",
+      "version": "1.1.2",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -171,7 +171,7 @@
         "WooCommerce (optionnel, pour les codes promo)"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-calendar-event/",
-      "versionWordpressOrg": "1.1.1",
+      "versionWordpressOrg": "1.1.2",
       "githubUrl": "https://github.com/Lucas-tsl/saito-calendar-event",
       "playground": {
         "plugins": [
