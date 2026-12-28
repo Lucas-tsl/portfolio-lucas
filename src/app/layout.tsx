@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ErrorBoundary } from "@/components/providers/error-boundary";
@@ -9,6 +8,7 @@ import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
 import { CommandPaletteLoader } from "@/components/shared/command-palette-loader";
 import { A11yProvider } from "@/context/accessibility";
+import { CloudflareAnalytics } from "@/components/shared/cloudflare-analytics";
 import { Mesure } from "@/components/shared/mesure";
 import { BarreAdminLoader } from "@/components/admin/barre-admin-loader";
 import { BackToTop } from "@/components/shared/back-to-top";
@@ -141,13 +141,7 @@ export default function RootLayout({
         {/* Rien pour les visiteurs : la barre ne se charge que sur un appareil déjà connecté à /admin */}
         <BarreAdminLoader />
         {/* Cloudflare Web Analytics — sans cookie, jeton public (Web Analytics > lucas-troteseil.fr) */}
-        {CF_BEACON_TOKEN && (
-          <Script
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
-            strategy="afterInteractive"
-          />
-        )}
+        {CF_BEACON_TOKEN && <CloudflareAnalytics token={CF_BEACON_TOKEN} />}
       </body>
     </html>
   );

@@ -28,6 +28,8 @@ const LIENS_PAR_JOUR = 10; // le quota d'e-mails du jour sert d'abord au formula
 const ETAPE_COOKIE = "__Host-lt-etape"; // lien reçu par e-mail validé, deuxième facteur attendu
 const ETAPE_MINUTES = 10;
 const RECENT_MINUTES = 15;
+const APPAREIL_COOKIE = "__Host-lt-appareil"; // navigateur de Lucas : ses visites ne sont pas comptées, même session expirée
+const APPAREIL_JOURS = 400; // le maximum accepté par les navigateurs, renouvelé à chaque passage
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/; // 32 octets en base64url
 
 const encoder = new TextEncoder();
@@ -95,6 +97,16 @@ async function poserCookie(nom: string, usage: string, secondes: number): Promis
 /** Vrai si la requête porte un cookie de session valide et non expiré */
 export async function isAdmin(): Promise<boolean> {
   return (await lireCookie(SESSION_COOKIE, "admin")) !== null;
+}
+
+/** Reconnaît ce navigateur comme celui de Lucas. Ne donne aucun droit : sert seulement à ne pas compter ses visites. */
+export async function marquerAppareil(): Promise<void> {
+  (await cookies()).set(APPAREIL_COOKIE, "1", { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: APPAREIL_JOURS * 86_400 });
+}
+
+/** Vrai si la visite vient de Lucas : connecté, ou déjà connecté un jour depuis ce navigateur */
+export async function visiteDeLucas(): Promise<boolean> {
+  return (await cookies()).get(APPAREIL_COOKIE)?.value === "1" || isAdmin();
 }
 
 /** Connexion faite il y a moins de 15 minutes : exigée pour changer les clés d'accès */
@@ -195,6 +207,7 @@ export async function consumeLoginToken(token: string): Promise<boolean> {
 /** Ouvre une session de SESSION_DAYS jours (cookie signé) */
 export async function startSession(): Promise<boolean> {
   if (!(await poserCookie(SESSION_COOKIE, "admin", SESSION_DAYS * 86_400))) return false;
+  await marquerAppareil();
   (await cookies()).delete({ name: ETAPE_COOKIE, path: "/", secure: true });
   return true;
 }

@@ -1,6 +1,6 @@
 // Compteurs anonymes des pages du portfolio (src/lib/portfolio-stats.ts). Envoyés par src/components/shared/mesure.tsx.
 import { NextRequest, NextResponse } from "next/server";
-import { isAdmin } from "@/lib/admin-auth";
+import { visiteDeLucas } from "@/lib/admin-auth";
 import { enregistrer, lireMesure } from "@/lib/portfolio-stats";
 
 const vide = (status: number) => new NextResponse(null, { status });
@@ -23,8 +23,8 @@ export async function POST(req: NextRequest) {
   const origine = req.headers.get("origin");
   if (!origine || !URL.canParse(origine) || new URL(origine).host !== req.headers.get("host")) return vide(403);
   if (tropDenvois(req.headers.get("cf-connecting-ip") ?? "local")) return vide(429);
-  // Les visites de Lucas, connecté à son espace privé, ne sont pas comptées
-  if (await isAdmin()) return vide(204);
+  // Les visites de Lucas ne sont pas comptées
+  if (await visiteDeLucas()) return vide(204);
 
   const texte = await req.text();
   if (texte.length > 1000) return vide(413);

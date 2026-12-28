@@ -1,5 +1,6 @@
 // Compteurs anonymes du mini-jeu /ville : POST pour envoyer, GET pour lire le résumé des 30 derniers jours.
 import { NextRequest, NextResponse } from "next/server";
+import { visiteDeLucas } from "@/lib/admin-auth";
 import { parseEvents, recordEvents, summary } from "@/lib/ville-stats";
 
 // Envois acceptés seulement depuis le jeu lui-même
@@ -33,6 +34,8 @@ export async function POST(req: NextRequest) {
   if (!sameSite(req)) return new NextResponse(null, { status: 403 });
   const ip = req.headers.get("cf-connecting-ip") ?? "local";
   if (limited(ip)) return new NextResponse(null, { status: 429 });
+  // Les visites de Lucas ne sont pas comptées
+  if (await visiteDeLucas()) return new NextResponse(null, { status: 204 });
   const text = await req.text();
   if (text.length > 16_000) return new NextResponse(null, { status: 413 });
   let body: unknown;
