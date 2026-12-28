@@ -15,6 +15,19 @@ Mes boutiques de test WordPress et PrestaShop tournent dans Docker, sur un PC fi
 
 Mon but était simple : gagner du temps sur mes tâches de tous les jours. Lancer un site de test, récupérer un fichier, vérifier qu'un site répond, voir si une extension est à mettre à jour : rien de difficile, mais chaque geste se faisait à un endroit différent.
 
+L'autre raison, ce sont les performances. Mon PC fixe est ma machine la plus puissante, et je voulais en profiter depuis le Mac plutôt que d'y refaire toute l'installation :
+
+| | Mon PC fixe |
+| --- | --- |
+| Processeur | AMD Ryzen 7 5800X, 8 cœurs et 16 threads |
+| Mémoire | 32 Go de DDR4 |
+| Carte graphique | NVIDIA GeForce RTX 4060, 8 Go |
+| Disque | SSD NVMe de 1 To |
+| Système | Windows 11 Professionnel |
+| Conteneurs | Docker Desktop, avec WSL 2 |
+
+Cette puissance sert surtout à mon banc d'essai. Mes extensions doivent marcher sur des boutiques récentes comme sur des anciennes, alors j'en garde sept prêtes à démarrer : une sous WordPress 7.2, et six sous PrestaShop, de la version 1.7.5 à la 9.2. Elles couvrent PHP de la version 7.1 à la 8.5. Tout cela tourne sur le PC, et le Mac n'a qu'à afficher le résultat.
+
 Il me fallait d'abord un accès à mon PC fixe depuis le terminal du Mac, même quand je ne suis pas chez moi. Une commande a suffi : `ssh pc`. Une clé, un réseau privé avec [Tailscale](https://tailscale.com), aucun port ouvert sur la box, et j'avais un terminal du PC sur le Mac.
 
 L'accès était réglé, pas le quotidien. Pour ouvrir une boutique, il fallait encore connaître son port, créer un tunnel et garder une fenêtre ouverte. Et je voulais aussi voir l'état de mes sites d'un coup d'œil, sans avoir à le chercher.
