@@ -17,14 +17,17 @@ Mon but était simple : gagner du temps sur mes tâches de tous les jours. Lance
 
 L'autre raison, ce sont les performances. Mon PC fixe est ma machine la plus puissante, et je voulais en profiter depuis le Mac plutôt que d'y refaire toute l'installation :
 
-| | Mon PC fixe |
-| --- | --- |
-| Processeur | AMD Ryzen 7 5800X, 8 cœurs et 16 threads |
-| Mémoire | 32 Go de DDR4 |
-| Carte graphique | NVIDIA GeForce RTX 4060, 8 Go |
-| Disque | SSD NVMe de 1 To |
-| Système | Windows 11 Professionnel |
-| Conteneurs | Docker Desktop, avec WSL 2 |
+| | Mon PC fixe | Mon Mac |
+| --- | --- | --- |
+| Modèle | PC de bureau | MacBook Pro 13 pouces (2020) |
+| Processeur | AMD Ryzen 7 5800X, 8 cœurs et 16 threads | Apple M1, 8 cœurs |
+| Mémoire | 32 Go de DDR4 | 8 Go, partagés avec la partie graphique |
+| Carte graphique | NVIDIA GeForce RTX 4060, 8 Go | Intégrée à la puce M1 |
+| Disque | SSD NVMe de 1 To | SSD de 500 Go |
+| Système | Windows 11 Professionnel | macOS Tahoe 26 |
+| Rôle | Docker Desktop avec WSL 2, sites de test | Pilotage, terminal et éditeur |
+
+La mémoire fait la plus grande différence : 32 Go d'un côté, 8 Go de l'autre. Le PC a donc bien plus de place pour les conteneurs, et le Mac garde la sienne pour le reste.
 
 Cette puissance sert surtout à mon banc d'essai. Mes extensions doivent marcher sur des boutiques récentes comme sur des anciennes, alors j'en garde sept prêtes à démarrer : une sous WordPress 7.2, et six sous PrestaShop, de la version 1.7.5 à la 9.2. Elles couvrent PHP de la version 7.1 à la 8.5. Tout cela tourne sur le PC, et le Mac n'a qu'à afficher le résultat.
 
