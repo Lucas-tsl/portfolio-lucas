@@ -41,7 +41,7 @@ Pour chaque feature ou fix :
 - Courses (`/admin/outils/courses`) : recettes, articles et prix estimés dans `src/lib/outils-perso/recettes.ts`, menus et liste calculés par `courses.ts`. Le site du drive refuse la navigation automatique : la liste y est saisie à la main
 - Fiches de paie en PDF (`/admin/outils/paie`) : lues dans le navigateur avec pdfjs-dist (`lire-pdf.ts`), montants repérés par `src/lib/outils-perso/fiche-pdf.ts`. Le fichier et son texte ne doivent jamais partir vers le serveur. pdfjs reste hors du paquet du Worker (import conditionnel)
 - Connexion à l'admin : `src/lib/admin-auth.ts` (lien par e-mail, session) et `src/lib/admin-cles.ts` (clés d'accès, codes de secours). Toute action qui touche aux clés passe par `peutChanger` (`src/app/admin/securite/actions.ts`)
-- `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois)
+- `src/lib/portfolio-stats.ts` : statistiques anonymes (table D1 `portfolio_stats`, totaux par jour, 13 mois). Les visites de Lucas ne sont comptées ni ici, ni dans la ville, ni par Cloudflare : `visiteDeLucas` (`admin-auth.ts`) et `REPERE_APPAREIL` reconnaissent tout navigateur déjà connecté à l'admin
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog)
 - `content/blog/` — articles en Markdown. Extrait sonore : `<audio controls preload="none" src="/audio/blog/…" aria-label="…"></audio>`
 - `src/lib/og-image.tsx` — template partagé pour les OG images

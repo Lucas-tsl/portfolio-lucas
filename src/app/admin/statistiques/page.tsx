@@ -34,7 +34,7 @@ export default async function StatistiquesPage({ searchParams }: { searchParams:
   }
 
   return (
-    <AdminShell current="/admin/statistiques" titre="Statistiques" intro="Les pages du portfolio, hors ville 3D. Les visites faites en étant connecté ici ne sont pas comptées.">
+    <AdminShell current="/admin/statistiques" titre="Statistiques" intro="Les pages du portfolio, hors ville 3D. Vos visites ne sont pas comptées sur les navigateurs où vous vous êtes déjà connecté ici.">
       <nav aria-label="Période" className="mt-6 flex flex-wrap gap-2">
         {PERIODES.map((p) => (
           <Link
