@@ -136,7 +136,7 @@ export default async function ProjectDetailPage({
           {project.internal && (
             <span
               title="Outil interne, dépôt privé"
-              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
             >
               <Lock size={11} aria-hidden="true" />
               Interne

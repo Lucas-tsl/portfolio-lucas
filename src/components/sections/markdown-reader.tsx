@@ -2,6 +2,7 @@ import { marked, Renderer } from "marked";
 import { markedHighlight } from "marked-highlight";
 import hljs from "highlight.js/lib/common";
 import sanitizeHtml from "sanitize-html";
+import type { Tailles } from "@/lib/images-articles";
 
 // Inject id attributes on h2/h3 so the TOC can link to them
 const renderer = new Renderer();
@@ -51,10 +52,16 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 };
 
 /** Markdown → HTML nettoyé. Sert aussi à l'aperçu des articles dans /admin. */
-export function renderMarkdown(body: string): string {
+export function renderMarkdown(body: string, tailles: Tailles = {}): string {
   const raw = marked.parse(body, { renderer }) as string;
   // Blocs de code qui débordent : atteignables au clavier pour les faire défiler
-  return sanitizeHtml(raw, SANITIZE_OPTIONS).replace(/<pre(?=[ >])/g, '<pre tabindex="0"');
+  return sanitizeHtml(raw, SANITIZE_OPTIONS)
+    .replace(/<pre(?=[ >])/g, '<pre tabindex="0"')
+    // Images chargées à l'approche ; leur taille réserve la place, donc le texte ne saute pas
+    .replace(/<img src="([^"]+)"/g, (img, src: string) => {
+      const t = tailles[src];
+      return t ? `${img} loading="lazy" width="${t.width}" height="${t.height}"` : img;
+    });
 }
 
 export function MarkdownReader({
@@ -63,14 +70,16 @@ export function MarkdownReader({
   body,
   metadata,
   naked = false,
+  tailles,
 }: {
   title: string;
   summary?: string;
   body: string;
   metadata: Array<[string, string | string[] | undefined]>;
   naked?: boolean;
+  tailles?: Tailles;
 }) {
-  const htmlBody = renderMarkdown(body);
+  const htmlBody = renderMarkdown(body, tailles);
 
   const content = (
     <>
