@@ -36,7 +36,7 @@
   },
   "confidentialite": {
     "titre": "Politique de confidentialité",
-    "intro": "Dernière mise à jour : 26 décembre 2026",
+    "intro": "Dernière mise à jour : 28 décembre 2026",
     "sections": [
       {
         "titre": "Responsable du traitement",
@@ -44,7 +44,7 @@
       },
       {
         "titre": "Données collectées",
-        "texte": "Le formulaire de contact enregistre uniquement ce que vous y saisissez :\n\n- **Nom** — pour personnaliser la réponse\n- **Adresse email** — pour répondre à la demande\n- **Message** — contenu de la demande\n\nLe forum, la ville du Groupe Novi et le miroir d'essayage sont décrits plus bas.\n\nAucune donnée n'est collectée à des fins de prospection, de profilage ou de revente."
+        "texte": "Le formulaire de contact enregistre uniquement ce que vous y saisissez et la date de votre demande :\n\n- **Nom** — pour personnaliser la réponse\n- **Adresse email** — pour répondre à la demande\n- **Sujet, formation éventuellement choisie et message** — contenu de la demande\n\nLe forum, la ville du Groupe Novi et le miroir d'essayage sont décrits plus bas.\n\nAucune donnée n'est collectée à des fins de prospection, de profilage ou de revente."
       },
       {
         "titre": "Finalité et base légale",
@@ -56,7 +56,7 @@
       },
       {
         "titre": "Durée de conservation",
-        "texte": "Les données du formulaire de contact sont conservées pendant une durée maximale de **3 ans** à compter de la dernière interaction, puis supprimées automatiquement de la base de suivi. Une copie de sauvegarde, gardée huit semaines au plus sur un ordinateur du propriétaire du site, permet de les récupérer après une panne. Les durées propres au forum et à la ville sont indiquées dans leurs sections."
+        "texte": "Les données du formulaire de contact sont conservées pendant une durée maximale de **3 ans** à compter de la dernière interaction, puis supprimées automatiquement de la base de suivi. Une copie de sauvegarde, gardée huit semaines au plus sur un ordinateur du propriétaire du site, permet de les récupérer après une panne. Cette copie contient aussi les messages du forum : une donnée effacée du site, adresse IP comprise, peut donc y rester encore huit semaines au plus. Les durées propres au forum et à la ville sont indiquées dans leurs sections."
       },
       {
         "titre": "Vos droits",
