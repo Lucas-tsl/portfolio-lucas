@@ -77,11 +77,9 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     type: "website",
   },
+  // Sans titre ni description ici : Next reprend ceux de chaque page (openGraph) au lieu de ceux de l'accueil
   twitter: {
     card: "summary_large_image",
-    title: "Lucas Troteseil | Portfolio",
-    description:
-      "Chef de projet Data / IA et Développeur Web basé à Bordeaux. Expertise Next.js, WordPress, SEO technique et IA appliquée.",
     creator: "@lucastsl",
   },
   robots: {

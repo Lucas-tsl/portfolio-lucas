@@ -17,7 +17,7 @@ Mon but était simple : gagner du temps sur mes tâches de tous les jours. Lance
 
 L'autre raison, ce sont les performances. Mon PC fixe est ma machine la plus puissante, et je voulais en profiter depuis le Mac plutôt que d'y refaire toute l'installation :
 
-| | Mon PC fixe | Mon Mac |
+| Élément | Mon PC fixe | Mon Mac |
 | --- | --- | --- |
 | Modèle | PC de bureau | MacBook Pro 13 pouces (2020) |
 | Processeur | AMD Ryzen 7 5800X, 8 cœurs et 16 threads | Apple M1, 8 cœurs |

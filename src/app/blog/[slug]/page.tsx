@@ -8,6 +8,7 @@ import { BlogToc } from "@/components/blog/blog-toc";
 import { BlogShare } from "@/components/blog/blog-share";
 import { readContentDirectory, readContentDocument } from "@/lib/content";
 import { getPagesLinkingTo } from "@/lib/internal-links";
+import { taillesDesImages } from "@/lib/images-articles";
 import { extractToc, getReadingTime } from "@/lib/blog-utils";
 import { BASE_URL } from "@/lib/site";
 import { modif, modifArticle } from "@/lib/contenus/reperes";
@@ -207,6 +208,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <MarkdownReader
               title=""
               body={post.body}
+              tailles={taillesDesImages(post.body)}
               metadata={[]}
               naked
             />
