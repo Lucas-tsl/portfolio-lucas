@@ -1141,7 +1141,7 @@
       "title": "Pilotage — mon PC fixe piloté depuis le Mac",
       "id": "pilotage-mac",
       "summary": "Une app Mac pour piloter mon PC fixe par SSH : sites de test, fichiers, versions à publier, surveillance et coffre Touch ID.",
-      "description": "Une app Mac qui réunit ce que je faisais à la main entre mon MacBook et mon PC fixe sous Windows : ouvrir un terminal, lancer les sites de test Docker, copier des fichiers, comparer les versions de mes extensions avec WordPress.org et surveiller mes sites. Tout passe par SSH, sans programme à installer sur le PC ni port ouvert sur la box. Projet personnel, dépôt privé.",
+      "description": "J'ai créé cette app pour gagner du temps sur mes tâches de tous les jours et profiter des performances de mon PC fixe (Ryzen 7 5800X, 32 Go de mémoire, RTX 4060) depuis mon MacBook, même loin de chez moi. Elle réunit au même endroit ce que je faisais à la main : ouvrir un terminal, lancer les sites de test Docker, copier des fichiers, comparer les versions de mes extensions avec WordPress.org et surveiller mes sites. Tout passe par SSH, sans programme à installer sur le PC ni port ouvert sur la box. Projet personnel, dépôt privé.",
       "role": "Conception, développement et design",
       "context": "perso",
       "status": "Actif",
@@ -1163,6 +1163,7 @@
       "internal": true,
       "highlights": [
         "Vue d'ensemble qui commence par ce qui demande une action : site en panne, sauvegarde manquée, version à publier, pull request oubliée",
+        "Banc d'essai de sept boutiques sur le PC, sous Windows 11 et Docker : WordPress 7.2 et PrestaShop de la 1.7.5 à la 9.2, avec PHP de la 7.1 à la 8.5",
         "Conteneurs Docker du PC lancés, arrêtés ou ouverts en un clic : un tunnel SSH rend le site visible sur ce Mac seulement",
         "Fichiers copiés dans les deux sens par glisser-déposer, dossier du PC ouvert dans VS Code et terminal intégré",
         "Envoi des extensions vers WordPress.org préparé dans l'app, mais toujours confirmé au clavier : elle ne peut pas publier seule",
