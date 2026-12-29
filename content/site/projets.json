@@ -1195,11 +1195,18 @@
           "caption": "Un texte placé derrière le sujet"
         },
         {
-          "src": "/images/projects/pictureapp/avant-apres.webp",
-          "alt": "Photo de slackline avant et après la retouche automatique",
-          "width": 794,
-          "height": 613,
-          "caption": "Avant et après la retouche automatique"
+          "src": "/images/projects/pictureapp/avant-apres-montagne.webp",
+          "alt": "Photo de slackline en montagne, avant et après la retouche automatique",
+          "width": 1600,
+          "height": 1212,
+          "caption": "Avant et après, en montagne"
+        },
+        {
+          "src": "/images/projects/pictureapp/avant-apres-lac.webp",
+          "alt": "Photo de slackline devant un lac, avant et après la retouche automatique",
+          "width": 1600,
+          "height": 1444,
+          "caption": "Avant et après, devant un lac"
         }
       ],
       "resources": [
