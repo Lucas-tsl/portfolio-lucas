@@ -458,7 +458,7 @@
       "category": "infra",
       "what": "Paiement en ligne.",
       "when": "Quand une application doit encaisser directement.",
-      "how": "Intégré à l'application mobile NOVI, en lien avec les catalogues WooCommerce et PrestaShop.",
+      "how": "En cours d'intégration dans le prototype de l'application mobile NOVI, où le paiement est encore simulé.",
       "related": {
         "href": "/projects/novi-app",
         "label": "NOVI App"
