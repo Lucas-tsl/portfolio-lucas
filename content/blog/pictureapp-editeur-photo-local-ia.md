@@ -72,4 +72,4 @@ Les versions Windows et Mac sont construites et publiées automatiquement par Gi
 
 Qu'on peut obtenir un logiciel de niveau professionnel en pilotant bien une IA : savoir décrire précisément un besoin, fournir de vraies données de test, vérifier chaque rendu et refuser ce qui n'est pas au niveau.
 
-Le code reste privé, mais [la fiche du projet](/projects/pictureapp) en résume les fonctions et les résultats.
+Le code reste privé, mais [la fiche du projet](/projects/pictureapp) et [la présentation sur GitHub](https://github.com/Lucas-tsl/Lucas-tsl/tree/main/projets/pictureapp#readme) en montrent les fonctions et les résultats.
