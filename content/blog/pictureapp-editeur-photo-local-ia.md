@@ -52,9 +52,11 @@ Pour vérifier que cela marche, j'ai mis de côté 3 750 photos que le modèle n
 
 Le modèle fait mieux que les trois autres méthodes, et il améliore la photo dans les 17 familles.
 
-![La même photo avant et après la retouche automatique : les couleurs et la lumière sont plus marquées](/images/projects/pictureapp/avant-apres.webp)
+![Slackline en montagne, avant et après la retouche automatique : les couleurs et la lumière sont plus marquées](/images/projects/pictureapp/avant-apres-montagne.webp)
 
-*Avant et après la retouche automatique.*
+![Slackline devant un lac, avant et après la retouche automatique : le ciel est plus profond et la montagne ressort mieux](/images/projects/pictureapp/avant-apres-lac.webp)
+
+*Deux photos, avant et après la retouche automatique.*
 
 ## Deux machines, une application
 
