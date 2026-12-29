@@ -480,6 +480,7 @@
     {
       "title": "Plugin Client Review (WordPress)",
       "id": "client-review-plugin",
+      "retired": true,
       "summary": "Collecte, modération et affichage des avis clients sur WordPress, avec balisage schema.org pour les étoiles dans Google.",
       "description": "Solution sur-mesure de gestion d'avis clients pour WordPress. Collecte, modération et affichage des avis avec schema markup intégré pour améliorer le SEO et le taux de clics dans les SERP.",
       "role": "Développeur Full-Stack",
@@ -862,6 +863,7 @@
     {
       "title": "Review Automator",
       "id": "review-automator",
+      "retired": true,
       "summary": "Automate Python et Playwright qui publie les avis clients programmés dans un Google Sheet, sans intervention manuelle.",
       "description": "Automate Python qui publie les avis clients programmés sur Physiomins, sans intervention manuelle. Lit un Google Sheet planning (statut, date), puis pilote Playwright pour remplir et soumettre le formulaire d'avis en simulant une navigation humaine. Outil interne au Groupe NOVI, dépôt privé.",
       "role": "Développeur Python / Automatisation",

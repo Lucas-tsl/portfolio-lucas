@@ -4,7 +4,8 @@ import projets from "../../content/site/projets.json";
 
 // À part de portfolio-data.ts : ces textes pèsent lourd, et un composant client qui les importe les fait télécharger au visiteur.
 // Un composant client les reçoit donc en propriété, réduits à ce qu'il affiche (la palette de recherche, chargée à l'usage, fait exception).
-export const projects = projets.projets as Project[];
+// Une fiche retirée (« Retirer du site » dans l'admin) garde ses textes mais n'apparaît nulle part.
+export const projects = (projets.projets as Project[]).filter((p) => !p.retired);
 
 export const metrics = profil.chiffres.map((m) => ({ ...m, value: m.value.replace("{projets}", String(projects.length)) }));
 export type Metric = (typeof metrics)[number];

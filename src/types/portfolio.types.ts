@@ -151,6 +151,8 @@ export interface Project {
   images?: ProjectImage[];
   /** Outil interne à usage professionnel, dépôt privé — n'affiche ni bouton Repository ni Voir en ligne */
   internal?: boolean;
+  /** Fiche retirée du site, textes conservés : à décocher dans l'admin pour la remettre en ligne */
+  retired?: boolean;
   /** Quand un même projet existe en plusieurs versions (ex. plugin WordPress + module PrestaShop) */
   variants?: ProjectVariant[];
   /** Documentation et téléchargements (PDF, guide, fichier), affichés sur la page détail */

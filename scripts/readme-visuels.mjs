@@ -15,7 +15,7 @@ const data = (chemin, type) => `data:${type};base64,${fs.readFileSync(chemin).to
 const texte = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
 const { profil, chiffres } = lire("content/site/profil.json");
-const nbProjets = lire("content/site/projets.json").projets.length;
+const nbProjets = lire("content/site/projets.json").projets.filter((p) => !p.retired).length;
 
 const base = `
   @font-face { font-family: Archivo; src: url(${data("src/fonts/archivo-large.woff2", "font/woff2")}); font-weight: 100 900; }

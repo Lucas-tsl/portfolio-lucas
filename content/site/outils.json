@@ -67,10 +67,10 @@
       "category": "dev",
       "what": "Pilotage automatisé de navigateurs (Chromium, Firefox, WebKit).",
       "when": "Quand un site n'offre pas d'API, pour les tests de bout en bout et pour les captures d'écran.",
-      "how": "Un contexte de navigation isolé par tâche, en Python ou en TypeScript : publication d'avis clients, test d'un tunnel de commande jusqu'à la passerelle de paiement, captures des fiches Saito.",
+      "how": "Un contexte de navigation isolé par tâche, en Python ou en TypeScript : test d'un tunnel de commande jusqu'à la passerelle de paiement, captures des fiches Saito.",
       "related": {
-        "href": "/projects/review-automator",
-        "label": "Review Automator"
+        "href": "/projects/lsg-checkout-monitor",
+        "label": "LSG Checkout Monitor"
       }
     },
     {
