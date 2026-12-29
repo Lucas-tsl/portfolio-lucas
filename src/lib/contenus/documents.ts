@@ -33,6 +33,7 @@ const STATUTS = ["Actif", "Disponible", "Déployé", "En production", "Archivé"
 const PROJET: Champ[] = [
   texte("title", "Titre"),
   texte("id", "Identifiant", { format: "identifiant", aide: "Dernière partie de l'adresse. Le changer casse les liens déjà partagés." }),
+  { type: "case", nom: "retired", label: "Retirer du site", aide: "La fiche n'apparaît plus nulle part, ses textes sont gardés. À décocher pour la remettre en ligne." },
   long("summary", "Résumé", { min: 41, max: 140, aide: "Affiché sur les cartes : 41 à 140 caractères." }),
   long("description", "Description"),
   texte("role", "Rôle"),

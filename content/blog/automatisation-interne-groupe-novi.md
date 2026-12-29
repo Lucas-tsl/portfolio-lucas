@@ -1,35 +1,16 @@
 ---
-title: "Trois automatisations internes, trois contraintes non négociables"
-summary: "Un bot qui publie des avis clients, un monitoring qui surveille un tunnel de commande en production, une extension qui affiche des fiches produit — retour sur trois outils internes développés pour le Groupe NOVI, et la règle de sécurité qui a guidé chacun."
-seoTitle: "Trois automatisations internes et leurs garde-fous"
-description: "Un bot d'avis clients, un monitoring de tunnel de commande et une extension Chrome : trois outils internes et la règle de sécurité de chacun."
+title: "Deux automatisations internes, deux contraintes non négociables"
+summary: "Un monitoring qui surveille un tunnel de commande en production, une extension qui affiche des fiches produit : retour sur deux outils internes développés pour le Groupe NOVI, et la règle de sécurité qui a guidé chacun."
+seoTitle: "Deux automatisations internes et leurs garde-fous"
+description: "Un monitoring de tunnel de commande et une extension Chrome : deux outils internes et la règle de sécurité de chacun."
 category: "Automatisation"
-tags: ["automatisation", "playwright", "python", "typescript", "google-sheets", "outillage-interne"]
+tags: ["automatisation", "playwright", "typescript", "google-sheets", "outillage-interne"]
 publishedAt: "2026-08-14"
-updatedAt: "2026-12-10"
+updatedAt: "2026-12-29"
 status: "Publié"
 ---
 
-Trois automatisations, trois besoins différents — publier des avis clients, surveiller un tunnel de commande, afficher une fiche produit — mais un même point commun dans la façon dont je les ai conçues : chacune part d'une contrainte de sécurité ou de fiabilité posée *avant* d'écrire la première ligne de logique métier, pas ajoutée après coup.
-
-## Review Automator : un contexte de navigation par avis, pas un seul pour tous
-
-Le besoin de départ était simple : des avis clients programmés dans un Google Sheet devaient être publiés sur Physiomins le jour dit, sans que quelqu'un ait à le faire à la main chaque matin. Le CMS n'exposait aucune API d'avis — la seule option était de piloter le vrai formulaire du site avec [Playwright](https://playwright.dev/).
-
-La première version utilisait un seul navigateur pour traiter tous les avis du jour à la suite. Elle fonctionnait, jusqu'à ce que des avis se mélangent entre eux — un cookie de session resté actif d'un avis au suivant faussait parfois le formulaire suivant.
-
-La contrainte retenue ensuite : **un contexte incognito Playwright par avis**, sans exception.
-
-```python
-for review in reviews_to_publish:
-    with browser.new_context()  # contexte isolé, aucun état partagé
-        page = context.new_page()
-        # remplissage + soumission du formulaire, propre à cet avis
-```
-
-Chaque avis démarre dans un environnement vierge — aucun cookie, aucun état de formulaire résiduel ne peut fuiter d'un avis au suivant. Le reste de la fiabilisation (fermeture automatique des popups bloquants, gestion du champ email requis) est venu ensuite, en observant les échecs réels en production plutôt qu'en anticipant tous les cas possibles.
-
-Le script lit le planning via Pandas, ne traite que les lignes `status=TODO` dont la date correspond au jour, et **reprend automatiquement** là où il s'était arrêté si on le relance — les codes déjà marqués `POSTED` ne sont jamais retraités.
+Deux automatisations, deux besoins différents — surveiller un tunnel de commande, afficher une fiche produit — mais un même point commun dans la façon dont je les ai conçues : chacune part d'une contrainte de sécurité ou de fiabilité posée *avant* d'écrire la première ligne de logique métier, pas ajoutée après coup.
 
 ## LSG Checkout Monitor : la règle qui a défini toute l'architecture avant le premier test
 
@@ -71,8 +52,8 @@ Le relevé des stocks est lui aussi automatisé : quand le mail d'ouverture de l
 
 ## Le fil commun
 
-Ces trois outils n'ont presque rien en commun techniquement — Python et [Playwright](https://playwright.dev/python/) pour l'un, TypeScript et GitHub Actions pour l'autre, une extension Chrome, un Google Sheet et Apps Script pour le dernier. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'isolation entre avis, l'arrêt avant paiement, aucun secret dans l'outil que l'on partage — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
+Ces deux outils n'ont presque rien en commun techniquement — TypeScript, [Playwright](https://playwright.dev/) et GitHub Actions pour l'un, une extension Chrome, un Google Sheet et Apps Script pour l'autre. Ce qu'ils partagent, c'est la méthode : identifier la contrainte qui ne doit jamais céder — l'arrêt avant paiement, aucun secret dans l'outil que l'on partage — et concevoir toute l'architecture autour, avant d'optimiser quoi que ce soit d'autre.
 
 ---
 
-Ces trois projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé. Chaque fiche détaille le contexte, les choix techniques et les résultats : [Review Automator](/projects/review-automator), [LSG Checkout Monitor](/projects/lsg-checkout-monitor) et [Fiche Produit Dotations](/projects/fiche-produit-dotations).
+Ces deux projets sont des outils internes développés pour le Groupe NOVI, à dépôt privé. Chaque fiche détaille le contexte, les choix techniques et les résultats : [LSG Checkout Monitor](/projects/lsg-checkout-monitor) et [Fiche Produit Dotations](/projects/fiche-produit-dotations).
