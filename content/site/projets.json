@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-28",
+  "maj": "2026-12-29",
   "projets": [
     {
       "title": "La ville du Groupe Novi — visite 3D multijoueur",
@@ -1134,6 +1134,89 @@
         {
           "id": "salonos",
           "label": "SalonOS — la même idée pour la TV du salon"
+        }
+      ]
+    },
+    {
+      "title": "PictureApp — éditeur photo local avec IA",
+      "id": "pictureapp",
+      "summary": "Un éditeur photo pour Windows et Mac qui tourne en local : 17 styles appris à partir de 24 996 photos, masques et calques automatiques.",
+      "description": "Éditeur photo professionnel local pour Windows et Mac, avec IA : 17 styles appris à partir de 24 996 photos professionnelles, masques et calques automatiques, remplissage génératif et liaison chiffrée entre le Mac et le PC. Je voulais un outil sérieux, sans abonnement, qui ne fasse jamais sortir mes photos de mes machines. Je l'ai fait construire sur mesure en pilotant une IA de développement (Claude), avec mes propres photos pour les tests. Projet personnel, dépôt privé.",
+      "role": "Cahier des charges, pilotage de l'IA de développement, tests et validation des rendus",
+      "context": "perso",
+      "status": "Actif",
+      "category": "Application",
+      "year": "2026",
+      "technologies": [
+        "Electron",
+        "JavaScript",
+        "WebGL2",
+        "ONNX Runtime",
+        "DirectML",
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "GitHub Actions"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "internal": true,
+      "highlights": [
+        "17 styles appris à partir de 24 996 photos professionnelles (jeu Unsplash Lite), traduits en réglages modifiables et dosés de 0 à 150 %",
+        "Masques trouvés par l'IA : ciel, sujet, peau, cheveux, vêtements, yeux, dents, à combiner entre eux ou à finir au pinceau",
+        "Calques de texte, de formes, d'images et de dégradés, avec 16 modes de fusion, placés devant ou derrière le sujet",
+        "Développement complet en 16 bits : RAW, courbes, TSL, netteté, réduction du bruit, correction d'objectif. L'original n'est jamais modifié",
+        "Tampon, correcteur, fluidité et remplissage génératif avec Stable Diffusion en local",
+        "Panorama, fusion HDR, retouche par lot, import de LUT et de préréglages Lightroom",
+        "Mac et PC reliés sur le réseau local par un code, avec un échange chiffré de bout en bout (AES-256-GCM) : le PC calcule, le Mac garde les photos",
+        "Versions Windows et Mac construites et publiées automatiquement par GitHub Actions"
+      ],
+      "challenge": "Obtenir des styles crédibles sans plaquer un filtre : le modèle devait regarder chaque photo, puis proposer des réglages normaux, que l'on peut encore corriger à la main. Et tout devait tourner sur mes machines, sans envoyer une seule photo en ligne.",
+      "result": "Sur 3 750 photos jamais vues pendant l'entraînement, le modèle a une erreur de 0,283, contre 0,414 pour la photo dégradée sans retouche et 0,608 pour les réglages moyens du style. Il améliore la photo dans les 17 familles.",
+      "images": [
+        {
+          "src": "/images/projects/pictureapp/editeur.webp",
+          "alt": "Éditeur PictureApp : photo de slackline en montagne, histogramme, 17 styles et curseurs de réglage",
+          "width": 1327,
+          "height": 940,
+          "caption": "L'éditeur, avec le style Paysage"
+        },
+        {
+          "src": "/images/projects/pictureapp/styles-montagne.webp",
+          "alt": "La même photo de montagne en 19 versions : l'original, la retouche automatique et les 17 styles",
+          "width": 1600,
+          "height": 1254,
+          "caption": "La même photo dans les 17 styles"
+        },
+        {
+          "src": "/images/projects/pictureapp/masques.webp",
+          "alt": "Onglet Masques : le ciel détecté par l'IA est affiché en rouge",
+          "width": 1327,
+          "height": 940,
+          "caption": "Le masque « Ciel », trouvé par l'IA"
+        },
+        {
+          "src": "/images/projects/pictureapp/calques.webp",
+          "alt": "Onglet Calques : le mot PYRÉNÉES passe derrière la personne en équilibre",
+          "width": 1327,
+          "height": 940,
+          "caption": "Un texte placé derrière le sujet"
+        },
+        {
+          "src": "/images/projects/pictureapp/avant-apres.webp",
+          "alt": "Photo de slackline avant et après la retouche automatique",
+          "width": 794,
+          "height": 613,
+          "caption": "Avant et après la retouche automatique"
+        }
+      ],
+      "articles": [
+        "pictureapp-editeur-photo-local-ia"
+      ],
+      "related": [
+        {
+          "id": "pilotage-mac",
+          "label": "Pilotage — l'autre app qui relie mon Mac à mon PC fixe"
         }
       ]
     },
