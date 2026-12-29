@@ -1200,6 +1200,14 @@
           "caption": "Avant et après la retouche automatique"
         }
       ],
+      "resources": [
+        {
+          "label": "Présentation sur GitHub",
+          "href": "https://github.com/Lucas-tsl/Lucas-tsl/tree/main/projets/pictureapp#readme",
+          "description": "Fonctions, résultats et captures, sans le code",
+          "kind": "page"
+        }
+      ],
       "articles": [
         "pictureapp-editeur-photo-local-ia"
       ],
