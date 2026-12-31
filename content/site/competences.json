@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-25",
+  "maj": "2026-12-31",
   "accueil": [
     {
       "id": "quotidien",
@@ -19,7 +19,7 @@
       "id": "developpement",
       "label": "Je développe",
       "title": "Sites et extensions sur mesure",
-      "proof": "3 extensions publiées sur WordPress.org, le site de Kaizen Formations et ce portfolio.",
+      "proof": "4 extensions publiées sur WordPress.org, le site de Kaizen Formations et ce portfolio.",
       "items": [
         "Next.js",
         "TypeScript",
