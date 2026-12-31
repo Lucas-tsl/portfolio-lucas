@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-27",
+  "maj": "2026-12-31",
   "extensions": [
     {
       "slug": "saito-navi",
@@ -276,6 +276,99 @@
         }
       ],
       "screenshots": []
+    },
+    {
+      "slug": "saito-try-on",
+      "name": "Saito Try-On",
+      "tagline": "L'essayage du maquillage sur son propre visage, à la caméra ou sur une photo, puis l'ajout au panier.",
+      "description": "Saito Try-On ajoute un bouton « Essayer sur moi » aux fiches WooCommerce. Il ouvre un miroir où la teinte suit le visage en direct, avec la photo du produit toujours à côté de son nom. Tout le calcul se fait dans le navigateur : aucune image n'est envoyée ni enregistrée.",
+      "group": "catalogue",
+      "platforms": [
+        "WordPress"
+      ],
+      "version": "1.0.0",
+      "woocommerce": "requis",
+      "requirements": [
+        "WordPress 6.5 ou plus",
+        "PHP 7.4 ou plus",
+        "WooCommerce",
+        "Un site en HTTPS pour la caméra"
+      ],
+      "githubUrl": "https://github.com/Lucas-tsl/saito-try-on",
+      "license": {
+        "label": "GPL v3 ou plus",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.html"
+      },
+      "features": [
+        {
+          "title": "Lèvres, yeux et teint",
+          "text": "Rouge à lèvres, gloss, crayon, fard, liner, blush, bronzer et enlumineur, chacun avec son fini. Plusieurs produits se portent en même temps."
+        },
+        {
+          "title": "Le bon produit, sans se tromper",
+          "text": "La photo du produit ou de la teinte est toujours à côté du nom et s'agrandit. Un récapitulatif montre tout ce qui est porté avant l'ajout au panier."
+        },
+        {
+          "title": "Rien ne quitte l'appareil",
+          "text": "La caméra et les photos restent dans le navigateur. Aucun compte, aucun service extérieur."
+        },
+        {
+          "title": "Couleurs déjà saisies reprises",
+          "text": "Les couleurs de Saito Swatches ou des attributs WooCommerce servent directement de teintes."
+        },
+        {
+          "title": "Cinq langues",
+          "text": "Anglais, français, espagnol, japonais et chinois simplifié. Le miroir suit la langue du site."
+        },
+        {
+          "title": "Léger pour la boutique",
+          "text": "Le miroir ne se charge qu'à son ouverture, et rien n'est chargé sur les pages sans bouton."
+        }
+      ],
+      "shortcodes": [
+        {
+          "code": "[saito_try_on]",
+          "effect": "Ouvre le miroir avec toute la gamme, depuis n'importe quelle page"
+        },
+        {
+          "code": "[saito_try_on product=\"123\"]",
+          "effect": "Ouvre le miroir sur un produit précis"
+        },
+        {
+          "code": "[saito_try_on text=\"Tester les teintes\"]",
+          "effect": "Change le texte du bouton"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "/images/saito/saito-try-on/miroir-ordinateur.webp",
+          "alt": "Miroir d'essayage ouvert depuis une fiche produit : à gauche l'écran de départ avec Activer la caméra et Utiliser une photo, à droite le rouge à lèvres avec sa photo, ses teintes et le récapitulatif « Sur votre visage »",
+          "width": 1600,
+          "height": 937,
+          "caption": "Le miroir, avec la photo du produit à côté de son nom"
+        },
+        {
+          "src": "/images/saito/saito-try-on/miroir-telephone.webp",
+          "alt": "Le même miroir sur téléphone : l'image en haut, les teintes et le bouton Ajouter les 2 produits au panier en bas",
+          "width": 780,
+          "height": 1688,
+          "caption": "Sur téléphone"
+        },
+        {
+          "src": "/images/saito/saito-try-on/onglet-produit.webp",
+          "alt": "Onglet Saito Try-On d'un produit WooCommerce : type de maquillage Fard à paupières et trois teintes avec leur couleur",
+          "width": 1170,
+          "height": 695,
+          "caption": "L'onglet Saito Try-On d'un produit"
+        },
+        {
+          "src": "/images/saito/saito-try-on/reglages.webp",
+          "alt": "Page Saito > Essayage : premiers pas, affichage, texte et couleur du bouton, codes courts",
+          "width": 1600,
+          "height": 1258,
+          "caption": "Les réglages, dans le menu Saito"
+        }
+      ]
     },
     {
       "slug": "saito-faq",
