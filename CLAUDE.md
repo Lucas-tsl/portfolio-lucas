@@ -45,6 +45,7 @@ Pour chaque feature ou fix :
 - `src/lib/content.ts` — lecture des fichiers Markdown (blog)
 - `content/blog/` — articles en Markdown. Extrait sonore : `<audio controls preload="none" src="/audio/blog/…" aria-label="…"></audio>`
 - `src/lib/og-image.tsx` — template partagé pour les OG images
+- `/demos` (démos des boutiques en 3D) n'est pas dans ce dépôt : c'est un Worker à part, `portfolio-demos`, posé sur la route `lucas-troteseil.fr/demos/*` et tenu dans le dépôt privé `pilotage-mac` (`docker/creation-test/demo-worker`). Il ne sert ses fichiers qu'à Lucas connecté, en demandant à `/api/admin/session` si la session est valable. Ici : la page `/admin/demos` qui y mène et l'interdiction dans `robots.ts`. Ne jamais copier ces fichiers dans `public/` : le dépôt est public
 
 ## Ville du Groupe Novi
 
