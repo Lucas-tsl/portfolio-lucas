@@ -13,18 +13,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Les boutiques servies par le Worker des démos, fabriquées par l'export du dépôt pilotage-mac */
+/** Boutiques : Worker `portfolio-demos` (dépôt pilotage-mac). Alternatri : Worker `demo-alternatri` (dépôt privé alternatri, dossier demo). */
 const DEMOS = [
   { dossier: "jozz", nom: "Jozz Beauty", couleur: "#a82a2f", mot: "Une page de magazine : rouge à peindre, dix teintes, palette en poudre, miroir d'essayage à la caméra." },
   { dossier: "senteurs", nom: "Les Senteurs Gourmandes", couleur: "#ee9b17", mot: "Une confiserie : flacons en 3D, trois contenances, panier en ticket dentelé." },
   { dossier: "pureden", nom: "Pûr Eden", couleur: "#1f4a3b", mot: "Le calme : soins dans l'eau, une seule colonne, champs soulignés." },
   { dossier: "physiomins", nom: "Physiomins", couleur: "#1f2a33", mot: "Des carreaux : fiches en tuiles, parcours de commande en étapes." },
+  { dossier: "alternatri", nom: "Alternatri 49", couleur: "#1f5c3a", mot: "La refonte WordPress du site de l'association : onze pages, filtres, photos et témoignages." },
+  { dossier: "alternatri/version-animee", nom: "Alternatri 49, version animée", couleur: "#6fb43f", mot: "La maquette Métamorphose : l'emblème en 3D et tout le site sur une seule page." },
 ] as const;
 
 export default async function Page() {
   if (!(await isAdmin())) redirect("/admin");
   return (
-    <AdminShell current="/admin/demos" titre="Démos 3D" intro="Quatre boutiques de concept en 3D, visibles par vous seul. Rien n'y est vendu : le panier et la commande restent dans le navigateur.">
+    <AdminShell current="/admin/demos" titre="Démos 3D" intro="Quatre boutiques de concept en 3D et la refonte du site d'Alternatri, visibles par vous seul. Rien n'y est vendu ni envoyé : panier, commande et formulaire restent dans le navigateur.">
       <ul className="grid gap-4 sm:grid-cols-2">
         {DEMOS.map((d) => (
           <li key={d.dossier}>
