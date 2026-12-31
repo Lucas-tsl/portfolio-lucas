@@ -57,8 +57,8 @@
 "11729": { "h": 126, "r": 5.6, "capuchon": 0.59, "corps": "#f2d4c8", "couvre": "or", "bague": "#7c6858", "encre": "#b8945a", "lignes": [["Fix & Define", "serif", 0.95, 0], ["BROW FILLER", "sans", 0.55, 1]], "brosse": ["#d8d4d0", "conique"], "tige": "#1c1b1d" }
 },
 "gloss": {
-"11797": { "l": 21, "h": 90, "capuchon": 0.415, "couleur": "#c4a48c", "paillettes": true, "debout": true, "encre": "#f6e4b8", "lignes": [["Eclipseye", "serif", 0.21, 0.42], ["FARD À PAUPIÈRES", "sans", 0.09, 0.30], ["LIQUIDE", "sans", 0.09, 0.25]] },
-"10563": { "l": 18, "h": 96, "capuchon": 0.37, "bague": true, "couleur": "#ec7f78", "paillettes": true, "encre": "#ecd08c", "lignes": [["PEARLY Kiss", "serif", 1.0, 0], ["ROUGE À LÈVRES VELOURS LIQUIDE PAILLETÉ", "sans", 0.42, 1]] }
+"11797": { "l": 21, "h": 90, "capuchon": 0.415, "couleur": "#c4a48c", "paillettes": true, "debout": true, "encre": "#f6e4b8", "lignes": [["Eclipseye", "serif", 0.21, 0.555], ["FARD À PAUPIÈRES", "sans", 0.09, 0.47], ["LIQUIDE", "sans", 0.09, 0.435], ["LIQUID CREAM", "sans", 0.08, 0.39], ["EYESHADOW", "sans", 0.08, 0.36]] },
+"10563": { "l": 18, "h": 96, "capuchon": 0.37, "bague": true, "couleur": "#ec7f78", "paillettes": true, "encre": "#ecd08c", "montant": [["PEARLY", "fin", 0.24, 0.37, 0.246, 0.31], ["Kiss", "script", 0.36, 0.35, 0.575, 0.2], ["ROUGE À LÈVRES VELOURS LIQUIDE PAILLETÉ", "sans", 0.125, 0.585, 0.084, 0.85], ["GLITTER LIQUID LIPSTICK", "penche", 0.115, 0.765, 0.28, 0.44]] }
 },
 "crayons": {
 "11742": { "corps": [["brosse", 2.6, 2.6, 16, "#1a1718"], ["cyl", 2.0, 3.6, 9, "#f0cfbf"], ["cyl", 3.8, 3.8, 3, "#5a4236"], ["texte", 3.8, 3.8, 52, "#f0cfbf"], ["cyl", 3.8, 3.8, 3, "#5a4236"], ["cyl", 3.6, 2.0, 30, "#f0cfbf"], ["cyl", 1.0, 0.7, 3, "#5a4236"]], "texte": "Sculpt & Define", "encre": "#a88450" },
