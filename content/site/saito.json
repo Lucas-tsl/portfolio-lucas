@@ -458,13 +458,21 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.2",
+      "version": "1.0.3",
       "woocommerce": "non",
       "requirements": [
         "WordPress 6.0 ou plus",
         "PHP 7.4 ou plus"
       ],
+      "wordpressOrg": "https://wordpress.org/plugins/saito-store-locator/",
+      "versionWordpressOrg": "1.0.3",
       "githubUrl": "https://github.com/Lucas-tsl/saito-store-locator",
+      "playground": {
+        "plugins": [
+          "saito-store-locator"
+        ],
+        "url": "/wp-admin/admin.php?page=saito-store-locator"
+      },
       "features": [
         {
           "title": "Recherche simple",
@@ -484,7 +492,7 @@
         },
         {
           "title": "Import sans douleur",
-          "text": "CSV avec rapport avant mise en ligne, synchronisation Google Sheets quotidienne, géocodage IGN, 10 sauvegardes restaurables."
+          "text": "CSV ou Excel exporté en CSV, rapport avant mise en ligne, synchronisation Google Sheets quotidienne, géocodage IGN, 10 sauvegardes restaurables."
         },
         {
           "title": "Sobre et accessible",
