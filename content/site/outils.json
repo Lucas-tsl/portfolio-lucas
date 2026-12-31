@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-11",
+  "maj": "2026-12-31",
   "outils": [
     {
       "name": "Visual Studio Code",
@@ -291,10 +291,10 @@
       "logo": "img:https://www.gstatic.com/images/branding/product/2x/merchant_center_64dp.png"
     },
     {
-      "name": "Looker Studio",
+      "name": "Data Studio",
       "url": "https://lookerstudio.google.com/",
       "category": "seo",
-      "what": "Tableaux de bord de Google (anciennement Data Studio).",
+      "what": "Tableaux de bord de Google (appelé Looker Studio jusqu'en avril 2026).",
       "when": "Quand un client ou une équipe veut suivre ses chiffres sans ouvrir GA4.",
       "how": "Tableaux de bord branchés sur GA4, la Search Console ou un Google Sheet, partagés en lecture.",
       "logo": "si:siLooker"
