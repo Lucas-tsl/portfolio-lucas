@@ -6,6 +6,7 @@ description: "Conteneurs Docker, fichiers, terminal et coffre Touch ID : comment
 category: "Projet / Outils"
 tags: ["electron", "ssh", "macos", "docker", "powershell", "securite", "wordpress"]
 publishedAt: "2026-12-28"
+updatedAt: "2026-12-31"
 status: "Publié"
 ---
 
@@ -86,7 +87,7 @@ Une alerte qui se trompe trois fois n'est plus lue la quatrième. Quand un site 
 
 ![L'onglet Surveillance : deux sites de démonstration en ligne, leur temps de réponse, une panne passée de sept minutes et les réglages](/images/projects/pilotage-mac/surveillance.webp)
 
-La limite est simple : l'app surveille tant qu'elle est ouverte et que le Mac est éveillé. Pour un site qui doit être suivi jour et nuit, il faut un service en ligne.
+L'app surveille tant qu'elle est ouverte et que le Mac est éveillé. Depuis la version 0.10, GitHub peut prendre le relais quand le Mac est éteint : il vérifie les sites environ une fois par heure et ouvre un ticket si l'un d'eux ne répond pas.
 
 ## Publier sans jamais publier par erreur
 
@@ -100,11 +101,11 @@ Elle vérifie que tout est prêt et ouvre l'assistant d'envoi dans un terminal. 
 
 ## Un coffre qui dépend du Mac
 
-La dernière version ajoute un coffre de mots de passe, ouvert avec Touch ID. Le fichier est chiffré, et la clé qui le protège est créée dans la Secure Enclave, la puce de sécurité du Mac, d'où elle ne sort pas. Un petit programme en Swift fait le lien, car Electron ne sait pas parler à cette puce.
+La version 0.7.0 a ajouté un coffre de mots de passe, ouvert avec Touch ID. Le fichier est chiffré, et la clé qui le protège est créée dans la Secure Enclave, la puce de sécurité du Mac, d'où elle ne sort pas. Un petit programme en Swift fait le lien, car Electron ne sait pas parler à cette puce.
 
 Le coffre se referme au bout de cinq minutes, ou dès que le Mac est verrouillé ou mis en veille. Un mot de passe copié s'efface du presse-papiers après trente secondes.
 
-Ce choix a un prix : copier le fichier sur un autre Mac ne sert à rien, et si le mien est perdu, le coffre l'est aussi. L'app le dit clairement, et il faut garder une copie de ses mots de passe ailleurs.
+Ce choix a un prix : copier le fichier sur un autre Mac ne sert à rien. Depuis la version 0.9, une copie de secours, chiffrée avec un code à garder ailleurs, peut donc aller sur le PC. Sans cette copie et son code, perdre le Mac, c'est perdre le coffre.
 
 ## Tester sans PC sous la main
 
@@ -118,4 +119,4 @@ Comment tester automatiquement une app qui a besoin d'un PC Windows allumé ? J'
 - **Montrer la commande.** Les actions lancées sur le PC sont notées dans un journal. Je sais ce qui a été fait, et je pourrais le refaire à la main.
 - **Décider de ce que l'app ne fera pas.** Un clic peut lancer un conteneur. Il ne doit pas suffire à publier une extension.
 
-L'app a connu quatre versions en deux jours, de la 0.5.0 à la 0.7.0. Elle est faite pour mes machines et son code reste privé, mais [sa fiche projet](/projects/pilotage-mac) en montre davantage.
+L'app est passée de la version 0.5.0 à la 0.12.0 en cinq jours. Elle est faite pour mes machines et son code reste privé, mais [sa fiche projet](/projects/pilotage-mac) en montre davantage.

@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-29",
+  "maj": "2026-12-31",
   "projets": [
     {
       "title": "La ville du Groupe Novi — visite 3D multijoueur",
@@ -1257,13 +1257,14 @@
         "Conteneurs Docker du PC lancés, arrêtés ou ouverts en un clic : un tunnel SSH rend le site visible sur ce Mac seulement",
         "Fichiers copiés dans les deux sens par glisser-déposer, dossier du PC ouvert dans VS Code et terminal intégré",
         "Envoi des extensions vers WordPress.org préparé dans l'app, mais toujours confirmé au clavier : elle ne peut pas publier seule",
-        "Surveillance des sites avec un second essai et un contrôle de la connexion du Mac, pour éviter les fausses alertes",
+        "Surveillance des sites avec un second essai pour éviter les fausses alertes, relais par GitHub environ une fois par heure quand le Mac est éteint, et alerte avant la fin d'un certificat ou d'un nom de domaine",
+        "Recherche avec ⌘K dans toute l'app : onglets, sites, dépôts, pull requests, conteneurs et actions",
         "Mesure de la vitesse avec Lighthouse, contrôles SEO et visibilité dans les réponses des IA",
         "Coffre de mots de passe chiffré, ouvert par Touch ID, dont la clé reste dans la puce de sécurité du Mac",
         "Icône dans la barre du Mac, mode clair ou sombre, reconnexion après une veille et mise à jour depuis l'app avec contrôle de l'empreinte du fichier"
       ],
       "challenge": "Donner des boutons à des commandes qui agissent sur un autre ordinateur, sans ouvrir de faille ni permettre une erreur irréversible : noms de fichiers jamais lus comme du code, clé SSH pour seul accès, et une publication sur WordPress.org qui demande toujours un accord tapé au clavier.",
-      "result": "Quatre versions en deux jours, de la 0.5.0 à la 0.7.0. Les tests automatiques se connectent à un faux PC (vrai serveur SSH, PowerShell et fausse commande Docker), et chaque pull request installe puis met à jour l'app sur un vrai Mac.",
+      "result": "De la version 0.5.0 à la 0.12.0 en cinq jours. Les tests automatiques se connectent à un faux PC (vrai serveur SSH, PowerShell et fausse commande Docker), et chaque pull request installe puis met à jour l'app sur un vrai Mac.",
       "timeline": [
         {
           "date": "27 décembre 2026",
@@ -1279,6 +1280,16 @@
           "date": "28 décembre 2026",
           "label": "Version 0.7.0",
           "description": "Coffre ouvert par Touch ID, mode clair et mise à jour depuis l'app."
+        },
+        {
+          "date": "28 décembre 2026",
+          "label": "Versions 0.9 à 0.11",
+          "description": "Recherche avec ⌘K, surveillance des sites Mac éteint, alertes de certificat et de nom de domaine, copie de secours chiffrée du coffre."
+        },
+        {
+          "date": "31 décembre 2026",
+          "label": "Version 0.12.0",
+          "description": "Premier envoi d'une extension que WordPress.org vient d'approuver, depuis l'assistant."
         }
       ],
       "images": [
@@ -2027,7 +2038,7 @@
         "Formulaire de contact avec confirmation email via Resend"
       ],
       "challenge": "Créer un portfolio qui soit simultanément une vitrine propre et une démonstration concrète des compétences — performance, accessibilité, sécurité — sans over-engineering.",
-      "result": "First Load JS de 179 kB sur la homepage, 17 tests E2E Playwright, score PageSpeed 98/100, CSP strict et rate limiting sur le contact.",
+      "result": "First Load JS de 179 kB sur la homepage, 66 tests E2E Playwright, score PageSpeed 98/100, CSP strict et rate limiting sur le contact.",
       "timeline": [
         {
           "date": "Jan 2025",
