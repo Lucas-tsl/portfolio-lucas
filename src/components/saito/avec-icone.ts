@@ -4,6 +4,7 @@ export const AVEC_ICONE: string[] = [
   "saito-mini-cart",
   "saito-calendar-event",
   "saito-swatches",
+  "saito-try-on",
   "saito-faq",
   "saito-store-locator",
   "saito-ai-disclosure",
