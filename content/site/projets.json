@@ -712,15 +712,15 @@
         {
           "src": "/images/projects/navi/admin-general.webp",
           "alt": "Onglet Général du back-office Navi : position du bouton flottant, langue et apparence",
-          "width": 863,
-          "height": 1139,
+          "width": 1000,
+          "height": 1286,
           "caption": "Back-office : réglages généraux (position, langue, apparence)"
         },
         {
           "src": "/images/projects/navi/admin-stories-bubbles.webp",
           "alt": "Onglet Stories du back-office Navi, sous-onglet Bulles, avec aperçu en direct de la bulle vidéo",
-          "width": 864,
-          "height": 1266,
+          "width": 1000,
+          "height": 1341,
           "caption": "Back-office : personnalisation des bulles Stories"
         },
         {
