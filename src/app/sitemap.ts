@@ -12,6 +12,7 @@ import outils from "../../content/site/outils.json";
 import parcours from "../../content/site/parcours.json";
 import profil from "../../content/site/profil.json";
 import projets from "../../content/site/projets.json";
+import veille from "../../content/site/veille.json";
 import { BAREMES_MAJ } from "@/lib/simulateur-logement";
 import { BASE_URL } from "@/lib/site";
 
@@ -87,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const saitoRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/saito`, lastModified: new Date(PAGE_UPDATED.saito), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/saito/veille`, lastModified: new Date(veille.maj), changeFrequency: "monthly", priority: 0.8 },
     ...saitoPlugins.map((p) => ({
       url: `${BASE_URL}/saito/${p.slug}`,
       lastModified: new Date(PAGE_UPDATED.saito),

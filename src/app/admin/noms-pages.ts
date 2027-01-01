@@ -14,6 +14,7 @@ const NOMS = new Map<string, string>([
   ["/outils", "Boîte à outils"],
   ["/outils/simulateur-logement", "Simulateur logement"],
   ["/saito", "Extensions Saito"],
+  ["/saito/veille", "Saito : compatibilité et veille"],
   ["/projects/ville-groupe-novi/boutiques", "Ville : les quatre boutiques"],
   ...projects.map((p) => [`/projects/${p.id}`, p.title] as const),
   ...saitoPlugins.map((p) => [`/saito/${p.slug}`, p.name] as const),

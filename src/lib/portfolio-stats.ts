@@ -33,6 +33,7 @@ const PAGES_CONNUES = new Set([
   "/projects",
   "/projects/ville-groupe-novi/boutiques",
   "/saito",
+  "/saito/veille",
   ...projects.map((p) => `/projects/${p.id}`),
   ...saitoPlugins.map((p) => `/saito/${p.slug}`),
   ...MARQUES_NOVI.map(pageMarque),

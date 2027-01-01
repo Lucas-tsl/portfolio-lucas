@@ -32,6 +32,7 @@ import BoutiquePage from "@/app/projects/ville-groupe-novi/boutiques/[marque]/pa
 import CvPage from "@/app/cv/page";
 import FormationsPage from "@/app/formations/page";
 import SaitoPage from "@/app/saito/page";
+import VeillePage from "@/app/saito/veille/page";
 import OutilsPage from "@/app/outils/page";
 import ThesePage from "@/app/master/these/page";
 import GestionPage from "@/app/master/these/gestion/page";
@@ -93,7 +94,7 @@ describe("repères posés dans les pages", () => {
     mentions: MentionsPage, confidentialité: ConfidentialitePage, accessibilité: AccessibilitePage,
     article: () => ArticlePage(parametres("core-web-vitals-guide")),
     "à propos": () => createElement(AboutContent),
-    cv: CvPage, formations: FormationsPage, saito: SaitoPage, outils: OutilsPage,
+    cv: CvPage, formations: FormationsPage, saito: SaitoPage, veille: VeillePage, outils: OutilsPage,
     mastère: MasterPage,
     mémoire: ThesePage, gestion: GestionPage,
     ...Object.fromEntries(MARQUES_NOVI.map((m) => [`boutique ${m.id}`, () => BoutiquePage({ params: Promise.resolve({ marque: m.slug }) })])),

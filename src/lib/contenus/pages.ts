@@ -28,6 +28,7 @@ const PAGES: Record<string, ContenuDePage[]> = {
   "/accessibilite": [doc("legal", "Déclaration d'accessibilité", "accessibilite")],
   [BOUTIQUES]: [doc("boutiques", "Boutiques")],
   "/saito": [doc("saito", "Extensions Saito")],
+  "/saito/veille": [doc("veille", "Veille Saito")],
   "/master": [doc("master", "Mastère")],
   "/master/these": [doc("these", "Mémoire")],
   "/master/these/gestion": [doc("these", "Mémoire")],
@@ -38,7 +39,7 @@ export function contenusDePage(chemin: string): ContenuDePage[] {
   const projet = /^\/projects\/([a-z0-9-]+)$/.exec(page)?.[1];
   if (projet) return [doc("projets", "Projet", ["projets", projet]), doc("pages-projets", "Titres communs aux projets", "fiche")];
   const extension = /^\/saito\/([a-z0-9-]+)$/.exec(page)?.[1];
-  if (extension) {
+  if (extension && !PAGES[page]) {
     return [doc("saito", "Extension", ["extensions", extension]), doc("saito-docs", "Documentation", ["documentations", extension]), doc("saito", "Titres communs aux extensions", "fiche")];
   }
   const boutique = page.startsWith(`${BOUTIQUES}/`) && MARQUES_NOVI.find((m) => page === `${BOUTIQUES}/${m.slug}`);

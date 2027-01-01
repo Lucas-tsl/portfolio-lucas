@@ -9,7 +9,7 @@ import type { Champ } from "./champs";
 import { QUESTIONS, choix, facultatif, jour, lien, lignes, long, photo, texte } from "./constructeurs";
 import {
   ACCUEIL, APROPOS, BLOG, BOUTIQUES, COMMUN, DOCS_SAITO, FICHE_SAITO, LEGAL, PAGE_FORMATIONS, PAGE_MASTER, PAGE_OUTILS, PAGE_SAITO, PAGE_THESE, PAGES_PROJETS,
-  RUBRIQUES_CV, SIMULATEUR, familles,
+  RUBRIQUES_CV, SIMULATEUR, VEILLE, familles,
 } from "./documents-pages";
 
 export type DocumentSite = {
@@ -326,6 +326,7 @@ export const DOCUMENTS: DocumentSite[] = [
     ],
   },
   { id: "saito", titre: "Extensions Saito", description: "Textes, versions, liens et captures de chaque extension et module", page: "/saito", champs: [{ type: "liste", nom: "extensions", label: "Extensions", element: "extension", titre: "name", unique: "slug", requis: true, champs: EXTENSION }, familles(SAITO_GROUPS), PAGE_SAITO, FICHE_SAITO] },
+  { id: "veille", titre: "Veille Saito", description: "Compatibilité des extensions et bulletin du mois", page: "/saito/veille", champs: VEILLE },
   { id: "these", titre: "Mémoire", description: "Sujet, phases et tâches, plan, risques, échéances et livrables", page: "/master/these", champs: THESE },
   { id: "master", titre: "Mastère", description: "Échéances de l'année : épreuves, modules, rendus", page: "/master", champs: [ECHEANCES_MASTER, PAGE_MASTER] },
   { id: "saito-docs", titre: "Documentation Saito", description: "Mode d'emploi affiché en bas de la page de chaque extension", page: "/saito", champs: DOCS_SAITO },

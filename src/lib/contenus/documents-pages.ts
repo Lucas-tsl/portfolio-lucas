@@ -1,6 +1,7 @@
 // Textes propres à une page : titres, introductions, boutons, encadrés. Les contenus eux-mêmes (projets, parcours…) sont dans documents.ts.
 import type { Champ } from "./champs";
 import { QUESTIONS, facultatif, jour, lien, lignes, liste, long, objet, photo, riche, texte } from "./constructeurs";
+import { NIVEAUX_VEILLE } from "@/data/veille-data";
 import { ICONES_APROPOS, ICONES_SAITO } from "./icones";
 
 const titre = texte("titre", "Titre");
@@ -130,6 +131,7 @@ export const PAGE_SAITO = objet("page", "Textes de la page Saito", [
     texte("etiquette", "Étiquette"), titre, intro, bouton, texte("wordpress", "Bouton WordPress.org"),
     texte("extensions", "Sous le nombre d'extensions"), texte("surWordpress", "Sous le nombre sur WordPress.org"), texte("pourPrestashop", "Sous le nombre pour PrestaShop"),
   ]),
+  objet("veille", "Encadré veille", [titre, corps, bouton]),
   objet("socle", "Le socle commun", [titre, liste("points", "Points", "point", "titre", [titre, corps, icone(ICONES_SAITO)])]),
   objet("menu", "Le menu Saito", [
     titre, intro,
@@ -149,6 +151,33 @@ export const FICHE_SAITO = objet("fiche", "Textes communs à toutes les extensio
   objet("etude", "Encadré étude de cas", [titre, corps, bouton]),
   objet("besoin", "Encadré contact", [titre, corps, bouton]),
 ]);
+
+/** Ne jamais annoncer une faille d'un module Saito avant que son correctif soit disponible : la page et le dépôt sont publics */
+export const VEILLE: Champ[] = [
+  objet("page", "Textes de la page", [
+    objet("entete", "En-tête", [texte("etiquette", "Étiquette"), titre, intro, texte("compatibilite", "Bouton compatibilité"), texte("bulletin", "Bouton bulletin")]),
+    objet("compatibilite", "Titre du tableau", [titre, intro]),
+    objet("bulletins", "Mots communs aux bulletins", [titre, texte("change", "Ce qui change"), texte("concerne", "Qui est concerné"), texte("faire", "Quoi faire"), texte("sources", "Sources")]),
+    objet("fin", "Encadré du bas", [titre, corps, contact, texte("gamme", "Lien vers la gamme")]),
+  ]),
+  liste("plateformes", "Compatibilité", "plateforme", "nom", [
+    texte("nom", "Nom"), jour("testeLe", "Testé le"), lignes("versions", "Versions testées", { aide: "Une colonne du tableau par ligne." }),
+    liste("modules", "Extensions", "extension", "extension", [
+      texte("extension", "Identifiant de l'extension", { format: "identifiant", aide: "Fin de l'adresse de sa page, par exemple saito-navi." }),
+      lignes("compatibles", "Versions compatibles", { requis: false, aide: "Une par ligne, écrites comme dans « Versions testées ». Une version absente des deux listes s'affiche « Non testé »." }),
+      lignes("incompatibles", "Versions incompatibles", { requis: false }),
+    ], "extension"),
+  ], "nom"),
+  liste("bulletins", "Bulletins", "bulletin", "titre", [
+    texte("id", "Identifiant", { format: "identifiant", aide: "Année et mois, par exemple 2027-02." }), texte("titre", "Mois"), jour("date", "Date"), long("intro", "Résumé"),
+    liste("sujets", "Sujets", "sujet", "titre", [
+      texte("titre", "Titre", { aide: "Une faille d'un module Saito ne s'annonce qu'une fois son correctif disponible." }),
+      { type: "choix", nom: "niveau", label: "Niveau", requis: true, options: NIVEAUX_VEILLE },
+      riche("change", "Ce qui change"), riche("concerne", "Qui est concerné"), riche("faire", "Quoi faire"),
+      liste("sources", "Sources", "source", "titre", [titre, lien("lien", "Lien")]),
+    ], "titre"),
+  ], "id"),
+];
 
 export const PAGE_OUTILS = objet("page", "Textes de la page", [
   objet("entete", "En-tête", [titre, long("intro", "Introduction", { aide: "{nombre} est remplacé par le nombre d'outils." }), texte("mention", "Mention après la date")]),

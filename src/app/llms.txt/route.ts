@@ -63,6 +63,7 @@ export async function GET() {
     "",
     `- [Projets](${BASE_URL}/projects): tous les projets, professionnels et personnels`,
     `- [Extensions Saito](${BASE_URL}/saito): la gamme complète`,
+    `- [Compatibilité et veille Saito](${BASE_URL}/saito/veille): versions de WordPress et PrestaShop testées, bulletin mensuel des mises à jour`,
     `- [Blog](${BASE_URL}/blog): tous les articles`,
     `- [CV](${BASE_URL}/cv): expériences, études et compétences`,
     `- [À propos](${BASE_URL}/about): parcours, compétences et expériences`,

@@ -818,6 +818,11 @@
       "surWordpress": "sur WordPress.org",
       "pourPrestashop": "pour PrestaShop"
     },
+    "veille": {
+      "titre": "Compatible avec votre version ?",
+      "texte": "Les versions de WordPress et de PrestaShop testées, et chaque mois les mises à jour à ne pas manquer.",
+      "bouton": "Compatibilité et veille"
+    },
     "socle": {
       "titre": "Le socle commun",
       "points": [
