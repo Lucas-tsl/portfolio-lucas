@@ -11,7 +11,7 @@
         "WordPress",
         "PrestaShop"
       ],
-      "version": "0.9.3",
+      "version": "0.9.4",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -26,7 +26,7 @@
         "requirements": [
           "PrestaShop 1.7 à 8.x"
         ],
-        "version": "1.8.4",
+        "version": "1.8.5",
         "downloadUrl": "https://github.com/Lucas-tsl/saito-navi-prestashop/releases/latest/download/navi.zip"
       },
       "playground": {
@@ -120,7 +120,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.3",
+      "version": "1.0.4",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -163,7 +163,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.1.2",
+      "version": "1.1.3",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -379,7 +379,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "0.3.1",
+      "version": "0.3.2",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -458,7 +458,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.3",
+      "version": "1.0.4",
       "woocommerce": "non",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -562,7 +562,7 @@
         "WordPress",
         "PrestaShop"
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.4 ou plus",
@@ -577,7 +577,7 @@
           "PrestaShop 1.7.5 à 9.x",
           "PHP 7.1 à 8.5 (PrestaShop)"
         ],
-        "version": "0.2.4",
+        "version": "0.2.5",
         "downloadUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip"
       },
       "playground": {
@@ -670,7 +670,7 @@
       "platforms": [
         "PrestaShop"
       ],
-      "version": "2.1.4",
+      "version": "2.1.5",
       "woocommerce": "non",
       "requirements": [
         "PrestaShop 1.7.1 à 8.x",
@@ -732,7 +732,7 @@
       "platforms": [
         "PrestaShop"
       ],
-      "version": "2.1.2",
+      "version": "2.1.3",
       "woocommerce": "non",
       "requirements": [
         "PrestaShop 1.7.5 à 8.x",
