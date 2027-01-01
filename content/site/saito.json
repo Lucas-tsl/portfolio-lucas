@@ -286,7 +286,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.5 ou plus",
