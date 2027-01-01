@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-31",
+  "maj": "2027-01-01",
   "extensions": [
     {
       "slug": "saito-navi",
@@ -241,7 +241,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.4.2",
+      "version": "1.4.3",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -568,6 +568,8 @@
         "WordPress 6.4 ou plus",
         "PHP 7.4 ou plus"
       ],
+      "wordpressOrg": "https://wordpress.org/plugins/saito-ai-disclosure/",
+      "versionWordpressOrg": "0.2.1",
       "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure",
       "prestashop": {
         "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
@@ -577,6 +579,12 @@
         ],
         "version": "0.2.4",
         "downloadUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop/releases/latest/download/saitoaidisclosure.zip"
+      },
+      "playground": {
+        "plugins": [
+          "saito-ai-disclosure"
+        ],
+        "url": "/wp-admin/admin.php?page=saito-ai-disclosure"
       },
       "articles": [
         "mention-ia-article-50-ai-act-saito-ai-disclosure",

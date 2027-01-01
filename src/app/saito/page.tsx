@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Code2, FlaskConical, LayoutGrid, Mail, type LucideIcon } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
-import { SaitoMark, SAITO_GRADIENT } from "@/components/saito/saito-ui";
+import { btnContour, btnPousse, SaitoLogo, SaitoPanneau } from "@/components/saito/saito-ui";
 import { SaitoCatalog } from "@/components/saito/saito-catalog";
 import { SAITO_GROUPS, SAITO_PAGE as page, saitoPlugins, playgroundUrl } from "@/data/saito-data";
 import { profile } from "@/data/portfolio-data";
@@ -44,51 +44,36 @@ export default function SaitoPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Saito" }]} />
 
       {/* En-tête aux couleurs de la marque */}
-      <header {...modif("saito", "page", "entete")} className={`mt-6 overflow-hidden rounded-3xl ${SAITO_GRADIENT} px-6 py-10 text-white sm:px-10 lg:px-14 lg:py-14`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-4">
-              <SaitoMark size={64} />
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-100">{page.entete.etiquette}</p>
-            </div>
-            <h1 className="titre titre-page mt-6">{page.entete.titre}</h1>
-            <p className="mt-4 text-lg leading-8 text-emerald-50">
-              {page.entete.intro}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#extensions"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {page.entete.bouton}
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a
-                href={profile.wordpress}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                {page.entete.wordpress}
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            </div>
-          </div>
-
-          <dl className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
-            {[
-              { value: String(saitoPlugins.length), label: page.entete.extensions },
-              { value: String(onWordPressOrg), label: page.entete.surWordpress },
-              { value: String(saitoPlugins.filter((p) => p.platforms.includes("PrestaShop")).length), label: page.entete.pourPrestashop },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-emerald-950/20 px-4 py-3 text-center ring-1 ring-white/20 lg:min-w-44 lg:text-left">
-                <dt className="text-xs text-emerald-100">{s.label}</dt>
-                <dd className="text-2xl font-bold tracking-tight">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+      <SaitoPanneau {...modif("saito", "page", "entete")} className="mt-6">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-100">{page.entete.etiquette}</p>
+        <h1 className="mt-5">
+          <SaitoLogo className="h-14 w-auto sm:h-[4.5rem]" />
+          <span className="sr-only">{page.entete.titre}</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-emerald-50">{page.entete.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#extensions" className={btnPousse}>
+            {page.entete.bouton}
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href={profile.wordpress} target="_blank" rel="noopener noreferrer" className={btnContour}>
+            {page.entete.wordpress}
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
         </div>
-      </header>
+        <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+          {[
+            { value: String(saitoPlugins.length), label: page.entete.extensions },
+            { value: String(onWordPressOrg), label: page.entete.surWordpress },
+            { value: String(saitoPlugins.filter((p) => p.platforms.includes("PrestaShop")).length), label: page.entete.pourPrestashop },
+          ].map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="text-xs text-emerald-100">{s.label}</dt>
+              <dd className="text-3xl font-bold tracking-tight">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </SaitoPanneau>
 
       {/* Extensions par usage, filtrables par plateforme */}
       <SaitoCatalog groups={SAITO_GROUPS} plugins={saitoPlugins.map((p) => ({ ...p, demoUrl: playgroundUrl(p) }))} />

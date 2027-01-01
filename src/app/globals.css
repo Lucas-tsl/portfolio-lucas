@@ -29,6 +29,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Charte Saito « Assemblage » (saito-hub/marque) : pages /saito seulement. Pas de texte blanc sur Pousse. */
+  --color-sapin: #0b3d2e;
+  --color-pousse: #2fb57c;
+  --color-papier: #f1f6f1;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
