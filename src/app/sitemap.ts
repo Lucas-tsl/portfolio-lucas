@@ -26,7 +26,7 @@ const PAGE_UPDATED = {
   about: recente("2026-12-24", profil.maj, parcours.maj, competences.maj),
   projects: recente("2026-12-23", projets.maj), // liste des projets ET pages détail
   formations: recente("2026-12-02", formations.maj),
-  saito: "2026-12-31", // page /saito ET pages /saito/[slug] (documentation)
+  saito: "2027-01-01", // page /saito ET pages /saito/[slug] (documentation)
   outils: recente("2026-12-25", outils.maj),
   simulateur: recente("2026-12-25", BAREMES_MAJ),
   cv: recente("2026-12-24", cv.maj),

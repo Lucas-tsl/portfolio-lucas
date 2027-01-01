@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
-import { SaitoBadges, SaitoMark } from "@/components/saito/saito-ui";
+import { btnContour, btnPousse, imageDePartage, SaitoBadges, SaitoMark, SaitoPanneau } from "@/components/saito/saito-ui";
 import { getSaitoPlugin, GPL2, isPrestaShopOnly, playgroundUrl, SAITO_FICHE as fiche, saitoPlugins } from "@/data/saito-data";
 import { versionEnRetard } from "@/lib/saito-version";
 import { profile } from "@/data/portfolio-data";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: plugin.tagline,
     alternates: { canonical: `/saito/${plugin.slug}` },
-    openGraph: { title, description: plugin.tagline, url: `${BASE_URL}/saito/${plugin.slug}`, type: "website", images: [`${BASE_URL}/saito/opengraph-image.png`] },
+    openGraph: { title, description: plugin.tagline, url: `${BASE_URL}/saito/${plugin.slug}`, type: "website", images: [`${BASE_URL}${imageDePartage(plugin.slug)}`] },
   };
 }
 
@@ -44,10 +44,6 @@ function demoteHeadings(md: string) {
   return md.replace(/^(#{2,5}) /gm, "#$1 ");
 }
 
-const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
-const btnSecondary =
-  "inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
 const asideLink =
   "inline-flex items-center gap-1.5 text-zinc-700 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400";
 
@@ -88,7 +84,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     downloadUrl: mainDownload,
-    image: `${BASE_URL}/images/saito/icon.png`,
+    image: `${BASE_URL}/images/saito/marque/symbole.png`,
     ...(plugin.screenshots[0] && { screenshot: `${BASE_URL}${plugin.screenshots[0].src}` }),
     author: { "@type": "Person", name: profile.name, url: BASE_URL },
   };
@@ -100,36 +96,36 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Saito", href: "/saito" }, { label: plugin.name }]} />
 
       {/* En-tête */}
-      <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-        <SaitoMark size={80} />
+      <SaitoPanneau slug={plugin.slug} className="mt-6">
+        <SaitoMark slug={plugin.slug} size={72} className="mb-6 ring-1 ring-white/20 lg:hidden" />
         <div className="min-w-0 max-w-3xl">
-          <h1 {...ici("name")} className="titre leading-tight text-3xl text-zinc-950 dark:text-zinc-50 sm:text-4xl">{plugin.name}</h1>
-          <p {...ici("tagline")} className="mt-3 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{plugin.tagline}</p>
+          <h1 {...ici("name")} className="titre leading-tight text-3xl sm:text-4xl">{plugin.name}</h1>
+          <p {...ici("tagline")} className="mt-3 text-lg leading-8 text-emerald-50">{plugin.tagline}</p>
           <div {...ici("platforms")} className="mt-4">
-            <SaitoBadges plugin={plugin} />
+            <SaitoBadges plugin={plugin} surSapin />
           </div>
           <div {...ici("githubUrl")} className="mt-6 flex flex-wrap gap-3">
             {plugin.downloadUrl && !plugin.wordpressOrg ? (
-              <a href={plugin.downloadUrl} className={btnPrimary}>
+              <a href={plugin.downloadUrl} className={btnPousse}>
                 <Download size={16} aria-hidden="true" />
                 {psOnly ? "Télécharger le module" : "Télécharger"}
               </a>
             ) : (
-              <a href={mainDownload} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+              <a href={mainDownload} target="_blank" rel="noopener noreferrer" className={btnPousse}>
                 <Download size={16} aria-hidden="true" />
                 {plugin.wordpressOrg ? "Télécharger sur WordPress.org" : "Télécharger sur GitHub"}
                 <span className="sr-only"> (nouvel onglet)</span>
               </a>
             )}
             {demo && (
-              <a href={demo} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              <a href={demo} target="_blank" rel="noopener noreferrer" className={btnContour}>
                 <FlaskConical size={16} aria-hidden="true" />
                 Essayer en ligne
                 <span className="sr-only"> dans WordPress Playground (nouvel onglet)</span>
               </a>
             )}
             {(plugin.wordpressOrg || plugin.downloadUrl) && (
-              <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={btnContour}>
                 <Code2 size={16} aria-hidden="true" />
                 Code source
                 <span className="sr-only"> (nouvel onglet)</span>
@@ -139,7 +135,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
               <a
                 href={plugin.prestashop.downloadUrl ?? plugin.prestashop.githubUrl}
                 {...(plugin.prestashop.downloadUrl ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                className={btnSecondary}
+                className={btnContour}
               >
                 <ShoppingBag size={16} aria-hidden="true" />
                 {plugin.prestashop.downloadUrl ? "Télécharger pour PrestaShop" : "Module PrestaShop"}
@@ -148,12 +144,12 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
             )}
           </div>
           {demo && (
-            <p {...modif("saito", "fiche", "essai")} className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <p {...modif("saito", "fiche", "essai")} className="mt-3 text-xs text-emerald-100">
               {fiche.essai}
             </p>
           )}
         </div>
-      </header>
+      </SaitoPanneau>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] 2xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">
@@ -421,7 +417,7 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                 href={`/saito/${p.slug}`}
                 className="group flex h-full items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
               >
-                <SaitoMark size={44} />
+                <SaitoMark slug={p.slug} size={44} />
                 <span className="min-w-0">
                   <span className="block font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">{p.name}</span>
                   <span className="mt-1 line-clamp-2 block text-sm text-zinc-600 dark:text-zinc-400">{p.tagline}</span>

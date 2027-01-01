@@ -65,7 +65,7 @@ export function SaitoCatalog({
                   className="relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-emerald-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
                 >
                   <div className="flex items-start gap-4">
-                    <SaitoMark size={52} />
+                    <SaitoMark slug={p.slug} size={56} />
                     <div className="min-w-0">
                       <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                         {/* Lien étendu à toute la carte ; « Essayer en ligne » passe au-dessus (z-10) */}
