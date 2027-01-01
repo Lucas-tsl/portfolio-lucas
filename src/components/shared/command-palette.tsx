@@ -23,6 +23,7 @@ const NAV_COMMANDS: CommandItem[] = [
   { id: "about",    label: "À propos",         href: "/about",    icon: <User size={15} />,      group: "Navigation" },
   { id: "projects", label: "Projets",           href: "/projects", icon: <FolderOpen size={15} />, group: "Navigation" },
   { id: "saito",    label: "Saito — extensions", href: "/saito", icon: <Puzzle size={15} />, group: "Navigation" },
+  { id: "saito-veille", label: "Saito — compatibilité et veille", href: "/saito/veille", icon: <Puzzle size={15} />, group: "Navigation" },
   { id: "formations", label: "Formations",      href: "/formations", icon: <GraduationCap size={15} />, group: "Navigation" },
   { id: "outils",   label: "Boîte à outils",    href: "/outils",   icon: <Wrench size={15} />,    group: "Navigation" },
   { id: "simulateur-logement", label: "Simulateur logement", href: "/outils/simulateur-logement", icon: <Calculator size={15} />, group: "Navigation" },

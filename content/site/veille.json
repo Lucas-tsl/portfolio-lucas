@@ -1,0 +1,261 @@
+{
+  "maj": "2027-01-01",
+  "page": {
+    "entete": {
+      "etiquette": "Saito",
+      "titre": "Compatibilité et veille",
+      "intro": "Les versions de WordPress et de PrestaShop sur lesquelles les extensions Saito ont été testées, puis, chaque mois, ce qui change pour votre boutique et ce qu'il faut faire.",
+      "compatibilite": "Voir la compatibilité",
+      "bulletin": "Lire le dernier bulletin"
+    },
+    "compatibilite": {
+      "titre": "Compatibilité des extensions Saito",
+      "intro": "Tests faits sur des boutiques d'essai, pas sur des sites en production. Essayez toujours une mise à jour sur une copie de votre site avant de l'appliquer."
+    },
+    "bulletins": {
+      "titre": "Les bulletins",
+      "change": "Ce qui change",
+      "concerne": "Qui est concerné",
+      "faire": "Quoi faire",
+      "sources": "Sources"
+    },
+    "fin": {
+      "titre": "Un doute sur une mise à jour ?",
+      "texte": "Dites-moi quelles versions vous utilisez, je vous réponds rapidement.",
+      "contact": "Me contacter",
+      "gamme": "Toutes les extensions"
+    }
+  },
+  "plateformes": [
+    {
+      "nom": "WordPress",
+      "testeLe": "2027-01-01",
+      "versions": [
+        "7.2"
+      ],
+      "modules": [
+        {
+          "extension": "saito-navi",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-faq",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-calendar-event",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-store-locator",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-mini-cart",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-swatches",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-ai-disclosure",
+          "compatibles": [
+            "7.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-try-on",
+          "compatibles": [],
+          "incompatibles": []
+        }
+      ]
+    },
+    {
+      "nom": "PrestaShop",
+      "testeLe": "2027-01-01",
+      "versions": [
+        "1.7.5",
+        "1.7.7.5",
+        "8.2.9",
+        "9.2.2"
+      ],
+      "modules": [
+        {
+          "extension": "saito-ai-disclosure",
+          "compatibles": [
+            "1.7.5",
+            "1.7.7.5",
+            "8.2.9",
+            "9.2.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-topbar",
+          "compatibles": [
+            "1.7.5",
+            "1.7.7.5",
+            "8.2.9",
+            "9.2.2"
+          ],
+          "incompatibles": []
+        },
+        {
+          "extension": "saito-navi",
+          "compatibles": [
+            "1.7.5",
+            "1.7.7.5",
+            "8.2.9"
+          ],
+          "incompatibles": [
+            "9.2.2"
+          ]
+        },
+        {
+          "extension": "saito-cache",
+          "compatibles": [
+            "1.7.5",
+            "1.7.7.5",
+            "8.2.9"
+          ],
+          "incompatibles": [
+            "9.2.2"
+          ]
+        }
+      ]
+    }
+  ],
+  "bulletins": [
+    {
+      "id": "2027-01",
+      "titre": "Janvier 2027",
+      "date": "2027-01-01",
+      "intro": "Trois mises à jour de sécurité à faire sans attendre, et trois échéances à préparer.",
+      "sujets": [
+        {
+          "titre": "WooPayments 11.3.2 corrige une faille",
+          "niveau": "urgent",
+          "change": "La version 11.3.2 corrige une faille qui pouvait permettre d'accéder à une boutique ou de la modifier sans autorisation. Mettre à jour WooCommerce ne met pas à jour WooPayments.",
+          "concerne": "Les boutiques qui utilisent WooPayments, de la version 1.2.0 à la 11.3.1. Les anciennes branches ont aussi leur version corrigée, par exemple 11.2.2, 10.9.2 ou 9.9.2.",
+          "faire": "Ouvrez Extensions > Extensions installées et regardez la version de WooPayments, même si les mises à jour automatiques sont actives. Sauvegardez, mettez à jour, puis vérifiez qu'aucun compte administrateur ni aucune extension inconnue n'est apparu.",
+          "sources": [
+            {
+              "titre": "WooCommerce : mise à jour de sécurité de WooPayments",
+              "lien": "https://developer.woocommerce.com/2026/12/31/security-update-for-woopayments-2/"
+            }
+          ]
+        },
+        {
+          "titre": "WooCommerce 11.4.2 renforce la sécurité",
+          "niveau": "urgent",
+          "change": "Cette version de sécurité renforce les contrôles sur la commande, l'API de la boutique, les e-mails, les exports statistiques et l'import de produits. Elle met aussi à jour la base de données.",
+          "concerne": "Les boutiques WooCommerce qui ne sont pas encore en 11.4.2.",
+          "faire": "Sauvegardez le site et sa base, mettez à jour, acceptez la mise à jour de la base de données, puis passez une commande de test.",
+          "sources": [
+            {
+              "titre": "WooCommerce 11.4.2",
+              "lien": "https://developer.woocommerce.com/2026/12/29/woocommerce-11-4-2/"
+            }
+          ]
+        },
+        {
+          "titre": "PrestaShop 9.2.2 corrige une faille critique",
+          "niveau": "urgent",
+          "change": "Quand le mode debug est actif, un visiteur non connecté peut lire des fichiers de la boutique, dont les mots de passe de la base de données, et aller jusqu'à prendre la main sur le serveur. La faille est notée 9,8 sur 10.",
+          "concerne": "Les boutiques PrestaShop 9 antérieures à la 9.2.2 dont le mode debug est actif, ou l'a été alors que la boutique était accessible en ligne.",
+          "faire": "Passez en 9.2.2. En attendant, désactivez le mode debug dans Paramètres avancés > Performances et videz le cache. S'il a été actif en ligne, considérez la boutique comme exposée : changez les secrets de `parameters.php` et les clés d'API, puis vérifiez les modules et les comptes employés.",
+          "sources": [
+            {
+              "titre": "PrestaShop 9.2.2",
+              "lien": "https://build.prestashop-project.org/news/2026/prestashop-9-2-2-maintenance-release/"
+            },
+            {
+              "titre": "Avis de sécurité sur GitHub",
+              "lien": "https://github.com/PrestaShop/PrestaShop/security/advisories/GHSA-cw6r-fp2q-93mx"
+            }
+          ]
+        },
+        {
+          "titre": "WooCommerce 11.5 prévu le 19 janvier, puis PHP 8.1 obligatoire",
+          "niveau": "prevoir",
+          "change": "WooCommerce 11.5 est annoncé pour le 19 janvier. Ce sera la dernière version à fonctionner avec PHP 7.4 et 8.0 : WooCommerce 11.6, prévu en février, demandera PHP 8.1 ou plus.",
+          "concerne": "Toutes les boutiques WooCommerce pour la 11.5, et surtout celles encore en PHP 7.4 ou 8.0 pour la suite.",
+          "faire": "Regardez votre version de PHP dans WooCommerce > État. Si elle est trop ancienne, demandez à votre hébergeur PHP 8.3 ou plus, la version conseillée par WooCommerce, et testez d'abord sur une copie du site.",
+          "sources": [
+            {
+              "titre": "Calendrier de WooCommerce 11.5",
+              "lien": "https://github.com/woocommerce/woocommerce/issues/70504"
+            },
+            {
+              "titre": "PHP 8.1 obligatoire avec WooCommerce 11.6",
+              "lien": "https://developer.woocommerce.com/2026/09/29/php-8-1-requirement/"
+            }
+          ]
+        },
+        {
+          "titre": "WordPress 7.3 et jQuery 4 au printemps",
+          "niveau": "prevoir",
+          "change": "Le calendrier proposé place la première bêta de WordPress 7.3 le 2 mars et la version finale le 20 avril. jQuery 4 pourrait arriver avec elle, selon le résultat des tests.",
+          "concerne": "Les sites dont le thème ou les extensions reposent sur d'anciennes fonctions de jQuery. Ces dates peuvent encore changer.",
+          "faire": "Rien à changer aujourd'hui. Tenez vos extensions et votre thème à jour, et prévoyez un essai sur une copie du site dès la bêta si vous avez du code sur mesure.",
+          "sources": [
+            {
+              "titre": "Calendrier proposé pour 2027",
+              "lien": "https://make.wordpress.org/core/2026/12/14/2027-majors/"
+            },
+            {
+              "titre": "Préparer jQuery 4",
+              "lien": "https://make.wordpress.org/core/2026/11/17/preparing-for-jquery-4-with-wordpress-7-2/"
+            }
+          ]
+        },
+        {
+          "titre": "PrestaShop 8.2 : des correctifs jusqu'à PrestaShop 10",
+          "niveau": "prevoir",
+          "change": "La branche 8.2 ne reçoit plus que des correctifs critiques et de sécurité. Ils s'arrêteront à la sortie de PrestaShop 10.",
+          "concerne": "Les boutiques en PrestaShop 8.2, dont celles qui utilisent Saito Navi ou Saito Cache, pas encore compatibles avec PrestaShop 9.",
+          "faire": "Restez sur la dernière version 8.2 et commencez la liste de vos modules et de votre thème à vérifier avant de passer à PrestaShop 9.",
+          "sources": [
+            {
+              "titre": "Fin de vie de PrestaShop 8.2",
+              "lien": "https://build.prestashop-project.org/news/2025/82x-extended-support-phase/"
+            }
+          ]
+        },
+        {
+          "titre": "Les mises à jour WordPress.org arrivent environ 6 heures plus tard",
+          "niveau": "info",
+          "change": "Chaque nouvelle version d'une extension ou d'un thème attend environ 6 heures sur WordPress.org, le temps d'un contrôle de sécurité automatique. Une version jugée trop risquée est bloquée.",
+          "concerne": "Tous les sites WordPress, y compris pour les extensions Saito publiées sur WordPress.org.",
+          "faire": "Rien. Si une nouvelle version annoncée n'apparaît pas encore dans votre tableau de bord, attendez quelques heures.",
+          "sources": [
+            {
+              "titre": "WordPress.org : contrôle de sécurité des nouvelles versions",
+              "lien": "https://make.wordpress.org/plugins/2026/09/09/automated-security-review-for-plugin-releases/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

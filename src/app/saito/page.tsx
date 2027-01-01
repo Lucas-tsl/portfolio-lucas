@@ -78,6 +78,17 @@ export default function SaitoPage() {
       {/* Extensions par usage, filtrables par plateforme */}
       <SaitoCatalog groups={SAITO_GROUPS} plugins={saitoPlugins.map((p) => ({ ...p, demoUrl: playgroundUrl(p) }))} />
 
+      <aside {...modif("saito", "page", "veille")} aria-labelledby="saito-veille" className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900 dark:bg-emerald-950/40">
+        <div>
+          <h2 id="saito-veille" className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{page.veille.titre}</h2>
+          <p className="mt-1 text-sm leading-6 text-zinc-700 dark:text-zinc-300">{page.veille.texte}</p>
+        </div>
+        <Link href="/saito/veille" className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300">
+          {page.veille.bouton}
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </aside>
+
       {/* Ce que les extensions ont en commun */}
       <section className="mt-20" aria-labelledby="saito-common">
         <h2 {...modif("saito", "page", "socle")} id="saito-common" className="titre titre-section text-zinc-900 dark:text-zinc-100">
