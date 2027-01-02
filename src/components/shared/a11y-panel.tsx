@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useA11y, TEXT_SCALES, type A11ySettings } from "@/context/accessibility";
+import { useLangue } from "@/i18n/contexte";
 
 /**
  * Panneau d'accessibilité façon « centre de contrôle » :
@@ -64,6 +65,7 @@ const TILES: { key: ToggleKey; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | null> }) {
+  const { t } = useLangue();
   const { settings, isActive, update, reset, closePanel } = useA11y();
   const { setTheme, resolvedTheme } = useTheme();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -90,8 +92,8 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
     panelRef.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePanel(); };
     const onDown = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (panelRef.current?.contains(t) || triggerRef.current?.contains(t)) return;
+      const cible = e.target as Node;
+      if (panelRef.current?.contains(cible) || triggerRef.current?.contains(cible)) return;
       closePanel();
     };
     document.addEventListener("keydown", onKey);
@@ -132,12 +134,12 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
         <div className="flex items-center justify-between px-5 pb-2 pt-4">
           <h2 id="a11y-panel-title" className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             <Accessibility size={16} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Accessibilité
+            {t("Accessibilité")}
           </h2>
           <button
             type="button"
             onClick={closePanel}
-            aria-label="Fermer le panneau d'accessibilité"
+            aria-label={t("Fermer le panneau d'accessibilité")}
             className="rounded-full bg-zinc-100 p-1.5 text-zinc-500 transition hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <X size={14} aria-hidden="true" />
@@ -149,14 +151,14 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
           <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
             <p className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-200">
               <Type size={14} className="text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-              Taille du texte
+              {t("Taille du texte")}
             </p>
-            <div className="mt-2.5 flex items-center gap-2" role="group" aria-label="Taille du texte">
+            <div className="mt-2.5 flex items-center gap-2" role="group" aria-label={t("Taille du texte")}>
               <button
                 type="button"
                 onClick={() => update({ textSize: Math.max(-2, settings.textSize - 1) })}
                 disabled={settings.textSize === -2}
-                aria-label="Réduire le texte"
+                aria-label={t("Réduire le texte")}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-zinc-700 transition hover:bg-zinc-50 disabled:opacity-30 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <Minus size={14} aria-hidden="true" />
@@ -175,7 +177,7 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
                 type="button"
                 onClick={() => update({ textSize: Math.min(4, settings.textSize + 1) })}
                 disabled={settings.textSize === 4}
-                aria-label="Agrandir le texte"
+                aria-label={t("Agrandir le texte")}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-zinc-700 transition hover:bg-zinc-50 disabled:opacity-30 dark:bg-zinc-900 dark:text-zinc-200"
               >
                 <Plus size={14} aria-hidden="true" />
@@ -189,17 +191,17 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
           <div className="grid grid-cols-3 gap-2.5">
             <Tile
               icon={dark ? <Moon size={16} /> : <Sun size={16} />}
-              label="Mode sombre"
+              label={t("Mode sombre")}
               checked={dark}
               onChange={(v) => setTheme(v ? "dark" : "light")}
             />
-            {TILES.map((t) => (
+            {TILES.map((tuile) => (
               <Tile
-                key={t.key}
-                icon={t.icon}
-                label={t.label}
-                checked={settings[t.key]}
-                onChange={(v) => update({ [t.key]: v } as Partial<A11ySettings>)}
+                key={tuile.key}
+                icon={tuile.icon}
+                label={t(tuile.label)}
+                checked={settings[tuile.key]}
+                onChange={(v) => update({ [tuile.key]: v } as Partial<A11ySettings>)}
               />
             ))}
           </div>
@@ -213,10 +215,10 @@ export function A11yPanel({ triggerRef }: { triggerRef: RefObject<HTMLElement | 
             className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-900 disabled:opacity-40 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <RotateCcw size={12} aria-hidden="true" />
-            Réinitialiser
+            {t("Réinitialiser")}
           </button>
           <a href="/accessibilite" className="text-xs text-zinc-500 underline-offset-4 hover:text-emerald-700 hover:underline dark:text-zinc-400">
-            Déclaration d&apos;accessibilité
+            {t("Déclaration d'accessibilité")}
           </a>
         </div>
       </motion.div>

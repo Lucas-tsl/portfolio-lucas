@@ -14,6 +14,8 @@ import { BarreAdminLoader } from "@/components/admin/barre-admin-loader";
 import { BackToTop } from "@/components/shared/back-to-top";
 import "./globals.css";
 import { BASE_URL } from "@/lib/site";
+import { CadreLangue, Html } from "@/i18n/cadre";
+import { T } from "@/i18n/contexte";
 
 // Geist, réduite aux caractères latins (30 Ko au lieu de 70) : elle est préchargée sur chaque page et passait
 // devant la photo de l'accueil sur mobile. Autres alphabets : police du système.
@@ -101,18 +103,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fr"
+    <Html
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${archivoLarge.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <CadreLangue>
         {/* Skip navigation — accessibility */}
         <a
           href="#main-content"
           className="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-zinc-100 dark:focus:text-zinc-900"
         >
-          Aller au contenu principal
+          <T>Aller au contenu principal</T>
         </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <MotionProvider>
@@ -134,6 +136,7 @@ export default function RootLayout({
             </CommandPaletteProvider>
           </MotionProvider>
         </ThemeProvider>
+        </CadreLangue>
         {/* Compteurs anonymes du site, lus dans /admin/statistiques */}
         <Mesure />
         {/* Rien pour les visiteurs : la barre ne se charge que sur un appareil déjà connecté à /admin */}
@@ -141,6 +144,6 @@ export default function RootLayout({
         {/* Cloudflare Web Analytics — sans cookie, jeton public (Web Analytics > lucas-troteseil.fr) */}
         {CF_BEACON_TOKEN && <CloudflareAnalytics token={CF_BEACON_TOKEN} />}
       </body>
-    </html>
+    </Html>
   );
 }

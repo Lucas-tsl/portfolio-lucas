@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useMemo, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Calculator, FolderOpen, GraduationCap, Home, Languages, Mail, MessagesSquare, Newspaper, Puzzle, Search, User, Wrench, X } from "lucide-react";
 import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
 import { useCommandPalette } from "@/context/command-palette";
+import { useLangue } from "@/i18n/contexte";
+import { adresse, resteEnFrancais, traducteur, type Dictionnaire, type LangueTraduite } from "@/i18n/langues";
 import { useState } from "react";
 
 interface CommandItem {
@@ -17,6 +19,13 @@ interface CommandItem {
   icon: React.ReactNode;
   group: string;
 }
+
+/** Titres des projets, téléchargés avec la palette sur les pages traduites */
+const TITRES_PROJETS: Record<LangueTraduite, () => Promise<{ default: Dictionnaire }>> = {
+  en: () => import("../../../content/traductions/projets-en.json"),
+  ja: () => import("../../../content/traductions/projets-ja.json"),
+  es: () => import("../../../content/traductions/projets-es.json"),
+};
 
 const NAV_COMMANDS: CommandItem[] = [
   { id: "home",     label: "Accueil",         href: "/",         icon: <Home size={15} />,      group: "Navigation" },
@@ -105,13 +114,26 @@ export function CommandPalette() {
   const listRef = useRef<HTMLUListElement>(null);
   const router = useRouter();
 
+  const { langue, t } = useLangue();
+  const [titres, setTitres] = useState<Dictionnaire>({});
+
+  useEffect(() => {
+    if (langue !== "fr") TITRES_PROJETS[langue]().then((m) => setTitres(m.default), () => {});
+  }, [langue]);
+
+  const traduites = useMemo(() => {
+    const tProjet = traducteur(titres);
+    const dans = (c: CommandItem): CommandItem => ({ ...c, label: t(tProjet(c.label)), description: c.description && t(tProjet(c.description)), group: t(c.group) });
+    return langue === "fr" ? { toutes: ALL_COMMANDS, parDefaut: DEFAULT_COMMANDS } : { toutes: ALL_COMMANDS.map(dans), parDefaut: DEFAULT_COMMANDS.map(dans) };
+  }, [langue, t, titres]);
+
   const filtered = query
-    ? ALL_COMMANDS.filter(
+    ? traduites.toutes.filter(
         (c) =>
           c.label.toLowerCase().includes(query.toLowerCase()) ||
           c.description?.toLowerCase().includes(query.toLowerCase())
       )
-    : DEFAULT_COMMANDS;
+    : traduites.parDefaut;
 
   // Preserve group order: Projets before Navigation
   const groups = filtered.reduce<Record<string, CommandItem[]>>((acc, item) => {
@@ -125,11 +147,13 @@ export function CommandPalette() {
       setQuery("");
       if (item.href.startsWith("http")) {
         window.open(item.href, "_blank", "noreferrer");
+      } else if (resteEnFrancais(item.href, langue)) {
+        window.location.assign(item.href);
       } else {
-        router.push(item.href);
+        router.push(adresse(item.href, langue));
       }
     },
-    [closePalette, router]
+    [closePalette, router, langue]
   );
 
   // Global keyboard shortcut ⌘K / Ctrl+K
@@ -184,7 +208,7 @@ export function CommandPalette() {
           <motion.div
             key="panel"
             role="dialog"
-            aria-label="Recherche"
+            aria-label={t("Recherche")}
             aria-modal="true"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -198,7 +222,7 @@ export function CommandPalette() {
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="Rechercher un projet, une page…"
+                placeholder={t("Rechercher un projet, une page…")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
@@ -209,13 +233,13 @@ export function CommandPalette() {
               {/* Close button — always on mobile, Échap hint on desktop */}
               <button
                 onClick={closeAndReset}
-                aria-label="Fermer la recherche"
+                aria-label={t("Fermer la recherche")}
                 className="rounded-md p-1 text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-200 sm:hidden"
               >
                 <X size={16} aria-hidden="true" />
               </button>
               <kbd className="hidden rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 sm:block dark:border-zinc-700 dark:bg-zinc-800">
-                Échap
+                {t("Échap")}
               </kbd>
             </div>
 
@@ -225,7 +249,7 @@ export function CommandPalette() {
                 ref={listRef}
                 id="command-list"
                 role="listbox"
-                aria-label="Résultats"
+                aria-label={t("Résultats")}
                 className="flex-1 overflow-y-auto py-2 sm:max-h-80"
               >
                 {Object.entries(groups).map(([group, items]) => (
@@ -276,7 +300,7 @@ export function CommandPalette() {
               </ul>
             ) : (
               <div className="flex-1 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 sm:flex-none">
-                Aucun résultat pour «&nbsp;{query}&nbsp;»
+                {t("Aucun résultat pour « {recherche} »", { recherche: query })}
               </div>
             )}
 
@@ -285,9 +309,9 @@ export function CommandPalette() {
               {[["↑↓", "naviguer"], ["↵", "ouvrir"], ["Échap", "fermer"]].map(([key, label]) => (
                 <span key={key} className="flex items-center gap-1 text-[10px] text-zinc-400">
                   <kbd className="rounded border border-zinc-200 bg-zinc-50 px-1 py-0.5 font-mono dark:border-zinc-700 dark:bg-zinc-800">
-                    {key}
+                    {t(key)}
                   </kbd>
-                  {label}
+                  {t(label)}
                 </span>
               ))}
             </div>

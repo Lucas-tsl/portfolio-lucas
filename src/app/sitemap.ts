@@ -16,6 +16,7 @@ import toeic from "../../content/site/toeic.json";
 import veille from "../../content/site/veille.json";
 import { BAREMES_MAJ } from "@/lib/simulateur-logement";
 import { BASE_URL } from "@/lib/site";
+import { alternatives, LANGUES_TRADUITES } from "@/i18n/langues";
 
 // Dates de dernière modification RÉELLE du contenu de chaque page (AAAA-MM-JJ).
 // À mettre à jour quand le contenu visible d'une page change vraiment (pas pour un correctif technique) :
@@ -100,5 +101,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...saitoRoutes, ...projectRoutes, ...villeRoutes, ...blogRoutes];
+  // Accueil, à propos, CV et projets : une adresse par langue, chacune avec la liste des autres
+  const TRADUITES = new Set(["", "/about", "/projects", "/cv"]);
+  const parLangue = [...staticRoutes.filter((r) => TRADUITES.has(r.url.slice(BASE_URL.length))), ...projectRoutes].map((r) => ({ r, page: r.url.slice(BASE_URL.length) || "/" }));
+  for (const { r, page } of parLangue) r.alternates = { languages: alternatives(page, "fr").languages };
+  const traductions: MetadataRoute.Sitemap = LANGUES_TRADUITES.flatMap((langue) => parLangue.map(({ r, page }) => ({ ...r, url: alternatives(page, langue).canonical })));
+
+  return [...staticRoutes, ...saitoRoutes, ...projectRoutes, ...villeRoutes, ...blogRoutes, ...traductions];
 }

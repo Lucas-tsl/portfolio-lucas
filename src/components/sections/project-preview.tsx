@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { pickClip } from "@/lib/preview-clip";
+import { useLangue } from "@/i18n/contexte";
 import type { ProjectPreview as Preview, ProjectPreviewClip } from "@/types/portfolio.types";
 
 /**
@@ -11,6 +12,7 @@ import type { ProjectPreview as Preview, ProjectPreviewClip } from "@/types/port
  * et peut toujours être mise en pause (WCAG 2.2.2).
  */
 export function ProjectPreview({ preview, repere }: { preview: Preview; repere: { "data-modif": string } }) {
+  const { t } = useLangue();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [clip, setClip] = useState<ProjectPreviewClip | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -82,11 +84,11 @@ export function ProjectPreview({ preview, repere }: { preview: Preview; repere: 
             <button
               type="button"
               onClick={toggle}
-              aria-label={playing ? "Mettre la vidéo en pause" : "Lire la vidéo"}
+              aria-label={t(playing ? "Mettre la vidéo en pause" : "Lire la vidéo")}
               className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-zinc-950/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-zinc-950/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-              {playing ? "Pause" : "Lire"}
+              {t(playing ? "Pause" : "Lire")}
             </button>
           </>
         )}

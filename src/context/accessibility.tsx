@@ -130,7 +130,7 @@ export function A11yProvider({ children }: { children: React.ReactNode }) {
       if (!text || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = "fr-FR";
+      utt.lang = document.documentElement.lang || "fr";
       window.speechSynthesis.speak(utt);
     };
     document.addEventListener("click", handler);

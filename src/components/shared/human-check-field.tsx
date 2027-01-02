@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { HUMAN_CHECKS, type HumanCheck } from "@/lib/human-check";
+import { useLangue } from "@/i18n/contexte";
 
 type Props = {
   error?: string;
@@ -16,6 +17,7 @@ type Props = {
  * Champs envoyés avec le formulaire : humanCheckId (caché) et humanCheck (réponse choisie).
  */
 export function HumanCheckField({ error, cleared, onAnswer }: Props) {
+  const { t } = useLangue();
   // Première question fixe au rendu serveur, puis tirage au sort côté client (évite l'écart d'hydratation)
   const [check, setCheck] = useState<HumanCheck>(HUMAN_CHECKS[0]);
   const [options, setOptions] = useState(HUMAN_CHECKS[0].options);
@@ -37,9 +39,9 @@ export function HumanCheckField({ error, cleared, onAnswer }: Props) {
   return (
     <fieldset className="grid gap-2 text-sm">
       <legend className="mb-1.5 font-medium text-zinc-700 dark:text-zinc-300">
-        Petite vérification anti-robot <span aria-hidden="true" className="text-red-500">*</span>
+        {t("Petite vérification anti-robot")} <span aria-hidden="true" className="text-red-500">*</span>
       </legend>
-      <p className="text-zinc-600 dark:text-zinc-400">{check.question}</p>
+      <p className="text-zinc-600 dark:text-zinc-400">{t(check.question)}</p>
       <input type="hidden" name="humanCheckId" value={check.id} />
 
       <div className="grid grid-cols-2 gap-3">
@@ -67,7 +69,7 @@ export function HumanCheckField({ error, cleared, onAnswer }: Props) {
                 }}
                 className="sr-only"
               />
-              {option.label}
+              {t(option.label)}
             </motion.label>
           );
         })}
@@ -83,7 +85,7 @@ export function HumanCheckField({ error, cleared, onAnswer }: Props) {
             role="status"
             className="text-xs text-emerald-700 dark:text-emerald-400"
           >
-            {check.rightMessage}
+            {t(check.rightMessage)}
           </motion.p>
         )}
         {isWrong && (
@@ -95,7 +97,7 @@ export function HumanCheckField({ error, cleared, onAnswer }: Props) {
             role="alert"
             className="text-xs text-amber-700 dark:text-amber-400"
           >
-            {check.wrongMessage}
+            {t(check.wrongMessage)}
           </motion.p>
         )}
         {!selected && error && (

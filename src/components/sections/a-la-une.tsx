@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/lien";
 import { ArrowRight } from "lucide-react";
 
 type Props = {
@@ -19,7 +19,7 @@ const srcSet = (image: string, format: string) => [1232, 2464].map((l) => `${ima
 /** Grande image en tête d'une page de liste */
 export function ALaUne({ href, image, alt, titre, texte, action, repere }: Props) {
   return (
-    <section aria-label="À la une" {...repere}>
+    <section aria-label={titre} {...repere}>
       <Link href={href} className="group grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
         <picture className="overflow-hidden rounded-2xl">
           {/* Téléphone : photo déjà recadrée, sans les bords cachés de la version large */}

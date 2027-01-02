@@ -5,6 +5,7 @@ import type { Metric } from "@/data/projets-data";
 import { LigneVerte } from "@/components/ui/ligne-verte";
 import { CountUp } from "@/components/ui/count-up";
 import { modif } from "@/lib/contenus/reperes";
+import { useLangue } from "@/i18n/contexte";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -39,10 +40,11 @@ function MetricCard({ m, i }: { m: { value: string; label: string; sublabel: str
 }
 
 export function StatsSection({ metrics }: { metrics: Metric[] }) {
+  const { t } = useLangue();
   return (
-    <section aria-label="Chiffres clés" className="relative mx-auto w-full max-w-[1920px] pb-24 pt-10 lg:pb-36 lg:pt-22">
+    <section aria-label={t("Chiffres clés")} className="relative mx-auto w-full max-w-[1920px] pb-24 pt-10 lg:pb-36 lg:pt-22">
       <div className="mx-auto grid w-full container-site grid-cols-2 gap-x-3 gap-y-6 px-6 md:grid-cols-4">
-        {metrics.map((m, i) => (
+        {t(metrics).map((m, i) => (
           <MetricCard key={m.label} m={m} i={i} />
         ))}
       </div>
