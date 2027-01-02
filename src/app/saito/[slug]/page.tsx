@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, Code2, Coffee, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, CheckCircle2, Code2, Coffee, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { btnContour, btnPousse, imageDePartage, SaitoBadges, SaitoMark, SaitoPanneau } from "@/components/saito/saito-ui";
@@ -56,6 +56,14 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
   const demo = playgroundUrl(plugin);
   const project = plugin.projectId ? projects.find((p) => p.id === plugin.projectId) : undefined;
   const articles = getLinkedArticles(plugin.articles);
+  const lectures = [
+    ...(project
+      ? [{ href: `/projects/${project.id}`, Icone: Briefcase, etiquette: fiche.etude.titre, titre: project.title, texte: fiche.etude.texte, bouton: fiche.etude.bouton, repere: modif("saito", "fiche", "etude") }]
+      : []),
+    ...articles.map((a) => ({
+      href: `/blog/${a.slug}`, Icone: BookOpen, etiquette: fiche.titres.blog, titre: a.title, texte: a.summary, bouton: fiche.titres.lire, repere: modif("saito", ["extensions", plugin.slug], "articles"),
+    })),
+  ];
   const psOnly = isPrestaShopOnly(plugin);
   const license = plugin.license ?? GPL2;
   const ancienne = versionEnRetard(plugin);
@@ -210,6 +218,39 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                         </figcaption>
                       )}
                     </figure>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* L'histoire de l'extension : étude de cas et articles, avant la partie mode d'emploi */}
+          {lectures.length > 0 && (
+            <section className="mt-12" aria-labelledby="lectures-heading">
+              <h2 {...modif("saito", "fiche", "titres", "loin")} id="lectures-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
+                {fiche.titres.loin}
+              </h2>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+                {lectures.map((l, i) => (
+                  // Nombre impair : la première carte prend toute la largeur, pas de trou dans la grille
+                  <li key={l.href} {...l.repere} className={lectures.length % 2 === 1 && i === 0 ? "sm:col-span-2 2xl:col-span-1" : undefined}>
+                    <Link
+                      href={l.href}
+                      className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800"
+                    >
+                      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                        <l.Icone size={14} className="shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                        {l.etiquette}
+                      </span>
+                      <span className="mt-3 text-base font-semibold leading-6 text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
+                        {l.titre}
+                      </span>
+                      <span className="mt-2 line-clamp-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{l.texte}</span>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                        {l.bouton}
+                        <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -401,50 +442,6 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
           ))}
         </ul>
       </section>
-
-      {/* Pour aller plus loin */}
-      {(project || articles.length > 0) && (
-        <div className={`mt-4 grid gap-4 ${project && articles.length > 0 ? "md:grid-cols-2" : ""}`}>
-          {project && (
-            <Link
-              {...modif("saito", "fiche", "etude")}
-              href={`/projects/${project.id}`}
-              className="group block rounded-2xl border border-zinc-200 p-5 transition hover:border-emerald-300 dark:border-zinc-800 dark:hover:border-emerald-800"
-            >
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.etude.titre}</p>
-              <p className="mt-2 text-sm font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
-                {project.title}
-              </p>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{fiche.etude.texte}</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                {fiche.etude.bouton}
-                <ArrowRight size={14} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-          )}
-
-          {articles.length > 0 && (
-            <div {...ici("articles")} className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                {fiche.titres.blog}
-              </p>
-              <ul className="mt-3 space-y-3">
-                {articles.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      href={`/blog/${a.slug}`}
-                      className="group flex items-start gap-2 text-sm font-medium text-zinc-800 hover:text-emerald-700 dark:text-zinc-200 dark:hover:text-emerald-400"
-                    >
-                      <ArrowRight size={14} className="mt-0.5 shrink-0 text-emerald-600 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                      {a.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
     </main>
   );
 }

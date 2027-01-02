@@ -8,7 +8,7 @@ import { readContentDocument } from "@/lib/content";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
-export type LinkedArticle = { slug: string; title: string; category: string };
+export type LinkedArticle = { slug: string; title: string; category: string; summary: string };
 export type LinkedPage = { href: string; title: string; kind: "Projet" | "Extension Saito" };
 
 /** Articles correspondant aux slugs donnés (les slugs inconnus sont ignorés). */
@@ -16,7 +16,7 @@ export function getLinkedArticles(slugs: string[] | undefined): LinkedArticle[] 
   return (slugs ?? []).flatMap((slug) => {
     const doc = readContentDocument(BLOG_DIR, slug);
     if (!doc) return [];
-    return [{ slug, title: String(doc.frontmatter.title || slug), category: String(doc.frontmatter.category || "") }];
+    return [{ slug, title: String(doc.frontmatter.title || slug), category: String(doc.frontmatter.category || ""), summary: String(doc.frontmatter.description || doc.frontmatter.summary || "") }];
   });
 }
 

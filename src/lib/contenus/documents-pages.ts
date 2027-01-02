@@ -144,7 +144,7 @@ export const PAGE_SAITO = objet("page", "Textes de la page Saito", [
 export const FICHE_SAITO = objet("fiche", "Textes communs à toutes les extensions", [
   objet("titres", "Titres", [
     texte("fonctions", "Fonctions"), texte("captures", "Captures d'écran"), texte("shortcodes", "Shortcodes"), texte("documentation", "Documentation"),
-    texte("technique", "Fiche technique"), texte("blog", "Articles liés"), texte("autres", "Autres extensions"), texte("gamme", "Lien vers la gamme"),
+    texte("technique", "Fiche technique"), texte("loin", "Étude de cas et articles"), texte("blog", "Étiquette des articles"), texte("lire", "Lien vers un article"), texte("autres", "Autres extensions"), texte("gamme", "Lien vers la gamme"),
   ]),
   long("essai", "Précision sur l'essai en ligne"),
   objet("utile", "Encadré étoile GitHub et café", [titre, corps, bouton, texte("cafe", "Bouton pour offrir un café")]),
