@@ -14,6 +14,7 @@ const NOMS = new Map<string, string>([
   ["/formations", "Formations"],
   ["/outils", "Boîte à outils"],
   ["/outils/simulateur-logement", "Simulateur logement"],
+  ["/outils/toeic", "Entraînement TOEIC"],
   ["/saito", "Extensions Saito"],
   ["/saito/veille", "Saito : compatibilité et veille"],
   ["/projects/ville-groupe-novi/boutiques", "Ville : les quatre boutiques"],

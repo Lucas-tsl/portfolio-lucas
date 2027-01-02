@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-31",
+  "maj": "2027-01-02",
   "outils": [
     {
       "name": "Visual Studio Code",
@@ -1060,7 +1060,7 @@
       "intro": "Les {nombre} outils, extensions et services que j'utilise vraiment pour développer, mesurer et livrer des sites e-commerce. Cliquez sur un logo pour voir quand je le sors et comment je m'en sers, avec le projet ou l'article qui le montre en situation.",
       "mention": "Aucun lien affilié."
     },
-    "annonce": "Nouveau : mon [simulateur logement](/outils/simulateur-logement) compare vos solutions avec l'APL et la prime d'activité estimées.",
+    "annonce": "Nouveau : un [entraînement au TOEIC](/outils/toeic) gratuit, avec tests blancs et questions corrigées. Et mon [simulateur logement](/outils/simulateur-logement) compare vos solutions avec l'APL et la prime d'activité estimées.",
     "fin": {
       "titre": "Envie d'apprendre à vous en servir ?",
       "texte": "Search Console, PageSpeed Insights, WordPress ou l'IA au quotidien : plusieurs de ces outils sont au programme de mes formations gratuites.",

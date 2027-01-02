@@ -4,10 +4,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import type { Serie } from "@/lib/outils-perso/toeic";
-import { carte } from "../../graphiques";
-import { discret } from "../textes";
+import { carte } from "@/app/admin/graphiques";
+import { discret } from "@/app/admin/outils/textes";
 
 export type Reponses = Record<string, number | undefined>;
+/** Revenir en haut de l'outil, sous l'en-tête du site */
+export const versLeHaut = () => document.getElementById("toeic")?.scrollIntoView({ block: "start" });
 export const cleDe = (s: Serie, i: number) => `${s.id}-${i}`;
 export const nomDuree = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const PERSONNES: Record<string, string> = { W: "Femme", M: "Homme" };
@@ -101,7 +103,7 @@ export function SerieVue({ serie, premier, reponses, corrige, onReponse }: {
                       <span className="font-semibold">{"ABCD"[k]}</span>
                       {!lettresSeules && <span lang="en" className="min-w-0 break-words">{c}</span>}
                       {juste && <><Check aria-hidden size={18} className="ml-auto shrink-0" /><span className="sr-only">Bonne réponse</span></>}
-                      {faux && <><X aria-hidden size={18} className="ml-auto shrink-0" /><span className="sr-only">Ta réponse, fausse</span></>}
+                      {faux && <><X aria-hidden size={18} className="ml-auto shrink-0" /><span className="sr-only">Votre réponse, fausse</span></>}
                     </label>
                   );
                 })}

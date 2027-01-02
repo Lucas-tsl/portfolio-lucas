@@ -30,6 +30,7 @@ const PAGES_CONNUES = new Set([
   "/mentions-legales",
   "/outils",
   "/outils/simulateur-logement",
+  "/outils/toeic",
   "/politique-confidentialite",
   "/projects",
   "/projects/ville-groupe-novi/boutiques",

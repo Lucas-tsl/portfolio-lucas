@@ -19,6 +19,7 @@ const PAGES: Record<string, ContenuDePage[]> = {
   "/formations": [doc("formations", "Formations")],
   "/outils": [doc("outils", "Boîte à outils")],
   "/outils/simulateur-logement": [doc("simulateur", "Textes du simulateur")],
+  "/outils/toeic": [doc("toeic", "Textes de la page")],
   "/blog": [doc("blog", "Textes de la page", "page")],
   "/blog/forum": [doc("blog", "Textes du forum", "forum")],
   "/blog/forum/nouvelle": [doc("blog", "Textes de la page", "nouvelle")],

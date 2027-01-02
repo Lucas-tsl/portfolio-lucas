@@ -16,7 +16,7 @@ describe("contenusDePage", () => {
     expect(contenusDePage("/blog/forum/12")).toEqual([]);
   });
   it("ne cite que des documents existants", () => {
-    for (const page of ["/", "/projects", "/about", "/cv", "/formations", "/outils", "/outils/simulateur-logement", "/blog", "/blog/forum", "/blog/forum/nouvelle", "/blog/forum/charte", "/mentions-legales", "/politique-confidentialite", "/accessibilite", "/projects/ville-groupe-novi/boutiques", "/projects/ville-groupe-novi/boutiques/jozz-beauty", `/projects/${projets.projets[0].id}`, "/saito", "/saito/saito-faq", "/saito/veille", "/master", "/master/these", "/master/these/gestion"]) {
+    for (const page of ["/", "/projects", "/about", "/cv", "/formations", "/outils", "/outils/simulateur-logement", "/outils/toeic", "/blog", "/blog/forum", "/blog/forum/nouvelle", "/blog/forum/charte", "/mentions-legales", "/politique-confidentialite", "/accessibilite", "/projects/ville-groupe-novi/boutiques", "/projects/ville-groupe-novi/boutiques/jozz-beauty", `/projects/${projets.projets[0].id}`, "/saito", "/saito/saito-faq", "/saito/veille", "/master", "/master/these", "/master/these/gestion"]) {
       const contenus = contenusDePage(page);
       expect(contenus.length).toBeGreaterThan(0);
       for (const c of contenus) {

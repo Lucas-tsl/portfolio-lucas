@@ -12,6 +12,7 @@ import outils from "../../content/site/outils.json";
 import parcours from "../../content/site/parcours.json";
 import profil from "../../content/site/profil.json";
 import projets from "../../content/site/projets.json";
+import toeic from "../../content/site/toeic.json";
 import veille from "../../content/site/veille.json";
 import { BAREMES_MAJ } from "@/lib/simulateur-logement";
 import { BASE_URL } from "@/lib/site";
@@ -31,10 +32,11 @@ const PAGE_UPDATED = {
   saito: "2027-01-01", // page /saito ET pages /saito/[slug] (documentation)
   outils: recente("2026-12-25", outils.maj),
   simulateur: recente("2026-12-25", BAREMES_MAJ),
+  toeic: recente("2027-01-02", toeic.maj),
   cv: recente("2026-12-24", cv.maj),
   accessibilite: "2026-11-19",
   mentionsLegales: "2026-12-25",
-  confidentialite: "2026-12-25",
+  confidentialite: "2027-01-02",
   ville: "2026-12-24", // jeu /ville ET pages des boutiques et produits
   forum: "2026-12-23", // pages fixes du forum (les discussions, dynamiques, sont découvertes par les liens)
 };
@@ -62,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/formations`,                lastModified: new Date(PAGE_UPDATED.formations),      changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/outils`,                    lastModified: new Date(PAGE_UPDATED.outils),          changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/outils/simulateur-logement`, lastModified: new Date(PAGE_UPDATED.simulateur),   changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/outils/toeic`,               lastModified: new Date(PAGE_UPDATED.toeic),        changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/cv`,                        lastModified: new Date(PAGE_UPDATED.cv),              changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog`,                      lastModified: new Date(latestPost),                   changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/blog/forum`,                lastModified: new Date(PAGE_UPDATED.forum),           changeFrequency: "daily",   priority: 0.6 },

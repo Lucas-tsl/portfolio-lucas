@@ -6,9 +6,9 @@ import { Choix } from "@/components/simulateur/champs";
 import { Button } from "@/components/ui/button";
 import { DUREES, bilan, pauseApres, tempsLecture, type Mode, type Serie } from "@/lib/outils-perso/toeic";
 import { PARTIES } from "@/lib/outils-perso/toeic/conseils";
-import { carte } from "../../graphiques";
-import { discret, h2 } from "../textes";
-import { Decompte, SerieVue, cleDe, nomDuree, type Reponses } from "./serie";
+import { carte } from "@/app/admin/graphiques";
+import { discret, h2 } from "@/app/admin/outils/textes";
+import { Decompte, SerieVue, cleDe, nomDuree, versLeHaut, type Reponses } from "./serie";
 
 const bouton = "min-h-11";
 const audioDe = (s: Serie) => `/audio/toeic/${s.id}.mp3`;
@@ -70,7 +70,7 @@ export function Entrainement({ series, onFin, onQuitter }: Props) {
   };
 
   return (
-    <div ref={haut} tabIndex={-1} className="mt-6 scroll-mt-4 space-y-5 outline-none">
+    <div ref={haut} tabIndex={-1} className="mt-6 scroll-mt-20 space-y-5 outline-none">
       <Entete serie={serie} rang={rangDe(debuts[i], serie)} total={total}>
         {serie.partie >= 5 && !corrige && (
           <Decompte key={serie.id} secondes={tempsLecture(serie)} onFin={() => {}}>
@@ -147,15 +147,15 @@ export function Test({ series, mode, onFin, onQuitter }: Props) {
     return (
       <div className={`${carte} mt-6 space-y-3 p-5`}>
         <h2 className={h2}>L&apos;écoute est finie</h2>
-        <p className={discret}>La lecture dure {DUREES[mode === "complet" ? "complet" : "demi"] / 60} minutes. Tu peux revenir en arrière et changer tes réponses. Au vrai test, il n&apos;y a pas de pause ici.</p>
+        <p className={discret}>La lecture dure {DUREES[mode === "complet" ? "complet" : "demi"] / 60} minutes. Vous pouvez revenir en arrière et changer vos réponses. Au vrai test, il n&apos;y a pas de pause ici.</p>
         <div className="flex flex-wrap gap-3"><Button className={bouton} onClick={() => setEtape("lecture")}>Commencer la lecture</Button>{quitter}</div>
       </div>
     );
   const serie = lecture[i];
-  const aller = (n: number) => { setI(n); setConfirmer(false); window.scrollTo({ top: 0 }); };
+  const aller = (n: number) => { setI(n); setConfirmer(false); versLeHaut(); };
   return (
     <div className="mt-6 space-y-5">
-      <div className="sticky top-0 z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white px-2 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="sticky top-[var(--haut,0px)] z-10 -mx-2 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white px-2 py-2 dark:border-zinc-800 dark:bg-zinc-950">
         <Decompte secondes={DUREES[mode === "complet" ? "complet" : "demi"]} onFin={finir}>
           {(r) => <p className={`text-lg font-semibold tabular-nums ${r <= 300 ? "text-amber-800 dark:text-amber-300" : "text-zinc-900 dark:text-zinc-100"}`}>{nomDuree(r)}<span className="sr-only"> restantes</span></p>}
         </Decompte>
@@ -191,7 +191,7 @@ export function Correction({ series, reponses }: { series: Serie[]; reponses: Re
       </ul>
       {ratees.length > 0 && (
         <section>
-          <h3 className={h2}>Tes erreurs</h3>
+          <h3 className={h2}>Vos erreurs</h3>
           <ul className="mt-3 space-y-4">
             {ratees.map(({ s, premier }) => (
               <li key={s.id} className={`${carte} space-y-4 p-4`}>
