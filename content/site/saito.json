@@ -814,6 +814,7 @@
       "intro": "Des extensions WordPress, WooCommerce et PrestaShop pensées pour les boutiques en ligne : plus de conversion, une meilleure accessibilité et un référencement soigné, sans alourdir le site.",
       "bouton": "Voir les extensions",
       "wordpress": "Profil WordPress.org",
+      "cafe": "Offrir un café",
       "extensions": "extensions et modules",
       "surWordpress": "sur WordPress.org",
       "pourPrestashop": "pour PrestaShop"
@@ -905,8 +906,9 @@
     "essai": "« Essayer en ligne » ouvre un WordPress complet dans votre navigateur (WordPress Playground), avec l'extension déjà installée. Rien n'est enregistré.",
     "utile": {
       "titre": "Ce module vous est utile ?",
-      "texte": "Une étoile sur GitHub aide d'autres boutiques à le trouver.",
-      "bouton": "Mettre une étoile sur GitHub"
+      "texte": "Une étoile sur GitHub aide d'autres boutiques à le trouver, un café soutient son développement.",
+      "bouton": "Mettre une étoile sur GitHub",
+      "cafe": "Offrir un café"
     },
     "etude": {
       "titre": "Étude de cas",

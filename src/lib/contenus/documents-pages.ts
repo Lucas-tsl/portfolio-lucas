@@ -41,7 +41,7 @@ export const COMMUN: Champ[] = [
     texte("formations", "Formations"), texte("blog", "Blog"), texte("contact", "Contact"),
   ]),
   objet("pied", "Pied de page", [
-    texte("saito", "Lien Saito"), texte("outils", "Lien outils"), texte("formations", "Lien formations"), texte("forum", "Lien forum"), texte("avis", "Lien avis Google"),
+    texte("saito", "Lien Saito"), texte("outils", "Lien outils"), texte("formations", "Lien formations"), texte("forum", "Lien forum"), texte("avis", "Lien avis Google"), texte("cafe", "Lien pour offrir un café"),
     texte("droits", "Mention de droits"), texte("mentions", "Lien mentions légales"), texte("confidentialite", "Lien confidentialité"), texte("accessibilite", "Lien accessibilité"),
   ]),
 ];
@@ -128,7 +128,7 @@ export const DOCS_SAITO: Champ[] = [
 
 export const PAGE_SAITO = objet("page", "Textes de la page Saito", [
   objet("entete", "En-tête", [
-    texte("etiquette", "Étiquette"), titre, intro, bouton, texte("wordpress", "Bouton WordPress.org"),
+    texte("etiquette", "Étiquette"), titre, intro, bouton, texte("wordpress", "Bouton WordPress.org"), texte("cafe", "Bouton pour offrir un café"),
     texte("extensions", "Sous le nombre d'extensions"), texte("surWordpress", "Sous le nombre sur WordPress.org"), texte("pourPrestashop", "Sous le nombre pour PrestaShop"),
   ]),
   objet("veille", "Encadré veille", [titre, corps, bouton]),
@@ -147,7 +147,7 @@ export const FICHE_SAITO = objet("fiche", "Textes communs à toutes les extensio
     texte("technique", "Fiche technique"), texte("blog", "Articles liés"), texte("autres", "Autres extensions"), texte("gamme", "Lien vers la gamme"),
   ]),
   long("essai", "Précision sur l'essai en ligne"),
-  objet("utile", "Encadré étoile GitHub", [titre, corps, bouton]),
+  objet("utile", "Encadré étoile GitHub et café", [titre, corps, bouton, texte("cafe", "Bouton pour offrir un café")]),
   objet("etude", "Encadré étude de cas", [titre, corps, bouton]),
   objet("besoin", "Encadré contact", [titre, corps, bouton]),
 ]);

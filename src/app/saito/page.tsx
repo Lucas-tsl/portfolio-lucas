@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Code2, FlaskConical, LayoutGrid, Mail, type LucideIcon } from "lucide-react";
+import { ArrowRight, Code2, Coffee, FlaskConical, LayoutGrid, Mail, type LucideIcon } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { btnContour, btnPousse, SaitoLogo, SaitoPanneau } from "@/components/saito/saito-ui";
 import { SaitoCatalog } from "@/components/saito/saito-catalog";
@@ -60,6 +60,13 @@ export default function SaitoPage() {
             {page.entete.wordpress}
             <span className="sr-only"> (nouvel onglet)</span>
           </a>
+          {profile.cafe && (
+            <a href={profile.cafe} target="_blank" rel="noopener noreferrer" className={btnContour}>
+              <Coffee size={16} aria-hidden="true" />
+              {page.entete.cafe}
+              <span className="sr-only"> sur Buy Me a Coffee (nouvel onglet)</span>
+            </a>
+          )}
         </div>
         <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
           {[

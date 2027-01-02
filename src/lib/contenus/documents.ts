@@ -206,6 +206,7 @@ export const DOCUMENTS: DocumentSite[] = [
           lien("linkedin", "LinkedIn"),
           lien("wordpress", "WordPress.org"),
           lien("googleReview", "Lien pour laisser un avis Google", facultatif),
+          lien("cafe", "Lien pour offrir un café (Buy Me a Coffee)", facultatif),
         ],
       },
       {

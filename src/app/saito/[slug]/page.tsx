@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2, Code2, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, Coffee, Download, ExternalLink, FlaskConical, ShoppingBag, Star } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { MarkdownReader } from "@/components/sections/markdown-reader";
 import { btnContour, btnPousse, imageDePartage, SaitoBadges, SaitoMark, SaitoPanneau } from "@/components/saito/saito-ui";
@@ -346,6 +346,18 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
                   </li>
                 )}
               </ul>
+              {profile.cafe && (
+                <a
+                  href={profile.cafe}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                >
+                  <Coffee size={16} aria-hidden="true" />
+                  {fiche.utile.cafe}
+                  <span className="sr-only"> sur Buy Me a Coffee (nouvel onglet)</span>
+                </a>
+              )}
             </div>
 
             {project && (
