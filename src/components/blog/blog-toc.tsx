@@ -1,29 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TocEntry } from "@/lib/blog-utils";
 import { defilement } from "@/lib/defilement";
 
+// Un titre est atteint quand il passe sous la barre du haut (les ancres s'arrêtent à 96 px)
+const LIGNE = 120;
+const GESTES = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+
+/** Sommaire des articles et des pages légales */
 export function BlogToc({ entries }: { entries: TocEntry[] }) {
   const [activeId, setActiveId] = useState<string>("");
+
+  // Rubrique choisie au clic : elle reste surlignée tant que le visiteur ne défile pas lui-même,
+  // car les dernières, trop près du bas de la page, ne peuvent pas remonter jusqu'en haut
+  const choisie = useRef(false);
 
   useEffect(() => {
     if (entries.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (obs) => {
-        const visible = obs.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "0px 0px -60% 0px", threshold: 0 }
-    );
+    let image = 0;
+    const suivre = () => {
+      image = 0;
+      if (choisie.current) return;
+      const titres = entries.flatMap(({ id }) => document.getElementById(id) ?? []);
+      const enBas = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const actif = enBas ? titres.at(-1) : titres.findLast((t) => t.getBoundingClientRect().top <= LIGNE);
+      setActiveId(actif?.id ?? "");
+    };
+    const demander = () => { image ||= requestAnimationFrame(suivre); };
+    const liberer = () => { choisie.current = false; };
 
-    entries.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    demander();
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", demander);
+    GESTES.forEach((g) => window.addEventListener(g, liberer, { passive: true }));
+    return () => {
+      cancelAnimationFrame(image);
+      window.removeEventListener("scroll", demander);
+      window.removeEventListener("resize", demander);
+      GESTES.forEach((g) => window.removeEventListener(g, liberer));
+    };
   }, [entries]);
 
   if (entries.length === 0) return null;
@@ -47,6 +64,8 @@ export function BlogToc({ entries }: { entries: TocEntry[] }) {
               ].join(" ")}
               onClick={(e) => {
                 e.preventDefault();
+                choisie.current = true;
+                setActiveId(id);
                 document.getElementById(id)?.scrollIntoView({ behavior: defilement() });
               }}
             >

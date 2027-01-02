@@ -98,7 +98,7 @@ export function MarkdownReader({
       {title ? <h2 className="titre titre-section mt-4 text-zinc-950 dark:text-zinc-50">{title}</h2> : null}
       {summary ? <p className="mt-3 text-lg leading-7 text-zinc-600 dark:text-zinc-400">{summary}</p> : null}
       <div
-        className="markdown-body mt-6"
+        className="markdown-body mt-6 [&_:is(h2,h3)]:scroll-mt-24"
         dangerouslySetInnerHTML={{ __html: htmlBody }}
       />
     </>
