@@ -49,6 +49,8 @@ export interface Profile {
   wordpress: string;
   /** Lien direct pour laisser un avis sur la fiche Google Business */
   googleReview?: string;
+  /** Page Buy Me a Coffee : sans elle, aucun bouton « Offrir un café » */
+  cafe?: string;
   location: string;
   available: boolean;
   /** Note affichée sous le badge de disponibilité (ex. échéance d'alternance, recherche de CDI) */
