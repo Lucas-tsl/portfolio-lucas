@@ -562,14 +562,14 @@
         "WordPress",
         "PrestaShop"
       ],
-      "version": "0.2.3",
+      "version": "0.2.4",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.4 ou plus",
         "PHP 7.4 ou plus"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-ai-disclosure/",
-      "versionWordpressOrg": "0.2.3",
+      "versionWordpressOrg": "0.2.4",
       "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure",
       "prestashop": {
         "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
