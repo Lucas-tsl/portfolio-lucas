@@ -259,69 +259,70 @@ export default async function SaitoPluginPage({ params }: { params: Promise<{ sl
         </div>
 
         {/* Fiche technique */}
-        <aside aria-label="Fiche technique">
-          <div className="space-y-5 lg:sticky lg:top-24">
-            <div {...modif("saito", ["extensions", plugin.slug])} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.titres.technique}</p>
-              <dl className="mt-4 space-y-3 text-sm">
-                {[
-                  { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
-                  ...(ancienne ? [{ k: "Sur WordPress.org", v: ancienne }] : []),
-                  ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
-                  { k: "Plateformes", v: plugin.platforms.join(", ") },
-                  { k: "Licence", v: license.label },
-                  { k: "Prix", v: "Gratuit" },
-                ].map(({ k, v }) => (
-                  <div key={k} className="flex justify-between gap-4">
-                    <dt className="text-zinc-500 dark:text-zinc-400">{k}</dt>
-                    <dd className="text-right font-medium text-zinc-900 dark:text-zinc-100">{v}</dd>
-                  </div>
-                ))}
-                <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Prérequis</dt>
-                  <dd className="mt-1.5">
-                    <ul className="space-y-1 text-zinc-700 dark:text-zinc-300">
-                      {plugin.requirements.map((r) => <li key={r}>{r}</li>)}
-                      {plugin.prestashop?.requirements.map((r) => <li key={r}>{r}</li>)}
-                    </ul>
-                  </dd>
+        <aside aria-label="Fiche technique" className="space-y-5">
+          <div {...modif("saito", ["extensions", plugin.slug])} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{fiche.titres.technique}</p>
+            <dl className="mt-4 space-y-3 text-sm">
+              {[
+                { k: plugin.prestashop?.version ? "Version WordPress" : "Version", v: plugin.version },
+                ...(ancienne ? [{ k: "Sur WordPress.org", v: ancienne }] : []),
+                ...(plugin.prestashop?.version ? [{ k: "Version PrestaShop", v: plugin.prestashop.version }] : []),
+                { k: "Plateformes", v: plugin.platforms.join(", ") },
+                { k: "Licence", v: license.label },
+                { k: "Prix", v: "Gratuit" },
+              ].map(({ k, v }) => (
+                <div key={k} className="flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400">{k}</dt>
+                  <dd className="text-right font-medium text-zinc-900 dark:text-zinc-100">{v}</dd>
                 </div>
-              </dl>
-              <ul className="mt-5 space-y-2 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
-                {plugin.wordpressOrg && (
-                  <li>
-                    <a href={plugin.wordpressOrg} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                      <ExternalLink size={14} aria-hidden="true" /> Page WordPress.org<span className="sr-only"> (nouvel onglet)</span>
-                    </a>
-                  </li>
-                )}
-                {ancienne && (
-                  <li>
-                    <a href={`${plugin.githubUrl}/releases/latest`} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                      <Download size={14} aria-hidden="true" /> Version {plugin.version} sur GitHub<span className="sr-only"> (nouvel onglet)</span>
-                    </a>
-                  </li>
-                )}
+              ))}
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Prérequis</dt>
+                <dd className="mt-1.5">
+                  <ul className="space-y-1 text-zinc-700 dark:text-zinc-300">
+                    {plugin.requirements.map((r) => <li key={r}>{r}</li>)}
+                    {plugin.prestashop?.requirements.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+            <ul className="mt-5 space-y-2 border-t border-zinc-200 pt-4 text-sm dark:border-zinc-800">
+              {plugin.wordpressOrg && (
                 <li>
-                  <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                    <ExternalLink size={14} aria-hidden="true" /> {plugin.prestashop ? "Dépôt GitHub (WordPress)" : "Dépôt GitHub"}<span className="sr-only"> (nouvel onglet)</span>
+                  <a href={plugin.wordpressOrg} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <ExternalLink size={14} aria-hidden="true" /> Page WordPress.org<span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
-                {plugin.prestashop && (
-                  <li>
-                    <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                      <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub (PrestaShop)<span className="sr-only"> (nouvel onglet)</span>
-                    </a>
-                  </li>
-                )}
+              )}
+              {ancienne && (
                 <li>
-                  <a href={`${plugin.githubUrl}/issues/new`} target="_blank" rel="noopener noreferrer" className={asideLink}>
-                    <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>
+                  <a href={`${plugin.githubUrl}/releases/latest`} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <Download size={14} aria-hidden="true" /> Version {plugin.version} sur GitHub<span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
-              </ul>
-            </div>
+              )}
+              <li>
+                <a href={plugin.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                  <ExternalLink size={14} aria-hidden="true" /> {plugin.prestashop ? "Dépôt GitHub (WordPress)" : "Dépôt GitHub"}<span className="sr-only"> (nouvel onglet)</span>
+                </a>
+              </li>
+              {plugin.prestashop && (
+                <li>
+                  <a href={plugin.prestashop.githubUrl} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                    <ExternalLink size={14} aria-hidden="true" /> Dépôt GitHub (PrestaShop)<span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </li>
+              )}
+              <li>
+                <a href={`${plugin.githubUrl}/issues/new`} target="_blank" rel="noopener noreferrer" className={asideLink}>
+                  <ExternalLink size={14} aria-hidden="true" /> Signaler un problème<span className="sr-only"> (nouvel onglet)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
+          {/* Seule la suite reste à l'écran : avec la fiche technique, trop haute, le bouton café en sortait */}
+          <div className="space-y-5 lg:sticky lg:top-24">
             <div {...modif("saito", "fiche", "utile")} className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
               <p className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 <Star size={16} aria-hidden="true" className="text-amber-500" />
