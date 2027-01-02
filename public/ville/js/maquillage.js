@@ -11,10 +11,25 @@ const alea = n => { let s = n * 7919 + 17; return () => (s = (s * 16807) % 21474
 export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, atlasPart, uvPart, textureFrom, darker, inkMat, SCRIPT, SERIF, SANS }) {
   const D = { palettes:{}, tubes:{}, gloss:{}, crayons:{}, ...donnees }, cache = new Map(), G = () => new THREE.Group();
   const une = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
-  const POLICES = { script:['italic 500', SCRIPT], serif:['700', SERIF], logo:['800', SERIF], sans:['500', SANS] };
+  const POLICES = { script:['italic 500', SCRIPT], serif:['700', SERIF], logo:['800', SERIF], sans:['500', SANS], fin:['300', SANS], penche:['italic 500', SANS] };
   const teintes = s => s.split(',').map(t => ({ c:t.slice(0, 7), fini:t[7] || '' }));   // « * » pailleté, « + » irisé, « ~ » marbré, rien : mat
   const eclaircir = (c, k) => '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), k).getHexString();
   const matiere = (c, o) => c === 'clair' ? fresnelMat('#ffffff', .10, .55) : METAUX[c] ? mat(METAUX[c], { metalness:.86, roughness:.24 }) : mat(c, { roughness:.38, envMapIntensity:.6, ...o });
+  const dore = () => mat('#efcf86', { metalness:1, roughness:.13, envMapIntensity:1.1 });   // capot doré poli
+  /** Normales légèrement bombées : une face plane ne renvoie qu'un point de la pièce et paraît mate. */
+  const bomber = (cle, g, k) => une('bombe' + cle, () => { const q = g.clone(), P = q.attributes.position, N = q.attributes.normal, v = new THREE.Vector3(), b = new THREE.Box3().setFromBufferAttribute(P), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); for (let i = 0; i < P.count; i++) { v.set(N.getX(i) + (P.getX(i) - c.x) / t.x * k, N.getY(i) + (P.getY(i) - c.y) / t.y * k * .5, N.getZ(i) + (P.getZ(i) - c.z) / t.z * k).normalize(); N.setXYZ(i, v.x, v.y, v.z); } q.type = 'BufferGeometry'; return q; });
+  /** Vrai miroir de palette : chaque point cherche le fard qu'il reflète sur le plateau. Un seul dessin, pas de second rendu. */
+  function miroir(gm, plateau, w, d, carte) {
+    const m = new THREE.ShaderMaterial({ uniforms:{ carte:{ value:carte }, inv:{ value:new THREE.Matrix4() }, t:{ value:new THREE.Vector2(w, d) } }, vertexShader:'varying vec3 p, n; void main() { vec4 q = modelMatrix * vec4(position, 1.); p = q.xyz; n = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * q; }',
+      fragmentShader:`uniform sampler2D carte; uniform mat4 inv; uniform vec2 t; varying vec3 p, n;
+      void main() { vec3 r = reflect(normalize(p - cameraPosition), normalize(n)), o = (inv * vec4(p, 1.)).xyz, d = (inv * vec4(r, 0.)).xyz; vec3 c = mix(vec3(.16, .15, .15), vec3(.62, .62, .62), smoothstep(-.5, .9, r.y)); float b = sin((r.x * .8 + r.y) * 13. + 2.); c *= .72 + .62 * smoothstep(-.1, .95, b);   // fenêtre floue : l'œil comprend que c'est un miroir
+       
+        vec2 u = o.xz - d.xz * (o.y / min(d.y, -1e-4)); u = vec2(u.x / t.x + .5, .5 - u.y / t.y); vec3 f = texture2D(carte, clamp(u, 0., 1.)).rgb * .82; vec2 e = smoothstep(vec2(-.004), vec2(.004), u) * smoothstep(vec2(-.004), vec2(.004), 1. - u);
+        gl_FragColor = vec4(mix(c, f, d.y < 0. ? e.x * e.y : 0.), 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` }), o = new THREE.Mesh(gm, m); o.onBeforeRender = () => m.uniforms.inv.value.copy(plateau.matrixWorld).invert(); return o;
+  }
   const estMetal = c => !!METAUX[c];
 
   /* ---------- volumes ---------- */
@@ -136,7 +151,7 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
     const [w, d, ep] = s.taille.map(v => v * MM), r = s.rayon * MM, corps = matiere(s.boitier), el = Math.max(.0045, ep * .42), clair = s.couvercle === 'clair', dl = .0012, W = w + dl * 2, Dp = d + dl, rl = r > .01 ? r + dl : r;
     mesh(dalle(w, d, ep, r, fin), corps, 0, 0, 0, g);
     const poser = (o, gm, m, x, y, z, q) => mesh(uvPart(gm, o), m || o.m, x, y, z, q);
-    const vrais = faces.infos(p.ref + '-fards') && p.ref + '-fards', T = impression('pl' + p.ref, w, d, fin, (x, a, b, bump) => plateau(x, a, b, s, bump, vrais), vrais ? { color:'#f0f0f0', envMapIntensity:.22, roughness:.62 } : FARDS, true, vrais), marge = Math.min(.0016, r * .5 + .0008); poser(recadrer(T, w, d, marge), feuille(w - marge * 2, d - marge * 2, Math.max(0, r - marge), fin), null, 0, ep + .0002, 0, g);
+    const vrais = faces.infos(p.ref + '-fards') && p.ref + '-fards', T = impression('pl' + p.ref, w, d, fin, (x, a, b, bump) => plateau(x, a, b, s, bump, vrais), vrais ? { color:'#f0f0f0', envMapIntensity:.22, roughness:.62 } : FARDS, true, vrais), marge = Math.min(.0016, r * .5 + .0008), pose = poser(recadrer(T, w, d, marge), feuille(w - marge * 2, d - marge * 2, Math.max(0, r - marge), fin), null, 0, ep + .0002, 0, g);
     if (fin && s.forme === 'cuit') domes(g, s, w, d, ep, T);
     if (s.languette) mesh(geo('box', +(w * .34).toFixed(4), +(ep * .5).toFixed(4), .0016), corps, 0, ep * .45, d / 2 + .0004, g);
     if (s.rabat) { const f = une('rabat' + w, () => { const q = new THREE.Shape(); q.moveTo(-w / 2, 0); q.lineTo(w / 2, 0); q.lineTo(w * .47, -d * .16); q.lineTo(w * .05, -d * .36); q.quadraticCurveTo(0, -d * .38, -w * .05, -d * .36); q.lineTo(-w * .47, -d * .16); return plat(new THREE.ExtrudeGeometry(q, { depth:.0016, bevelEnabled:false })); }); mesh(f, corps, 0, .0002, d / 2, g); }
@@ -152,7 +167,7 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
       else {
         const M = Array.isArray(s.miroir) ? s.miroir : [s.miroir, s.miroir, s.miroir, s.miroir], [ml, mt, mr, mb] = M.map(v => v * MM), lw = W - ml - mr, ld = Dp - mt - mb, rr = r > .02 ? r - ml : .001;
         if (s.interieur) dedans(mesh(feuille(W - .003, Dp - .003, 0, false), mat(s.interieur, { roughness:.6 }), 0, 0, 0)); if (s.cadreMiroir) dedans(mesh(feuille(lw + .003, ld + .003, rr, fin), mat(s.cadreMiroir, { roughness:.45 }), 0, .0002, (mt - mb) / 2));
-        dedans(mesh(feuille(lw, ld, rr, fin), mat('#dfe6ea', { metalness:1, roughness:.05 }), (ml - mr) / 2, .0004, (mt - mb) / 2));
+        const glace = fin && T.m.map ? miroir(feuille(lw, ld, rr, fin), pose, w, d, T.m.map) : mesh(feuille(lw, ld, rr, fin), mat('#dfe6ea', { metalness:1, roughness:.05 }), 0, 0, 0); glace.position.set((ml - mr) / 2, .0004, (mt - mb) / 2); dedans(glace);
       }
     }
     h.rotation.x = OUVERT; if (fin) { const y = h.position.y; [-1, 1].forEach(k => { const o = mesh(geo('cyl', .0014, .0014, +(w * .12).toFixed(4), 10), dos, k * w * (r > .01 ? .10 : .3), ep + .0002, -d / 2 - .0008, g); o.rotation.z = PI / 2; }); g.userData.parts = { type:'compact', obj:h, tourner:k => { h.rotation.x = OUVERT * (1 - k); h.position.y = y; } }; }
@@ -194,11 +209,11 @@ export function creerMaquillage({ faces, donnees, mesh, geo, mat, fresnelMat, at
   }
   const paillettes = (r, h, k) => une('pai' + r + h, () => { const q = alea(+k), N = 260, P = []; for (let i = 0; i < N; i++) { const a = q() * 2 * PI, y = q() * h, e = .00035 + q() * .0004, t = [Math.cos(a), Math.sin(a)]; [[-1, -1], [1, -1], [0, 1]].forEach(([u, v]) => P.push(t[0] * r - t[1] * u * e, y + v * e, t[1] * r + t[0] * u * e)); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.computeVertexNormals(); return g; });
   function gloss(g, p, fin) {   // flacon carré en verre épais, capuchon doré
-    const s = D.gloss[p.ref]; if (!s) return false; const l = s.l * MM, h = s.h * MM, hc = h * s.capuchon, hb = h - hc, or = matiere('or'), bloc = (a, b, m, y, q, r = .0012) => mesh(dalle(a, a, b, r, fin), m, 0, y, 0, q);
+    const s = D.gloss[p.ref]; if (!s) return false; const l = s.l * MM, h = s.h * MM, hc = h * s.capuchon, hb = h - hc, or = fin ? dore() : matiere('or'), bloc = (a, b, m, y, q, r = .0012) => mesh(fin ? bomber([a, b, r, m === or], dalle(a, a, b, r, fin), m === or ? 1.5 : .5) : dalle(a, a, b, r, fin), m, 0, y, 0, q);
     const jus = mat(s.couleur, { roughness:.3, metalness:s.paillettes ? .25 : 0 }); mesh(geo('cyl', +(l * .41).toFixed(5), +(l * .37).toFixed(5), +(hb * .88).toFixed(5), fin ? 32 : 10), jus, 0, hb * .55, 0, g); bloc(l, hb - .0005, fresnelMat('#ffffff', .07, .5), 0, g);
     if (fin && s.paillettes) mesh(paillettes(l * .405, hb * .84, p.ref), mat('#ffe9cf', { metalness:.7, roughness:.3 }), 0, hb * .13, 0, g);
     const c = G(); c.position.y = hb; g.add(c); let y = 0; if (s.bague) { bloc(l * .98, hc * .16, or, 0, c); y = hc * .17; } bloc(l, hc - y, or, y, c);
-    if (fin) { const H = Math.round(256 * hb / l), m = inkMat('mg' + p.ref, 256, H, (x, a, b) => { if (!s.debout) { textes(x, a, b, s.lignes, s.encre, .86, .62); return; } x.fillStyle = s.encre; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${a * .40}px ${SERIF}`; x.fillText('jozz', a / 2, b * .22, a * .9); x.font = `600 ${a * .09}px ${SANS}`; x.fillText('BEAUTY', a / 2, b * .32); s.lignes.forEach(([t, q, k, v]) => { const [gr, f] = POLICES[q]; x.font = `${gr} ${a * k}px ${f}`; x.fillText(t, a / 2, b * (1 - v), a * .92); }); }); mesh(geo('plane', l, +hb.toFixed(5)), m, 0, hb / 2, l / 2 + .0002, g);
+    if (fin) { const H = Math.round(256 * hb / l), m = inkMat('mg' + p.ref, 256, H, (x, a, b) => { if (s.montant) { x.fillStyle = s.encre; x.textAlign = 'left'; x.textBaseline = 'middle'; x.translate(0, b); x.rotate(-PI / 2); s.montant.forEach(([t, q, k, X, de, long]) => { const [gr, f] = POLICES[q]; x.font = `${gr} ${a * k}px ${f}`; x.save(); x.translate(b * de, a * X); x.scale(b * long / x.measureText(t).width, 1); x.fillText(t, 0, 0); x.restore(); }); return; } if (!s.debout) { textes(x, a, b, s.lignes, s.encre, .86, .62); return; } x.fillStyle = s.encre; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${a * .40}px ${SERIF}`; x.fillText('jozz', a / 2, b * .22, a * .9); x.font = `600 ${a * .09}px ${SANS}`; x.fillText('BEAUTY', a / 2, b * .32); s.lignes.forEach(([t, q, k, v]) => { const [gr, f] = POLICES[q]; x.font = `${gr} ${a * k}px ${f}`; x.fillText(t, a / 2, b * (1 - v), a * .92); }); }); mesh(geo('plane', l, +hb.toFixed(5)), m, 0, hb / 2, l / 2 + .0002, g);
       const blanc = mat('#fbfaf8', { roughness:.35 }); cyl(.0016, .0016, hb * .62, blanc, -hb * .62, c, 12); const e = mesh(geo('sph', 1, 16, 12), mat(s.couleur, { roughness:.7 }), 0, -hb * .70, 0, c); e.scale.set(.0026, hb * .13, .0020); g.userData.parts = { type:'cap', obj:c, lift:hb * .9, aside:.035, twist:false }; }
     return true;
   }
