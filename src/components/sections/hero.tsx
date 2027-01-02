@@ -2,15 +2,20 @@
 
 import { m as motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
-import { profile } from "@/data/portfolio-data";
+import { adresse } from "@/i18n/langues";
+import { profile as profil } from "@/data/portfolio-data";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection() {
+  const { langue, t } = useLangue();
+  const profile = t(profil);
+  const { boutons } = t(ACCUEIL);
   return (
-    <section id="top" aria-label="Présentation" className="relative lg:overflow-hidden lg:bg-zinc-950">
+    <section id="top" aria-label={t("Présentation")} className="relative lg:overflow-hidden lg:bg-zinc-950">
       {/* Photo cadrée pour que la sangle verte sorte par le bas, au départ de la ligne des chiffres (voir LigneAccueil) */}
       <picture>
         <source media="(max-width: 639px)" type="image/avif" srcSet="/images/accueil/equilibre-mobile-750.avif 750w, /images/accueil/equilibre-mobile-1080.avif 1080w, /images/accueil/equilibre-mobile-1290.avif 1290w" sizes="100vw" />
@@ -20,7 +25,7 @@ export function HeroSection() {
           src="/images/accueil/equilibre-1920.webp"
           srcSet="/images/accueil/equilibre-1200.webp 1200w, /images/accueil/equilibre-1920.webp 1920w, /images/accueil/equilibre-2880.webp 2880w"
           sizes="(min-width: 1921px) 1920px, 100vw"
-          alt="Lucas en équilibre sur une slackline verte, dans une vallée de montagne"
+          alt={t("Lucas en équilibre sur une slackline verte, dans une vallée de montagne")}
           width={1920}
           height={1066}
           fetchPriority="high"
@@ -75,25 +80,25 @@ export function HeroSection() {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-emerald-500/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
-              {ACCUEIL.boutons.contact}
+              {boutons.contact}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${ACCUEIL.boutons.github} (nouvel onglet)`}
+              aria-label={`${boutons.github} ${t("(nouvel onglet)")}`}
               className="inline-flex items-center rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-100 dark:hover:bg-zinc-900 lg:border-white/55 lg:text-white lg:hover:bg-white/15 lg:dark:border-white/55 lg:dark:hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
-              {ACCUEIL.boutons.github}
+              {boutons.github}
             </a>
             <a
-              href="/cv"
-              aria-label={`${ACCUEIL.boutons.cv} : voir et télécharger`}
+              href={adresse("/cv", langue)}
+              aria-label={`${boutons.cv} : ${t("voir et télécharger")}`}
               className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-100 dark:hover:bg-zinc-900 lg:border-white/55 lg:text-white lg:hover:bg-white/15 lg:dark:border-white/55 lg:dark:hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
               <Download size={15} aria-hidden="true" />
-              {ACCUEIL.boutons.cv}
+              {boutons.cv}
             </a>
           </motion.div>
         </div>

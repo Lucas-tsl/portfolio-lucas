@@ -1,15 +1,16 @@
-﻿import { profile } from "@/data/portfolio-data";
+import { profile } from "@/data/portfolio-data";
 import { ExternalLink } from "lucide-react";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 
-const { wordpress } = ACCUEIL;
 const ETIQUETTES = [
   "bg-blue-50 text-blue-700 ring-blue-700/10 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30",
   "bg-purple-50 text-purple-700 ring-purple-700/10 dark:bg-purple-400/10 dark:text-purple-400 dark:ring-purple-400/30",
 ];
 
 export function WordpressProfile() {
+  const { wordpress } = useLangue().t(ACCUEIL);
   if (!profile.wordpress) return null;
   
   return (

@@ -3,6 +3,7 @@
 // on sait combien de visites viennent de LinkedIn et combien se font sur téléphone, jamais « qui a fait quoi ».
 // Base Cloudflare D1 partagée (binding `DB`), table créée au premier usage.
 
+import { pageTraduite } from "@/i18n/langues";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
 import { projects } from "@/data/projets-data";
@@ -43,7 +44,7 @@ const PAGES_CONNUES = new Set([
 export function normaliserPage(chemin: unknown): string | null {
   if (typeof chemin !== "string" || chemin.length > 160) return null;
   const page = chemin.replace(/\/+$/, "") || "/";
-  if (PAGES_CONNUES.has(page)) return page;
+  if (PAGES_CONNUES.has(page) || PAGES_CONNUES.has(pageTraduite(page)?.page ?? "")) return page;
   // Discussions du forum : regroupées, leur adresse contient un titre écrit par un visiteur
   if (/^\/blog\/forum\/\d+[a-z0-9-]*$/.test(page)) return "/blog/forum/discussion";
   if (/^\/blog\/[a-z0-9-]{3,120}$/.test(page)) return page;

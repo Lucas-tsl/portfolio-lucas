@@ -2,7 +2,7 @@
 
 import { m as motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown, Loader2, Send, Star } from "lucide-react";
-import { contactSubjects, profile } from "@/data/portfolio-data";
+import { contactSubjects as sujets, profile as profil } from "@/data/portfolio-data";
 import { useContactForm } from "@/hooks/use-contact-form";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { TurnstileWidget } from "@/components/shared/turnstile-widget";
@@ -10,9 +10,8 @@ import { HumanCheckField } from "@/components/shared/human-check-field";
 import { TechIcon, hasTechIcon, getTechAbbrev } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 import { Riche } from "@/components/ui/texte-riche";
-
-const { contact } = ACCUEIL;
 
 function fieldClass(hasError: boolean) {
   return `rounded-xl border px-4 py-3 text-sm text-zinc-900 outline-none transition focus:ring-2 dark:text-zinc-100 placeholder:text-zinc-400 ${
@@ -42,6 +41,10 @@ function FieldError({ message }: { message?: string }) {
 }
 
 export function ContactSection() {
+  const { t } = useLangue();
+  const { contact } = t(ACCUEIL);
+  const contactSubjects = t(sujets);
+  const profile = t(profil);
   const {
     status,
     errorMessage,
@@ -84,13 +87,13 @@ export function ContactSection() {
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
           className="grid gap-5 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900 lg:col-start-2 lg:row-span-2 lg:row-start-1"
-          aria-label="Formulaire de contact"
+          aria-label={t("Formulaire de contact")}
           noValidate
         >
           {/* Sujet */}
           <div className="grid gap-1.5 text-sm">
             <label htmlFor="subject-select" className="font-medium text-zinc-700 dark:text-zinc-300">
-              Sujet de la demande <span aria-hidden="true" className="text-red-500">*</span>
+              {t("Sujet de la demande")} <span aria-hidden="true" className="text-red-500">*</span>
             </label>
             <div {...modif("profil", "sujets")} className="relative">
               <select
@@ -104,7 +107,7 @@ export function ContactSection() {
                 }}
                 className={`w-full appearance-none cursor-pointer py-3 pl-4 pr-10 ${fieldClass(!!fieldErrors.subject)}`}
               >
-                <option value="" disabled>— Choisissez un sujet —</option>
+                <option value="" disabled>{t("— Choisissez un sujet —")}</option>
                 {contactSubjects.map((subject) => (
                   <option key={subject.value} value={subject.value}>
                     {subject.label}
@@ -123,7 +126,7 @@ export function ContactSection() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-1.5 text-sm">
               <label htmlFor="field-name" className="font-medium text-zinc-700 dark:text-zinc-300">
-                Nom <span aria-hidden="true" className="text-red-500">*</span>
+                {t("Nom")} <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <input
                 id="field-name"
@@ -132,14 +135,14 @@ export function ContactSection() {
                 minLength={2}
                 aria-invalid={!!fieldErrors.name}
                 className={fieldClass(!!fieldErrors.name)}
-                placeholder="Votre nom"
+                placeholder={t("Votre nom")}
                 onChange={() => clearFieldError("name")}
               />
               <FieldError message={fieldErrors.name} />
             </div>
             <div className="grid gap-1.5 text-sm">
               <label htmlFor="field-email" className="font-medium text-zinc-700 dark:text-zinc-300">
-                Email <span aria-hidden="true" className="text-red-500">*</span>
+                {t("Email")} <span aria-hidden="true" className="text-red-500">*</span>
               </label>
               <input
                 id="field-email"
@@ -148,7 +151,7 @@ export function ContactSection() {
                 required
                 aria-invalid={!!fieldErrors.email}
                 className={fieldClass(!!fieldErrors.email)}
-                placeholder="votre@email.com"
+                placeholder={t("votre@email.com")}
                 onChange={() => clearFieldError("email")}
               />
               <FieldError message={fieldErrors.email} />
@@ -158,7 +161,7 @@ export function ContactSection() {
           {/* Message */}
           <div className="grid gap-1.5 text-sm">
             <label htmlFor="field-message" className="font-medium text-zinc-700 dark:text-zinc-300">
-              Message <span aria-hidden="true" className="text-red-500">*</span>
+              {t("Message")} <span aria-hidden="true" className="text-red-500">*</span>
             </label>
             <textarea
               id="field-message"
@@ -168,7 +171,7 @@ export function ContactSection() {
               aria-invalid={!!fieldErrors.message}
               rows={5}
               className={fieldClass(!!fieldErrors.message)}
-              placeholder="Décrivez votre besoin, projet ou question..."
+              placeholder={t("Décrivez votre besoin, projet ou question...")}
               onChange={() => clearFieldError("message")}
             />
             <FieldError message={fieldErrors.message} />
@@ -183,7 +186,7 @@ export function ContactSection() {
 
           {/* Pot de miel anti-robot : hors écran, ignoré par les humains et les lecteurs d'écran */}
           <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-            <label htmlFor="field-website">Ne pas remplir ce champ</label>
+            <label htmlFor="field-website">{t("Ne pas remplir ce champ")}</label>
             <input id="field-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
           </div>
 
@@ -210,9 +213,9 @@ export function ContactSection() {
               aria-live="polite"
               aria-label={
                 status === "loading"
-                  ? "Envoi en cours"
+                  ? t("Envoi en cours")
                   : status === "success"
-                  ? "Message envoyé avec succès"
+                  ? t("Message envoyé avec succès")
                   : contact.bouton
               }
             >
@@ -227,7 +230,7 @@ export function ContactSection() {
                     className="flex items-center gap-2"
                   >
                     <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-                    Envoi en cours…
+                    {t("Envoi en cours…")}
                   </motion.span>
                 )}
                 {status === "success" && (
@@ -240,7 +243,7 @@ export function ContactSection() {
                     className="flex items-center gap-2"
                   >
                     <Check size={16} aria-hidden="true" />
-                    Message envoyé !
+                    {t("Message envoyé !")}
                   </motion.span>
                 )}
                 {(status === "idle" || status === "error") && (
@@ -288,7 +291,7 @@ export function ContactSection() {
                 className="overflow-hidden"
               >
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-800/40 dark:bg-emerald-900/20 dark:text-emerald-300">
-                  <strong>Votre message a bien été envoyé.</strong> Un email de confirmation vous a été adressé. Je vous recontacte dans les meilleurs délais.
+                  <strong>{t("Votre message a bien été envoyé.")}</strong> {t("Un email de confirmation vous a été adressé. Je vous recontacte dans les meilleurs délais.")}
                 </div>
               </motion.div>
             )}
@@ -306,7 +309,7 @@ export function ContactSection() {
           {activeSubject && activeSubject.skills.length > 0 ? (
             <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                Compétences associées
+                {t("Compétences associées")}
               </p>
               <p className="mt-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">{activeSubject.label}</p>
               <p className="mt-1.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
@@ -316,12 +319,12 @@ export function ContactSection() {
                 {activeSubject.skills.map((skill) => (
                   <span
                     key={skill}
-                    title={skill}
-                    aria-label={skill}
+                    title={t(skill)}
+                    aria-label={t(skill)}
                     className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                   >
                     {hasTechIcon(skill) && <TechIcon name={skill} size={11} />}
-                    <span aria-hidden="true">{getTechAbbrev(skill)}</span>
+                    <span aria-hidden="true">{t(getTechAbbrev(skill))}</span>
                   </span>
                 ))}
               </div>
@@ -344,7 +347,7 @@ export function ContactSection() {
               {profile.email}
             </a>
             <p {...modif("profil", "profil", "availabilityNote")} className="mt-3 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-              {[contact.lieu, profile.availabilityNote || (profile.available && "Disponible pour des projets")].filter(Boolean).join(" · ")}
+              {[contact.lieu, profile.availabilityNote || (profile.available && t("Disponible pour des projets"))].filter(Boolean).join(" · ")}
             </p>
             {profile.googleReview && (
               <a

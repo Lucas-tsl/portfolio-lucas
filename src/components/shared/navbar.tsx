@@ -1,6 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link, { MentionFrancais } from "@/i18n/lien";
+import { ChoixLangue } from "@/i18n/choix-langue";
+import { useLangue } from "@/i18n/contexte";
+import { adresse } from "@/i18n/langues";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio-data";
@@ -27,7 +30,8 @@ function isActive(href: string, pathname: string) {
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+  const { t } = useLangue();
+  const pathname = adresse(usePathname(), "fr"); // la page française équivalente
   const { togglePalette } = useCommandPalette();
   const a11y = useA11y();
   const boutonMenu = useRef<HTMLButtonElement>(null);
@@ -47,13 +51,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/70 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/70">
       <nav
-        aria-label="Navigation principale"
+        aria-label={t("Navigation principale")}
         className="mx-auto flex w-full container-site items-center justify-between px-6 py-4"
       >
         <Link
           href="/"
           className="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 rounded"
-          aria-label={`${profile.name} — Retour à l'accueil`}
+          aria-label={`${profile.name} — ${t("Retour à l'accueil")}`}
         >
           {profile.name}
         </Link>
@@ -74,7 +78,8 @@ export function Navbar() {
                       : "hover:text-zinc-950 dark:hover:text-white"
                   }`}
                 >
-                  {link.label}
+                  {t(link.label)}
+                  <MentionFrancais href={link.href} />
                 </Link>
               </li>
             );
@@ -86,7 +91,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={(e) => a11y.togglePanel(e.currentTarget)}
-            aria-label={a11y.isActive ? "Accessibilité (réglages actifs)" : "Accessibilité"}
+            aria-label={t(a11y.isActive ? "Accessibilité (réglages actifs)" : "Accessibilité")}
             aria-haspopup="dialog"
             aria-expanded={a11y.open}
             className={`relative hidden rounded-lg p-1.5 transition md:inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 ${
@@ -100,9 +105,10 @@ export function Navbar() {
               <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950" aria-hidden="true" />
             )}
           </button>
+          <ChoixLangue />
           <button
             onClick={togglePalette}
-            aria-label="Ouvrir la recherche (⌘K)"
+            aria-label={t("Ouvrir la recherche (⌘K)")}
             className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <Search size={18} aria-hidden="true" />
@@ -111,7 +117,7 @@ export function Navbar() {
             ref={boutonMenu}
             className="md:hidden text-zinc-700 dark:text-zinc-300 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={t(isOpen ? "Fermer le menu" : "Ouvrir le menu")}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
@@ -126,7 +132,7 @@ export function Navbar() {
           id="mobile-menu"
           className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
           role="navigation"
-          aria-label="Menu mobile"
+          aria-label={t("Menu mobile")}
         >
           <div className="flex flex-col px-6 py-4 space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
             {navLinks.map((link) => {
@@ -143,7 +149,8 @@ export function Navbar() {
                       : "hover:text-zinc-950 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-900"
                   }`}
                 >
-                  {link.label}
+                  {t(link.label)}
+                  <MentionFrancais href={link.href} />
                 </Link>
               );
             })}
@@ -160,10 +167,10 @@ export function Navbar() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400" aria-hidden="true">
                   <Accessibility size={15} />
                 </span>
-                <span className="font-medium text-zinc-900 dark:text-zinc-100">Accessibilité</span>
+                <span className="font-medium text-zinc-900 dark:text-zinc-100">{t("Accessibilité")}</span>
                 {a11y.isActive && (
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
-                    Réglages actifs
+                    {t("Réglages actifs")}
                   </span>
                 )}
               </span>

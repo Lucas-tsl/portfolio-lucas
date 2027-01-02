@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "@/i18n/lien";
 import type { ReactNode } from "react";
+import { T } from "@/i18n/contexte";
 
 // Texte de content/site avec un peu de mise en forme : **gras**, *italique*, `code`, [texte](lien), retour à la ligne.
 // Tout le reste s'affiche tel quel : aucun HTML n'est lu, un texte modifié dans l'admin ne peut rien injecter.
@@ -25,7 +26,7 @@ function Lien({ href, className, children }: { href: string; className?: string;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
-      <span className="sr-only"> (nouvel onglet)</span>
+      <span className="sr-only"> <T>(nouvel onglet)</T></span>
     </a>
   );
 }

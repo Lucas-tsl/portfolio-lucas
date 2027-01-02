@@ -6,6 +6,7 @@ import { FAQ_ITEMS } from "@/data/faq-data";
 import type { FaqItem } from "@/data/faq-data";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 
 export type { FaqItem };
 
@@ -44,6 +45,8 @@ function FaqEntry({ item, index }: { item: FaqItem; index: number }) {
 }
 
 export function FaqSection() {
+  const { t } = useLangue();
+  const { faq } = t(ACCUEIL);
   return (
     <section
       id="faq"
@@ -55,15 +58,15 @@ export function FaqSection() {
         id="faq-heading"
         className="titre titre-section text-zinc-900 dark:text-zinc-100"
       >
-        {ACCUEIL.faq.titre}
+        {faq.titre}
       </h2>
       <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-        {ACCUEIL.faq.intro}
+        {faq.intro}
       </p>
       </div>
 
       <div className="mt-10 lg:mt-0">
-        {FAQ_ITEMS.map((item, i) => (
+        {t(FAQ_ITEMS).map((item, i) => (
           <FaqEntry key={i} item={item} index={i} />
         ))}
       </div>

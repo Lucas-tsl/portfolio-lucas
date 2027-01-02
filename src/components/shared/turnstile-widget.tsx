@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { useLangue } from "@/i18n/contexte";
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
@@ -21,6 +22,7 @@ declare global {
  * Incrémenter `resetSignal` régénère un jeton (un jeton n'est valable qu'une fois).
  */
 export function TurnstileWidget({ siteKey, resetSignal }: { siteKey: string; resetSignal: number }) {
+  const { langue } = useLangue();
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -58,7 +60,7 @@ export function TurnstileWidget({ siteKey, resetSignal }: { siteKey: string; res
     if (!ready || !containerRef.current || !window.turnstile || widgetIdRef.current) return;
     widgetIdRef.current = window.turnstile.render(containerRef.current, {
       sitekey: siteKey,
-      language: "fr",
+      language: langue,
       theme: "auto",
       size: "flexible",
     });
@@ -68,7 +70,7 @@ export function TurnstileWidget({ siteKey, resetSignal }: { siteKey: string; res
         widgetIdRef.current = null;
       }
     };
-  }, [ready, siteKey]);
+  }, [ready, siteKey, langue]);
 
   useEffect(() => {
     if (resetSignal > 0 && widgetIdRef.current) window.turnstile?.reset(widgetIdRef.current);
