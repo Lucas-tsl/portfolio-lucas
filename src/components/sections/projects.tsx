@@ -2,11 +2,12 @@
 
 import { m as motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import Link from "@/i18n/lien";
 import type { ProjetAccueil } from "@/data/projets-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 
 const COVER_SIZES = "(min-width: 1280px) 600px, (min-width: 768px) 46vw, calc(100vw - 3rem)";
 /** L'image d'un projet en deux largeurs : 640 px pour les cartes sur téléphone et petit écran, l'original pour les écrans Retina */
@@ -18,6 +19,8 @@ const coverSrcSet = (cover: { src: string; width: number }, format: "avif" | "we
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
+  const { t } = useLangue();
+  const textes = t(ACCUEIL.projets);
   return (
     <section id="projects" aria-labelledby="projects-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
@@ -28,10 +31,10 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
         transition={{ duration: 0.45, ease }}
       >
         <h2 id="projects-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          {ACCUEIL.projets.titre}
+          {textes.titre}
         </h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          {ACCUEIL.projets.intro}
+          {textes.intro}
         </p>
       </motion.div>
 
@@ -42,9 +45,9 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
           const liveLinks = project.variants?.length
             ? project.variants
                 .filter((v) => v.liveUrl)
-                .map((v) => ({ label: `Site ${v.label}`, url: v.liveUrl as string }))
+                .map((v) => ({ label: t("Site {nom}", { nom: v.label }), url: v.liveUrl as string }))
             : project.liveUrl
-              ? [{ label: project.liveLabel ?? "Site en ligne", url: project.liveUrl }]
+              ? [{ label: project.liveLabel ?? t("Site en ligne"), url: project.liveUrl }]
               : [];
 
           return (
@@ -100,7 +103,7 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
                   <span className="text-sm text-zinc-600 dark:text-zinc-400">{featured.metric.label}</span>
                 </p>
 
-                <ul className="mt-4 space-y-2" aria-label="Points clés">
+                <ul className="mt-4 space-y-2" aria-label={t("Points clés")}>
                   {featured.points.map((point) => (
                     <li key={point} className="flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-300">
                       <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
@@ -111,14 +114,14 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
 
                 <div className="flex-1" />
 
-                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies principales">
+                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t("Technologies principales")}>
                   {featured.stack.map((tech) => (
                     <li
                       key={tech}
                       className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
                     >
                       {hasTechIcon(tech) && <TechIcon name={tech} size={12} />}
-                      {tech}
+                      {t(tech)}
                     </li>
                   ))}
                 </ul>
@@ -128,7 +131,7 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
                     href={`/projects/${project.id}`}
                     className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                   >
-                    Voir le projet
+                    {t("Voir le projet")}
                     <span className="sr-only"> {project.title}</span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
@@ -142,7 +145,7 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
                     >
                       <ExternalLink size={14} aria-hidden="true" />
                       {link.label}
-                      <span className="sr-only"> (nouvel onglet)</span>
+                      <span className="sr-only"> {t("(nouvel onglet)")}</span>
                     </a>
                   ))}
                 </div>
@@ -158,7 +161,7 @@ export function ProjectsSection({ projets }: { projets: ProjetAccueil[] }) {
           href="/projects"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400"
         >
-          {ACCUEIL.projets.bouton}
+          {textes.bouton}
           <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>

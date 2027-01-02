@@ -5,6 +5,7 @@ import { homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -16,6 +17,8 @@ const ACCENT: Record<string, string> = {
 };
 
 export function SkillsSection() {
+  const { t } = useLangue();
+  const { competences } = t(ACCUEIL);
   return (
     <section aria-labelledby="skills-heading" className="mx-auto w-full container-site px-6 py-14">
       <motion.div
@@ -26,15 +29,15 @@ export function SkillsSection() {
         transition={{ duration: 0.45, ease }}
       >
         <h2 id="skills-heading" className="titre titre-section text-zinc-900 dark:text-zinc-100">
-          {ACCUEIL.competences.titre}
+          {competences.titre}
         </h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          {ACCUEIL.competences.intro}
+          {competences.intro}
         </p>
       </motion.div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {homeSkills.map((group, idx) => (
+        {t(homeSkills).map((group, idx) => (
           <motion.article
             {...modif("competences", ["accueil", group.id])}
             key={group.id}
@@ -51,14 +54,14 @@ export function SkillsSection() {
             </h3>
             <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{group.proof}</p>
 
-            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`Outils — ${group.title}`}>
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${t("Outils")} — ${group.title}`}>
               {group.items.map((item) => (
                 <li
                   key={item}
                   className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
                 >
                   {hasTechIcon(item) && <TechIcon name={item} size={12} />}
-                  {item}
+                  {t(item)}
                 </li>
               ))}
             </ul>
@@ -67,7 +70,7 @@ export function SkillsSection() {
       </div>
 
       <p {...modif("competences", "complement")} className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
-        <span className="font-semibold text-zinc-800 dark:text-zinc-200">Côté pilotage&nbsp;:</span> {homeSkillsExtra}
+        <span className="font-semibold text-zinc-800 dark:text-zinc-200">{t("Côté pilotage\u00a0:")}</span> {t(homeSkillsExtra)}
       </p>
     </section>
   );

@@ -4,8 +4,10 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectImage } from "@/types/portfolio.types";
 import { defilement } from "@/lib/defilement";
+import { useLangue } from "@/i18n/contexte";
 
 export function ProjectGallery({ images }: { images: ProjectImage[] }) {
+  const { t } = useLangue();
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   const scrollByAmount = (direction: 1 | -1) => {
@@ -20,7 +22,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
         ref={scrollerRef}
         tabIndex={0}
         role="region"
-        aria-label="Captures du projet, à faire défiler"
+        aria-label={t("Captures du projet, à faire défiler")}
         className="flex items-start snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => (
@@ -58,7 +60,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
           <button
             type="button"
             onClick={() => scrollByAmount(-1)}
-            aria-label="Capture précédente"
+            aria-label={t("Capture précédente")}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
           >
             <ChevronLeft size={16} aria-hidden="true" />
@@ -66,7 +68,7 @@ export function ProjectGallery({ images }: { images: ProjectImage[] }) {
           <button
             type="button"
             onClick={() => scrollByAmount(1)}
-            aria-label="Capture suivante"
+            aria-label={t("Capture suivante")}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
           >
             <ChevronRight size={16} aria-hidden="true" />

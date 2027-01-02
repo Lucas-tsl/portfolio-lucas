@@ -2,21 +2,22 @@
 
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/i18n/lien";
 import { ArrowRight, Bot, Download, GraduationCap, Languages, Mail, MapPin, Presentation, Puzzle, Waves, type LucideIcon } from "lucide-react";
-import { profile, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
+import { profile as profil, homeSkills, homeSkillsExtra } from "@/data/portfolio-data";
 import { NOVI_SINCE, noviRoles, otherExperiences, education, certifications } from "@/data/career-data";
 import { LigneVerte } from "@/components/ui/ligne-verte";
 import { TechIcon, hasTechIcon } from "@/components/ui/tech-icon";
 import { modif } from "@/lib/contenus/reperes";
 import { LIEN_DISCRET, Paragraphes, Riche, remplir } from "@/components/ui/texte-riche";
 import { ACTIVITES, APROPOS, PASSIONS, PHOTOS_LOISIRS } from "@/data/apropos-data";
+import { useLangue } from "@/i18n/contexte";
+import type { Langue } from "@/i18n/langues";
 import type { IconeApropos } from "@/lib/contenus/icones";
 
 /* ─── Données ─────────────────────────────────────────────── */
 
 const ICONES: Record<IconeApropos, LucideIcon> = { etudes: GraduationCap, extension: Puzzle, robot: Bot, presentation: Presentation, vagues: Waves, langues: Languages };
-const { intro, bref, enCeMoment, rubriques, loisirs, suite } = APROPOS;
 function Icone({ nom, className }: { nom: IconeApropos; className: string }) {
   const Dessin = ICONES[nom];
   return <Dessin size={22} className={className} aria-hidden="true" />;
@@ -33,13 +34,21 @@ function monthsSince(isoStart: string, until: Date): number {
   return Math.max(months, 0);
 }
 
-function formatDuration(months: number): string {
+const DUREES: Record<Langue, { an: (n: number) => string; mois: (n: number) => string; entre: string }> = {
+  fr: { an: (n) => `${n} an${n > 1 ? "s" : ""}`, mois: (n) => `${n} mois`, entre: " " },
+  en: { an: (n) => `${n} year${n > 1 ? "s" : ""}`, mois: (n) => `${n} month${n === 1 ? "" : "s"}`, entre: " " },
+  ja: { an: (n) => `${n}年`, mois: (n) => `${n}か月`, entre: "" },
+  es: { an: (n) => `${n} año${n > 1 ? "s" : ""}`, mois: (n) => `${n} mes${n === 1 ? "" : "es"}`, entre: " " },
+};
+
+function formatDuration(months: number, langue: Langue): string {
+  const { an, mois, entre } = DUREES[langue];
   const years = Math.floor(months / 12);
   const rem = months % 12;
   const parts: string[] = [];
-  if (years > 0) parts.push(`${years} an${years > 1 ? "s" : ""}`);
-  if (rem > 0 || years === 0) parts.push(`${rem} mois`);
-  return parts.join(" ");
+  if (years > 0) parts.push(an(years));
+  if (rem > 0 || years === 0) parts.push(mois(rem));
+  return parts.join(entre);
 }
 
 /** null tant que le composant n'est pas monté côté client — évite tout écart d'hydratation avec le HTML pré-rendu */
@@ -61,6 +70,7 @@ function TimelineDot({ color }: { color: "amber" | "zinc" | "emerald" }) {
 }
 
 function TagList({ tags }: { tags: string[] }) {
+  const { t: traduire } = useLangue();
   return (
     <div className="mt-3 flex flex-wrap gap-1.5">
       {tags.map((t) => (
@@ -69,7 +79,7 @@ function TagList({ tags }: { tags: string[] }) {
           className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
         >
           {hasTechIcon(t) && <TechIcon name={t} size={11} />}
-          {t}
+          {traduire(t)}
         </span>
       ))}
     </div>
@@ -79,8 +89,10 @@ function TagList({ tags }: { tags: string[] }) {
 /* ─── Contenu des onglets ─────────────────────────────────── */
 
 function ExperiencePanel() {
+  const { langue, t } = useLangue();
+  const { rubriques } = t(APROPOS);
   const now = useNow();
-  const noviTotalDuration = now ? formatDuration(monthsSince(NOVI_SINCE, now)) : "1 an 11 mois";
+  const noviTotalDuration = now ? formatDuration(monthsSince(NOVI_SINCE, now), langue) : formatDuration(23, langue);
 
   return (
     <>
@@ -100,8 +112,8 @@ function ExperiencePanel() {
           </div>
         </div>
         <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-          {noviRoles.map((role) => {
-            const duration = role.current && now ? formatDuration(monthsSince(role.since, now)) : role.duration;
+          {t(noviRoles).map((role) => {
+            const duration = role.current && now ? formatDuration(monthsSince(role.since, now), langue) : role.duration;
             return (
             <div key={role.role} {...modif("parcours", ["novi", role.role])} className="px-6 py-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -110,7 +122,7 @@ function ExperiencePanel() {
                     <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{role.role}</h3>
                     {role.current && (
                       <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                        Poste actuel
+                        {t("Poste actuel")}
                       </span>
                     )}
                   </div>
@@ -138,7 +150,7 @@ function ExperiencePanel() {
 
       {/* Autres expériences */}
       <div className="mt-6 space-y-6">
-        {otherExperiences.map((exp, i) => (
+        {t(otherExperiences).map((exp, i) => (
           <div key={`${exp.company}-${exp.role}`} {...modif("parcours", ["autres", exp.role, i])} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
             <TimelineDot color="zinc" />
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -165,9 +177,10 @@ function ExperiencePanel() {
 }
 
 function FormationPanel() {
+  const { t } = useLangue();
   return (
     <div className="mt-6 space-y-6">
-      {education.map((edu) => (
+      {t(education).map((edu) => (
         <div key={edu.degree} {...modif("parcours", ["etudes", edu.degree])} className="relative border-l-2 border-zinc-200 pl-6 dark:border-zinc-800">
           <TimelineDot color={edu.current ? "amber" : "zinc"} />
           <div className="flex flex-wrap items-start justify-between gap-2">
@@ -176,7 +189,7 @@ function FormationPanel() {
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{edu.degree}</h3>
                 {edu.current && (
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                    En cours
+                    {t("En cours")}
                   </span>
                 )}
               </div>
@@ -195,6 +208,9 @@ function FormationPanel() {
 /* ─── Page principale ─────────────────────────────────────── */
 
 export function AboutContent() {
+  const { t } = useLangue();
+  const { intro, bref, enCeMoment, rubriques, loisirs, suite } = t(APROPOS);
+  const profile = t(profil);
   return (
     <div className="overflow-x-clip">
     <main className="mx-auto w-full container-site px-6 py-16">
@@ -223,7 +239,7 @@ export function AboutContent() {
         />
       </div>
 
-      <aside aria-label="En bref" className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <aside aria-label={bref.titre} className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-900">
         {/* eslint-disable-next-line @next/next/no-img-element -- WebP déjà redimensionnée, l'optimiseur ne convertit rien sur Workers */}
         <img
           {...modif("apropos", "bref", "photo")}
@@ -293,7 +309,7 @@ export function AboutContent() {
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{enCeMoment.intro}</p>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {ACTIVITES.map(({ icone, titre, texte, lien }) => (
+          {t(ACTIVITES).map(({ icone, titre, texte, lien }) => (
             <div
               key={titre}
               {...modif("apropos", "enCeMoment", ["activites", titre])}
@@ -342,7 +358,7 @@ export function AboutContent() {
           {rubriques.certifications}
         </h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
-          {certifications.map((cert) => (
+          {t(certifications).map((cert) => (
             <div
               key={cert.label}
               {...modif("parcours", ["certifications", cert.label])}
@@ -364,7 +380,7 @@ export function AboutContent() {
           {rubriques.competences}
         </h2>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          {homeSkills.map((group) => (
+          {t(homeSkills).map((group) => (
             <div
               key={group.id}
               {...modif("competences", ["accueil", group.id])}
@@ -378,7 +394,7 @@ export function AboutContent() {
           ))}
         </div>
         <p {...modif("competences", "complement")} className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-          <span className="font-semibold text-zinc-800 dark:text-zinc-200">Côté pilotage&nbsp;:</span> {homeSkillsExtra}
+          <span className="font-semibold text-zinc-800 dark:text-zinc-200">{t("Côté pilotage\u00a0:")}</span> {t(homeSkillsExtra)}
         </p>
         <Link
           {...modif("apropos", "rubriques", "outils")}
@@ -396,7 +412,7 @@ export function AboutContent() {
           {loisirs.titre}
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {PHOTOS_LOISIRS.map(({ src, alt, titre, texte, width, height, large }) => (
+          {t(PHOTOS_LOISIRS).map(({ src, alt, titre, texte, width, height, large }) => (
             <figure
               key={src}
               {...modif("apropos", "loisirs", ["photos", titre])}
@@ -412,7 +428,7 @@ export function AboutContent() {
           ))}
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {PASSIONS.map(({ icone, titre, texte }) => (
+          {t(PASSIONS).map(({ icone, titre, texte }) => (
             <div key={titre} {...modif("apropos", "loisirs", ["passions", titre])} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <Icone nom={icone} className="text-emerald-600 dark:text-emerald-400" />
               <p className="mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{titre}</p>
@@ -423,7 +439,7 @@ export function AboutContent() {
       </section>
 
       {/* Suite logique de la lecture */}
-      <section {...modif("apropos", "suite")} className="mt-14 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-10 dark:border-zinc-800" aria-label="Pour aller plus loin">
+      <section {...modif("apropos", "suite")} className="mt-14 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-10 dark:border-zinc-800" aria-label={t("Pour aller plus loin")}>
         <Link
           href="/projects"
           className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"

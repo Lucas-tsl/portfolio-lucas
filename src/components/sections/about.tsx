@@ -2,18 +2,19 @@
 
 
 import { m as motion } from "framer-motion";
-import Link from "next/link";
+import Link, { MentionFrancais } from "@/i18n/lien";
 
 import { FocusCard } from "./focus-card";
 import { WordpressProfile } from "./wordpress-profile";
 import { LIEN_DISCRET, Riche } from "@/components/ui/texte-riche";
 import { ACCUEIL } from "@/data/accueil-data";
+import { useLangue } from "@/i18n/contexte";
 import { modif } from "@/lib/contenus/reperes";
 
-const { presentation } = ACCUEIL;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function AboutSection() {
+  const { presentation } = useLangue().t(ACCUEIL);
   return (
     <>
       <section id="about" aria-labelledby="about-heading" className="mx-auto w-full container-site px-6 py-14">
@@ -45,6 +46,7 @@ export function AboutSection() {
               className="rounded-full border border-zinc-300 px-4 py-2 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
             >
               {presentation.blog}
+              <MentionFrancais href="/blog" />
             </Link>
             <Link
               href="/projects"

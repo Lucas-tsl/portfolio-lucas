@@ -5,6 +5,7 @@ import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { findHumanCheck } from "@/lib/human-check";
 import { contactSubjects } from "@/data/portfolio-data";
 import { FORMATIONS } from "@/data/formations-data";
+import { useLangue } from "@/i18n/contexte";
 
 export type FormStatus = "idle" | "loading" | "success" | "error";
 
@@ -38,6 +39,7 @@ function validate(payload: { name: string; email: string; subject: string; messa
 }
 
 export function useContactForm(): ContactFormState {
+  const { t } = useLangue();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -94,10 +96,11 @@ export function useContactForm(): ContactFormState {
     const humanCheck = String(data.get("humanCheck") ?? "");
 
     const errors = validate(payload);
+    for (const champ of Object.keys(errors) as (keyof FieldErrors)[]) errors[champ] = t(errors[champ]);
     if (!humanCheck) {
-      errors.humanCheck = "Petite vérification : un simple clic sur la bonne réponse suffit.";
+      errors.humanCheck = t("Petite vérification : un simple clic sur la bonne réponse suffit.");
     } else if (findHumanCheck(humanCheckId)?.answer !== humanCheck) {
-      errors.humanCheck = "Mauvaise réponse… réessayez, on ne le dira à personne.";
+      errors.humanCheck = t("Mauvaise réponse… réessayez, on ne le dira à personne.");
     }
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -107,7 +110,7 @@ export function useContactForm(): ContactFormState {
     const turnstileToken = String(data.get("cf-turnstile-response") ?? "");
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus("error");
-      setErrorMessage("Merci de patienter pendant la vérification anti-spam, puis renvoyez le message.");
+      setErrorMessage(t("Merci de patienter pendant la vérification anti-spam, puis renvoyez le message."));
       return;
     }
 
@@ -135,7 +138,7 @@ export function useContactForm(): ContactFormState {
 
       if (!response.ok) {
         setStatus("error");
-        setErrorMessage(typeof result.error === "string" ? result.error : "Une erreur est survenue.");
+        setErrorMessage(t(typeof result.error === "string" ? result.error : "Une erreur est survenue."));
         return;
       }
 
@@ -145,7 +148,7 @@ export function useContactForm(): ContactFormState {
     } catch {
       setTurnstileResetSignal((n) => n + 1);
       setStatus("error");
-      setErrorMessage("Impossible de contacter le serveur. Réessayez dans quelques instants.");
+      setErrorMessage(t("Impossible de contacter le serveur. Réessayez dans quelques instants."));
     }
   }
 

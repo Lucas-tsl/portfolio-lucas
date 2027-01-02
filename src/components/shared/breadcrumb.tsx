@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/lien";
 import { ChevronRight } from "lucide-react";
 import { BASE_URL } from "@/lib/site";
 
@@ -8,7 +8,7 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumb({ items, nom = "Fil d'Ariane" }: { items: BreadcrumbItem[]; /** Nom lu par les lecteurs d'écran */ nom?: string }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -27,7 +27,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         // « < » échappé : un libellé saisi par un visiteur (titre de discussion du forum) ne doit pas pouvoir fermer la balise
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <nav aria-label="Fil d'Ariane" className="mb-10">
+      <nav aria-label={nom} className="mb-10">
         {/* Toujours sur une ligne : le titre de la page, répété juste en dessous, est coupé en premier si la place manque */}
         <ol className="flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">
           {items.map((item, i) => {

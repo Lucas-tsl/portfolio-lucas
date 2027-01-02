@@ -1,6 +1,7 @@
 import { MARQUES_NOVI, pageMarque } from "@/data/marques-novi";
 import { projects } from "@/data/projets-data";
 import { saitoPlugins } from "@/data/saito-data";
+import { NOMS_LANGUES, pageTraduite } from "@/i18n/langues";
 
 const NOMS = new Map<string, string>([
   ["/", "Accueil"],
@@ -22,5 +23,8 @@ const NOMS = new Map<string, string>([
 ]);
 
 /** Nom lisible d'une page mesurée ; à défaut, son adresse */
-export const nomPage = (adresse: string) => NOMS.get(adresse) ?? adresse;
+export function nomPage(adresse: string): string {
+  const traduite = pageTraduite(adresse);
+  return traduite ? `${NOMS.get(traduite.page) ?? traduite.page} (${NOMS_LANGUES[traduite.langue]})` : NOMS.get(adresse) ?? adresse;
+}
 export const lienPage = (adresse: string) => (adresse === "/blog/forum/discussion" ? "/blog/forum" : adresse);

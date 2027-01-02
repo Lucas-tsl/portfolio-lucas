@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { langueDe } from "@/i18n/langues";
 import { REPERE_ADMIN } from "./memoire-admin";
 
 const BarreAdmin = dynamic(() => import("./barre-admin").then((m) => m.BarreAdmin), { ssr: false });
@@ -14,7 +15,8 @@ const BarreAdmin = dynamic(() => import("./barre-admin").then((m) => m.BarreAdmi
 export function BarreAdminLoader() {
   const page = usePathname();
   const [connecte, setConnecte] = useState(false);
-  const prive = page.startsWith("/admin");
+  // Les textes se modifient depuis la page française : les traductions ne sont pas dans l'admin
+  const prive = page.startsWith("/admin") || langueDe(page) !== "fr";
 
   useEffect(() => {
     if (prive) return setConnecte(false);
