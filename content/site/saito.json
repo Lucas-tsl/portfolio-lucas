@@ -11,7 +11,7 @@
         "WordPress",
         "PrestaShop"
       ],
-      "version": "0.9.6",
+      "version": "0.9.8",
       "woocommerce": "requis",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -19,7 +19,7 @@
         "WooCommerce"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-navi/",
-      "versionWordpressOrg": "0.9.6",
+      "versionWordpressOrg": "0.9.8",
       "githubUrl": "https://github.com/Lucas-tsl/saito-navi",
       "prestashop": {
         "githubUrl": "https://github.com/Lucas-tsl/saito-navi-prestashop",
@@ -163,7 +163,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.1.5",
+      "version": "1.1.7",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -171,7 +171,7 @@
         "WooCommerce (optionnel, pour les codes promo)"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-calendar-event/",
-      "versionWordpressOrg": "1.1.5",
+      "versionWordpressOrg": "1.1.7",
       "githubUrl": "https://github.com/Lucas-tsl/saito-calendar-event",
       "playground": {
         "plugins": [
@@ -379,7 +379,7 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "0.3.4",
+      "version": "0.3.6",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.0 ou plus",
@@ -387,7 +387,7 @@
         "WooCommerce (optionnel, pour les produits et catégories)"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-faq/",
-      "versionWordpressOrg": "0.3.4",
+      "versionWordpressOrg": "0.3.6",
       "githubUrl": "https://github.com/Lucas-tsl/saito-faq",
       "playground": {
         "plugins": [
@@ -458,14 +458,14 @@
       "platforms": [
         "WordPress"
       ],
-      "version": "1.0.6",
+      "version": "1.0.8",
       "woocommerce": "non",
       "requirements": [
         "WordPress 6.0 ou plus",
         "PHP 7.4 ou plus"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-store-locator/",
-      "versionWordpressOrg": "1.0.6",
+      "versionWordpressOrg": "1.0.8",
       "githubUrl": "https://github.com/Lucas-tsl/saito-store-locator",
       "playground": {
         "plugins": [
@@ -562,14 +562,14 @@
         "WordPress",
         "PrestaShop"
       ],
-      "version": "0.2.4",
+      "version": "0.2.6",
       "woocommerce": "optionnel",
       "requirements": [
         "WordPress 6.4 ou plus",
         "PHP 7.4 ou plus"
       ],
       "wordpressOrg": "https://wordpress.org/plugins/saito-ai-disclosure/",
-      "versionWordpressOrg": "0.2.4",
+      "versionWordpressOrg": "0.2.6",
       "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure",
       "prestashop": {
         "githubUrl": "https://github.com/Lucas-tsl/saito-ai-disclosure-prestashop",
