@@ -7,6 +7,7 @@ import { lireDonneesCourses, type DonneesCourses } from "./courses";
 import { lireDonneesEpargne, type DonneesEpargne } from "./epargne";
 import { lireDonneesLogement, type DonneesLogement } from "./logement";
 import { lireDonneesPermis, type DonneesPermis } from "./permis";
+import { lireDonneesToeic, type DonneesToeic } from "./toeic";
 
 export type ToutesDonnees = {
   logement: DonneesLogement;
@@ -17,6 +18,7 @@ export type ToutesDonnees = {
   permis: DonneesPermis;
   courses: DonneesCourses;
   epargne: DonneesEpargne;
+  toeic: DonneesToeic;
 };
 export type IdOutil = keyof ToutesDonnees;
 
@@ -30,6 +32,7 @@ export const LECTEURS: { [K in IdOutil]: (v: unknown) => ToutesDonnees[K] | null
   permis: lireDonneesPermis,
   courses: lireDonneesCourses,
   epargne: lireDonneesEpargne,
+  toeic: lireDonneesToeic,
 };
 export const IDS = Object.keys(LECTEURS) as IdOutil[];
 export const estOutil = (v: unknown): v is IdOutil => typeof v === "string" && Object.hasOwn(LECTEURS, v);
@@ -42,6 +45,7 @@ export const OUTILS_PERSO: { page: string; donnees: IdOutil; titre: string; desc
   { page: "candidatures", donnees: "candidatures", titre: "Candidatures", description: "Où en est chaque candidature, et qui relancer." },
   { page: "japon", donnees: "candidatures", titre: "Emploi au Japon", description: "Sites d'offres, visas, salaires, et mes offres repérées." },
   { page: "permis", donnees: "permis", titre: "Permis moto", description: "Séances de conduite, heures faites et restantes, et examens." },
+  { page: "toeic", donnees: "toeic", titre: "TOEIC", description: "Tests blancs chronométrés, exercices corrigés en français, vocabulaire et conseils." },
   { page: "courses", donnees: "courses", titre: "Courses", description: "Repas de la semaine, boîtes du midi comprises, puis la liste et son prix estimé." },
   { page: "epargne", donnees: "epargne", titre: "Épargne", description: "Combien garder en sécurité, mettre de côté et investir, et comment font les autres." },
   { page: "logement", donnees: "logement", titre: "Simulateur logement", description: "Comparer jusqu'à six solutions mois par mois, aides comprises." },

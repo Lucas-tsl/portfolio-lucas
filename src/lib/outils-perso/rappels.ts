@@ -42,6 +42,7 @@ export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[]
     ...(d.permis?.examens ?? []).filter((e) => e.date && e.resultat === "prevu").map((e) => ({ date: e.date, titre: `Permis moto : examen, ${NOMS_EPREUVE[e.epreuve].toLowerCase()}`, page: "permis" })),
     // Seulement la prochaine séance : tout le planning remplirait la liste
     ...(seance ? [{ date: seance.date, titre: `Permis moto : ${NOMS_SEANCE[seance.type].toLowerCase()}${seance.debut ? ` à ${nomHeure(seance.debut)}` : ""}`, page: "permis" }] : []),
+    ...(d.toeic && d.toeic.reglages.examen >= aujourdhui ? [{ date: d.toeic.reglages.examen, titre: "Examen du TOEIC", page: "toeic" }] : []),
     ...(taux ? [{ date: taux, titre: "Épargne : vérifier les nouveaux taux des livrets", page: "epargne" }] : []),
     ...(jeune ? [{ date: jeune, titre: "Épargne : fermer le Livret Jeune et déplacer l'argent", page: "epargne" }] : []),
   ];
