@@ -25,6 +25,7 @@ import NouvellePage from "@/app/blog/forum/nouvelle/page";
 import MasterPage from "@/app/master/page";
 import MentionsPage from "@/app/mentions-legales/page";
 import SimulateurPage from "@/app/outils/simulateur-logement/page";
+import ToeicPage from "@/app/outils/toeic/page";
 import ConfidentialitePage from "@/app/politique-confidentialite/page";
 import ProjectsPage from "@/app/projects/page";
 import BoutiquesPage from "@/app/projects/ville-groupe-novi/boutiques/page";
@@ -89,7 +90,7 @@ describe("repères posés dans les pages", () => {
   const parametres = (slug: string) => ({ params: Promise.resolve({ slug }) });
   const pages: Record<string, () => ReactElement | Promise<ReactElement>> = {
     accueil: () => createElement("div", null, ...[HeroSection, () => createElement(StatsSection, { metrics }), AboutSection, FocusCard, WordpressProfile, () => createElement(ProjectsSection, { projets: projetsAccueil }), SkillsSection, ContentHubSection, FaqSection, ContactSection, Footer].map((C, key) => createElement(C, { key }))),
-    projets: ProjectsPage, blog: BlogPage, charte: ChartePage, simulateur: SimulateurPage, boutiques: BoutiquesPage,
+    projets: ProjectsPage, blog: BlogPage, charte: ChartePage, simulateur: SimulateurPage, toeic: ToeicPage, boutiques: BoutiquesPage,
     "nouvelle discussion": () => NouvellePage({ searchParams: Promise.resolve({}) }),
     mentions: MentionsPage, confidentialité: ConfidentialitePage, accessibilité: AccessibilitePage,
     article: () => ArticlePage(parametres("core-web-vitals-guide")),

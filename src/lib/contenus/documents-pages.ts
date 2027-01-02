@@ -100,6 +100,11 @@ export const SIMULATEUR: Champ[] = [
   objet("calcul", "Comment le calcul est fait", [titre, riche("texte", "Texte", PARAGRAPHES), texte("retour", "Lien de retour")]),
 ];
 
+export const TOEIC: Champ[] = [
+  titre, intro, texte("mention", "Mention sous l'introduction"),
+  objet("fin", "Bon à savoir", [titre, riche("texte", "Texte", PARAGRAPHES), texte("retour", "Lien de retour")]),
+];
+
 const boutique = (id: string, nom: string) =>
   objet(id, nom, [
     texte("titre", "Titre", { aide: "Repris par Google." }), long("description", "Description pour Google"), texte("domaine", "Domaine"), long("resume", "Résumé"),

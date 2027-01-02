@@ -69,6 +69,7 @@ export async function GET() {
     `- [À propos](${BASE_URL}/about): parcours, compétences et expériences`,
     `- [Formations](${BASE_URL}/formations): formations proposées`,
     `- [Simulateur logement](${BASE_URL}/outils/simulateur-logement): comparer des logements avec l'APL et la prime d'activité estimées`,
+    `- [Entraînement TOEIC](${BASE_URL}/outils/toeic): tests blancs, questions corrigées, vocabulaire et conseils pour le TOEIC Listening & Reading`,
     `- [Contact](${BASE_URL}/#contact): ${profile.email}`,
     "",
     "## Optional",

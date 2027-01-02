@@ -9,7 +9,7 @@ import type { Champ } from "./champs";
 import { QUESTIONS, choix, facultatif, jour, lien, lignes, long, photo, texte } from "./constructeurs";
 import {
   ACCUEIL, APROPOS, BLOG, BOUTIQUES, COMMUN, DOCS_SAITO, FICHE_SAITO, LEGAL, PAGE_FORMATIONS, PAGE_MASTER, PAGE_OUTILS, PAGE_SAITO, PAGE_THESE, PAGES_PROJETS,
-  RUBRIQUES_CV, SIMULATEUR, VEILLE, familles,
+  RUBRIQUES_CV, SIMULATEUR, TOEIC, VEILLE, familles,
 } from "./documents-pages";
 
 export type DocumentSite = {
@@ -337,6 +337,7 @@ export const DOCUMENTS: DocumentSite[] = [
   { id: "blog", titre: "Textes du blog et du forum", description: "En-têtes, invitations et charte du forum", page: "/blog", champs: BLOG },
   { id: "boutiques", titre: "Boutiques du Groupe Novi", description: "Présentation des quatre boutiques et questions, hors du jeu", page: "/projects/ville-groupe-novi/boutiques", champs: BOUTIQUES },
   { id: "simulateur", titre: "Textes du simulateur logement", description: "En-tête et explication du calcul", page: "/outils/simulateur-logement", champs: SIMULATEUR },
+  { id: "toeic", titre: "Textes de la page TOEIC", description: "En-tête et encadré sous les exercices", page: "/outils/toeic", champs: TOEIC },
   { id: "commun", titre: "Menu et pied de page", description: "Noms des liens affichés sur toutes les pages", page: "/", champs: COMMUN },
   { id: "legal", titre: "Pages légales", description: "Mentions légales, confidentialité et accessibilité", page: "/mentions-legales", champs: LEGAL },
 ];

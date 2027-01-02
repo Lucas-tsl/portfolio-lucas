@@ -6,9 +6,9 @@ import { Choix, champ } from "@/components/simulateur/champs";
 import { Button } from "@/components/ui/button";
 import { plusJours } from "@/lib/outils-perso/fiches";
 import { SU, noter, paquet, type DonneesToeic, type Lexique } from "@/lib/outils-perso/toeic";
-import { carte } from "../../graphiques";
-import { Badge } from "../commun";
-import { discret, h2 } from "../textes";
+import { carte } from "@/app/admin/graphiques";
+import { Badge } from "@/app/admin/outils/commun";
+import { discret, h2 } from "@/app/admin/outils/textes";
 
 const bouton = "min-h-11";
 

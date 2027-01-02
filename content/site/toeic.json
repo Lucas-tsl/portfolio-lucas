@@ -1,0 +1,11 @@
+{
+  "maj": "2027-01-02",
+  "titre": "S'entraîner au TOEIC",
+  "intro": "Des tests blancs chronométrés, 542 questions corrigées en français et 350 mots d'entreprise pour préparer le TOEIC Listening & Reading. Gratuit et sans compte.",
+  "mention": "Questions non officielles, score estimé.",
+  "fin": {
+    "titre": "Bon à savoir",
+    "texte": "- **Les questions** suivent le format du test, mais ne viennent pas d'ETS, l'organisme qui le crée. Avant l'examen, faites aussi le [test d'exemple officiel](https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf).\n- **Le score** est une estimation : ETS ne publie pas de barème fixe.\n- **Les voix** de l'écoute sont synthétiques.\n- **Vos résultats** restent dans votre navigateur. Rien n'est envoyé, et vous pouvez tout effacer depuis « Mes résultats ».\n\nJe raconte comment cette page est née dans [un article du blog](/blog/entrainement-toeic-gratuit). Une erreur dans une question ? [Écrivez-moi](/#contact).\n\nTOEIC est une marque d'ETS, qui n'a ni relu ni approuvé cette page.",
+    "retour": "Voir la boîte à outils"
+  }
+}
