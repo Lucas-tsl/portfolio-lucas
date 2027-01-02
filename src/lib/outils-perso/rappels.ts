@@ -1,6 +1,7 @@
 // Ce qui demande une action, tous outils confondus : affiché en haut de /admin/outils.
 import { prochaineDeclaration } from "./caf";
 import { suiteDe } from "./candidatures";
+import { finLivretJeune, prochainsTaux } from "./epargne";
 import { jours, plusJours } from "./fiches";
 import { NOMS_EPREUVE, NOMS_SEANCE, nomHeure, prochaineSeance } from "./permis";
 import type { DonneesContrat } from "./contrat";
@@ -29,6 +30,8 @@ export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[]
   const declaration = d.caf && prochaineDeclaration(d.caf.suivi.declaration, aujourdhui.slice(0, 7));
   const calcules = d.contrat ? echeancesContrat({ ...d.contrat, echeances: [] }) : [];
   const seance = d.permis && prochaineSeance(d.permis.seances, aujourdhui);
+  const taux = d.epargne && prochainsTaux(d.epargne.reglages.tauxDate);
+  const jeune = d.epargne?.comptes.some((c) => c.support === "livretJeune" && c.solde > 0) && finLivretJeune(d.epargne.reglages.naissance);
   const saisis = [
     ...(d.contrat ? echeancesContrat({ ...d.contrat, periodes: [], contrat: { ...d.contrat.contrat, fin: "" } }) : []),
     ...(d.caf?.demarches ?? []).filter((x) => !x.fait && x.date).map((x) => ({ date: x.date, titre: `CAF : ${x.titre || "démarche"}`, page: "caf" })),
@@ -39,6 +42,8 @@ export function rappels(d: Partial<ToutesDonnees>, aujourdhui: string): Rappel[]
     ...(d.permis?.examens ?? []).filter((e) => e.date && e.resultat === "prevu").map((e) => ({ date: e.date, titre: `Permis moto : examen, ${NOMS_EPREUVE[e.epreuve].toLowerCase()}`, page: "permis" })),
     // Seulement la prochaine séance : tout le planning remplirait la liste
     ...(seance ? [{ date: seance.date, titre: `Permis moto : ${NOMS_SEANCE[seance.type].toLowerCase()}${seance.debut ? ` à ${nomHeure(seance.debut)}` : ""}`, page: "permis" }] : []),
+    ...(taux ? [{ date: taux, titre: "Épargne : vérifier les nouveaux taux des livrets", page: "epargne" }] : []),
+    ...(jeune ? [{ date: jeune, titre: "Épargne : fermer le Livret Jeune et déplacer l'argent", page: "epargne" }] : []),
   ];
   return [
     // Une action saisie reste affichée en retard tant qu'elle n'est pas faite ; une date calculée disparaît une fois passée
